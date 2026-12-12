@@ -2,10 +2,11 @@ schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.accidental-death-and-dismemberment-insurance-services
 title:
   en-US: "Accidental death and dismemberment insurance services"
-  zh-CN: null
-status: scaffold
+  zh-CN: 意外死亡和伤残保险服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +29,48 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71321"
     title: "Accidental death and dismemberment insurance services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: activation_power
+      reason: Match electricity supply, actual site, meter scope and period for group activation.
+    - row_id: enrollment_feed_processing
+      reason: Match the actual supplier's processed enrollment batch unit and service coverage.
+    - row_id: coverage_power
+      reason: Verify the local electricity supply and reconcile site and supplier boundaries for active cover.
+    - row_id: coverage_record_storage
+      reason: Verify actual independently supplied storage, hosting region, occupied volume-time and replication coverage.
+    - row_id: delegated_claim_contact
+      reason: Verify separate supply, unit and attributable insurer-side scope of actually completed claim contact work.
+    - row_id: close_power
+      reason: Verify the actual electricity supply, site, meter scope and period for insurer-side reconciliation.
+    - row_id: close_workstation
+      reason: Verify the actual workstation and manufacturing boundary before applying an evidenced lifetime use share.
+    - row_id: reconciled_group_add_interval
+      reason: No scope-matched public exchange UUID is verified for one reconciled employer group accident-only AD&D coverage interval.
+  evidence_limitations:
+    - The Eastern District of Pennsylvania case documents actual group AD&D insurance funded and administered by Prudential and actual claim processing. The public facts do not establish a reconciled coverage interval or determine insurance inventory amounts.
+    - The District of New Mexico case identifies an independent employer plan administrator, an issuer that funds actual benefits under a distinct Group Accident Policy, and active participation, including separately discussed supplemental cover. Do not carry its coverage tiers, outcome or dates into another case or treat an award as verified payment.
+    - The Middle District of Alabama case documents a separate employer group policy, paid required premiums and actual case administration with historically different carriers. The record does not establish the scope closure or conclusively match all policy periods and work for the governed output.
+    - Actual physical values, ranges, use, resource identities and supplier coverage require matched foreground records. No historical physical values are inferred.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:17:01Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-039.md#cpc-71321
+    code: "71321"
+    mapping_type: narrower
+    scope: 一个已实际承保的雇主团体专门意外身故和伤残风险保险的已走完、经险企和团体计划核对的可辨识区间。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-039.json

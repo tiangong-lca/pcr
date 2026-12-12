@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.collection-agency-services
 title:
-  en-US: "Collection agency services"
-  zh-CN: null
-status: scaffold
+  en-US: Contracted collection of overdue U.S. federal individual tax accounts
+  zh-CN: 美国联邦个人逾期税款委托催收服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+version: "0.1.0"
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,53 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85912"
-    title: "Collection agency services"
-    mapping_type: exact
+    title: Collection agency services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_review:
+    status: accepted
+    scope: Fee-based collection of an eligible inactive federal individual tax account assigned by the IRS to an independent private collection agency, ending in verified full payment to the IRS, reconciled provider closeout and a documented earned provider fee. The IRS remains the creditor.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: letter_paper
+      reason: Verify the actual correspondence paper grade, supply region and product exchange.
+    - row_id: letter_envelope
+      reason: Verify the actual envelope construction, supply region and product exchange.
+    - row_id: letter_delivery
+      reason: Match actual delivery class, boundary and geographic coverage to one postal service exchange.
+    - row_id: telephone_service
+      reason: Match actual voice service, delivery interface, activity unit and geography to a verified exchange.
+    - row_id: site_electricity
+      reason: Verify geography, supply interface and delivered voltage at the actual contractor or subcontractor site.
+    - row_id: hosted_compute
+      reason: Verify the separately delivered compute service, instance class, delivered unit and region.
+    - row_id: hosted_storage
+      reason: Verify the separately delivered persistent storage service, stated capacity-time unit and region.
+    - row_id: workstation_use
+      reason: Verify the scoped workstation provision or use exchange and documented lifetime basis of the actual equipment.
+    - row_id: retired_workstation
+      reason: Verify actual retirement, hardware composition and treatment route before selecting the waste exchange.
+    - row_id: completed_collection
+      reason: No verified native exchange for the closed contract service for one assigned and fully paid federal individual tax account. The item property and group establish only the measurement basis.
+  unresolved_range_evidence:
+    - No verified case-specific or cohort-wide quantities or defensible empirical ranges for correspondence, voice activity, electricity, ICT, equipment provision or routed waste. Obtain matched contractor and supplier primary evidence and determine which additional exchanges are material.
+  evidence_limitations:
+    - TIGTA documents an anonymized 2018 assignment that reached full payment and reports Full Pay counts by provider code under Contract 2. The reports provide no complete case-level contract, eligibility, work, remittance, adjustment, fee or physical inventory evidence for the anonymized case. A later assignment mentioned in the audit is a distinct episode and does not establish a second completed service.
+    - General reports show commissions and distinguish commissionable from noncommissionable collections without linking the anonymized case to a particular firm or fee. Verify the applicable contract and the provider and IRS records through the declared cutoff and keep protected account data outside the foreground dataset.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T15:57:25Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-013.md#cpc-85912
+    code: "85912"
+    mapping_type: narrower
+    scope: 美国联邦个人税款的债权人 IRS 委托独立私人机构，管理并催收已外派且符合条件的一笔个人逾期税款。以实际全额款项记入 IRS、承办方交回并对账完成、应得服务费匹配的一项已交付服务计量。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-013.json

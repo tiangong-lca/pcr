@@ -1,10 +1,781 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71620"
-  title: "Insurance claims adjustment services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.insurance-claims-adjustment-services"
+  classification_refs: "CPC 3.0 71620, narrower"
+  covered_products: "Insurer-commissioned external independent initial field adjustment of one U.S. residential building flood-loss assignment with building coverage in scope with an accepted dossier"
+  excluded_products: "Insurer staff and owner-appointed work, desk-only services, contents, non-flood damage, generic investigation and valuation, supplemental services, insurer decisions and payments, claim disputes and restoration"
+  representative_product: "One completed initial building-only flood-loss adjustment evidenced by an insurer-accepted dossier from the independent adjuster"
+  production_route: "Confirm building-only assignment → perform field assessment → prepare and transmit initial dossier → reconcile insurer acceptance and eligible closeout"
+  market_state: "Initial independent adjustment delivered and accepted under an insurer's authorized assignment"
+functional_unit:
+  what: "Supply the completed initial building flood-loss assessment dossier to the commissioning insurer"
+  how_much: "One accepted completed initial independent field adjustment under one coded residential building-loss assignment"
+  how_well: "Verify the commissioning insurer, independent provider, authorized building and flood scope, performed field work, issue, receipt and insurer acceptance of the matched dossier version. Acceptance concerns completion of the commissioned service."
+  how_long_or_cycle: "From authorized assignment through insurer acceptance of the initial dossier, including required revisions and delivery closeout. Trace separate later services independently."
+  reference_flow_link: "accepted_initial_dossier"
+system_boundary:
+  rules:
+    - rule_id: include_initial_adjustment
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable assignment administration, completed field travel and attendance, preparation, transmission, revision and acceptance of the initial dossier. Attribute contracted support and directly required insurer interface work only when measured for this assignment. Keep underlying insurance, insured property, household resources, repair and legal activities outside the boundary."
+      source_ids:
+        - fifth-circuit-14-31125
+        - fifth-circuit-14-30944
+        - gao-flood-adjustment-2007
+        - ghgp-product-standard
+    - rule_id: separate_acceptance_and_claim_decision
+      applies_to: "foreground_system_boundary"
+      rule: "Require actual received and accepted dossier for the authorized building-only initial assignment. An accepted dossier can qualify with a zero payout if the performed scope and acceptance are evidenced. Keep payment decisions and financial records separate from the output and physical exchanges. Later supplemental, owner-commissioned or contested assessments are separate scopes."
+      source_ids:
+        - fifth-circuit-14-31125
+        - fifth-circuit-14-30944
+        - gao-flood-adjustment-2007
+    - rule_id: track_versions_and_unfinished_work
+      applies_to: "foreground_system_boundary"
+      rule: "Link revisits, required corrections and versions to their original initial assignment. Record incomplete, abandoned and unaccepted assignments with zero qualifying outputs. In a representative cohort include comparable closed unsuccessful work once in the relevant resource pool."
+      source_ids:
+        - gao-flood-adjustment-fees-2006
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Authorized independent provider assignment and identified residential building flood loss requiring an initial onsite adjustment"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Initial external U.S. residential building flood-loss assessment under an insurer assignment, completed by acceptance of the versioned dossier"
+  recursive_input_rule: "Treat the existing insurance contract, building and flood loss as starting conditions. Include current resources for the assigned adjustment and integral incremental insurer handover and acceptance, with verified supplier coverage and no duplicate exchanges."
+  upstream_dataset_requirement: "Match actual field transport, energy, equipment, digital or other purchased support, supplies and treatment to measured units, geography, period and system coverage."
+  disclosure: "Declare independent roles, building-only scope, coded site and case references, actual field work, accepted dossier lineage, overlaps, uncertainty and separately scoped subsequent activities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed initial independent residential building flood-loss adjustment with insurer-accepted dossier"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "coded insurer and independent provider"
+    - "authorized claim and building assignment"
+    - "eligible flood and building-only scope"
+    - "confirmed field attendance and aggregate work scope"
+    - "geographic region and study period"
+    - "matched issued dossier version"
+    - "insurer receipt and acceptance"
+    - "resource and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_initial_adjustment
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_dossier to count 1 Item(s) per unique completed and insurer-accepted initial adjustment of the designated residential building and flood-loss assignment. Claim payments, visits, versions and supporting documents add no independent outputs."
+  - id: measure_field_travel
+    applies_to: "field_car_travel"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Sum verified completed distance for each in-scope traveler by mode. Use documented occupancy to link passenger distance to a vehicle-distance inventory."
+process_map:
+  - id: initial_building_adjustment
+    name: "Assess and deliver one initial building flood-loss adjustment"
+    inclusion: "required"
+    inclusion_condition: "Authorized external onsite building-only flood assessment with received and accepted initial dossier"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: initial_building_adjustment
+    label: "Assess and deliver one initial building flood-loss adjustment"
+    inputs:
+      product:
+        - row_id: field_car_travel
+          role: "Field travel by passenger car"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include actual completed attributable car trips if material. Match the region, vehicle and occupancy to the transportation inventory."
+          amount:
+            expression: "Attributed car passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_electricity
+          role: "Attributable grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual office and endpoint electricity for the authorized scope. Reconcile meters, equipment charging and purchased-service coverage before allocation."
+          amount:
+            expression: "Attributed measured electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: field_camera
+          role: "Field camera production share"
+          name: "Digital still camera"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Where present and material, include the attributable life-cycle production share of the actual separate digital still camera used for field documentation. Record other devices by their actual use."
+          amount:
+            expression: "Attributed camera production fraction per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_production
+          role: "Laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "If material, include the attributable production share of the actual laptop and account for power in its respective energy or supplier inventory."
+          amount:
+            expression: "Attributed laptop production fraction per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_case_service
+          role: "Hosted case management service"
+          name: "Hosted case management service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include actual material supplier service for preparing or issuing the dossier where its service-hour unit and covered infrastructure match. Report other commissioned support separately in its own verified unit."
+          amount:
+            expression: "Attributed verified case-service hours per reference flow from cp_hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_paper
+          role: "Office paper consumed"
+          name: "Office printer paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include paper actually consumed for covered preparation, issue or acceptance work."
+          amount:
+            expression: "Attributed consumed paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_initial_dossier
+          role: "Completed and accepted initial dossier"
+          name: "Completed initial independent residential building flood-loss adjustment with insurer-accepted dossier"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use the insurer's acceptance record tied to the issued version, field evidence and the authorized building-only assignment. Count that assignment once."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dossier
+              source_ids:
+                - unsd-cpc3-claims-adjustment
+                - fifth-circuit-14-31125
+                - fifth-circuit-14-30944
+            ranges: []
+      waste:
+        - row_id: office_paper_waste
+          role: "Separately collected waste office paper"
+          name: "Separately collected waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include actual attributable waste office paper transferred separately to documented treatment. Record other wastes using separate matching exchanges."
+          amount:
+            expression: "Attributed waste paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_resource_pools
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign direct trips, time, materials and purchased services to the same building-loss assignment first. Separate contents, mixed-peril, other cases and later work. Allocate common loads by matched measured equipment use, workspace hours, actual service workload or journey basis. Reconcile total, attributed and residual amounts for each matched period."
+    source_ids:
+      - gao-flood-adjustment-2007
+      - ghgp-product-standard
+  - rule_id: reconcile_trip_and_supplier
+    applies_to: "foreground_burden_allocation"
+    rule: "Attribute actual travel once. Subdivide multi-assignment trips with a documented leg or workload driver and reconcile travel, supplier and expense records. Match equipment production, power, hosted services and any field support to the same boundaries and remove double coverage."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: separate_assignment_outcomes
+    applies_to: "foreground_burden_allocation"
+    rule: "Treat visits, drafts, reports and supporting files as components of one service. Distinguish later assignments and insurer operations. Use fees, claim values, payments and reimbursements as contextual trace records, and derive resource shares from actual activity or other physically causal records."
+    source_ids:
+      - fifth-circuit-14-30944
+      - gao-flood-adjustment-fees-2006
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_dossier
+      process_id: "initial_building_adjustment"
+      flow_role: "accepted_initial_dossier"
+      record_type: "Assignment, delivery and acceptance records"
+      raw_fields: "coded insurer and provider, building and assignment keys, authorized boundary, completion and field attendance evidence, initial version and issue, receipt, acceptance and outside-scope flags"
+      collection_method: "Reconcile contracted scope, actual work and provider transmission with insurer acceptance of the same version. Link revisions and separate later scopes and payment evidence."
+      unit: "Item(s)"
+      frequency: "each assignment and revision"
+      temporal_coverage: "authorized work through accepted initial closeout"
+      site_scope: "regional assignment and insurer interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "assignment authorization and versioned receipt/acceptance and evidence of performed onsite work"
+    - protocol_id: cp_travel
+      process_id: "initial_building_adjustment"
+      flow_role: "field_car_travel"
+      record_type: "Travel and work records"
+      raw_fields: "coded journey and assignment links, completed mode and leg, distance and occupancy, supplier or reimbursement reference, allocated trip share"
+      collection_method: "Verify actual trip legs and link to the in-scope work. Separate commuter and other work, deduplicate travel and payment records."
+      unit: "pkm"
+      frequency: "per actual leg"
+      temporal_coverage: "completed attributable field travel"
+      site_scope: "broad transport region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "traceable leg distance, mode, completion, allocation and applicable occupancy evidence"
+    - protocol_id: cp_electricity
+      process_id: "initial_building_adjustment"
+      flow_role: "office_electricity"
+      record_type: "Electricity meters and usage"
+      raw_fields: "measured kWh, provider region and supply, meter and interval, device or workspace usage and same-pool totals"
+      collection_method: "Trace actual endpoint and office loads, remove nested and supplier overlaps, allocate remaining metered quantities by measured drivers."
+      unit: "kWh"
+      frequency: "each meter or coverage period"
+      temporal_coverage: "attributable field support and report work"
+      site_scope: "provider and any included sites by region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings, work usage and balance checks"
+    - protocol_id: cp_assets
+      process_id: "initial_building_adjustment"
+      flow_role: "field_camera, laptop_production"
+      record_type: "Equipment register and case workload"
+      raw_fields: "actual device type, match to production inventory and measured use, available life and total use, supplier overlap, later treatment if material"
+      collection_method: "Record actual used equipment production share, allocate by documented use, and reconcile remaining life and supplier coverage."
+      unit: "Item(s)"
+      frequency: "for each device and interval"
+      temporal_coverage: "documented use and life scope"
+      site_scope: "regions of usage and equipment supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "device record, evidence of usage and matched production inventory"
+    - protocol_id: cp_hosting
+      process_id: "initial_building_adjustment"
+      flow_role: "hosted_case_service"
+      record_type: "Supplier scope and service utilization"
+      raw_fields: "actual service-hour definition and metered units, included servers, power and network, workload scope, applicable interval and geography"
+      collection_method: "Match real usage to the verified supplier unit and record coverage. Keep other supplied work and overlapping energy separate."
+      unit: "h"
+      frequency: "each supplier and work period"
+      temporal_coverage: "actual attributed hosting and support intervals"
+      site_scope: "included supplier operating regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier scope, documented use and overlap evidence"
+    - protocol_id: cp_materials
+      process_id: "initial_building_adjustment"
+      flow_role: "office_paper, office_paper_waste"
+      record_type: "Material issue and waste transfer records"
+      raw_fields: "actual grade, issued amount, weight, use assignment, separated waste and treatment scope"
+      collection_method: "Match use and treatment to work records and use weighed mass or documented unit mass. Reconcile measured waste boundaries."
+      unit: "kg"
+      frequency: "each issue or transfer"
+      temporal_coverage: "work and relevant treatment periods"
+      site_scope: "included work and treatment regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "inventory and weighing records, actual documented treatment"
+  calculation_rules:
+    - id: count_initial_dossiers
+      applies_to: "accepted_initial_dossier"
+      rule: "Count each unique qualifying initial completed dossier tied to authorized onsite work and documented insurer acceptance. Remove duplicate versions, added claim categories and other assignments."
+      inputs:
+        - cp_dossier
+      output: "accepted initial dossiers in Item(s)"
+      source_ids:
+        - fifth-circuit-14-31125
+        - fifth-circuit-14-30944
+        - gao-flood-adjustment-2007
+    - id: attribute_travel
+      applies_to: "field_car_travel"
+      rule: "Sum evidenced included passenger distances. Reconcile same-trip allocation with documented distance and occupancy before converting to any vehicle-based inventory."
+      inputs:
+        - cp_travel
+      output: "attributed pkm"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_other_resources
+      applies_to: "office_electricity, field_camera, laptop_production, hosted_case_service, office_paper, office_paper_waste"
+      rule: "Add direct quantities to remaining measured resource pools multiplied by the attributable driver share of the pool's positive total. Match same period, scope and numerator unit. Deduplicate metered and supplier exchanges."
+      inputs:
+        - cp_electricity
+        - cp_assets
+        - cp_hosting
+        - cp_materials
+      output: "attributable resources in exchange-specific units"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_resources
+      applies_to: "all inventory rows"
+      rule: "Divide attributable exchange quantities by the positive count of qualifying accepted dossiers for the same scope. Use actual assignment resources for one dossier. For a documented comparable closed cohort, sum included successful and unsuccessful work once and divide by its accepted dossier count."
+      inputs:
+        - cp_dossier
+        - "attributed exchange quantities"
+      output: "exchange quantities per reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_acceptance
+      applies_to: "accepted_initial_dossier"
+      requirement: "Verify independent appointment, assigned building-only flood scope, actual field attendance, matched issued version, receipt and insurer acceptance. Record claim outcomes separately. A generic file status, estimate or payment alone is insufficient."
+      evidence: "cp_dossier and traceable provider and insurer records"
+    - id: quality_resource_scope
+      applies_to: "all inventory rows"
+      requirement: "Require documented actual activity and quantities for material travel, equipment, energy, support and treatment. Trace allocated resources and disclose material gaps, unsupported identities and sensitivity."
+      evidence: "cp_travel, cp_electricity, cp_assets, cp_hosting, cp_materials and pool balances"
+    - id: quality_case_privacy
+      applies_to: "all inventory rows"
+      requirement: "Use pseudonymous links and coarse study geography. Keep exact sites, private parties, photos, insurance amounts and private claim contents outside the analytical dataset."
+      evidence: "coded ledger and controlled evidence references"
+validation_rules:
+  - rule_id: validate_initial_field_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the insurer's authorization, independent service provider and actual initial residential building flood-loss onsite work. Reject unsupported scopes and separate contents, owner-commissioned work, supplemental or later adjustment, insurance decisions and restoration."
+    source_ids:
+      - unsd-cpc3-claims-adjustment
+      - fifth-circuit-14-31125
+      - fifth-circuit-14-30944
+      - gao-flood-adjustment-2007
+  - rule_id: validate_dossier_count
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify 1 Item(s) per unique authorized initial adjustment with matching receipt and acceptance. Reconcile revisions, return visits and duplicate documents. Preserve the same basis for a qualifying zero-payment case."
+    source_ids:
+      - fifth-circuit-14-31125
+      - gao-flood-adjustment-2007
+  - rule_id: validate_resource_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check actual material exchanges, units and a positive matched denominator. Confirm no overlap across all activity, travel, supplier, meter and reimbursement records. Withhold completeness while a material measurement or allocation gap remains."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "One accepted external initial residential building flood-loss adjustment dossier"
+  downstream_use: "Background service input for a matching U.S. insurer-commissioned onsite initial building-only adjustment with comparable resources"
+  allowed_use: "Completed and accepted initial external assignments or a documented cohort of comparable closed adjustments"
+  excluded_use: "Insurance policies, compensation or coverage decisions, contents, owner-appointed and supplemental assessments, flood repair and generic consulting"
+  required_metadata: "Coded case, parties and building, authorized scope, coarse region, field and resource coverage, dossier version and acceptance, timing, exclusions and suppliers"
+  required_quality_disclosure: "Missing actual measurements or identities, work mode and travel, co-activity and allocation, documented scope and dossier closure"
+  update_trigger: "Change in eligible loss scope, provider or insurer relationship, work mode, acceptance, region, equipment or material supplier coverage"
+data_sources:
+  - id: "unsd-cpc3-claims-adjustment"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, printed p. 393, subclass 71620. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=393"
+    used_for: "Includes damage assessment and insurance claims adjustment services."
+  - id: "fifth-circuit-14-31125"
+    type: "literature"
+    reference: "U.S. Court of Appeals for the Fifth Circuit, unpublished opinion No. 14-31125, 15 January 2016, Background, pp. 2–3. https://www.ca5.uscourts.gov/opinions/unpub/14/14-31125.0.pdf#page=2"
+    used_for: "Historical independent insurer-assigned field inspection and recommendation used in the initial building loss payment. Later events and contents are separate. Exact service contract, acceptance file and physical amounts require study evidence."
+  - id: "fifth-circuit-14-30944"
+    type: "literature"
+    reference: "U.S. Court of Appeals for the Fifth Circuit, opinion No. 14-30944, 6 August 2015, Background, pp. 2–3. https://www.govinfo.gov/content/pkg/USCOURTS-ca5-14-30944/pdf/USCOURTS-ca5-14-30944-0.pdf#page=2"
+    used_for: "Separate historical insurer-dispatched initial independent recommendation and initial payment, distinct from a later owner-appointed assessment. No actual study-mode inventory, private adjustment fee or exact acceptance file."
+  - id: "gao-flood-adjustment-2007"
+    type: "literature"
+    reference: "U.S. GAO, GAO-08-28, December 2007, Background and Figure 1, Key Flood Insurance Claims Processing Steps on Flood-Damaged Properties. https://www.gao.gov/assets/a270819.html"
+    used_for: "Historical insurer contracting of independent adjusters, submitted report and separate insurer decision. No study-case contract or equipment inventory."
+  - id: "gao-flood-adjustment-fees-2006"
+    type: "literature"
+    reference: "U.S. GAO, GAO-07-169, December 2006, PDF p. 19, printed p. 13, role descriptions and fee discussion. https://www.gao.gov/assets/gao-07-169.pdf#page=19"
+    used_for: "Historical service and separate adjuster compensation practice. Supplies no case-specific fee or physical quantity."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional boundary, physical measurement and resource allocation. No case-specific values."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:bf558467e777415e15335653280516918fb76046fdb89522af189dd629a5a0f1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5948"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5948
+          line: 56
+          column: 1
+        end:
+          offset: 8588
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized independent provider assignment and identified residential building flood loss requiring an initial onsite adjustment |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Initial external U.S. residential building flood-loss assessment under an insurer assignment, completed by acceptance of the versioned dossier |\n| recursive_input_rule | Treat the existing insurance contract, building and flood loss as starting conditions. Include current resources for the assigned adjustment and integral incremental insurer handover and acceptance, with verified supplier coverage and no duplicate exchanges. |\n| upstream_dataset_requirement | Match actual field transport, energy, equipment, digital or other purchased support, supplies and treatment to measured units, geography, period and system coverage. |\n| disclosure | Declare independent roles, building-only scope, coded site and case references, actual field work, accepted dossier lineage, overlaps, uncertainty and separately scoped subsequent activities. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `include_initial_adjustment` | Include attributable assignment administration, completed field travel and attendance, preparation, transmission, revision and acceptance of the initial dossier. Attribute contracted support and directly required insurer interface work only when measured for this assignment. Keep underlying insurance, insured property, household resources, repair and legal activities outside the boundary. | `fifth-circuit-14-31125` `fifth-circuit-14-30944` `gao-flood-adjustment-2007` `ghgp-product-standard` |\n| `separate_acceptance_and_claim_decision` | Require actual received and accepted dossier for the authorized building-only initial assignment. An accepted dossier can qualify with a zero payout if the performed scope and acceptance are evidenced. Keep payment decisions and financial records separate from the output and physical exchanges. Later supplemental, owner-commissioned or contested assessments are separate scopes. | `fifth-circuit-14-31125` `fifth-circuit-14-30944` `gao-flood-adjustment-2007` |\n| `track_versions_and_unfinished_work` | Link revisits, required corrections and versions to their original initial assignment. Record incomplete, abandoned and unaccepted assignments with zero qualifying outputs. In a representative cohort include comparable closed unsuccessful work once in the relevant resource pool. | `gao-flood-adjustment-fees-2006` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 70
+          text: "# Independent initial adjustment of a residential building flood loss"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5948
+              line: 56
+              column: 1
+            end:
+              offset: 5969
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15234"
+      family: "allocation"
+      span:
+        start:
+          offset: 15234
+          line: 217
+          column: 1
+        end:
+          offset: 16533
+          line: 225
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `subdivide_resource_pools` | Assign direct trips, time, materials and purchased services to the same building-loss assignment first. Separate contents, mixed-peril, other cases and later work. Allocate common loads by matched measured equipment use, workspace hours, actual service workload or journey basis. Reconcile total, attributed and residual amounts for each matched period. | `gao-flood-adjustment-2007` `ghgp-product-standard` |\n| `reconcile_trip_and_supplier` | Attribute actual travel once. Subdivide multi-assignment trips with a documented leg or workload driver and reconcile travel, supplier and expense records. Match equipment production, power, hosted services and any field support to the same boundaries and remove double coverage. | `ghgp-product-standard` |\n| `separate_assignment_outcomes` | Treat visits, drafts, reports and supporting files as components of one service. Distinguish later assignments and insurer operations. Use fees, claim values, payments and reimbursements as contextual trace records, and derive resource shares from actual activity or other physically causal records. | `fifth-circuit-14-30944` `gao-flood-adjustment-fees-2006` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 70
+          text: "# Independent initial adjustment of a residential building flood loss"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15234
+              line: 217
+              column: 1
+            end:
+              offset: 15274
+              line: 217
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23241"
+      family: "validation"
+      span:
+        start:
+          offset: 23241
+          line: 255
+          column: 1
+        end:
+          offset: 24347
+          line: 263
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_initial_field_scope` | Verify the insurer's authorization, independent service provider and actual initial residential building flood-loss onsite work. Reject unsupported scopes and separate contents, owner-commissioned work, supplemental or later adjustment, insurance decisions and restoration. | `unsd-cpc3-claims-adjustment` `fifth-circuit-14-31125` `fifth-circuit-14-30944` `gao-flood-adjustment-2007` |\n| `validate_dossier_count` | Verify 1 Item(s) per unique authorized initial adjustment with matching receipt and acceptance. Reconcile revisions, return visits and duplicate documents. Preserve the same basis for a qualifying zero-payment case. | `fifth-circuit-14-31125` `gao-flood-adjustment-2007` |\n| `validate_resource_inventory` | Check actual material exchanges, units and a positive matched denominator. Confirm no overlap across all activity, travel, supplier, meter and reimbursement records. Withhold completeness while a material measurement or allocation gap remains. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 70
+          text: "# Independent initial adjustment of a residential building flood loss"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23241
+              line: 255
+              column: 1
+            end:
+              offset: 23263
+              line: 255
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_initial_adjustment"
+      identity_kind: "explicit"
+      unit_id: "normative_5948"
+      source_span:
+        start:
+          offset: 7166
+          line: 71
+          column: 1
+        end:
+          offset: 7696
+          line: 71
+          column: 531
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_acceptance_and_claim_decision"
+      identity_kind: "explicit"
+      unit_id: "normative_5948"
+      source_span:
+        start:
+          offset: 7697
+          line: 72
+          column: 1
+        end:
+          offset: 8204
+          line: 72
+          column: 508
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "track_versions_and_unfinished_work"
+      identity_kind: "explicit"
+      unit_id: "normative_5948"
+      source_span:
+        start:
+          offset: 8205
+          line: 73
+          column: 1
+        end:
+          offset: 8586
+          line: 73
+          column: 382
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_resource_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_15234"
+      source_span:
+        start:
+          offset: 15328
+          line: 221
+          column: 1
+        end:
+          offset: 15768
+          line: 221
+          column: 441
+    - pointer: "/allocation_rules/1"
+      rule_id: "reconcile_trip_and_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_15234"
+      source_span:
+        start:
+          offset: 15769
+          line: 222
+          column: 1
+        end:
+          offset: 16110
+          line: 222
+          column: 342
+    - pointer: "/allocation_rules/2"
+      rule_id: "separate_assignment_outcomes"
+      identity_kind: "explicit"
+      unit_id: "normative_15234"
+      source_span:
+        start:
+          offset: 16111
+          line: 223
+          column: 1
+        end:
+          offset: 16531
+          line: 223
+          column: 421
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_initial_field_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23241"
+      source_span:
+        start:
+          offset: 23317
+          line: 259
+          column: 1
+        end:
+          offset: 23737
+          line: 259
+          column: 421
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_dossier_count"
+      identity_kind: "explicit"
+      unit_id: "normative_23241"
+      source_span:
+        start:
+          offset: 23738
+          line: 260
+          column: 1
+        end:
+          offset: 24039
+          line: 260
+          column: 302
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23241"
+      source_span:
+        start:
+          offset: 24040
+          line: 261
+          column: 1
+        end:
+          offset: 24345
+          line: 261
+          column: 306
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5948"
+      source_span:
+        start:
+          offset: 5948
+          line: 56
+          column: 1
+        end:
+          offset: 5969
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5948"
+      source_span:
+        start:
+          offset: 5997
+          line: 60
+          column: 1
+        end:
+          offset: 7112
+          line: 67
+          column: 209
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15234"
+      source_span:
+        start:
+          offset: 15234
+          line: 217
+          column: 1
+        end:
+          offset: 15274
+          line: 217
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23241"
+      source_span:
+        start:
+          offset: 23241
+          line: 255
+          column: 1
+        end:
+          offset: 23263
+          line: 255
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:bf558467e777415e15335653280516918fb76046fdb89522af189dd629a5a0f1"
+  generated_content_sha256: "sha256:890ee3e5dd94c2c11a8d49f858184448445ec957cd8af35367203ceb473a2fc6"

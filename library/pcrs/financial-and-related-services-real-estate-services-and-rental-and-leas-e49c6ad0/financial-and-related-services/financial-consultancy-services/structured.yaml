@@ -1,10 +1,919 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71591"
-  title: "Financial consultancy services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.financial-consultancy-services"
+  classification_refs: "CPC 3.0 71591 Financial consultancy services, narrower scope"
+  covered_products: "Commissioned issue-specific written M&A financial fairness opinion, versioned, delivered to and accepted by the designated corporate decision body"
+  excluded_products: "Transaction arranging, execution and financing, management advice, standalone appraisal, tax and legal services, investment decisions and underlying asset operations"
+  representative_product: "One accepted final written opinion for one declared advisory mandate, proposed transaction scope and designated decision body"
+  production_route: "Establish mandate and prepare authorized inputs → conduct and review scope-specific analysis → approve, present and deliver the written opinion"
+  market_state: "Delivered financial advisory service at documented acceptance of the defined written opinion"
+functional_unit:
+  what: "Prepare and deliver one issue-specific written M&A financial fairness opinion to the designated corporate decision body"
+  how_much: "1 accepted written opinion for one independently identified mandate"
+  how_well: "Match the question, addressed constituency, as-of date, scope, limitations, role disclosures, review and approval record, and accepted written version to the mandate"
+  how_long_or_cycle: "From commencement of work on the scoped opinion through acceptance of its written delivery. Declare the actual production period, as-of date, version and acceptance date separately."
+  reference_flow_link: "accepted_fairness_opinion"
+system_boundary:
+  rules:
+    - rule_id: sb_intake
+      applies_to: "mandate_intake"
+      rule: "Include opinion-specific engagement setup, disclosure and conflict documentation, authorized data intake, necessary clarification and work planning. Exclude prior production of ordinary financial records and transaction materials. Include only incremental opinion-specific access, retrieval or preparation from common data services."
+      source_ids:
+        - unsd-cpc3-71591
+        - city-office-proxy-2025
+        - ec-pef-2021
+    - rule_id: sb_analysis
+      applies_to: "opinion_analysis"
+      rule: "Include adviser-side review of inputs, work on the bounded question, documented internal quality checks and attributable corrections. Separate negotiations, entity-level management assistance, financing and distinct opinions. Use task records and matched supplier scope for shared inputs."
+      source_ids:
+        - city-office-proxy-2025
+        - city-office-raymond-annex-2025
+        - ec-pef-2021
+    - rule_id: sb_delivery
+      applies_to: "opinion_delivery"
+      rule: "Include preparation and approval of the written opinion, attributable presentation, controlled transfer and correction through recipient acceptance of the final version. Exclude the corporate body's own deliberation and decision, public proxy preparation or distribution, signing and closing of the deal, and later operations."
+      source_ids:
+        - city-office-proxy-2025
+        - city-office-raymond-annex-2025
+        - city-office-close-2026
+    - rule_id: sb_financial_context
+      applies_to: "all phases"
+      rule: "Keep the delivery fee, any separately contingent compensation, investment positions, lending, merger consideration and financing settlements outside physical exchange sums. Fee descriptions and direct resource records can establish scope and completion evidence. Require physical activity data for inventory and allocation."
+      source_ids:
+        - city-office-proxy-2025
+        - city-office-close-2026
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A corporate decision body commissions a bounded written financial fairness opinion and the adviser can obtain authorized information for that opinion."
+  starting_condition_role: "Identify the mandate, distinct adviser and recipient, and authorized information boundary. Treat already existing transaction and company records as evidence inputs and include their opinion-specific preparation and use."
+  product_classification_scope: "Issue-specific commissioned M&A financial fairness opinion through delivery and documented acceptance by the designated corporate decision body"
+  recursive_input_rule: "Use one opinion identifier across suppliers and internal teams. Link each purchased opinion-specific component once. Reconcile supplier inventories against the adviser activity and exchanges already included in the component."
+  upstream_dataset_requirement: "Match actual equipment configuration, service scope, period, geography and measurement unit before linking a dataset. Identify shared infrastructure, facilities, power, network, replication and support already represented."
+  disclosure: "State actual mandate, period and sites, recipient, adviser and supplier roles, known overlaps, delivery version and evidence gaps. Identify post-acceptance retention obligations separately."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted commissioned written M&A financial fairness opinion"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Commissioning entity and designated decision body"
+    - "adviser and relevant other roles or interests"
+    - "mandate and opinion scope"
+    - "addressed constituency and question"
+    - "as-of date and reviewed version"
+    - "authorized information coverage and limitations"
+    - "approval record and accepted written version"
+    - "actual work sites and period"
+    - "acceptance evidence"
+    - "physical inventory coverage and supplier boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_opinion_count
+    applies_to: "accepted_fairness_opinion"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count a matching written opinion and accepted scope once using cp_acceptance. Replace superseded versions for the same scope and distinguish a separately commissioned opinion."
+  - id: measure_electricity
+    applies_to: "intake_electricity, analysis_electricity, delivery_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use measured or physically attributed delivered electricity by site and period. Convert 1 kWh to 3.6 MJ if the linked dataset requires it. Reconcile facility, device and supplier coverage."
+  - id: measure_data_room
+    applies_to: "opinion_data_room"
+    required_property_ref:
+      name: "Workspace use over time"
+      uuid: ""
+    required_unit: "workspace·day"
+    rule: "Sum documented attributable active workspace-days on the matching supplier unit. Reconcile concurrent permissions and duplicate logs for the same workspace and day. User count and subscription price cannot measure this exchange."
+  - id: measure_storage
+    applies_to: "opinion_object_storage"
+    required_property_ref:
+      name: "Occupied data volume over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Sum recorded occupied decimal GB multiplied by actual hours. Use replication consistent with supplier coverage. Capacity, transfers and invoice totals are not occupied volume-time."
+process_map:
+  - id: mandate_intake
+    name: "Opinion mandate and information intake"
+    inclusion: "required"
+    inclusion_condition: "From commencement of work within the opinion mandate"
+    role: "Establish role and scope, authorized input coverage and work records"
+    quantitative_reference: "Dated opinion mandate and intake record"
+  - id: opinion_analysis
+    name: "Opinion-specific analysis and review"
+    inclusion: "required"
+    inclusion_condition: "Until the opinion analysis and checks are complete, including attributable rework"
+    role: "Prepare and review the analysis and record scope limitations"
+    quantitative_reference: "Linked analysis and review activity records"
+  - id: opinion_delivery
+    name: "Written approval, delivery and acceptance"
+    inclusion: "required"
+    inclusion_condition: "Through documented acceptance of the written opinion"
+    role: "Approve and deliver the scoped opinion and record acceptance"
+    quantitative_reference: "accepted_fairness_opinion"
+process_inventory:
+  - id: mandate_intake
+    label: "Opinion mandate and information intake"
+    inputs:
+      product:
+        - row_id: intake_electricity
+          role: "Opinion intake electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity used by the provider for mandate definition, access preparation and information intake."
+          amount:
+            expression: "Sum metered or physically attributed opinion-intake electricity by supplied site and work period."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: opinion_data_room
+          role: "Opinion data room access"
+          name: "Hosted virtual data room access service"
+          flow_type: "product"
+          property_unit: "Workspace use over time / workspace·day"
+          description: "Include separately attributable use of a hosted data workspace for the opinion when documented and outside any linked supplier exchange."
+          amount:
+            expression: "Sum eligible active workspace-days with evidence for attribution to the opinion and compatible supplier coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_data_room
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: opinion_analysis
+    label: "Opinion-specific analysis and review"
+    inputs:
+      product:
+        - row_id: analysis_electricity
+          role: "Opinion analysis electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity for covered information review, analysis and attributable quality checks at provider sites."
+          amount:
+            expression: "Sum measured or physically attributed quantities and reconcile separate device estimates, office circuits and supplier coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: advisory_workstation
+          role: "Attributed opinion workstation"
+          name: "Desktop workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the applicable production share of an adviser-operated desktop workstation used for the opinion when the production burden is outside linked device or facility supply."
+          amount:
+            expression: "Multiply the actual workstation count by documented opinion-specific active hours divided by evidenced positive lifetime active hours. Keep operating electricity separate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_advisory_workstation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: opinion_object_storage
+          role: "Separately supplied opinion object storage"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Occupied data volume over time / GB·h"
+          description: "Include matched hosted object storage for temporary working files where it was supplied outside the data room or other linked digital service."
+          amount:
+            expression: "Sum privacy-safe occupancy telemetry by provider region and time. Count each included copy and interval once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_opinion_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: opinion_delivery
+    label: "Written approval, delivery and acceptance"
+    inputs:
+      product:
+        - row_id: delivery_electricity
+          role: "Opinion delivery electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity used by the adviser for final review, presentation and transmission or revisions through acceptance."
+          amount:
+            expression: "Sum metered or physically attributed delivery-phase electricity and exclude previously attributed or supplier-covered quantities."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: opinion_paper
+          role: "Opinion delivery paper"
+          name: "Uncoated office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include uncoated office paper if physically used in provider-side review or delivery and outside linked printing services."
+          amount:
+            expression: "Sum net mass of in-scope use, measured or calculated from actual count, sheet area and evidenced grammage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_opinion_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_fairness_opinion
+          role: "Accepted written financial fairness opinion"
+          name: "Accepted commissioned written M&A financial fairness opinion"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the matched written opinion once, using documented acceptance for its defined scope and version."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - city-office-proxy-2025
+                - city-office-raymond-annex-2025
+            ranges: []
+      waste:
+        - row_id: opinion_paper_waste
+          role: "Discarded opinion paper"
+          name: "Discarded uncoated office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include this separated waste stream when the provider actually discards in-scope uncoated office paper through a recorded route."
+          amount:
+            expression: "Use weighed mass or a traceably attributed share for the actual receiving treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_mandate
+    applies_to: "Dedicated work"
+    rule: "Attribute the work specific to the written opinion, including attributable rework and the oral presentation, directly to the same mandate. Subdivide different written opinions, arranging, appraisal and financing by documented activity first."
+    source_ids:
+      - city-office-proxy-2025
+      - city-office-raymond-annex-2025
+      - ec-pef-2021
+  - rule_id: alloc_shared
+    applies_to: "Shared computing, workspace, facilities and travel"
+    rule: "Use an evidenced physical driver matched to the measured resource. Examples include metered device energy, active device hours for an asset share, occupied area-time for a serviced room, or shared trip portions supported by travel records. Reconcile all shares to the source quantity. Fees, asset values, hours of professional effort without a physical relationship and contingent compensation do not provide physical allocation drivers."
+    source_ids:
+      - city-office-proxy-2025
+      - ec-pef-2021
+  - rule_id: alloc_supplier_overlap
+    applies_to: "Joint digital use and shared site services"
+    rule: "Assign resources supplied within the verified service boundary once. Reconcile overlap between data-room, hosting and direct site measurements, and retain a gap when separate coverage cannot be established."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake_power
+      process_id: "mandate_intake"
+      flow_role: "intake_electricity"
+      record_type: "Meter and activity ledger"
+      raw_fields: "Site, supply interface, period, meter scope, kWh, study share"
+      collection_method: "Match metered or physically estimated quantities to eligible mandate and intake activity without duplicating other phases."
+      unit: "kWh"
+      frequency: "Each applicable interval"
+      temporal_coverage: "Actual setup and intake period"
+      site_scope: "Actual adviser intake sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or device record and dated activity evidence"
+    - protocol_id: cp_data_room
+      process_id: "mandate_intake"
+      flow_role: "opinion_data_room"
+      record_type: "Hosted workspace usage record"
+      raw_fields: "Opinion key, workspace key, approved use period, eligible active days, supplier service unit, region and included services"
+      collection_method: "Check usage and matched service coverage. Allocate shared days to opinion-specific use on a defensible physical basis and reconcile duplicates."
+      unit: "workspace·day"
+      frequency: "Each eligible workspace-day"
+      temporal_coverage: "Actual use within opinion production"
+      site_scope: "Actual supplier region and receiving workspace"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider scope and dated access coverage without client content"
+    - protocol_id: cp_analysis_power
+      process_id: "opinion_analysis"
+      flow_role: "analysis_electricity"
+      record_type: "Meter and device activity ledger"
+      raw_fields: "Site, stage interval, supply and meter boundary, kWh, shared coverage"
+      collection_method: "Match readings or measured power and time to opinion activity. Reconcile relevant boundaries and shared use."
+      unit: "kWh"
+      frequency: "Each metered or activity interval"
+      temporal_coverage: "Actual analysis and review period"
+      site_scope: "Actual adviser and specialist work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and device activity evidence and coverage reconciliation"
+    - protocol_id: cp_advisory_workstation
+      process_id: "opinion_analysis"
+      flow_role: "advisory_workstation"
+      record_type: "Asset and usage register"
+      raw_fields: "Asset identifier, configuration, eligible active hours, lifetime active hours, included equipment scope"
+      collection_method: "Verify actual device and record use and lifetime hours on the same basis before allocating production."
+      unit: "Item(s)"
+      frequency: "Each relevant device"
+      temporal_coverage: "Actual eligible work intervals"
+      site_scope: "Actual equipment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset register, verified duration or lifetime basis and supply coverage"
+    - protocol_id: cp_opinion_storage
+      process_id: "opinion_analysis"
+      flow_role: "opinion_object_storage"
+      record_type: "Provider storage register"
+      raw_fields: "Opinion key, region, tier, occupied GB, elapsed hours, replication and supplier unit"
+      collection_method: "Export usage metadata, match physical scope and exclude copies already included in the data room or other service."
+      unit: "GB·h"
+      frequency: "Each occupied-volume interval"
+      temporal_coverage: "Actual eligible occupancy through acceptance"
+      site_scope: "Actual hosted service region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider occupancy and coverage record"
+    - protocol_id: cp_delivery_power
+      process_id: "opinion_delivery"
+      flow_role: "delivery_electricity"
+      record_type: "Meter and delivery activity ledger"
+      raw_fields: "Site, interval, supply and meter boundary, kWh, eligible usage and vendor coverage"
+      collection_method: "Match final preparation, presentation and transfer activity to covered electricity and exclude quantities already counted."
+      unit: "kWh"
+      frequency: "Each covered interval"
+      temporal_coverage: "Final approval through accepted written delivery"
+      site_scope: "Actual adviser and delivery sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and handoff record and overlap check"
+    - protocol_id: cp_opinion_paper
+      process_id: "opinion_delivery"
+      flow_role: "opinion_paper"
+      record_type: "Print and material-use ledger"
+      raw_fields: "Grade, mass or sheet count, sheet area, grammage, print task and supplier scope"
+      collection_method: "Weigh in-scope use or derive net mass from actual sheets and grade. Reconcile stock and waste and any separately supplied printing."
+      unit: "kg"
+      frequency: "Each covered print task"
+      temporal_coverage: "Provider review and delivery through acceptance"
+      site_scope: "Actual print site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Paper specification and measured use or print log"
+    - protocol_id: cp_paper_waste
+      process_id: "opinion_delivery"
+      flow_role: "opinion_paper_waste"
+      record_type: "Waste disposition record"
+      raw_fields: "Paper grade, mass, share, date, receiving operator and treatment boundary"
+      collection_method: "Verify transferred mass and evidence for any share. Reconcile secure disposal service coverage with the same waste stream."
+      unit: "kg"
+      frequency: "Each actual disposition"
+      temporal_coverage: "Actual in-scope disposition through acceptance"
+      site_scope: "Actual generating and receiving sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Waste and treatment record with quantity basis"
+    - protocol_id: cp_acceptance
+      process_id: "opinion_delivery"
+      flow_role: "accepted_fairness_opinion"
+      record_type: "Mandate and written-version delivery record"
+      raw_fields: "Mandate key, adviser, recipient, scope and constituency, as-of date, approved internal version, written delivery and dated acceptance"
+      collection_method: "Match the delivered written version to board or committee receipt and documented acceptance for the scoped purpose. Retain access-safe references to records."
+      unit: "Item(s)"
+      frequency: "Once per accepted scope"
+      temporal_coverage: "Scoped engagement through accepted delivery"
+      site_scope: "Adviser and designated corporate recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched approved version, receipt and acceptance evidence. A linked opinion delivery payment may corroborate the record."
+  calculation_rules:
+    - id: calc_accepted_opinion
+      applies_to: "accepted_fairness_opinion"
+      rule: "Count each uniquely scoped written opinion with matching recipient and acceptance once. Treat its oral presentation and superseding versions as one scope."
+      inputs:
+        - "cp_acceptance and the matched accepted version"
+      output: "Accepted count in Item(s)"
+      source_ids:
+        - city-office-proxy-2025
+        - city-office-raymond-annex-2025
+    - id: calc_shared_resource
+      applies_to: "Shared physical exchanges"
+      rule: "Multiply a finite measured total by the eligible evidenced driver divided by the positive total driver for the same period, asset and activity boundary. Check shares between zero and one and reconcile all attributed quantities to the source total."
+      inputs:
+        - Meter
+        - "asset or supplier records and matching physical driver"
+      output: "Attributed amount in the exchange unit"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_reference_inventory
+      applies_to: "All inventory rows"
+      rule: "Group compatible eligible quantities and reconcile overlapping services. Divide each attributed total by the positive matching count of accepted opinions. For one accepted opinion the denominator is 1 Item(s), with the numerator retaining its physical exchange unit."
+      inputs:
+        - "Attributed exchange totals and accepted opinion count"
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_mandate
+      applies_to: "Adviser and recipient roles"
+      requirement: "Record the bounded question, mandate, role and relevant disclosures. Segregate other mandates and financial relationships."
+      evidence: "Engagement scope, authorized role record, conflict disclosure status and privacy-safe cross-references"
+    - id: dq_version
+      applies_to: "Opinion and acceptance"
+      requirement: "Match the exact written version and as-of date to the corporate body and scope, and verify receipt and acceptance for the assigned purpose."
+      evidence: "Dated receipt and acceptance, scoped mandate, approving record and written version reference"
+    - id: dq_supplier
+      applies_to: "Physical use"
+      requirement: "Record actual sites, amounts, physical drivers, supplier coverage and material exclusions. Distinguish missing evidence from supported absence."
+      evidence: "Meter and usage records, supplier scope and reconciled resource ledger"
+    - id: dq_privacy
+      applies_to: "Foreground evidence package"
+      requirement: "Retain agreed identifiers and coverage metadata without sensitive underlying financial records. Keep financial terms, valuations and fee figures separate from the physical inventory."
+      evidence: "Approved evidence index, access and completeness records"
+validation_rules:
+  - rule_id: val_scope
+    applies_to: "Applicable product"
+    rule: "Require a commissioned written financial fairness opinion for a particular merger or acquisition, with the addressed constituency, issue, adviser and decision body identified. Separate arranging, financing, management consulting, appraisal and other mandates before claiming applicability."
+    source_ids:
+      - unsd-cpc3-71591
+      - city-office-proxy-2025
+  - rule_id: val_delivery
+    applies_to: "Reference event"
+    rule: "Require dated evidence of the recipient accepting the matched written version. Document as-of date and scope. A discussion, invoice, other opinion, closing or contingent fee alone does not establish acceptance."
+    source_ids:
+      - city-office-proxy-2025
+      - city-office-raymond-annex-2025
+      - city-office-close-2026
+  - rule_id: val_roles
+    applies_to: "Conflicts and supplier boundaries"
+    rule: "Verify who performed each material activity and reconcile financial and resource responsibilities between engagements. Record disclosed roles or interests without inferring independence based on a separate contract."
+    source_ids:
+      - city-office-proxy-2025
+      - city-office-raymond-annex-2025
+  - rule_id: val_inventory
+    applies_to: "Measurement and completeness"
+    rule: "Require nonnegative finite amounts, compatible units and positive output count before normalization. Reconcile duplicated physical exchanges and withhold completeness when material quantities, rates of use, supplier coverage or exchange identities are unresolved."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory of producing and delivering one accepted issue-specific written M&A financial fairness opinion"
+  downstream_use: "Model a matched purchased opinion through acceptance with compatible role, work period, location and supplier coverage"
+  allowed_use: "Compare environmental inventories for similarly bounded commissioned opinions with comparable evidence and boundaries"
+  excluded_use: "Investment recommendations, value or deal-term benchmarking, transaction approval, financial, tax or legal advice, asset or issuer footprints, and general consultancy claims"
+  required_metadata: "Reference qualifier set, mandate scope, version and dated acceptance, role and supplier coverage records, work period, locations, inventory units and record links"
+  required_quality_disclosure: "Conflict and role disclosure coverage, resource and supplier exclusions, physical basis of allocation, unresolved measurements and post-acceptance retention"
+  update_trigger: "Change to commissioned issue, scope, recipient, accepted version, provider role, separate supplied service or material physical evidence"
+data_sources:
+  - id: "unsd-cpc3-71591"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 391–392 and connected subclasses 71511, 71512 and 83112](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=391)"
+    used_for: "Places M&A financial advisers in the broader financial consultancy category and distinguishes arranging, financing and management consulting."
+  - id: "city-office-proxy-2025"
+    type: "literature"
+    reference: "[City Office REIT, definitive proxy, 8 September 2025, Board deliberations and Opinion of Raymond James, pp. 52–58](https://www.sec.gov/Archives/edgar/data/1593222/000119312525198418/d78875ddefm14a.htm)"
+    used_for: "Documents actual oral and written delivery, the board's use, payment of the delivery fee, separate JLL opinion, distinct contingent fees and disclosed relationships."
+  - id: "city-office-raymond-annex-2025"
+    type: "literature"
+    reference: "[City Office REIT definitive proxy, Annex C, Raymond James letter of 23 July 2025, PDF pp. 185–188](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001593222/b27041f2-9253-40ae-a7e9-fc72ac383625.pdf#page=185)"
+    used_for: "Verifies the exact written opinion, addressee, as-of scope and provider committee approval. The annex is part of the same definitive proxy."
+  - id: "city-office-close-2026"
+    type: "literature"
+    reference: "[City Office REIT Form 8-K, event 9 January 2026, Introductory Note, Items 1.02 and 2.01](https://www.sec.gov/Archives/edgar/data/1593222/000119312526009080/d52082d8k.htm)"
+    used_for: "Documents the separate later merger closing and the credit agreement discharge."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 3 and 4](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Supports the functional unit, boundary, inventory and allocation principles. Supplies no opinion-specific physical amounts."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0332dd3663479518c8be4599263f9a97aef87c413ac9b016a8c0097c100b687c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7269"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7269
+          line: 61
+          column: 1
+        end:
+          offset: 10476
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A corporate decision body commissions a bounded written financial fairness opinion and the adviser can obtain authorized information for that opinion. |\n| starting_condition_role | Identify the mandate, distinct adviser and recipient, and authorized information boundary. Treat already existing transaction and company records as evidence inputs and include their opinion-specific preparation and use. |\n| product_classification_scope | Issue-specific commissioned M&A financial fairness opinion through delivery and documented acceptance by the designated corporate decision body |\n| recursive_input_rule | Use one opinion identifier across suppliers and internal teams. Link each purchased opinion-specific component once. Reconcile supplier inventories against the adviser activity and exchanges already included in the component. |\n| upstream_dataset_requirement | Match actual equipment configuration, service scope, period, geography and measurement unit before linking a dataset. Identify shared infrastructure, facilities, power, network, replication and support already represented. |\n| disclosure | State actual mandate, period and sites, recipient, adviser and supplier roles, known overlaps, delivery version and evidence gaps. Identify post-acceptance retention obligations separately. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_intake` | mandate_intake | Include opinion-specific engagement setup, disclosure and conflict documentation, authorized data intake, necessary clarification and work planning. Exclude prior production of ordinary financial records and transaction materials. Include only incremental opinion-specific access, retrieval or preparation from common data services. | `unsd-cpc3-71591`, `city-office-proxy-2025`, `ec-pef-2021` |\n| `sb_analysis` | opinion_analysis | Include adviser-side review of inputs, work on the bounded question, documented internal quality checks and attributable corrections. Separate negotiations, entity-level management assistance, financing and distinct opinions. Use task records and matched supplier scope for shared inputs. | `city-office-proxy-2025`, `city-office-raymond-annex-2025`, `ec-pef-2021` |\n| `sb_delivery` | opinion_delivery | Include preparation and approval of the written opinion, attributable presentation, controlled transfer and correction through recipient acceptance of the final version. Exclude the corporate body's own deliberation and decision, public proxy preparation or distribution, signing and closing of the deal, and later operations. | `city-office-proxy-2025`, `city-office-raymond-annex-2025`, `city-office-close-2026` |\n| `sb_financial_context` | all phases | Keep the delivery fee, any separately contingent compensation, investment positions, lending, merger consideration and financing settlements outside physical exchange sums. Fee descriptions and direct resource records can establish scope and completion evidence. Require physical activity data for inventory and allocation. | `city-office-proxy-2025`, `city-office-close-2026`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 261
+              line: 9
+              column: 1
+            end:
+              offset: 315
+              line: 9
+              column: 55
+          text: "# Commissioned written M&A financial fairness opinions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7269
+              line: 61
+              column: 1
+            end:
+              offset: 7290
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19137"
+      family: "allocation"
+      span:
+        start:
+          offset: 19137
+          line: 252
+          column: 1
+        end:
+          offset: 20461
+          line: 260
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_mandate` | Dedicated work | Attribute the work specific to the written opinion, including attributable rework and the oral presentation, directly to the same mandate. Subdivide different written opinions, arranging, appraisal and financing by documented activity first. | `city-office-proxy-2025`, `city-office-raymond-annex-2025`, `ec-pef-2021` |\n| `alloc_shared` | Shared computing, workspace, facilities and travel | Use an evidenced physical driver matched to the measured resource. Examples include metered device energy, active device hours for an asset share, occupied area-time for a serviced room, or shared trip portions supported by travel records. Reconcile all shares to the source quantity. Fees, asset values, hours of professional effort without a physical relationship and contingent compensation do not provide physical allocation drivers. | `city-office-proxy-2025`, `ec-pef-2021` |\n| `alloc_supplier_overlap` | Joint digital use and shared site services | Assign resources supplied within the verified service boundary once. Reconcile overlap between data-room, hosting and direct site measurements, and retain a gap when separate coverage cannot be established. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 261
+              line: 9
+              column: 1
+            end:
+              offset: 315
+              line: 9
+              column: 55
+          text: "# Commissioned written M&A financial fairness opinions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19137
+              line: 252
+              column: 1
+            end:
+              offset: 19177
+              line: 252
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27968"
+      family: "validation"
+      span:
+        start:
+          offset: 27968
+          line: 293
+          column: 1
+        end:
+          offset: 29440
+          line: 302
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | Applicable product | Require a commissioned written financial fairness opinion for a particular merger or acquisition, with the addressed constituency, issue, adviser and decision body identified. Separate arranging, financing, management consulting, appraisal and other mandates before claiming applicability. | `unsd-cpc3-71591`, `city-office-proxy-2025` |\n| `val_delivery` | Reference event | Require dated evidence of the recipient accepting the matched written version. Document as-of date and scope. A discussion, invoice, other opinion, closing or contingent fee alone does not establish acceptance. | `city-office-proxy-2025`, `city-office-raymond-annex-2025`, `city-office-close-2026` |\n| `val_roles` | Conflicts and supplier boundaries | Verify who performed each material activity and reconcile financial and resource responsibilities between engagements. Record disclosed roles or interests without inferring independence based on a separate contract. | `city-office-proxy-2025`, `city-office-raymond-annex-2025` |\n| `val_inventory` | Measurement and completeness | Require nonnegative finite amounts, compatible units and positive output count before normalization. Reconcile duplicated physical exchanges and withhold completeness when material quantities, rates of use, supplier coverage or exchange identities are unresolved. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 261
+              line: 9
+              column: 1
+            end:
+              offset: 315
+              line: 9
+              column: 55
+          text: "# Commissioned written M&A financial fairness opinions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27968
+              line: 293
+              column: 1
+            end:
+              offset: 27990
+              line: 293
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 8755
+          line: 76
+          column: 1
+        end:
+          offset: 9183
+          line: 76
+          column: 429
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_analysis"
+      identity_kind: "explicit"
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 9184
+          line: 77
+          column: 1
+        end:
+          offset: 9587
+          line: 77
+          column: 404
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 9588
+          line: 78
+          column: 1
+        end:
+          offset: 10040
+          line: 78
+          column: 453
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_financial_context"
+      identity_kind: "explicit"
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 10041
+          line: 79
+          column: 1
+        end:
+          offset: 10474
+          line: 79
+          column: 434
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_mandate"
+      identity_kind: "explicit"
+      unit_id: "normative_19137"
+      source_span:
+        start:
+          offset: 19250
+          line: 256
+          column: 1
+        end:
+          offset: 19606
+          line: 256
+          column: 357
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_19137"
+      source_span:
+        start:
+          offset: 19607
+          line: 257
+          column: 1
+        end:
+          offset: 20160
+          line: 257
+          column: 554
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_supplier_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_19137"
+      source_span:
+        start:
+          offset: 20161
+          line: 258
+          column: 1
+        end:
+          offset: 20459
+          line: 258
+          column: 299
+    - pointer: "/validation_rules/0"
+      rule_id: "val_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_27968"
+      source_span:
+        start:
+          offset: 28063
+          line: 297
+          column: 1
+        end:
+          offset: 28437
+          line: 297
+          column: 375
+    - pointer: "/validation_rules/1"
+      rule_id: "val_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_27968"
+      source_span:
+        start:
+          offset: 28438
+          line: 298
+          column: 1
+        end:
+          offset: 28774
+          line: 298
+          column: 337
+    - pointer: "/validation_rules/2"
+      rule_id: "val_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_27968"
+      source_span:
+        start:
+          offset: 28775
+          line: 299
+          column: 1
+        end:
+          offset: 29105
+          line: 299
+          column: 331
+    - pointer: "/validation_rules/3"
+      rule_id: "val_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_27968"
+      source_span:
+        start:
+          offset: 29106
+          line: 300
+          column: 1
+        end:
+          offset: 29438
+          line: 300
+          column: 333
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 7269
+          line: 61
+          column: 1
+        end:
+          offset: 7290
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 7318
+          line: 65
+          column: 1
+        end:
+          offset: 8682
+          line: 72
+          column: 207
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19137"
+      source_span:
+        start:
+          offset: 19137
+          line: 252
+          column: 1
+        end:
+          offset: 19177
+          line: 252
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27968"
+      source_span:
+        start:
+          offset: 27968
+          line: 293
+          column: 1
+        end:
+          offset: 27990
+          line: 293
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0332dd3663479518c8be4599263f9a97aef87c413ac9b016a8c0097c100b687c"
+  generated_content_sha256: "sha256:703f25862c132ab7dc6ba45b8677793cce0620cb8989f10fc9d73c727f4d4d03"

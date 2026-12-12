@@ -1,10 +1,723 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85939"
-  title: "Document preparation and other specialized office support services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.document-preparation-and-other-specialized-office-support-services"
+  classification_refs: "CPC 3.0 85939, narrower"
+  covered_products: "Paid commercial availability of one assigned U.S. physical private mailbox for the documented term, including ordinary onsite receipt only where included and actually performed"
+  excluded_products: "Public postal boxes, carrier collection and transport, mail forwarding, outbound packing and shipping, standalone parcel or mailroom processing, virtual address or portal sold separately, real estate rental, document preparation, copying and stationery or office-supply retail"
+  representative_product: "One fulfilled calendar-month equivalent of an assigned private mailbox in a comparable box size and contracted receipt scope"
+  production_route: "Reconcile paid terms and physical assignment → supply availability → perform included onsite receipt when it occurs → reconcile delivered time, handling and scope"
+  market_state: "Commercial third-party rental delivered to a documented recipient, with active availability and charges reconciled to the same assignment"
+functional_unit:
+  what: "Supply availability of one assigned physical private mailbox to a documented recipient, including the agreed ordinary onsite receipt performed during the term"
+  how_much: "One calendar-month equivalent of qualifying delivered assignment time for one box and declared service class"
+  how_well: "Reconcile the paid agreement and provider's actual assignment and status to recipient confirmation or equivalent recipient evidence of availability. Verify any included handling from actual service records. Document scope, ordinary time commitments, interruptions and changes."
+  how_long_or_cycle: "One local calendar month for a full active assignment. Normalize qualifying parts of that month by its actual number of calendar days and split longer terms at calendar-month boundaries."
+  reference_flow_link: "mailbox_month"
+system_boundary:
+  rules:
+    - rule_id: include_rental_availability
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable assignment, availability, end-of-term reconciliation, cabinet and attributable site space, maintenance, resource and records work, and matched lifecycle inputs and treatment. Attribute setup and closeout to the documented supplied term and account for comparable unfulfilled assignments and vacancy in the applicable resource pool."
+      source_ids:
+        - unsd-cpc3-mailbox-rental
+        - postal-connections-fy2005
+        - usdoj-paid-private-mailbox-2019
+        - ghgp-product-standard
+    - rule_id: bound_onsite_receipt
+      applies_to: "foreground_system_boundary"
+      rule: "Include ordinary onsite receipt only when it is part of the agreement and performed. Keep included intake, placement and any integral short holding attributable to that service. Separate carrier transport, separately purchased services, customer travel and use or disposal of customer mail. Track actual purchased in-scope support once, with the operator and subcontractor component boundaries."
+      source_ids:
+        - postal-connections-fy2005
+        - fl-second-district-mailbox-2024
+        - ghgp-product-standard
+    - rule_id: verify_delivered_term
+      applies_to: "foreground_system_boundary"
+      rule: "Match the provider's actual assignment history to recipient evidence over the agreed term and the same commercial account. Count documented periods of active availability, including periods with no received mail when records substantiate availability. Exclude unassigned, out-of-service, cancelled or otherwise undelivered intervals from output and keep any associated resources visible. A booking, invoice, fee or renewal entry alone establishes no service output."
+      source_ids:
+        - postal-connections-fy2005
+        - usdoj-paid-private-mailbox-2019
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Executed paid agreement and verified physical assignment defining availability and any included onsite receipt"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Recurring commercial rental of a physical private mailbox operated in the U.S., limited to one evidenced assigned box for a defined term and any ordinary onsite receipt included and performed"
+  recursive_input_rule: "When the contracted operator buys in-scope onsite handling from a subcontractor, reconcile the same assignment, interval and work activities to the supplier's coverage. Retain the foreground service output once. Use either the matched integrated supplier inventory or its documented components and add only uncovered inputs."
+  upstream_dataset_requirement: "Match the actual electricity supply, fixture manufacture and maintenance, material inputs and waste treatment to the applicable supply region, technology, period and treatment scope. Match or model materially used site space and infrastructure with documented provision and lifetime where applicable."
+  disclosure: "Declare service class, study term, recipient reconciliation, included receipt activity, unused reserved time, capacity and vacancy, physical space and allocation, excluded service lines, asset and treatment evidence, and supplier overlap."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered physical private mailbox rental for one calendar-month equivalent"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "commercial operator and pseudonymous site and recipient-assignment keys"
+    - "box size class"
+    - "service and included receipt scope"
+    - "local calendar basis and actual term"
+    - "delivered active days and interruptions"
+    - "commercial reconciliation"
+    - "actual receipt workload"
+    - capacity
+    - "resource and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_mailbox_month
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count a complete qualifying calendar month as 1 Item(s) from cp_assignment. For partial periods apply normalize_assignment_time within each local calendar month. Maintain occupancy, resources and uptake on matching boundaries."
+  - id: measure_capacity_and_uptake
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Time and event count"
+      uuid: ""
+    required_unit: "day and Item(s)"
+    rule: "Retain installed, rentable and actively assigned box-days separately. Record receipt events and work time independently of box-days. Neither the number of items received nor the number of installed boxes measures delivered assignment time."
+process_map:
+  - id: private_mailbox_rental
+    name: "Supply and reconcile contracted physical mailbox availability"
+    inclusion: "required"
+    inclusion_condition: "Eligible and evidenced active assignment, with actual included handling identified separately"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: private_mailbox_rental
+    label: "Supply and reconcile contracted physical mailbox availability"
+    inputs:
+      product:
+        - row_id: site_electricity
+          role: "Purchased grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Reconcile dedicated readings, the cabinet zone and records or handling loads against the shared site meter. Deduct nested readings and supplier-covered loads before allocating the remainder."
+          amount:
+            expression: "Attributed grid kWh per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: cabinet_production
+          role: "Reusable mailbox cabinet production share"
+          name: "Reusable private mailbox cabinet"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Model the cabinet actually used and reconcile its manufacture, installation and maintenance coverage. Allocate its production over the documented lifetime service provision and then within comparable delivered pools. Retain separately purchased spare parts and ancillary fixtures if material."
+          amount:
+            expression: "Attributed cabinet production fraction per reference flow from cp_fixtures."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fixtures
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_paper
+          role: "Office paper for attributable records"
+          name: "Office printer paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual separately identifiable paper consumed in in-scope administration or included handling. Paper received in the customer's mail remains outside this exchange."
+          amount:
+            expression: "Attributed paper kg per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: mailbox_month
+          role: "Delivered physical mailbox month"
+          name: "Delivered physical private mailbox rental for one calendar-month equivalent"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use reconciled delivered assignment time for the declared service class. A recorded receipt event substantiates uptake, and a paid invoice substantiates commercial scope. Use matched provider and recipient records for the actual delivered interval."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assignment
+              source_ids:
+                - unsd-cpc3-mailbox-rental
+                - postal-connections-fy2005
+                - usdoj-paid-private-mailbox-2019
+            ranges: []
+      waste:
+        - row_id: retired_steel_cabinet
+          role: "Retired intact steel mailbox cabinet"
+          name: "Discarded intact steel mailbox cabinet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this card where the retired fixture is a steel cabinet and leaves intact for waste treatment. Trace reuse or relocation through the asset register. Use distinct flows for different materials or streams released after onsite dismantling."
+          amount:
+            expression: "Attributed measured or documented cabinet waste kg per reference flow from cp_fixtures."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fixtures
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: discarded_office_paper
+          role: "Separately collected office paper waste"
+          name: "Separately collected waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this card for separately collected office paper generated by in-scope work and transferred for treatment. Reconcile the treatment and any earlier inventory boundary. Document other actual waste streams separately."
+          amount:
+            expression: "Attributed waste office paper kg per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_shared_service_pools
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign direct work and purchases to the evidenced assignment or service line first. Subdivide the mixed site by service and resource pool. Attribute residual space-driven loads by measured cabinet-zone floor area-time and relevant measured building load where available. Attribute shared handling and records work by logged minutes or a measured workload calibrated to resource use. Keep other service lines and integral suppliers identifiable and reconcile allocated plus residual quantities to each pool total."
+    source_ids:
+      - postal-connections-fy2005
+      - ghgp-product-standard
+  - rule_id: attribute_availability_resources
+    applies_to: "foreground_burden_allocation"
+    rule: "Attribute fixed availability resources, including the cabinet-zone share and service-ready vacancy supporting the comparable rental class, to delivered occupied box-time in that pool. Include material standby for installed capacity that supports the service and identify permanently unavailable or other-use capacity separately. Use physical capacity weights where actual compartments differ materially and document the driver and pooling. Directly attribute variable receipt resources to actual work. Reconcile all shares, disclose unallocated amounts and test the sensitivity to occupancy, cabinet size and significant allocation choices."
+    source_ids:
+      - postal-connections-fy2005
+      - ghgp-product-standard
+  - rule_id: trace_assets_and_suppliers_once
+    applies_to: "foreground_burden_allocation"
+    rule: "Follow fixture production, operation, repair and end-of-life across periods and sites. Track remaining lifetime shares after reuse or relocation. Include ordered integral work across suppliers once by matching activity and coverage. Charges and mail counts do not allocate standing capacity. An included receipt event is part of the combined service, while a separately supplied service is classified and inventoried separately."
+    source_ids:
+      - postal-connections-fy2005
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_assignment
+      process_id: "private_mailbox_rental"
+      flow_role: "mailbox_month"
+      record_type: "Agreement, assignment and recipient reconciliation"
+      raw_fields: "pseudonymous site, assignment and recipient keys, physical box class, agreed availability and handling, actual onset and end, interruptions and transfers, recipient confirmation, charges, settled payments and adjustments"
+      collection_method: "Reconcile execution, provider status and recipient evidence, with matching commercial evidence. Resolve overlaps and exclude undelivered time before counting."
+      unit: "Item(s)"
+      frequency: "each assignment change and calendar month"
+      temporal_coverage: "agreed term and delivered parts, reconciled across study boundaries"
+      site_scope: "included operator sites and recipient interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched agreement, actual assignment history, recipient evidence and commercial ledger"
+    - protocol_id: cp_site_work
+      process_id: "private_mailbox_rental"
+      flow_role: "resource drivers"
+      record_type: "Site, capacity and work logs"
+      raw_fields: "installed, rentable, active and vacant days by class, measured cabinet-zone and shared floor area, operating intervals, assignment and records task minutes, actual receipt events and included handling minutes, supplier resources and matched pool totals"
+      collection_method: "Reconcile capacity against assignment history. Tag the work by service and allocate only within the same measured pool, unit and interval. Match included subcontract resources and coverage to the operator inventory."
+      unit: "m2 day, day, min and Item(s)"
+      frequency: "each state change, work log and resource interval"
+      temporal_coverage: "actual operating, vacancy and work periods"
+      site_scope: "operator space, relevant shared areas and included supplier interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "floor-area measurement, fixture and assignment registers, work sampling or logs and supplier scope"
+    - protocol_id: cp_electricity
+      process_id: "private_mailbox_rental"
+      flow_role: "site_electricity"
+      record_type: "Meter and electricity supply records"
+      raw_fields: "supply region and voltage, meter hierarchy, dedicated and residual kWh, dates, shared driver and corresponding total"
+      collection_method: "Match readings and invoices to the same interval. Remove overlap and align the residual with measured cabinet-zone, workload or facility drivers."
+      unit: "kWh"
+      frequency: "each meter interval"
+      temporal_coverage: "included electricity periods and reconciled overlaps"
+      site_scope: "operator and any included site supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated readings, supply evidence and reconciled meter balance"
+    - protocol_id: cp_fixtures
+      process_id: "private_mailbox_rental"
+      flow_role: "cabinet_production, retired_steel_cabinet"
+      record_type: "Fixture, supplier, maintenance and treatment records"
+      raw_fields: "asset type, material and measured mass, installation and service dates, capacity, intended and evidenced total life, period utilization, repairs, relocations, disposal mass and receiving route"
+      collection_method: "Match the installed asset to production and support inventories. Trace successive use and allocate evidenced shares across life. Match any retired asset to the actual treatment transfer or disclose unavailable end-of-life evidence."
+      unit: "Item(s) and kg"
+      frequency: "per asset event and period"
+      temporal_coverage: "manufacturing through actual use, reuse and documented treatment"
+      site_scope: "cabinet sites and matched supply and treatment geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset register, material or purchase evidence, use history and treatment receipt where applicable"
+    - protocol_id: cp_materials
+      process_id: "private_mailbox_rental"
+      flow_role: "office_paper, discarded_office_paper"
+      record_type: "Material purchase, issue, use and waste records"
+      raw_fields: "actual paper grade, amount and measurement units, stock movement, activity tags, selective waste mass and treatment route"
+      collection_method: "Use issue records or stock balance with applicable measured mass. Match separately collected waste to treatment and remove double counting with supplier coverage."
+      unit: "kg"
+      frequency: "each issue, stock period and transfer"
+      temporal_coverage: "actual material use and waste event, reconciled to the same study scope"
+      site_scope: "operator sites and applicable treatment locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "purchase and local use records, weighing evidence and treatment records"
+  calculation_rules:
+    - id: normalize_assignment_time
+      applies_to: "mailbox_month"
+      rule: "Sum the qualifying active box-days for each unique assignment segment divided by the actual calendar days in that local calendar month. Use the same documented boundary convention for all days and disallow overlapping claims. Reconcile transfers and interruptions. Count ordinary closures under the agreed availability terms; exclude periods when agreed availability was undelivered. A whole qualifying month is one."
+      inputs:
+        - cp_assignment
+        - cp_site_work
+      output: "delivered calendar-month equivalents, Item(s)"
+      source_ids:
+        - postal-connections-fy2005
+        - ghgp-product-standard
+    - id: attribute_capacity_and_use
+      applies_to: "site_electricity, cabinet_production, retired_steel_cabinet"
+      rule: "Match cumulative fixture production and treatment quantities to the supported lifetime and space pool. Determine the share for the study period from the documented availability basis over that life, with reuse and relocation reconciled. Split shared site resources with matched physical drivers. Allocate the fixed rental pool including its vacancy by occupied box-days or capacity-weighted occupied box-days within the pool. Allocate variable handling and records overhead by measured driver shares. Match quantities, components and interval before summing attributable exchanges."
+      inputs:
+        - cp_site_work
+        - cp_electricity
+        - cp_fixtures
+      output: "attributed kWh, cabinet production fractions and cabinet waste kg by service class and study pool"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_resources
+      applies_to: "all inventory rows"
+      rule: "For each included exchange divide the directly measured and allocated quantity in the reconciled pool by the positive delivered calendar-month equivalents for that same class, boundary and period. Retain attributable unfulfilled and vacancy resources in the matched service pool. In a fully inactive period with no positive denominator, report resources separately and carry them to a longer documented comparable pool only with explicit reconciliation."
+      inputs:
+        - cp_assignment
+        - cp_site_work
+        - cp_electricity
+        - cp_fixtures
+        - cp_materials
+      output: "exchange quantity per reference flow in its own numerator unit"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_assignment
+      applies_to: "mailbox_month"
+      requirement: "Verify an actual assigned physical box, the same recipient, contract scope and paid term, and supplied active time. Distinguish commercial reservation, physical availability and mail uptake. Use agreed service conditions and interruption evidence. Preserve only pseudonymous references and totals in analytic records."
+      evidence: "cp_assignment and cp_site_work, matching recipient evidence"
+    - id: quality_resource_coverage
+      applies_to: "all inventory rows"
+      requirement: "Match actual meters, operating intervals, space, work, fixtures, materials and waste to the same rental boundary. Disclose variable handling and vacancy, reconcile mixed services and suppliers, and report resource coverage and material gaps. Use no historical fee, uptake record, capacity count or brochure to infer physical quantities or ranges."
+      evidence: "cp_site_work, cp_electricity, cp_fixtures, cp_materials, supplier coverage and allocation balances"
+    - id: quality_lifetime
+      applies_to: "cabinet_production, retired_steel_cabinet"
+      requirement: "Distinguish verified fixture facts from scenario assumptions, disclose any unverified useful life or treatment and test material sensitivities. Carry asset and route evidence across transfers and verify cumulative allocated shares."
+      evidence: "cp_fixtures, asset and treatment evidence"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm independent commercial provision, paid recurring physical assignment and matched recipient evidence. Confirm the exact included handling and its occurrence. Exclude public postal boxes, downstream transport and forwarding, and separately sold products or services. Treat mixed bundles with unresolvable scope as inapplicable."
+    source_ids:
+      - unsd-cpc3-mailbox-rental
+      - postal-connections-fy2005
+      - fl-second-district-mailbox-2024
+      - usdoj-paid-private-mailbox-2019
+  - rule_id: validate_reference
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify that mailbox_month is 1 Item(s) on the specified calendar basis. Recompute each qualifying segment, detect overlapping assignments, and check that active time does not exceed rentable capacity or the contracted service term. Check that no receipt, access, invoice or renewal event was counted as a separate output."
+    source_ids:
+      - postal-connections-fy2005
+      - ghgp-product-standard
+  - rule_id: validate_allocation_and_coverage
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require positive matched denominators, actual workload and space drivers, aligned numerator units and evidence of all material exchanges. Reconcile rental vacancy and remaining shared amounts, fixture lifecycle shares and supplier or meter overlaps. Disclose unavailable amounts and unsupported flow identities explicitly. Claim completeness only after resolving material gaps."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Purchased recurring commercial private mailbox rental per delivered calendar-month equivalent"
+  downstream_use: "Service input for a matching U.S. commercial mailbox operator, box size class, geography, period and included onsite handling scope"
+  allowed_use: "Actual fulfilled commercial physical assignment with evidenced active time, comparable capacity and attributable physical inventory"
+  excluded_use: "Generic CPC 85939 averages, public postal services, standby capacity offered for sale, virtual-only address service, separately bought forwarding or delivery, or price-based inventories"
+  required_metadata: "Pseudonymous operator-site and recipient-assignment references, service class, local calendar convention, paid term and fulfillment evidence, included receipt work, installed and rentable capacity, occupancy, meters and asset, material, waste and supplier coverage"
+  required_quality_disclosure: "Partial months, interruptions and unresolved assignments, occupancy and uptake, fixed and variable allocation drivers, vacancy, life and treatment evidence, supplier overlap, coverage gaps and sensitivity"
+  update_trigger: "Physical service class, rental or receipt scope, geography, calendar basis, capacity and occupancy, electricity supply, fixture or treatment route and any material change in site or supplier boundaries"
+data_sources:
+  - id: "unsd-cpc3-mailbox-rental"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, subclass 85939, printed pp. 458–459, and subclass 68019, printed p. 378. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=459"
+    used_for: "Explicit inclusion of mailbox rental and the distinction from public postal services."
+  - id: "postal-connections-fy2005"
+    type: "literature"
+    reference: "Global Business Services Inc., Form 10-KSB for fiscal year ended June 30, 2005, Part I, Items 1 and 2, Postal Connections Stores and Products and Services Provided. https://www.sec.gov/Archives/edgar/data/1082431/000101968707000178/globalbusiness_10ksb-063005.htm"
+    used_for: "First-party description of physical recurring mailbox agreements and private receiving at commercial operators, distinct from separately described forwarding, shipping, and retail support. Establishes a historical operator offering without linked recipient or inventory figures."
+  - id: "fl-second-district-mailbox-2024"
+    type: "literature"
+    reference: "Florida Second District Court of Appeal, opinion 2D2023-1742, September 18, 2024, p. 5, discussion of the 2010 reported precedent. https://flcourts-media.flcourts.gov/content/download/2440795/opinion/Opinion_2023-1742.pdf#page=5"
+    used_for: "Historical physical mailbox actually maintained by a business recipient and onsite acceptance and placement by the independent operator. No verified rental term, ordinary handling entitlement or resource data for that engagement."
+  - id: "usdoj-paid-private-mailbox-2019"
+    type: "literature"
+    reference: "U.S. Department of Justice, historical public record, Attachment B, paras. 19–21, PDF p. 17. https://www.justice.gov/usao-nj/press-release/file/1175346/dl#page=17"
+    used_for: "Reports reviewed signed physical mailbox rental agreements and the operator's confirmation of a paid opening in one instance. Corroborates the historical paid provider–recipient relationship. Supplies no full study period, rates or physical inventory."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/product-standard"
+    used_for: "Function and boundary, physical activity records, subdivision and allocation, and evidence disclosure. No resource defaults."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:57026f41b0cd3270a84c2678c7e301cce86df937f51abb33f35ee260845bce80"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6415"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6415
+          line: 56
+          column: 1
+        end:
+          offset: 9513
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Executed paid agreement and verified physical assignment defining availability and any included onsite receipt |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Recurring commercial rental of a physical private mailbox operated in the U.S., limited to one evidenced assigned box for a defined term and any ordinary onsite receipt included and performed |\n| recursive_input_rule | When the contracted operator buys in-scope onsite handling from a subcontractor, reconcile the same assignment, interval and work activities to the supplier's coverage. Retain the foreground service output once. Use either the matched integrated supplier inventory or its documented components and add only uncovered inputs. |\n| upstream_dataset_requirement | Match the actual electricity supply, fixture manufacture and maintenance, material inputs and waste treatment to the applicable supply region, technology, period and treatment scope. Match or model materially used site space and infrastructure with documented provision and lifetime where applicable. |\n| disclosure | Declare service class, study term, recipient reconciliation, included receipt activity, unused reserved time, capacity and vacancy, physical space and allocation, excluded service lines, asset and treatment evidence, and supplier overlap. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `include_rental_availability` | Include attributable assignment, availability, end-of-term reconciliation, cabinet and attributable site space, maintenance, resource and records work, and matched lifecycle inputs and treatment. Attribute setup and closeout to the documented supplied term and account for comparable unfulfilled assignments and vacancy in the applicable resource pool. | `unsd-cpc3-mailbox-rental` `postal-connections-fy2005` `usdoj-paid-private-mailbox-2019` `ghgp-product-standard` |\n| `bound_onsite_receipt` | Include ordinary onsite receipt only when it is part of the agreement and performed. Keep included intake, placement and any integral short holding attributable to that service. Separate carrier transport, separately purchased services, customer travel and use or disposal of customer mail. Track actual purchased in-scope support once, with the operator and subcontractor component boundaries. | `postal-connections-fy2005` `fl-second-district-mailbox-2024` `ghgp-product-standard` |\n| `verify_delivered_term` | Match the provider's actual assignment history to recipient evidence over the agreed term and the same commercial account. Count documented periods of active availability, including periods with no received mail when records substantiate availability. Exclude unassigned, out-of-service, cancelled or otherwise undelivered intervals from output and keep any associated resources visible. A booking, invoice, fee or renewal entry alone establishes no service output. | `postal-connections-fy2005` `usdoj-paid-private-mailbox-2019` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 196
+              line: 8
+              column: 1
+            end:
+              offset: 255
+              line: 8
+              column: 60
+          text: "# Recurring commercial rental of a physical private mailbox"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6415
+              line: 56
+              column: 1
+            end:
+              offset: 6436
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15475"
+      family: "allocation"
+      span:
+        start:
+          offset: 15475
+          line: 187
+          column: 1
+        end:
+          offset: 17434
+          line: 195
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `separate_shared_service_pools` | Assign direct work and purchases to the evidenced assignment or service line first. Subdivide the mixed site by service and resource pool. Attribute residual space-driven loads by measured cabinet-zone floor area-time and relevant measured building load where available. Attribute shared handling and records work by logged minutes or a measured workload calibrated to resource use. Keep other service lines and integral suppliers identifiable and reconcile allocated plus residual quantities to each pool total. | `postal-connections-fy2005` `ghgp-product-standard` |\n| `attribute_availability_resources` | Attribute fixed availability resources, including the cabinet-zone share and service-ready vacancy supporting the comparable rental class, to delivered occupied box-time in that pool. Include material standby for installed capacity that supports the service and identify permanently unavailable or other-use capacity separately. Use physical capacity weights where actual compartments differ materially and document the driver and pooling. Directly attribute variable receipt resources to actual work. Reconcile all shares, disclose unallocated amounts and test the sensitivity to occupancy, cabinet size and significant allocation choices. | `postal-connections-fy2005` `ghgp-product-standard` |\n| `trace_assets_and_suppliers_once` | Follow fixture production, operation, repair and end-of-life across periods and sites. Track remaining lifetime shares after reuse or relocation. Include ordered integral work across suppliers once by matching activity and coverage. Charges and mail counts do not allocate standing capacity. An included receipt event is part of the combined service, while a separately supplied service is classified and inventoried separately. | `postal-connections-fy2005` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 196
+              line: 8
+              column: 1
+            end:
+              offset: 255
+              line: 8
+              column: 60
+          text: "# Recurring commercial rental of a physical private mailbox"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15475
+              line: 187
+              column: 1
+            end:
+              offset: 15515
+              line: 187
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25213"
+      family: "validation"
+      span:
+        start:
+          offset: 25213
+          line: 223
+          column: 1
+        end:
+          offset: 26620
+          line: 231
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_scope` | Confirm independent commercial provision, paid recurring physical assignment and matched recipient evidence. Confirm the exact included handling and its occurrence. Exclude public postal boxes, downstream transport and forwarding, and separately sold products or services. Treat mixed bundles with unresolvable scope as inapplicable. | `unsd-cpc3-mailbox-rental` `postal-connections-fy2005` `fl-second-district-mailbox-2024` `usdoj-paid-private-mailbox-2019` |\n| `validate_reference` | Verify that mailbox_month is 1 Item(s) on the specified calendar basis. Recompute each qualifying segment, detect overlapping assignments, and check that active time does not exceed rentable capacity or the contracted service term. Check that no receipt, access, invoice or renewal event was counted as a separate output. | `postal-connections-fy2005` `ghgp-product-standard` |\n| `validate_allocation_and_coverage` | Require positive matched denominators, actual workload and space drivers, aligned numerator units and evidence of all material exchanges. Reconcile rental vacancy and remaining shared amounts, fixture lifecycle shares and supplier or meter overlaps. Disclose unavailable amounts and unsupported flow identities explicitly. Claim completeness only after resolving material gaps. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 196
+              line: 8
+              column: 1
+            end:
+              offset: 255
+              line: 8
+              column: 60
+          text: "# Recurring commercial rental of a physical private mailbox"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25213
+              line: 223
+              column: 1
+            end:
+              offset: 25235
+              line: 223
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_rental_availability"
+      identity_kind: "explicit"
+      unit_id: "normative_6415"
+      source_span:
+        start:
+          offset: 7912
+          line: 71
+          column: 1
+        end:
+          offset: 8415
+          line: 71
+          column: 504
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_onsite_receipt"
+      identity_kind: "explicit"
+      unit_id: "normative_6415"
+      source_span:
+        start:
+          offset: 8416
+          line: 72
+          column: 1
+        end:
+          offset: 8927
+          line: 72
+          column: 512
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "verify_delivered_term"
+      identity_kind: "explicit"
+      unit_id: "normative_6415"
+      source_span:
+        start:
+          offset: 8928
+          line: 73
+          column: 1
+        end:
+          offset: 9511
+          line: 73
+          column: 584
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_shared_service_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_15475"
+      source_span:
+        start:
+          offset: 15569
+          line: 191
+          column: 1
+        end:
+          offset: 16173
+          line: 191
+          column: 605
+    - pointer: "/allocation_rules/1"
+      rule_id: "attribute_availability_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_15475"
+      source_span:
+        start:
+          offset: 16174
+          line: 192
+          column: 1
+        end:
+          offset: 16909
+          line: 192
+          column: 736
+    - pointer: "/allocation_rules/2"
+      rule_id: "trace_assets_and_suppliers_once"
+      identity_kind: "explicit"
+      unit_id: "normative_15475"
+      source_span:
+        start:
+          offset: 16910
+          line: 193
+          column: 1
+        end:
+          offset: 17432
+          line: 193
+          column: 523
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_25213"
+      source_span:
+        start:
+          offset: 25289
+          line: 227
+          column: 1
+        end:
+          offset: 25770
+          line: 227
+          column: 482
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_25213"
+      source_span:
+        start:
+          offset: 25771
+          line: 228
+          column: 1
+        end:
+          offset: 26173
+          line: 228
+          column: 403
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_allocation_and_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_25213"
+      source_span:
+        start:
+          offset: 26174
+          line: 229
+          column: 1
+        end:
+          offset: 26618
+          line: 229
+          column: 445
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6415"
+      source_span:
+        start:
+          offset: 6415
+          line: 56
+          column: 1
+        end:
+          offset: 6436
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6415"
+      source_span:
+        start:
+          offset: 6464
+          line: 60
+          column: 1
+        end:
+          offset: 7858
+          line: 67
+          column: 256
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15475"
+      source_span:
+        start:
+          offset: 15475
+          line: 187
+          column: 1
+        end:
+          offset: 15515
+          line: 187
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25213"
+      source_span:
+        start:
+          offset: 25213
+          line: 223
+          column: 1
+        end:
+          offset: 25235
+          line: 223
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:57026f41b0cd3270a84c2678c7e301cce86df937f51abb33f35ee260845bce80"
+  generated_content_sha256: "sha256:b7cdd215e72ba3b47119222f6c08a7a434830b11e772ae212ca1e8abe9ede1f8"

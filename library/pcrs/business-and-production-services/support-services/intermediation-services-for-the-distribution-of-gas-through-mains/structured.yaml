@@ -1,10 +1,892 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85683"
-  title: "Intermediation services for the distribution of gas through mains"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-gas-through-mains"
+  classification_refs: "CPC 3.0 85683 (narrower scope)"
+  covered_products: "Authorized brokerage of one effective contract, renewal or prospective variation for directly distribution-connected commercial mains natural gas at one existing metering point"
+  excluded_products: "Wholesale gas and capacity exchange, volume purchases or hedges under an existing contract, inseparable portfolio services, direct sales, gas production and delivery, installation or physical operation of distribution or metering assets, gas use, other utilities and standalone advisory or billing disputes"
+  representative_product: "Completed brokerage of a commercial mains natural gas contract for one metering point"
+  production_route: "Case-specific client mandate and site check → supplier terms and authorized acceptance → verification of contractual start or effective change, fee evidence and handover"
+  market_state: "Accepted arrangement in effect at the identified gas metering point, with traceable agency authority and applicable remuneration basis"
+functional_unit:
+  what: "Deliver the authorized brokerage needed to secure and verify an effective mains natural gas contract, separately authorized renewal or prospective variation for one existing commercial metering point."
+  how_much: "One completed brokerage case for one identified commercial gas metering point."
+  how_well: "Match the client mandate, roles, site and gas point ID, accepted terms, actual effective start, handover and applicable remuneration basis. Keep records of the fee, payer and any known fee adjustment if attributable, and mark any undisclosed monetary detail as missing."
+  how_long_or_cycle: "Follow each case from documented intake through actual effective start and its handover or associated exception resolution by a justified observation cutoff. Include attributable preparations and unsuccessful work from the matched cohort. The gas supply term is a qualifier."
+  reference_flow_link: "completed_mains_gas_brokerage"
+system_boundary:
+  rules:
+    - rule_id: b_placement
+      applies_to: "Agency activity"
+      rule: "Include verification of authorization and the gas point, tariff and term comparison or incumbent negotiation, routing acceptance to the seller, and verification of effective start and handover. Include attributable exception handling needed to achieve that effective start."
+      source_ids:
+        - utilityfair-lakeside-contract
+        - kingston-al-forno-case
+        - ukgas-broker-terms
+    - rule_id: b_physical_boundary
+      applies_to: "Underlying mains gas supply"
+      rule: "Use gas point evidence and effective terms or registration to confirm completion. Keep extraction, processing, fuel sales, pipes and network losses, physical metering, and customer-side gas use outside the brokerage boundary. Exclude separately identifiable portfolio, electricity, standalone advisory and retrospective dispute work."
+      source_ids:
+        - unsd-cpc3-gas-intermediation-2025
+        - ofgem-energy-roles
+        - gni-gas-point-register
+    - rule_id: b_broker_resources
+      applies_to: "Intermediary operations"
+      rule: "Include attributable broker workplace and communications resources, outsourced hosting, equipment lifecycle, and paper, travel and other material exchanges where applicable. Use actual resource boundaries and split additional material exchanges individually. Include documented input production, use and applicable end-of-life stages once."
+      source_ids:
+        - ghg-product-standard-2011
+    - rule_id: b_fee_boundary
+      applies_to: "Remuneration"
+      rule: "Record the client-paid or supplier-paid basis from applicable terms, and tie any verified fee, commission or reversal to the case. For a bundled charge, report the isolated amount only where a contract line, broker or supplier statement or equivalent record establishes it. Do not infer a fee from tariff savings, total billed gas or the presence of a broker."
+      source_ids:
+        - ofgem-gas-tpi
+        - ukgas-broker-terms
+        - liverpool-dn808165-award
+        - kingston-al-forno-case
+boundary_abstraction:
+  declared_starting_condition: "A commercial end user has a documented mandate for an independently arranged supply contract or prospective terms change at one verified existing mains gas metering point."
+  starting_condition_role: "Start at recorded intake for the defined site and include attributable preparation and unsuccessful placement work in the same cohort."
+  product_classification_scope: "Independent brokerage of a commercial end-use natural gas sale through mains operated by a separate network undertaking."
+  recursive_input_rule: "Account for attributable hosting, data transmission, travel and other contracted inputs once, using the verified purchased service or the separately evidenced inventory it covers."
+  upstream_dataset_requirement: "Use scope-, geography-, period-, technology- and unit-matched upstream data. Disclose each supplier boundary and how its physical coverage is represented."
+  disclosure: "Declare route, case population and cutoff, roles, start evidence, fee basis and data gaps, direct and shared resource coverage, supplier overlap and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed commercial mains natural gas contract brokerage"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Roles of client and independent intermediary and seller and network operator"
+    - "commercial site and gas metering point identifier and evidence of direct distribution connection"
+    - "gas type and contract route"
+    - "case and mandate identifiers and authority scope"
+    - "accepted terms and document revision and acceptance date"
+    - "actual effective date and term and handover evidence"
+    - "remuneration basis and payer and attributable separate fee and currency and adjustments and gaps"
+    - "cohort and observation cutoff and operating and supplier regions"
+reference_flows:
+  []
+measurement_rules:
+  - id: gas_placement_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use per reference flow for all inventory. Count once per distinct eligible case after verified acceptance and effective start. A quote, price fix within a flexible term, reissued document, rejected transfer or passive rollover yields no separate item."
+process_map:
+  - id: remit
+    name: "Establish authority and identify the gas point"
+    inclusion: "required"
+    inclusion_condition: "For each contract case establish authorized actions, commercial end use and direct mains connection."
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: terms
+    name: "Seek and arrange the accepted terms"
+    inclusion: "required"
+    inclusion_condition: "Record the terms considered, authorizations, separate contracting parties and accepted version."
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: effective
+    name: "Verify effective start and hand over"
+    inclusion: "required"
+    inclusion_condition: "Reconcile site, gas point, accepted terms and start evidence, and link the fee basis and any attributable adjustments."
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: resources
+    name: "Supply attributable broker resources"
+    inclusion: "required"
+    inclusion_condition: "Attribute actual operating and upstream support exchanges to the case cohort."
+    role: "supporting"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: remit
+    label: "Establish authority and identify the gas point"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: terms
+    label: "Seek and arrange the accepted terms"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: effective
+    label: "Verify effective start and hand over"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_mains_gas_brokerage
+          role: "Completed commercial mains natural gas contract brokerage"
+          name: "Completed commercial mains natural gas contract brokerage"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Trace actual application of the accepted terms at the same gas point. Count one eligible finalized case using cp_case and c_count."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-gas-intermediation-2025
+                - utilityfair-lakeside-contract
+                - ukgas-broker-terms
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: resources
+    label: "Supply attributable broker resources"
+    inputs:
+      product:
+        - row_id: broker_office_electricity
+          role: "Broker office electricity"
+          name: "Purchased electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity for the broker's office and case devices at the matched supply meter. Separate building common loads and hosting already covered by a vendor."
+          amount:
+            expression: "Attributable metered kWh per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: contract_application_hosting
+          role: "Purchased contract-application hosting"
+          name: "Hosted contract-application service"
+          flow_type: "product"
+          property_unit: "Service activity / verified supplier unit"
+          description: "Include attributable operation of the externally hosted quotation and contract-record application if used. Confirm the vendor's delivered service boundary and compute usage unit. Treat uncovered storage or backup separately when material."
+          amount:
+            expression: "Attributable delivered hosting units per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: data_transfer
+          role: "Purchased data transfer"
+          name: "Data transmission service"
+          flow_type: "product"
+          property_unit: "Data transferred / GB"
+          description: "Include attributable case communications and contract or evidence transfer when purchased and separable. Reconcile supplier coverage with hosting before recording."
+          amount:
+            expression: "Attributable transferred GB per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_digital
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: laptop_manufacture
+          role: "Broker laptop manufacture"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "For laptops used to provide the brokerage service, use the actual configuration and attributable share of useful life. Keep use electricity and end-of-life separate where the upstream device record omits them."
+          amount:
+            expression: "Attributable lifetime share of complete laptop items per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: broker_car_travel
+          role: "Purchased car travel for documented site visit"
+          name: "Passenger transport by passenger car"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Use where purchased car transport is required for an attributable visit. Record the actual trip and avoid duplicating travel represented by its foreground fuel and vehicle operation."
+          amount:
+            expression: "Attributable passenger-kilometres per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: contract_paper
+          role: "Paper for signed documents"
+          name: "Office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use measured or calculated mass of copy paper consumed for the eligible brokerage work where paper records are retained. A digital workflow can mark this row absent with evidence."
+          amount:
+            expression: "Attributable paper mass in kg per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_contract_paper
+          role: "Discarded contract copy paper"
+          name: "Waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record attributable waste copy paper if paper contracts or copies are discarded. Confirm which actual waste route receives the material and avoid counting the same treatment as part of purchased paper provision."
+          amount:
+            expression: "Attributable waste paper mass in kg per reference flow"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_resources
+    applies_to: "Shared inputs"
+    rule: "Assign metered or logged quantities directly where separable. Allocate residual loads to all work using a matching causal driver. Use power-weighted device time or measured subsystem loads for electricity, staff occupied time for shared office loads where justified, tagged hosted compute units and transmitted GB for vendor resources, and lifetime device time for manufacture. Reconcile directly assigned and shared quantities to the measured totals."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: a_unsuccessful
+    applies_to: "Failed and pending work"
+    rule: "Keep unsuccessful placements and retries in the original cohort and attributable resource totals. Give them no completed output. Disclose pending cases, cutoff coverage and material unmatched activities."
+    source_ids:
+      - ghg-product-standard-2011
+      - utilityfair-lakeside-contract
+  - rule_id: a_no_fee_allocation
+    applies_to: "Other brokerage and financial records"
+    rule: "Separate gas placement work from electricity, unrelated advice, regular aftercare and retrospective disputes with task records. Tariff savings, commission, fuel volumes and total contract value do not allocate physical burdens or create co-products or avoided burden credits."
+    source_ids:
+      - ofgem-gas-tpi
+      - kingston-al-forno-case
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "effective"
+      flow_role: "Eligible completed cases"
+      record_type: "Mandate, quotations, signed or authenticated terms, supplier records and fee statements"
+      raw_fields: "Pseudonymous case, site and gas point keys, fuel, mains evidence, client and broker and seller and operator roles, authority dates and scope, offer versions, acceptance date, actual effective evidence and original term, handover, exception status, fee basis and payer and currency and attributable adjustments"
+      collection_method: "Match signed or authenticated acceptance to a supplier start or registration confirmation, or to the first statement or supplier confirmation applying an incumbent's new terms at the same gas point. Match the actual applicable fee terms and report separately traceable fees when available."
+      unit: "Item(s)"
+      frequency: "Each case and status change"
+      temporal_coverage: "Intake cohort to documented cutoff after the effective start and handover"
+      site_scope: "One existing distribution-connected commercial gas point for each case, associated seller and intermediary"
+      aggregation_rule: "Keep one admitted output per distinct authorized and effective case. Preserve repeated offers, revisions and ineligible cases in the cohort record."
+      quality_evidence: "Dated linked authority, site evidence, assent and actual implementation, handover evidence, applicable remuneration terms and any attributable fee record"
+    - protocol_id: cp_electricity
+      process_id: "resources"
+      flow_role: "Broker office electricity"
+      record_type: "Workplace or subsystem meter and activity records"
+      raw_fields: "Meter, load, kWh, voltage and supply characteristics, time interval, case-tagged equipment or occupancy time and applicable total"
+      collection_method: "Reconcile bills, metered or submetered activity and matching work periods. Identify any overlapping supplier coverage. Direct assignment first, then compatible physical drivers for residual loads. Normalize using c_per_case."
+      unit: "kWh"
+      frequency: "Each meter period and activity interval"
+      temporal_coverage: "Matched to case cohort and support period"
+      site_scope: "Actual broker workplace or documented remote work equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage, records of activity, allocation reconciliation"
+    - protocol_id: cp_digital
+      process_id: "resources"
+      flow_role: "Hosting and data transmission"
+      record_type: "Provider usage exports, vendor specifications and workload logs"
+      raw_fields: "Provider, region, delivered hosting unit and quantity, compute or storage coverage, transmitted GB and time, tagged and total workload, overlapping energy or hardware coverage"
+      collection_method: "Link provider records to case activity and distinguish bundled hosting from independent network provision. Allocate individually by compatible driver with one accounted boundary per exchange. Normalize using c_per_case."
+      unit: "Supplier hosting unit or GB by row"
+      frequency: "Each supplier reporting period"
+      temporal_coverage: "Matched to operational work and record storage needed for handover"
+      site_scope: "Actual hosting and network service boundaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Documented units and workload ratios, supplier coverage"
+    - protocol_id: cp_assets
+      process_id: "resources"
+      flow_role: "Laptop manufacture"
+      record_type: "Asset and use records"
+      raw_fields: "Device configuration, count, use time attributable to cohort, lifetime usage basis, disposal and upstream coverage"
+      collection_method: "Link tagged case work to actual device and supported expected or observed lifetime use. Multiply each unit by its cohort lifetime-use share. Normalize using c_per_case."
+      unit: "Item(s) and device-hours"
+      frequency: "Asset deployment and activity period"
+      temporal_coverage: "Device life and matched case period"
+      site_scope: "Broker device fleet and verified upstream equipment dataset"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset provenance, use logs and substantiated lifetime basis"
+    - protocol_id: cp_travel
+      process_id: "resources"
+      flow_role: "Brokerage visit transport"
+      record_type: "Trip and purchased travel records"
+      raw_fields: "Trip purpose and date, distance, mode, people and case reference"
+      collection_method: "Match attributable visits to the case and verify travelled passenger distance. Sum distinct attributable distance by mode. Normalize using c_per_case."
+      unit: "pkm"
+      frequency: "Each applicable visit"
+      temporal_coverage: "Cohort intake through handover"
+      site_scope: "Actual journeys for the brokerage remit"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Trip evidence and supplier scope reconciliation"
+    - protocol_id: cp_paper
+      process_id: "resources"
+      flow_role: "Copy paper and waste office paper"
+      record_type: "Supply and waste records"
+      raw_fields: "Paper type, mass or sheet count and measured unit mass, case-specific usage, waste mass or supporting record, actual disposal route and timing"
+      collection_method: "Match procurement, tracing or measured usage and discards to the case cohort. Keep virgin and recycled paper sourcing distinctions when known. Sum attributable input and waste separately, reconcile material still retained. Normalize using c_per_case."
+      unit: "kg"
+      frequency: "Each applicable usage or disposal period"
+      temporal_coverage: "Cohort work and attributable lifecycle of records"
+      site_scope: "Broker workplaces and waste route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Purchase or use evidence, waste tracking and accounted treatment boundary"
+  calculation_rules:
+    - id: c_count
+      applies_to: "completed_mains_gas_brokerage"
+      rule: "Count one completed case per distinct eligible mandate event at the gas point with the accepted terms in effect and verified handover. Deduplicate amendments before the same start, migrated case keys and resubmissions. Give failed and pending cases zero completed output. A new prospective variation may count only with its own authority, substantive changed terms and effective start."
+      inputs:
+        - cp_case
+      output: "Positive completed case count in Item(s) when supported by the cohort"
+      source_ids:
+        - utilityfair-lakeside-contract
+        - ukgas-broker-terms
+        - kingston-al-forno-case
+    - id: c_resource_share
+      applies_to: "Shared operating and asset exchanges"
+      rule: "Assign direct quantities. Multiply each residual resource total by the cohort driver divided by the corresponding driver total for all work drawing the resource. For equipment manufacture, the relevant denominator is lifetime use. Retain both successful and failed attributable work."
+      inputs:
+        - cp_electricity
+        - cp_digital
+        - cp_assets
+        - cp_travel
+        - cp_paper
+      output: "Attributable physical quantities by exchange"
+      source_ids:
+        - ghg-product-standard-2011
+    - id: c_per_case
+      applies_to: "Quantified inventory rows"
+      rule: "Divide each attributable cohort exchange amount by the eligible completed case count for the same cohort. Declare quantified and unquantified amounts separately. Zero completions or material unresolved resource coverage prevents a complete per-reference inventory."
+      inputs:
+        - cp_case
+        - cp_electricity
+        - cp_digital
+        - cp_assets
+        - cp_travel
+        - cp_paper
+      output: "Exchange quantities in their native units per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: dq_route
+      applies_to: "completed_mains_gas_brokerage"
+      requirement: "Match evidence to one commercial gas point, the applicable authority, accepted document revision and actual start or changed terms. An announced award or public case cannot replace site-specific evidence. Retain traceable pseudonymous links and date provenance."
+      evidence: "cp_case"
+    - id: dq_fee
+      applies_to: "Commercial evidence"
+      requirement: "Report the observed payer, fee basis, currency and separate amount and changes where attributable. Record unknown values explicitly and document the relationship to underlying gas billing or bundled charges."
+      evidence: "cp_case"
+    - id: dq_coverage
+      applies_to: "All resources and cases"
+      requirement: "Record cohort start and cutoff, direct coverage, shared drivers, failed and pending cases, facility and vendor geography, upstream coverage and material omissions. Use actual units and represent supplier or asset burdens once."
+      evidence: "cp_case; cp_electricity; cp_digital; cp_assets; cp_travel; cp_paper"
+validation_rules:
+  - rule_id: v_service
+    applies_to: "Applicability"
+    rule: "Confirm independent brokerage under the end user's mandate for natural gas supplied by a separate seller through a distribution network operated by others to one existing commercial gas point. Reject direct sale, portfolio-only proof, wholesale and capacity trades, private submeter-only proof and non-gas routes."
+    source_ids:
+      - unsd-cpc3-gas-intermediation-2025
+      - ofgem-energy-roles
+      - gni-gas-point-register
+  - rule_id: v_start
+    applies_to: "completed_mains_gas_brokerage"
+    rule: "Compare gas point identifiers, authority and accepted terms with actual registration or supplier evidence that the accepted terms took effect, and verify handover. Reject a quote, a bare award or an intended date as the sole proof. Resolve material meter conflicts, reversal of acceptance and unclear effective status before counting."
+    source_ids:
+      - utilityfair-lakeside-contract
+      - liverpool-dn808165-award
+      - ukgas-broker-terms
+  - rule_id: v_fee
+    applies_to: "Commercial evidence"
+    rule: "Trace stated remuneration to the governing terms and any stated amounts to an attributable case record. Do not present bundled supply cost, credits or advertised savings as brokerage compensation. An unknown amount is disclosed as missing."
+    source_ids:
+      - ofgem-gas-tpi
+      - ukgas-broker-terms
+      - kingston-al-forno-case
+  - rule_id: v_inventory
+    applies_to: "Normalized inventory"
+    rule: "Check that positive output count, matched resource periods and denominators refer to the same case cohort. Check for duplicated resources, shared workload assignment gaps and client gas volumes or network operations appearing as brokerage exchanges. Disclose material omissions."
+    source_ids:
+      - ghg-product-standard-2011
+      - unsd-cpc3-gas-intermediation-2025
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Attributable commercial mains gas contract brokerage for one accepted and effective case at one metering point."
+  allowed_use: "A separable brokerage input or comparison of like placements using compatible contract route, cohort, system boundary and region."
+  excluded_use: "A substitute for natural gas supply, distribution or use, metering, capacity trading, portfolio intermediation or all subclass 85683 services."
+  required_metadata: "Service qualification and parties, site/meter scope, contract route and verified dates, fee basis and known compensation details, matched cohort, process and resource areas, supplier coverage and allocation drivers."
+  required_quality_disclosure: "Missing documentary and physical data and related uncertainty, actual source records and temporal coverage, exclusions, overlaps and treatment of failed or pending cases."
+  update_trigger: "Changes in mandate, effective-start evidence, broker or seller functions, fuel or site scope, fee applicability, resource sourcing or allocation."
+data_sources:
+  - id: "unsd-cpc3-gas-intermediation-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 454, subclasses 85681–85686 including 85683. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=454"
+    used_for: "Category boundary for agency in retail mains delivery alongside brokered capacity or commodity exchange and other utilities."
+  - id: "utilityfair-lakeside-contract"
+    type: "literature"
+    reference: "Utilityfair, The Lakeside Hotel & Leisure Centre, sections Case Study Overview, Customer Testimonial, How Lakeside Hotel & Leisure Centre Worked with Utilityfair to Save on Commercial Energy Costs, and Results. https://www.utilityfair.ie/case-studies/hotels-and-accomodation/lakeside-hotel-energy-cost-reduction"
+    used_for: "Named commercial client and intermediary, distinct single gas meter, concluded 24-month contract and completed supplier transition reported by participants. No public gas point ID, seller, start date or case fee."
+  - id: "gni-gas-point-register"
+    type: "official_guidance"
+    reference: "Gas Networks Ireland, Gas Point Registration Operator, Gas Point Registration Number section. https://www.gasnetworks.ie/about/regulation/retail-market/gpro"
+    used_for: "Unique network gas point identifier and role of connection evidence. Does not identify the hotel's connection."
+  - id: "gni-fvt-customer-profile"
+    type: "official_guidance"
+    reference: "Gas Networks Ireland, NDM Allocation Profiles 2025, section 3, PDF p. 5. https://www.gasnetworks.ie/sites/default/files/2025-09/NDM-Allocation-Profiles.pdf#page=5"
+    used_for: "Corroborates FVT as a network gas point category. Does not identify the specific hotel meter or fee."
+  - id: "liverpool-dn808165-award"
+    type: "dataset"
+    reference: "Liverpool City Council, DN808165 contract award notice, sections II.1.4, II.2.2, II.2.4, V.2.1, V.2.3 and VI.3, published 16 April 2026. https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=APR608663"
+    used_for: "Completed portfolio-level award via a named broker, named mains gas supplier and separate electricity supplier. No meter-level activation or gas brokerage fee breakdown."
+  - id: "kingston-al-forno-case"
+    type: "literature"
+    reference: "Kingston First and Beyond Procurement, Al Forno case study, p. 1, The Solution & Outcomes and restaurant statement. https://www.kingstonfirst.co.uk/wp-content/uploads/2024/04/Al-Forno-Beyond-Procurement-Case-Study-2023-Final.pdf#page=1"
+    used_for: "Ongoing incumbent rate renegotiation distinguishable from retrospective relief. Published aggregate savings are neither commission nor physical quantities."
+  - id: "ofgem-gas-tpi"
+    type: "official_guidance"
+    reference: "Ofgem, Third Party Intermediaries: what your microbusiness needs to know, broker role and payment and transparency sections. https://www.ofgem.gov.uk/guidance/third-party-intermediaries-what-your-microbusiness-needs-know"
+    used_for: "Explains broker versus supplier and possible direct or supplier-billed fee arrangements. Use actual contract terms for a case."
+  - id: "ofgem-energy-roles"
+    type: "official_guidance"
+    reference: "Ofgem, Where your energy comes from, sections on energy supply and local distribution networks. https://www.ofgem.gov.uk/your-energy-supply/sustainable-energy/where-your-energy-comes"
+    used_for: "Distinguishes gas distribution pipes and the energy supplier."
+  - id: "ukgas-broker-terms"
+    type: "standard"
+    reference: "UK Gas Supply Limited, Broker Agreement, public form, pp. 2–3, clauses 1.1, 1.4, 1.6 and 1.8–1.11. https://ukgassupply.com/wp-content/uploads/2025/04/Broker-Agreement-2025.pdf#page=2"
+    used_for: "Example of quotation, independent agency and commission terms separated from supply. It is a form and proves no individual fee or award."
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9. https://ghgprotocol.org/product-standard"
+    used_for: "Boundary setting, activity data and allocation for applicable physical exchanges."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4a909e1e8008c831e3b408ecfc434a8eefc22288f5b4c49b88ba59faef94f158"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6927"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6927
+          line: 58
+          column: 1
+        end:
+          offset: 9940
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A commercial end user has a documented mandate for an independently arranged supply contract or prospective terms change at one verified existing mains gas metering point. |\n| starting_condition_role | Start at recorded intake for the defined site and include attributable preparation and unsuccessful placement work in the same cohort. |\n| product_classification_scope | Independent brokerage of a commercial end-use natural gas sale through mains operated by a separate network undertaking. |\n| recursive_input_rule | Account for attributable hosting, data transmission, travel and other contracted inputs once, using the verified purchased service or the separately evidenced inventory it covers. |\n| upstream_dataset_requirement | Use scope-, geography-, period-, technology- and unit-matched upstream data. Disclose each supplier boundary and how its physical coverage is represented. |\n| disclosure | Declare route, case population and cutoff, roles, start evidence, fee basis and data gaps, direct and shared resource coverage, supplier overlap and exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_placement | Agency activity | Include verification of authorization and the gas point, tariff and term comparison or incumbent negotiation, routing acceptance to the seller, and verification of effective start and handover. Include attributable exception handling needed to achieve that effective start. | utilityfair-lakeside-contract; kingston-al-forno-case; ukgas-broker-terms |\n| b_physical_boundary | Underlying mains gas supply | Use gas point evidence and effective terms or registration to confirm completion. Keep extraction, processing, fuel sales, pipes and network losses, physical metering, and customer-side gas use outside the brokerage boundary. Exclude separately identifiable portfolio, electricity, standalone advisory and retrospective dispute work. | unsd-cpc3-gas-intermediation-2025; ofgem-energy-roles; gni-gas-point-register |\n| b_broker_resources | Intermediary operations | Include attributable broker workplace and communications resources, outsourced hosting, equipment lifecycle, and paper, travel and other material exchanges where applicable. Use actual resource boundaries and split additional material exchanges individually. Include documented input production, use and applicable end-of-life stages once. | ghg-product-standard-2011 |\n| b_fee_boundary | Remuneration | Record the client-paid or supplier-paid basis from applicable terms, and tie any verified fee, commission or reversal to the case. For a bundled charge, report the isolated amount only where a contract line, broker or supplier statement or equivalent record establishes it. Do not infer a fee from tariff savings, total billed gas or the presence of a broker. | ofgem-gas-tpi; ukgas-broker-terms; liverpool-dn808165-award; kingston-al-forno-case |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 286
+              line: 9
+              column: 53
+          text: "# Brokerage of commercial mains gas supply contracts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6927
+              line: 58
+              column: 1
+            end:
+              offset: 6948
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18233"
+      family: "allocation"
+      span:
+        start:
+          offset: 18233
+          line: 234
+          column: 1
+        end:
+          offset: 19580
+          line: 242
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_resources | Shared inputs | Assign metered or logged quantities directly where separable. Allocate residual loads to all work using a matching causal driver. Use power-weighted device time or measured subsystem loads for electricity, staff occupied time for shared office loads where justified, tagged hosted compute units and transmitted GB for vendor resources, and lifetime device time for manufacture. Reconcile directly assigned and shared quantities to the measured totals. | ghg-product-standard-2011 |\n| a_unsuccessful | Failed and pending work | Keep unsuccessful placements and retries in the original cohort and attributable resource totals. Give them no completed output. Disclose pending cases, cutoff coverage and material unmatched activities. | ghg-product-standard-2011; utilityfair-lakeside-contract |\n| a_no_fee_allocation | Other brokerage and financial records | Separate gas placement work from electricity, unrelated advice, regular aftercare and retrospective disputes with task records. Tariff savings, commission, fuel volumes and total contract value do not allocate physical burdens or create co-products or avoided burden credits. | ofgem-gas-tpi; kingston-al-forno-case; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 286
+              line: 9
+              column: 53
+          text: "# Brokerage of commercial mains gas supply contracts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18233
+              line: 234
+              column: 1
+            end:
+              offset: 18273
+              line: 234
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27227"
+      family: "validation"
+      span:
+        start:
+          offset: 27227
+          line: 271
+          column: 1
+        end:
+          offset: 28925
+          line: 280
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_service | Applicability | Confirm independent brokerage under the end user's mandate for natural gas supplied by a separate seller through a distribution network operated by others to one existing commercial gas point. Reject direct sale, portfolio-only proof, wholesale and capacity trades, private submeter-only proof and non-gas routes. | unsd-cpc3-gas-intermediation-2025; ofgem-energy-roles; gni-gas-point-register |\n| v_start | completed_mains_gas_brokerage | Compare gas point identifiers, authority and accepted terms with actual registration or supplier evidence that the accepted terms took effect, and verify handover. Reject a quote, a bare award or an intended date as the sole proof. Resolve material meter conflicts, reversal of acceptance and unclear effective status before counting. | utilityfair-lakeside-contract; liverpool-dn808165-award; ukgas-broker-terms |\n| v_fee | Commercial evidence | Trace stated remuneration to the governing terms and any stated amounts to an attributable case record. Do not present bundled supply cost, credits or advertised savings as brokerage compensation. An unknown amount is disclosed as missing. | ofgem-gas-tpi; ukgas-broker-terms; kingston-al-forno-case |\n| v_inventory | Normalized inventory | Check that positive output count, matched resource periods and denominators refer to the same case cohort. Check for duplicated resources, shared workload assignment gaps and client gas volumes or network operations appearing as brokerage exchanges. Disclose material omissions. | ghg-product-standard-2011; unsd-cpc3-gas-intermediation-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 286
+              line: 9
+              column: 53
+          text: "# Brokerage of commercial mains gas supply contracts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27227
+              line: 271
+              column: 1
+            end:
+              offset: 27249
+              line: 271
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_placement"
+      identity_kind: "explicit"
+      unit_id: "normative_6927"
+      source_span:
+        start:
+          offset: 8182
+          line: 73
+          column: 1
+        end:
+          offset: 8567
+          line: 73
+          column: 386
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_physical_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6927"
+      source_span:
+        start:
+          offset: 8568
+          line: 74
+          column: 1
+        end:
+          offset: 9037
+          line: 74
+          column: 470
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_broker_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6927"
+      source_span:
+        start:
+          offset: 9038
+          line: 75
+          column: 1
+        end:
+          offset: 9456
+          line: 75
+          column: 419
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_fee_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6927"
+      source_span:
+        start:
+          offset: 9457
+          line: 76
+          column: 1
+        end:
+          offset: 9938
+          line: 76
+          column: 482
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_18233"
+      source_span:
+        start:
+          offset: 18346
+          line: 238
+          column: 1
+        end:
+          offset: 18859
+          line: 238
+          column: 514
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_unsuccessful"
+      identity_kind: "explicit"
+      unit_id: "normative_18233"
+      source_span:
+        start:
+          offset: 18860
+          line: 239
+          column: 1
+        end:
+          offset: 19169
+          line: 239
+          column: 310
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_no_fee_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_18233"
+      source_span:
+        start:
+          offset: 19170
+          line: 240
+          column: 1
+        end:
+          offset: 19578
+          line: 240
+          column: 409
+    - pointer: "/validation_rules/0"
+      rule_id: "v_service"
+      identity_kind: "explicit"
+      unit_id: "normative_27227"
+      source_span:
+        start:
+          offset: 27322
+          line: 275
+          column: 1
+        end:
+          offset: 27747
+          line: 275
+          column: 426
+    - pointer: "/validation_rules/1"
+      rule_id: "v_start"
+      identity_kind: "explicit"
+      unit_id: "normative_27227"
+      source_span:
+        start:
+          offset: 27748
+          line: 276
+          column: 1
+        end:
+          offset: 28206
+          line: 276
+          column: 459
+    - pointer: "/validation_rules/2"
+      rule_id: "v_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_27227"
+      source_span:
+        start:
+          offset: 28207
+          line: 277
+          column: 1
+        end:
+          offset: 28540
+          line: 277
+          column: 334
+    - pointer: "/validation_rules/3"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_27227"
+      source_span:
+        start:
+          offset: 28541
+          line: 278
+          column: 1
+        end:
+          offset: 28923
+          line: 278
+          column: 383
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6927"
+      source_span:
+        start:
+          offset: 6927
+          line: 58
+          column: 1
+        end:
+          offset: 6948
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6927"
+      source_span:
+        start:
+          offset: 6976
+          line: 62
+          column: 1
+        end:
+          offset: 8109
+          line: 69
+          column: 178
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18233"
+      source_span:
+        start:
+          offset: 18233
+          line: 234
+          column: 1
+        end:
+          offset: 18273
+          line: 234
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27227"
+      source_span:
+        start:
+          offset: 27227
+          line: 271
+          column: 1
+        end:
+          offset: 27249
+          line: 271
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4a909e1e8008c831e3b408ecfc434a8eefc22288f5b4c49b88ba59faef94f158"
+  generated_content_sha256: "sha256:271c42d9ee40d9c788b41d94f61df5aa8b3afbcff25e69b5941f47af31578ac3"

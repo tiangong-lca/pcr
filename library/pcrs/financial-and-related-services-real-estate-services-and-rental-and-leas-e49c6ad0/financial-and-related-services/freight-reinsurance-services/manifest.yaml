@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.freight-reinsurance-services
 title:
-  en-US: "Freight reinsurance services"
-  zh-CN: null
-status: scaffold
+  en-US: Freight reinsurance services
+  zh-CN: 货物运输再保险服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,50 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71433"
-    title: "Freight reinsurance services"
-    mapping_type: exact
+    title: Freight reinsurance services
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: setup_electricity
+      reason: Verify actual delivered electricity supply, region, period and meter scope for agreement setup and declaration intake.
+    - row_id: hosted_declaration_processing
+      reason: Verify the actual hosted cargo declaration service and its covered activities per processed event.
+    - row_id: administration_electricity
+      reason: Match supply at the actual provider sites and reconcile supplier and site power boundaries.
+    - row_id: administration_workstation
+      reason: Verify the desktop workstation configuration and production boundary before assigning an evidenced use share.
+    - row_id: treaty_object_storage
+      reason: Verify actual object storage tier, region, occupied volume-time and replication boundary.
+    - row_id: close_electricity
+      reason: Verify the actual electricity supply and site period for interval reconciliation and handoff.
+    - row_id: close_paper
+      reason: Verify the actual uncoated office paper grade and manufacturing boundary when used.
+    - row_id: discarded_treaty_paper
+      reason: Verify the actual segregated paper stream and treatment boundary.
+    - row_id: reconciled_cargo_protection_interval
+      reason: No scope-matched public exchange UUID is verified for one reconciled cargo-only original treaty quota-share protection interval.
+  evidence_limitations:
+    - New York examinations identify marine cargo quota share as an actual ceded program component, and record review of in-force agreements, reported reinsurance transactions and risk transfer. They do not disclose a matched declaration ledger, row-specific assuming counterparty, close, claims or provider resource inventory for the governed reference flow.
+    - The 2005 Samsung branch examination reviewed an original cargo reinsurance contract and reported missing amendments. Its terms and identity are not carried into the 2010 cargo quota-share row.
+    - The 1931 court opinion reports a named insurer and separate reinsurer in intervention pleadings concerning proportional cargo cover and alleged payments. The later procedural opinion is corroboration of how that case was understood, not independent transaction or payout evidence. Neither case is joined to either examination.
+    - Actual occupation, electricity, storage, travel and other physical quantities, materiality and supplier boundaries require matched foreground records. No historical physical range, factor or terms are derived.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T20:54:09Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-037.md#cpc-71433
+    code: "71433"
+    mapping_type: narrower
+    scope: 一次实际附着、已走完并由分出方确认对账的独立海运货物比例再保险区间，限定有底层直接货险的合格申报和原受让承保人的实际工作。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-037.json

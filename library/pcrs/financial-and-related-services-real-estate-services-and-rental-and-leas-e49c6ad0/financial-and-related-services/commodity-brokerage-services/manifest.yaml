@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.commodity-brokerage-services
 title:
-  en-US: "Commodity brokerage services"
-  zh-CN: null
-status: scaffold
+  en-US: "Institutional agency execution of listed crude oil futures orders"
+  zh-CN: "机构客户交易所上市原油期货订单代理执行服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: "0.1.0"
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,49 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71522"
     title: "Commodity brokerage services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "Execution by an external broker acting for an institutional client of one original order in an exchange-listed non-option crude oil futures contract, with actual execution confirmed to and reconciled by the client and separately attributable execution compensation received by the broker."
+  classification_review:
+    status: accepted
+    scope: "CPC 71522 commodity brokerage limited to the verified agency execution component of a closed and paid institutional exchange-listed crude oil futures order."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: confirmed_crude_futures_order
+      reason: "Native count property and unit group are verified. The scoped agency execution service exchange UUID is unverified."
+    - row_id: brokerage_workspace_electricity
+      reason: "Verify the measured broker workplace electricity scope, supply and corresponding exchange."
+    - row_id: purchased_execution_compute
+      reason: "Verify actually purchased execution computing activity, resource boundary and corresponding exchange."
+    - row_id: purchased_confirmation_storage
+      reason: "Verify actually purchased confirmation-record storage, retention scope and corresponding exchange."
+    - row_id: purchased_confirmation_support
+      reason: "Verify actual separately purchased confirmation reconciliation work, scope and corresponding exchange."
+  unresolved_evidence:
+    - "USL's 2025 filing establishes actual crude oil futures activity and accrued bundled commissions. Public disclosures do not match an individual original order to its executing legal entity, client reconciliation or received net execution payment. The separate court record and Marex report cannot supply those links."
+    - "Actual sites, supplier function and service quantities, physical allocation data and ranges remain study-specific. The published reports provide no foreground resource amounts or ranges for the defined service."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:27:21Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.md#cpc-71522
+    code: "71522"
+    mapping_type: narrower
+    scope: 经独立机构客户授权、外部代理经纪人实际执行、客户确认对账、经纪方收到可独立对应已结清正净报酬的一笔上市原油期货原始经纪订单。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.json

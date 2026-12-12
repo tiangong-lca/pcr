@@ -1,10 +1,980 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81129"
-  title: "Research and development services in other engineering"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-other-engineering"
+  classification_refs: "CPC 3.0 81129, narrower agricultural irrigation engineering R&D scope"
+  covered_products: "Authorized applied engineering R&D for sensor-based scheduling and zone control of variable-rate center-pivot irrigation, with a field-validated evidence package accepted by a named recipient"
+  excluded_products: "Generic electronics, power engineering or mathematical R&D, ordinary crop research and farming, settled-design commissioning, commercial deployment, equipment manufacture or supply, a patent license alone and own-account R&D originals"
+  representative_product: "Accepted variable-rate center-pivot irrigation engineering R&D evidence package"
+  production_route: "Authorized experiment and baseline → integration and instrumented dry and wet field trials → analysis and acceptance → project equipment and inventory closeout"
+  market_state: "Identifiable agricultural engineering R&D service supplied under a commission or documented research partnership, with one versioned package accepted by the identified recipient"
+functional_unit:
+  what: "Deliver the evidence of developing and field-testing integrated sensing, scheduling and zone control of variable-rate center-pivot irrigation for a defined agricultural engineering question"
+  how_much: "One accepted versioned R&D evidence package"
+  how_well: "Meet the agreed baseline, configuration, field and comparison coverage, traceable test and calibration records, and reporting of findings, uncertainties and deviations; document recipient acceptance of the version"
+  how_long_or_cycle: "One authorized work package from baseline and design through the agreed trial period and acceptance, with campaign-caused closeout recorded at the inventory cutoff"
+  reference_flow_link: "accepted_irrigation_rd"
+system_boundary:
+  rules:
+    - rule_id: boundary_experiment
+      applies_to: "all stages"
+      rule: "Include design, sensor integration and calibration, experimental crop setup where needed to create the test conditions, baseline and comparison runs, failed or repeated tests, analysis, verification, delivery and caused closeout. Subdivide unrelated agronomic experiments and routine farm production. Include contemporaneous conventional or rainfed controls only to the extent the experiment caused their preparation, monitoring or operation."
+      source_ids:
+        - usda-ars-florence-2017
+        - stone-florence-vri-2020
+        - oecd-frascati-2015
+    - rule_id: boundary_field_operation
+      applies_to: "field trial"
+      rule: "Tag each span or zone and time interval by dry sensing pass, wet application, setup, test comparison, other research or routine farm operation. Meter pivot travel, field electronics and pump operation at separable branches, or reconcile the main meter and included branches. Reconcile prescribed versus applied volume, source withdrawal, and measured or defensibly estimated return to the relevant source separately. Record actual experiment-specific activities even when the tested control strategy applies less water."
+      source_ids:
+        - oshaughnessy-isscada-beta-2018
+        - stone-florence-vri-2020
+        - ghgp-product-standard-2011
+    - rule_id: boundary_supplier
+      applies_to: "bought hardware, partner work and site hosting"
+      rule: "Establish whether the supplier provides a fabricated bracket or assembled instrument, a reusable asset, or an experimental service. Represent the supply at its actual handoff with matched geography, configuration and included activities. A component already inside a supplied assembly, or metering and water already inside a provider inventory, must be counted once. A site host or equipment partner may also be the research recipient; use the actual transaction and work records to distinguish these roles."
+      source_ids:
+        - oshaughnessy-isscada-beta-2018
+        - flc-isscada-transfer-2020
+        - ghgp-product-standard-2011
+    - rule_id: boundary_end
+      applies_to: "accepted package and closeout"
+      rule: "End at separately evidenced acceptance and attributable installation removal, returns, retention or treatment. Exclude recipient production deployment and future operation and farm yield or water-saving credits. Keep payments, cost sharing, licensing and royalties in financial records. Count only physical flows and eligible supplied activities in the inventory."
+      source_ids:
+        - usda-ars-np211-2019
+        - flc-isscada-transfer-2020
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized package with named parties, baseline scheduling practice, identified field and comparison plots, prior systems and data, and planned controls and test coverage"
+  starting_condition_role: "Foreground research boundary from approved design to accepted deliverable and campaign-caused closeout with attributable upstream inventories"
+  product_classification_scope: "CPC 3.0 81129 limited to integrated agricultural engineering R&D for sensor-controlled variable-rate center pivots tested in the field"
+  recursive_input_rule: "Link a scope-matched upstream inventory once or expand its underlying activities. Reconcile the interface between the engineering provider, field host, equipment suppliers and partner labs before combining rows."
+  upstream_dataset_requirement: "Actual electricity region and delivery interface, verified water source and supply boundary, trial equipment configuration and manufacture, purchased testing boundary, and treatment routes"
+  disclosure: "State project share and site and season coverage, dry and wet runs, failed and repeated work, research and farm boundaries, acceptance basis, supplier inclusions, crop and equipment disposition, and unresolved inventory"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted variable-rate center-pivot irrigation engineering R&D evidence package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Authorized agreement and package ID/version"
+    - "provider and named recipient"
+    - "starting practice and unresolved engineering question"
+    - "sensor and pivot configuration"
+    - "locations and plot identifiers with trial dates"
+    - "comparison and run coverage"
+    - "result and uncertainty"
+    - "signed version-specific acceptance"
+    - "supplier and host boundary"
+    - "disposition and inventory cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "accepted_irrigation_rd"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Record 1 Item(s) per accepted package using cp_acceptance. Bind provider, recipient, configuration, completed trial and signed acceptance to the same package ID and version."
+  - id: same_package_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use per declared reference flow for every inventory quantity and collection result. Preserve numerator units and original metering boundaries."
+  - id: field_energy_units
+    applies_to: "field_pivot_electricity, field_pump_electricity, field_controls_electricity, closeout_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "For metered delivered electricity convert 1 kWh to 3.6 MJ after resolving channel overlap and assigning the attributable share at the same interface and interval."
+process_map:
+  - id: field
+    name: "Design, integration and field validation"
+    inclusion: "required"
+    inclusion_condition: "Every modeled work package; trial resources apply where their actual exchanges are evidenced"
+    role: "Study design and baseline, instrument and zone setup, experimental controls, actual dry and wet tests, and documented failed runs"
+    quantitative_reference: "per declared reference flow"
+  - id: closeout
+    name: "Analysis, delivery and research closeout"
+    inclusion: "required"
+    inclusion_condition: "Every modeled work package; transfer and disposal apply when supported by the package records"
+    role: "Analysis, research acceptance and reconciliation of equipment, farm co-products and waste"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: field
+    label: "Design, integration and field validation"
+    inputs:
+      product:
+        - row_id: field_pivot_electricity
+          role: "Grid alternating-current electricity for pivot drive"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Field drive demand is attributable for trial traversals, including dry sensing tests. Use the drive channel or a documented split from a common electrical feed."
+          amount:
+            expression: "Drive-channel delivered energy for actual trial intervals after reconciling common meters, converted to MJ, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_field_energy
+              source_ids:
+                - stone-florence-vri-2020
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_pump_electricity
+          role: "Grid alternating-current electricity for irrigation pump"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Conditional on a grid-fed pump serving experimental wet applications. Identify concurrent production use and keep any different energy carrier separate."
+          amount:
+            expression: "Package share of measured pump-branch delivered energy for wet trial intervals, converted to MJ, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_field_energy
+              source_ids:
+                - stone-florence-vri-2020
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_controls_electricity
+          role: "Grid alternating-current electricity for field controls"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Conditional on a grid supply serving the controller, logger or other field electronics. Include attributable idle and charging demand only once. Identify a separate battery, solar or other power supply if used."
+          amount:
+            expression: "Metered or reconciled field-control branch amount converted to MJ, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_field_energy
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_canopy_irt
+          role: "Wireless infrared canopy thermometer"
+          name: "Wireless infrared canopy thermometer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count a separately supplied or allocated pivot-mounted infrared thermometer used for canopy scans. The Florence trial used units from Dynamax. Keep a thermometer inside a supplied monitoring assembly within its assembly inventory."
+          amount:
+            expression: "Attributed units by serial or lot and actual procurement or asset-use record, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trial_equipment
+              source_ids:
+                - stone-florence-vri-2020
+                - oshaughnessy-isscada-beta-2018
+            ranges: []
+        - row_id: field_tdr_sensor
+          role: "Time-domain reflectometry soil-water probe"
+          name: "Time-domain reflectometry soil-water probe"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count a discretely supplied or allocated probe used to determine soil water status. The Florence trial documents Acclima TDR-315 probes. A probe embodied in a separately modeled system has no second product entry."
+          amount:
+            expression: "Attributed probe units by serial or lot with deployment and use logs, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trial_equipment
+              source_ids:
+                - stone-florence-vri-2020
+            ranges: []
+        - row_id: field_logger
+          role: "Field electronic data logger"
+          name: "Field electronic data logger"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the separately supplied or allocated logger collecting field readings and identify its configuration and supply scope. The Florence methods report a Campbell Scientific CR206X coupled to the probes."
+          amount:
+            expression: "Attributed logger units recorded against the metered and supplier boundaries, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trial_equipment
+              source_ids:
+                - stone-florence-vri-2020
+            ranges: []
+        - row_id: field_irt_mount
+          role: "Fabricated steel thermometer mount"
+          name: "Fabricated steel thermometer mount"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use for the actual stand-alone fabricated mount supplied for testing. The investigators report Valmont-fabricated mounts at Florence. Include the actual material and fabrication in the matched upstream inventory. If fabricated in the provider's own shop, expand its actual stock and fabrication work."
+          amount:
+            expression: "Attributed mount units verified by purchase or partner transfer and issue records, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trial_equipment
+              source_ids:
+                - oshaughnessy-isscada-beta-2018
+            ranges: []
+        - row_id: field_zone_controller
+          role: "Center-pivot variable-rate zone controller"
+          name: "Center-pivot variable-rate zone controller"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use when the control unit for actuating or coordinating irrigation zones is supplied or allocated distinctly from the pivot assembly. Keep components and their preparation already covered by a supplier build within that build."
+          amount:
+            expression: "Attributed controller units matched to tested configuration and duty records, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trial_equipment
+              source_ids:
+                - usda-ars-florence-2017
+                - stone-florence-vri-2020
+            ranges: []
+        - row_id: field_pivot
+          role: "Center-pivot irrigation machine"
+          name: "Center-pivot irrigation machine"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record the load attributable to use of an actual dedicated or shared center pivot for the experimental runs. Establish the assembly boundary before representing the controller, mounted equipment or pump separately."
+          amount:
+            expression: "Dedicated attributable pivot or proven share of a reusable pivot based on compatible lifetime and trial duty records, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trial_equipment
+              source_ids:
+                - stone-florence-vri-2020
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_pump
+          role: "Irrigation water pump"
+          name: "Irrigation water pump"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use where a dedicated or shared pump is a separate attributable asset and its embodied inventory is outside the pivot assembly and any purchased water supply already linked."
+          amount:
+            expression: "Dedicated attributable pump or supported share of a reusable pump based on compatible lifetime and trial operating records, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trial_equipment
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: field_groundwater
+          role: "Groundwater withdrawal for test irrigation"
+          name: "Groundwater"
+          flow_type: "elementary"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m³"
+          description: "Conditional on documented self-abstraction from groundwater for wet tests. Match the environmental source compartment and watershed or aquifer and keep bought water and surface water on separate rows. Establish withdrawal, application and return separately."
+          amount:
+            expression: "Actual attributable source withdrawal by compatible meter and interval, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_test_water
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: closeout
+    label: "Analysis, delivery and research closeout"
+    inputs:
+      product:
+        - row_id: closeout_electricity
+          role: "Grid alternating-current electricity for analysis"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record office, computing and storage energy attributable to analysis and accepted handoff where supplied at a distinct load. Use the actual supplier or metered boundary and include each facility and cloud support burden once."
+          amount:
+            expression: "Attributable metered or evidenced electricity for campaign analysis, reporting and accepted handoff converted to MJ, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_closeout_energy
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_irrigation_rd
+          role: "Accepted variable-rate center-pivot irrigation engineering R&D evidence package"
+          name: "Accepted variable-rate center-pivot irrigation engineering R&D evidence package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record only the accepted version tied to the authorized package, executed configuration, completed field trials and signed recipient receipt."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - usda-ars-florence-2017
+                - stone-florence-vri-2020
+                - flc-isscada-transfer-2020
+            ranges: []
+      waste:
+        - row_id: discarded_sensor
+          role: "Discarded electronic field sensor"
+          name: "Discarded electronic field sensor"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use for a separately handled electronic field sensor only when campaign use caused its discard. A retained, transferred or returned unit is recorded with its documented disposition and no waste claim. Separate unlike materials or treatment streams."
+          amount:
+            expression: "Net weighed amount sent on the evidenced treatment route, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_disposition
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: discarded_mount
+          role: "Discarded fabricated steel thermometer mount"
+          name: "Discarded fabricated steel thermometer mount"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use for the separately sorted steel mount stream actually discarded by the campaign, with measured mass and actual treatment route."
+          amount:
+            expression: "Net weighed mount scrap handed off on the evidenced treatment route, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_disposition
+              source_ids:
+                - oshaughnessy-isscada-beta-2018
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_subdivision
+    applies_to: "trial and production operations"
+    rule: "Directly assign dedicated trials, experimental comparison work and dedicated components. Split research and commercial operations by verified electricity and water meters, test intervals, equipment duty and zone events before allocating shared loads. Keep failed and aborted runs used to investigate the engineering question in the research package."
+    source_ids:
+      - stone-florence-vri-2020
+      - ghgp-product-standard-2011
+  - rule_id: allocation_shared
+    applies_to: "nonseparable facility loads, field assets and supplier activity"
+    rule: "Where subdivision cannot resolve overlap, use a documented physical driver reflecting the source of the shared load. Prefer metered load contribution, then calibrated load-weighted operating minutes for variable power or tested flow multiplied by wet duration for a common water feed. For reusable embodied equipment use attributable test utilization divided by evidenced lifetime utilization on the same duty basis. Reconcile all uses and explain uncertainties in allocation. Unknown load, withdrawal or lifetime shares remain incomplete where material."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocation_outputs
+    applies_to: "evidence package, crops and equipment"
+    rule: "Treat the report, software configuration and experimental data as one deliverable under a single acceptance. Record the actual crop and equipment destinations. If harvested crop or hardware is a separately useful co-product, first subdivide its attributable activities, then document any remaining physical causal allocation, or justify another basis where a physical relationship cannot be established. Where no co-product leaves, still include the documented attributable treatment of research material. Report comparative yield and water outcomes as technical findings outside the inventory; apply no avoided product or avoided use credit."
+    source_ids:
+      - oecd-frascati-2015
+      - stone-florence-vri-2020
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_field_energy
+      process_id: "field"
+      flow_role: "Pivot travel, test irrigation pump and field controls"
+      record_type: "Trial log, submeter and load ledger"
+      raw_fields: "Package and run ID; zone and timestamps; dry or wet; meter and branch; readings; drive and pump status; voltage and market; concurrent loads; trial comparison or production"
+      collection_method: "Join controller history and zone logs to calibrated submeter readings for drive, pump and electronics. For the same interval reconcile upstream meter totals and remove duplicate channels. Retain credible measured load-driver evidence for any split."
+      unit: "kWh"
+      frequency: "Each run and meter interval including setup and failed passes"
+      temporal_coverage: "Installation and field work through last attributable run"
+      site_scope: "Each actual test site and common pump or electrical feed"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Calibration, interval alignment, controller state, branch map and total reconciliation"
+    - protocol_id: cp_trial_equipment
+      process_id: "field"
+      flow_role: "Instruments, brackets, controller, pivot and pump"
+      record_type: "Receiving, configuration, asset and use records"
+      raw_fields: "Asset ID or lot; operating version and build; received unit status; recipient and provider; supplier inventory inclusions; test and other duty; lifetime basis; final custody"
+      collection_method: "Match received, provided or fabricated items to the actual installation and run logs. Compare vendor assembly breakdown with the asset boundary before splitting off any component. Establish matched asset-use and lifetime records for durable items."
+      unit: "Item(s)"
+      frequency: "At procurement, integration, replacement or reuse; on each asset-use booking"
+      temporal_coverage: "Procurement and integration through trial completion and closeout"
+      site_scope: "Each field, integration shop and relevant supplier or host"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Serial or lot linkage, actual configuration, supplier boundary ledger and duty/lifetime support"
+    - protocol_id: cp_test_water
+      process_id: "field"
+      flow_role: "Test water"
+      record_type: "Meter, source, zone and return records"
+      raw_fields: "Water source type and site; pump or purchase boundary; meter ID; run and zone; valve and pump status; abstraction and application readings; rainfall; production and experimental loads; return quantity and destination"
+      collection_method: "Trace source and supply, timestamp withdrawal and wet application volumes, and reconcile with run, zone and source records. Evaluate qualifying returns separately by destination and period. If the feed is shared, document nonresearch volume and any calibrated allocation driver. For dry passes verify valve and pump state and separately meter any unrelated pumping."
+      unit: "m³"
+      frequency: "Each relevant run or compatible meter interval"
+      temporal_coverage: "Actual trial draw and applicable return period"
+      site_scope: "Each intake, test site and return receiving compartment"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Source documentation, meter calibration, period and zone linkage, water balance"
+    - protocol_id: cp_closeout_energy
+      process_id: "closeout"
+      flow_role: "Analysis and handoff power"
+      record_type: "Workload evidence and electricity meter"
+      raw_fields: "Meter and reporting site; load and time; workloads; matching provider inventory; included services and overlap"
+      collection_method: "Tie metered circuits or evidenced metered power and duration to analysis, reporting and handoff. Reconcile with field and supplier loads in the same facility. Include the service provider or cloud boundary only once."
+      unit: "kWh"
+      frequency: "Each evidenced workload or billing interval"
+      temporal_coverage: "Analysis through accepted handoff and attributable closeout"
+      site_scope: "Each reporting site or contracted computing facility"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Measured power boundary, workload linkage and provider coverage evidence"
+    - protocol_id: cp_acceptance
+      process_id: "closeout"
+      flow_role: "Accepted research evidence package"
+      record_type: "Authorization, test and recipient records"
+      raw_fields: "Agreement and scope identifier; parties and roles; baseline; tested configuration and deviations; versioned report, run evidence and uncertainties; acceptance signatory and date; territory and dates"
+      collection_method: "Join the signed scope, actual trial records and versioned delivery manifest to signed acceptance by the named recipient. Recognize one accepted complete deliverable version for the agreed package. Preserve its included configurations and signed deviations."
+      unit: "Item(s)"
+      frequency: "Once per accepted package"
+      temporal_coverage: "Authorized start through acceptance"
+      site_scope: "Responsible provider, recipient and named test sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Signed agreement or equivalent authorization, version-linked manifest and acceptance, traceable field evidence"
+    - protocol_id: cp_disposition
+      process_id: "closeout"
+      flow_role: "Test equipment and crop disposition"
+      record_type: "Inventory and destination ledger"
+      raw_fields: "Item ID; custody; stream and net mass where material; recipient; date; treatment or use; crop fate; supplier overlap"
+      collection_method: "Match every trial item to continued use, return, transfer, or independently weighed discard. Link segregated waste to manifests or equivalent source and destination receipts. Document harvested crop destination and any useful output."
+      unit: "kg for each weighed discard"
+      frequency: "Each movement and at package reconciliation"
+      temporal_coverage: "Installation through package-caused closeout"
+      site_scope: "Test grounds, custody holders and treatment sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Item reconciliation, calibrated mass, transfer and disposition receipts"
+  calculation_rules:
+    - id: calc_energy
+      applies_to: "field_pivot_electricity, field_pump_electricity, field_controls_electricity, closeout_electricity"
+      rule: "Within each metering interval add nonoverlapping attributable readings by interface and multiply delivered kWh by 3.6 to calculate MJ. Allocate only the residual shared load after removing separately counted channels."
+      inputs:
+        - cp_field_energy
+        - cp_closeout_energy
+      output: "MJ per declared reference flow by interface and load"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_assets
+      applies_to: "separately supplied or reused equipment"
+      rule: "Full dedicated procurement follows the evidenced scope and disposition, and excludes components already in an assembly. For a shared reusable asset multiply one asset's matched embodied inventory by package duty divided by its evidenced total lifetime duty on the same basis. Separate its operating inputs and waste."
+      inputs:
+        - cp_trial_equipment
+        - cp_disposition
+      output: "Attributable Item(s) per declared reference flow by asset"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_water
+      applies_to: "field_groundwater and other documented source routes"
+      rule: "Sum attributable metered source withdrawals for actual trial draws, separating sources. Reconcile measured application, storage changes and eligible returns within the declared boundaries; a prescription, rainfall, yield or percentage saving supplies no withdrawal or return value."
+      inputs:
+        - cp_test_water
+        - cp_field_energy
+      output: "m³ per declared reference flow by source, application and return boundary"
+      source_ids:
+        - stone-florence-vri-2020
+        - ghgp-product-standard-2011
+    - id: calc_delivery
+      applies_to: "accepted_irrigation_rd"
+      rule: "Count the uniquely accepted in-scope package once across all trials, versions, payments and participating organizations."
+      inputs:
+        - cp_acceptance
+      output: "1 Item(s) per declared reference flow"
+      source_ids:
+        - oecd-frascati-2015
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "reference product"
+      requirement: "Show documented engineering uncertainty, experimental comparisons, characterized field and control conditions, finished work and acceptance linked to the exact work package. Separate the research contribution from equipment sales, license and deployment."
+      evidence: "Authorization, baseline, test and run records, versioned deliverable and signed acceptance"
+    - id: dq_traceability
+      applies_to: "trial activity"
+      requirement: "Reconcile test and control plot operation, dry versus wet passes and applicable runs with the site, time, equipment and checked meter boundaries. Preserve unresolved quantity, boundary or exchange identity as an explicit gap without a default."
+      evidence: "Configuration and run logs, calibration, market or source records and evidence of coverage"
+    - id: dq_overlap
+      applies_to: "bought supply, site services and effects"
+      requirement: "Reconcile duplicated assembly components, primary supplier methods, shared assets, water and electrical meters, treatment volumes and crop disposition. Distinguish measured and estimated quantities. Capture needed agronomic trial inputs separately, with suitable route and release evidence."
+      evidence: "Procurement and host records, utilization and supplier inventories, custody, source and time reconciliation"
+validation_rules:
+  - rule_id: validate_package
+    applies_to: "reference product and denominator"
+    rule: "Require signed authorization or equivalent approved scope, named parties and roles, an unresolved engineering question, actual agricultural engineering experiments and one signed accepted version. Use 1 Item(s) per declared reference flow for the package. Hold incomplete foreground eligibility if the public report or license is all that is available."
+    source_ids:
+      - un-cpc3-other-engineering
+      - oecd-frascati-2015
+      - flc-isscada-transfer-2020
+  - rule_id: validate_utilities
+    applies_to: "electricity and water"
+    rule: "Match the trial interval and continuity across dry and wet runs, controls and routine operation. Check electricity channel sums, volume units, water source and return compartment. Investigate apparent test withdrawals on dry passes, missing or overlapping boundaries, and unsupported estimates. An unknown amount or identity is inconclusive for the applicable inventory."
+    source_ids:
+      - stone-florence-vri-2020
+      - ghgp-product-standard-2011
+  - rule_id: validate_materials
+    applies_to: "trial equipment, supplies and outputs"
+    rule: "Verify actual interface and compatible lifetime allocation, project-caused input, distinctly measured discard and crop disposition. Reject double counting between a booked supplier scope and expanded components and between provider and host inventories. Do not treat the research result as a physical saving or an avoided product."
+    source_ids:
+      - oshaughnessy-isscada-beta-2018
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Service inventory per accepted variable-rate center-pivot irrigation engineering R&D evidence package"
+  downstream_use: "Attributable research procurement or project inventories"
+  allowed_use: "Compare only packages with equivalent engineering objective, field and control coverage, responsibility for hardware and site work, quality threshold and system boundary"
+  excluded_use: "Crop or irrigation service inventories, generic electronics and software development, field equipment manufacture, water-saving credits and forecasts, licenses or routine deployment"
+  required_metadata: "Agreement, named parties, package version and signed acceptance, technical baseline and question, configuration, test period, site, treatments and runs, supplier and shared-load boundaries, source water, applied volume and returns, equipment and crop disposition"
+  required_quality_disclosure: "Test and production split, meter and allocation lineage, measured and estimated amounts, comparability, uncertainties, unresolved identities or gaps and their effects on completeness"
+  update_trigger: "Change in technical objective, test configuration and coverage, service responsibility, water and energy supply, acceptance scope, inventory or disposition boundary"
+data_sources:
+  - id: "un-cpc3-other-engineering"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=406), subclass 81129, PDF p. 406"
+    used_for: "Agricultural engineering is within this broader engineering R&D subclass."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), §§2.5–2.20 and 2.47–2.50"
+    used_for: "R&D criteria and distinction between experimental prototypes and routine implementation or testing."
+  - id: "usda-ars-florence-2017"
+    type: "official_guidance"
+    reference: "[USDA ARS project 6082-13000-010-00D, FY 2017](https://www.ars.usda.gov/research/project?accnNo=432460&fy=2017), Progress Report, sub-objective 1a"
+    used_for: "Names the Bushland development CRADA with Valmont and records actual Florence installation, scans and use of prescriptions. Later proposed work and unrelated experiments are separate."
+  - id: "oshaughnessy-isscada-beta-2018"
+    type: "literature"
+    reference: "[O'Shaughnessy et al., Adapting a VRI Irrigation Scheduling System for Different Climates, 2018](https://www.irrigation.org/IA/FileUploads/IA/Resources/TechnicalPapers/2018/Adapting_Site-Specific_Irrigation_OSHAUGHNESSY.pdf#page=4), Figure 2(a) and instrumentation paragraph"
+    used_for: "Investigators document Florence 2017 beta layout and Valmont-fabricated mounts installed there. Site configurations and later subsystem modifications are location-specific."
+  - id: "stone-florence-vri-2020"
+    type: "literature"
+    reference: "[Stone et al., A Variable-Rate Irrigation Decision Support System for Corn in the U.S. Eastern Coastal Plain](https://www.ars.usda.gov/ARSUserFiles/60820500/Manuscripts/2020/Man1097.pdf#page=2), doi:10.13031/trans.13965, pp. 1296–1297, Materials and Methods, and pp. 1302–1303, conclusions; [USDA publication date record](https://www.ars.usda.gov/research/publications/publication/?seqNo115=372341)"
+    used_for: "Documents the completed Florence 2016–2019 trial, instruments, treatments and dry traversals in the report published 14 October 2020. It provides technical findings and experimental quantities without an attributable service LCI or recipient acceptance."
+  - id: "usda-ars-np211-2019"
+    type: "official_guidance"
+    reference: "[USDA ARS National Program 211 FY 2019 annual report](https://www.ars.usda.gov/ARSUserFiles/np211/NP211%20draft%20Annual%20Report%20FY19%20Final.pdf#page=5), p. 5, 2019 awards paragraph"
+    used_for: "Records a 2018 ISSCADA license to a center-pivot manufacturer and distinguishes the participating research units. It does not disclose accepted package versions."
+  - id: "flc-isscada-transfer-2020"
+    type: "official_guidance"
+    reference: "[Federal Laboratory Consortium, Sensor Based Variable Rate Irrigation Control Increases Crop Water Productivity](https://federallabs.org/flc-highlights/awards/sensor-based-variable-rate-irrigation-control-increases-crop-water-productivity-e5e3acd80aaa61181e17c9b9f0c44656), 2020 National Technology Focus award, transfer paragraphs"
+    used_for: "Identifies Valmont as transferee of integrated ISSCADA through three CRADAs and a patent license, identifies the field-testing role of the third Valmont agreement and distinguishes Dynamax and Acclima subsystem partnerships. No agreement exhibit or signed acceptance for a Florence version is published here."
+  - id: "usda-ars-wera1022-2021"
+    type: "official_guidance"
+    reference: "[WERA 1022 Multistate Research Activity Accomplishments Report](https://nimss.org/seas/52024), USDA-ARS Texas paragraph on ISSCADA"
+    used_for: "The participating USDA ARS team identifies Valmont Industries as the 2018 licensee and distinguishes the multistate research trials from other development projects."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), chapters 6–9 and 11"
+    used_for: "Service unit, attributable inventory boundary, site-specific evidence, physical allocation, and accounting separated from avoided-impact claims."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f5b5474c949449a96dcd7f1d4bc9d3a79f5a13d5bba93d9cd67103b8106d09ba"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7991"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7991
+          line: 62
+          column: 1
+        end:
+          offset: 11756
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized package with named parties, baseline scheduling practice, identified field and comparison plots, prior systems and data, and planned controls and test coverage |\n| starting_condition_role | Foreground research boundary from approved design to accepted deliverable and campaign-caused closeout with attributable upstream inventories |\n| product_classification_scope | CPC 3.0 81129 limited to integrated agricultural engineering R&D for sensor-controlled variable-rate center pivots tested in the field |\n| recursive_input_rule | Link a scope-matched upstream inventory once or expand its underlying activities. Reconcile the interface between the engineering provider, field host, equipment suppliers and partner labs before combining rows. |\n| upstream_dataset_requirement | Actual electricity region and delivery interface, verified water source and supply boundary, trial equipment configuration and manufacture, purchased testing boundary, and treatment routes |\n| disclosure | State project share and site and season coverage, dry and wet runs, failed and repeated work, research and farm boundaries, acceptance basis, supplier inclusions, crop and equipment disposition, and unresolved inventory |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_experiment | all stages | Include design, sensor integration and calibration, experimental crop setup where needed to create the test conditions, baseline and comparison runs, failed or repeated tests, analysis, verification, delivery and caused closeout. Subdivide unrelated agronomic experiments and routine farm production. Include contemporaneous conventional or rainfed controls only to the extent the experiment caused their preparation, monitoring or operation. | usda-ars-florence-2017; stone-florence-vri-2020; oecd-frascati-2015 |\n| boundary_field_operation | field trial | Tag each span or zone and time interval by dry sensing pass, wet application, setup, test comparison, other research or routine farm operation. Meter pivot travel, field electronics and pump operation at separable branches, or reconcile the main meter and included branches. Reconcile prescribed versus applied volume, source withdrawal, and measured or defensibly estimated return to the relevant source separately. Record actual experiment-specific activities even when the tested control strategy applies less water. | oshaughnessy-isscada-beta-2018; stone-florence-vri-2020; ghgp-product-standard-2011 |\n| boundary_supplier | bought hardware, partner work and site hosting | Establish whether the supplier provides a fabricated bracket or assembled instrument, a reusable asset, or an experimental service. Represent the supply at its actual handoff with matched geography, configuration and included activities. A component already inside a supplied assembly, or metering and water already inside a provider inventory, must be counted once. A site host or equipment partner may also be the research recipient; use the actual transaction and work records to distinguish these roles. | oshaughnessy-isscada-beta-2018; flc-isscada-transfer-2020; ghgp-product-standard-2011 |\n| boundary_end | accepted package and closeout | End at separately evidenced acceptance and attributable installation removal, returns, retention or treatment. Exclude recipient production deployment and future operation and farm yield or water-saving credits. Keep payments, cost sharing, licensing and royalties in financial records. Count only physical flows and eligible supplied activities in the inventory. | usda-ars-np211-2019; flc-isscada-transfer-2020; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 57
+          text: "# Research and development services in other engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7991
+              line: 62
+              column: 1
+            end:
+              offset: 8012
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26932"
+      family: "allocation"
+      span:
+        start:
+          offset: 26932
+          line: 338
+          column: 1
+        end:
+          offset: 28969
+          line: 346
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivision | trial and production operations | Directly assign dedicated trials, experimental comparison work and dedicated components. Split research and commercial operations by verified electricity and water meters, test intervals, equipment duty and zone events before allocating shared loads. Keep failed and aborted runs used to investigate the engineering question in the research package. | stone-florence-vri-2020; ghgp-product-standard-2011 |\n| allocation_shared | nonseparable facility loads, field assets and supplier activity | Where subdivision cannot resolve overlap, use a documented physical driver reflecting the source of the shared load. Prefer metered load contribution, then calibrated load-weighted operating minutes for variable power or tested flow multiplied by wet duration for a common water feed. For reusable embodied equipment use attributable test utilization divided by evidenced lifetime utilization on the same duty basis. Reconcile all uses and explain uncertainties in allocation. Unknown load, withdrawal or lifetime shares remain incomplete where material. | ghgp-product-standard-2011 |\n| allocation_outputs | evidence package, crops and equipment | Treat the report, software configuration and experimental data as one deliverable under a single acceptance. Record the actual crop and equipment destinations. If harvested crop or hardware is a separately useful co-product, first subdivide its attributable activities, then document any remaining physical causal allocation, or justify another basis where a physical relationship cannot be established. Where no co-product leaves, still include the documented attributable treatment of research material. Report comparative yield and water outcomes as technical findings outside the inventory; apply no avoided product or avoided use credit. | oecd-frascati-2015; stone-florence-vri-2020; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 57
+          text: "# Research and development services in other engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26932
+              line: 338
+              column: 1
+            end:
+              offset: 26972
+              line: 338
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37538"
+      family: "validation"
+      span:
+        start:
+          offset: 37538
+          line: 376
+          column: 1
+        end:
+          offset: 39052
+          line: 384
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_package | reference product and denominator | Require signed authorization or equivalent approved scope, named parties and roles, an unresolved engineering question, actual agricultural engineering experiments and one signed accepted version. Use 1 Item(s) per declared reference flow for the package. Hold incomplete foreground eligibility if the public report or license is all that is available. | un-cpc3-other-engineering; oecd-frascati-2015; flc-isscada-transfer-2020 |\n| validate_utilities | electricity and water | Match the trial interval and continuity across dry and wet runs, controls and routine operation. Check electricity channel sums, volume units, water source and return compartment. Investigate apparent test withdrawals on dry passes, missing or overlapping boundaries, and unsupported estimates. An unknown amount or identity is inconclusive for the applicable inventory. | stone-florence-vri-2020; ghgp-product-standard-2011 |\n| validate_materials | trial equipment, supplies and outputs | Verify actual interface and compatible lifetime allocation, project-caused input, distinctly measured discard and crop disposition. Reject double counting between a booked supplier scope and expanded components and between provider and host inventories. Do not treat the research result as a physical saving or an avoided product. | oshaughnessy-isscada-beta-2018; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 57
+          text: "# Research and development services in other engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37538
+              line: 376
+              column: 1
+            end:
+              offset: 37560
+              line: 376
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_experiment"
+      identity_kind: "explicit"
+      unit_id: "normative_7991"
+      source_span:
+        start:
+          offset: 9391
+          line: 77
+          column: 1
+        end:
+          offset: 9942
+          line: 77
+          column: 552
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_field_operation"
+      identity_kind: "explicit"
+      unit_id: "normative_7991"
+      source_span:
+        start:
+          offset: 9943
+          line: 78
+          column: 1
+        end:
+          offset: 10593
+          line: 78
+          column: 651
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_7991"
+      source_span:
+        start:
+          offset: 10594
+          line: 79
+          column: 1
+        end:
+          offset: 11262
+          line: 79
+          column: 669
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_end"
+      identity_kind: "explicit"
+      unit_id: "normative_7991"
+      source_span:
+        start:
+          offset: 11263
+          line: 80
+          column: 1
+        end:
+          offset: 11754
+          line: 80
+          column: 492
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_subdivision"
+      identity_kind: "explicit"
+      unit_id: "normative_26932"
+      source_span:
+        start:
+          offset: 27045
+          line: 342
+          column: 1
+        end:
+          offset: 27511
+          line: 342
+          column: 467
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_26932"
+      source_span:
+        start:
+          offset: 27512
+          line: 343
+          column: 1
+        end:
+          offset: 28185
+          line: 343
+          column: 674
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_26932"
+      source_span:
+        start:
+          offset: 28186
+          line: 344
+          column: 1
+        end:
+          offset: 28967
+          line: 344
+          column: 782
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_package"
+      identity_kind: "explicit"
+      unit_id: "normative_37538"
+      source_span:
+        start:
+          offset: 37633
+          line: 380
+          column: 1
+        end:
+          offset: 38119
+          line: 380
+          column: 487
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_utilities"
+      identity_kind: "explicit"
+      unit_id: "normative_37538"
+      source_span:
+        start:
+          offset: 38120
+          line: 381
+          column: 1
+        end:
+          offset: 38593
+          line: 381
+          column: 474
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_materials"
+      identity_kind: "explicit"
+      unit_id: "normative_37538"
+      source_span:
+        start:
+          offset: 38594
+          line: 382
+          column: 1
+        end:
+          offset: 39050
+          line: 382
+          column: 457
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7991"
+      source_span:
+        start:
+          offset: 7991
+          line: 62
+          column: 1
+        end:
+          offset: 8012
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7991"
+      source_span:
+        start:
+          offset: 8040
+          line: 66
+          column: 1
+        end:
+          offset: 9318
+          line: 73
+          column: 237
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26932"
+      source_span:
+        start:
+          offset: 26932
+          line: 338
+          column: 1
+        end:
+          offset: 26972
+          line: 338
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37538"
+      source_span:
+        start:
+          offset: 37538
+          line: 376
+          column: 1
+        end:
+          offset: 37560
+          line: 376
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f5b5474c949449a96dcd7f1d4bc9d3a79f5a13d5bba93d9cd67103b8106d09ba"
+  generated_content_sha256: "sha256:5fea22d79b341f84ebdbbb1cd27321d13c220263b5cebca8ca8f617bb46655de"

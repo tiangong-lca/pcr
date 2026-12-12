@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-chemical-and-pharmaceutical-products
 title:
-  en-US: "Intermediation services for retail trade of chemical and pharmaceutical products"
-  zh-CN: null
-status: scaffold
+  en-US: "Online marketplace intermediation for packaged household laundry detergent"
+  zh-CN: "原包装家用洗衣洗涤剂的在线零售撮合服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: "0.1.0"
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,51 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85527"
     title: "Intermediation services for retail trade of chemical and pharmaceutical products"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "One paid, received, retained and reconciled marketplace order line for a single new retail pack of ordinary household laundry detergent gel sold directly to a consumer by a legally separate professional retailer in a domestic UK transaction. The platform earns documented intermediation compensation and supplies no goods as principal."
+  classification_review:
+    status: accepted
+    scope: "The subclass covers chemical and pharmaceutical retail intermediation. This PCR covers only the defined domestic online marketplace route for one ordinary household laundry detergent retail pack."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: retained_detergent_line
+      reason: "The native count property and unit group are verified. No matching scoped intermediation service flow UUID was verified."
+    - row_id: catalogue_storage
+      reason: "Verify the actual purchased catalogue record storage basis and matching exchange."
+    - row_id: merchant_payout_processing
+      reason: "Verify actual purchased payout activity, settlement batch scope and corresponding exchange."
+    - row_id: purchased_case_support
+      reason: "Verify external platform support duty, handled agent-time basis and matching exchange."
+    - row_id: support_electricity
+      reason: "Verify marketplace support meter boundary, supply region, voltage and matching exchange."
+    - row_id: separately_purchased_refund
+      reason: "Verify the covered refund event scope and matching exchange before use."
+  unresolved_evidence:
+    - "The item-specific human verified buyer feedback documents receipt. The exact order revision and pack identity, domestic start and destination of fulfilment, buyer purpose, final retention, retail payment, attributable fee, credited amounts and cleared merchant payout are not joined in public records."
+    - "Study-specific platform resources, supplier quantities, amount ranges, allocation records and compatible background inventories are unverified. No historical rate or charge is assigned."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T20:47:24Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-036.md#cpc-85527
+    code: "85527"
+    mapping_type: narrower
+    scope: 独立职业商户向英国家庭买家供应一件普通零售包装家用洗衣凝胶液，经另设市场实际付费撮合，在实际收货并完成关账后留存的一行服务。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-036.json

@@ -1,11 +1,12 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.actuarial-services
+version: "0.1.0"
 title:
-  en-US: "Actuarial services"
-  zh-CN: null
-status: scaffold
+  en-US: "External actuarial memorandum for individual health insurance rate filing"
+  zh-CN: "个人健康保险费率申报的外部精算备忘录服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +29,55 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71630"
     title: "Actuarial services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review_status: pending
+  classification_review_status: accepted
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: accepted_memorandum
+      reason: Confirm the exchange for the accepted external individual-market Part III actuarial memorandum package. Generic count support does not establish the exchange identity.
+    - row_id: office_electricity
+      reason: Verify low-voltage electricity exchange and compatible supply region for each actual workplace.
+    - row_id: office_gas
+      reason: Verify pipeline gas exchange, energy basis and applicable upstream and combustion boundaries at the actual site.
+    - row_id: district_heat
+      reason: Verify the delivered district hot-water heat exchange and supplying network when present.
+    - row_id: laptop_hardware
+      reason: Verify an equivalent laptop hardware and end-of-life profile and the linkage with the count basis.
+    - row_id: hosted_compute
+      reason: Verify a service identity matching the actual virtual machine configuration, provider region and processor-hour basis.
+    - row_id: hosted_storage
+      reason: Verify separately covered managed object storage for the storage class and capacity-time basis if used.
+    - row_id: network_transfer
+      reason: Verify the actual network transfer service and its unduplicated segment and byte basis if separately modelled.
+    - row_id: subcontract_review
+      reason: Verify the identity and scope of purchased actuarial calculation checking by time if performed.
+    - row_id: travel_car
+      reason: Verify the transport service, vehicle class and vehicle-distance basis for actual booked legs.
+    - row_id: copy_paper
+      reason: Verify the grade-specific uncoated copier paper exchange for actual print stock.
+    - row_id: paper_waste
+      reason: Verify the source-separated office paper waste exchange and actual treatment pathway.
+  unresolved_support_identities:
+    - "The public native detail records in docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json establish the generic count property and Units of items unit group. Verify all other flow properties and unit groups against the actual selected exchanges."
+  unresolved_quantitative_evidence:
+    - "Obtain authorized engagement and supplier records for accepted counts, task activity quantities and material ranges. The redacted filing documents work and roles without reporting the consultant's environmental inventory, standard workload or client acceptance record."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T13:06:56Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-007.md#cpc-71630
+    code: "71630"
+    mapping_type: narrower
+    scope: 由外部咨询精算师为一家美国个人商业健康保险发行人完成、交付且获验收的单一风险池费率申报周期精算备忘录，包括附表及正式签证。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-007.json
+updated_at_utc: "2026-12-02T13:01:38Z"

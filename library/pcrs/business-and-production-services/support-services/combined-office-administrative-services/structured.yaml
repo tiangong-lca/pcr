@@ -1,10 +1,866 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85931"
-  title: "Combined office administrative services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.combined-office-administrative-services"
+  classification_refs: "CPC 3.0 85931 Combined office administrative services, narrower scope"
+  covered_products: "One accepted and reconciled full quarter of multiple routine administrative functions delivered under one package to a U.S. business by a legally distinct provider"
+  excluded_products: "Single-function office work, staffing, independent audit or advisory work, investment or portfolio operations, separate leasing, equipment or stand-alone IT services"
+  representative_product: "A single-quarter package of routine clerical work and payroll administration received under one external office support contract"
+  production_route: "Establish contracted functions and effective service period → deliver and document the recurring work → reconcile delivery and acceptance for each included function → close the period and applicable fee"
+  market_state: "Full period delivered, each included function documented and accepted, agreed charges and adjustments reconciled"
+functional_unit:
+  what: "Supply multiple routine office administration functions as one contracted package to one client by a legally distinct external provider"
+  how_much: "1 accepted and reconciled full-quarter office administration bundle"
+  how_well: "Document at least two distinct delivered functions and their client acceptance with the applicable approved charge and correction records"
+  how_long_or_cycle: "One full calendar quarter of service and its attributable onboarding and closeout through the declared evidence cutoff"
+  reference_flow_link: "accepted_office_bundle"
+system_boundary:
+  rules:
+    - rule_id: scope_delivery
+      applies_to: "Supplier activity"
+      rule: "Include attributable preparation, routine service delivery, handoff and client acceptance support. Verify responsibility with contracts and workload evidence when people and facilities serve both the supplier and client."
+      source_ids:
+        - anworth-pia-dec-2008
+        - anworth-2009-audited
+        - ghg-product-standard
+    - rule_id: split_deliverables
+      applies_to: "Supplier-to-client boundary"
+      rule: "Separate specialist audit and advice, investment and separately supplied staffing, property, equipment, telecom and IT outputs. Count actual resources used for the eligible routine bundle when attributable and disjoint from resources assigned to the separate outputs. Where the material shares cannot be isolated, hold quantitative use."
+      source_ids:
+        - unsd-cpc-3
+        - anworth-pia-dec-2008
+        - anworth-2009-audited
+        - ghg-product-standard
+    - rule_id: cover_upstream
+      applies_to: "Facilities, equipment and purchased services"
+      rule: "Check where activities actually occur and who accounts for energy and equipment. Screen heating, cooling, water, materials and toner, owned and supplier hardware production and end of life, digital hosting or telecom, postal transport, material travel, waste and direct emissions. Add each material exchange separately with appropriate evidence and document exclusions."
+      source_ids:
+        - anworth-pia-dec-2008
+        - ghg-product-standard
+    - rule_id: period_close
+      applies_to: "Period cutoffs"
+      rule: "Tie relevant early setup, later rework and authorized adjustments to their original package periods. Settlement after quarter end does not shift the service period. Keep the same cutoff for eligibility and resource reconciliation and identify late corrections for subsequent revision."
+      source_ids:
+        - anworth-pia-dec-2008
+        - anworth-2009-quarter-reports
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Legally distinct supplier, effective routine office package and applicable client service period"
+  starting_condition_role: "Start of attributable foreground service setup and recurring delivery, including an evidenced share of reusable setup"
+  product_classification_scope: "CPC 3.0 85931 contract office administration narrowed to a delivered and accepted full-quarter routine package"
+  recursive_input_rule: "Include established attributable energy, equipment, consumables, contracted inputs and waste treatment upstream without overlapping exchange boundaries"
+  upstream_dataset_requirement: "Match actual quantity unit, service or product scope, technology, region and period, and check supplier coverage for integrated equipment, energy and treatment"
+  disclosure: "Declare supplier and client roles, related-party or shared staff and sites, service mix and dates, accepted work and adjustments, exclusions, unmatched exchanges and allocation limits"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted and reconciled full-quarter outsourced routine office administration bundle"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Masked supplier and client keys with separate legal entities and any related-party overlaps"
+    - "Contract and effective amendment or scope version"
+    - "Full quarter dates with reporting cohort and evidence cutoff"
+    - "Delivered function mix and service level or workload"
+    - "Function-level delivery and client acceptance evidence with masked record links"
+    - "Applicable fee and settlement reconciliation with correction state"
+    - "Sites and delivery mode with task-resource coverage"
+    - "Separated services and allocation method with gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_quarter_bundle
+    applies_to: "accepted_office_bundle"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_acceptance to count each qualifying reconciled original bundle period once. Use the eligible count N as the common inventory denominator."
+  - id: keep_exchange_units
+    applies_to: "Inventory rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Divide the quantity of each attributable resource by N, retaining its measured or supplier-reported numerator unit. Task hours and charges alone establish neither an exchange quantity nor the reference count."
+process_map:
+  - id: perform_admin
+    name: "Carry out contracted routine administration"
+    inclusion: "required"
+    inclusion_condition: "Effective package and at least two qualifying delivered functions"
+    role: "Deliver the documented functions"
+    quantitative_reference: "Resources per accepted bundle"
+  - id: handle_records
+    name: "Handle records and routine correspondence"
+    inclusion: "conditional"
+    inclusion_condition: "Stand-alone purchase or physical handling attributable to functions in the eligible bundle"
+    role: "Store or transmit supporting office records"
+    quantitative_reference: "Resources per accepted bundle"
+  - id: close_package
+    name: "Confirm and reconcile the service quarter"
+    inclusion: "required"
+    inclusion_condition: "Client acceptance and fee reconciliation can be joined to actual service work"
+    role: "Evidence of accepted delivery and financial closure"
+    quantitative_reference: "1 reconciled full-quarter bundle"
+process_inventory:
+  - id: perform_admin
+    label: "Carry out contracted routine administration"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office electricity"
+          name: "Purchased grid electricity at the office supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use facility or device submeter consumption. Where shared, reconcile the attributed device and relevant shared facility loads to facility totals."
+          amount:
+            expression: "Attributable office electricity in kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: copy_paper
+          role: "Copy paper"
+          name: "Uncoated white office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include consumed stock matched to the actual paper specification where this kind of paper is used. Quantify separately evidenced different stocks as separate exchanges."
+          amount:
+            expression: "Attributable mass of copy paper in kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_office_paper
+          role: "Separated waste office copy paper"
+          name: "Separated waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include physically segregated paper sent for recorded waste treatment where applicable. Preserve the waste handoff and exclude waste already covered by a verified purchased service."
+          amount:
+            expression: "Attributable separated office copy paper waste in kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        []
+  - id: handle_records
+    label: "Handle records and routine correspondence"
+    inputs:
+      product:
+        - row_id: physical_archive
+          role: "Purchased physical records storage"
+          name: "Physical archive carton storage service"
+          flow_type: "product"
+          property_unit: "Storage occupancy time / carton-day"
+          description: "Include supplier-recorded occupied carton-days attributable to routine administration where that purchase exists. Use a matching storage service and check coverage of transport and facility energy."
+          amount:
+            expression: "Attributable archive carton-days divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_archive
+              source_ids:
+                - anworth-pia-dec-2008
+                - ghg-product-standard
+            ranges: []
+        - row_id: letter_dispatch
+          role: "Ordinary letter dispatch"
+          name: "Domestic ordinary letter postal service in the verified weight band"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count dispatched ordinary letters in one verified postal product and weight band. Separate postal service from any independent bulk mailing output or any already covered transport."
+          amount:
+            expression: "Attributable ordinary letters accepted by the postal supplier divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_post
+              source_ids:
+                - unsd-cpc-3
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close_package
+    label: "Confirm and reconcile the service quarter"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_office_bundle
+          role: "Accepted quarter of combined administration"
+          name: "Accepted and reconciled full-quarter outsourced routine office administration bundle"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one qualifying bundle using the matched contract, delivery records for the documented combination, client acceptance and final fee and adjustment reconciliation."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - unsd-cpc-3
+                - anworth-pia-dec-2008
+                - anworth-2009-audited
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: trace_before_allocation
+    applies_to: "Shared staff, equipment and sites"
+    rule: "Subdivide direct material and supplier activity by scope, client, site and function. Allocate shared device loads from recorded duty time and measured power by operating state. Allocate shared facility loads from evidence of served area and occupancy time where they explain use. Use attributed device time, archive carton-days or handled letters only for pools for which that driver is causal and compatible. Reconcile direct, allocated and unassigned activities to measured supplier or site totals."
+    source_ids:
+      - anworth-2009-audited
+      - ghg-product-standard
+  - rule_id: isolate_other_scope
+    applies_to: "Parallel and adjacent services"
+    rule: "Record routine function time and physical resources by the supplier and client roles actually served, including staff working for both parties. Keep separately supplied premises, staffing, equipment, independent specialist activity and other clients in distinct pools. Trace verified externally provided supporting services once. Inseparable material overlap or a missing causal basis blocks quantitative use."
+    source_ids:
+      - unsd-cpc-3
+      - anworth-pia-dec-2008
+      - anworth-2009-audited
+      - ghg-product-standard
+  - rule_id: reconcile_periods
+    applies_to: "Rework and service windows"
+    rule: "Count each unique client and package for the full accepted quarter once. A partial quarter, duplicate milestone, unresolved rejection or single-function period contributes zero reference items. Attribute failed work, shared setup and agreed corrections to their originating service and time pool where causal evidence supports the link. Link later approved corrections to the original quarter without counting another item and disclose the closeout policy."
+    source_ids:
+      - anworth-pia-dec-2008
+      - anworth-2009-quarter-reports
+      - ghg-product-standard
+  - rule_id: separate_payment
+    applies_to: "Fees and recorded activity"
+    rule: "Use fees, credits and settlement postings to demonstrate scope and financial reconciliation. Use actual physical quantities or documented activity measures for the foreground and causal allocation. Exclude currency, client payroll disbursements and equity from exchange quantities and allocation drivers. Require N greater than zero for normalization."
+    source_ids:
+      - anworth-pia-dec-2008
+      - anworth-2009-audited
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "close_package"
+      flow_role: "Qualifying service output"
+      record_type: "Agreement, supplier work records, client acceptance and financial close"
+      raw_fields: "Masked client, supplier and package keys, agreement version, quarter dates, routine function register, delivered work and dates, client acceptance status, amount and reconciliation evidence, adjustments and disputes"
+      collection_method: "Match the effective agreement with actual work records by distinct routine function, client signoff or documented equivalent, and applicable invoice or fee-ledger settlement. Map any cross-period or bundled payment to the eligible service period with reconciling records."
+      unit: "Item(s)"
+      frequency: "Each contract quarter and closeout changes"
+      temporal_coverage: "Full calendar quarter and declared evidence cutoff"
+      site_scope: "One legally distinct supplier and client with matching agreement and service sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Protected matched keys, dated records per function, reviewed acceptance and settlement"
+    - protocol_id: cp_work
+      process_id: "perform_admin"
+      flow_role: "Allocation driver and service coverage"
+      record_type: "Time and duty logs, work queue and asset records"
+      raw_fields: "Function, client or pool key, period, recorded time, device state, occupancy, site, duty or workload and role"
+      collection_method: "Reconcile logged workload to service records and resource periods. Separate supplier work from client work and identify shared, dedicated and residual use."
+      unit: "h"
+      frequency: "Each task or justified sampled interval"
+      temporal_coverage: "Full quarter with attributable setup and later rework"
+      site_scope: "Supplier and attributable service activity at any client site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed timing and scope, documented sampling, balanced resource pool"
+    - protocol_id: cp_power
+      process_id: "perform_admin"
+      flow_role: "Office electricity"
+      record_type: "Meter, bill, submeter and equipment logs"
+      raw_fields: "Meter and site, supply region and voltage, period, kWh, device draw and use, covered space, allocation key"
+      collection_method: "Reconcile measured meter and allocated loads using cp_work and actual meter coverage. Resolve whether a separate lease or hosting dataset already covers the same electricity."
+      unit: "kWh"
+      frequency: "Meter interval and billing cycle"
+      temporal_coverage: "Quarter plus attributable setup and closeout activity"
+      site_scope: "Performing office or compatible shared site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified meter and assignment boundary, equipment duty and shared load reconciliation"
+    - protocol_id: cp_paper
+      process_id: "perform_admin"
+      flow_role: "Copy paper input"
+      record_type: "Stock issue and item specification records"
+      raw_fields: "Office, stock code, sheet or pack count, dimensions and grammage or pack net mass, issue/return balances, client or task key"
+      collection_method: "Net the service's actual paper issues and returns. Use the verified net mass or sheet count times measured sheet mass, with declared conversions."
+      unit: "kg"
+      frequency: "Stock issue or reconciliation period"
+      temporal_coverage: "Full quarter and attributable corrective work"
+      site_scope: "Office or attributable offsite preparation"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched stock movements, part type, documented net mass and balance"
+    - protocol_id: cp_waste
+      process_id: "perform_admin"
+      flow_role: "Separated office paper waste"
+      record_type: "Weighing, pickup and treatment records"
+      raw_fields: "Waste stream, weight, site and date, customer/activity share, collector and facility, treatment class"
+      collection_method: "Reconcile segregated waste mass to weigh records and actual handoff. Apply a documented partition when several activities use one stream."
+      unit: "kg"
+      frequency: "Each attributable waste collection"
+      temporal_coverage: "Generation and linked collection or closeout intervals"
+      site_scope: "Performing office and identified collection or treatment scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh records, custody and treatment boundary, no duplicated contracted treatment"
+    - protocol_id: cp_archive
+      process_id: "handle_records"
+      flow_role: "Purchased physical records storage"
+      record_type: "Supplier activity record and storage register"
+      raw_fields: "Supplier service scope, archive account, masked record group, carton-day basis, dates, transfer and service coverage"
+      collection_method: "Match actual occupied carton-days to eligible administrative records and reconcile shared use against supplier totals. Keep transportation coverage explicit."
+      unit: "carton-day"
+      frequency: "Each supplier activity period"
+      temporal_coverage: "Matched service quarter and attributable closeout use"
+      site_scope: "Actual contracted archive service and storage site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual storage ledger, supplier basis and reconciled occupancy"
+    - protocol_id: cp_post
+      process_id: "handle_records"
+      flow_role: "Ordinary letter dispatch"
+      record_type: "Dispatch and postal supplier acceptance records"
+      raw_fields: "Postal product, dispatch date, piece count by confirmed weight band, task or client key, embedded transfer scope"
+      collection_method: "Count post-office-accepted ordinary pieces by verified product and weight band. Reconcile duplicates and any separate fulfillment or delivery service coverage."
+      unit: "Item(s)"
+      frequency: "Each recorded dispatch"
+      temporal_coverage: "Full quarter and attributable later dispatch"
+      site_scope: "Actual contracted postal product and applicable service area"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dispatch and supplier receipt counts, matched band and verified coverage"
+  calculation_rules:
+    - id: count_bundles
+      applies_to: "accepted_office_bundle"
+      rule: "Count distinct accepted packages for a complete quarter and confirm at least two delivered eligible functions, fee reconciliation and complete closeout under cp_acceptance."
+      inputs:
+        - cp_acceptance
+      output: "Eligible count N"
+      source_ids:
+        - anworth-pia-dec-2008
+        - anworth-2009-quarter-reports
+    - id: calc_power
+      applies_to: "office_electricity"
+      rule: "Sum direct and physically allocated attributable kWh and divide by N."
+      inputs:
+        - cp_power
+        - cp_work
+        - N
+      output: "kWh per accepted bundle"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_paper
+      applies_to: "copy_paper"
+      rule: "Sum net attributable paper mass in kg and divide by N."
+      inputs:
+        - cp_paper
+        - cp_work
+        - N
+      output: "kg copy paper per accepted bundle"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_waste
+      applies_to: "waste_office_paper"
+      rule: "Sum traced or physically allocated segregated office copy paper waste in kg and divide by N."
+      inputs:
+        - cp_waste
+        - cp_work
+        - N
+      output: "kg segregated waste copy paper per accepted bundle"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_archive
+      applies_to: "physical_archive"
+      rule: "Sum attributable supplier-recorded occupied carton-days and divide by N."
+      inputs:
+        - cp_archive
+        - N
+      output: "carton-day per accepted bundle"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_post
+      applies_to: "letter_dispatch"
+      rule: "Sum the attributable postal pieces for the verified product and weight band and divide by N."
+      inputs:
+        - cp_post
+        - N
+      output: "Posted pieces per accepted bundle"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_delivery
+      applies_to: "Eligible functions and acceptance"
+      requirement: "Confirm multiple actual distinct functions were part of one paid package and each was delivered and accepted under the applicable terms. Keep names of staff, raw identifiers and confidential records in protected source systems."
+      evidence: "Linked and masked agreement, task, acceptance and settlement records"
+    - id: quality_inventory
+      applies_to: "Resource limits and sources"
+      requirement: "Check geography, period, service composition, data reliability, equipment and supplier coverage, and defensible resource attribution for each material exchange. Flag missing amounts or uncertain exchange identity rather than presuming zero."
+      evidence: "Meter and supplier records, stock balances, workload samples, matching background datasets and allocation reconciliation"
+    - id: quality_cutoff
+      applies_to: "Corrections and comparability"
+      requirement: "Tie invoice timing and replacements to the same service quarter and retain a revision record. Record workload and service level per function so users can restrict comparisons to equivalent function combinations and intensity."
+      evidence: "Closeout and change log, approved service evidence and actual delivery indicators"
+validation_rules:
+  - rule_id: validate_bundle
+    applies_to: "Service and parties"
+    rule: "Require two distinct delivered and accepted routine functions under one package, a legally distinct outside supplier and a full covered quarter with reconciled charges. Document related-party and personnel overlap. Reject new output when supporting records cover only a single service, an invoice, or contractual availability."
+    source_ids:
+      - unsd-cpc-3
+      - anworth-pia-dec-2008
+      - anworth-2009-audited
+  - rule_id: validate_close
+    applies_to: "Counting and cutoff"
+    rule: "Reconcile unique client, agreement and period keys. Link accepted delivery and fee adjustments while retaining the original service period. Exclude duplicate, partial, unaccepted or unreconciled periods from N."
+    source_ids:
+      - anworth-pia-dec-2008
+      - anworth-2009-quarter-reports
+  - rule_id: validate_inventory
+    applies_to: "Foreground and upstream"
+    rule: "Require one positive N and preserve each numerator unit. Verify supplier and client boundary ownership and resource reconciliation. Check for independent service outputs, duplicated supplier coverage and missing material activity or unit identity before quantitative use."
+    source_ids:
+      - ghg-product-standard
+      - anworth-2009-audited
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and foreground verification, use per accepted office bundle in a matching quarterly outsourced scope and geography, with comparable function mix, workload and delivery modes."
+  excluded_use: "In-house office operations, individually supplied office tasks, property rent or staff placement, professional audit or advisory service, and cost-derived environmental quantities"
+  required_metadata: "Masked party and package identifiers, agreements and dates, function and service-level mix, acceptance and settlement state, site and supplier coverage and allocation method"
+  required_quality_disclosure: "Scope and closure evidence, third-party coverage, allocation residuals and uncertainty, documented exclusions and open exchange or activity gaps"
+  update_trigger: "Change in contract scope, service period, function mix, performing supplier, delivery model, material equipment, facility or subcontracting coverage, or reconciliation and allocation records"
+data_sources:
+  - id: "unsd-cpc-3"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 458–459, subclasses 85931, 85932, 85934 and 85939](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=458)"
+    used_for: "Contracted routine office administration combinations and separation from stand-alone office services"
+  - id: "anworth-pia-july-2008"
+    type: "standard"
+    reference: "[Anworth and Pacific Income Advisers administrative services agreement, signed July 25, 2008, Exhibit 10.16, pp. 1–2 and Schedules A-1 and A-2](https://www.sec.gov/Archives/edgar/data/1047884/000119312508229622/dex1016.htm)"
+    used_for: "Original signed parties, scheduled functions, equipment and older billing language"
+  - id: "anworth-pia-dec-2008"
+    type: "standard"
+    reference: "[Anworth and Pacific Income Advisers administrative services agreement, effective December 29, 2008, Exhibit 10.31, recital, §§1, 3, 6, 9.12 and Schedules A-1 and A-2](https://www.sec.gov/Archives/edgar/data/1047884/000119312509052332/dex1031.htm)"
+    used_for: "Operative legal entities, services and equipment, records responsibilities and quarterly fee reconciliation"
+  - id: "anworth-2009-proxy"
+    type: "literature"
+    reference: "[Anworth 2009 definitive proxy statement, p. 32, Agreements with Pacific Income Advisers, Inc.](https://www.sec.gov/Archives/edgar/data/1047884/000119312509083280/ddef14a.htm)"
+    used_for: "Agreement chronology, relationship, separate rent and reported activities. The signed December text supplies the payment terms for the selected historical route."
+  - id: "anworth-2009-quarter-reports"
+    type: "literature"
+    reference: "Anworth [Form 10-Q for March 31, 2009 p. 21](https://www.sec.gov/Archives/edgar/data/1047884/000119312509097925/d10q.htm) and [Form 10-Q for June 30, 2009 pp. 22–23](https://www.sec.gov/Archives/edgar/data/1047884/000119312509165557/d10q.htm), Note 9, Agreements with Pacific Income Advisers, Inc."
+    used_for: "Recipient's quarterly administrative service and paid-fee disclosures, separately from rent"
+  - id: "anworth-2009-audited"
+    type: "literature"
+    reference: "[Anworth FY2009 Form 10-K, audited financial statements, Note 9, Agreements with Pacific Income Advisers, Inc., p. F-28](https://www.sec.gov/Archives/edgar/data/1047884/000119312510041686/d10k.htm)"
+    used_for: "Actual recurring purchased administration and equipment, affiliated roles, annual aggregate payment and separately reported sublease charges"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable boundary, evidence collection, subdivision and causal allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6c93852290a6902a4bf5d92a62cf42bcd54986442876f226cca4af1b058e6adc"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6525"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6525
+          line: 59
+          column: 1
+        end:
+          offset: 9358
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Legally distinct supplier, effective routine office package and applicable client service period |\n| starting_condition_role | Start of attributable foreground service setup and recurring delivery, including an evidenced share of reusable setup |\n| product_classification_scope | CPC 3.0 85931 contract office administration narrowed to a delivered and accepted full-quarter routine package |\n| recursive_input_rule | Include established attributable energy, equipment, consumables, contracted inputs and waste treatment upstream without overlapping exchange boundaries |\n| upstream_dataset_requirement | Match actual quantity unit, service or product scope, technology, region and period, and check supplier coverage for integrated equipment, energy and treatment |\n| disclosure | Declare supplier and client roles, related-party or shared staff and sites, service mix and dates, accepted work and adjustments, exclusions, unmatched exchanges and allocation limits |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| scope_delivery | Supplier activity | Include attributable preparation, routine service delivery, handoff and client acceptance support. Verify responsibility with contracts and workload evidence when people and facilities serve both the supplier and client. | anworth-pia-dec-2008, anworth-2009-audited, ghg-product-standard |\n| split_deliverables | Supplier-to-client boundary | Separate specialist audit and advice, investment and separately supplied staffing, property, equipment, telecom and IT outputs. Count actual resources used for the eligible routine bundle when attributable and disjoint from resources assigned to the separate outputs. Where the material shares cannot be isolated, hold quantitative use. | unsd-cpc-3, anworth-pia-dec-2008, anworth-2009-audited, ghg-product-standard |\n| cover_upstream | Facilities, equipment and purchased services | Check where activities actually occur and who accounts for energy and equipment. Screen heating, cooling, water, materials and toner, owned and supplier hardware production and end of life, digital hosting or telecom, postal transport, material travel, waste and direct emissions. Add each material exchange separately with appropriate evidence and document exclusions. | anworth-pia-dec-2008, ghg-product-standard |\n| period_close | Period cutoffs | Tie relevant early setup, later rework and authorized adjustments to their original package periods. Settlement after quarter end does not shift the service period. Keep the same cutoff for eligibility and resource reconciliation and identify late corrections for subsequent revision. | anworth-pia-dec-2008, anworth-2009-quarter-reports, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 9
+              column: 1
+            end:
+              offset: 267
+              line: 9
+              column: 60
+          text: "# Quarterly outsourced routine office administration bundle"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6525
+              line: 59
+              column: 1
+            end:
+              offset: 6546
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15603"
+      family: "allocation"
+      span:
+        start:
+          offset: 15603
+          line: 203
+          column: 1
+        end:
+          offset: 17933
+          line: 212
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_before_allocation | Shared staff, equipment and sites | Subdivide direct material and supplier activity by scope, client, site and function. Allocate shared device loads from recorded duty time and measured power by operating state. Allocate shared facility loads from evidence of served area and occupancy time where they explain use. Use attributed device time, archive carton-days or handled letters only for pools for which that driver is causal and compatible. Reconcile direct, allocated and unassigned activities to measured supplier or site totals. | anworth-2009-audited, ghg-product-standard |\n| isolate_other_scope | Parallel and adjacent services | Record routine function time and physical resources by the supplier and client roles actually served, including staff working for both parties. Keep separately supplied premises, staffing, equipment, independent specialist activity and other clients in distinct pools. Trace verified externally provided supporting services once. Inseparable material overlap or a missing causal basis blocks quantitative use. | unsd-cpc-3, anworth-pia-dec-2008, anworth-2009-audited, ghg-product-standard |\n| reconcile_periods | Rework and service windows | Count each unique client and package for the full accepted quarter once. A partial quarter, duplicate milestone, unresolved rejection or single-function period contributes zero reference items. Attribute failed work, shared setup and agreed corrections to their originating service and time pool where causal evidence supports the link. Link later approved corrections to the original quarter without counting another item and disclose the closeout policy. | anworth-pia-dec-2008, anworth-2009-quarter-reports, ghg-product-standard |\n| separate_payment | Fees and recorded activity | Use fees, credits and settlement postings to demonstrate scope and financial reconciliation. Use actual physical quantities or documented activity measures for the foreground and causal allocation. Exclude currency, client payroll disbursements and equity from exchange quantities and allocation drivers. Require N greater than zero for normalization. | anworth-pia-dec-2008, anworth-2009-audited, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 9
+              column: 1
+            end:
+              offset: 267
+              line: 9
+              column: 60
+          text: "# Quarterly outsourced routine office administration bundle"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15603
+              line: 203
+              column: 1
+            end:
+              offset: 15643
+              line: 203
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25614"
+      family: "validation"
+      span:
+        start:
+          offset: 25614
+          line: 245
+          column: 1
+        end:
+          offset: 26813
+          line: 253
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_bundle | Service and parties | Require two distinct delivered and accepted routine functions under one package, a legally distinct outside supplier and a full covered quarter with reconciled charges. Document related-party and personnel overlap. Reject new output when supporting records cover only a single service, an invoice, or contractual availability. | unsd-cpc-3, anworth-pia-dec-2008, anworth-2009-audited |\n| validate_close | Counting and cutoff | Reconcile unique client, agreement and period keys. Link accepted delivery and fee adjustments while retaining the original service period. Exclude duplicate, partial, unaccepted or unreconciled periods from N. | anworth-pia-dec-2008, anworth-2009-quarter-reports |\n| validate_inventory | Foreground and upstream | Require one positive N and preserve each numerator unit. Verify supplier and client boundary ownership and resource reconciliation. Check for independent service outputs, duplicated supplier coverage and missing material activity or unit identity before quantitative use. | ghg-product-standard, anworth-2009-audited |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 9
+              column: 1
+            end:
+              offset: 267
+              line: 9
+              column: 60
+          text: "# Quarterly outsourced routine office administration bundle"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25614
+              line: 245
+              column: 1
+            end:
+              offset: 25636
+              line: 245
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6525"
+      source_span:
+        start:
+          offset: 7678
+          line: 74
+          column: 1
+        end:
+          offset: 8006
+          line: 74
+          column: 329
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "split_deliverables"
+      identity_kind: "explicit"
+      unit_id: "normative_6525"
+      source_span:
+        start:
+          offset: 8007
+          line: 75
+          column: 1
+        end:
+          offset: 8477
+          line: 75
+          column: 471
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "cover_upstream"
+      identity_kind: "explicit"
+      unit_id: "normative_6525"
+      source_span:
+        start:
+          offset: 8478
+          line: 76
+          column: 1
+        end:
+          offset: 8960
+          line: 76
+          column: 483
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "period_close"
+      identity_kind: "explicit"
+      unit_id: "normative_6525"
+      source_span:
+        start:
+          offset: 8961
+          line: 77
+          column: 1
+        end:
+          offset: 9356
+          line: 77
+          column: 396
+    - pointer: "/allocation_rules/0"
+      rule_id: "trace_before_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_15603"
+      source_span:
+        start:
+          offset: 15716
+          line: 207
+          column: 1
+        end:
+          offset: 16327
+          line: 207
+          column: 612
+    - pointer: "/allocation_rules/1"
+      rule_id: "isolate_other_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_15603"
+      source_span:
+        start:
+          offset: 16328
+          line: 208
+          column: 1
+        end:
+          offset: 16875
+          line: 208
+          column: 548
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_periods"
+      identity_kind: "explicit"
+      unit_id: "normative_15603"
+      source_span:
+        start:
+          offset: 16876
+          line: 209
+          column: 1
+        end:
+          offset: 17460
+          line: 209
+          column: 585
+    - pointer: "/allocation_rules/3"
+      rule_id: "separate_payment"
+      identity_kind: "explicit"
+      unit_id: "normative_15603"
+      source_span:
+        start:
+          offset: 17461
+          line: 210
+          column: 1
+        end:
+          offset: 17931
+          line: 210
+          column: 471
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_bundle"
+      identity_kind: "explicit"
+      unit_id: "normative_25614"
+      source_span:
+        start:
+          offset: 25709
+          line: 249
+          column: 1
+        end:
+          offset: 26136
+          line: 249
+          column: 428
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_close"
+      identity_kind: "explicit"
+      unit_id: "normative_25614"
+      source_span:
+        start:
+          offset: 26137
+          line: 250
+          column: 1
+        end:
+          offset: 26443
+          line: 250
+          column: 307
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_25614"
+      source_span:
+        start:
+          offset: 26444
+          line: 251
+          column: 1
+        end:
+          offset: 26811
+          line: 251
+          column: 368
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6525"
+      source_span:
+        start:
+          offset: 6525
+          line: 59
+          column: 1
+        end:
+          offset: 6546
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6525"
+      source_span:
+        start:
+          offset: 6574
+          line: 63
+          column: 1
+        end:
+          offset: 7605
+          line: 70
+          column: 201
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15603"
+      source_span:
+        start:
+          offset: 15603
+          line: 203
+          column: 1
+        end:
+          offset: 15643
+          line: 203
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25614"
+      source_span:
+        start:
+          offset: 25614
+          line: 245
+          column: 1
+        end:
+          offset: 25636
+          line: 245
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6c93852290a6902a4bf5d92a62cf42bcd54986442876f226cca4af1b058e6adc"
+  generated_content_sha256: "sha256:df982aed2a99212245d7fa241df54cd7bcff13af850110dd3bbdfeaba305e850"

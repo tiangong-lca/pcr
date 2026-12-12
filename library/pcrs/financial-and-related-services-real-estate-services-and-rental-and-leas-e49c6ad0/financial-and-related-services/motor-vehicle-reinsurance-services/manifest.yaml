@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.motor-vehicle-reinsurance-services
 title:
-  en-US: "Motor vehicle reinsurance services"
-  zh-CN: null
-status: scaffold
+  en-US: Direct quota-share reinsurance of private collector motor vehicles
+  zh-CN: 私人收藏机动车风险的直接成数再保险服务
+version: 0.1.0
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,42 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71431"
-    title: "Motor vehicle reinsurance services"
-    mapping_type: exact
+    title: Motor vehicle reinsurance services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  translation_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  classification_review:
+    status: accepted
+    reason: The executed Essentia and Hagerty Re treaty and actual 2026 reporting establish direct proportional assumption on the underlying US collector-auto book. This scope isolates the actually ceded motor portfolio from inception, limits it to an evidenced monthly close, and separates it from predecessor, transition and onward reinsurance work.
+  unresolved_flow_identities:
+    - row_id: motor_quota_month
+      reason: Confirm a native output flow for a completed direct quota-share motor treaty month. The verified item property and unit group establish count semantics only.
+    - row_id: office_electricity
+      reason: Match electricity to the actual reinsurance delivery site, supply boundary, grid or supplier and voltage. The retained low-voltage flow is geographically scoped to China.
+    - row_id: treaty_hosting
+      reason: Verify the actual purchased hosting delivery and match its native flow and recorded unit to the attributable service.
+    - row_id: office_paper
+      reason: Confirm the actual purchased office paper grade and corresponding native flow when evidenced.
+    - row_id: waste_office_paper
+      reason: Confirm the actual office paper waste stream and treatment boundary before selecting a native flow.
+  unresolved_evidence:
+    - Public disclosures establish actual assumption and monthly activity but do not identify an isolated Section B month accepted by the cedant with matched cohort and close records. A completed foreground dataset requires that evidence.
+    - Facility, computing, supplier, consumables and waste coverage, actual physical quantities and defensible quantitative ranges require study-specific evidence. Financial disclosures supply no physical defaults.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T18:23:24Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-025.md#cpc-71431
+    code: "71431"
+    mapping_type: narrower
+    scope: One independently evidenced reconciled calendar month of directly assumed proportional risks from an original insurer for a private collector motor portfolio, limited to evidenced motor-only new or renewed policy terms under one signed direct quota-share treaty.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-025.json

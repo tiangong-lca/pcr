@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.tour-operator-services
 title:
-  en-US: "Tour operator services"
-  zh-CN: null
-status: scaffold
+  en-US: "Tour operator delivery of an overnight flight-and-hotel package"
+  zh-CN: "旅游经营者交付的往返航空客运及过夜住宿套餐"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,43 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85961"
     title: "Tour operator services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_review:
+    status: accepted
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: delivered_package
+      reason: "Verify a native product exchange covering one delivered overnight tour package under the organizer's responsibility. Retained native evidence identifies the count property and unit group only."
+    - row_id: package_air_travel
+      reason: "Verify the native passenger air transport exchange and the inventory scope for actual route, class, aircraft, operation, baggage and airport activity."
+    - row_id: package_hotel_stay
+      reason: "Verify a native hotel accommodation exchange with matched actual room-night or guest-night scope, location and ancillary coverage."
+    - row_id: package_coach_transfer
+      reason: "Verify a native coach passenger transport exchange with the actual operator, vehicle, segment basis, occupancy and coverage."
+    - row_id: package_meal
+      reason: "Verify a native catered meal exchange for the supplied category and reconcile coverage against lodging and transport inventories."
+    - row_id: organizer_electricity
+      reason: "Verify a native electricity exchange for the site, voltage and actual supply with matched operating coverage."
+  evidence_limitations:
+    - "CJEU C-396/21, paras 2 and 10–12, identifies FTI Touristik as the named seller and organizer and verifies a purchased round-trip air and hotel package with actual trip, overnight stay and early return. The records do not supply transport and lodging component inventories, exact supplier operations, actual occupancy, fully conforming completion, or final price resolution."
+    - "CJEU C-400/00, paras 6–9, records Club-Tour's combined holiday sale and Club Med's organization and supplier coordination. The judgment does not establish Club Med's responsibility for every contracted component, exact resource amounts, conformity, acceptance, or final payment."
+    - "Actual signed package terms, matched travel, occupied lodging, services performed or failed, operational close and separate settlement status must be verified for the selected study contract. Component-specific physical measurements, supplier boundary and actual allocation evidence remain missing. The public sources are boundary evidence and provide no quantitative defaults, activity ranges or place-specific factors."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T18:35:54Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-025.md#cpc-85961
+    code: "85961"
+    mapping_type: narrower
+    scope: One directly provided overnight packaged tour whose organizer controls package assembly and bears contracted responsibility for transport and hotel, measured after actual outbound and return, occupied overnight accommodation and operational close. Specify actual party, route and exceptions.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-025.json

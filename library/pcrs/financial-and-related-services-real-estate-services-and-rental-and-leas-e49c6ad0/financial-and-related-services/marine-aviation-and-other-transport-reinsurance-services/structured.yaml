@@ -1,10 +1,726 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71432"
-  title: "Marine, aviation and other transport reinsurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.marine-aviation-and-other-transport-reinsurance-services"
+  classification_refs: "CPC 3.0 71432, narrower association"
+  covered_products: "Proportional first assumption of one separately documented commercial general aviation operating-liability portfolio and its attributable treaty administration"
+  excluded_products: "Freight or cargo, non-aviation general liability, hull, standalone agricultural aviation or airport premises liability, other transport, noncommercial aircraft, excess-of-loss, facultative placements, direct insurance, independent claims processing and retrocession"
+  representative_product: "One accepted reporting interval of in-force liability quota-share coverage for a qualifying commercial general aviation portfolio"
+  production_route: "Accept and reconcile the aviation cessions, maintain active assumed coverage, administer attributable reinsurance-level claim work where performed and close the interval with the cedant"
+  market_state: "In-force coverage and completed reporting reconciliation for the declared interval"
+functional_unit:
+  what: "Supply the agreed gross proportional coverage for the eligible aviation operating-liability portfolio to the original cedant and complete the interval reconciliation"
+  how_much: "One accepted treaty-defined reporting interval for one assuming reinsurer, one original cedant, one effective treaty and one identifiable aviation operating-liability portfolio"
+  how_well: "Verify actual in-force risk, reconcile the treaty line and gross assumed share against the same cession records, and retain evidence of the cedant's acceptance of the scoped interval reconciliation"
+  how_long_or_cycle: "Declare the reporting start and end dates, coverage dates and observation cutoff, including work identifiable to that interval's completion"
+  reference_flow_link: "aviation_treaty_interval"
+system_boundary:
+  rules:
+    - rule_id: boundary_coverage
+      applies_to: "treaty assumption and reporting"
+      rule: "Include material work attributable to checking in-scope attachments and changes, carrying the gross accepted share, administering the portfolio and preparing the accepted interval reconciliation. Include pre-interval or post-close tasks only to the documented extent uniquely attributable to this delivery. Reconcile shares of work spanning more than one interval. Exclude retrocession and separate change-of-control, brokerage or treaty-placement services."
+      source_ids:
+        - unsd-cpc3-aviation-reinsurance-2025
+        - ca5-aviation-quota-share-2007
+        - ghg-protocol-product-2011
+    - rule_id: boundary_claim_work
+      applies_to: "realized treaty-level claims activity"
+      rule: "Record the assuming party's or its delegated provider's actual review, reconciliation or settlement administration for the scoped line when evidenced. Use the approved work scope, unique activity key and cutoff to assign resources once. Report later or runoff-only activity separately when it belongs outside this delivery. A no-claim interval can still qualify with evidence of active coverage, accepted reconciliation and an explained claim activity status."
+      source_ids:
+        - ca5-aviation-quota-share-2007
+        - ghg-protocol-product-2011
+    - rule_id: boundary_role
+      applies_to: "original policy, managing entity, and suppliers"
+      rule: "Exclude direct insurance underwriting, insured-facing claims processing and insured flight operations, aircraft manufacture, fuel, repair and damage. Where one team serves both direct and treaty roles, include only the evidenced work attributable to delivery of the treaty service."
+      source_ids:
+        - unsd-cpc3-aviation-reinsurance-2025
+        - ca5-aviation-quota-share-2007
+        - ghg-protocol-product-2011
+    - rule_id: boundary_financial
+      applies_to: "financial and coverage records"
+      rule: "Use cession share, premiums, commission, reserves, recoveries and settlements to trace contractual scope and events. Exclude these monetary transfers, the value of subject risk and insured or avoided losses from physical flows."
+      source_ids:
+        - ca5-aviation-quota-share-2007
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Effective quota-share treaty with distinct legal parties and actual cessions for a separately documented commercial general aviation operating-liability portfolio"
+  starting_condition_role: "Establish treaty attachment, eligible aviation line and opening coverage for the reporting interval"
+  product_classification_scope: "Gross direct assumption and administration of the qualifying aviation operating-liability quota share for one accepted interval"
+  recursive_input_rule: "Use direct policy and prior period records to establish cessions and opening state. Exclude the prior coverage output, the underlying direct policy delivery and any outward retrocession inventory as recursive inputs."
+  upstream_dataset_requirement: "Trace actual utility supply, equipment use, materials, waste treatment, any work travel and attributable purchased services. Match site, dates, units and technology and count upstream activity once."
+  disclosure: "Record the parties, portfolio and share, treaty and interval dates, acceptance, cutoff, claim treatment, resource scope and unresolved material gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted aviation operating-liability quota-share treaty interval"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "original cedant and assuming reinsurer legal entities and delegated roles"
+    - "treaty identifier and version or endorsement"
+    - "commercial aviation operating-liability line and matched portfolio key"
+    - "coverage trigger and eligible risks"
+    - jurisdiction
+    - "actual gross quota and in-force dates"
+    - "reporting start and end and observation cutoff"
+    - "scoped reconciliation version and documented cedant acceptance"
+    - "status and treatment of material reinsurance claim work"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one qualifying reconciled and accepted treaty interval in the native Item(s) count basis at factor 1. Corrections, policies and claims add no reference units. Do not assume a standard interval duration or normalize one interval to another using dates alone."
+  - id: electricity_energy
+    applies_to: "office_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Preserve the metered delivery-point scope and original kWh. Convert attributable kWh to MJ at 3.6 MJ/kWh."
+process_map:
+  - id: assume
+    name: "Verify and maintain the assumed aviation portfolio"
+    inclusion: "required"
+    inclusion_condition: "The eligible aviation line and actual cessions can be matched to the effective treaty and interval"
+    role: "Verify attachment, gross share and in-force changes"
+    quantitative_reference: "per declared reference flow"
+  - id: review_claims
+    name: "Administer realized treaty claim work"
+    inclusion: "conditional"
+    inclusion_condition: "Evidence establishes attributable treaty-level work on a scoped claim within the assigned work boundary"
+    role: "Record applicable review, loss reconciliation or settlement administration separately from financial transfers and direct claims"
+    quantitative_reference: "per declared reference flow"
+  - id: reconcile
+    name: "Reconcile the reporting interval with the cedant"
+    inclusion: "required"
+    inclusion_condition: "Scoped reporting records match actual coverage, observed activity and documented cedant acceptance"
+    role: "Reconcile the interval, hand off the statement and resolve corrections without duplicating the output"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: assume
+    label: "Verify and maintain the assumed aviation portfolio"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Delivered office electricity"
+          name: "Grid electricity delivered to the office"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "For each delivery point, reconcile power attributable to the in-scope tasks across the three stages. Document included on-site computing and exclude overlapping energy for a purchased service represented elsewhere."
+          amount:
+            expression: "Convert attributable metered kWh to MJ."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: review_claims
+    label: "Administer realized treaty claim work"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile
+    label: "Reconcile the reporting interval with the cedant"
+    inputs:
+      product:
+        - row_id: office_paper
+          role: "Office copy paper"
+          name: "Office copy paper"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include measured paper consumption for scoped work when evidenced. Retain actual grade and consumption records."
+          amount:
+            expression: "Actual attributable mass of office copy paper used."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: aviation_treaty_interval
+          role: "Accepted treaty coverage interval"
+          name: "Accepted aviation operating-liability quota-share treaty interval"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Evidence the assumed share in force and the original cedant's acceptance of the corresponding reconciliation for the same portfolio and dates."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_interval_close
+              source_ids:
+                - unsd-cpc3-aviation-reinsurance-2025
+                - ca5-aviation-quota-share-2007
+            ranges: []
+      waste:
+        - row_id: waste_office_paper
+          role: "Waste office paper"
+          name: "Waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record actual waste paper attributable to scoped work at the point of transfer to the documented waste route. Track paper retained for reuse separately."
+          amount:
+            expression: "Attributable measured mass of waste office paper transferred to the documented route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_resource
+    applies_to: "common premises, computing and supplier resources"
+    rule: "Assign direct measurements first and then subdivide activities wherever practical. For remaining shared resources, use a justified physical or causal activity driver for the same resource and period, such as verified zone occupancy hours for office power or measured compute use for a shared workload. Reconcile the total and included parts and disclose sensitivity to material driver choice. The ceded quota, premium and settlement value are contract measures and must never be used as physical shares."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocate_once
+    applies_to: "stages, partners and purchased services"
+    rule: "Track each activity by scope, owner and period. Deduplicate across direct and treaty work, supplier and own inventory, and earlier or later treaty intervals. Use the evidenced supplier inventory or its covered resource exchanges once. The acknowledged report and any claim processing in this delivery complete the same coverage output and do not create additional co-products."
+    source_ids:
+      - ca5-aviation-quota-share-2007
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_cession
+      process_id: "assume"
+      flow_role: "scope and in-force evidence"
+      record_type: "treaty_and_cession_record"
+      raw_fields: "coded parties and roles, treaty edition, portfolio and aviation operating-liability line, risk jurisdiction, coverage trigger, dates, gross quota, in-force and changed scope, cession schedule or bordereau key"
+      collection_method: "Match the executed treaty and endorsements to in-force cedant and reinsurer cession records. Isolate commercial general aviation operating liability from any mixed treaty."
+      unit: "recorded coverage measures for reconciliation"
+      frequency: "each interval and attributable portfolio change"
+      temporal_coverage: "declared reporting interval and applicable coverage dates"
+      site_scope: "cedant and reinsurer records"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "executed terms, matched aviation cession register and scope reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "assume"
+      flow_role: "office_electricity"
+      record_type: "meter_and_task_record"
+      raw_fields: "meter or invoice key, site, geography, voltage, kWh, supply interval, dedicated use, driver records, overlapping supplier coverage"
+      collection_method: "Match utility data to scoped task evidence. Subdivide by site and interval, attribute shared use using a defensible driver and reconcile included and excluded use."
+      unit: "kWh recorded, MJ reported"
+      frequency: "each distinct metering period"
+      temporal_coverage: "attributable work through the stated cutoff"
+      site_scope: "actual office delivery sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter or bill and reconciled activity records"
+    - protocol_id: cp_claim_work
+      process_id: "review_claims"
+      flow_role: "activity and resource reconciliation"
+      record_type: "coded_reinsurance_case_and_task_record"
+      raw_fields: "nonpersonal case key, linked cession, dates, service owner, work role, actual actions, open or closed status, resource link and observed event type"
+      collection_method: "Cross-reference a real case or evidenced absence during the interval to treaty records. Separate work actually done, underlying direct claims and any financial transfers. Match resource records through task keys and record late or runoff-only work separately."
+      unit: "recorded task or case measure for reconciliation"
+      frequency: "per realized activity or documented no-activity review"
+      temporal_coverage: "attributable work up to cutoff and documented later treatment"
+      site_scope: "reinsurer and proven delegated delivery locations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "verified role, date and claim activity or no-activity reconciliation"
+    - protocol_id: cp_interval_close
+      process_id: "reconcile"
+      flow_role: "aviation_treaty_interval"
+      record_type: "accepted_reconciliation_record"
+      raw_fields: "reporting dates, cutoff, accepted statement identifier and edition, aviation portfolio key, coverage dates, gross share, in-force and change reconciliation, cedant sign-off"
+      collection_method: "Match cedant acknowledgement or equivalent acceptance evidence to the same treaty edition, reporting dates, aviation portfolio and actual in-force records. Match claim activity status and group corrections with the same reference."
+      unit: "Item(s)"
+      frequency: "once per distinct accepted interval"
+      temporal_coverage: "reporting start through attributable handoff and declared cutoff"
+      site_scope: "assuming and original cedant records"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "matched coverage and accepted reconciliation"
+    - protocol_id: cp_paper
+      process_id: "reconcile"
+      flow_role: "office_paper"
+      record_type: "materials_consumption_record"
+      raw_fields: "paper type, consumed count or measured mass, conversion evidence, site, delivery interval, task scope"
+      collection_method: "Reconcile actual consumption to weight records or documented grade and unit mass and exclude unused carryover."
+      unit: "kg"
+      frequency: "each attributable usage period"
+      temporal_coverage: "attributable work through cutoff"
+      site_scope: "actual office records"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "measured or calculable paper mass and use evidence"
+    - protocol_id: cp_paper_waste
+      process_id: "reconcile"
+      flow_role: "waste_office_paper"
+      record_type: "waste_weight_and_destination_record"
+      raw_fields: "site, interval, stream, measured mass, attributable share, destination and treatment"
+      collection_method: "Verify the mass and actual treatment path for attributable waste and distinguish offsite waste from reuse."
+      unit: "kg"
+      frequency: "each attributable collection interval"
+      temporal_coverage: "waste from scoped tasks"
+      site_scope: "actual collection and treatment sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "waste mass and handover or treatment evidence"
+    - protocol_id: cp_other_exchanges
+      process_id: "assume"
+      flow_role: "other material atomic exchanges across scoped tasks"
+      record_type: "supplier_and_physical_activity_record"
+      raw_fields: "process, task and scope, site and dates, supplier, resource or exchange identity, measured quantity, native unit, driver and overlap"
+      collection_method: "Screen all stages for material purchased hosting or expert work, equipment supply and retirement attributable to use, heat, cooling water, refrigerant loss, task travel and other waste or materials. Record each incurred material exchange separately. Reconcile the purchased service inventory to actual workload and delivery and distinguish supported absence from unavailable evidence."
+      unit: "actual native exchange unit"
+      frequency: "each documented delivery or measurement"
+      temporal_coverage: "attributable work through cutoff"
+      site_scope: "actual service and supplier locations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "source records, native identity evidence and drivers with documented overlap and gaps"
+  calculation_rules:
+    - id: sum_electricity
+      applies_to: "office_electricity"
+      rule: "Add nonoverlapping measured kWh attributable to the interval across delivery points, then multiply by 3.6 MJ/kWh. For a shared meter justify the in-scope driver share and reconcile it to the matching total."
+      inputs:
+        - cp_electricity
+        - "covered interval and accountable sites"
+      output: "Attributable MJ per declared reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: count_accepted_interval
+      applies_to: "aviation_treaty_interval"
+      rule: "Assign 1 item once for matching in-force coverage and accepted interval records. Retain the signed gross quota as a qualifier. Claims, monetary amounts, reports and policy counts give no extra units."
+      inputs:
+        - cp_cession
+        - cp_interval_close
+        - "cp_claim_work when applicable"
+      output: "1 accepted treaty interval"
+      source_ids:
+        - unsd-cpc3-aviation-reinsurance-2025
+        - ca5-aviation-quota-share-2007
+  data_quality_requirements:
+    - id: quality_scope
+      applies_to: "actual coverage and acceptance"
+      requirement: "Verify the eligible aviation liability line, legal roles, active risk, gross share, dates and same-scope acceptance. Preserve matched endorsements and changes."
+      evidence: "Signed terms, cession records and accepted reconciliation"
+    - id: quality_activity
+      applies_to: "task and claim work"
+      requirement: "Preserve distinct direct and assumed work roles, documented claim status, exclusions and cutoff. Use coded records and aggregated totals."
+      evidence: "Traceable task records, scoped loss reconciliation and acceptance evidence"
+    - id: quality_amounts
+      applies_to: "material quantities and service overlap"
+      requirement: "Preserve physical units, actual supply sites, driver and supplier coverage. Record the unresolved amount, range or native identity when unverified, and distinguish a gap from verified absence."
+      evidence: "Site and supplier records, matching native flow scope and documented gaps"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "reference applicability"
+    rule: "Reject a complete foreground model without actual in-force cessions and a matched, accepted interval for one covered commercial general aviation operating-liability scope. Exclude cargo, other liability lines, direct insurance and retrocession. Require separable scope where the treaty contains multiple lines."
+    source_ids:
+      - unsd-cpc3-aviation-reinsurance-2025
+      - ca5-aviation-quota-share-2007
+  - rule_id: validate_claims
+    applies_to: "realized claim work and timing"
+    rule: "Check treaty role, actual task evidence and cutoff before assigning resources. Verify eligible intervals with no claims through active coverage and accepted reconciliation. Do not infer claim administration quantities, ordinary payment terms or a standard clause from the historical funding event."
+    source_ids:
+      - ca5-aviation-quota-share-2007
+      - ghg-protocol-product-2011
+  - rule_id: validate_physical
+    applies_to: "quantities and allocation"
+    rule: "Reject finance-derived amounts, duplicate supplier resources and unmatched periods or locations. Leave completeness unresolved for unsupported material quantities, ranges or native exchange identities. Retain the source and reason for actual absence or exclusion."
+    source_ids:
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "Attributional foreground inventory of one accepted general aviation operating-liability quota-share delivery interval"
+  downstream_use: "Model the resources of the assuming reinsurer and attributable suppliers within the declared service boundary"
+  allowed_use: "Compare the inventories of service deliveries with aligned portfolio scale, risk scope, quota, interval, reporting and physical inventory boundaries"
+  excluded_use: "Aircraft lifecycle assessment, financial or avoided emissions, insurance policy interpretation or a rating or legal opinion"
+  required_metadata: "Legal parties and roles, treaty and endorsements, eligible aviation operating-liability portfolio, gross quota, dates, accepted statement, cutoff, service sites and supply boundaries"
+  required_quality_disclosure: "Physical coverage, claims work status, data quality, exclusions, allocation drivers, supplier overlap and unresolved identities and quantities"
+  update_trigger: "Change in treaty line or parties, coverage scope, reporting or claim role, delivery site, supplier boundary or material allocation basis"
+data_sources:
+  - id: "unsd-cpc3-aviation-reinsurance-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 387–388, group 714 and subclasses 71432, 71433 and 71435](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=388)"
+    used_for: "Establishes class boundaries for assuming aviation-policy risk and the neighboring freight and general liability lines."
+  - id: "ca5-aviation-quota-share-2007"
+    type: "literature"
+    reference: "[US Court of Appeals for the Fifth Circuit, No. 05-11118, filed 28 June 2007, pp. 1–3 and footnote 3](https://www.ca5.uscourts.gov/opinions/unpub/05/05-11118.0.wpd.pdf#page=2)"
+    used_for: "Identifies Ranger, Employers Reinsurance and the 1 October 1994 treaty, the underlying commercial aviation business, distinct direct claims roles and Article 13 funding. Page 1 states the limited precedential status. The record supplies no complete schedules, accepted study interval or resource inventory."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD Product Life Cycle Accounting and Reporting Standard, 2011, chapters 6–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Supports service scope, attributable process boundaries, data quality, allocation and uncertainty disclosure."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9f30e27e32b06516caef2befe11caddd45985132ea650b8a681e3d69f337762e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6699"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6699
+          line: 54
+          column: 1
+        end:
+          offset: 10041
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Effective quota-share treaty with distinct legal parties and actual cessions for a separately documented commercial general aviation operating-liability portfolio |\n| starting_condition_role | Establish treaty attachment, eligible aviation line and opening coverage for the reporting interval |\n| product_classification_scope | Gross direct assumption and administration of the qualifying aviation operating-liability quota share for one accepted interval |\n| recursive_input_rule | Use direct policy and prior period records to establish cessions and opening state. Exclude the prior coverage output, the underlying direct policy delivery and any outward retrocession inventory as recursive inputs. |\n| upstream_dataset_requirement | Trace actual utility supply, equipment use, materials, waste treatment, any work travel and attributable purchased services. Match site, dates, units and technology and count upstream activity once. |\n| disclosure | Record the parties, portfolio and share, treaty and interval dates, acceptance, cutoff, claim treatment, resource scope and unresolved material gaps. |\n\n### Inclusion and Exclusion Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_coverage` | treaty assumption and reporting | Include material work attributable to checking in-scope attachments and changes, carrying the gross accepted share, administering the portfolio and preparing the accepted interval reconciliation. Include pre-interval or post-close tasks only to the documented extent uniquely attributable to this delivery. Reconcile shares of work spanning more than one interval. Exclude retrocession and separate change-of-control, brokerage or treaty-placement services. | `unsd-cpc3-aviation-reinsurance-2025`, `ca5-aviation-quota-share-2007`, `ghg-protocol-product-2011` |\n| `boundary_claim_work` | realized treaty-level claims activity | Record the assuming party's or its delegated provider's actual review, reconciliation or settlement administration for the scoped line when evidenced. Use the approved work scope, unique activity key and cutoff to assign resources once. Report later or runoff-only activity separately when it belongs outside this delivery. A no-claim interval can still qualify with evidence of active coverage, accepted reconciliation and an explained claim activity status. | `ca5-aviation-quota-share-2007`, `ghg-protocol-product-2011` |\n| `boundary_role` | original policy, managing entity, and suppliers | Exclude direct insurance underwriting, insured-facing claims processing and insured flight operations, aircraft manufacture, fuel, repair and damage. Where one team serves both direct and treaty roles, include only the evidenced work attributable to delivery of the treaty service. | `unsd-cpc3-aviation-reinsurance-2025`, `ca5-aviation-quota-share-2007`, `ghg-protocol-product-2011` |\n| `boundary_financial` | financial and coverage records | Use cession share, premiums, commission, reserves, recoveries and settlements to trace contractual scope and events. Exclude these monetary transfers, the value of subject risk and insured or avoided losses from physical flows. | `ca5-aviation-quota-share-2007`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 73
+          text: "# Direct quota-share reinsurance of general aviation operating liability"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6699
+              line: 54
+              column: 1
+            end:
+              offset: 6720
+              line: 54
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14908"
+      family: "allocation"
+      span:
+        start:
+          offset: 14908
+          line: 168
+          column: 1
+        end:
+          offset: 16138
+          line: 175
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_resource` | common premises, computing and supplier resources | Assign direct measurements first and then subdivide activities wherever practical. For remaining shared resources, use a justified physical or causal activity driver for the same resource and period, such as verified zone occupancy hours for office power or measured compute use for a shared workload. Reconcile the total and included parts and disclose sensitivity to material driver choice. The ceded quota, premium and settlement value are contract measures and must never be used as physical shares. | `ghg-protocol-product-2011` |\n| `allocate_once` | stages, partners and purchased services | Track each activity by scope, owner and period. Deduplicate across direct and treaty work, supplier and own inventory, and earlier or later treaty intervals. Use the evidenced supplier inventory or its covered resource exchanges once. The acknowledged report and any claim processing in this delivery complete the same coverage output and do not create additional co-products. | `ca5-aviation-quota-share-2007`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 73
+          text: "# Direct quota-share reinsurance of general aviation operating liability"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14908
+              line: 168
+              column: 1
+            end:
+              offset: 14948
+              line: 168
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23232"
+      family: "validation"
+      span:
+        start:
+          offset: 23232
+          line: 204
+          column: 1
+        end:
+          offset: 24527
+          line: 212
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | reference applicability | Reject a complete foreground model without actual in-force cessions and a matched, accepted interval for one covered commercial general aviation operating-liability scope. Exclude cargo, other liability lines, direct insurance and retrocession. Require separable scope where the treaty contains multiple lines. | `unsd-cpc3-aviation-reinsurance-2025`, `ca5-aviation-quota-share-2007` |\n| `validate_claims` | realized claim work and timing | Check treaty role, actual task evidence and cutoff before assigning resources. Verify eligible intervals with no claims through active coverage and accepted reconciliation. Do not infer claim administration quantities, ordinary payment terms or a standard clause from the historical funding event. | `ca5-aviation-quota-share-2007`, `ghg-protocol-product-2011` |\n| `validate_physical` | quantities and allocation | Reject finance-derived amounts, duplicate supplier resources and unmatched periods or locations. Leave completeness unresolved for unsupported material quantities, ranges or native exchange identities. Retain the source and reason for actual absence or exclusion. | `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 73
+          text: "# Direct quota-share reinsurance of general aviation operating liability"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23232
+              line: 204
+              column: 1
+            end:
+              offset: 23254
+              line: 204
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_6699"
+      source_span:
+        start:
+          offset: 8022
+          line: 71
+          column: 1
+        end:
+          offset: 8641
+          line: 71
+          column: 620
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_claim_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6699"
+      source_span:
+        start:
+          offset: 8642
+          line: 72
+          column: 1
+        end:
+          offset: 9232
+          line: 72
+          column: 591
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_role"
+      identity_kind: "explicit"
+      unit_id: "normative_6699"
+      source_span:
+        start:
+          offset: 9233
+          line: 73
+          column: 1
+        end:
+          offset: 9688
+          line: 73
+          column: 456
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_financial"
+      identity_kind: "explicit"
+      unit_id: "normative_6699"
+      source_span:
+        start:
+          offset: 9689
+          line: 74
+          column: 1
+        end:
+          offset: 10039
+          line: 74
+          column: 351
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_resource"
+      identity_kind: "explicit"
+      unit_id: "normative_14908"
+      source_span:
+        start:
+          offset: 15021
+          line: 172
+          column: 1
+        end:
+          offset: 15632
+          line: 172
+          column: 612
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_once"
+      identity_kind: "explicit"
+      unit_id: "normative_14908"
+      source_span:
+        start:
+          offset: 15633
+          line: 173
+          column: 1
+        end:
+          offset: 16136
+          line: 173
+          column: 504
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23232"
+      source_span:
+        start:
+          offset: 23327
+          line: 208
+          column: 1
+        end:
+          offset: 23759
+          line: 208
+          column: 433
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_23232"
+      source_span:
+        start:
+          offset: 23760
+          line: 209
+          column: 1
+        end:
+          offset: 24177
+          line: 209
+          column: 418
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_23232"
+      source_span:
+        start:
+          offset: 24178
+          line: 210
+          column: 1
+        end:
+          offset: 24525
+          line: 210
+          column: 348
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6699"
+      source_span:
+        start:
+          offset: 6699
+          line: 54
+          column: 1
+        end:
+          offset: 6720
+          line: 54
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6699"
+      source_span:
+        start:
+          offset: 6748
+          line: 58
+          column: 1
+        end:
+          offset: 7914
+          line: 65
+          column: 167
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14908"
+      source_span:
+        start:
+          offset: 14908
+          line: 168
+          column: 1
+        end:
+          offset: 14948
+          line: 168
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23232"
+      source_span:
+        start:
+          offset: 23232
+          line: 204
+          column: 1
+        end:
+          offset: 23254
+          line: 204
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9f30e27e32b06516caef2befe11caddd45985132ea650b8a681e3d69f337762e"
+  generated_content_sha256: "sha256:35464f50ce489209e2200624e5e78fd9abe6f3108f263000c356222e0c764953"

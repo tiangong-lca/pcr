@@ -1,10 +1,908 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71594"
-  title: "Services of mobile money operators and digital wallets utilizing financial information"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.services-of-mobile-money-operators-and-digital-wallets-utilizing-financial-information"
+  classification_refs: "CPC 3.0 71594, narrower mapping"
+  covered_products: "UK domestic GBP personal transfers using existing balances and existing wallets on the same regulated e-money operator's ledger"
+  excluded_products: "Bank deposits and account-to-account bank transfers, wallet loading and external funding at instruction, cash-in and cash-out, wallet account opening, merchant acquiring, donations and payments for goods or services, standalone payment processing or clearing, inter-operator transfers, cross-border or currency-converted payments, and wallet functions that do not use financial information"
+  representative_product: "One completed debit-to-credit transfer between existing UK personal wallets with a usable recipient GBP balance"
+  production_route: "Operator receives personal wallet instruction → validates available GBP balance and transaction eligibility → posts and reconciles linked debit and credit → makes credit usable and records completion"
+  market_state: "Transfer delivered to the recipient wallet and evidenced by the operator's reconciled completion records"
+functional_unit:
+  what: "Deliver one personal GBP transfer from an available e-money balance to another existing personal wallet of the same UK operator"
+  how_much: "One distinct completed transfer evidenced by both ledger sides"
+  how_well: "Match the effective GBP principal debit and credit to the same instruction, verify existing UK personal wallets and internal GBP balance funding, and confirm the credited balance is usable and completion is evidenced"
+  how_long_or_cycle: "From operator receipt of the instruction through the first evidenced usable credit with matching effective debit and completion, with associated operating effort collected over one disclosed representative period"
+  reference_flow_link: "wallet_transfer_output"
+system_boundary:
+  rules:
+    - rule_id: boundary_wallet_service
+      applies_to: "transaction function"
+      rule: "Include intake, the operator's actual authentication, balance, eligibility and transaction-risk checks, queue handling, ledger posting, reconciliation, and status or notification work needed for delivered usable credit. Include attributable exception work, operational support, audit retention, backups, failover and reserve in the operating period. A prior account-opening check or ordinary account servicing is outside this route. Attribute a shared ongoing control only to the extent it supports the included service."
+      source_ids:
+        - paypal-uk-service
+        - paypal-uk-terms
+        - paypal-uk-status
+        - itu-l1410-2024
+    - rule_id: boundary_rails
+      applies_to: "applicability and exclusions"
+      rule: "Exclude a transfer involving external funding, payment rails for this instruction, cash agents, inter-operator settlement, FX, donations, merchant checkout or acquiring. Use the actual funding and settlement route even when an operator offers multiple routes from the same app. Standalone clearing and wallets without financial information are distinct from the covered service. Disclose customer devices and public access networks as outside the operator gate. A wider study may link their actual activity separately and remove overlap with provider-owned network coverage."
+      source_ids:
+        - unsd-cpc3-pinned
+        - paypal-uk-service
+        - paypal-uk-app
+        - paypal-uk-fees
+        - itu-l1410-2024
+    - rule_id: boundary_money
+      applies_to: "operational records and inventory"
+      rule: "Use GBP amounts, balances, fees and posting events to classify and reconcile the service. The completed transfer is the service output. Principal, fees, safeguarded funds and accounting entries do not enter the LCI as physical exchanges. Retain only the aggregate or pseudonymous records needed for inventory verification."
+      source_ids:
+        - paypal-uk-service
+        - paypal-uk-terms
+        - itu-l1410-2024
+    - rule_id: boundary_resources
+      applies_to: "equipment and providers"
+      rule: "Cover the operation and attributable life-cycle requirements of operator-controlled and procured compute, storage, network and support equipment. Include material software development and maintenance attributable to providing this route when evidenced. Include material cooling, standby, backup generation, maintenance and actual retirement or waste burdens, whether delivered by the operator or supplier. Partition direct electricity, hosted services and embodied inventories by region, layer and coverage so each resource enters once."
+      source_ids:
+        - paypal-2025-10k
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "Operator receives a personal payment instruction involving two existing UK wallets and an available GBP balance sufficient to fund the entire principal with no contemporaneous external draw"
+  starting_condition_role: "Defines the already-funded state and separates the wallet transfer from earlier funding, customer onboarding and subsequent disposition of the balance"
+  product_classification_scope: "An internal personal e-money transfer supplied by the wallet operator using financial information, ending with matched effective postings and a usable credit"
+  recursive_input_rule: "Treat pre-existing balance and posting records as evidence. Trace actual purchased supporting services and operator operation once, and do not recurse into wallet payments or funds that established the opening balance."
+  upstream_dataset_requirement: "Match actual hosting configurations and regions, metered electricity supply and voltage, attributable equipment and life, and actual water, waste or emission identities and boundaries"
+  disclosure: "Declare completion and cutoff rules, channel and operator boundaries, observed sites and providers, access exclusions, resource coverage, allocation drivers and unresolved material gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed UK domestic GBP personal e-money wallet transfer"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Operator and channel"
+    - "UK personal wallet status of both parties"
+    - "GBP on both sides"
+    - "full prior balance funding and same-operator route"
+    - "matched postings and usable credit criteria"
+    - "reporting time zone and period"
+    - "duplicate and pending handling with reversals and carry-over"
+    - "hosting and site scope"
+    - "resource allocation and access boundary and material exclusions"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_transfer_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count each qualifying original instruction once when effective debit, usable credit and completion are all evidenced. Use cp_transfer and the completion timestamp in the declared time zone. Debit and credit postings do not count as separate services."
+  - id: energy_unit
+    applies_to: "electricity amounts"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve underlying kWh, site and supply context. Multiply allocated kWh by 3.6 MJ/kWh when expressing electricity exchange in MJ. Preserve the supply datasets' actual geography and voltage."
+  - id: hosted_unit
+    applies_to: "reserved virtual CPU hosting"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Count recorded provisioned hours for each declared vCPU configuration. Preserve the provider's configuration and covered lifecycle processes when linking to an hour-based inventory. An hour is not interchangeable across unlike configurations."
+process_map:
+  - id: wallet_intake
+    name: "Instruction intake and transaction controls"
+    inclusion: "required"
+    inclusion_condition: "Covered wallet instruction attempts and associated control work"
+    role: "service foreground"
+    quantitative_reference: "per reference flow"
+  - id: wallet_ledger
+    name: "Posting, reconciliation and completion"
+    inclusion: "required"
+    inclusion_condition: "In-scope queue and ledger activity, status delivery and exception work"
+    role: "service foreground and reference output"
+    quantitative_reference: "per reference flow"
+  - id: wallet_infrastructure
+    name: "Infrastructure and operational support"
+    inclusion: "required"
+    inclusion_condition: "Attributable operator and third-party supporting resources, disaggregated when evidenced"
+    role: "supporting foreground"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: wallet_intake
+    label: "Instruction intake and transaction controls"
+    inputs:
+      product:
+        - row_id: intake_electricity
+          role: "Electricity for transaction controls"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use separately observed operator intake and transaction control electricity."
+          amount:
+            expression: "Allocate recorded intake electricity using cp_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: wallet_ledger
+    label: "Posting, reconciliation and completion"
+    inputs:
+      product:
+        - row_id: ledger_electricity
+          role: "Electricity for ledger processing"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use separately observed queue, ledger, reconciliation and status electricity, including attributable retries and exceptions."
+          amount:
+            expression: "Allocate recorded ledger electricity using cp_power and exclude power already covered by the provider service."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: wallet_transfer_output
+          role: "Completed internal wallet transfer"
+          name: "Completed UK domestic GBP personal e-money wallet transfer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The delivered forward service with verified matched postings and usable recipient credit."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_transfer
+              source_ids:
+                - paypal-uk-service
+                - paypal-uk-status
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: wallet_infrastructure
+    label: "Infrastructure and operational support"
+    inputs:
+      product:
+        - row_id: support_electricity
+          role: "Facility and shared support electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use attributable facility and shared load after stage meters and purchased service coverage are removed. Include unsplit stage loads only where this boundary meters them."
+          amount:
+            expression: "Allocate reconciled remaining electricity using cp_power and match actual supply region and voltage."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: hosted_vcpu
+          role: "Purchased reserved vCPU hosting"
+          name: "Reserved virtual CPU hosting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use only for actual reserved vCPU delivery with a configuration-specific, regional upstream inventory per provisioned hour."
+          amount:
+            expression: "Allocate hosted hours using cp_hosting and verify provider coverage before adding other exchanges."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - paypal-2025-10k
+                - itu-l1410-2024
+            ranges: []
+        - row_id: server_manufacture
+          role: "Attributable server manufacture"
+          name: "Rack-mounted server"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use a matching configuration with a mass-based manufacturing inventory outside purchased service coverage. Document distinct per-device inventory units using the asset records where applicable."
+          amount:
+            expression: "Attribute net server mass by period share of useful life and evidenced share of installed capacity using cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cooling_mains_water
+          role: "Delivered mains water for cooling"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use where municipal water crosses the boundary for cooling and is outside the hosting inventory."
+          amount:
+            expression: "Allocate measured water using cp_cooling_water and convert metered volume using evidenced density where necessary."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling_water
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: backup_diesel
+          role: "Diesel for attributable backup generation"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use for observed operating and test runs of actual diesel generators outside hosting coverage. Their output is internally produced electricity."
+          amount:
+            expression: "Allocate reconciled fuel using cp_backup_fuel and convert with its evidenced net calorific value."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_backup_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: spent_ups_battery
+          role: "Spent lead-acid UPS battery"
+          name: "Spent lead-acid battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only where this chemistry and actual waste transfer are verified and outside another included inventory."
+          amount:
+            expression: "Attribute the measured waste sent to the verified treatment route using cp_ups_waste."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ups_waste
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_attempts
+    applies_to: "service effort"
+    rule: "Assign measured effort to its service and stage. Include rejected, pending, cancelled, duplicate, retried and reversed work attributable to the scoped wallet service even when an attempt produces zero reference items. Include identifiable in-scope work with no successful transfer link in the service pool. Where orphan workload cannot be classified, preserve it as a residual and assess sensitivity before claiming completeness. Keep unrelated service activity in the applicable shared-pool denominator but outside the numerator for this route."
+    source_ids:
+      - paypal-uk-status
+      - itu-l1410-2024
+  - rule_id: allocate_active
+    applies_to: "shared active queue, compute, storage and network pools"
+    rule: "Use direct measurement or subdivision first. Allocate remaining active workload pools using the measured physical driver appropriate to that pool. Verify the energy relationship of resource-time or traffic under the observed workload and include mixed-service and unsuccessful jobs in the pool-wide denominator. Require observed resource equivalence before using event counts. The amount transferred and revenue do not represent workload."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocate_capacity
+    applies_to: "baseline, reserve and equipment"
+    rule: "Use evidenced provisioned or reserved capacity-time and actual asset use/life for fixed load and embodied inventory. Cover redundant sites, backups and changes in capacity. Support cooling shares with attributable ICT demand or metered facility loads. Preserve residual and unused capacity and justify who bears it. Exclude any burden already covered by a purchased hosting inventory."
+    source_ids:
+      - paypal-2025-10k
+      - itu-l1410-2024
+  - rule_id: allocate_outputs
+    applies_to: "service and by-products"
+    rule: "Treat the debit, credit, audit record and status message as parts of one transfer. Identify any separately supplied function before allocating its joint resources. Observed waste is assigned to its actual handling route. Credit no hypothetical avoided bank activity."
+    source_ids:
+      - paypal-uk-service
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_transfer
+      process_id: "wallet_ledger"
+      flow_role: "wallet_transfer_output"
+      record_type: "acceptance_record"
+      raw_fields: "protected instruction and attempt keys; wallet jurisdiction, operator and personal status; channel; prior available GBP funding flag; external route flags; posting ids and status; equality of GBP principal postings; credit availability and completion timestamps; linked compensations and duplicate groups"
+      collection_method: "Join operator-side routing, ledger and completion records under access control. Verify both postings and credit availability against the effective event history. Carry forward only non-sensitive evidence. Reconcile opening and closing open attempts and late corrections."
+      unit: "Item(s)"
+      frequency: "each attempted instruction and status change"
+      temporal_coverage: "representative operating period plus traceable boundary events"
+      site_scope: "operator transaction and control scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched ledger audit, route eligibility, outcome counts and deduplication reconciliation"
+    - protocol_id: cp_power
+      process_id: "wallet_intake_wallet_ledger_wallet_infrastructure"
+      flow_role: "intake_electricity; ledger_electricity; support_electricity"
+      record_type: "meter_record"
+      raw_fields: "region and voltage; meter hierarchy; interval kWh; submeter and facility coverage; stage and service driver values; idle, backup and cooling coverage"
+      collection_method: "Reconcile main and submeter totals with time-aligned telemetry and disjoint service pools. Reconcile on-site generation against facility meters so generator output does not enter the purchased electricity input. Confirm supplier inclusions. Resolve power from actual records, not by multiplying nominal equipment power by transfer count."
+      unit: "kWh"
+      frequency: "each meter interval"
+      temporal_coverage: "operating period with disclosed outages and failover"
+      site_scope: "operator sites and separately metered suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter QA, stage attribution, pool reconciliation and supply matching"
+    - protocol_id: cp_hosting
+      process_id: "wallet_infrastructure"
+      flow_role: "hosted_vcpu"
+      record_type: "supplier_record"
+      raw_fields: "delivery configuration, region and provisioned hours per vCPU; measured driver shares; delivered lifecycle and boundary; uptime and redundancy; uncovered storage, routing and support"
+      collection_method: "Reconcile supplier's delivery and use records with the included service. Confirm inventory coverage and use a compatible upstream unit. Support alternate provider configurations and omitted material components with distinct actual flow rows."
+      unit: "h"
+      frequency: "each applicable provisioned interval"
+      temporal_coverage: "operating period"
+      site_scope: "actual supplier region and service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "service agreement, usage/availability record and provider inventory boundary"
+    - protocol_id: cp_assets
+      process_id: "wallet_infrastructure"
+      flow_role: "server_manufacture"
+      record_type: "device_record"
+      raw_fields: "equipment configuration and net mass; commissioned and retired dates; useful life basis; total and service capacity-time; upstream inventory coverage"
+      collection_method: "Read configuration-specific records and supplier specifications, including reserve assets. Attribute manufacturing and supported end-of-life burdens by elapsed share of evidenced useful life and supported share of capacity. Reconcile any direct waste with the linked lifecycle boundary."
+      unit: "kg"
+      frequency: "each configuration change and reporting period"
+      temporal_coverage: "operating period and evidenced asset life"
+      site_scope: "operator sites or disaggregated supplier coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset register, life and configuration evidence, compatible upstream model"
+    - protocol_id: cp_cooling_water
+      process_id: "wallet_infrastructure"
+      flow_role: "cooling_mains_water"
+      record_type: "utility_record"
+      raw_fields: "actual water supply and amount; density if converting volume; supplying site and cooling load; evaporation, discharge and stock change when material"
+      collection_method: "Reconcile water meters and invoices against actual cooling coverage and allocated operating load. Identify any material discharge, withdrawal or evaporation separately with actual treatments and compartments."
+      unit: "kg"
+      frequency: "applicable meter intervals"
+      temporal_coverage: "operating period"
+      site_scope: "included cooled facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "utility records, water balance and treatment evidence"
+    - protocol_id: cp_backup_fuel
+      process_id: "wallet_infrastructure"
+      flow_role: "backup_diesel"
+      record_type: "fuel_record"
+      raw_fields: "generator and fuel specification; opening and closing stock; deliveries and draw; operating/test logs; net calorific value evidence"
+      collection_method: "Reconcile measured fuel or stock balance, separate facility and delivered-power coverage, and add individual material direct emissions using applicable measured or verified factors."
+      unit: "MJ"
+      frequency: "each run and reporting period"
+      temporal_coverage: "operating period including reserve tests and failover"
+      site_scope: "actual generator and linked site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "fuel reconciliation, calorific value and emissions evidence"
+    - protocol_id: cp_ups_waste
+      process_id: "wallet_infrastructure"
+      flow_role: "spent_ups_battery"
+      record_type: "waste_transfer_record"
+      raw_fields: "battery chemistry; net waste mass; handover dates and destination; served capacity histories; upstream overlap"
+      collection_method: "Verify the installed battery and actual waste transfer. Attribute observed waste using service-capacity records over its use and record any period distortions from infrequent replacement."
+      unit: "kg"
+      frequency: "each applicable removal and transfer"
+      temporal_coverage: "operating period and supported asset use history"
+      site_scope: "included UPS site and actual waste route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset records, weighing, treatment manifest and capacity evidence"
+  calculation_rules:
+    - id: wallet_count
+      applies_to: "wallet_transfer_output"
+      rule: "N is the count of distinct eligible original instructions whose first evidenced completion occurred in the operating period. Use the latest of effective debit, availability of matched credit and completion evidence as the qualifying event time. Exclude test traffic, rejects, duplicates, pending or unclaimed attempts, incomplete postings and voids superseded before delivery. A later linked recovery or reversal of a delivered transfer adds no forward output and does not remove the original delivery. Correct the count if evidence shows the original delivery never occurred."
+      inputs:
+        - cp_transfer
+      output: "N in Item(s)"
+      source_ids:
+        - paypal-uk-service
+        - paypal-uk-status
+    - id: wallet_pool_share
+      applies_to: "shared resources"
+      rule: "Add the directly attributed amount to the sum of each disjoint shared pool multiplied by service driver quantity divided by total pool driver quantity. Use the same driver, site and interval for numerator and denominator, require positive totals, and reconcile the sum across services plus residual to the measured pool."
+      inputs:
+        - cp_power
+        - cp_hosting
+        - cp_assets
+        - cp_cooling_water
+        - cp_backup_fuel
+        - cp_ups_waste
+      output: "attributable amount by exchange, region and resource layer"
+      source_ids:
+        - itu-l1410-2024
+    - id: wallet_period_intensity
+      applies_to: "physical and supporting exchanges"
+      rule: "For each exchange divide its attributable amount in the observed period by N from that same period. Include attributable non-completion work and reconcile open cohorts across both edges. Where changes in queues, reversals, outages or replacement cycles distort pairing, extend the period and demonstrate representative throughput and resource coverage before using the intensity. Zero completions or unresolved material mismatches leave the intensity unavailable."
+      inputs:
+        - cp_transfer
+        - wallet_count
+        - wallet_pool_share
+      output: "amount per reference flow"
+      source_ids:
+        - itu-l1410-2024
+  data_quality_requirements:
+    - id: dq_route
+      applies_to: "service qualifying evidence"
+      requirement: "Reconcile attempt, route and outcome counts with operator totals, protecting customer, balance and transaction details. Confirm existing personal wallets, currency, actual funding, matched postings, usability and cutoff. Report unresolved orphans, opening/closing work, and correction and reversal treatment without client identifiers."
+      evidence: "Protected cp_transfer records and auditable aggregate counts"
+    - id: dq_coverage
+      applies_to: "lifecycle inventory"
+      requirement: "Verify each included site, supply, hosting and asset boundary. Identify separately any actual material underrepresented compute, storage, network, equipment, direct fuel or water, each refrigerant loss or combustion emission, sewage, discarded equipment or other waste. Add one atomic exchange per actual material identity, with a linked protocol, matched supply or receiving compartment, measurement, allocation and denominator. Identify material applicable resources without evidence as unresolved. Assign zero only for documented absence."
+      evidence: "Meter hierarchy, supplier inventory coverage, configuration records, maintenance logs, emissions records and disposal manifests"
+    - id: dq_amounts
+      applies_to: "resource amounts and comparability"
+      requirement: "Require site-period actual amounts and uncertainty or independently supported envelopes where appropriate. Report metered fraction, non-completion share, residuals, allocation sensitivity, distinct supply geography, endpoint coverage, and treatment of gaps. Compare only matched service, route and observation boundaries. Platform-wide payment or energy totals cannot supply this route's quantity."
+      evidence: "Period-level observations, evidenced ranges or uncertainty, and sensitivity results"
+validation_rules:
+  - rule_id: validate_wallet_output
+    applies_to: "reference and denominator"
+    rule: "Verify one Item(s) of the covered delivered transfer using the two linked effective postings, GBP prior balance, recipient credit availability and completion evidence. Reject externally funded or settled transfers, other currencies, unsupported recipient status, debit-only evidence, duplicate attempts and counts of money or messages. Verify N is positive and relates to the same declared period as the resource accounting."
+    source_ids:
+      - paypal-uk-terms
+      - paypal-uk-service
+      - paypal-uk-status
+  - rule_id: validate_wallet_work
+    applies_to: "attribution"
+    rule: "Confirm measured direct and shared resources reconcile, attributable failed and reversed work remains, residuals are disclosed, and meter and provider boundaries do not overlap. Review active and standby allocations, reserve assets and cross-period distortion."
+    source_ids:
+      - paypal-2025-10k
+      - itu-l1410-2024
+  - rule_id: validate_wallet_inventory
+    applies_to: "material completeness"
+    rule: "Check upstream matches at actual supplier-region, configuration and unit, plus physical or service inventory unit and evidence. Mark a case incomplete for any material unverified route fact, identity, activity quantity, unattributed share, or provider overlap. No financial value enters the physical inventory."
+    source_ids:
+      - paypal-uk-service
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Background component for another study needing the same operator-gate transfer service"
+  allowed_use: "A UK domestic personal wallet-balance transfer in GBP that matches the adopted technology, availability, resource coverage and time scope"
+  excluded_use: "Monetary-value scaling, classification-wide averages, external rails or currency conversion, merchant payments, or extrapolation to full payment journeys without separate endpoint and network inputs"
+  required_metadata: "Operator market and channel, timing and completion evidence, eligibility and funding criteria, hosting region and topology coverage, and Section 3 qualifiers"
+  required_quality_disclosure: "Coverage of resources and unsuccessful work, actual and modelled quantities, material gaps and exclusions, allocation and cutoff, representativeness and uncertainty"
+  update_trigger: "Change in wallet route or control/availability semantics, hosting or electricity supply, material resource allocation or throughput, or access boundary"
+data_sources:
+  - id: "unsd-cpc3-pinned"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 explanatory notes dated 30 June 2025, PDF p. 392, subclasses 71593 and 71594. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=392"
+    used_for: "Classification distinction and the broader subclass including mobile money and financial-information wallets."
+  - id: "paypal-uk-terms"
+    type: "handbook"
+    reference: "PayPal UK user agreement, updated 12 October 2026, Holding and using a PayPal balance (PayPal balance and Reserve account), Making A Payment, and Funding Your Payment. https://www.paypal.com/uk/legalhub/paypal/useragreement-full"
+    used_for: "UK e-money account and sending service, payment instruction, refusals and funding routes."
+  - id: "paypal-uk-service"
+    type: "handbook"
+    reference: "PayPal UK Key Payment and Service Information, Funding an account, Sending payments, Receiving payments, Currencies and How do we know it’s you? https://www.paypal.com/uk/legalhub/paypal/servicedescription-full"
+    used_for: "Operator, account holders and e-money route. Distinguishes sending from external funding and indicates recipient delivery and transaction controls."
+  - id: "paypal-uk-app"
+    type: "handbook"
+    reference: "PayPal UK Send and Receive Money, FAQ on sending and receiving money. https://www.paypal.com/uk/digital-wallet/send-receive-money"
+    used_for: "UK retail app, payment type and method selection, and destination wallet use."
+  - id: "paypal-uk-fees"
+    type: "handbook"
+    reference: "PayPal UK Consumer Fees, Sending and receiving money, including Sending domestic personal transactions. https://www.paypal.com/uk/digital-wallet/paypal-consumer-fees"
+    used_for: "Distinguishes the marketed UK personal transaction route from commercial payments and donations."
+  - id: "paypal-uk-status"
+    type: "handbook"
+    reference: "PayPal UK Help Centre, payment and money request statuses, help668. https://www.paypal.com/uk/cshelp/article/what-does-the-status-of-my-payment-or-money-request-mean-on-my-paypal-account-help668"
+    used_for: "Customer-facing descriptions of successful, pending, denied, returned and unclaimed payments. Operator ledger and usable credit evidence are still required."
+  - id: "fca-paypal-uk"
+    type: "official_guidance"
+    reference: "UK Financial Conduct Authority Financial Services Register, PayPal UK Ltd, FRN 994790, payment services/electronic money status. https://register.fca.org.uk/s/firm?id=0014G000039G482QAC"
+    used_for: "Identifies the regulated e-money operator."
+  - id: "paypal-2025-10k"
+    type: "literature"
+    reference: "PayPal Holdings 2025 Form 10-K, Item 1 Business, Technology, and Item 7, Key Metrics. https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm"
+    used_for: "Platform-level evidence for databases, own and third-party hosting, and resilience. Company-wide metrics cover mixed services and provide no route quantity or infrastructure configuration."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), §§ 7.2.3.5 and 7.3.3.9 and § 10.4. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT service life-cycle boundaries, inventory, sharing and reporting, applied with operator foreground data."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5d39972c17f493db28ae13e1a63089cfd91e3943aaecf42a0f83f995563be0bb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6010"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6010
+          line: 57
+          column: 1
+        end:
+          offset: 9878
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Operator receives a personal payment instruction involving two existing UK wallets and an available GBP balance sufficient to fund the entire principal with no contemporaneous external draw |\n| starting_condition_role | Defines the already-funded state and separates the wallet transfer from earlier funding, customer onboarding and subsequent disposition of the balance |\n| product_classification_scope | An internal personal e-money transfer supplied by the wallet operator using financial information, ending with matched effective postings and a usable credit |\n| recursive_input_rule | Treat pre-existing balance and posting records as evidence. Trace actual purchased supporting services and operator operation once, and do not recurse into wallet payments or funds that established the opening balance. |\n| upstream_dataset_requirement | Match actual hosting configurations and regions, metered electricity supply and voltage, attributable equipment and life, and actual water, waste or emission identities and boundaries |\n| disclosure | Declare completion and cutoff rules, channel and operator boundaries, observed sites and providers, access exclusions, resource coverage, allocation drivers and unresolved material gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_wallet_service` | transaction function | Include intake, the operator's actual authentication, balance, eligibility and transaction-risk checks, queue handling, ledger posting, reconciliation, and status or notification work needed for delivered usable credit. Include attributable exception work, operational support, audit retention, backups, failover and reserve in the operating period. A prior account-opening check or ordinary account servicing is outside this route. Attribute a shared ongoing control only to the extent it supports the included service. | `paypal-uk-service`; `paypal-uk-terms`; `paypal-uk-status`; `itu-l1410-2024` |\n| `boundary_rails` | applicability and exclusions | Exclude a transfer involving external funding, payment rails for this instruction, cash agents, inter-operator settlement, FX, donations, merchant checkout or acquiring. Use the actual funding and settlement route even when an operator offers multiple routes from the same app. Standalone clearing and wallets without financial information are distinct from the covered service. Disclose customer devices and public access networks as outside the operator gate. A wider study may link their actual activity separately and remove overlap with provider-owned network coverage. | `unsd-cpc3-pinned`; `paypal-uk-service`; `paypal-uk-app`; `paypal-uk-fees`; `itu-l1410-2024` |\n| `boundary_money` | operational records and inventory | Use GBP amounts, balances, fees and posting events to classify and reconcile the service. The completed transfer is the service output. Principal, fees, safeguarded funds and accounting entries do not enter the LCI as physical exchanges. Retain only the aggregate or pseudonymous records needed for inventory verification. | `paypal-uk-service`; `paypal-uk-terms`; `itu-l1410-2024` |\n| `boundary_resources` | equipment and providers | Cover the operation and attributable life-cycle requirements of operator-controlled and procured compute, storage, network and support equipment. Include material software development and maintenance attributable to providing this route when evidenced. Include material cooling, standby, backup generation, maintenance and actual retirement or waste burdens, whether delivered by the operator or supplier. Partition direct electricity, hosted services and embodied inventories by region, layer and coverage so each resource enters once. | `paypal-2025-10k`; `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 278
+              line: 8
+              column: 1
+            end:
+              offset: 341
+              line: 8
+              column: 64
+          text: "# UK domestic personal transfers between funded e-money wallets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6010
+              line: 57
+              column: 1
+            end:
+              offset: 6031
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18308"
+      family: "allocation"
+      span:
+        start:
+          offset: 18308
+          line: 282
+          column: 1
+        end:
+          offset: 20431
+          line: 291
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_attempts` | service effort | Assign measured effort to its service and stage. Include rejected, pending, cancelled, duplicate, retried and reversed work attributable to the scoped wallet service even when an attempt produces zero reference items. Include identifiable in-scope work with no successful transfer link in the service pool. Where orphan workload cannot be classified, preserve it as a residual and assess sensitivity before claiming completeness. Keep unrelated service activity in the applicable shared-pool denominator but outside the numerator for this route. | `paypal-uk-status`; `itu-l1410-2024` |\n| `allocate_active` | shared active queue, compute, storage and network pools | Use direct measurement or subdivision first. Allocate remaining active workload pools using the measured physical driver appropriate to that pool. Verify the energy relationship of resource-time or traffic under the observed workload and include mixed-service and unsuccessful jobs in the pool-wide denominator. Require observed resource equivalence before using event counts. The amount transferred and revenue do not represent workload. | `itu-l1410-2024` |\n| `allocate_capacity` | baseline, reserve and equipment | Use evidenced provisioned or reserved capacity-time and actual asset use/life for fixed load and embodied inventory. Cover redundant sites, backups and changes in capacity. Support cooling shares with attributable ICT demand or metered facility loads. Preserve residual and unused capacity and justify who bears it. Exclude any burden already covered by a purchased hosting inventory. | `paypal-2025-10k`; `itu-l1410-2024` |\n| `allocate_outputs` | service and by-products | Treat the debit, credit, audit record and status message as parts of one transfer. Identify any separately supplied function before allocating its joint resources. Observed waste is assigned to its actual handling route. Credit no hypothetical avoided bank activity. | `paypal-uk-service`; `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 278
+              line: 8
+              column: 1
+            end:
+              offset: 341
+              line: 8
+              column: 64
+          text: "# UK domestic personal transfers between funded e-money wallets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18308
+              line: 282
+              column: 1
+            end:
+              offset: 18348
+              line: 282
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29672"
+      family: "validation"
+      span:
+        start:
+          offset: 29672
+          line: 321
+          column: 1
+        end:
+          offset: 31064
+          line: 329
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_wallet_output` | reference and denominator | Verify one Item(s) of the covered delivered transfer using the two linked effective postings, GBP prior balance, recipient credit availability and completion evidence. Reject externally funded or settled transfers, other currencies, unsupported recipient status, debit-only evidence, duplicate attempts and counts of money or messages. Verify N is positive and relates to the same declared period as the resource accounting. | `paypal-uk-terms`; `paypal-uk-service`; `paypal-uk-status` |\n| `validate_wallet_work` | attribution | Confirm measured direct and shared resources reconcile, attributable failed and reversed work remains, residuals are disclosed, and meter and provider boundaries do not overlap. Review active and standby allocations, reserve assets and cross-period distortion. | `paypal-2025-10k`; `itu-l1410-2024` |\n| `validate_wallet_inventory` | material completeness | Check upstream matches at actual supplier-region, configuration and unit, plus physical or service inventory unit and evidence. Mark a case incomplete for any material unverified route fact, identity, activity quantity, unattributed share, or provider overlap. No financial value enters the physical inventory. | `paypal-uk-service`; `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 278
+              line: 8
+              column: 1
+            end:
+              offset: 341
+              line: 8
+              column: 64
+          text: "# UK domestic personal transfers between funded e-money wallets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29672
+              line: 321
+              column: 1
+            end:
+              offset: 29694
+              line: 321
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_wallet_service"
+      identity_kind: "explicit"
+      unit_id: "normative_6010"
+      source_span:
+        start:
+          offset: 7429
+          line: 72
+          column: 1
+        end:
+          offset: 8083
+          line: 72
+          column: 655
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_rails"
+      identity_kind: "explicit"
+      unit_id: "normative_6010"
+      source_span:
+        start:
+          offset: 8084
+          line: 73
+          column: 1
+        end:
+          offset: 8807
+          line: 73
+          column: 724
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_money"
+      identity_kind: "explicit"
+      unit_id: "normative_6010"
+      source_span:
+        start:
+          offset: 8808
+          line: 74
+          column: 1
+        end:
+          offset: 9248
+          line: 74
+          column: 441
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6010"
+      source_span:
+        start:
+          offset: 9249
+          line: 75
+          column: 1
+        end:
+          offset: 9876
+          line: 75
+          column: 628
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_18308"
+      source_span:
+        start:
+          offset: 18421
+          line: 286
+          column: 1
+        end:
+          offset: 19048
+          line: 286
+          column: 628
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_active"
+      identity_kind: "explicit"
+      unit_id: "normative_18308"
+      source_span:
+        start:
+          offset: 19049
+          line: 287
+          column: 1
+        end:
+          offset: 19588
+          line: 287
+          column: 540
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_capacity"
+      identity_kind: "explicit"
+      unit_id: "normative_18308"
+      source_span:
+        start:
+          offset: 19589
+          line: 288
+          column: 1
+        end:
+          offset: 20071
+          line: 288
+          column: 483
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_18308"
+      source_span:
+        start:
+          offset: 20072
+          line: 289
+          column: 1
+        end:
+          offset: 20429
+          line: 289
+          column: 358
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_wallet_output"
+      identity_kind: "explicit"
+      unit_id: "normative_29672"
+      source_span:
+        start:
+          offset: 29767
+          line: 325
+          column: 1
+        end:
+          offset: 30311
+          line: 325
+          column: 545
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_wallet_work"
+      identity_kind: "explicit"
+      unit_id: "normative_29672"
+      source_span:
+        start:
+          offset: 30312
+          line: 326
+          column: 1
+        end:
+          offset: 30653
+          line: 326
+          column: 342
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_wallet_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_29672"
+      source_span:
+        start:
+          offset: 30654
+          line: 327
+          column: 1
+        end:
+          offset: 31062
+          line: 327
+          column: 409
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6010"
+      source_span:
+        start:
+          offset: 6010
+          line: 57
+          column: 1
+        end:
+          offset: 6031
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6010"
+      source_span:
+        start:
+          offset: 6059
+          line: 61
+          column: 1
+        end:
+          offset: 7356
+          line: 68
+          column: 203
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18308"
+      source_span:
+        start:
+          offset: 18308
+          line: 282
+          column: 1
+        end:
+          offset: 18348
+          line: 282
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29672"
+      source_span:
+        start:
+          offset: 29672
+          line: 321
+          column: 1
+        end:
+          offset: 29694
+          line: 321
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5d39972c17f493db28ae13e1a63089cfd91e3943aaecf42a0f83f995563be0bb"
+  generated_content_sha256: "sha256:0a0a260d37021168dad312eaf3bfecaef2d6f4e91a26c48c66253d8cc882cc1c"

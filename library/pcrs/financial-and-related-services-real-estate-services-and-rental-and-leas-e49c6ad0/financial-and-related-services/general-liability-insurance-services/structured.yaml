@@ -1,10 +1,853 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71335"
-  title: "General liability insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.general-liability-insurance-services"
+  classification_refs: "CPC 3.0 71335; narrower U.S. direct primary occurrence-based CGL for commercial third-party injury or property damage"
+  covered_products: "One actual effective term of independently attributable primary occurrence-based CGL for a named business insured, including eligible claims work where performed"
+  excluded_products: "Motor and specialized transport liability, cargo loss, first-party property loss, specialist pollution and professional liability, claims-made cover, umbrella and excess layers, ceded reinsurance, standalone brokerage, loss adjustment or legal services, premium finance and investment"
+  representative_product: "One verified effective term of direct primary occurrence-based CGL for an identified business and covered commercial premises, operations or products"
+  production_route: "Assess the risk and bind coverage → administer the policy in force → perform and reconcile any attributable primary claim and defense work through closure or the study cutoff"
+  market_state: "Bound coverage actually in force over the documented interval, with any applicable claim operations attributed to the originating term"
+functional_unit:
+  what: "Assume and administer the named business insured's eligible commercial third-party bodily injury or physical property damage liability under one direct primary occurrence-based CGL policy"
+  how_much: "One documented effective term of the eligible primary cover for the named business insured"
+  how_well: "Demonstrate actual attachment, eligible risk and territory, occurrence trigger, agreed limits, deductible or retention, relevant endorsements and exclusions, defense responsibility and any observed claim status"
+  how_long_or_cycle: "Count the continuous effective term from inception to expiry or earlier termination. Include attributable underwriting before inception, and subsequent handling linked to eligible occurrences, through documented closure or the disclosed study cutoff."
+  reference_flow_link: "primary_cgl_term"
+system_boundary:
+  rules:
+    - rule_id: boundary_direct_cover
+      applies_to: "eligible underwriting and servicing"
+      rule: "Include attributable risk assessment, terms and binding, endorsements, record maintenance and service close-out for the actual primary cover. Verify the covered risk and separability from motor, transport, first-party property, professional and pollution cover, excess or umbrella, reinsurance, separately sold brokerage and premium finance."
+      source_ids:
+        - unsd-cpc3-general-liability-2025
+        - us-caed-continental-findings-2014
+    - rule_id: boundary_claim_origin
+      applies_to: "original occurrence and later service"
+      rule: "Include actual insurer intake, review, investigation, defense coordination and settlement administration only where attributable to the primary cover. Link eligible work to the occurrence term even when reported or handled later. Reconcile defense under reservation, reopened files and unresolved cases. Record through closure or disclose the cutoff and outstanding scope. Independently purchased defense or adjustment under the insurer's contractual delivery is an upstream service input. Independent advice, work supplied to other parties and separate disputes between insurers on contributions or umbrella recourse are outside the primary term boundary."
+      source_ids:
+        - us-caed-continental-findings-2014
+        - us-caed-continental-order-2015
+    - rule_id: boundary_ledger_and_incident
+      applies_to: "accounting and physical service"
+      rule: "Keep premium, limits, reserves, deductible or retention, claim payments and recoveries on the contractual ledger. Exclude incident injury, insured operations, defective products, repairs, medical treatment, replacement and remediation from the insurance operating inventory. Payment or reimbursement alone does not establish a delivered operating input or the responsibility for its production."
+      source_ids:
+        - unsd-cpc3-general-liability-2025
+        - us-caed-continental-findings-2014
+        - us-caed-continental-order-2015
+    - rule_id: boundary_resources
+      applies_to: "own and purchased activity"
+      rule: "Screen office utilities, data hosting, communications, IT and office assets, supplies, travel and waste where material, including linked manufacture, use and end-of-life shares. Reconcile direct and shared operating records against supplier delivery boundaries before linking background data."
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+boundary_abstraction:
+  declared_starting_condition: "An identified business risk is submitted for primary occurrence-based commercial liability coverage. Include attributable underwriting from risk intake through binding of eligible cover."
+  starting_condition_role: "The insured's exposure submission establishes the risk to assess. The actual policy and status register establish inception, scope and effective end."
+  product_classification_scope: "U.S. direct primary occurrence-based cover for independently attributable commercial third-party bodily injury or physical property damage, a narrower part of CPC 3.0 subclass 71335"
+  recursive_input_rule: "Use the insured's premises, operations, products and incident records as risk and linkage evidence. For material purchased inputs to the insurer's operation, link a matching supplier inventory once or build it from verified constituent records."
+  upstream_dataset_requirement: "Match actual power supply, office and IT resources, travel, supplies, commissioned claim-support services and waste treatment to the observed provider, region, time and system boundary where material."
+  disclosure: "Identify coverage trigger, term and primary layer, included activities and exclusions, locations, operating providers and boundaries, resource allocation and material gaps, and claim observation end and completeness."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Effective term of primary occurrence-based commercial general liability coverage"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "carrier and pseudonymous policy and named-insured keys"
+    - "exact effective start and end with time basis and termination status"
+    - "primary layer and direct policy relationship"
+    - "insured premises or operations or products and territorial scope"
+    - "occurrence trigger and covered-claim defense conditions"
+    - "liability limits and deductible or retention with currency"
+    - "material endorsements"
+    - "exclusions and additional-insured status"
+    - "servicing sites and supplier arrangements"
+    - "claim work status and observation cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_primary_term
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one verified carrier–policy–named-insured–effective-term record for the scoped primary cover. Verify effective dates against the bound policy and administration register. Policy-day duration, claim counts, exposure measures and currency amounts are separate qualifiers or ledger fields."
+  - id: measure_comparable_terms
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Pool terms only with evidenced comparability of duration, covered liability, exposure, limits, defense terms, servicing route and claim observation windows. Keep partial or materially different terms separate."
+process_map:
+  - id: underwrite
+    name: "Primary CGL underwriting and binding"
+    inclusion: "required"
+    inclusion_condition: "Assess the business risk and document the eligible primary policy that actually takes effect"
+    role: "foreground preparation"
+    quantitative_reference: "per reference flow"
+  - id: maintain
+    name: "Primary CGL coverage administration"
+    inclusion: "required"
+    inclusion_condition: "Maintain the effective policy, including applicable endorsements and close-out, and reconcile delivery of the effective term"
+    role: "foreground delivery"
+    quantitative_reference: "per reference flow"
+  - id: handle_claim
+    name: "Attributable primary claim and defense operations"
+    inclusion: "conditional"
+    inclusion_condition: "Actual work linked to an occurrence in the covered term, including later eligible claim or defense work"
+    role: "foreground support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: underwrite
+    label: "Primary CGL underwriting and binding"
+    inputs:
+      product:
+        - row_id: underwrite_power
+          role: "Electricity for underwriting"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include the metered or supportably allocated electricity for risk review, documentation and binding. Reconcile shared site or hosted service power."
+          amount:
+            expression: "Measured or supportably allocated electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_underwrite_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: maintain
+    label: "Primary CGL coverage administration"
+    inputs:
+      product:
+        - row_id: maintain_power
+          role: "Electricity for in-force servicing"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual electricity attributable to insurer staff and systems maintaining policies and processing changes. Reconcile overlap with underwriting, claim operations and any hosted inventory."
+          amount:
+            expression: "Measured or supportably allocated electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_maintain_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: policy_copy_paper
+          role: "Paper for physical policy records"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include uncoated copy paper when used for this term. Reconcile purchase and use records with stock changes where applicable."
+          amount:
+            expression: "Record-supported attributable paper mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_policy_paper
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: primary_cgl_term
+          role: "Delivered primary liability coverage"
+          name: "Effective term of primary occurrence-based commercial general liability coverage"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the eligible effective primary coverage term with verified policy identity and scope. Maintain claims status against the same term."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_primary_term
+              source_ids:
+                - unsd-cpc3-general-liability-2025
+                - us-caed-continental-findings-2014
+            ranges: []
+      waste:
+        - row_id: policy_paper_waste
+          role: "Discarded policy copy paper"
+          name: "Waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record copy paper sent out for waste treatment once, with the actual treatment route. Separate retained archived paper from discards."
+          amount:
+            expression: "Measured or record-supported attributable discarded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_policy_paper
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      elementary:
+        []
+  - id: handle_claim
+    label: "Attributable primary claim and defense operations"
+    inputs:
+      product:
+        - row_id: claim_power
+          role: "Electricity for claim operations"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual insurer electricity for linked claim review, defense coordination, payment administration and file closure including after the effective coverage term."
+          amount:
+            expression: "Measured or supportably allocated electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_claim_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: retained_defense
+          role: "Purchased defense counsel work"
+          name: "Contracted civil liability defense counsel service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include contracted counsel services actually delivered as part of the insurer's attributable defense obligation. Separate tasks already included in supplier data and advice work commissioned for another party or another delivery."
+          amount:
+            expression: "Documented hours of eligible defense work per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_defense
+              source_ids:
+                - us-caed-continental-findings-2014
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: retained_adjustment
+          role: "Purchased liability claim adjustment"
+          name: "Contracted commercial liability claim adjustment service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include separately commissioned adjustment when the insurer received documented claim-specific work to perform the primary service. Keep any operating activities already included in this input out of other rows."
+          amount:
+            expression: "Documented hours of eligible external adjustment work per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_adjustment
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_then_shared
+    applies_to: "shared offices, systems and suppliers"
+    rule: "Assign traceable resources directly first. Form homogeneous pools with valid site, period and provider boundaries and an observed causal driver for each pool. Use active workstation hours for comparable loads or metered compute time for comparable jobs only when the relationship is evidenced. Include every serviced activity in the driver denominator, including other cover and unsuccessful sales work using that pool. Document assigned shares, excluded activities and residuals. An unresolved material share makes the inventory incomplete."
+    source_ids:
+      - jrc-ilcd-detailed-guidance-2010
+  - rule_id: allocate_claim_by_work
+    applies_to: "claims crossing coverage layers, parties or periods"
+    rule: "Assign actual task hours or separately metered delivery to the relevant occurrence term and layer. Split work performed for multiple layers or parties using documented workload or verified coverage-specific tasks, including cases with multiple defense files or providers. The court's settlement allocation, relative fault and reimbursement percentages convey no operating allocation fractions."
+    source_ids:
+      - us-caed-continental-findings-2014
+      - us-caed-continental-order-2015
+      - jrc-ilcd-detailed-guidance-2010
+  - rule_id: allocate_avoid_duplication
+    applies_to: "insurance cash flows and purchased services"
+    rule: "Cover, endorsements and covered defense obligations are components of this one service output. Use no cash-flow allocation proxy based on premium, indemnity, insured value, reserves or recovery. Deduplicate own inventory and purchased activity, including counsel or adjustment hours, travel, IT and energy already represented by the provider inventory."
+    source_ids:
+      - us-caed-continental-order-2015
+      - jrc-ilcd-detailed-guidance-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_primary_term
+      process_id: "maintain"
+      flow_role: "reference output"
+      record_type: "bound policy and insurer register"
+      raw_fields: "pseudonymous insurer/policy/named-insured keys; effective timestamps; status; trigger; layer; exposure; terms; endorsements; defense responsibility"
+      collection_method: "Match declarations, insuring agreement and endorsements to administrative status and effective-end records. Verify actual attachment. Count one reconciled primary term per reference flow with renewals counted separately."
+      unit: "Item(s)"
+      frequency: "at bind, change and expiry or early termination"
+      temporal_coverage: "continuous effective term"
+      site_scope: "insurer and eligible insured operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "linked policy snapshots, status history and non-duplicated key"
+    - protocol_id: cp_underwrite_power
+      process_id: "underwrite"
+      flow_role: "electricity input"
+      record_type: "meter, utility bill and workload records"
+      raw_fields: "supply, site, times, kWh, task driver and pool denominator"
+      collection_method: "Map metered resources to tasks for eligible insurance binding. Document the division of shared loads. Reconcile attributable measured electricity per reference flow without duplicating hosted or shared loads."
+      unit: "kWh"
+      frequency: "each monitored period"
+      temporal_coverage: "risk intake through binding"
+      site_scope: "actual underwriting sites and matched supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter log, supply bill, task attribution and reconciliation"
+    - protocol_id: cp_maintain_power
+      process_id: "maintain"
+      flow_role: "electricity input"
+      record_type: "meter, utility bill and workload records"
+      raw_fields: "supply, site, dates, kWh, policy tasks and full driver pool"
+      collection_method: "Match site or workload records to policy servicing, endorsements and term close-out. Reconcile attributable measured electricity per reference flow separately from claims and underwriting."
+      unit: "kWh"
+      frequency: "each monitored period"
+      temporal_coverage: "active term and recorded administration close-out"
+      site_scope: "sites maintaining the policy and matched supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter period, relevant tasks and matched full site or compute pool"
+    - protocol_id: cp_policy_paper
+      process_id: "maintain"
+      flow_role: "paper input and discarded-paper output"
+      record_type: "stock, purchase, use and waste records"
+      raw_fields: "stock movement, item specification, used mass, discarded mass, destination and term linkage"
+      collection_method: "Reconcile stock and issue records, weighing or documented paper mass and applicable handler tickets. Sum use and discard separately per reference flow. Verify retained stock and exclude double-counted purchases."
+      unit: "kg"
+      frequency: "on stock issue and waste transfer"
+      temporal_coverage: "records attributed to the term and tracked discard"
+      site_scope: "relevant insurer office and waste handler"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "paper specifications, measured mass or stock reconciliation and disposal documentation"
+    - protocol_id: cp_claim_link
+      process_id: "handle_claim"
+      flow_role: "occurrence and operational linkage"
+      record_type: "claim and task register reconciled to policy and ledger"
+      raw_fields: "occurrence and report timestamps; originating term and layer; claimant and episode keys; activity, provider, hours; payment category; closure, reopen or cutoff status"
+      collection_method: "Match occurrence and coverage determination, claim task record and contract ledger. Mark potential or disputed coverage and distinguish independently procured activities."
+      unit: "case links and h of work"
+      frequency: "per notice, task, reopening and close-out or cutoff"
+      temporal_coverage: "originating term and follow-up through cutoff"
+      site_scope: "insurer, identified claim and providers"
+      aggregation_rule: "Consolidate aliases and duplicate notices for one occurrence. Assign actual tasks once to the proper term and layer, with no separate output for each case."
+      quality_evidence: "coverage decision, claims log, operational attribution and closure or open-file reconciliation"
+    - protocol_id: cp_claim_power
+      process_id: "handle_claim"
+      flow_role: "electricity input"
+      record_type: "meter and claim workload log"
+      raw_fields: "site, supply, activity timestamp, kWh, measured driver and its full pool"
+      collection_method: "Link measured claim operation loads to actual task periods using cp_claim_link. Sum eligible attributable electricity per reference flow while deduplicating supplier data."
+      unit: "kWh"
+      frequency: "each monitored period"
+      temporal_coverage: "attributable case activity through cutoff including post-term"
+      site_scope: "actual handling sites and supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched meter, pool and case records"
+    - protocol_id: cp_defense
+      process_id: "handle_claim"
+      flow_role: "purchased defense service input"
+      record_type: "mandate and provider work record"
+      raw_fields: "commissioning party, engagement, case, time and task, defense role, travel and service boundary"
+      collection_method: "Verify defense assignment and itemized hours with provider delivery and boundaries. Distinguish own fees, another party's advice and merely reimbursed activity. Sum eligible hours per reference flow with distinct task boundaries where several insureds or layers share work."
+      unit: "h"
+      frequency: "per recorded task or invoice with work detail"
+      temporal_coverage: "eligible defense services through cutoff"
+      site_scope: "identified counsel offices and delivery sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "assignment, suitable time entries, dated case output and supplier inventory scope"
+    - protocol_id: cp_adjustment
+      process_id: "handle_claim"
+      flow_role: "purchased adjustment service input"
+      record_type: "provider assignment, report and work record"
+      raw_fields: "commissioning party, case, dates, work and hours, report acceptance and provider inventory scope"
+      collection_method: "Match insurer instructions, actual delivered adjustment and itemized work. Verify delivery boundary and distinguish separately supplied advice and compensation. Sum eligible hours per reference flow and remove work already represented in linked supplier rows."
+      unit: "h"
+      frequency: "per assignment and verified work record"
+      temporal_coverage: "eligible adjustment during the observed claims window"
+      site_scope: "identified adjuster and service sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "engagement, report and corroborated attributable activities"
+    - protocol_id: cp_other_resources
+      process_id: "maintain"
+      flow_role: "additional material exchange screening across stages"
+      record_type: "site, asset, travel or supplier inventory"
+      raw_fields: "stage, location, period, specific flow, amount, unit, driver and upstream boundary or reason for absence"
+      collection_method: "Reconcile site logs, trips, provider inventories, assets and maintenance or disposal records. Open one flow card per confirmed material exchange. Sum attributable amounts per reference flow by stage and physical exchange with documented shared-resource attribution."
+      unit: "native unit for each exchange"
+      frequency: "at activity or reporting intervals"
+      temporal_coverage: "all included stages and observed follow-up"
+      site_scope: "sites and supplier systems used for the eligible service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "primary records or representative supplier inventories, gaps and materiality rationale"
+  calculation_rules:
+    - id: calculate_term_reference
+      applies_to: "all material exchanges"
+      rule: "Sum separately attributable quantities of each exchange across the stages and observed claim work linked to the term. Normalize to one verified term. For a comparable cohort only, divide reconciled totals by the positive count of distinct verified terms. An unverified or empty denominator produces no per-term result."
+      inputs:
+        - "verified policy register"
+        - "occurrence and task links"
+        - "attributable quantity of each exchange"
+        - "comparable cohort key"
+        - "observation cutoff"
+      output: "quantity of each exchange per reference flow in its native unit"
+      source_ids:
+        - us-caed-continental-findings-2014
+        - jrc-ilcd-detailed-guidance-2010
+    - id: calculate_shared_share
+      applies_to: "residual shared operational resources"
+      rule: "Multiply the observed resource total by the attributable measured driver divided by the full measured driver for the same resource, population, site and period. Use a positive full driver and reconcile all assigned shares plus any documented residual to the original total before term normalization."
+      inputs:
+        - "measured pool quantity"
+        - "attributable driver"
+        - "full pool driver"
+        - reconciliation
+      output: "attributable quantity of the recorded exchange in its unit"
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+  data_quality_requirements:
+    - id: quality_effective_cover
+      applies_to: "coverage and denominator"
+      requirement: "Verify policy terms, attachment, primary layer and independence of the scoped component. Preserve exact time and applicable local time basis from insurer records."
+      evidence: "authenticated policy declarations and status history, coverage form and attributable service key"
+    - id: quality_claim_cutoff
+      applies_to: "origin term and conditional claim work"
+      requirement: "Preserve reporting delays, reopened work, open claims, provider obligations and observation cutoff. A no-claim term requires a register reconciliation through the declared cutoff."
+      evidence: "dated claim-register reconciliation, policy and task links, documented absent, completed, open or disputed state"
+    - id: quality_resource_trace
+      applies_to: "direct, shared and outsourced exchanges"
+      requirement: "Require native units, recorded actual or causally allocated amounts and representative supplier boundaries. Track missing material flows and double-count risks with an explicit completeness outcome."
+      evidence: "meter and workload reconciliation, supplier data or activity records, coverage and quality disclosures"
+validation_rules:
+  - rule_id: validate_primary_term
+    applies_to: "policy reference and qualification"
+    rule: "Require an independently attributable issued and effective U.S. direct primary occurrence-based CGL term, exact effective dates, in-scope third-party risk and the one-item reference key. Reject inseparable mixed coverage and duplicate counting of additional insureds, endorsements or occurrences."
+    source_ids:
+      - unsd-cpc3-general-liability-2025
+      - us-caed-continental-findings-2014
+  - rule_id: validate_claim_link
+    applies_to: "claim handling, coverage layer and exclusion"
+    rule: "Reconcile occurrences and work to the effective primary term. Check open or cutoff status, identities, layer and provider split, actual service acceptance and cases with absent records. Keep court settlement and contribution allocations in the ledger and outside physical resource allocations."
+    source_ids:
+      - us-caed-continental-findings-2014
+      - us-caed-continental-order-2015
+  - rule_id: validate_resources
+    applies_to: "material inventory and comparative use"
+    rule: "Check measured units, per-term denominator, actual upstream supplier links, causal shared drivers and reconciliation. Flag material gaps as incomplete. Permit pooling or comparative reuse only after checking coverage, exposure, claim window and delivery-route comparability."
+    source_ids:
+      - jrc-ilcd-detailed-guidance-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Attributable operating inventory for procurement or use of documented direct primary U.S. occurrence-based commercial general liability coverage"
+  allowed_use: "Apply as one term for materially comparable coverage, risk, duration, claim maturity and service delivery, with disclosed matching and completeness evidence."
+  excluded_use: "Insurance adequacy, pricing, legal or underwriting advice, actual liability-loss footprint, financial impact, blanket portfolio inference and direct substitution for first-party, claims-made, excess or reinsurance services"
+  required_metadata: "All reference qualifiers, insurer and provider system boundaries, measured resource units and normalization, treatment of open or absent claims, allocation and distinct monetary ledger disclosures"
+  required_quality_disclosure: "Meter and supplier coverage, task attribution, confirmed no-claim or actual cutoff basis, unresolved case work, exclusions, unmeasured material inputs and representativeness by site and observed interval"
+  update_trigger: "Material change in form or insured exposure, defense responsibility, delivery route or outsourcing, observation maturity or inventory boundary, or new records that resolve an earlier material gap"
+data_sources:
+  - id: "unsd-cpc3-general-liability-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division CPC Ver. 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), 30 June 2025, p. 386, group 7133 and subclasses 71331–71335, and p. 388, subclass 71435"
+    used_for: "Scope of underwriting, adjoining liability and property services, and the narrower occurrence-based primary commercial boundary"
+  - id: "us-caed-continental-findings-2014"
+    type: "official_guidance"
+    reference: "[U.S. District Court, E.D. Cal., Continental Casualty Co. v. St. Paul Surplus Lines Ins. Co., No. 2:07-cv-01744, ECF 270](https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_07-cv-01744/pdf/USCOURTS-caed-2_07-cv-01744-25.pdf), 17 September 2014, findings 3–5 pp. 2–3, 47–51 pp. 8–9, 65 and 71–85 pp. 12–15, 94–96 pp. 16–17, and conclusions 22–25 pp. 28–29"
+    used_for: "Actual primary insurer, named insured and occurrence, date limits of the primary record, two different layers, separate defense and claim files, actual settlement and limited additional-insured finding"
+  - id: "us-caed-continental-order-2015"
+    type: "official_guidance"
+    reference: "[U.S. District Court, E.D. Cal., Continental Casualty Co. v. St. Paul Surplus Lines Ins. Co., No. 2:07-cv-01744, ECF 289](https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_07-cv-01744/pdf/USCOURTS-caed-2_07-cv-01744-29.pdf), 19 June 2015, pp. 1–2 and 5–6"
+    used_for: "Additional-insured characterization in the later order, distinction between payments under Continental's primary and umbrella policies, and the separate court-ordered umbrella reimbursement"
+  - id: "jrc-ilcd-detailed-guidance-2010"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook Detailed Guidance, JRC48157](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157), March 2010, §§7.9.2, 7.9.3.2 and 9.3.2"
+    used_for: "Subdivision, physical causality and completeness in life-cycle inventory. Resource-specific drivers and amounts require study evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c7c6e906dcf9c681a5ff12e7f039750e54fa93f1b80cd5730d88ec2cf3f8450a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7579"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7579
+          line: 58
+          column: 1
+        end:
+          offset: 11335
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified business risk is submitted for primary occurrence-based commercial liability coverage. Include attributable underwriting from risk intake through binding of eligible cover. |\n| starting_condition_role | The insured's exposure submission establishes the risk to assess. The actual policy and status register establish inception, scope and effective end. |\n| product_classification_scope | U.S. direct primary occurrence-based cover for independently attributable commercial third-party bodily injury or physical property damage, a narrower part of CPC 3.0 subclass 71335 |\n| recursive_input_rule | Use the insured's premises, operations, products and incident records as risk and linkage evidence. For material purchased inputs to the insurer's operation, link a matching supplier inventory once or build it from verified constituent records. |\n| upstream_dataset_requirement | Match actual power supply, office and IT resources, travel, supplies, commissioned claim-support services and waste treatment to the observed provider, region, time and system boundary where material. |\n| disclosure | Identify coverage trigger, term and primary layer, included activities and exclusions, locations, operating providers and boundaries, resource allocation and material gaps, and claim observation end and completeness. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_direct_cover` | eligible underwriting and servicing | Include attributable risk assessment, terms and binding, endorsements, record maintenance and service close-out for the actual primary cover. Verify the covered risk and separability from motor, transport, first-party property, professional and pollution cover, excess or umbrella, reinsurance, separately sold brokerage and premium finance. | `unsd-cpc3-general-liability-2025`, `us-caed-continental-findings-2014` |\n| `boundary_claim_origin` | original occurrence and later service | Include actual insurer intake, review, investigation, defense coordination and settlement administration only where attributable to the primary cover. Link eligible work to the occurrence term even when reported or handled later. Reconcile defense under reservation, reopened files and unresolved cases. Record through closure or disclose the cutoff and outstanding scope. Independently purchased defense or adjustment under the insurer's contractual delivery is an upstream service input. Independent advice, work supplied to other parties and separate disputes between insurers on contributions or umbrella recourse are outside the primary term boundary. | `us-caed-continental-findings-2014`, `us-caed-continental-order-2015` |\n| `boundary_ledger_and_incident` | accounting and physical service | Keep premium, limits, reserves, deductible or retention, claim payments and recoveries on the contractual ledger. Exclude incident injury, insured operations, defective products, repairs, medical treatment, replacement and remediation from the insurance operating inventory. Payment or reimbursement alone does not establish a delivered operating input or the responsibility for its production. | `unsd-cpc3-general-liability-2025`, `us-caed-continental-findings-2014`, `us-caed-continental-order-2015` |\n| `boundary_resources` | own and purchased activity | Screen office utilities, data hosting, communications, IT and office assets, supplies, travel and waste where material, including linked manufacture, use and end-of-life shares. Reconcile direct and shared operating records against supplier delivery boundaries before linking background data. | `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 80
+          text: "# U.S. primary occurrence-based commercial general liability insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7579
+              line: 58
+              column: 1
+            end:
+              offset: 7600
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18375"
+      family: "allocation"
+      span:
+        start:
+          offset: 18375
+          line: 234
+          column: 1
+        end:
+          offset: 20233
+          line: 242
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_then_shared` | shared offices, systems and suppliers | Assign traceable resources directly first. Form homogeneous pools with valid site, period and provider boundaries and an observed causal driver for each pool. Use active workstation hours for comparable loads or metered compute time for comparable jobs only when the relationship is evidenced. Include every serviced activity in the driver denominator, including other cover and unsuccessful sales work using that pool. Document assigned shares, excluded activities and residuals. An unresolved material share makes the inventory incomplete. | `jrc-ilcd-detailed-guidance-2010` |\n| `allocate_claim_by_work` | claims crossing coverage layers, parties or periods | Assign actual task hours or separately metered delivery to the relevant occurrence term and layer. Split work performed for multiple layers or parties using documented workload or verified coverage-specific tasks, including cases with multiple defense files or providers. The court's settlement allocation, relative fault and reimbursement percentages convey no operating allocation fractions. | `us-caed-continental-findings-2014`, `us-caed-continental-order-2015`, `jrc-ilcd-detailed-guidance-2010` |\n| `allocate_avoid_duplication` | insurance cash flows and purchased services | Cover, endorsements and covered defense obligations are components of this one service output. Use no cash-flow allocation proxy based on premium, indemnity, insured value, reserves or recovery. Deduplicate own inventory and purchased activity, including counsel or adjustment hours, travel, IT and energy already represented by the provider inventory. | `us-caed-continental-order-2015`, `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 80
+          text: "# U.S. primary occurrence-based commercial general liability insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18375
+              line: 234
+              column: 1
+            end:
+              offset: 18415
+              line: 234
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29228"
+      family: "validation"
+      span:
+        start:
+          offset: 29228
+          line: 273
+          column: 1
+        end:
+          offset: 30582
+          line: 281
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_primary_term` | policy reference and qualification | Require an independently attributable issued and effective U.S. direct primary occurrence-based CGL term, exact effective dates, in-scope third-party risk and the one-item reference key. Reject inseparable mixed coverage and duplicate counting of additional insureds, endorsements or occurrences. | `unsd-cpc3-general-liability-2025`, `us-caed-continental-findings-2014` |\n| `validate_claim_link` | claim handling, coverage layer and exclusion | Reconcile occurrences and work to the effective primary term. Check open or cutoff status, identities, layer and provider split, actual service acceptance and cases with absent records. Keep court settlement and contribution allocations in the ledger and outside physical resource allocations. | `us-caed-continental-findings-2014`, `us-caed-continental-order-2015` |\n| `validate_resources` | material inventory and comparative use | Check measured units, per-term denominator, actual upstream supplier links, causal shared drivers and reconciliation. Flag material gaps as incomplete. Permit pooling or comparative reuse only after checking coverage, exposure, claim window and delivery-route comparability. | `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 80
+          text: "# U.S. primary occurrence-based commercial general liability insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29228
+              line: 273
+              column: 1
+            end:
+              offset: 29250
+              line: 273
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_direct_cover"
+      identity_kind: "explicit"
+      unit_id: "normative_7579"
+      source_span:
+        start:
+          offset: 9092
+          line: 73
+          column: 1
+        end:
+          offset: 9575
+          line: 73
+          column: 484
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_claim_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_7579"
+      source_span:
+        start:
+          offset: 9576
+          line: 74
+          column: 1
+        end:
+          offset: 10374
+          line: 74
+          column: 799
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_ledger_and_incident"
+      identity_kind: "explicit"
+      unit_id: "normative_7579"
+      source_span:
+        start:
+          offset: 10375
+          line: 75
+          column: 1
+        end:
+          offset: 10948
+          line: 75
+          column: 574
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7579"
+      source_span:
+        start:
+          offset: 10949
+          line: 76
+          column: 1
+        end:
+          offset: 11333
+          line: 76
+          column: 385
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_then_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_18375"
+      source_span:
+        start:
+          offset: 18488
+          line: 238
+          column: 1
+        end:
+          offset: 19141
+          line: 238
+          column: 654
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_claim_by_work"
+      identity_kind: "explicit"
+      unit_id: "normative_18375"
+      source_span:
+        start:
+          offset: 19142
+          line: 239
+          column: 1
+        end:
+          offset: 19727
+          line: 239
+          column: 586
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_avoid_duplication"
+      identity_kind: "explicit"
+      unit_id: "normative_18375"
+      source_span:
+        start:
+          offset: 19728
+          line: 240
+          column: 1
+        end:
+          offset: 20231
+          line: 240
+          column: 504
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_primary_term"
+      identity_kind: "explicit"
+      unit_id: "normative_29228"
+      source_span:
+        start:
+          offset: 29323
+          line: 277
+          column: 1
+        end:
+          offset: 29760
+          line: 277
+          column: 438
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_claim_link"
+      identity_kind: "explicit"
+      unit_id: "normative_29228"
+      source_span:
+        start:
+          offset: 29761
+          line: 278
+          column: 1
+        end:
+          offset: 30201
+          line: 278
+          column: 441
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_29228"
+      source_span:
+        start:
+          offset: 30202
+          line: 279
+          column: 1
+        end:
+          offset: 30580
+          line: 279
+          column: 379
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7579"
+      source_span:
+        start:
+          offset: 7579
+          line: 58
+          column: 1
+        end:
+          offset: 7600
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7579"
+      source_span:
+        start:
+          offset: 7628
+          line: 62
+          column: 1
+        end:
+          offset: 9019
+          line: 69
+          column: 234
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18375"
+      source_span:
+        start:
+          offset: 18375
+          line: 234
+          column: 1
+        end:
+          offset: 18415
+          line: 234
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29228"
+      source_span:
+        start:
+          offset: 29228
+          line: 273
+          column: 1
+        end:
+          offset: 29250
+          line: 273
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c7c6e906dcf9c681a5ff12e7f039750e54fa93f1b80cd5730d88ec2cf3f8450a"
+  generated_content_sha256: "sha256:15f1a44e956247deba4fd42ad4212d7d029355cacca391090b62b40c561f1375"

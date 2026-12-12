@@ -1,10 +1,813 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81151"
-  title: "Research and develoment services in agricultural biotechnology"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-develoment-services-in-agricultural-biotechnology"
+  classification_refs: "CPC 3.0 81151 agricultural biotechnology research and development, narrower desktop retrospective route"
+  covered_products: "Original retrospective comparative research using authorized existing cultivated maize records, with one versioned and documented accepted output"
+  excluded_products: "Upstream production of earlier data, field and laboratory activities, crop production, routine archive administration, downstream research or application, publication production"
+  representative_product: "A dated editorially accepted original cultivated maize comparative study restricted to desktop use of existing records"
+  production_route: "Verify research authority and existing record provenance → obtain and maintain the authorized study copy → carry out and document the desktop research → deliver the versioned research output and verify acceptance"
+  market_state: "Research output delivered and accepted on the documented institutional or editorial route, with version and acceptance evidence linked"
+functional_unit:
+  what: "Deliver one original desktop comparative research output on authorized existing cultivated maize records with documented acceptance"
+  how_much: "1 accepted retrospective desktop research deliverable"
+  how_well: "Link authorized scope and record provenance to original desk-based work, a versioned output and acceptance at the appropriate recipient"
+  how_long_or_cycle: "From current authorized retrieval of the existing records through desktop research, review and documented acceptance, with the applicable evidence cutoff"
+  reference_flow_link: "accepted_comparative_output"
+system_boundary:
+  rules:
+    - rule_id: active_study
+      applies_to: "Current desktop research"
+      rule: "Include attributable transfer and handling of authorized existing records, research workspace and actual computing, preparation of the deliverable and corrections required before acceptance. Use workload and resource records with no underlying biological content in the environmental inventory."
+      source_ids:
+        - ali-maize-output
+        - ghg-product-standard
+    - rule_id: earlier_data
+      applies_to: "Historical programmes and archives"
+      rule: "Account for current project-specific retrieval, transfer, use and storage. Keep earlier programme activities and costs, general archive operation outside the purchased study service, and any separate data generation outside this incremental study boundary. Disclose the scope of the resulting partial lifecycle inventory."
+      source_ids:
+        - ali-maize-output
+        - cordis-drops-scope
+        - cordis-drops-report
+        - ghg-product-standard
+    - rule_id: delivery_cutoff
+      applies_to: "Acceptance and later use"
+      rule: "Use the date and version of the accepted research output and declare the observation cutoff for documenting its delivery and related corrections. Exclude downstream adoption, later projects, publishing production and distribution. Do not infer commission or formal acceptance by the sponsor from a funding acknowledgement or subsequent citation."
+      source_ids:
+        - ali-maize-output
+        - anr-later-use
+    - rule_id: no_overlap
+      applies_to: "Resource and supplier scopes"
+      rule: "Screen material workspace utilities, procured compute, active storage, network transfer, equipment manufacture and retirement, consumed supplies and waste. Add distinct measured or supplier-backed exchanges. Check whether compute, storage or facilities already include associated electricity, cooling, equipment or network activity before including a second contribution."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Existing research records available under authorized scope and evidence of lawful access for the new desktop study"
+  starting_condition_role: "Start of current attributable record access and study preparation, with earlier data generation outside the assessed foreground"
+  product_classification_scope: "CPC 3.0 81151 narrowed to original retrospective desktop comparison using existing cultivated maize research records"
+  recursive_input_rule: "Include attributable actual electricity, equipment, active storage, transfer and office or computing supplies through compatible upstream datasets"
+  upstream_dataset_requirement: "Match the actual contracted activity unit, period, geographic region, technology and supplier boundary with verifiable nonoverlap"
+  disclosure: "Declare authorized scope, originating and accepting organizations, dates and location of present study activity, earlier record and subsequent use exclusions, allocation and missing evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted original desktop comparative research deliverable using existing cultivated maize records"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Authorized desktop research scope and accountable provider"
+    - "Existing record provenance with protected reference and access permission"
+    - "Research and receipt organization roles"
+    - "Version identifier and distinct acceptance route"
+    - "Dated handoff and acceptance with evidence cutoff"
+    - "Research workload sites and procured service scope"
+    - "Shared workload attribution and excluded data creation or downstream work"
+    - "Open resource and identity gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted
+    applies_to: "accepted_comparative_output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count distinct accepted original deliverables through cp_acceptance and reconcile version links. Use the eligible total N as the reference denominator."
+  - id: retain_activity_units
+    applies_to: "Inventory rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Preserve metered or supplier-observed exchange units such as GB, GB-month, vCPU-hour or kWh and divide each attributable quantity by N. Project funding, numbers of archived records and publication volume do not measure exchange quantities."
+process_map:
+  - id: prepare_existing_records
+    name: "Obtain authorized study records"
+    inclusion: "required"
+    inclusion_condition: "Original research uses identifiable and already existing authorized study records"
+    role: "Obtain and maintain research access"
+    quantitative_reference: "Resources per accepted desktop research output"
+  - id: conduct_desktop_work
+    name: "Conduct and document desktop research"
+    inclusion: "required"
+    inclusion_condition: "Accountable provider performs original comparative work under the defined scope"
+    role: "Produce study output and evidence for review"
+    quantitative_reference: "Resources per accepted desktop research output"
+  - id: close_desktop_output
+    name: "Verify handoff and acceptance"
+    inclusion: "required"
+    inclusion_condition: "The versioned original deliverable has an eligible acceptance record"
+    role: "Record delivery and accepted output"
+    quantitative_reference: "1 accepted desktop research deliverable"
+process_inventory:
+  - id: prepare_existing_records
+    label: "Obtain authorized study records"
+    inputs:
+      product:
+        - row_id: current_record_transfer
+          role: "Current transfer of study records"
+          name: "Purchased digital transfer of existing study records"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Include a separately supplied digital transfer actually used for authorized existing record retrieval. Identify direction and provider byte convention. Distinguish current paid transfer from already included storage or hosting traffic."
+          amount:
+            expression: "Attributable contracted transfer in GB divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transfer
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: active_record_storage
+          role: "Active study record storage"
+          name: "Managed digital storage for the current study"
+          flow_type: "product"
+          property_unit: "Stored volume over time / GB-month"
+          description: "Include purchased occupied storage for the current study period, where evidenced. Reconcile measured volume and storage duration on the actual supplier basis. Treat historical source archive operation separately."
+          amount:
+            expression: "Attributable active study storage in GB-month divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: conduct_desktop_work
+    label: "Conduct and document desktop research"
+    inputs:
+      product:
+        - row_id: purchased_computing
+          role: "Purchased computing service"
+          name: "Hosted virtual computing service for desktop research"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU-hour"
+          description: "Use actual metered or provisioned computing activity on the contracted basis. Match a different supplier activity unit to a separate verified exchange while keeping the same reference denominator."
+          amount:
+            expression: "Attributable purchased computing vCPU-hour divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: workspace_electricity
+          role: "Research workspace electricity"
+          name: "Purchased grid electricity at the research workspace supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable metered facility and device electricity for the desktop study. Exclude electricity already covered in an actual contracted computing or workspace exchange."
+          amount:
+            expression: "Attributable workspace electricity in kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close_desktop_output
+    label: "Verify handoff and acceptance"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_comparative_output
+          role: "Accepted comparative research output"
+          name: "Accepted original desktop comparative research deliverable using existing cultivated maize records"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Verify the authorized scope, original desktop work, version and dated editorial or authorized commissioning-recipient acceptance. The accepted original report contributes one item."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - ali-maize-output
+                - unsd-cpc-3
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: divide_shared_resources
+    applies_to: "Shared study resource pools"
+    rule: "Trace direct use to project and period records. Partition shared compute or transfer by actual supplier activity in the same unit, retention by occupied storage and duration, and shared site electricity by measured equipment draw and logged duty. Reconcile direct, allocated and residual quantities with each pool total."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: separate_earlier_and_later
+    applies_to: "Prior data and downstream research"
+    rule: "Account for the current share of documented record retrieval and active use. Separate earlier data creation, institution-wide archive maintenance and a later team's research. Where a current purchased dataset or service includes storage or transmission already attributed to the study, count that scope only once."
+    source_ids:
+      - cordis-drops-scope
+      - cordis-drops-report
+      - anr-later-use
+      - ghg-product-standard
+  - rule_id: count_each_output_once
+    applies_to: "Accepted versions, incomplete work and rework"
+    rule: "Link the accepted original report to its drafts, corrections and any later publication or equivalent copy. Count the accepted work once on its evidenced route. Unaccepted drafts and terminated attempts yield zero output. Include their actual resource use when it belongs to the same accepted work or an evidenced comparable shared programme pool and disclose the assigned period. Track corrections to the original case and exclude routine post-acceptance publication work."
+    source_ids:
+      - ali-maize-output
+      - ghg-product-standard
+  - rule_id: choose_activity_drivers
+    applies_to: "Funding and attribution gaps"
+    rule: "Base allocation on measured resources or causally related activity. Grant amounts, publication charges and the number of archived observations do not determine the inventory. Require a positive N and report any unresolved material allocation instead of assuming a default."
+    source_ids:
+      - ali-maize-output
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "close_desktop_output"
+      flow_role: "Accepted reference output"
+      record_type: "Authorization, study records, version and acceptance receipt"
+      raw_fields: "Masked project and external recipient keys, accountable organization, existing-record provenance pointer and reuse authorization, deliverable and version keys, delivery and acceptance dates, approval route and outstanding conditions"
+      collection_method: "Join the authorized scope and original work evidence to the deliverable version and its documented receipt and acceptance. For the editorial route use the dated acceptance tied to the original research output and reconcile its identifier to any later publication. Verify separately when the recipient accepts commissioned work."
+      unit: "Item(s)"
+      frequency: "Each delivery, review revision and acceptance"
+      temporal_coverage: "Research window through the declared proof cutoff"
+      site_scope: "Accountable research provider and authorized recipient or journal"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verifiable provenance, authorization and version records with dated acceptance tied to the same work"
+    - protocol_id: cp_transfer
+      process_id: "prepare_existing_records"
+      flow_role: "Purchased study record transfer"
+      record_type: "Supplier transfer metering and masked project access logs"
+      raw_fields: "Region, provider, transfer direction, opaque study or resource key, interval, actual GB convention, transfer byte quantity and billed scope"
+      collection_method: "Match purchased transfer records to current authorized study access. Reconcile transfers on the same byte convention and remove duplicates and already-included activities."
+      unit: "GB"
+      frequency: "Each relevant supplier interval"
+      temporal_coverage: "Current attributable retrieval and study work periods"
+      site_scope: "Actual transfer service and study accounts"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier measurement and nonoverlap verified"
+    - protocol_id: cp_storage
+      process_id: "prepare_existing_records"
+      flow_role: "Active study storage"
+      record_type: "Supplier capacity-time records and project storage log"
+      raw_fields: "Account or masked workload key, period, region, occupied size, duration, GB convention, service and coverage"
+      collection_method: "Reconcile occupied storage and duration to the supplier's activity definition. Assign only current study storage with matching scope and record the driver for shared space."
+      unit: "GB-month"
+      frequency: "Each relevant supplier interval"
+      temporal_coverage: "Authorized access and active study through acceptance"
+      site_scope: "Actual contributing storage service accounts and regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metering and unit documented and matched to current use"
+    - protocol_id: cp_compute
+      process_id: "conduct_desktop_work"
+      flow_role: "Actual hosted computation"
+      record_type: "Provider usage and opaque project activity records"
+      raw_fields: "Supplier region, current project key, interval, compute service unit, vCPU usage and measured or provisioned basis"
+      collection_method: "Use aggregate actual supplier data and reconcile to the authorized project scope. Use one metering basis for each purchased exchange. The inventory requires resource counters and activity metadata only."
+      unit: "vCPU-hour"
+      frequency: "Each supplier usage or billing interval"
+      temporal_coverage: "Study period and attributable pre-acceptance rework"
+      site_scope: "Actual contracted facilities or supplier accounts"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage statement, project and period matches, declared basis and nonoverlap"
+    - protocol_id: cp_power
+      process_id: "conduct_desktop_work"
+      flow_role: "Workspace electricity"
+      record_type: "Facility or device metering and workload records"
+      raw_fields: "Site and meter, period, voltage, region, kWh, measured device draw and logged duty times"
+      collection_method: "Trace measured site or equipment electricity used for the study. Use cp_work and measured equipment activity for shared resources and reconcile to meter totals."
+      unit: "kWh"
+      frequency: "Each eligible meter interval"
+      temporal_coverage: "Current study through acceptance"
+      site_scope: "Actual work sites and attributable equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter scope, consumption and explained allocation"
+    - protocol_id: cp_work
+      process_id: "conduct_desktop_work"
+      flow_role: "Workload, resource and cutoffs"
+      record_type: "Resource and task timing logs and study version records"
+      raw_fields: "Opaque project and activity identifiers, dates, team role, resource pool, activity time or supplier metric, dedicated or shared status, review and correction linkage"
+      collection_method: "Attribute activity to the current study, separate earlier and later projects and reconcile direct, shared and residual usage. Retain protected links to approved versions without embedded source content."
+      unit: "h"
+      frequency: "Each recorded task or justified observed interval"
+      temporal_coverage: "Relevant preparation, study and review window"
+      site_scope: "Contributing organizations and workspace or service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Credible scope assignment and measured or supplier records, with uncertainty disclosed"
+  calculation_rules:
+    - id: total_outputs
+      applies_to: "accepted_comparative_output"
+      rule: "Count unique accepted original deliverables after reconciling corresponding versions, duplicate copies and later publication. Require N greater than zero."
+      inputs:
+        - cp_acceptance
+      output: "Eligible count N"
+      source_ids:
+        - ali-maize-output
+    - id: calc_transfer
+      applies_to: "current_record_transfer"
+      rule: "Sum attributable and deduplicated provider-recorded transfer in consistent GB and divide by N."
+      inputs:
+        - cp_transfer
+        - cp_work
+        - N
+      output: "GB per accepted deliverable"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_storage
+      applies_to: "active_record_storage"
+      rule: "Sum supplier-matched attributable occupied capacity over its defined time intervals and divide by N."
+      inputs:
+        - cp_storage
+        - cp_work
+        - N
+      output: "GB-month per accepted deliverable"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_compute
+      applies_to: "purchased_computing"
+      rule: "Sum attributable measured or provisioned vCPU-hour on the verified supplier basis and divide by N."
+      inputs:
+        - cp_compute
+        - cp_work
+        - N
+      output: "vCPU-hour per accepted deliverable"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_power
+      applies_to: "workspace_electricity"
+      rule: "Sum directly attributable and causally allocated metered kWh and divide by N."
+      inputs:
+        - cp_power
+        - cp_work
+        - N
+      output: "kWh per accepted deliverable"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_authority
+      applies_to: "Study ownership and acceptance"
+      requirement: "Verify authorized use of already existing research records, the accountable provider and actual original work and version acceptance. Keep source content, personal identifiers and internal documents in controlled records."
+      evidence: "Dated authority and provenance pointers, version ledger, delivery and route-specific acceptance record"
+    - id: quality_period
+      applies_to: "Earlier and later scope"
+      requirement: "Verify research dates against existing record and later-output chronology. Identify excluded activities and their relationship to the study, and check that attributable support work and corrections are captured."
+      evidence: "Scope and cutoff rationale, provider ownership and workload timestamps"
+    - id: quality_resources
+      applies_to: "Resource completeness"
+      requirement: "Verify periods, geography, service boundaries, physical units and actual resource records for material exchanges. Reconcile allocations, retain uncertainty and record missing data rather than using default historic quantities."
+      evidence: "Meter, supplier and workload records, matching background inventories and documented methodology"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "Original retrospective deliverable"
+    rule: "Require an authorized original comparison within the defined desktop cultivated maize research scope and identified existing records. Reject field production, routine data administration and earlier or downstream work as the output."
+    source_ids:
+      - unsd-cpc-3
+      - ali-maize-output
+      - cordis-drops-report
+  - rule_id: validate_receipt
+    applies_to: "Version and acceptance"
+    rule: "Confirm original deliverable receipt and the relevant dated acceptance route. Distinguish editorial acceptance, manuscript publication, recognition by a funder and later use. Use a single output key for the accepted version and related publications or copies."
+    source_ids:
+      - ali-maize-output
+      - anr-later-use
+  - rule_id: validate_resources
+    applies_to: "Activity and allocation"
+    rule: "Confirm N is positive, each numerator unit agrees with actual records and resource pools reconcile, with supplier boundaries and lifecycle omissions disclosed. Missing material quantities or unverified exchange identities block quantitative use."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and verification of foreground records, use per accepted retrospective desktop research deliverable with matched work scope, period, delivery pattern and service geography."
+  excluded_use: "Farm or field work, original record creation, laboratory research, later applications or other programmes, and general publication or data-hosting footprints"
+  required_metadata: "Research authorization and accountable roles, provenance, work and evidence dates, accepted version and recipient, resource coverage and allocation boundaries"
+  required_quality_disclosure: "Existing record and acceptance evidence, exclusions, overlap and uncertainty, open quantities or exchange gaps, and partial lifecycle scope"
+  update_trigger: "Change in research scope, acceptance route, active service or site, resource attribution, coverage or a material correction of the modeled study records"
+data_sources:
+  - id: "unsd-cpc-3"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 407–408, subclasses 81151 and 81152](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=407)"
+    used_for: "Agricultural biotechnology research and boundary from agricultural production research"
+  - id: "ali-maize-output"
+    type: "literature"
+    reference: "Ali et al., The Plant Genome 18, e20553, DOI 10.1002/tpg2.20553. [Publisher article, date and funding metadata](https://acsess.onlinelibrary.wiley.com/doi/10.1002/tpg2.20553) and [front-page receipt and acceptance dates](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/tpg2.20553#page=1)"
+    used_for: "Evidence of original desktop comparative research on prior cultivated maize records, funding acknowledgements and editorial acceptance or publication chronology"
+  - id: "cordis-drops-scope"
+    type: "official_guidance"
+    reference: "[European Commission CORDIS, project 244374 DROPS, Project Information and Coordinator](https://cordis.europa.eu/project/id/244374)"
+    used_for: "Earlier completed programme dates, funding provenance and organizational responsibility"
+  - id: "cordis-drops-report"
+    type: "official_guidance"
+    reference: "[European Commission CORDIS, project 244374 DROPS, Final Report Summary](https://cordis.europa.eu/project/id/244374/reporting)"
+    used_for: "Independent record of previously produced research records and the boundary of the earlier programme"
+  - id: "anr-later-use"
+    type: "official_guidance"
+    reference: "[French National Research Agency, project ANR-23-CE20-0052, paragraph citing DOI 10.1002/tpg2.20553](https://anr.fr/Project-ANR-23-CE20-0052)"
+    used_for: "Separate ongoing downstream use of the published maize evidence."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable boundary, resource collection, subdivision and causal allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7b2bcdfd7ca465e44e191ffcae4687e7d2c581e8f0b64f06541b227f7c3558a0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6700"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6700
+          line: 59
+          column: 1
+        end:
+          offset: 9575
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing research records available under authorized scope and evidence of lawful access for the new desktop study |\n| starting_condition_role | Start of current attributable record access and study preparation, with earlier data generation outside the assessed foreground |\n| product_classification_scope | CPC 3.0 81151 narrowed to original retrospective desktop comparison using existing cultivated maize research records |\n| recursive_input_rule | Include attributable actual electricity, equipment, active storage, transfer and office or computing supplies through compatible upstream datasets |\n| upstream_dataset_requirement | Match the actual contracted activity unit, period, geographic region, technology and supplier boundary with verifiable nonoverlap |\n| disclosure | Declare authorized scope, originating and accepting organizations, dates and location of present study activity, earlier record and subsequent use exclusions, allocation and missing evidence. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| active_study | Current desktop research | Include attributable transfer and handling of authorized existing records, research workspace and actual computing, preparation of the deliverable and corrections required before acceptance. Use workload and resource records with no underlying biological content in the environmental inventory. | ali-maize-output, ghg-product-standard |\n| earlier_data | Historical programmes and archives | Account for current project-specific retrieval, transfer, use and storage. Keep earlier programme activities and costs, general archive operation outside the purchased study service, and any separate data generation outside this incremental study boundary. Disclose the scope of the resulting partial lifecycle inventory. | ali-maize-output, cordis-drops-scope, cordis-drops-report, ghg-product-standard |\n| delivery_cutoff | Acceptance and later use | Use the date and version of the accepted research output and declare the observation cutoff for documenting its delivery and related corrections. Exclude downstream adoption, later projects, publishing production and distribution. Do not infer commission or formal acceptance by the sponsor from a funding acknowledgement or subsequent citation. | ali-maize-output, anr-later-use |\n| no_overlap | Resource and supplier scopes | Screen material workspace utilities, procured compute, active storage, network transfer, equipment manufacture and retirement, consumed supplies and waste. Add distinct measured or supplier-backed exchanges. Check whether compute, storage or facilities already include associated electricity, cooling, equipment or network activity before including a second contribution. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 318
+              line: 9
+              column: 71
+          text: "# Desktop comparative research using existing cultivated maize records"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6700
+              line: 59
+              column: 1
+            end:
+              offset: 6721
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15042"
+      family: "allocation"
+      span:
+        start:
+          offset: 15042
+          line: 184
+          column: 1
+        end:
+          offset: 16989
+          line: 193
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| divide_shared_resources | Shared study resource pools | Trace direct use to project and period records. Partition shared compute or transfer by actual supplier activity in the same unit, retention by occupied storage and duration, and shared site electricity by measured equipment draw and logged duty. Reconcile direct, allocated and residual quantities with each pool total. | ghg-product-standard |\n| separate_earlier_and_later | Prior data and downstream research | Account for the current share of documented record retrieval and active use. Separate earlier data creation, institution-wide archive maintenance and a later team's research. Where a current purchased dataset or service includes storage or transmission already attributed to the study, count that scope only once. | cordis-drops-scope, cordis-drops-report, anr-later-use, ghg-product-standard |\n| count_each_output_once | Accepted versions, incomplete work and rework | Link the accepted original report to its drafts, corrections and any later publication or equivalent copy. Count the accepted work once on its evidenced route. Unaccepted drafts and terminated attempts yield zero output. Include their actual resource use when it belongs to the same accepted work or an evidenced comparable shared programme pool and disclose the assigned period. Track corrections to the original case and exclude routine post-acceptance publication work. | ali-maize-output, ghg-product-standard |\n| choose_activity_drivers | Funding and attribution gaps | Base allocation on measured resources or causally related activity. Grant amounts, publication charges and the number of archived observations do not determine the inventory. Require a positive N and report any unresolved material allocation instead of assuming a default. | ali-maize-output, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 318
+              line: 9
+              column: 71
+          text: "# Desktop comparative research using existing cultivated maize records"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15042
+              line: 184
+              column: 1
+            end:
+              offset: 15082
+              line: 184
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24144"
+      family: "validation"
+      span:
+        start:
+          offset: 24144
+          line: 224
+          column: 1
+        end:
+          offset: 25245
+          line: 232
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | Original retrospective deliverable | Require an authorized original comparison within the defined desktop cultivated maize research scope and identified existing records. Reject field production, routine data administration and earlier or downstream work as the output. | unsd-cpc-3, ali-maize-output, cordis-drops-report |\n| validate_receipt | Version and acceptance | Confirm original deliverable receipt and the relevant dated acceptance route. Distinguish editorial acceptance, manuscript publication, recognition by a funder and later use. Use a single output key for the accepted version and related publications or copies. | ali-maize-output, anr-later-use |\n| validate_resources | Activity and allocation | Confirm N is positive, each numerator unit agrees with actual records and resource pools reconcile, with supplier boundaries and lifecycle omissions disclosed. Missing material quantities or unverified exchange identities block quantitative use. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 318
+              line: 9
+              column: 71
+          text: "# Desktop comparative research using existing cultivated maize records"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24144
+              line: 224
+              column: 1
+            end:
+              offset: 24166
+              line: 224
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "active_study"
+      identity_kind: "explicit"
+      unit_id: "normative_6700"
+      source_span:
+        start:
+          offset: 7860
+          line: 74
+          column: 1
+        end:
+          offset: 8241
+          line: 74
+          column: 382
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "earlier_data"
+      identity_kind: "explicit"
+      unit_id: "normative_6700"
+      source_span:
+        start:
+          offset: 8242
+          line: 75
+          column: 1
+        end:
+          offset: 8701
+          line: 75
+          column: 460
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "delivery_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6700"
+      source_span:
+        start:
+          offset: 8702
+          line: 76
+          column: 1
+        end:
+          offset: 9130
+          line: 76
+          column: 429
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "no_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_6700"
+      source_span:
+        start:
+          offset: 9131
+          line: 77
+          column: 1
+        end:
+          offset: 9573
+          line: 77
+          column: 443
+    - pointer: "/allocation_rules/0"
+      rule_id: "divide_shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_15042"
+      source_span:
+        start:
+          offset: 15155
+          line: 188
+          column: 1
+        end:
+          offset: 15558
+          line: 188
+          column: 404
+    - pointer: "/allocation_rules/1"
+      rule_id: "separate_earlier_and_later"
+      identity_kind: "explicit"
+      unit_id: "normative_15042"
+      source_span:
+        start:
+          offset: 15559
+          line: 189
+          column: 1
+        end:
+          offset: 16021
+          line: 189
+          column: 463
+    - pointer: "/allocation_rules/2"
+      rule_id: "count_each_output_once"
+      identity_kind: "explicit"
+      unit_id: "normative_15042"
+      source_span:
+        start:
+          offset: 16022
+          line: 190
+          column: 1
+        end:
+          offset: 16612
+          line: 190
+          column: 591
+    - pointer: "/allocation_rules/3"
+      rule_id: "choose_activity_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_15042"
+      source_span:
+        start:
+          offset: 16613
+          line: 191
+          column: 1
+        end:
+          offset: 16987
+          line: 191
+          column: 375
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_24144"
+      source_span:
+        start:
+          offset: 24239
+          line: 228
+          column: 1
+        end:
+          offset: 24581
+          line: 228
+          column: 343
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_receipt"
+      identity_kind: "explicit"
+      unit_id: "normative_24144"
+      source_span:
+        start:
+          offset: 24582
+          line: 229
+          column: 1
+        end:
+          offset: 24923
+          line: 229
+          column: 342
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_24144"
+      source_span:
+        start:
+          offset: 24924
+          line: 230
+          column: 1
+        end:
+          offset: 25243
+          line: 230
+          column: 320
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6700"
+      source_span:
+        start:
+          offset: 6700
+          line: 59
+          column: 1
+        end:
+          offset: 6721
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6700"
+      source_span:
+        start:
+          offset: 6749
+          line: 63
+          column: 1
+        end:
+          offset: 7787
+          line: 70
+          column: 209
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15042"
+      source_span:
+        start:
+          offset: 15042
+          line: 184
+          column: 1
+        end:
+          offset: 15082
+          line: 184
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24144"
+      source_span:
+        start:
+          offset: 24144
+          line: 224
+          column: 1
+        end:
+          offset: 24166
+          line: 224
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7b2bcdfd7ca465e44e191ffcae4687e7d2c581e8f0b64f06541b227f7c3558a0"
+  generated_content_sha256: "sha256:cab8c29cbbec2f36217fb72c6b8704a282abed3514d200b4e3092d07bcada666"

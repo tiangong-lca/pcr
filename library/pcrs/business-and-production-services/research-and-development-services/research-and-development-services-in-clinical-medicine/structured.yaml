@@ -1,10 +1,881 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81142"
-  title: "Research and development services in clinical medicine"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-clinical-medicine"
+  classification_refs: "CPC 3.0 81142, narrower noninfectious comparative clinical dermatology R&D scope"
+  covered_products: "One commissioned, delivered original comparative clinical research package addressing an uncertainty in noninfectious dermatology"
+  excluded_products: "Routine care, commercial garment supply, evidence synthesis alone, unrelated disciplines, infectious-disease research and medical biotechnology R&D"
+  representative_product: "Completed and delivered comparative clinical dermatology research package"
+  production_route: "Authorized research scope → commissioned research and documented comparison → aggregate analysis and reporting → delivery and attributable project closeout"
+  market_state: "Distinct commissioned research service with a named provider, named commissioning recipient, documented research sites and versioned deliverable"
+functional_unit:
+  what: "Deliver completed original research evidence for a specified comparative question in noninfectious clinical dermatology"
+  how_much: "One completed and delivered research package with a recorded version"
+  how_well: "Traceable commissioned scope, documented comparator and completed work, reporting of aggregate findings, deviations and limitations, and evidence of delivery to the named recipient"
+  how_long_or_cycle: "One commissioned work package from documented authorization through delivery, including attributable closeout up to the declared inventory cut-off"
+  reference_flow_link: "delivered_dermatology_rd"
+system_boundary:
+  rules:
+    - rule_id: boundary_research
+      applies_to: "all stages and comparison groups"
+      rule: "Include the activities caused by the commissioned research, including preparation, actual research assessments, failed or repeated research work, aggregate analysis, reporting, handoff and attributable closeout. For each comparator include research-caused activities as incurred. Exclude diagnosis, care or ordinary environmental exposure that would occur independently of the research."
+      source_ids:
+        - nihr-clothes-report-2017
+        - nihr-clothes-results
+        - oecd-frascati-2015
+        - ghgp-product-standard-2011
+    - rule_id: boundary_increment
+      applies_to: "site activities and travel"
+      rule: "Use aggregate site and transport evidence to separate an exclusive research activity, a verified additional element of a shared activity, and routine care. For a combined care and study visit, use separately evidenced additional resources and travel legs or detours attributable to the study. A research appointment shows purpose and coverage and cannot by itself establish mode, distance, fuel or electricity."
+      source_ids:
+        - nihr-clothes-report-2017
+        - nihr-clothes-results
+        - ghgp-product-standard-2011
+    - rule_id: boundary_material
+      applies_to: "donated and bought study-specific items"
+      rule: "Include actual study-attributable issued and discarded stock, documented additional use and care burdens, attributable freight, packaging and treatment. Reconcile receipts, reserves, issues, returns, reissues and final fate by article and interface. Record unused returned stock and its next use separately. Keep the physical items in the inventory and record their monetary value and the donor's role separately."
+      source_ids:
+        - nihr-clothes-report-2017
+        - nihr-clothes-supply-2017
+        - ghgp-product-standard-2011
+    - rule_id: boundary_close
+      applies_to: "commissioning and project closeout"
+      rule: "Include reporting, handoff and evidenced project-caused closeout through the declared cut-off. Record funding, donations valued in money and reimbursements separately from physical inventory. Publication and editorial acceptance document distinct events from contractual acceptance. Exclude recipient implementation, routine follow-up, future use of the findings and any credit inferred from a difference in clinical outcomes."
+      source_ids:
+        - nihr-clothes-award
+        - nihr-clothes-review-2017
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized original comparative clinical research package, with a documented clinical uncertainty, comparator, named contracting entities, planned site responsibilities and defined deliverables"
+  starting_condition_role: "Foreground research from the package's attributable preparation through completed study, aggregate analysis, delivery and attributable closeout, with linked upstream supply"
+  product_classification_scope: "CPC 3.0 81142 limited to delivered original comparative research in noninfectious clinical dermatology"
+  recursive_input_rule: "For a bought research or site work package, link its matched upstream inventory once or expand its underlying activities where that inventory is unavailable. Reconcile the interface among the coordinating provider, research sites and other suppliers."
+  upstream_dataset_requirement: "Match actual geography, period and supply interface for each site utility, computing service and transport mode. Match each actual study-specific garment format and composition, custody and material disposition to its supply or treatment inventory."
+  disclosure: "State comparator, research sites and dates, provider and recipient, delivery and acceptance evidence, ordinary-care split, site and supplier boundaries, donated stock, travel coverage, closed and outstanding inventory gaps, and cut-off date."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed and delivered comparative clinical dermatology research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Commissioning identifier and authorized scope"
+    - "provider and named recipient"
+    - "site and supplier roles"
+    - "noninfectious dermatology question and comparator"
+    - "completed site coverage and work period"
+    - "deliverable identifier and version"
+    - "recipient delivery evidence and date"
+    - "contractual acceptance status and evidence where required"
+    - "ordinary-care split and inventory cut-off"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "delivered_dermatology_rd"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Record 1 Item(s) for the completed package using cp_delivery. Match authorized scope, actual work and recipient delivery evidence to one package identifier and version."
+  - id: package_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Normalize quantities and protocol results per declared reference flow while preserving their numerator units, original source records and reporting intervals."
+  - id: energy_basis
+    applies_to: "research_site_electricity, analysis_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert attributable delivered electricity using 1 kWh = 3.6 MJ after removal of overlapping quantities and reconciliation of site and computing boundaries."
+  - id: travel_basis
+    applies_to: "research_participant_car, research_participant_rail"
+    required_property_ref:
+      name: "Transport activity"
+      uuid: ""
+    required_unit: "vehicle-km or passenger-km as declared on the row"
+    rule: "Count attributable car distance once per vehicle leg. For rail use attributed distance multiplied by the number of research-caused travellers, and match the upstream transport inventory and occupancy basis to the unit."
+process_map:
+  - id: study_delivery
+    name: "Research preparation and site work"
+    inclusion: "required"
+    inclusion_condition: "Every modeled package, with materials and trips included where supported by research-attribution evidence"
+    role: "Preparation, actual comparator and study assessment work, study-specific supplies, site resources and research-caused trips"
+    quantitative_reference: "per declared reference flow"
+  - id: package_closeout
+    name: "Aggregate analysis, reporting and closeout"
+    inclusion: "required"
+    inclusion_condition: "Every modeled package, with actual applicable delivery, custody and disposition records"
+    role: "Aggregate results analysis, review and delivery of the research package, inventory reconciliation and research-caused closeout"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: study_delivery
+    label: "Research preparation and site work"
+    inputs:
+      product:
+        - row_id: trial_silk_top
+          role: "Trial-supplied long-sleeved silk top"
+          name: "Trial-supplied long-sleeved silk top"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The published case records trial-issued long-sleeved silk tops. Track physical articles attributed to the study at the incoming supply interface, regardless of payment. Follow the stock reconciliation in calc_garments."
+          amount:
+            expression: "Count each attributable top once and keep evidenced replacements distinct from reissues of the same physical article."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_garments
+              source_ids:
+                - nihr-clothes-report-2017
+                - nihr-clothes-supply-2017
+            ranges: []
+        - row_id: trial_silk_bodysuit
+          role: "Trial-supplied silk bodysuit"
+          name: "Trial-supplied silk bodysuit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The published case also reports trial-issued silk bodysuits as a distinct garment format. Keep the article and its upstream supply separate from the long-sleeved top."
+          amount:
+            expression: "Count each attributable bodysuit once. Split aggregated sets into components only with article-level issue and stock records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_garments
+              source_ids:
+                - nihr-clothes-report-2017
+                - nihr-clothes-supply-2017
+            ranges: []
+        - row_id: trial_silk_leggings
+          role: "Trial-supplied silk leggings"
+          name: "Trial-supplied silk leggings"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Trace the separate lower-body garment from the stock ledger. Link the upstream production and actual handoff once, including physical donations."
+          amount:
+            expression: "Count each attributable pair of leggings once. A set-level economic total cannot establish a distinct article count by itself."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_garments
+              source_ids:
+                - nihr-clothes-report-2017
+                - nihr-clothes-supply-2017
+            ranges: []
+        - row_id: research_site_electricity
+          role: "Grid electricity delivered to study site"
+          name: "Grid electricity delivered to study site"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Include the attributable load from documented study assessment and related site work when the site inventory has a separable supply boundary."
+          amount:
+            expression: "Use metered study load or a documented physical split of a compatible meter interval, then convert the attributable delivered electricity to MJ."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site_electricity
+              source_ids:
+                - nihr-clothes-results
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: research_participant_car
+          role: "Private passenger-car travel for study visits"
+          name: "Private passenger-car travel for study visits"
+          flow_type: "product"
+          property_unit: "Transport activity / vehicle-km"
+          description: "Use this conditional row only for a verified car study leg or incremental detour by participants or required accompanying travellers."
+          amount:
+            expression: "Aggregate attributable completed distance once per car leg after separating any journey that would have occurred for ordinary care. Do not multiply vehicle distance by the number of occupants."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_research_travel
+              source_ids:
+                - nihr-clothes-results
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: research_participant_rail
+          role: "Passenger rail travel for study visits"
+          name: "Passenger rail travel for study visits"
+          flow_type: "product"
+          property_unit: "Transport activity / passenger-km"
+          description: "Use this conditional row only where aggregate journey evidence shows research-caused passenger rail use."
+          amount:
+            expression: "Aggregate actual attributable rail legs as distance times eligible travellers on each leg, with required companions counted only where study-caused and evidenced."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_research_travel
+              source_ids:
+                - nihr-clothes-results
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: package_closeout
+    label: "Aggregate analysis, reporting and closeout"
+    inputs:
+      product:
+        - row_id: analysis_electricity
+          role: "Grid electricity delivered for aggregate analysis"
+          name: "Grid electricity delivered for aggregate analysis"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Include electricity attributable to local analysis and reporting at the actual supply interface. Reconcile the boundary with site meters and any linked computing service."
+          amount:
+            expression: "Use metered or documented physically allocated electricity converted to MJ for the reporting period, after removing loads already covered elsewhere."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_analysis_electricity
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_dermatology_rd
+          role: "Completed and delivered comparative clinical dermatology research package"
+          name: "Completed and delivered comparative clinical dermatology research package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Verify the recipient, exact version and handoff route before counting the completed research package. Distinguish delivery, editorial acceptance and the commissioning recipient's contractual acceptance. Where contractual acceptance is required, obtain the separate package-linked acceptance evidence."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - nihr-clothes-award
+                - nihr-clothes-report-2017
+                - nihr-clothes-review-2017
+            ranges: []
+      waste:
+        - row_id: discarded_trial_silk_leggings
+          role: "Discarded trial silk leggings"
+          name: "Discarded trial silk leggings"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Model only trial leggings documented as discarded with a verified waste route. Keep returned, transferred and retained garments in separate custody categories."
+          amount:
+            expression: "Record attributable net weighed mass by actual waste treatment route. Keep additional discarded article types as separate exchange rows as applicable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_disposition
+              source_ids:
+                - nihr-clothes-report-2017
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_site
+    applies_to: "shared site and analysis resources"
+    rule: "Subdivide dedicated work and remove routine care and other projects first. Allocate only the remaining attributable shared load, using a measured or validated causal driver such as metered load times its actual operating interval, or study-room time for a demonstrated time-dependent load. Reconcile attributed shares against the same meter, site and period. Disclose the driver, denominator and sensitivity to uncertain shares."
+    source_ids:
+      - nihr-clothes-results
+      - ghgp-product-standard-2011
+  - rule_id: allocation_stock
+    applies_to: "donated, returned and shared stock"
+    rule: "Assign unique study-attributable garment production once, irrespective of price. Trace reserves, reissues and subsequent external use. For shared reusable assets apply the package share of evidenced lifetime use on a common duty basis. Distinguish physical transfer, continued use and waste treatment."
+    source_ids:
+      - nihr-clothes-supply-2017
+      - ghgp-product-standard-2011
+  - rule_id: allocation_outputs
+    applies_to: "main report and associated outputs"
+    rule: "Aggregate components and associated articles or summaries within the single commissioned package. For a separately contracted independent output, subdivide its own activities before assigning any shared physical burdens by a documented causal driver. Funding, payments, outcomes and editorial acceptance carry no allocation weight. Apply no avoided-treatment or avoided-product credit."
+    source_ids:
+      - nihr-clothes-award
+      - nihr-clothes-report-2017
+      - oecd-frascati-2015
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_garments
+      process_id: "study_delivery"
+      flow_role: "Trial silk tops, bodysuits and leggings, each separately"
+      record_type: "Aggregate stock, issue and return ledger"
+      raw_fields: "Package, site and period; article type and lot; opening stock, receipts, first issues, replacements, returns, reissues, transfers, discards and closing stock; upstream scope"
+      collection_method: "Reconcile donor or vendor receipt summaries and CTU or site stock summaries for each article type. Verify continuing use, return and discard separately. Link upstream inventories at the actual supply interface."
+      unit: "Item(s) by article type"
+      frequency: "At each documented stock period and final reconciliation"
+      temporal_coverage: "Study-specific acquisition through final stock reconciliation"
+      site_scope: "Supplier handoff, coordinating distribution hub and actual research sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Matching procurement and custody totals, material specification and upstream coverage"
+    - protocol_id: cp_site_electricity
+      process_id: "study_delivery"
+      flow_role: "Research-site grid electricity"
+      record_type: "Site utility and aggregate activity records"
+      raw_fields: "Package, site, metering point and period; electricity market and interface; kWh; research site activity, routine care and overlapping submeter or supplier scope; allocation evidence"
+      collection_method: "Join calibrated meter summaries to site activity summaries for the same interval. Subdivide separate loads first and use validated physical drivers for shared loads."
+      unit: "kWh"
+      frequency: "Each compatible meter interval"
+      temporal_coverage: "Attributable preparation and site work"
+      site_scope: "Each actual participating site and supply interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter or credible load evidence, reconciliation and documented research share"
+    - protocol_id: cp_research_travel
+      process_id: "study_delivery"
+      flow_role: "Participant car and rail activity by actual mode"
+      record_type: "Redacted aggregate itinerary, carrier, or site travel summaries"
+      raw_fields: "Package, site and period; aggregate journey mode and completed distance; eligible travellers for passenger-distance; attributable purpose, necessary companions, overlap with routine care and any verified additional leg or detour"
+      collection_method: "Obtain research-purpose travel summaries and validate attributable completed distances against route, carrier or authorized aggregate site records. Reconcile duplicated legs and keep finances and ordinary-care journeys separate. Record distance and mode only to a granularity that protects participants."
+      unit: "vehicle-km or passenger-km by row"
+      frequency: "Per site reporting period with completed journeys"
+      temporal_coverage: "Documented research-only mobility through last qualifying visit"
+      site_scope: "Actual travel regions for each study site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Verified trip purpose, mode and distance, documented joint-purpose split and aggregate evidence"
+    - protocol_id: cp_analysis_electricity
+      process_id: "package_closeout"
+      flow_role: "Electricity used in aggregate analysis and reporting"
+      record_type: "Meter and workload summary or provider boundary record"
+      raw_fields: "Package, reporting site and interval; kWh and meter boundary; workload and operating time; electricity market and provider coverage"
+      collection_method: "Match aggregate analysis and reporting activity to metered or physically attributable energy. Reconcile provider inclusions and site meter overlap."
+      unit: "kWh"
+      frequency: "Each compatible workload or meter interval"
+      temporal_coverage: "Analysis through handoff and attributable reporting closeout"
+      site_scope: "Actual reporting and computing supply interfaces"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Verified workload lineage, meter reconciliation and upstream coverage"
+    - protocol_id: cp_delivery
+      process_id: "package_closeout"
+      flow_role: "Completed commissioned research package"
+      record_type: "Award or agreement, final report and authorized handoff or commissioning closeout record"
+      raw_fields: "Commissioning identifier, named parties and approved scope; comparator and completed site/date coverage; package identifier, version, deliverables and handoff evidence date; separate acceptance status and evidence where required"
+      collection_method: "Join approved scope and completed work to a versioned package and recipient receipt or authorized equivalent that documents delivery. Record editorial or publication milestones as separate facts. Attach dated, version-linked acceptance from the authorized recipient if required by the agreement."
+      unit: "Item(s)"
+      frequency: "Once per completed work package"
+      temporal_coverage: "Documented authorization through research completion and handoff"
+      site_scope: "Contracting provider, coordinated sites and commissioning recipient"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Traceable actual comparator and completed work, authorized handoff, version evidence and applicable acceptance evidence"
+    - protocol_id: cp_disposition
+      process_id: "package_closeout"
+      flow_role: "Discarded study textile articles by type and route"
+      record_type: "Aggregate stock reconciliation, transfer records and processor evidence"
+      raw_fields: "Package, article and lot or aggregate stock reference; custody, net mass, date, independently evidenced treatment route and supplier coverage"
+      collection_method: "Reconcile each stock disposition against the receipts, issues and returns. Record attributable weighed discard by textile type and verified route. Classify documented retained and returned inventory separately."
+      unit: "kg by measured discard and route"
+      frequency: "At each qualifying disposition and final reconciliation"
+      temporal_coverage: "Study acquisition through declared closeout"
+      site_scope: "Distribution hub, actual custody holders and receiving processor"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Custody reconciliation, net mass evidence, treatment confirmation and duplicate check"
+  calculation_rules:
+    - id: calc_garments
+      applies_to: "trial_silk_top, trial_silk_bodysuit, trial_silk_leggings"
+      rule: "For each article type and custody location, reconcile opening stock plus receipts and returns with closing stock plus issues, onward transfers and discards. Match internal movements across locations. Count unique study-attributable articles used or consumed, including unique replacements and attributable unused stock sent to disposal. A garment reissued from returned stock retains its original physical identity. Trace other stock use and holding status and account separately for any supply movement caused by the study."
+      inputs:
+        - cp_garments
+        - cp_disposition
+      output: "Item(s) per declared reference flow by article"
+      source_ids:
+        - nihr-clothes-report-2017
+        - nihr-clothes-supply-2017
+        - ghgp-product-standard-2011
+    - id: calc_energy
+      applies_to: "research_site_electricity, analysis_electricity"
+      rule: "Sum reconciled study-attributable delivered electricity by disjoint site or computing supply interface and period. Multiply the sum in kWh by 3.6 to obtain MJ. Show any residual physically allocated quantities separately."
+      inputs:
+        - cp_site_electricity
+        - cp_analysis_electricity
+      output: "MJ per declared reference flow by supply interface"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_travel
+      applies_to: "research_participant_car, research_participant_rail"
+      rule: "For each completed leg, exclude ordinary-care travel and isolate the evidenced additional distance caused by research. Sum attributable car kilometres once per vehicle leg. Separately sum attributable rail kilometres times eligible traveller count on each rail leg. Disclose unresolved joint-purpose distance."
+      inputs:
+        - cp_research_travel
+      output: "vehicle-km or passenger-km per declared reference flow, separately by mode"
+      source_ids:
+        - nihr-clothes-results
+        - ghgp-product-standard-2011
+    - id: calc_delivery
+      applies_to: "delivered_dermatology_rd"
+      rule: "Count one distinct completed and delivered commissioned package with traceable versioned scope and handoff, and record any required contractual acceptance separately."
+      inputs:
+        - cp_delivery
+      output: "1 Item(s) per declared reference flow"
+      source_ids:
+        - nihr-clothes-award
+        - nihr-clothes-report-2017
+        - nihr-clothes-review-2017
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "delivered_dermatology_rd"
+      requirement: "Tie the original noninfectious clinical research question, named commissioning recipient, comparator, providers and actual completed work to the exact delivered package version. Report any incomplete work and the contractual acceptance status."
+      evidence: "Authorization scope, aggregate study and site evidence, delivery confirmation and required acceptance evidence"
+    - id: dq_attribution
+      applies_to: "study site, supplies, travel and analysis"
+      requirement: "Trace the geography, collection interval, measurement unit, physical attribution basis, actual supply or treatment interface and overlap resolution for each applicable exchange. Distinguish measured data, evidenced estimates and unresolved material gaps."
+      evidence: "Aggregate reconciled stock, meters, use or travel records, modeled supplier boundaries and evidence lineage"
+    - id: dq_privacy
+      applies_to: "public inventory evidence and reporting"
+      requirement: "Use aggregate records sufficient to verify attributable activity. Keep individual clinical records and identifying or potentially reidentifiable visit, journey and location details out of published inventories and supporting evidence."
+      evidence: "Disclosure review of source excerpts, aggregate geographic and temporal coverage, and authorized evidence summaries"
+validation_rules:
+  - rule_id: validate_package
+    applies_to: "scope and reference quantity"
+    rule: "Require original comparative study work, the authorized scope, named provider and commissioning recipient, completed evidence and a traceable dated delivery of one defined version. Verify contractual acceptance separately where required. The grant record, journal editorial decision and scientific result evidence have distinct roles."
+    source_ids:
+      - un-cpc3-clinical-medicine
+      - nihr-clothes-award
+      - nihr-clothes-report-2017
+      - nihr-clothes-review-2017
+      - oecd-frascati-2015
+  - rule_id: validate_attribution
+    applies_to: "material supplies, comparators, sites and transport"
+    rule: "Test documented actual resource attribution and overlap across all providers and comparison groups. Check that donated stock balances exclude duplicate reissues, site loads reconcile, each documented travel mode uses the matching activity unit, and treatment uses evidenced discard mass and route. Unknown material quantities or unresolved flow identity make the affected inventory inconclusive."
+    source_ids:
+      - nihr-clothes-report-2017
+      - nihr-clothes-supply-2017
+      - nihr-clothes-results
+      - ghgp-product-standard-2011
+  - rule_id: validate_ordinary_care
+    applies_to: "care split and findings"
+    rule: "Verify that routine diagnostics, treatment, ordinary exposure and unrelated journeys are excluded. A care activity enters only for a separately evidenced addition caused by research. Clinical differences, research budgets, cost outcomes and reimbursements supply no exchange quantities or avoided-impact credits."
+    source_ids:
+      - nihr-clothes-report-2017
+      - nihr-clothes-results
+      - oecd-frascati-2015
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Secondary dataset for the attributable inventory per delivered commissioned comparative clinical dermatology research package"
+  downstream_use: "Research service procurement inventories and attributable institutional research project inventories"
+  allowed_use: "Compare only work packages of equivalent research objective, comparator scope, verified work coverage, delivery requirements and physical system boundary"
+  excluded_use: "Clinical advice, routine-care footprints, clinical benefit or efficacy inference, modeled credits, generic garment or site footprints and future study projections"
+  required_metadata: "Commissioned scope and parties, package version and delivery evidence, contractual acceptance status, documented comparator, completed study geography and periods, provider roles, utility interfaces, stock disposition, attributable visits and closeout cut-off"
+  required_quality_disclosure: "Aggregate evidence coverage, exclusions and ordinary-care boundary, attribution and normalization, inventory uncertainty, unresolved identities or quantities, and their effect on completeness"
+  update_trigger: "Change in commissioned question, comparator, completed work or sites, delivery or acceptance requirements, supplier or activity boundaries, or supported material evidence"
+data_sources:
+  - id: "un-cpc3-clinical-medicine"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=407), PDF p. 407, subclass 81142"
+    used_for: "Dermatology falls within the broader subclass for clinical medicine R&D services."
+  - id: "nihr-clothes-award"
+    type: "official_guidance"
+    reference: "[NIHR Funding and Awards, CLOTHES award 11/65/01](https://fundingawards.nihr.ac.uk/award/11/65/01), Completed Award, dates, Contracting Organisation and Award Data"
+    used_for: "Establishes the named contracting provider, award period and completed status, and links the April 2017 HTA Journals Library Report."
+  - id: "nihr-clothes-report-2017"
+    type: "literature"
+    reference: "[Thomas et al., CLOTHES final report](https://doi.org/10.3310/hta21160), NIHR Journals Library, Health Technology Assessment 21(16), April 2017, front matter, Notes / Article history, Scientific summary, and chapter 4, Intervention resource use"
+    used_for: "Establishes the commissioning instrument, actual original comparison, completed report, editorial timetable, and article-level issuance, return and replacement records used in economic analysis. Aggregate economic evidence does not establish a package-level environmental quantity or range."
+  - id: "nihr-clothes-review-2017"
+    type: "literature"
+    reference: "[CLOTHES final report, Appendix 21](https://www.ncbi.nlm.nih.gov/books/NBK425588/), Tables 66–67"
+    used_for: "Documents changes after NIHR HTA and clothing supplier review. Verify any separate contractual acceptance against authorized commissioning records."
+  - id: "nihr-clothes-supply-2017"
+    type: "literature"
+    reference: "[CLOTHES final report, chapter 7](https://www.ncbi.nlm.nih.gov/books/NBK425570/), Background and Involvement of clothing suppliers during the trial / Trial logistics"
+    used_for: "Establishes the actual donations, distinct sourcing roles, Nottingham CTU distribution hub and stock reconciliation. It records returns and replacements without establishing physical amounts for a modeled package."
+  - id: "nihr-clothes-results"
+    type: "literature"
+    reference: "[CLOTHES participant results newsletter](https://njl-admin.nihr.ac.uk/document/download/2023523#page=2), PDF pp. 2–3"
+    used_for: "Public aggregate account distinguishes research assessment visits and ordinary care, and names the coordinator, funder and garment donors. It does not supply research-only trip modes, distances or site energy."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), §§2.5–2.20 and 9.47–9.49"
+    used_for: "Original R&D criteria and separation of clinical research from routine medical care."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), chapters 6–9 and 11"
+    used_for: "Service unit, attributable boundary, foreground data, physical allocation, and separation of inventory accounting from avoided-impact claims."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:75f91bf6e1bc0d3fa4332e8b00bd124bce37846ad3f3dc672934ecc0e54983d1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7333"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7333
+          line: 61
+          column: 1
+        end:
+          offset: 11083
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized original comparative clinical research package, with a documented clinical uncertainty, comparator, named contracting entities, planned site responsibilities and defined deliverables |\n| starting_condition_role | Foreground research from the package's attributable preparation through completed study, aggregate analysis, delivery and attributable closeout, with linked upstream supply |\n| product_classification_scope | CPC 3.0 81142 limited to delivered original comparative research in noninfectious clinical dermatology |\n| recursive_input_rule | For a bought research or site work package, link its matched upstream inventory once or expand its underlying activities where that inventory is unavailable. Reconcile the interface among the coordinating provider, research sites and other suppliers. |\n| upstream_dataset_requirement | Match actual geography, period and supply interface for each site utility, computing service and transport mode. Match each actual study-specific garment format and composition, custody and material disposition to its supply or treatment inventory. |\n| disclosure | State comparator, research sites and dates, provider and recipient, delivery and acceptance evidence, ordinary-care split, site and supplier boundaries, donated stock, travel coverage, closed and outstanding inventory gaps, and cut-off date. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_research | all stages and comparison groups | Include the activities caused by the commissioned research, including preparation, actual research assessments, failed or repeated research work, aggregate analysis, reporting, handoff and attributable closeout. For each comparator include research-caused activities as incurred. Exclude diagnosis, care or ordinary environmental exposure that would occur independently of the research. | nihr-clothes-report-2017; nihr-clothes-results; oecd-frascati-2015; ghgp-product-standard-2011 |\n| boundary_increment | site activities and travel | Use aggregate site and transport evidence to separate an exclusive research activity, a verified additional element of a shared activity, and routine care. For a combined care and study visit, use separately evidenced additional resources and travel legs or detours attributable to the study. A research appointment shows purpose and coverage and cannot by itself establish mode, distance, fuel or electricity. | nihr-clothes-report-2017; nihr-clothes-results; ghgp-product-standard-2011 |\n| boundary_material | donated and bought study-specific items | Include actual study-attributable issued and discarded stock, documented additional use and care burdens, attributable freight, packaging and treatment. Reconcile receipts, reserves, issues, returns, reissues and final fate by article and interface. Record unused returned stock and its next use separately. Keep the physical items in the inventory and record their monetary value and the donor's role separately. | nihr-clothes-report-2017; nihr-clothes-supply-2017; ghgp-product-standard-2011 |\n| boundary_close | commissioning and project closeout | Include reporting, handoff and evidenced project-caused closeout through the declared cut-off. Record funding, donations valued in money and reimbursements separately from physical inventory. Publication and editorial acceptance document distinct events from contractual acceptance. Exclude recipient implementation, routine follow-up, future use of the findings and any credit inferred from a difference in clinical outcomes. | nihr-clothes-award; nihr-clothes-review-2017; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 57
+          text: "# Research and development services in clinical medicine"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7333
+              line: 61
+              column: 1
+            end:
+              offset: 7354
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20913"
+      family: "allocation"
+      span:
+        start:
+          offset: 20913
+          line: 245
+          column: 1
+        end:
+          offset: 22526
+          line: 253
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_site | shared site and analysis resources | Subdivide dedicated work and remove routine care and other projects first. Allocate only the remaining attributable shared load, using a measured or validated causal driver such as metered load times its actual operating interval, or study-room time for a demonstrated time-dependent load. Reconcile attributed shares against the same meter, site and period. Disclose the driver, denominator and sensitivity to uncertain shares. | nihr-clothes-results; ghgp-product-standard-2011 |\n| allocation_stock | donated, returned and shared stock | Assign unique study-attributable garment production once, irrespective of price. Trace reserves, reissues and subsequent external use. For shared reusable assets apply the package share of evidenced lifetime use on a common duty basis. Distinguish physical transfer, continued use and waste treatment. | nihr-clothes-supply-2017; ghgp-product-standard-2011 |\n| allocation_outputs | main report and associated outputs | Aggregate components and associated articles or summaries within the single commissioned package. For a separately contracted independent output, subdivide its own activities before assigning any shared physical burdens by a documented causal driver. Funding, payments, outcomes and editorial acceptance carry no allocation weight. Apply no avoided-treatment or avoided-product credit. | nihr-clothes-award; nihr-clothes-report-2017; oecd-frascati-2015; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 57
+          text: "# Research and development services in clinical medicine"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20913
+              line: 245
+              column: 1
+            end:
+              offset: 20953
+              line: 245
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31618"
+      family: "validation"
+      span:
+        start:
+          offset: 31618
+          line: 283
+          column: 1
+        end:
+          offset: 33268
+          line: 291
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_package | scope and reference quantity | Require original comparative study work, the authorized scope, named provider and commissioning recipient, completed evidence and a traceable dated delivery of one defined version. Verify contractual acceptance separately where required. The grant record, journal editorial decision and scientific result evidence have distinct roles. | un-cpc3-clinical-medicine; nihr-clothes-award; nihr-clothes-report-2017; nihr-clothes-review-2017; oecd-frascati-2015 |\n| validate_attribution | material supplies, comparators, sites and transport | Test documented actual resource attribution and overlap across all providers and comparison groups. Check that donated stock balances exclude duplicate reissues, site loads reconcile, each documented travel mode uses the matching activity unit, and treatment uses evidenced discard mass and route. Unknown material quantities or unresolved flow identity make the affected inventory inconclusive. | nihr-clothes-report-2017; nihr-clothes-supply-2017; nihr-clothes-results; ghgp-product-standard-2011 |\n| validate_ordinary_care | care split and findings | Verify that routine diagnostics, treatment, ordinary exposure and unrelated journeys are excluded. A care activity enters only for a separately evidenced addition caused by research. Clinical differences, research budgets, cost outcomes and reimbursements supply no exchange quantities or avoided-impact credits. | nihr-clothes-report-2017; nihr-clothes-results; oecd-frascati-2015; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 57
+          text: "# Research and development services in clinical medicine"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31618
+              line: 283
+              column: 1
+            end:
+              offset: 31640
+              line: 283
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_research"
+      identity_kind: "explicit"
+      unit_id: "normative_7333"
+      source_span:
+        start:
+          offset: 8876
+          line: 76
+          column: 1
+        end:
+          offset: 9418
+          line: 76
+          column: 543
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_increment"
+      identity_kind: "explicit"
+      unit_id: "normative_7333"
+      source_span:
+        start:
+          offset: 9419
+          line: 77
+          column: 1
+        end:
+          offset: 9960
+          line: 77
+          column: 542
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_material"
+      identity_kind: "explicit"
+      unit_id: "normative_7333"
+      source_span:
+        start:
+          offset: 9961
+          line: 78
+          column: 1
+        end:
+          offset: 10521
+          line: 78
+          column: 561
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_close"
+      identity_kind: "explicit"
+      unit_id: "normative_7333"
+      source_span:
+        start:
+          offset: 10522
+          line: 79
+          column: 1
+        end:
+          offset: 11081
+          line: 79
+          column: 560
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_site"
+      identity_kind: "explicit"
+      unit_id: "normative_20913"
+      source_span:
+        start:
+          offset: 21026
+          line: 249
+          column: 1
+        end:
+          offset: 21564
+          line: 249
+          column: 539
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_20913"
+      source_span:
+        start:
+          offset: 21565
+          line: 250
+          column: 1
+        end:
+          offset: 21981
+          line: 250
+          column: 417
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_20913"
+      source_span:
+        start:
+          offset: 21982
+          line: 251
+          column: 1
+        end:
+          offset: 22524
+          line: 251
+          column: 543
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_package"
+      identity_kind: "explicit"
+      unit_id: "normative_31618"
+      source_span:
+        start:
+          offset: 31713
+          line: 287
+          column: 1
+        end:
+          offset: 32221
+          line: 287
+          column: 509
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_31618"
+      source_span:
+        start:
+          offset: 32222
+          line: 288
+          column: 1
+        end:
+          offset: 32801
+          line: 288
+          column: 580
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_ordinary_care"
+      identity_kind: "explicit"
+      unit_id: "normative_31618"
+      source_span:
+        start:
+          offset: 32802
+          line: 289
+          column: 1
+        end:
+          offset: 33266
+          line: 289
+          column: 465
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7333"
+      source_span:
+        start:
+          offset: 7333
+          line: 61
+          column: 1
+        end:
+          offset: 7354
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7333"
+      source_span:
+        start:
+          offset: 7382
+          line: 65
+          column: 1
+        end:
+          offset: 8803
+          line: 72
+          column: 259
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20913"
+      source_span:
+        start:
+          offset: 20913
+          line: 245
+          column: 1
+        end:
+          offset: 20953
+          line: 245
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31618"
+      source_span:
+        start:
+          offset: 31618
+          line: 283
+          column: 1
+        end:
+          offset: 31640
+          line: 283
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:75f91bf6e1bc0d3fa4332e8b00bd124bce37846ad3f3dc672934ecc0e54983d1"
+  generated_content_sha256: "sha256:7536637c8a01b2a268d8221d5f788dbba1defc75a74a51fb4f437e581cfa8d4d"

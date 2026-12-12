@@ -1,10 +1,869 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81216"
-  title: "Research and development services psychology and cognitive sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-psychology-and-cognitive-sciences"
+  classification_refs: "CPC 3.0 81216, Research and development services psychology and cognitive sciences. The funded original nonclinical online visual-search route is narrower than the subclass."
+  covered_products: "A completed funded research package with original adult browser-based behavioral observation and analysis about visual search and memory, a released findings report and linked research materials"
+  excluded_products: "Routine teaching, learner feedback or proficiency scoring, health or mental-health diagnosis, assessment or treatment, delivery of a psychological intervention, consumer persuasion or marketing optimization, generic market research, data hosting alone and licensing or reuse of a previously released research original"
+  representative_product: "One completed nonclinical online visual-search research package"
+  production_route: "Agree funded research scope → prepare and test the browser study → recruit and record adult behavioral activity → analyze and review → release the findings and linked research materials"
+  market_state: "Completed research delivery with a verifiable released edition and linked materials"
+functional_unit:
+  what: "Deliver a findings report or article containing original nonclinical online visual-search evidence and analysis, with a versioned record of its linked research materials and the funded study to which they belong."
+  how_much: "One completed research package"
+  how_well: "Trace the funded research scope, new behavioral recording, completed analysis and identified release to one package. Check the report version and linked material identifiers and their documented availability or access conditions. A null or inconclusive finding may qualify on the same evidence basis."
+  how_long_or_cycle: "From the first attributable preparation of the selected funded research through documented release and handoff of the report and linked materials. Record the dates and the cut-off for provider retention and later revisions."
+  reference_flow_link: "delivered_research_package"
+system_boundary:
+  rules:
+    - rule_id: b_research_delivery
+      applies_to: "Attributable funded work"
+      rule: "Include study preparation and pilot work, supplier recruitment, browser-task hosting, attributable operation of endpoints, research computing and data handling, reanalysis, review and preparation of the release. Include documented failed runs and rework that supported the package even where the behavioral results were set aside."
+      source_ids:
+        - ukri-esrc-visual-search
+        - lee-shanks-visual-search-2023
+        - ghg-product-standard
+    - rule_id: b_prior_work
+      applies_to: "Earlier evidence and subsequent use"
+      rule: "Include the work of retrieving and reanalyzing reused evidence for this package. Keep the original earlier collection, routine teaching, health services, intervention delivery, market studies and subsequent downloads, reuse or implementation of findings outside the foreground. Include study data retention through the documented release cut-off and disclose any separately assessed later retention."
+      source_ids:
+        - unsd-cpc3-81216
+        - lee-shanks-visual-search-2023
+        - ghg-product-standard
+    - rule_id: b_screen_resources
+      applies_to: "Material supporting flows"
+      rule: "Screen research-site and participant-device electricity, facility operations, hardware manufacture, recruitment, task hosting, external computation, storage, network transfer and release service. Screen physical materials, transport, equipment waste, other waste and direct emissions if the actual route has them. Record each material additional exchange separately and justify evidenced exclusions."
+      source_ids:
+        - lee-shanks-visual-search-2023
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "An identifiable funded nonclinical research question about visual search and memory, with new adult browser-based behavioral recording within the funded scope"
+  starting_condition_role: "The award and study remit establish the activity and responsible provider. Start inventory with the first attributable preparation for the selected research package."
+  product_classification_scope: "Narrower funded nonclinical online research within CPC 3.0 subclass 81216"
+  recursive_input_rule: "Model actual supplier service layers with scope-matched inventories or separate accountable components. Use measured direct resources where available and reconcile overlapping supplier and direct layers."
+  upstream_dataset_requirement: "Match electricity supply, hardware configuration, platform delivery and other material services to the actual technology, unit, region, period and scope. Document incomplete supplier coverage."
+  disclosure: "Report the study and release perimeter, stage and worksite coverage, shared-use drivers, supplier layers, missing quantities and the retention cut-off."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed nonclinical online visual-search research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Funded study and research question"
+    - "provider and funder roles"
+    - "online adult nonclinical research mode"
+    - "the report edition and linked materials"
+    - "documented completion evidence and release date"
+    - "time and site coverage"
+    - "treatment of shared resources and supplier layers"
+    - "limits on applicability and material inventory gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_delivered_package
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_release to count one completed package for one identified research delivery. Multiple experiments, repository projects, the preprint and the version of record carry one count together when they document the same delivery. Use per reference flow for inventory amounts."
+  - id: convert_metered_electricity
+    applies_to: "research_electricity, endpoint_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve the original kWh, metering boundary and period. Multiply attributable kWh by 3.6 to convert to MJ."
+process_map:
+  - id: visual_search_research
+    name: "Deliver nonclinical online visual-search research"
+    inclusion: "required"
+    inclusion_condition: "Verifiable funded study, original online behavioral recording, completed analysis and linked findings release"
+    role: "Foreground research. Track design and preparation, online recording, analysis and quality checks, then release and handoff as separate resource stages."
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: visual_search_research
+    label: "Deliver nonclinical online visual-search research"
+    inputs:
+      product:
+        - row_id: research_electricity
+          role: "Research worksite electricity"
+          name: "Low-voltage alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Attribute worksite electricity to preparation, analysis and release. Identify which computers, displays, cooling and local servers the meter includes."
+          amount:
+            expression: "Convert attributable metered kWh to MJ. Subtract already allocated dedicated electricity from the corresponding shared pool."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: endpoint_electricity
+          role: "Participant endpoint electricity"
+          name: "Low-voltage alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Account for the device electricity caused by study participation, including eligible partial sessions. Keep it separate from research-site and platform power."
+          amount:
+            expression: "Use measured attributable kWh or multiply documented active equipment kW by attributable device-class hours. Convert kWh to MJ and disclose the estimation basis."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_endpoints
+              source_ids:
+                - lee-shanks-visual-search-2023
+                - ghg-product-standard
+            ranges: []
+        - row_id: laptop_manufacture
+          role: "Allocated manufacture of laptops in actual use"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Account for the manufacture of laptops used for study work or browser tasks when material. Preserve a separate inventory for each relevant device configuration and screen desktops, displays and other equipment as distinct exchanges."
+          amount:
+            expression: "Multiply the number of matching laptops by attributable use divided by total documented or supportably estimated lifetime use on the same driver. Sum the nonoverlapping shares."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_equipment
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: online_recruitment
+          role: "Purchased online recruitment"
+          name: "Online research recruitment service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Model the procured online recruitment activity when it can be matched to an actual service event. Identify which screening, scheduling or administrator activities are already covered by the supplier."
+          amount:
+            expression: "Count evidenced in-scope supplier recruitment events matching the selected supplier activity unit. Keep participant compensation as financial evidence."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_recruitment
+              source_ids:
+                - lee-shanks-visual-search-2023
+                - ghg-product-standard
+            ranges: []
+        - row_id: browser_task_hosting
+          role: "Study platform delivery"
+          name: "Hosted browser experiment service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the delivery of browser study runs through the experiment platform. Separate supplier layers included with the platform from separately supplied activities."
+          amount:
+            expression: "Where the supplier activity unit is a run, count actual in-scope runs and record the status of testing, completed and incomplete runs. Reconcile with the supplier coverage and preserve any different documented supplier unit separately."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_task_host
+              source_ids:
+                - lee-shanks-visual-search-2023
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_analysis
+          role: "Separately procured research computing"
+          name: "Hosted CPU computing service"
+          flow_type: "product"
+          property_unit: "CPU time / vCPU h"
+          description: "Use for a separately metered CPU execution service that supports analysis or reanalysis. Model other actual compute types individually if material. Local computing operations stay within worksite electricity coverage."
+          amount:
+            expression: "Sum attributable supplier-reported vCPU hours. Match the configuration and distinguish service layers included with computing."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - lee-shanks-visual-search-2023
+                - ghg-product-standard
+            ranges: []
+        - row_id: research_storage
+          role: "Separately supplied research storage"
+          name: "Hosted research data storage service"
+          flow_type: "product"
+          property_unit: "Data storage over time / GB h"
+          description: "Include material attributable separate hosting of study data and materials through the release cut-off. Distinguish stored data, backups and operating time covered by an existing supplier inventory."
+          amount:
+            expression: "For each in-scope interval multiply attributable stored GB by elapsed hours and sum over intervals. Record supplier coverage for replication and backups."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - lee-shanks-visual-search-2023
+                - ghg-product-standard
+            ranges: []
+        - row_id: network_transfer
+          role: "Separately attributable data transfer"
+          name: "Network data transfer service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Model material transfer attributable to study delivery, including releases within the cut-off, where its network service layer is separable and evidenced."
+          amount:
+            expression: "Sum attributable transferred GB using matched coverage and transfer direction. Remove overlapping transfer already covered by the platform, host or release supplier."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_network
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_research_package
+          role: "Completed nonclinical online visual-search research package"
+          name: "Completed nonclinical online visual-search research package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The provider's documented research delivery consists of the released findings and linked research materials. Count one package across all linked releases that fulfill the same research delivery."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_release
+              source_ids:
+                - ukri-esrc-visual-search
+                - lee-shanks-visual-search-2023
+                - osf-visual-search-one
+                - osf-visual-search-two
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "Package-specific work and resources"
+    rule: "Directly assign resources documented against the package, including relevant pilots, rework and partly completed sessions. The report, research code and study materials are components of one delivery. Where an unrelated study or an independently delivered research service shares resources, identify its portion separately."
+    source_ids:
+      - lee-shanks-visual-search-2023
+      - ghg-product-standard
+  - rule_id: a_shared
+    applies_to: "Shared materials, equipment and supplier activity"
+    rule: "Subdivide by package, task, supplier and metering boundary before allocating the residual pool. Use a measured driver related to consumption, such as device operating hours, comparable CPU hours or attributed storage over time. Keep geography, period, unit and included loads consistent between the numerator and denominator. Reconcile allocations to the source pool, including unresolved activity."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: a_pending
+    applies_to: "Abandoned, unreleased or separate work"
+    rule: "Keep resources for genuinely unrelated or unpublished packages in their respective project records. Include failed attempts that supported the selected package. Keep work still in progress uncounted until it qualifies. When independent activity and shared usage cannot be resolved, record the material gap and withhold a complete value."
+    source_ids:
+      - ghg-product-standard
+      - ukri-esrc-visual-search
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_release
+      process_id: "visual_search_research"
+      flow_role: "Completed research package"
+      record_type: "Award, study and release register"
+      raw_fields: "Package key, provider and funder, scope, study records, report version and release date, linked material identifiers and version or dated snapshot, access conditions and designated recipient or public channel"
+      collection_method: "Match the funded remit, record confirming original behavioral research and analysis, findings report and linked materials to one documented handoff. Preserve public identifiers or an authorized release receipt."
+      unit: "Item(s)"
+      frequency: "Each package and related release"
+      temporal_coverage: "From first attributable work through documented release"
+      site_scope: "Provider, funder and release channel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Award record, activity and analysis sign-off, release notice or publication and linked archive records"
+    - protocol_id: cp_activity
+      process_id: "visual_search_research"
+      flow_role: "Stage attribution"
+      record_type: "Work and supplier activity ledger"
+      raw_fields: "Package, stage, dates, worksite region, supplier, measured driver value and unit, completion status, tests, reruns, relevant failures, direct and shared activity"
+      collection_method: "Map recorded study and delivery work to phases and responsible parties. Match periods and separate overlapping scope before allocating common records. Preserve useful resource work where corresponding observations were excluded."
+      unit: "h"
+      frequency: "Each task or billing period"
+      temporal_coverage: "Preparation through documented release, including in-scope rework"
+      site_scope: "Study work sites and supplier service regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Work logs, supplier activity, meter coverage and reconciled project ledger"
+    - protocol_id: cp_power
+      process_id: "visual_search_research"
+      flow_role: "Research premises electricity"
+      record_type: "Meter and device-use records"
+      raw_fields: "Meter scope, region, voltage, period, kWh, load coverage, direct consumption and residual driver"
+      collection_method: "Match worksite readings with project use. Use dedicated measurements first and document shared loads and their measurable drivers."
+      unit: "kWh"
+      frequency: "Each metering period"
+      temporal_coverage: "Preparation through documented release"
+      site_scope: "Actual research work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source readings, covered loads and reconciliation of attributed and residual consumption"
+    - protocol_id: cp_endpoints
+      process_id: "visual_search_research"
+      flow_role: "Participant endpoint electricity"
+      record_type: "Authorized aggregate session and device energy records"
+      raw_fields: "Device class, region, period, task-related device-hours, power in kW or kWh, aggregate status and coverage"
+      collection_method: "Aggregate attributable device use from authorized session activity, including partial runs with evidenced use. Use direct measurement or supported active-power evidence matched by device class. Keep public records free of person-level readings or identifiers."
+      unit: "kWh"
+      frequency: "Each covered session period or device sample"
+      temporal_coverage: "Pilot and study recording and relevant reruns"
+      site_scope: "Regions of actual study endpoint use"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Aggregate usage, measurement or device power source, coverage and documented uncertainty"
+    - protocol_id: cp_equipment
+      process_id: "visual_search_research"
+      flow_role: "Laptop manufacture share"
+      record_type: "Hardware and use ledger"
+      raw_fields: "Device configuration, unit count, attributable use, total lifetime use on the same driver, supplier coverage"
+      collection_method: "Match actually used device types and their manufacturing inventories. Derive shares from supported lifetime use and keep electricity separate."
+      unit: "Item(s)"
+      frequency: "Each configuration and use interval"
+      temporal_coverage: "Package activity and documented full device-use life"
+      site_scope: "Research work sites and adult endpoint sites at aggregate regional level"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset counts or representative aggregate records, documented use and lifetime assumptions"
+    - protocol_id: cp_recruitment
+      process_id: "visual_search_research"
+      flow_role: "Online recruitment supplier"
+      record_type: "Supplier events or order records"
+      raw_fields: "Study key, provider, actual event and activity unit, region, period, status and reconciliation across duplicate or failed events"
+      collection_method: "Reconcile site records and supplier event totals under the contracted scope. Identify overlapping activities and retain compensation separately."
+      unit: "Item(s)"
+      frequency: "Each event or supplier interval"
+      temporal_coverage: "In-scope pilot and live recruitment"
+      site_scope: "Actual recruiting service regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier statement or usage export and a documented activity-unit definition"
+    - protocol_id: cp_task_host
+      process_id: "visual_search_research"
+      flow_role: "Browser task host"
+      record_type: "Aggregate platform usage"
+      raw_fields: "Study key, provider, region, unit, covered run count by status, period, included computing, storage and transfer"
+      collection_method: "Reconcile platform usage and aggregate study records. Count runs only where that is a supported host activity unit. Confirm covered platform components and scope each separate purchased layer."
+      unit: "Item(s)"
+      frequency: "Each supplier metering or billing interval"
+      temporal_coverage: "In-scope test and study runs through final hosted task use"
+      site_scope: "Actual host service regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage, included-layer evidence and package-scope reconciliation"
+    - protocol_id: cp_compute
+      process_id: "visual_search_research"
+      flow_role: "Hosted CPU analysis"
+      record_type: "Supplier computing meter"
+      raw_fields: "Classified job, work stage, service region and configuration, supplier unit, attributable vCPU hours and covered layers"
+      collection_method: "Aggregate actual metered analysis use, including documented project-specific retries. Verify provider boundary against any directly inventoried energy, hardware, storage and transport of data."
+      unit: "vCPU h"
+      frequency: "Each run or metering interval"
+      temporal_coverage: "In-scope preparation, analysis and release work"
+      site_scope: "Actual computing regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage export, compute configuration and supplier scope"
+    - protocol_id: cp_storage
+      process_id: "visual_search_research"
+      flow_role: "Separate hosted storage"
+      record_type: "Storage use statement"
+      raw_fields: "Package, attributable GB, elapsed hours, storage region, redundancy and supplier coverage"
+      collection_method: "Sum duration-weighted volumes for attributable storage intervals through the release cut-off. Identify replication and backup within the selected service before adding separate inventories."
+      unit: "GB h"
+      frequency: "Each measured interval"
+      temporal_coverage: "Attributable storage through documented release"
+      site_scope: "Actual storage regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Storage meter or supplier statement and documented service perimeter"
+    - protocol_id: cp_network
+      process_id: "visual_search_research"
+      flow_role: "Separate network transfer"
+      record_type: "Metered transfer activity"
+      raw_fields: "Origin and destination regions, direction, activity and unit, bytes, supplier coverage and relevant interval"
+      collection_method: "Match metered supplier transfer to the package. Reconcile included transfer at the study platform, host and release channels before adding separate data transfer."
+      unit: "GB"
+      frequency: "Each metered interval"
+      temporal_coverage: "Preparation through documented release"
+      site_scope: "Actual network regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier or project usage and an overlap reconciliation"
+  calculation_rules:
+    - id: calc_deliveries
+      applies_to: "delivered_research_package"
+      rule: "Count one for an eligible package with documented completion and an identified release. Assign the same package key to the report, linked materials and other artifacts of that same delivery."
+      inputs:
+        - cp_release
+      output: "Eligible package count in Item(s)"
+      source_ids:
+        - ukri-esrc-visual-search
+        - lee-shanks-visual-search-2023
+    - id: calc_shared
+      applies_to: "research_electricity, endpoint_electricity, laptop_manufacture, online_recruitment, browser_task_hosting, hosted_analysis, research_storage, network_transfer"
+      rule: "Sum directly attributed quantities and the shared residual quantity times the share of measured driver attributable to the package. Subtract dedicated quantities and their drivers from the common totals before calculating the residual share. Use a positive reconciled driver total and report unresolved balances."
+      inputs:
+        - cp_activity
+        - cp_power
+        - cp_endpoints
+        - cp_equipment
+        - cp_recruitment
+        - cp_task_host
+        - cp_compute
+        - cp_storage
+        - cp_network
+      output: "Attributable quantities on the appropriate exchange units"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_electricity
+      applies_to: "research_electricity, endpoint_electricity"
+      rule: "Sum attributable electricity in kWh expressed on matched site and period boundaries. Where endpoint electricity is estimated from device power and study time, derive kWh as documented kW times attributable hours per measured class. Multiply attributable kWh by 3.6 to express MJ."
+      inputs:
+        - cp_power
+        - cp_endpoints
+      output: "Attributable electricity in MJ"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_package_basis
+      applies_to: "all inventory rows"
+      rule: "Aggregate each exchange for one identified delivered package on a consistent unit and boundary. Where a provider builds a representative average, use documented comparable completed packages, take the total attributable quantity for each exchange and divide by the count of distinct completed packages. A zero count, unresolved material carry-over or incomparable scope blocks the average."
+      inputs:
+        - cp_release
+        - cp_activity
+        - "attributable exchange quantities"
+      output: "Quantity per reference flow"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_release
+      applies_to: "Eligibility and release"
+      requirement: "Reconcile funded scope, actual new adult nonclinical behavioral research, analysis and the exact released edition and materials. Treat public release and contractual sign-off as separate assertions."
+      evidence: "Award and project records, published report or handoff receipt and linked material identifiers"
+    - id: dq_coverage
+      applies_to: "Inventory coverage"
+      requirement: "Identify material sites, endpoints, supplier layers, project stage, period and unit. Distinguish measured zero, supported nonapplicability, supported estimate and unknown quantities."
+      evidence: "Scope matrix, supplier coverage, metering or documented estimate and list of open gaps"
+    - id: dq_allocation
+      applies_to: "Shared and repeated work"
+      requirement: "Substantiate attribution, drivers, residuals, revisions, relevant failed tests and double-counting checks. Keep prior research collection and later use distinct."
+      evidence: "Study and stage ledger, project resource pool and allocation reconciliation"
+    - id: dq_privacy
+      applies_to: "Public inventory evidence"
+      requirement: "Preserve public identifiers and authorized aggregate LCA records only in the foreground package. Use controlled source records to verify provenance and remove person-level task, health, address and identity details."
+      evidence: "Data access conditions, aggregate extracts and documented disclosure check"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "Service and evidence"
+    rule: "Verify original funded visual-search research using new adult nonclinical browser behavior. Keep the research remit distinct from routine scoring or teaching, healthcare or mental-health assessments, marketing, interventions and generic survey services. Confirm that reused data and prior collection are handled according to the boundary."
+    source_ids:
+      - unsd-cpc3-81216
+      - ukri-esrc-visual-search
+      - lee-shanks-visual-search-2023
+  - rule_id: v_count
+    applies_to: "Reference flow"
+    rule: "Verify one count for one documented released package with linked materials. A grant, a planned study, a recruitment event, a task run, a repository deposit alone or grant closure is insufficient to establish output."
+    source_ids:
+      - ukri-esrc-visual-search
+      - lee-shanks-visual-search-2023
+      - osf-visual-search-one
+      - osf-visual-search-two
+  - rule_id: v_quantities
+    applies_to: "Inventory and publication"
+    rule: "Verify an accountable period, region, supply layer, physical unit and collection record for each material exchange. Require a defensible driver and reconcile bundles, device and premises energy, and transfer layers. Do not use award value, compensation, participant count or response speed as substitutes for resource activity. A person-level record is ineligible for release with the LCA evidence."
+    source_ids:
+      - lee-shanks-visual-search-2023
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "Foreground service unit process per one delivered nonclinical online visual-search research package"
+  downstream_use: "Link as an attributable research service input where a study requires that delivered research and the scope and output basis match"
+  allowed_use: "Environmental inventory of comparable funded adult online behavioral research with independently documented quantities, supplier scope and release"
+  excluded_use: "Participant-level reporting, clinical decisions, psychological intervention design or deployment, consumer targeting, evidence of research effectiveness, aggregate grant-footprint claims or downstream use of the findings"
+  required_metadata: "Package and released edition, linked materials, funder and provider roles, activity stages and period, worksite and supplier scope, excluded prior and downstream activities and retention cut-off"
+  required_quality_disclosure: "Completeness, collection evidence and uncertainties for all material flows, unsupported quantities, supplier scope gaps, basis and allocation reconciliation and geographic or temporal representativeness"
+  update_trigger: "Change to research route, digital service or infrastructure, output or materials, study footprint boundary, allocation evidence or material coverage"
+data_sources:
+  - id: "unsd-cpc3-81216"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 explanatory notes, 30 June 2025, printed p. 409, 81216](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=409)"
+    used_for: "Authoritative parent subclass and cognitive/computational psychology scope"
+  - id: "ukri-esrc-visual-search"
+    type: "official_guidance"
+    reference: "[UKRI Gateway to Research, ES/S014616/1](https://gtr.ukri.org/project/A95256F9-C24A-40B9-B127-04A299E244E1), grant status, lead organization, research topics and Lee (2023) in Publications"
+    used_for: "Actual funding relationship, award closure and reported output"
+  - id: "ucl-learning-decision-lab"
+    type: "official_guidance"
+    reference: "[UCL Learning & Decision Making Lab](https://www.ucl.ac.uk/brain-sciences/pals/research/experimental-psychology/research/research-labs/learning-decision-making-lab), research description and people"
+    used_for: "First-party context for behavioral and computational research by the team's lab"
+  - id: "lee-shanks-visual-search-2023"
+    type: "literature"
+    reference: "[Lee and Shanks (2023), Cognition 240, 105539, DOI 10.1016/j.cognition.2023.105539, published edition](https://discovery.ucl.ac.uk/id/eprint/10175416/1/1-s2.0-S0010027723001737-main.pdf), §§2, 7–8 and Data availability and Acknowledgments (p. 15)"
+    used_for: "New online recording, recruitment, study hosting, prior data reanalysis, actual outputs and explicit reference to the award. No project environmental quantities."
+  - id: "osf-visual-search-one"
+    type: "dataset"
+    reference: "[OSF 8nfqj, Context-guided visual search](https://osf.io/8nfqj/), public project metadata and top-level folders"
+    used_for: "Linked experiment-one materials and simulation script release. Retain public identifiers and metadata only for LCA evidence."
+  - id: "osf-visual-search-two"
+    type: "dataset"
+    reference: "[OSF eyrhd, Context-guided visual search – 2 single-item recognition tests – smaller targets](https://osf.io/eyrhd/), public project metadata and top-level folder"
+    used_for: "Linked experiment-two materials release. Retain public identifiers and metadata only for LCA evidence."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–9"
+    used_for: "Boundary, collection and data quality, and physical allocation principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ce302b65725f6a595008e0dc8a785a1613176388bd58f49a0bb3bc07e333e6d3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5984"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5984
+          line: 55
+          column: 1
+        end:
+          offset: 8762
+          line: 74
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identifiable funded nonclinical research question about visual search and memory, with new adult browser-based behavioral recording within the funded scope |\n| starting_condition_role | The award and study remit establish the activity and responsible provider. Start inventory with the first attributable preparation for the selected research package. |\n| product_classification_scope | Narrower funded nonclinical online research within CPC 3.0 subclass 81216 |\n| recursive_input_rule | Model actual supplier service layers with scope-matched inventories or separate accountable components. Use measured direct resources where available and reconcile overlapping supplier and direct layers. |\n| upstream_dataset_requirement | Match electricity supply, hardware configuration, platform delivery and other material services to the actual technology, unit, region, period and scope. Document incomplete supplier coverage. |\n| disclosure | Report the study and release perimeter, stage and worksite coverage, shared-use drivers, supplier layers, missing quantities and the retention cut-off. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_research_delivery | Attributable funded work | Include study preparation and pilot work, supplier recruitment, browser-task hosting, attributable operation of endpoints, research computing and data handling, reanalysis, review and preparation of the release. Include documented failed runs and rework that supported the package even where the behavioral results were set aside. | ukri-esrc-visual-search; lee-shanks-visual-search-2023; ghg-product-standard |\n| b_prior_work | Earlier evidence and subsequent use | Include the work of retrieving and reanalyzing reused evidence for this package. Keep the original earlier collection, routine teaching, health services, intervention delivery, market studies and subsequent downloads, reuse or implementation of findings outside the foreground. Include study data retention through the documented release cut-off and disclose any separately assessed later retention. | unsd-cpc3-81216; lee-shanks-visual-search-2023; ghg-product-standard |\n| b_screen_resources | Material supporting flows | Screen research-site and participant-device electricity, facility operations, hardware manufacture, recruitment, task hosting, external computation, storage, network transfer and release service. Screen physical materials, transport, equipment waste, other waste and direct emissions if the actual route has them. Record each material additional exchange separately and justify evidenced exclusions. | lee-shanks-visual-search-2023; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 44
+          text: "# Nonclinical online visual search research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5984
+              line: 55
+              column: 1
+            end:
+              offset: 6005
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17726"
+      family: "allocation"
+      span:
+        start:
+          offset: 17726
+          line: 229
+          column: 1
+        end:
+          offset: 19202
+          line: 237
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Package-specific work and resources | Directly assign resources documented against the package, including relevant pilots, rework and partly completed sessions. The report, research code and study materials are components of one delivery. Where an unrelated study or an independently delivered research service shares resources, identify its portion separately. | lee-shanks-visual-search-2023; ghg-product-standard |\n| a_shared | Shared materials, equipment and supplier activity | Subdivide by package, task, supplier and metering boundary before allocating the residual pool. Use a measured driver related to consumption, such as device operating hours, comparable CPU hours or attributed storage over time. Keep geography, period, unit and included loads consistent between the numerator and denominator. Reconcile allocations to the source pool, including unresolved activity. | ghg-product-standard |\n| a_pending | Abandoned, unreleased or separate work | Keep resources for genuinely unrelated or unpublished packages in their respective project records. Include failed attempts that supported the selected package. Keep work still in progress uncounted until it qualifies. When independent activity and shared usage cannot be resolved, record the material gap and withhold a complete value. | ghg-product-standard; ukri-esrc-visual-search |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 44
+          text: "# Nonclinical online visual search research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17726
+              line: 229
+              column: 1
+            end:
+              offset: 17766
+              line: 229
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29543"
+      family: "validation"
+      span:
+        start:
+          offset: 29543
+          line: 272
+          column: 1
+        end:
+          offset: 30939
+          line: 280
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Service and evidence | Verify original funded visual-search research using new adult nonclinical browser behavior. Keep the research remit distinct from routine scoring or teaching, healthcare or mental-health assessments, marketing, interventions and generic survey services. Confirm that reused data and prior collection are handled according to the boundary. | unsd-cpc3-81216; ukri-esrc-visual-search; lee-shanks-visual-search-2023 |\n| v_count | Reference flow | Verify one count for one documented released package with linked materials. A grant, a planned study, a recruitment event, a task run, a repository deposit alone or grant closure is insufficient to establish output. | ukri-esrc-visual-search; lee-shanks-visual-search-2023; osf-visual-search-one; osf-visual-search-two |\n| v_quantities | Inventory and publication | Verify an accountable period, region, supply layer, physical unit and collection record for each material exchange. Require a defensible driver and reconcile bundles, device and premises energy, and transfer layers. Do not use award value, compensation, participant count or response speed as substitutes for resource activity. A person-level record is ineligible for release with the LCA evidence. | lee-shanks-visual-search-2023; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 44
+          text: "# Nonclinical online visual search research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29543
+              line: 272
+              column: 1
+            end:
+              offset: 29565
+              line: 272
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_research_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_5984"
+      source_span:
+        start:
+          offset: 7263
+          line: 70
+          column: 1
+        end:
+          offset: 7725
+          line: 70
+          column: 463
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_prior_work"
+      identity_kind: "explicit"
+      unit_id: "normative_5984"
+      source_span:
+        start:
+          offset: 7726
+          line: 71
+          column: 1
+        end:
+          offset: 8253
+          line: 71
+          column: 528
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_screen_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_5984"
+      source_span:
+        start:
+          offset: 8254
+          line: 72
+          column: 1
+        end:
+          offset: 8760
+          line: 72
+          column: 507
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17726"
+      source_span:
+        start:
+          offset: 17839
+          line: 233
+          column: 1
+        end:
+          offset: 18269
+          line: 233
+          column: 431
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17726"
+      source_span:
+        start:
+          offset: 18270
+          line: 234
+          column: 1
+        end:
+          offset: 18758
+          line: 234
+          column: 489
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_pending"
+      identity_kind: "explicit"
+      unit_id: "normative_17726"
+      source_span:
+        start:
+          offset: 18759
+          line: 235
+          column: 1
+        end:
+          offset: 19200
+          line: 235
+          column: 442
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_29543"
+      source_span:
+        start:
+          offset: 29638
+          line: 276
+          column: 1
+        end:
+          offset: 30087
+          line: 276
+          column: 450
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_29543"
+      source_span:
+        start:
+          offset: 30088
+          line: 277
+          column: 1
+        end:
+          offset: 30437
+          line: 277
+          column: 350
+    - pointer: "/validation_rules/2"
+      rule_id: "v_quantities"
+      identity_kind: "explicit"
+      unit_id: "normative_29543"
+      source_span:
+        start:
+          offset: 30438
+          line: 278
+          column: 1
+        end:
+          offset: 30937
+          line: 278
+          column: 500
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5984"
+      source_span:
+        start:
+          offset: 5984
+          line: 55
+          column: 1
+        end:
+          offset: 6005
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5984"
+      source_span:
+        start:
+          offset: 6033
+          line: 59
+          column: 1
+        end:
+          offset: 7190
+          line: 66
+          column: 169
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17726"
+      source_span:
+        start:
+          offset: 17726
+          line: 229
+          column: 1
+        end:
+          offset: 17766
+          line: 229
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29543"
+      source_span:
+        start:
+          offset: 29543
+          line: 272
+          column: 1
+        end:
+          offset: 29565
+          line: 272
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ce302b65725f6a595008e0dc8a785a1613176388bd58f49a0bb3bc07e333e6d3"
+  generated_content_sha256: "sha256:8b0020c4e92ca84efdc83c14399a4bd27961a51a805add45623b174bc9f7e095"

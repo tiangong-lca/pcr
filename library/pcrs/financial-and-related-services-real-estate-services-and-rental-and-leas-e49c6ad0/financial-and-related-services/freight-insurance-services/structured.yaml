@@ -1,10 +1,797 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71333"
-  title: "Freight insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.freight-insurance-services"
+  classification_refs: "CPC 3.0 71333; narrower first-party shipper coverage for U.S. domestic road freight"
+  covered_products: "A documented effective policy interval of first-party insurance for a shipper's eligible U.S. domestic road freight, with attributable underwriting, administration and any eligible-occurrence claim work"
+  excluded_products: "Cargo production, freight movement, transit refrigeration, carrier cargo liability, vehicle or hull insurance, separately sold brokerage or claims services, reinsurance and remedial services arranged by others"
+  representative_product: "One evidenced effective policy interval of first-party domestic road freight insurance for an identified shipper providing the applicable shipping records"
+  production_route: "Review cargo exposure and terms → bind and document first-party cover → administer cover in force → perform any attributable claim and close-out work"
+  market_state: "Bound coverage actually in force over the identified interval, with documented service records and any later claims workload assigned to that interval"
+functional_unit:
+  what: "Assume and administer the shipper's own eligible risk of physical freight damage or loss for U.S. domestic road transit under a bound policy"
+  how_much: "One documented effective policy interval for the eligible first-party cover of one shipper"
+  how_well: "Demonstrate actual in-force coverage, the shipper's insurable interest, covered commodities and transit conditions, applicable limits, deductibles, covered perils, exclusions and any claim disposition or outstanding status"
+  how_long_or_cycle: "Count the actual continuous effective interval from inception to expiry or earlier termination. Attribute identifiable pre-bind work and handling of claims arising from that interval through documented discharge or the stated study cutoff."
+  reference_flow_link: "freight_cover_interval"
+system_boundary:
+  rules:
+    - rule_id: boundary_shipper_cover
+      applies_to: "scope and service delivery"
+      rule: "Include the insurer's attributable cargo exposure and eligibility review, terms and endorsements, binding documentation, in-force servicing and claims administration when it occurs. Verify the shipper's own interest and distinguish it from carrier responsibility, carrier liability insurance, and vehicle or hull cover. Keep unrelated regimes and coverage components separate."
+      source_ids:
+        - unsd-cpc3-freight-2025
+        - us-ohsd-great-west-flandrich-2009
+    - rule_id: boundary_claim_and_incident
+      applies_to: "claims and related records"
+      rule: "Include actual review, investigation, administration of settlement and attributable post-payment recovery work for the original interval. Screen commissioned cargo surveys and other purchased adjustment work. Keep the physical cargo, its manufacture or replacement, the actual carriage with refrigeration, towing, salvage and disposal outside this insurer's service inventory when supplied separately to the carrier or insured. Claim-funded activity is insufficient to establish supplier scope. Retain premiums, deductibles, reserves, payments and subrogation recoveries in the contractual ledger. Exclude standalone brokerage and reinsurance."
+      source_ids:
+        - us-ohsd-great-west-flandrich-2009
+        - unsd-cpc3-freight-2025
+    - rule_id: boundary_supplier
+      applies_to: "linked upstream and internal resources"
+      rule: "Screen actual offices, IT equipment, data hosting, communication, paper, energy, travel and waste, including material upstream manufacture and end-of-life shares when used to deliver the service. Verify the boundary of every linked provider or asset dataset. Reconcile use, maintenance and treatment once across processes and supplier handoffs."
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+boundary_abstraction:
+  declared_starting_condition: "An identified shipper submits domestic road freight exposure and seeks additional first-party cover; include attributable operational work to assess and bind the cover that becomes effective"
+  starting_condition_role: "The declaration and applicable transport records establish the insurable interest and transit exposure assessed by the insurer"
+  product_classification_scope: "First-party historic or current shipper cover for eligible U.S. domestic road freight loss or physical damage, a narrower part of CPC 3.0 subclass 71333"
+  recursive_input_rule: "The covered freight exposure and carrier records establish the risk and service boundary. For an attributable contracted operating input, link its verified supplier inventory once or model the same delivery from verified constituent records."
+  upstream_dataset_requirement: "Match the actual electricity supply, office and IT assets, purchased services, travel, supplies and residual treatment to the observed site, delivery route and inventory boundary where material"
+  disclosure: "Identify the eligible coverage interval, underwriting and administration route, servicing sites, purchased-service boundaries, resource allocation, exclusions, and claim work included through discharge or cutoff"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Effective first-party domestic road freight insurance policy interval"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "insurer and non-identifying insured shipper and policy keys"
+    - "effective start and end with time basis"
+    - "endorsements and any early termination"
+    - "cargo types and domestic road eligibility with transit trigger and endpoint"
+    - "qualifying exposure evidence and reporting basis"
+    - "covered perils and exclusions"
+    - "coverage limits and deductibles with their currency"
+    - "carrier liability and included coverage components"
+    - "servicing sites and external providers"
+    - "claim follow-up status and observation cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: verified_cover_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use one unique insurer–insured–policy–effective interval key for the scoped cover in cp_policy_interval. Verify coverage effective dates and actual domestic road exposure against dispatch or declaration records. The count is independent of the number of insured consignments, bills of lading and claims."
+  - id: comparable_cover
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Compare or pool intervals only when the actual duration, cover and risk qualifiers, exposure, delivery route and claim observation windows support equivalence. Keep partial and materially different intervals separate."
+process_map:
+  - id: bind
+    name: "Domestic cargo underwriting and binding"
+    inclusion: "required"
+    inclusion_condition: "Review the shipper's interest, transit exposure, terms and eligibility for the cover that becomes effective"
+    role: "foreground preparation"
+    quantitative_reference: "per reference flow"
+  - id: administer
+    name: "In-force cargo cover administration"
+    inclusion: "required"
+    inclusion_condition: "Maintain the effective cover, record policy changes, reconcile eligible declarations and produce the service output"
+    role: "foreground delivery"
+    quantitative_reference: "per reference flow"
+  - id: claims
+    name: "Claims administration and follow-up"
+    inclusion: "conditional"
+    inclusion_condition: "Actually performed adjustment, settlement administration or attributable follow-up for an eligible occurrence, including after its coverage interval"
+    role: "foreground support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: bind
+    label: "Domestic cargo underwriting and binding"
+    inputs:
+      product:
+        - row_id: bind_power
+          role: "Electricity for underwriting work"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure the actual electricity used to support risk review, documentation and binding. Directly measured workstation use or metered office loads with a supported attributable share may establish the amount."
+          amount:
+            expression: "Attributable measured electricity per reference flow, linked to cp_bind_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bind_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: administer
+    label: "In-force cargo cover administration"
+    inputs:
+      product:
+        - row_id: admin_power
+          role: "Electricity for cover administration"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual power supporting in-force records, endorsements and coverage servicing. Reconcile this share with underwriting, claim and unrelated uses of the same supply."
+          amount:
+            expression: "Attributable measured electricity per reference flow, linked to cp_admin_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_admin_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: policy_paper
+          role: "Office copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include office copy paper actually used for policy records when physical records are produced. Count purchase and use once, with stock changes reconciled when applicable."
+          amount:
+            expression: "Measured or record-supported attributable paper mass per reference flow, linked to cp_office_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_office_paper
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: freight_cover_interval
+          role: "Delivered first-party domestic road freight cover"
+          name: "Effective first-party domestic road freight insurance policy interval"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count a reconciled effective interval with qualifying insured exposure under the attributable policy component. Record evidence from binding to the actual end of cover and the status of any subsequent attributable work."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_policy_interval
+              source_ids:
+                - unsd-cpc3-freight-2025
+                - us-ohsd-great-west-flandrich-2009
+            ranges: []
+      waste:
+        - row_id: waste_policy_paper
+          role: "Discarded policy copy paper"
+          name: "Waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include attributable discarded copy paper when it leaves the insurer's boundary. Match the actual treatment route, including securely shredded paper where evidenced. Papers still held in archive have yet to cross that boundary."
+          amount:
+            expression: "Attributable measured discard per reference flow, linked to cp_office_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_office_paper
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      elementary:
+        []
+  - id: claims
+    label: "Claims administration and follow-up"
+    inputs:
+      product:
+        - row_id: claims_power
+          role: "Electricity for insurer claim work"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual electricity supporting incident review, communication, payment administration or recovery work. Include measured run-off resources for the originating effective interval."
+          amount:
+            expression: "Attributable measured electricity per reference flow, linked to cp_claims_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_claims_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: cargo_damage_survey
+          role: "Purchased cargo-damage field survey"
+          name: "Cargo damage field survey service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include the delivered inspection and report only when the insurer commissioned the field survey for a covered-transit claim. Record the agreed delivery scope and match its underlying resources to the actual supplier boundary. Check for multiple visits included in one survey and avoid duplicate recording of those visits."
+          amount:
+            expression: "Reconciled number of attributable delivered surveys per reference flow, linked to cp_survey_delivery."
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_survey_delivery
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_then_shared
+    applies_to: "shared service resources"
+    rule: "Assign separately measured tasks, suppliers and records directly. For each remaining homogeneous site or supplier pool, use a verified causal driver for that resource, such as matched workstation operating hours for comparable electrical loads, or compute job time for comparable measured jobs. Include the full population served by the pool in the driver total. Use a different supported driver when loads or duties differ. Record measurement, pool, denominator, all shares and residuals. Report a missing material share when there is no defensible basis."
+    source_ids:
+      - jrc-ilcd-detailed-guidance-2010
+  - rule_id: allocate_claim_origin
+    applies_to: "claim cohort and renewals"
+    rule: "Link claim and any recourse work to the interval providing cover for the actual occurrence. Keep different incident dates, duplicate notices, split payments and reopened files reconciled under the same occurrence and policy linkage. Preserve actual differences in workload. Record distinct workloads and allocation shares when one activity serves multiple covers."
+    source_ids:
+      - us-ohsd-great-west-flandrich-2009
+      - jrc-ilcd-detailed-guidance-2010
+  - rule_id: allocate_no_finance_proxy
+    applies_to: "shared pools and case ledger"
+    rule: "Document deductible, loss, limits, payments, recoveries and carrier liability according to the actual case where needed for boundary verification. Exclude them from physical inventory and from the operational workload allocation basis. Deduplicate electricity, travel and other inputs already included in a contracted service inventory."
+    source_ids:
+      - us-ohsd-great-west-flandrich-2009
+      - jrc-ilcd-detailed-guidance-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_policy_interval
+      process_id: "administer"
+      flow_role: "freight_cover_interval"
+      record_type: "coverage_record"
+      raw_fields: "insurer, shipper and policy keys; coverage component; bind and actual effective/end dates; eligible declarations or dispatch references; cargo type and route; limits, deductible, peril and exclusions; amendments and termination; claim status and cutoff"
+      collection_method: "Reconcile signed policy or binding/issuance records and applicable amendments to the insurer's policy register and eligible manifest, bill of lading or declaration records. Verify actual cover, early cessation and separability of mixed components."
+      unit: "Item(s)"
+      frequency: "each effective term and amendment"
+      temporal_coverage: "inception to actual end, plus linked pre-bind work and claim observation cutoff"
+      site_scope: "insurer and covered shipper"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated policy evidence, policy register, transport or declaration linkage and reconciliation of gaps"
+    - protocol_id: cp_bind_power
+      process_id: "bind"
+      flow_role: "bind_power"
+      record_type: "meter_record"
+      raw_fields: "site, supplier and meter; date and kWh; work activity, measured driver and full pool total"
+      collection_method: "Reconcile direct readings or utility meters and facility logs to underwriting and binding. Resolve shared pools across service phases."
+      unit: "kWh"
+      frequency: "each meter period"
+      temporal_coverage: "attributable underwriting and binding work"
+      site_scope: "actual underwriting sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original reading or bill, work record, share reconciliation"
+    - protocol_id: cp_admin_power
+      process_id: "administer"
+      flow_role: "admin_power"
+      record_type: "meter_record"
+      raw_fields: "site, supplier and meter; date and kWh; work activity, measured driver and full pool total"
+      collection_method: "Reconcile direct readings or utility meters and facility logs to effective cover administration. Resolve shared pools across service phases."
+      unit: "kWh"
+      frequency: "each meter period"
+      temporal_coverage: "attributable in-force administration and closure work"
+      site_scope: "actual administration sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original reading or bill, work record, share reconciliation"
+    - protocol_id: cp_claims_power
+      process_id: "claims"
+      flow_role: "claims_power"
+      record_type: "meter_record"
+      raw_fields: "site, supplier and meter; date and kWh; work activity, original interval key, measured driver and full pool total"
+      collection_method: "Reconcile direct readings or utility meters and facility logs to actual claim tasks and linked intervals. Resolve shared pools across service phases."
+      unit: "kWh"
+      frequency: "each meter period"
+      temporal_coverage: "attributable claim and follow-up work through discharge or cutoff"
+      site_scope: "actual servicing sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original reading or bill, linked task record and share reconciliation"
+    - protocol_id: cp_office_paper
+      process_id: "administer"
+      flow_role: "policy_paper; waste_policy_paper"
+      record_type: "material_and_waste_record"
+      raw_fields: "paper grade, count or measured mass, stock changes, separate discard mass, collection route and dates"
+      collection_method: "Use weighed or verified stock/use records and supplier sheet mass for conversion when needed. Match attributable discard to internal collection, transfer or treatment evidence; distinguish retained records and other waste."
+      unit: "kg"
+      frequency: "actual use period and collection event"
+      temporal_coverage: "attributable policy documentation and observed retention or discard"
+      site_scope: "insurer or records-processing site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "weighed records or stock/use reconciliation, supplier specification and waste receipt"
+    - protocol_id: cp_claim_linkage
+      process_id: "claims"
+      flow_role: "incident and workload attribution"
+      record_type: "claim_activity_record"
+      raw_fields: "pseudonymized policy and occurrence keys; applicable peril/trigger; occurrence and notice dates; disposition; case tasks, sites and hours; commissioned services; recovery/close-out status and cutoff"
+      collection_method: "Match claims and work tickets to the original cover interval and reconcile task, provider and closure records. Keep any settlement and recourse amounts in their own ledger. Identify pending work or absent follow-up records."
+      unit: "native activity unit by task; separate currency for case ledger"
+      frequency: "per event and work interval"
+      temporal_coverage: "eligible occurrence through documented discharge or cutoff"
+      site_scope: "insurer and commissioned providers where used"
+      aggregation_rule: "link each task or provider record to the original effective interval and reconcile overlaps"
+      quality_evidence: "redacted claim and service records, dispositions, cutoff and liability-closure evidence"
+    - protocol_id: cp_survey_delivery
+      process_id: "claims"
+      flow_role: "cargo_damage_survey"
+      record_type: "supplier_delivery_record"
+      raw_fields: "work order, eligible case key, survey identifier and scope, date, delivered report, included visits, available supplier inventory"
+      collection_method: "Match each verified delivery to insurer commissioning and the linked occurrence. Confirm supplier boundary and covered transport and equipment before linking it or using evidenced constituent exchanges."
+      unit: "Item(s)"
+      frequency: "each verified delivery"
+      temporal_coverage: "attributable claim work through discharge or cutoff"
+      site_scope: "actual survey supplier and relevant work locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "commissioning record, delivered report or equivalent confirmation, supplier scope and reconciliation"
+    - protocol_id: cp_other_resources
+      process_id: "administer"
+      flow_role: "additional atomic operational exchanges"
+      record_type: "direct_or_supplier_record"
+      raw_fields: "activity, site, interval, exchange identity, amount and unit, supplier boundary, driver total, treatment or emission compartment where relevant"
+      collection_method: "Screen and quantify material operational resources including actual hosting, equipment, communications, energy other than electricity, other supplies, field travel, waste and releases. Assign contributing phase and source and add each present atomic exchange independently."
+      unit: "native exchange unit"
+      frequency: "contributing site/vendor measurement, delivery or event"
+      temporal_coverage: "attributable service workload through discharge or cutoff"
+      site_scope: "all evidenced contributing sites and suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "underlying readings, delivered work records, usage logs, supplier inventories, travel files or treatment records"
+  calculation_rules:
+    - id: normalize_interval
+      applies_to: "all inventory rows"
+      rule: "Sum the measured or supplied amount attributable to the unique effective interval across service stages, including linked follow-up. Divide attributable totals by one verified interval. For a demonstrably comparable cohort, divide the cohort's reconciled attributable totals by its positive count of distinct effective intervals. An empty or unverified count yields no per-interval result."
+      inputs:
+        - cp_policy_interval
+        - cp_bind_power
+        - cp_admin_power
+        - cp_claims_power
+        - cp_office_paper
+        - cp_claim_linkage
+        - cp_survey_delivery
+        - cp_other_resources
+      output: "each exchange per reference flow"
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+    - id: apportion_shared_resource
+      applies_to: "shared material resources"
+      rule: "Multiply the observed shared resource total by the ratio of the eligible interval's measured driver activity to the corresponding full pool driver total. Check that the denominator is positive and that assigned shares plus documented residuals reconcile to the measured total. Then apply the reference normalization."
+      inputs:
+        - "measured total"
+        - "eligible driver activity"
+        - "full pool driver activity"
+        - "allocation records"
+      output: "attributable exchange quantity in its measured unit"
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+  data_quality_requirements:
+    - id: quality_effective_cover
+      applies_to: "freight_cover_interval"
+      requirement: "Verify the insurer, shipper interest, actual effective interval and documented domestic cargo exposure. Retain privacy-preserving join keys for policy, cargo and claim evidence. Trace endorsements and any early termination."
+      evidence: "cp_policy_interval; policy and qualifying freight records"
+    - id: quality_complete_inventory
+      applies_to: "service resource records"
+      requirement: "Screen every phase and contributing supplier for material exchanges. Verify each matched native flow, property, unit and upstream boundary. Quantify from actual records or defensible bounded evidence for the study; report unresolved identities, quantities or access gaps. No public case quantity is available for the insurer's physical resources."
+      evidence: "original records, matched flow identities, supplier inventories and coverage reconciliation"
+    - id: quality_claim_follow_up
+      applies_to: "insured occurrences"
+      requirement: "Reconcile open, denied and closed claim work to original effective intervals. Include actual review work for an applicable notice even when it yields no payment. For open claims or unresolved recourse, state the observation cutoff and mark unobserved material work as incomplete. A review of the recorded route may establish absence of work; missing records cannot do so."
+      evidence: "cp_claim_linkage; claim registers, task and close-out records and observation coverage"
+validation_rules:
+  - rule_id: validate_cover
+    applies_to: "freight_cover_interval"
+    rule: "Require an actual effective interval of first-party coverage and linked eligible U.S. domestic road exposure. Verify the documented terms, qualifiers, and separability from the carrier's own liability and other products. Count the original interval once across endorsements, declarations and incidents. Verify a new effective term before counting a renewal."
+    source_ids:
+      - unsd-cpc3-freight-2025
+      - us-ohsd-great-west-flandrich-2009
+  - rule_id: validate_tail_and_transfers
+    applies_to: "claim work and contractual records"
+    rule: "Match claim activities to the originating interval and reconcile follow-up at the stated cutoff. Flag unobserved material work. Reject treating payments, premiums, reserves, recoveries, cargo materials or carrier transport as inventory for the underwriting service. Require evidence of scope and commissioning before linking outsourced tasks."
+    source_ids:
+      - us-ohsd-great-west-flandrich-2009
+  - rule_id: validate_inventory
+    applies_to: "all contributing processes"
+    rule: "Require a traceable collection path and unit for every material exchange, reconcile shared pools and upstream duplication, and mark material gaps as incomplete. Require comparability evidence before pooling or applying a result to another policy interval."
+    source_ids:
+      - jrc-ilcd-detailed-guidance-2010
+published_dataset_profile:
+  dataset_role: "Foreground inventory for one effective, attributable first-party domestic road freight insurance policy interval"
+  downstream_use: "secondary_dataset or background_dataset for the verified purchased insurer service within a shipper or comparable organizational boundary"
+  allowed_use: "Use with matching cover, interval, eligible exposure, service route, geography and claim follow-up scope; keep the insurance service distinguishable from the physical freight supply chain"
+  excluded_use: "Estimation of freight transport, commodity manufacture, cargo losses, insurance-linked emissions, monetary obligations, or assurance of policy terms or claim eligibility"
+  required_metadata: "Reference qualifiers, actual coverage dates, documented exposure, operating sites, collection and allocation basis, suppliers and open-claim observation cutoff"
+  required_quality_disclosure: "Unresolved flow identities, missing or allocated resource amounts, supplier boundaries, incomplete follow-up, omissions and comparability limits"
+  update_trigger: "Material change in eligibility, claims handling, outsourcing, service route, inventory source, comparability, or observed tail activity"
+data_sources:
+  - id: "unsd-cpc3-freight-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 explanatory notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=386), PDF p. 386, subclasses 71331–71334; p. 387, group 714"
+    used_for: "Freight damage or loss cover additional to that provided by transport companies, its distinction from vehicle/hull insurance and reinsurance, and narrower PCR coverage."
+  - id: "us-ohsd-great-west-flandrich-2009"
+    type: "dataset"
+    reference: "[Great West Casualty Co. v. Flandrich et al., S.D. Ohio Case 2:07-cv-01002, D.E. 58, 31 March 2009](https://www.govinfo.gov/content/pkg/USCOURTS-ohsd-2_07-cv-01002/pdf/USCOURTS-ohsd-2_07-cv-01002-1.pdf#page=2), PDF pp. 2–6, Sections II.A.1–5, transport agreement, bills of lading, casualty, claim payment and OOIDA policy; pp. 9–10, Sections IV.A and IV.A.1.a, subrogation and insurable interest"
+    used_for: "Documents active shipper cargo cover, actual paid claim and separate carrier liability and recovery. Does not establish the full policy interval, shipment pricing or issuance basis, servicing workload, insurer-commissioned survey, or inventory quantities."
+  - id: "jrc-ilcd-detailed-guidance-2010"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook Detailed Guidance, JRC48157](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157), March 2010, §§7.9.2 and 7.9.3.2 (PDF pp. 276–277)"
+    used_for: "General guidance for direct subdivision and causal allocation of shared measured resources. The resource-specific drivers, equivalence conditions and equations in this PCR require study evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:85eab6bd9540bcb48fa06f43d67e2dfc0421fa632cfacb30d81ec45f698a9896"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6081"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6081
+          line: 56
+          column: 1
+        end:
+          offset: 9254
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified shipper submits domestic road freight exposure and seeks additional first-party cover; include attributable operational work to assess and bind the cover that becomes effective |\n| starting_condition_role | The declaration and applicable transport records establish the insurable interest and transit exposure assessed by the insurer |\n| product_classification_scope | First-party historic or current shipper cover for eligible U.S. domestic road freight loss or physical damage, a narrower part of CPC 3.0 subclass 71333 |\n| recursive_input_rule | The covered freight exposure and carrier records establish the risk and service boundary. For an attributable contracted operating input, link its verified supplier inventory once or model the same delivery from verified constituent records. |\n| upstream_dataset_requirement | Match the actual electricity supply, office and IT assets, purchased services, travel, supplies and residual treatment to the observed site, delivery route and inventory boundary where material |\n| disclosure | Identify the eligible coverage interval, underwriting and administration route, servicing sites, purchased-service boundaries, resource allocation, exclusions, and claim work included through discharge or cutoff |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_shipper_cover` | scope and service delivery | Include the insurer's attributable cargo exposure and eligibility review, terms and endorsements, binding documentation, in-force servicing and claims administration when it occurs. Verify the shipper's own interest and distinguish it from carrier responsibility, carrier liability insurance, and vehicle or hull cover. Keep unrelated regimes and coverage components separate. | `unsd-cpc3-freight-2025`, `us-ohsd-great-west-flandrich-2009` |\n| `boundary_claim_and_incident` | claims and related records | Include actual review, investigation, administration of settlement and attributable post-payment recovery work for the original interval. Screen commissioned cargo surveys and other purchased adjustment work. Keep the physical cargo, its manufacture or replacement, the actual carriage with refrigeration, towing, salvage and disposal outside this insurer's service inventory when supplied separately to the carrier or insured. Claim-funded activity is insufficient to establish supplier scope. Retain premiums, deductibles, reserves, payments and subrogation recoveries in the contractual ledger. Exclude standalone brokerage and reinsurance. | `us-ohsd-great-west-flandrich-2009`, `unsd-cpc3-freight-2025` |\n| `boundary_supplier` | linked upstream and internal resources | Screen actual offices, IT equipment, data hosting, communication, paper, energy, travel and waste, including material upstream manufacture and end-of-life shares when used to deliver the service. Verify the boundary of every linked provider or asset dataset. Reconcile use, maintenance and treatment once across processes and supplier handoffs. | `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 218
+              line: 8
+              column: 1
+            end:
+              offset: 272
+              line: 8
+              column: 55
+          text: "# First-party domestic road freight insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6081
+              line: 56
+              column: 1
+            end:
+              offset: 6102
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16061"
+      family: "allocation"
+      span:
+        start:
+          offset: 16061
+          line: 216
+          column: 1
+        end:
+          offset: 17801
+          line: 224
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_then_shared` | shared service resources | Assign separately measured tasks, suppliers and records directly. For each remaining homogeneous site or supplier pool, use a verified causal driver for that resource, such as matched workstation operating hours for comparable electrical loads, or compute job time for comparable measured jobs. Include the full population served by the pool in the driver total. Use a different supported driver when loads or duties differ. Record measurement, pool, denominator, all shares and residuals. Report a missing material share when there is no defensible basis. | `jrc-ilcd-detailed-guidance-2010` |\n| `allocate_claim_origin` | claim cohort and renewals | Link claim and any recourse work to the interval providing cover for the actual occurrence. Keep different incident dates, duplicate notices, split payments and reopened files reconciled under the same occurrence and policy linkage. Preserve actual differences in workload. Record distinct workloads and allocation shares when one activity serves multiple covers. | `us-ohsd-great-west-flandrich-2009`, `jrc-ilcd-detailed-guidance-2010` |\n| `allocate_no_finance_proxy` | shared pools and case ledger | Document deductible, loss, limits, payments, recoveries and carrier liability according to the actual case where needed for boundary verification. Exclude them from physical inventory and from the operational workload allocation basis. Deduplicate electricity, travel and other inputs already included in a contracted service inventory. | `us-ohsd-great-west-flandrich-2009`, `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 218
+              line: 8
+              column: 1
+            end:
+              offset: 272
+              line: 8
+              column: 55
+          text: "# First-party domestic road freight insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16061
+              line: 216
+              column: 1
+            end:
+              offset: 16101
+              line: 216
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26481"
+      family: "validation"
+      span:
+        start:
+          offset: 26481
+          line: 254
+          column: 1
+        end:
+          offset: 27849
+          line: 262
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_cover` | freight_cover_interval | Require an actual effective interval of first-party coverage and linked eligible U.S. domestic road exposure. Verify the documented terms, qualifiers, and separability from the carrier's own liability and other products. Count the original interval once across endorsements, declarations and incidents. Verify a new effective term before counting a renewal. | `unsd-cpc3-freight-2025`, `us-ohsd-great-west-flandrich-2009` |\n| `validate_tail_and_transfers` | claim work and contractual records | Match claim activities to the originating interval and reconcile follow-up at the stated cutoff. Flag unobserved material work. Reject treating payments, premiums, reserves, recoveries, cargo materials or carrier transport as inventory for the underwriting service. Require evidence of scope and commissioning before linking outsourced tasks. | `us-ohsd-great-west-flandrich-2009` |\n| `validate_inventory` | all contributing processes | Require a traceable collection path and unit for every material exchange, reconcile shared pools and upstream duplication, and mark material gaps as incomplete. Require comparability evidence before pooling or applying a result to another policy interval. | `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 218
+              line: 8
+              column: 1
+            end:
+              offset: 272
+              line: 8
+              column: 55
+          text: "# First-party domestic road freight insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26481
+              line: 254
+              column: 1
+            end:
+              offset: 26503
+              line: 254
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_shipper_cover"
+      identity_kind: "explicit"
+      unit_id: "normative_6081"
+      source_span:
+        start:
+          offset: 7531
+          line: 71
+          column: 1
+        end:
+          offset: 8031
+          line: 71
+          column: 501
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_claim_and_incident"
+      identity_kind: "explicit"
+      unit_id: "normative_6081"
+      source_span:
+        start:
+          offset: 8032
+          line: 72
+          column: 1
+        end:
+          offset: 8804
+          line: 72
+          column: 773
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_6081"
+      source_span:
+        start:
+          offset: 8805
+          line: 73
+          column: 1
+        end:
+          offset: 9252
+          line: 73
+          column: 448
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_then_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_16061"
+      source_span:
+        start:
+          offset: 16174
+          line: 220
+          column: 1
+        end:
+          offset: 16829
+          line: 220
+          column: 656
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_claim_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_16061"
+      source_span:
+        start:
+          offset: 16830
+          line: 221
+          column: 1
+        end:
+          offset: 17324
+          line: 221
+          column: 495
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_no_finance_proxy"
+      identity_kind: "explicit"
+      unit_id: "normative_16061"
+      source_span:
+        start:
+          offset: 17325
+          line: 222
+          column: 1
+        end:
+          offset: 17799
+          line: 222
+          column: 475
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_cover"
+      identity_kind: "explicit"
+      unit_id: "normative_26481"
+      source_span:
+        start:
+          offset: 26576
+          line: 258
+          column: 1
+        end:
+          offset: 27045
+          line: 258
+          column: 470
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_tail_and_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_26481"
+      source_span:
+        start:
+          offset: 27046
+          line: 259
+          column: 1
+        end:
+          offset: 27499
+          line: 259
+          column: 454
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_26481"
+      source_span:
+        start:
+          offset: 27500
+          line: 260
+          column: 1
+        end:
+          offset: 27847
+          line: 260
+          column: 348
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6081"
+      source_span:
+        start:
+          offset: 6081
+          line: 56
+          column: 1
+        end:
+          offset: 6102
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6081"
+      source_span:
+        start:
+          offset: 6130
+          line: 60
+          column: 1
+        end:
+          offset: 7458
+          line: 67
+          column: 229
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16061"
+      source_span:
+        start:
+          offset: 16061
+          line: 216
+          column: 1
+        end:
+          offset: 16101
+          line: 216
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26481"
+      source_span:
+        start:
+          offset: 26481
+          line: 254
+          column: 1
+        end:
+          offset: 26503
+          line: 254
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:85eab6bd9540bcb48fa06f43d67e2dfc0421fa632cfacb30d81ec45f698a9896"
+  generated_content_sha256: "sha256:1904c5fc9323945171b9f11c9930d0b94eb51a64a1ef2a99338e0e1e2ee7fad4"

@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-service-for-accommodation
 title:
-  en-US: "Intermediation service for accommodation"
-  zh-CN: null
-status: scaffold
+  en-US: "Online booking intermediation for one short whole-accommodation reservation"
+  zh-CN: "单笔短期整套住宿在线预订中介服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,48 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85620"
     title: "Intermediation service for accommodation"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "Fee-based digital intermediation for one US-based traveller's verified check-in for a 1–27-night reservation of one whole accommodation in the US supplied by an independent host, with a reconciled fee and host payout and booking support closed at the study cutoff."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: completed_booking
+      reason: "The native count property and unit group establish the unit but no verified Tiangong product-flow UUID establishes the exact booking service."
+    - row_id: platform_electricity
+      reason: "The supplying grid, market, voltage and exact electricity exchange must match the platform's contributing sites."
+    - row_id: booking_compute
+      reason: "The processor service and metering basis need a supplier-matched Tiangong flow identity."
+    - row_id: booking_storage
+      reason: "The storage service and time-integrated capacity basis need a supplier-matched Tiangong flow identity."
+    - row_id: payment_processing
+      reason: "The payment service identity must match the processor's unit, event classes and boundary."
+    - row_id: purchased_support
+      reason: "The outsourced contact-centre service identity must match the actual supplier and work-time scope."
+  unresolved_evidence:
+    - "Public records establish the brokerage and completed-check-in mechanism. They do not release a matching eligible reservation, verified traveller and check-in records, payout and fee reconciliation, and bounded support closure."
+    - "Collect cohort and supplier records, attributable physical activity and actual variability before estimating amounts or ranges. Unresolved material exchanges and supplier coverage require review."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T14:01:00Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-010.md#cpc-85620
+    code: "85620"
+    mapping_type: narrower
+    scope: 美国独立房东向以美国为常住地的旅客提供的一处完整住宿单元，由平台有偿安排 1 至 27 晚的预订。按一次已实际入住、费用与房东实收相连并依研究观察截止关闭的预订撮合服务计量。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-010.json

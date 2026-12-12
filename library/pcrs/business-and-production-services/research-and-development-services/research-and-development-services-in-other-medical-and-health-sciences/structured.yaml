@@ -1,10 +1,749 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81149"
-  title: "Research and development services in other medical and health sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-other-medical-and-health-sciences"
+  classification_refs: "CPC 3.0 81149, narrower"
+  covered_products: "Original occupational therapy fidelity research assessment from authorised existing records, delivered and accepted as a discrete versioned package"
+  excluded_products: "Broad allied health or rehabilitation systems research, clinical trial and outcome assessments, treatment and routine care, original data collection, general programme operations and subsequent training or implementation"
+  representative_product: "One accepted research package documenting the assessment of whether observed occupational therapy delivery followed the planned approach, with evidence coverage and methodological limitations"
+  production_route: "Confirm question and record access → design the fidelity assessment → prepare eligible existing material → assess aggregate delivery and verify the analysis → issue versioned results and document acceptance"
+  market_state: "One completed, traceable assessment package received and accepted by the designated research recipient"
+functional_unit:
+  what: "Deliver a versioned research assessment of occupational therapy delivery fidelity from authorised existing records"
+  how_much: "One completed and accepted assessment package per agreed research scope and identified record corpus"
+  how_well: "Link the received and accepted version to the agreed question, authorised corpus, applied assessment method, recorded quality review and findings with limitations"
+  how_long_or_cycle: "From initiation of the separately scoped assessment to receipt and documented acceptance. Include attributable rework through the declared initial acceptance cutoff. Record the source study's dates separately from the assessment window."
+  reference_flow_link: "accepted_ot_fidelity_assessment"
+system_boundary:
+  rules:
+    - rule_id: boundary_existing_records
+      applies_to: "ot_fidelity_research"
+      rule: "Include the assessment-specific design, authorised access review, selection and documented preparation of existing records. Include controlled copying, de-identification, transcription or formatting only where the work is actually performed for the assessment. Leave original recording creation, patient visits, intervention delivery, recruitment and new data collection outside the selected service."
+      source_ids:
+        - walton-ot-fidelity-2019
+        - valid-trial-register
+        - ghgp-product-standard
+    - rule_id: boundary_analysis
+      applies_to: "ot_fidelity_research"
+      rule: "Include the covered assessment design, piloting, coding or comparable analysis, consistency checks and treatment of missing or excluded material under the declared research plan. Record the actual work and attributable review and rework, including supported specialist input. Exclude clinical efficacy estimates, other programme research and participant care or training."
+      source_ids:
+        - walton-ot-fidelity-2019
+        - valid-programme-contributions
+    - rule_id: boundary_delivery
+      applies_to: "ot_fidelity_research"
+      rule: "Include drafting, quality review, agreed corrections, delivery of the versioned research results and recipient-side checks attributable to initial acceptance. Record internal review, publisher decisions and designated recipient acceptance separately. Exclude general dissemination, ongoing archive retention, subsequent research and changes to practice after acceptance."
+      source_ids:
+        - walton-ot-fidelity-2019
+        - valid-programme-dissemination
+        - valid-programme-history
+        - ghgp-product-standard
+    - rule_id: boundary_resources
+      applies_to: "ot_fidelity_research"
+      rule: "Screen actual workspace electricity, end-user and server equipment, hosted computing and storage, data transport, external transcription, materials, travel, wastes and direct releases. Include attributable and evidenced activities across partners and suppliers once. Add separate atomic exchanges for additional relevant flows. Treatment equipment and programme funding are outside the assessment's physical inventory."
+      source_ids:
+        - walton-ot-fidelity-2019
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Separately agreed occupational therapy fidelity question with an identifiable existing study corpus and authority to use it for the assessment"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Original research on whether an occupational therapy intervention was delivered as planned, using pre-existing authorised research material through accepted assessment delivery"
+  recursive_input_rule: "Treat existing research records and underlying protocol documentation as starting evidence. Include documented incremental access, transcription or preparation for this assessment, and avoid carrying the entire upstream study or therapy service into the assessment inventory. Count one assessment across all partners."
+  upstream_dataset_requirement: "Match actual supply, device manufacture, workspace, transcription, network and other material inventories by physical scope, region, interval, technology and reference unit. Deduplicate supplier and in-house coverage."
+  disclosure: "State the activity window, versioned corpus scope, authority and restrictions, preparation and review workload, contributor and recipient roles, date and scope of acceptance, and exclusions and uncertainty. Report only information compatible with the agreed confidentiality conditions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted occupational therapy delivery fidelity research assessment"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "pseudonymous assessment key and agreed occupational therapy question"
+    - "corpus scope and version or snapshot"
+    - "reuse authority and limitations"
+    - "research supplier and supporting roles"
+    - "designated recipient and acceptance authority"
+    - "submitted version and quality review"
+    - "receipt and acceptance dates"
+    - "assessment activity window and cutoff"
+    - "operating locations and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_assessment
+    applies_to: "accepted_ot_fidelity_assessment"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one accepted assessment package per unique agreed scope and corpus key using cp_acceptance. Versions, revisions, files, records coded, investigators and publications arising from the same package do not add counts. An unaccepted package gives zero outputs."
+process_map:
+  - id: ot_fidelity_research
+    name: "Conduct and deliver an occupational therapy fidelity research assessment"
+    inclusion: "required"
+    inclusion_condition: "Existing authorised corpus, original occupational therapy assessment, delivered version and documented recipient acceptance"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: ot_fidelity_research
+    label: "Conduct and deliver an occupational therapy fidelity research assessment"
+    inputs:
+      product:
+        - row_id: assessment_electricity
+          role: "Worksite and assessment electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for attributable grid electricity for assessment work and self-operated digital systems. Reconcile direct, office and supplier meters and separate supplies by geography and technology."
+          amount:
+            expression: "Attributable electricity from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: assessment_laptop
+          role: "Laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use for laptops actually serving assessment work when manufacture is outside linked supplier inventories. Use a manufacture-only boundary and count electricity in its actual supply once."
+          amount:
+            expression: "Attributable laptop manufacturing share from cp_laptop."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: assessment_hosting
+          role: "Hosted research workspace"
+          name: "Hosted research workspace service"
+          flow_type: "product"
+          property_unit: "Workspace service time / workspace-month"
+          description: "Use where the covered work uses a hosted research workspace and a provider inventory measures the service per workspace-month. Verify physical components and system coverage. Model uncovered storage, compute, communication or backup components separately with proven units when material."
+          amount:
+            expression: "Attributable hosted workspace service time from cp_hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: assessment_transcription
+          role: "Transcription of existing audio records"
+          name: "Audio transcription service"
+          flow_type: "product"
+          property_unit: "Source audio duration / audio-hour"
+          description: "Use when a separate supplier transcribes existing authorised audio for this assessment and the supplier inventory covers one source audio hour. Match its stated reference basis or model the actual separate provider activities and resources in compatible units. Exclude inherited transcripts with no attributable new transcription and record their preparation provenance."
+          amount:
+            expression: "Attributable auditable source audio duration transcribed from cp_transcription."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transcription
+              source_ids:
+                - walton-ot-fidelity-2019
+                - ghgp-product-standard
+            ranges: []
+        - row_id: assessment_network
+          role: "Research data transport"
+          name: "Network data transport service"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Use for attributable network traffic when a matched supplier inventory uses a documented transfer-volume basis and the transport is outside covered hosting or other service inventories. Define the link boundary and avoid duplicate traffic counts."
+          amount:
+            expression: "Attributable transferred volume from cp_network."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_network
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_ot_fidelity_assessment
+          role: "Accepted occupational therapy fidelity assessment"
+          name: "Accepted occupational therapy delivery fidelity research assessment"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use the received version with documented acceptance and matching study scope, authorised corpus and method provenance. Acceptance refers to the supplied research work regardless of the assessment result."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - walton-ot-fidelity-2019
+                - valid-programme-dissemination
+                - valid-programme-history
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_research_work
+    applies_to: "ot_fidelity_research"
+    rule: "Assign actual work by scope, activity, participant organisation and version before allocation. Separate original occupational therapy delivery, sourcing records for other purposes, research on clinical outcomes and later dissemination. Report a verified, separable share of shared project support or hold an inseparable material bundle under review. Count one package even when it yields several reports or articles."
+    source_ids:
+      - ghgp-product-standard
+      - valid-programme-contributions
+      - valid-programme-dissemination
+  - rule_id: allocate_shared_resources
+    applies_to: "ot_fidelity_research"
+    rule: "Use a justified resource driver within the same site, system and interval. Examples include measured covered device time, occupied workstation use and matched hosted component workload. Use source audio duration for a matched transcription service input and reconcile transcription rework against the supplier inventory before adding uncovered, attributable work. Verify scope and totals and reject grant values, publication counts, clinical measures and arbitrary time shares as allocation proxies."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+      - walton-ot-fidelity-2019
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "ot_fidelity_research"
+      flow_role: "accepted_ot_fidelity_assessment"
+      record_type: "Restricted assignment, authorisation, corpus metadata, review, issue and acceptance records"
+      raw_fields: "assessment key and question, corpus version and authorised coverage, analyst and recipient roles, acceptance authority, planned and actual assessment activity, method and result versions, delivery identifier, review, receipt and acceptance dates and status"
+      collection_method: "Match agreed scope and corpus to the version sent. Verify documented receipt and acceptance of that version by the designated research recipient. Track corrections against the same package key. Store only protected record locators and permitted aggregate totals."
+      unit: "Item(s)"
+      frequency: "per defined assessment and receipt, acceptance or revision"
+      temporal_coverage: "scope initiation through initial accepted delivery"
+      site_scope: "assessment team, sponsor where applicable and designated recipient"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "matched permissions, version and scope, research review and dated recipient evidence"
+    - protocol_id: cp_electricity
+      process_id: "ot_fidelity_research"
+      flow_role: "assessment_electricity"
+      record_type: "Meter, activity and coverage records"
+      raw_fields: "delivered supply, location, interval, actual kWh or measured operating power and time, activity and shared totals, nested meter and supplier scope"
+      collection_method: "Match electricity to covered work and site. Calculate energy from measured operating-state power and recorded duration when equipment metering is unavailable. Reconcile nested meters and use valid drivers for shared supply."
+      unit: "kWh"
+      frequency: "per activity and metering interval"
+      temporal_coverage: "covered work through acceptance"
+      site_scope: "work sites and self-operated assessment systems"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "primary meter or power and time evidence and supply coverage match"
+    - protocol_id: cp_laptop
+      process_id: "ot_fidelity_research"
+      flow_role: "assessment_laptop"
+      record_type: "Asset register, use records and manufacturing inventory"
+      raw_fields: "device class, use site, attributed and total use, documented lifetime-use basis and manufacture coverage"
+      collection_method: "Link actual task use to the device and assign manufacture via its substantiated lifetime-use share. Separate other endpoint types."
+      unit: "Item(s)"
+      frequency: "per device and use interval"
+      temporal_coverage: "covered endpoint use through acceptance"
+      site_scope: "actual participating work sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "asset, use, lifetime basis and upstream manufacturing records"
+    - protocol_id: cp_hosting
+      process_id: "ot_fidelity_research"
+      flow_role: "assessment_hosting"
+      record_type: "Provider workspace inventory and covered workload metadata"
+      raw_fields: "provider workspace, region, interval and reference unit, attributable and total activity, electricity, equipment, storage, backup and network coverage"
+      collection_method: "Match actual covered research workspace use to the supplier component and period. Divide shared usage using a verified activity driver and check for overlap across vendor inventories."
+      unit: "workspace-month"
+      frequency: "per provider interval"
+      temporal_coverage: "covered use through acceptance"
+      site_scope: "provider region and covered workspace"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier unit, coverage, aggregate activity and reconciliation"
+    - protocol_id: cp_transcription
+      process_id: "ot_fidelity_research"
+      flow_role: "assessment_transcription"
+      record_type: "Supplier delivery and permitted duration metadata"
+      raw_fields: "scope of the existing audio segment, unique work reference, actual accepted duration, rework handling, provider interval, supplier unit and inventory coverage"
+      collection_method: "Confirm the completed transcription was attributable to existing authorised records and aggregate source duration in hours. Check vendor coverage for staff equipment, electricity and data processing. Keep audio, transcripts and identifiers out of the inventory package."
+      unit: "audio-hour"
+      frequency: "per accepted batch and any covered revision"
+      temporal_coverage: "covered preparation through initial accepted delivery"
+      site_scope: "contracted processing site or region"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "redacted service record, aggregate accepted duration and matched supplier coverage"
+    - protocol_id: cp_network
+      process_id: "ot_fidelity_research"
+      flow_role: "assessment_network"
+      record_type: "Traffic measurements and supplier service records"
+      raw_fields: "measured network link and endpoint, region and period, total and covered transfer volume, unit convention, other service coverage"
+      collection_method: "Aggregate actual covered traffic across nonoverlapping links using the matching supplier unit convention. Reconcile repeated views of the same traffic and omit protected content."
+      unit: "GB"
+      frequency: "per measured link and provider interval"
+      temporal_coverage: "covered use through acceptance"
+      site_scope: "covered links and provider regions"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "measured link activity and matching provider boundary"
+  calculation_rules:
+    - id: verify_accepted_assessment
+      applies_to: "accepted_ot_fidelity_assessment"
+      rule: "Count one distinct agreed assessment key when the authorised analysis, review, delivered version, receipt and acceptance reconcile. Corrections and revised issues for the same agreed package remain under the same key. Evidence of journal publication alone is insufficient to verify contractual or designated recipient acceptance."
+      inputs:
+        - cp_acceptance
+      output: "accepted assessment count in Item(s)"
+      source_ids:
+        - walton-ot-fidelity-2019
+        - valid-programme-dissemination
+        - valid-programme-history
+    - id: attribute_resources
+      applies_to: "assessment_electricity, assessment_laptop, assessment_hosting, assessment_transcription, assessment_network"
+      rule: "Sum direct activity and the nonoverlapping share of each shared resource. Multiply each shared quantity by the covered driver divided by the positive and matched driver total. For equipment use its documented lifetime-use fraction. Keep supplier inputs in matched units with any bundled coverage recorded."
+      inputs:
+        - cp_electricity
+        - cp_laptop
+        - cp_hosting
+        - cp_transcription
+        - "cp_network and driver evidence"
+      output: "attributable quantity by exchange"
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+    - id: normalize_assessments
+      applies_to: "all inventory rows"
+      rule: "For one assessment use each attributable quantity. A combined dataset for a documented comparable group sums like attributable exchanges and divides by the positive count of eligible unique accepted assessments. Include supported shared and reworked activity once. Disclose the range of workload and completeness covered."
+      inputs:
+        - cp_acceptance
+        - "attributable quantities and compared workload scope"
+      output: "amount per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_research_scope
+      applies_to: "accepted_ot_fidelity_assessment"
+      requirement: "Verify occupational therapy scope, approval to use the existing corpus, actual coverage, limitations and version-specific receipt and acceptance. Verify work performed and review actions without publishing record content, personal identifiers or clinical values."
+      evidence: "cp_acceptance and access-controlled scope, corpus, review and receipt locators"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Verify actual resource use and supplier coverage for all material included parties. Match operating region, period and numerator unit, reconcile overlap and preserve the difference between documented absence, justified exclusions and unknown quantities."
+      evidence: "activity records, supplier inventories, allocation evidence and completeness screening"
+    - id: quality_comparability
+      applies_to: "ot_fidelity_research"
+      requirement: "Compare assessments only at equivalent authorised input coverage, record preparation, original analysis, verification workload and acceptance boundaries. Disclose the factors causing important variation."
+      evidence: "version, scope, aggregate workload and covered providers"
+validation_rules:
+  - rule_id: validate_research_scope
+    applies_to: "ot_fidelity_research"
+    rule: "Require a discrete original research assessment of occupational therapy delivery against a declared plan using an authorised existing corpus. Reject undifferentiated allied health, ordinary care, clinical intervention and whole-trial datasets under this methodology."
+    source_ids:
+      - unsd-cpc3-occupational-therapy
+      - walton-ot-fidelity-2019
+      - valid-trial-register
+  - rule_id: validate_accepted_output
+    applies_to: "accepted_ot_fidelity_assessment"
+    rule: "Require exactly 1 Item(s) and matching original scope, review, received version and documented acceptance by its designated recipient. Reject drafts, duplicates and packages with missing receipt or acceptance. Verify actual accepted work without using the direction of its findings as a completion condition."
+    source_ids:
+      - walton-ot-fidelity-2019
+      - valid-programme-dissemination
+      - valid-programme-history
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Verify attributed physical resources and scope-specific supplier coverage without duplicate processes or original clinical delivery. Require a positive accepted count, matching numerator units and a disclosure of exclusions and material evidence gaps."
+    source_ids:
+      - itu-ict-lca-2024
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Original occupational therapy delivery fidelity assessment service inventory"
+  downstream_use: "background_dataset"
+  allowed_use: "Model a comparable commissioned or otherwise assigned occupational therapy fidelity assessment using authorised existing research records and delivering an accepted version"
+  excluded_use: "Routine care, clinical trial or efficacy, treatment advice, patient-level or record-level disclosure, health-system research, training, and subsequent implementation"
+  required_metadata: "Assessment scope, role and corpus version metadata, permission, work coverage, quality review, receipt and acceptance evidence, inventory geography, supplier scope and allocation"
+  required_quality_disclosure: "Unverified source availability, activity or supplier coverage, treatment of exceptions, limits of comparison and amounts or uncertainties with material effect"
+  update_trigger: "Change to corpus and access scope, assessment and review design, delivery or acceptance, participating sites, or materially changed workload or supplier coverage"
+data_sources:
+  - id: "unsd-cpc3-occupational-therapy"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, p. 407, subclasses 81143 and 81149. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=407"
+    used_for: "Occupational therapy as a field of research and development and distinction from the broader health sciences subclass."
+  - id: "walton-ot-fidelity-2019"
+    type: "literature"
+    reference: "Walton et al., BMC Geriatrics 19, 364 (2019), pp. 1, 3–4 and 11–12 and publication history, DOI 10.1186/s12877-019-1385-7. https://link.springer.com/article/10.1186/s12877-019-1385-7"
+    used_for: "Actual observational fidelity assessment, recorded preparation and professional transcription, applied design and checks, author and sponsor/funder roles, confidential data access and dated journal acceptance and release."
+  - id: "valid-programme-contributions"
+    type: "literature"
+    reference: "Wenborn et al., NIHR Programme Grants for Applied Research 11.05 (2023), Acknowledgements, Contributions of authors and Publications, DOI 10.3310/RGTJ7429. https://www.ncbi.nlm.nih.gov/books/NBK593160/?report=printable"
+    used_for: "Programme host and sponsor, identifiable assessment delivery roles and listing of the independently published Walton study."
+  - id: "valid-programme-dissemination"
+    type: "literature"
+    reference: "Wenborn et al., NIHR Programme Grants for Applied Research 11.05 (2023), chapter 9, Dissemination and impact activities, DOI 10.3310/RGTJ7429. https://www.ncbi.nlm.nih.gov/books/NBK593150/"
+    used_for: "Programme-wide submission and tracking of research outputs for the NIHR programme manager. Does not give individual acceptance records."
+  - id: "valid-programme-history"
+    type: "literature"
+    reference: "Wenborn et al., NIHR Programme Grants for Applied Research 11.05 (2023), article history and colophon, DOI 10.3310/RGTJ7429. https://www.ncbi.nlm.nih.gov/books/NBK593159/ and NIHR report front matter at https://njl-admin.nihr.ac.uk/document/download/2042531#page=9"
+    used_for: "Agreed commissioned programme, research accountability, final programme report review beginning in February 2019 and separate acceptance for publication in April 2022."
+  - id: "valid-trial-register"
+    type: "official_guidance"
+    reference: "ISRCTN10748953, VALID work packages 3 and 4, sponsor, funder and ethics approval fields. https://www.isrctn.com/ISRCTN10748953"
+    used_for: "Original study registration and governance context. It supplies no authority for access to records of a later assessment."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional unit, boundaries, primary evidence and allocation by subdivision and documented physical relationships. No case-specific amount or factor."
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), Part I, section 7 and Annex E. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Equipment, operational electricity, hosted services and networks. No case-specific amount or factor."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:31e47eed5c6fc3af7041004faf24c58d876fa01d1a7f9df6de1989793f60c1b3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6760"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6760
+          line: 57
+          column: 1
+        end:
+          offset: 10335
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Separately agreed occupational therapy fidelity question with an identifiable existing study corpus and authority to use it for the assessment |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Original research on whether an occupational therapy intervention was delivered as planned, using pre-existing authorised research material through accepted assessment delivery |\n| recursive_input_rule | Treat existing research records and underlying protocol documentation as starting evidence. Include documented incremental access, transcription or preparation for this assessment, and avoid carrying the entire upstream study or therapy service into the assessment inventory. Count one assessment across all partners. |\n| upstream_dataset_requirement | Match actual supply, device manufacture, workspace, transcription, network and other material inventories by physical scope, region, interval, technology and reference unit. Deduplicate supplier and in-house coverage. |\n| disclosure | State the activity window, versioned corpus scope, authority and restrictions, preparation and review workload, contributor and recipient roles, date and scope of acceptance, and exclusions and uncertainty. Report only information compatible with the agreed confidentiality conditions. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_existing_records` | ot_fidelity_research | Include the assessment-specific design, authorised access review, selection and documented preparation of existing records. Include controlled copying, de-identification, transcription or formatting only where the work is actually performed for the assessment. Leave original recording creation, patient visits, intervention delivery, recruitment and new data collection outside the selected service. | `walton-ot-fidelity-2019` `valid-trial-register` `ghgp-product-standard` |\n| `boundary_analysis` | ot_fidelity_research | Include the covered assessment design, piloting, coding or comparable analysis, consistency checks and treatment of missing or excluded material under the declared research plan. Record the actual work and attributable review and rework, including supported specialist input. Exclude clinical efficacy estimates, other programme research and participant care or training. | `walton-ot-fidelity-2019` `valid-programme-contributions` |\n| `boundary_delivery` | ot_fidelity_research | Include drafting, quality review, agreed corrections, delivery of the versioned research results and recipient-side checks attributable to initial acceptance. Record internal review, publisher decisions and designated recipient acceptance separately. Exclude general dissemination, ongoing archive retention, subsequent research and changes to practice after acceptance. | `walton-ot-fidelity-2019` `valid-programme-dissemination` `valid-programme-history` `ghgp-product-standard` |\n| `boundary_resources` | ot_fidelity_research | Screen actual workspace electricity, end-user and server equipment, hosted computing and storage, data transport, external transcription, materials, travel, wastes and direct releases. Include attributable and evidenced activities across partners and suppliers once. Add separate atomic exchanges for additional relevant flows. Treatment equipment and programme funding are outside the assessment's physical inventory. | `walton-ot-fidelity-2019` `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 92
+          text: "# Research assessment of occupational therapy delivery fidelity from existing study records"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6760
+              line: 57
+              column: 1
+            end:
+              offset: 6781
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16286"
+      family: "allocation"
+      span:
+        start:
+          offset: 16286
+          line: 195
+          column: 1
+        end:
+          offset: 17589
+          line: 202
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_research_work` | ot_fidelity_research | Assign actual work by scope, activity, participant organisation and version before allocation. Separate original occupational therapy delivery, sourcing records for other purposes, research on clinical outcomes and later dissemination. Report a verified, separable share of shared project support or hold an inseparable material bundle under review. Count one package even when it yields several reports or articles. | `ghgp-product-standard` `valid-programme-contributions` `valid-programme-dissemination` |\n| `allocate_shared_resources` | ot_fidelity_research | Use a justified resource driver within the same site, system and interval. Examples include measured covered device time, occupied workstation use and matched hosted component workload. Use source audio duration for a matched transcription service input and reconcile transcription rework against the supplier inventory before adding uncovered, attributable work. Verify scope and totals and reject grant values, publication counts, clinical measures and arbitrary time shares as allocation proxies. | `ghgp-product-standard` `itu-ict-lca-2024` `walton-ot-fidelity-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 92
+          text: "# Research assessment of occupational therapy delivery fidelity from existing study records"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16286
+              line: 195
+              column: 1
+            end:
+              offset: 16326
+              line: 195
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25361"
+      family: "validation"
+      span:
+        start:
+          offset: 25361
+          line: 231
+          column: 1
+        end:
+          offset: 26670
+          line: 239
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_research_scope` | ot_fidelity_research | Require a discrete original research assessment of occupational therapy delivery against a declared plan using an authorised existing corpus. Reject undifferentiated allied health, ordinary care, clinical intervention and whole-trial datasets under this methodology. | `unsd-cpc3-occupational-therapy` `walton-ot-fidelity-2019` `valid-trial-register` |\n| `validate_accepted_output` | accepted_ot_fidelity_assessment | Require exactly 1 Item(s) and matching original scope, review, received version and documented acceptance by its designated recipient. Reject drafts, duplicates and packages with missing receipt or acceptance. Verify actual accepted work without using the direction of its findings as a completion condition. | `walton-ot-fidelity-2019` `valid-programme-dissemination` `valid-programme-history` |\n| `validate_inventory` | all inventory rows | Verify attributed physical resources and scope-specific supplier coverage without duplicate processes or original clinical delivery. Require a positive accepted count, matching numerator units and a disclosure of exclusions and material evidence gaps. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 92
+          text: "# Research assessment of occupational therapy delivery fidelity from existing study records"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25361
+              line: 231
+              column: 1
+            end:
+              offset: 25383
+              line: 231
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_existing_records"
+      identity_kind: "explicit"
+      unit_id: "normative_6760"
+      source_span:
+        start:
+          offset: 8250
+          line: 72
+          column: 1
+        end:
+          offset: 8782
+          line: 72
+          column: 533
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_analysis"
+      identity_kind: "explicit"
+      unit_id: "normative_6760"
+      source_span:
+        start:
+          offset: 8783
+          line: 73
+          column: 1
+        end:
+          offset: 9263
+          line: 73
+          column: 481
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6760"
+      source_span:
+        start:
+          offset: 9264
+          line: 74
+          column: 1
+        end:
+          offset: 9793
+          line: 74
+          column: 530
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6760"
+      source_span:
+        start:
+          offset: 9794
+          line: 75
+          column: 1
+        end:
+          offset: 10333
+          line: 75
+          column: 540
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_research_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16286"
+      source_span:
+        start:
+          offset: 16399
+          line: 199
+          column: 1
+        end:
+          offset: 16959
+          line: 199
+          column: 561
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_16286"
+      source_span:
+        start:
+          offset: 16960
+          line: 200
+          column: 1
+        end:
+          offset: 17587
+          line: 200
+          column: 628
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_research_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_25361"
+      source_span:
+        start:
+          offset: 25456
+          line: 235
+          column: 1
+        end:
+          offset: 25861
+          line: 235
+          column: 406
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_accepted_output"
+      identity_kind: "explicit"
+      unit_id: "normative_25361"
+      source_span:
+        start:
+          offset: 25862
+          line: 236
+          column: 1
+        end:
+          offset: 26323
+          line: 236
+          column: 462
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_25361"
+      source_span:
+        start:
+          offset: 26324
+          line: 237
+          column: 1
+        end:
+          offset: 26668
+          line: 237
+          column: 345
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6760"
+      source_span:
+        start:
+          offset: 6760
+          line: 57
+          column: 1
+        end:
+          offset: 6781
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6760"
+      source_span:
+        start:
+          offset: 6809
+          line: 61
+          column: 1
+        end:
+          offset: 8177
+          line: 68
+          column: 303
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16286"
+      source_span:
+        start:
+          offset: 16286
+          line: 195
+          column: 1
+        end:
+          offset: 16326
+          line: 195
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25361"
+      source_span:
+        start:
+          offset: 25361
+          line: 231
+          column: 1
+        end:
+          offset: 25383
+          line: 231
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:31e47eed5c6fc3af7041004faf24c58d876fa01d1a7f9df6de1989793f60c1b3"
+  generated_content_sha256: "sha256:911a5565a50aeb97d2b5a92ee3fc4fe7f3235ffc6c6e16476c181bc0dcc3e0df"

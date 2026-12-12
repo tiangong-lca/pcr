@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.credit-reporting-services
 title:
-  en-US: "Credit reporting services"
-  zh-CN: null
-status: scaffold
+  en-US: Point-in-time credit reports on domestic incorporated businesses
+  zh-CN: 境内注册公司的时点信用报告服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,40 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85911"
-    title: "Credit reporting services"
-    mapping_type: exact
+    title: Credit reporting services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: One independently supplied point-in-time credit report on one domestic incorporated business, delivered to an authorized procurement recipient and reconciled to evidenced receipt and a paid report order or covered compensated subscription.
+  classification_review:
+    status: accepted
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: preparation_electricity
+      reason: Confirm the actual report provider's electricity supply region, period, meter coverage and physically attributable use.
+    - row_id: hosted_compute
+      reason: Confirm actual purchased computation, the compatible supply inventory and its capacity-specific compute-hour basis.
+    - row_id: delivery_electricity
+      reason: Confirm separately attributable issuance, delivery and reconciliation loads and ensure they do not overlap preparation or supplier inventory.
+    - row_id: received_company_report
+      reason: No verified flow represents this scoped received business credit report. Native Item(s) applies to measurement only.
+  unresolved_evidence:
+    - The Dorset and Wiltshire buyer confirms actual company report use and a separate monitoring function. Its archived spend rows demonstrate subscriptions without resolving the historical feature split, individual issued versions, receipt logs, report fees, report counts or physical exchanges.
+    - The separate Wokingham buyer records review of one actual Creditsafe procurement credit check. Its public account does not identify the exact report version, report format, paid terms or physical resources. Records for the two buyers support distinct facts and cannot be combined as a single case.
+    - Each inventory must verify the report's organizational scope and administrative approval and receipt, attributable paid arrangement, version deduplication, physical quantities and supplier coverage. No historical resource range or per-report fee is inferred.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T20:33:47Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-035.md#cpc-85911
+    code: "85911"
+    mapping_type: narrower
+    scope: 独立信用报告供应方向获授权采购客户实际交付并收到的一份本国法人企业信用报告快照，由付费订单或范围明确的有偿订阅覆盖。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-035.json

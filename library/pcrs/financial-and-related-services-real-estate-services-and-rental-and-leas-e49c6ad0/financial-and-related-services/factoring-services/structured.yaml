@@ -1,10 +1,965 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71155"
-  title: "Factoring services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.factoring-services"
+  classification_refs: "CPC 3.0 71155 (narrower)"
+  covered_products: "Independent FCC purchase at a realized discount of current, initially undisputed US domestic Guru Denim wholesale goods invoices with written credit approval, including attributable servicing through closure"
+  excluded_products: "Initially full-recourse purchases, cross-border and consumer invoices, purchases of delinquent debt for recovery, collection without purchase, separate collateral lending or advance origination, credit insurance, securitization and production or sale of the underlying goods"
+  representative_product: "One eligible, unique purchased invoice reconciled through documented closure within the declared intake cohort"
+  production_route: "Credit and invoice review, ownership transfer and purchase-price entry, debtor collection and seller-account reconciliation, with credit-loss and commercial-exception work if observed"
+  market_state: "Completed bilateral purchase by an independent factor with limited seller recourse for specified exceptions"
+functional_unit:
+  what: "Buy an eligible domestic wholesale trade invoice at the contracted and realized discount and service it through reconciled closure"
+  how_much: "One unique, eligible purchased invoice in the declared intake cohort"
+  how_well: "Match the seller invoice, evidence of delivered goods and domestic debtor, written credit approval, FCC acceptance and ownership entry, realized net consideration and documented closure with no unexplained balance"
+  how_long_or_cycle: "From first factor eligibility work on the submitted case through verified closure and seller account reconciliation by the declared cutoff"
+  reference_flow_link: "purchased_invoice"
+system_boundary:
+  rules:
+    - rule_id: boundary_review
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable FCC intake, credit checks, invoice and delivery verification, decisions, exception review and account configuration. Apply the specific written terms and amount, including the agreement’s ten-day invoice-to-assignment limit and the customer-level approval balance calculation after credits. Keep failed or withdrawn submissions in the eligible route's work where the route was actually attempted. Exclude the seller's commercial sale, fulfillment and internal invoicing and the debtor's own accounting."
+      source_ids:
+        - fcc-guru-agreement-2004
+    - rule_id: boundary_purchase
+      applies_to: "foreground_system_boundary"
+      rule: "Include FCC acceptance and purchase booking, title-transfer and applicable remittance instructions, purchase statement, and reserve and purchase-payment administration. Exclude separately identifiable originating and servicing of standalone loans or advance facilities. A discretionary advance against a purchased account is recorded separately from earned consideration and does not establish a purchase. Count the factoring work of matching that advance to purchase settlement once."
+      source_ids:
+        - fcc-guru-agreement-2004
+        - true-religion-2004
+    - rule_id: boundary_close
+      applies_to: "foreground_system_boundary"
+      rule: "Include FCC posting and reconciling debtor payments, tracing short payments, resolving credit-risk and dispute exceptions, reconciling linked reserve use or release, and issuing or reconciling the final seller entry. End at verified administrative closure, including applicable documented credit-risk settlement or commercial chargeback. Follow material reserves that remain linked to an invoice until disposition. Where a general reserve persists, document the reconciliation that clears the invoice-specific exposure. Exclude standalone recovery after transfer to a distinct recovery service."
+      source_ids:
+        - fcc-guru-agreement-2004
+    - rule_id: boundary_financial
+      applies_to: "foreground_system_boundary"
+      rule: "Keep invoice face and net amounts, commission, purchase proceeds, advances, interest, reserves, customer cash, recoveries, and chargebacks as financial descriptors. Include operating work to process them. Omit the debtor's financed or underlying activities and the factor's investment, capital deployment or loan principal from this operating inventory."
+      source_ids:
+        - fcc-guru-agreement-2004
+        - true-religion-2004
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Screen attended and remote office work, owned IT equipment and its energy, hosting and networks, water, heating and cooling, refrigerants, office materials, mail, necessary travel and handling of generated waste. Add each material exchange with its own physical identity, source, unit and protocol. Retain covered upstream services and waste treatment and avoid repeating their included resources."
+      source_ids:
+        - ghgp-product
+boundary_abstraction:
+  declared_starting_condition: "FCC opens actionable eligibility or credit review on a domestic wholesale case submitted by Guru Denim. Match a pre-invoice approval to the eventual invoice or closed unsuccessful case."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Factor operations for the discounted purchase of credit-approved current US domestic trade invoices from the named seller"
+  recursive_input_rule: "Treat the acquired legal claim and the invoiced goods as transaction context. Trace an outside service through the contracted activity once, with supplier coverage recorded."
+  upstream_dataset_requirement: "Evidence-matched upstream electricity, actual hosting, equipment, water, office materials and postal supply as applicable, and downstream management of each disposed stream."
+  disclosure: "Declare the intake window, work and evidence cutoffs, eligibility and closure tiers, observed work and sites, driver coverage and missing activity or exchange records."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed discounted domestic wholesale invoice purchase service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "legal seller and factor"
+    - "governing terms and effective dates"
+    - "domestic wholesale debtor and currency"
+    - "current and initially undisputed invoice"
+    - "written approved amount and terms"
+    - "invoice eligibility and price basis"
+    - "debt term and face-value band"
+    - "evidence of effective transfer and positive realized discount"
+    - "approved credit-risk and contractual recourse regime"
+    - "intake window and activity cutoff"
+    - "closure mix"
+    - "operating and supplier geographies"
+reference_flows:
+  []
+measurement_rules:
+  - id: unique_invoice
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one item for each unique eligible purchased invoice corroborated through closure by cp_invoice and invoice_count. Preserve the original seller-debtor-invoice key when versions or payments split."
+  - id: quantity_basis
+    applies_to: "foreground resources and waste"
+    required_property_ref:
+      name: "Observed physical property or documented supplier service quantity"
+      uuid: ""
+    required_unit: "Documented unit"
+    rule: "Quantify each exchange using a measured physical or evidenced supplier activity unit. Keep currency, credit losses and cash balances in the financial ledger."
+process_map:
+  - id: review
+    name: "Review credit and submitted trade case"
+    inclusion: "required"
+    inclusion_condition: "Include successful and unsuccessful work attributable to the defined purchase route"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: purchase
+    name: "Accept and book the discounted purchase"
+    inclusion: "required"
+    inclusion_condition: "Match actual written approval, ownership transfer and discounted price"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Service and reconcile purchased account"
+    inclusion: "required"
+    inclusion_condition: "Include actual collection and closure work and applicable dispute and credit-risk work"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Supply and manage attributable operating resources"
+    inclusion: "required"
+    inclusion_condition: "Match each actual exchange to the route's work and site or supplier"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: review
+    label: "Review credit and submitted trade case"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: purchase
+    label: "Accept and book the discounted purchase"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Service and reconcile purchased account"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: purchased_invoice
+          role: "Completed discounted domestic factoring service"
+          name: "Completed discounted domestic wholesale invoice purchase service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the invoice once when the authorized records show an eligible effective purchase and verified closure. Document ordinary payment, credit-loss settlement or permitted commercial recourse as distinct outcomes."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_invoice
+              source_ids:
+                - fcc-guru-agreement-2004
+                - true-religion-2004
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Supply and manage attributable operating resources"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Purchased workplace electricity"
+          name: "Grid electricity delivered to factor offices"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use measured imported kWh at the delivery point for the applicable sites and intervals. Include owned equipment loads only once."
+          amount:
+            expression: "Attributable observed kWh per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: office_water
+          role: "Delivered workplace tap water"
+          name: "Tap water delivered to factor offices"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use the delivered volume where site records show attributable consumption."
+          amount:
+            expression: "Attributable observed m3 per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: copy_paper
+          role: "Purchased office copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use attributable actual consumption. If measured by sheet count, use actual sheet dimensions and grammage to convert to mass."
+          amount:
+            expression: "Attributable observed kg per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased virtual-machine compute"
+          name: "Hosted virtual-machine computing service"
+          flow_type: "product"
+          property_unit: "Computing time / vCPU-hour"
+          description: "Use supplier-metered and attributed vCPU-hours when that is the verified billing and activity basis. Carry included hardware and electricity in the purchased service boundary."
+          amount:
+            expression: "Attributable observed vCPU-hour per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: postal_letter
+          role: "Domestic letter dispatch"
+          name: "Domestic postal letter delivery service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use verified dispatched letters of the evidenced class for the factor route. Extra statements or notices add workload without creating another reference item."
+          amount:
+            expression: "Attributable observed item per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_post
+              source_ids:
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_paper
+          role: "Separately collected office paper waste"
+          name: "Waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use mass handed to the documented downstream handler. Count its collection and treatment once."
+          amount:
+            expression: "Attributable observed kg per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_paper
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: retired_desktop
+          role: "Retired desktop computer waste"
+          name: "Discarded desktop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use documented waste mass and cohort share over the equipment service life. Match recorded reuse separately and count disposal only upon an actual waste handoff."
+          amount:
+            expression: "Attributable observed kg per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_desktop
+              source_ids:
+                - ghgp-product
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign resources directly through case, site and supplier records before allocating shared pools. Keep one attributable burden for accepted, failed, pending and reopened work assigned to the intake cohort through its cutoff. Payments, reserves and raised capital are not co-products."
+    source_ids:
+      - fcc-guru-agreement-2004
+      - ghgp-product
+  - rule_id: allocate_shared
+    applies_to: "foreground_burden_allocation"
+    rule: "Split pools by site, function and interval. Use observed processing minutes for staffed work, site occupancy evidence for building support, metered usage for digital services and physical use or handoff for materials and waste. Each share uses the cohort driver divided by the same driver for all activities drawing from that pool, including other contracts and separate lending. Verify that the shares reconcile to the pool. Do not use face value, sale proceeds or fee revenue as workload proxies."
+    source_ids:
+      - ghgp-product
+  - rule_id: reconcile_suppliers
+    applies_to: "foreground_burden_allocation"
+    rule: "Obtain the actual supplier boundary and include material outside activities once. Deduplicate building and hosting energy, owned and hosted equipment, and treatment bundled into the contractor's inventory. Use sensitivity on justified alternative pool drivers when shares materially affect results."
+    source_ids:
+      - ghgp-product
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_invoice
+      process_id: "close"
+      flow_role: "purchased_invoice"
+      record_type: "linked invoice, purchase register and final statement"
+      raw_fields: "pseudonymous seller-debtor-invoice key, submission case key, shipment evidence, domestic status, invoice and due dates, approved amount and terms, undisputed and current flags, transfer and closure status, cutoff and revisions"
+      collection_method: "Verify the approved original invoice, accepted assignment, effective ownership entry and cleared seller and factor record. Join pre-invoice cases and preserve original keys across splits and corrections."
+      unit: "item"
+      frequency: "per case and cutoff"
+      temporal_coverage: "bounded intake cohort through verified closure cutoff"
+      site_scope: "FCC and Guru Denim records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched authorized records with evidence versions"
+    - protocol_id: cp_casework
+      process_id: "review"
+      flow_role: "intake and servicing workload"
+      record_type: "credit, intake, decision, account and exception task logs"
+      raw_fields: "case key, decision and work dates, outcome, issue type, queue, site, effort minutes or measured usage, allocated resources"
+      collection_method: "Reconcile every attempted route case for the intake window through cutoff and link tasks from review, purchase and settlement, including rejection, withdrawal, reopening and unresolved cases. Match unrelated cases to their own route and document any unmatched shared work."
+      unit: "task minute"
+      frequency: "per task and cutoff"
+      temporal_coverage: "intake window with follow-up through cutoff"
+      site_scope: "factor staff and contracted work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "authorized queue reconciliation and activity logs"
+    - protocol_id: cp_settlement
+      process_id: "purchase"
+      flow_role: "price and closure evidence"
+      record_type: "invoice subledger, debtor remittance, reserve journal and seller statement"
+      raw_fields: "original invoice key, currency, gross and net face, realized commission and consideration, title date, cash receipts, advances and offset, reserve hold and disposition, adjustment cause and date, reconciliation and clearance"
+      collection_method: "Match FCC and seller entries and verify booked or paid consideration and closure. Separate withholding from final deductions and identify who bears each nonpayment. Preserve later commercial recourse and ledger adjustments."
+      unit: "recorded currency"
+      frequency: "per event and statement"
+      temporal_coverage: "intake through closure and declared evidence cutoff"
+      site_scope: "authorized factor and seller records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original price and settlement reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "electricity meter and utility or landlord statement"
+      raw_fields: "site, meter, interval, imported energy, load boundary, allocation driver"
+      collection_method: "Match meter to attributable work intervals and distinguish electricity already in a purchased service."
+      unit: "kWh"
+      frequency: "metering or billing interval"
+      temporal_coverage: "full cohort work window"
+      site_scope: "actual metered sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "invoice or meter and usage attribution"
+    - protocol_id: cp_water
+      process_id: "support"
+      flow_role: "office_water"
+      record_type: "site meter or water statement"
+      raw_fields: "site, supplied volume, interval, served activities, allocation driver"
+      collection_method: "Match actual deliveries to the site and interval and use measured use or a justified shared driver."
+      unit: "m3"
+      frequency: "metering or billing interval"
+      temporal_coverage: "full cohort work window"
+      site_scope: "actual supplied offices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "site consumption and driver record"
+    - protocol_id: cp_paper
+      process_id: "support"
+      flow_role: "copy_paper"
+      record_type: "stock and usage records"
+      raw_fields: "site, dates, mass or sheet count, sheet area and grammage, assigned work"
+      collection_method: "Reconcile consumption to issues and stocks and document any count-to-mass conversion."
+      unit: "kg"
+      frequency: "issue and stock interval"
+      temporal_coverage: "full cohort work window"
+      site_scope: "actual paper use sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "usage records and conversion evidence"
+    - protocol_id: cp_compute
+      process_id: "support"
+      flow_role: "hosted_compute"
+      record_type: "hosting contract and usage log"
+      raw_fields: "supplier, region, workload and interval, vCPU-hours, meter and coverage"
+      collection_method: "Match evidenced usage and supplier boundaries to the workflow."
+      unit: "vCPU-hour"
+      frequency: "usage interval"
+      temporal_coverage: "full cohort work window"
+      site_scope: "actual supplier and compute region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier contract and usage logs"
+    - protocol_id: cp_post
+      process_id: "support"
+      flow_role: "postal_letter"
+      record_type: "dispatch manifest and supplier record"
+      raw_fields: "sending site, case key, dispatch date, class, received invoice or tracking"
+      collection_method: "Count actual dispatched domestic letters and match supplier and service scope."
+      unit: "item"
+      frequency: "per dispatch"
+      temporal_coverage: "full cohort work window"
+      site_scope: "actual sending sites and postal service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched dispatch and service record"
+    - protocol_id: cp_waste_paper
+      process_id: "support"
+      flow_role: "waste_paper"
+      record_type: "segregated waste handoff and supplier record"
+      raw_fields: "source site, category, mass, generated and collection dates, treatment route, allocation driver"
+      collection_method: "Match generated office paper waste to documented handoffs and document route and timing."
+      unit: "kg"
+      frequency: "per collection"
+      temporal_coverage: "full cohort work window and evidenced lag"
+      site_scope: "actual collection sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "collector and route records"
+    - protocol_id: cp_desktop
+      process_id: "support"
+      flow_role: "retired_desktop"
+      record_type: "asset and disposal history"
+      raw_fields: "pseudonymous asset key, type, mass, service life, use dates, reuse or handoff and destination"
+      collection_method: "Link the actual disposal to the asset's use history and attribute use shares. Keep reuse and manufacture records distinct."
+      unit: "kg"
+      frequency: "per asset retirement"
+      temporal_coverage: "evidenced service life, work window and retirement"
+      site_scope: "actual equipment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset record and documented handoff"
+  calculation_rules:
+    - id: price_reconciliation
+      applies_to: "discounted purchase eligibility"
+      rule: "Reconcile gross face to net face using evidenced invoice terms and seller-debtor credits. Use the actual posted consideration before timing-only reserve holds, earlier-advance offsets and distinct advance interest. Reconcile it to the contemporaneous positive net invoice amount less the realized factoring commission. Use the posted factoring deduction once, including when recorded in the reserve ledger, and verify that the discount is positive. Reconcile consideration to seller cash and credits after offsets for documented reserves, advances and any authorized charges. Trace later release, application or chargeback and make each adjustment once. A smaller upfront disbursement by itself cannot establish the purchase or the discount."
+      inputs:
+        - cp_invoice
+        - cp_settlement
+      output: "evidenced price basis, positive discount and closure reconciliation"
+      source_ids:
+        - fcc-guru-agreement-2004
+        - true-religion-2004
+    - id: invoice_count
+      applies_to: "purchased_invoice"
+      rule: "Fix an intake cohort by first actionable factor review within a stated window, with common term, value band and process basis. Reconcile the full intake roster and its outcome by cutoff. D counts the unique eligible original invoices actually approved, bought at a positive discount and reconciled to verified closure. A proven valid purchase followed by an authorized commercial chargeback still contributes one item. A duplicate, an unapproved or unsold invoice, a voided initial purchase, or an unresolved or open invoice contributes zero items. Link amendments of the same invoice and allocate pre-invoice work without creating extra items. Require D greater than zero. If pending or unmatched cases can change D or materially change workload or closure mix, keep the entire result incomplete."
+      inputs:
+        - cp_invoice
+        - cp_casework
+        - cp_settlement
+      output: "D eligible purchased invoice items"
+      source_ids:
+        - fcc-guru-agreement-2004
+        - true-religion-2004
+    - id: cohort_normalization
+      applies_to: "foreground inventory"
+      rule: "For each exchange, divide the direct cohort quantity plus the sum of shared pool quantities multiplied by their verified cohort shares by the same positive D. Use only the roster's work through the declared cutoff, accounting for attributable intake, declined, voided, pending, reopened and subsequent work after the intake window through that cutoff. Quantify work after cutoff separately and revise the affected cohort if later closures or corrections change eligibility or material workload. An unmatched pool, an unresolved material exchange or a zero D cannot support a complete result."
+      inputs:
+        - cp_invoice
+        - cp_casework
+        - cp_settlement
+        - cp_electricity
+        - cp_water
+        - cp_paper
+        - cp_compute
+        - cp_post
+        - cp_waste_paper
+        - cp_desktop
+      output: "observed quantity of each exchange per reference item"
+      source_ids:
+        - fcc-guru-agreement-2004
+        - ghgp-product
+  data_quality_requirements:
+    - id: dq_pair
+      applies_to: "transaction and cohort"
+      requirement: "Preserve signed term version, date convention, intake and cutoff, prior approvals, original document keys and dated corrections. Match factor and seller-ledger outcomes. Report initial rejection, pending, ordinary collection, credit-risk settlement and commercial recourse separately."
+      evidence: "authorized linked records and signed effective terms"
+    - id: dq_cutoff
+      applies_to: "workload and closure"
+      requirement: "Keep activity dates separate from postings and evidence dates. Reconcile the full intake roster and work queues through cutoff. Withhold the complete result for material pending or unmatched cases. Report duration and exception mix for actual cohorts."
+      evidence: "versioned roster, time records and cutoff reconciliation"
+    - id: dq_inventory
+      applies_to: "exchange quantities and comparability"
+      requirement: "Record actual facility and supplier data, provenance and allocation. Document absent pathways from evidence and retain missing amounts or identities as unresolved. Public financial or facility totals cannot supply physical amounts, a reference count or a range for this cohort."
+      evidence: "meters, service logs, waste manifests and service shares"
+    - id: dq_privacy
+      applies_to: "debtor and seller evidence"
+      requirement: "Keep debtor, banking, credit and delivery identifiers in protected study records. Release pseudonymized cohort coverage and aggregate ratios, with access controls for auditable reconciliation."
+      evidence: "authorized records and data management procedure"
+validation_rules:
+  - rule_id: validate_eligibility
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify seller, factor and domestic trade debtor, genuine delivered goods, current and initially undisputed invoice, timely written credit approval and effective ownership transfer. Confirm documentary evidence for actual purchase at positive realized discount. Reject collateral-only or debt collection records as reference evidence."
+    source_ids:
+      - unsd-cpc3-factoring
+      - fcc-guru-agreement-2004
+  - rule_id: validate_price
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match purchase consideration and title to the original invoice. Separate commission, reserves, cash settlements, advances and any commercial chargebacks. Reconcile all relevant offsets and verify whether the factor or seller bore the exception under the agreement. A schedule or statement alone is insufficient without linked transaction evidence."
+    source_ids:
+      - fcc-guru-agreement-2004
+      - true-religion-2004
+  - rule_id: validate_count
+    applies_to: "foreground_dataset_conformance"
+    rule: "Count one item per unique eligible original purchased and closed invoice. Verify the actual closing disposition and no unexplained seller/factor balances. Tie the resource numerator to the entire same intake cohort and cutoff and reconcile failed, reopened and pending work. Flag nonpositive D or material unresolved cases and exchanges as incomplete."
+    source_ids:
+      - fcc-guru-agreement-2004
+      - ghgp-product
+  - rule_id: validate_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check actual quantities, pool coverage and shares, supplier boundaries and physical units. Reject monetary proxies, duplicate burdens and unsubstantiated zeros. Require verified material exchange identities and compatible background datasets for linked use."
+    source_ids:
+      - ghgp-product
+  - rule_id: validate_comparison
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm comparability of term, face-value band, approval and recourse conditions, operating geographies, cutoff and outcomes. Reject substitution for general credit or other factoring routes."
+    source_ids:
+      - unsd-cpc3-factoring
+      - ghgp-product
+published_dataset_profile:
+  dataset_role: "Attributional operating inventory per one eligible discounted domestic trade invoice purchased and reconciled through closure"
+  downstream_use: "Operating service input for an explicitly matched factoring route and cohort"
+  allowed_use: "Modelling an independently evidenced cohort of the described service with matched term, recourse, workload and cutoff"
+  excluded_use: "General factoring average, financing or loss accounting, invoice value proxy, financed emissions, replacement for unsecured or secured lending, debt collection or securitization"
+  required_metadata: "Seller and factor, terms and effective dates, domestic and current status, invoice term and value band, realized discount basis, effective title, D, intake and follow-up cutoffs, closure mix, sites, supplier boundaries and data coverage"
+  required_quality_disclosure: "Evidence coverage, pending and reopened cases, price adjustment and reserve treatment, unresolved quantities and identities, allocation sensitivity and correction version"
+  update_trigger: "Changed agreement, receipt or casework process, cutoff, purchase eligibility, settlement allocation, facility or supplier scope, correction or verified exchange identity"
+data_sources:
+  - id: "unsd-cpc3-factoring"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 383–384, subclasses 71154, 71155 and 71159](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=383)"
+    used_for: "Discounted invoice purchase and adjacent credit and securitization boundaries"
+  - id: "fcc-guru-agreement-2004"
+    type: "standard"
+    reference: "[Executed FCC and Guru Denim Factoring and Security Agreement, March 2004 Form 8-K exhibit 7, §§2, 2.1–2.4, signatures and Schedule A definitions](https://www.sec.gov/Archives/edgar/data/1160858/000108503704000270/factsecagmt.htm)"
+    used_for: "Actual parties and acceptance, ownership transfer, purchase price and reserve, collection and credit-risk allocation"
+  - id: "true-religion-sep-2004"
+    type: "dataset"
+    reference: "[True Religion Apparel Form 10-QSB for September 2004, Financial Statements Note 2, p. 11, and Part I Item 2 domestic customer discussion, pp. 19–20](https://www.sec.gov/Archives/edgar/data/1160858/000108503704001232/f10qsb093004.htm)"
+    used_for: "Evidence of factor purchases and domestic customers in the underlying business during the FCC term. The filing does not match customers to purchased invoices."
+  - id: "true-religion-2004"
+    type: "dataset"
+    reference: "[True Religion Apparel Form 10-KSB/A for 2004, Financial Statements Note 2, pp. 34–35, and MD&A Off Balance-Sheet Arrangements, pp. 17–18](https://www.sec.gov/Archives/edgar/data/1160858/000108503705000420/f10ksba123104.htm)"
+    used_for: "Actual domestic invoice purchases and distinction among outstanding factored receivables, matured funds, in-transit assignments, reserves, recourse and the replacement arrangement"
+  - id: "ghgp-product"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, Chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Service inventory boundary, data collection, physical attribution and allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ca2fc4c9e683e2f4ddaccc7bef71f7c42820490c0678000959ac1406b5291112"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6590"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6590
+          line: 58
+          column: 1
+        end:
+          offset: 10386
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | FCC opens actionable eligibility or credit review on a domestic wholesale case submitted by Guru Denim. Match a pre-invoice approval to the eventual invoice or closed unsuccessful case. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Factor operations for the discounted purchase of credit-approved current US domestic trade invoices from the named seller |\n| recursive_input_rule | Treat the acquired legal claim and the invoiced goods as transaction context. Trace an outside service through the contracted activity once, with supplier coverage recorded. |\n| upstream_dataset_requirement | Evidence-matched upstream electricity, actual hosting, equipment, water, office materials and postal supply as applicable, and downstream management of each disposed stream. |\n| disclosure | Declare the intake window, work and evidence cutoffs, eligibility and closure tiers, observed work and sites, driver coverage and missing activity or exchange records. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_review` | Include attributable FCC intake, credit checks, invoice and delivery verification, decisions, exception review and account configuration. Apply the specific written terms and amount, including the agreement’s ten-day invoice-to-assignment limit and the customer-level approval balance calculation after credits. Keep failed or withdrawn submissions in the eligible route's work where the route was actually attempted. Exclude the seller's commercial sale, fulfillment and internal invoicing and the debtor's own accounting. | fcc-guru-agreement-2004 |\n| `boundary_purchase` | Include FCC acceptance and purchase booking, title-transfer and applicable remittance instructions, purchase statement, and reserve and purchase-payment administration. Exclude separately identifiable originating and servicing of standalone loans or advance facilities. A discretionary advance against a purchased account is recorded separately from earned consideration and does not establish a purchase. Count the factoring work of matching that advance to purchase settlement once. | fcc-guru-agreement-2004; true-religion-2004 |\n| `boundary_close` | Include FCC posting and reconciling debtor payments, tracing short payments, resolving credit-risk and dispute exceptions, reconciling linked reserve use or release, and issuing or reconciling the final seller entry. End at verified administrative closure, including applicable documented credit-risk settlement or commercial chargeback. Follow material reserves that remain linked to an invoice until disposition. Where a general reserve persists, document the reconciliation that clears the invoice-specific exposure. Exclude standalone recovery after transfer to a distinct recovery service. | fcc-guru-agreement-2004 |\n| `boundary_financial` | Keep invoice face and net amounts, commission, purchase proceeds, advances, interest, reserves, customer cash, recoveries, and chargebacks as financial descriptors. Include operating work to process them. Omit the debtor's financed or underlying activities and the factor's investment, capital deployment or loan principal from this operating inventory. | fcc-guru-agreement-2004; true-religion-2004 |\n| `boundary_resources` | Screen attended and remote office work, owned IT equipment and its energy, hosting and networks, water, heating and cooling, refrigerants, office materials, mail, necessary travel and handling of generated waste. Add each material exchange with its own physical identity, source, unit and protocol. Retain covered upstream services and waste treatment and avoid repeating their included resources. | ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 210
+              line: 8
+              column: 1
+            end:
+              offset: 230
+              line: 8
+              column: 21
+          text: "# Factoring services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6590
+              line: 58
+              column: 1
+            end:
+              offset: 6611
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17351"
+      family: "allocation"
+      span:
+        start:
+          offset: 17351
+          line: 236
+          column: 1
+        end:
+          offset: 18672
+          line: 244
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `assign_direct` | Assign resources directly through case, site and supplier records before allocating shared pools. Keep one attributable burden for accepted, failed, pending and reopened work assigned to the intake cohort through its cutoff. Payments, reserves and raised capital are not co-products. | fcc-guru-agreement-2004; ghgp-product |\n| `allocate_shared` | Split pools by site, function and interval. Use observed processing minutes for staffed work, site occupancy evidence for building support, metered usage for digital services and physical use or handoff for materials and waste. Each share uses the cohort driver divided by the same driver for all activities drawing from that pool, including other contracts and separate lending. Verify that the shares reconcile to the pool. Do not use face value, sale proceeds or fee revenue as workload proxies. | ghgp-product |\n| `reconcile_suppliers` | Obtain the actual supplier boundary and include material outside activities once. Deduplicate building and hosting energy, owned and hosted equipment, and treatment bundled into the contractor's inventory. Use sensitivity on justified alternative pool drivers when shares materially affect results. | ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 210
+              line: 8
+              column: 1
+            end:
+              offset: 230
+              line: 8
+              column: 21
+          text: "# Factoring services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17351
+              line: 236
+              column: 1
+            end:
+              offset: 17391
+              line: 236
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28514"
+      family: "validation"
+      span:
+        start:
+          offset: 28514
+          line: 278
+          column: 1
+        end:
+          offset: 30389
+          line: 288
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_eligibility` | Verify seller, factor and domestic trade debtor, genuine delivered goods, current and initially undisputed invoice, timely written credit approval and effective ownership transfer. Confirm documentary evidence for actual purchase at positive realized discount. Reject collateral-only or debt collection records as reference evidence. | unsd-cpc3-factoring; fcc-guru-agreement-2004 |\n| `validate_price` | Match purchase consideration and title to the original invoice. Separate commission, reserves, cash settlements, advances and any commercial chargebacks. Reconcile all relevant offsets and verify whether the factor or seller bore the exception under the agreement. A schedule or statement alone is insufficient without linked transaction evidence. | fcc-guru-agreement-2004; true-religion-2004 |\n| `validate_count` | Count one item per unique eligible original purchased and closed invoice. Verify the actual closing disposition and no unexplained seller/factor balances. Tie the resource numerator to the entire same intake cohort and cutoff and reconcile failed, reopened and pending work. Flag nonpositive D or material unresolved cases and exchanges as incomplete. | fcc-guru-agreement-2004; ghgp-product |\n| `validate_inventory` | Check actual quantities, pool coverage and shares, supplier boundaries and physical units. Reject monetary proxies, duplicate burdens and unsubstantiated zeros. Require verified material exchange identities and compatible background datasets for linked use. | ghgp-product |\n| `validate_comparison` | Confirm comparability of term, face-value band, approval and recourse conditions, operating geographies, cutoff and outcomes. Reject substitution for general credit or other factoring routes. | unsd-cpc3-factoring; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 210
+              line: 8
+              column: 1
+            end:
+              offset: 230
+              line: 8
+              column: 21
+          text: "# Factoring services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28514
+              line: 278
+              column: 1
+            end:
+              offset: 28536
+              line: 278
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_review"
+      identity_kind: "explicit"
+      unit_id: "normative_6590"
+      source_span:
+        start:
+          offset: 7743
+          line: 73
+          column: 1
+        end:
+          offset: 8316
+          line: 73
+          column: 574
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_purchase"
+      identity_kind: "explicit"
+      unit_id: "normative_6590"
+      source_span:
+        start:
+          offset: 8317
+          line: 74
+          column: 1
+        end:
+          offset: 8873
+          line: 74
+          column: 557
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_close"
+      identity_kind: "explicit"
+      unit_id: "normative_6590"
+      source_span:
+        start:
+          offset: 8874
+          line: 75
+          column: 1
+        end:
+          offset: 9517
+          line: 75
+          column: 644
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_financial"
+      identity_kind: "explicit"
+      unit_id: "normative_6590"
+      source_span:
+        start:
+          offset: 9518
+          line: 76
+          column: 1
+        end:
+          offset: 9944
+          line: 76
+          column: 427
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6590"
+      source_span:
+        start:
+          offset: 9945
+          line: 77
+          column: 1
+        end:
+          offset: 10384
+          line: 77
+          column: 440
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17351"
+      source_span:
+        start:
+          offset: 17445
+          line: 240
+          column: 1
+        end:
+          offset: 17790
+          line: 240
+          column: 346
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17351"
+      source_span:
+        start:
+          offset: 17791
+          line: 241
+          column: 1
+        end:
+          offset: 18328
+          line: 241
+          column: 538
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_suppliers"
+      identity_kind: "explicit"
+      unit_id: "normative_17351"
+      source_span:
+        start:
+          offset: 18329
+          line: 242
+          column: 1
+        end:
+          offset: 18670
+          line: 242
+          column: 342
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_28514"
+      source_span:
+        start:
+          offset: 28590
+          line: 282
+          column: 1
+        end:
+          offset: 28999
+          line: 282
+          column: 410
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_price"
+      identity_kind: "explicit"
+      unit_id: "normative_28514"
+      source_span:
+        start:
+          offset: 29000
+          line: 283
+          column: 1
+        end:
+          offset: 29416
+          line: 283
+          column: 417
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_count"
+      identity_kind: "explicit"
+      unit_id: "normative_28514"
+      source_span:
+        start:
+          offset: 29417
+          line: 284
+          column: 1
+        end:
+          offset: 29831
+          line: 284
+          column: 415
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_28514"
+      source_span:
+        start:
+          offset: 29832
+          line: 285
+          column: 1
+        end:
+          offset: 30131
+          line: 285
+          column: 300
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_28514"
+      source_span:
+        start:
+          offset: 30132
+          line: 286
+          column: 1
+        end:
+          offset: 30387
+          line: 286
+          column: 256
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6590"
+      source_span:
+        start:
+          offset: 6590
+          line: 58
+          column: 1
+        end:
+          offset: 6611
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6590"
+      source_span:
+        start:
+          offset: 6639
+          line: 62
+          column: 1
+        end:
+          offset: 7689
+          line: 69
+          column: 185
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17351"
+      source_span:
+        start:
+          offset: 17351
+          line: 236
+          column: 1
+        end:
+          offset: 17391
+          line: 236
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28514"
+      source_span:
+        start:
+          offset: 28514
+          line: 278
+          column: 1
+        end:
+          offset: 28536
+          line: 278
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ca2fc4c9e683e2f4ddaccc7bef71f7c42820490c0678000959ac1406b5291112"
+  generated_content_sha256: "sha256:bebd4d48186418f8ee1109e91e458baecdc18ff612d70ceb58b2c8aebc3b588f"

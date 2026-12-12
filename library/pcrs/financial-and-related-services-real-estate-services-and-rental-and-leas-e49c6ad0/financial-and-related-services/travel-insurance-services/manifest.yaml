@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.travel-insurance-services
 title:
-  en-US: "Travel insurance services"
-  zh-CN: null
-status: scaffold
+  en-US: Single-trip travel cancellation insurance services
+  zh-CN: 单次旅行取消保险服务
+version: 0.1.0
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,71 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71337"
-    title: "Travel insurance services"
-    mapping_type: exact
+    title: Travel insurance services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  translation_review: pending
+  classification_review:
+    status: accepted
+    reason: Financial Ombudsman Service decisions document actual single-trip first-party cancellation cover, separately assess that benefit and show actual paid and declined paths. The PCR covers only the attributable effective pre-departure cancellation component within subclass 71337.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  verified_identity_support:
+    lookup_mode: archived_direct_read
+    source_ref: docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json
+    source_sha256: a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    reference_unit: Item(s)
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: cancellation_cover
+        reason_code: lookup_unavailable
+        explanation: Verify the product flow for an effective single-trip pre-departure cancellation cover. The verified count property and unit group do not identify the product flow.
+      - row_id: bind_power
+        reason_code: lookup_unavailable
+        explanation: Verify the actual binding-site electricity supply, geography, voltage and native measurement basis.
+      - row_id: admin_power
+        reason_code: lookup_unavailable
+        explanation: Verify the actual policy-administration electricity supply, geography, voltage and native measurement basis.
+      - row_id: claims_power
+        reason_code: lookup_unavailable
+        explanation: Verify the actual claims-site electricity supply, geography, voltage and native measurement basis.
+      - row_id: hosting_compute
+        reason_code: lookup_unavailable
+        explanation: Verify the actual virtual compute configuration and provider service, inventory boundary and supported instance-time basis when applicable.
+      - row_id: workstation_share
+        reason_code: lookup_unavailable
+        explanation: Verify the actual workstation product, equipment configuration and supported lifecycle inventory where material.
+      - row_id: policy_paper
+        reason_code: lookup_unavailable
+        explanation: Verify the actual copy-paper grade, native mass property and product identity when used.
+      - row_id: waste_policy_paper
+        reason_code: lookup_unavailable
+        explanation: Verify the observed waste paper stream, native mass basis and receiving treatment.
+      - row_id: external_assessment
+        reason_code: lookup_unavailable
+        explanation: Verify an actually commissioned cancellation claim file assessment and its product identity, supplier boundaries and measurement basis when delivered.
+  unresolved_evidence:
+    - The Red Sands case does not establish an exact policy edition or full schedule, exact effective dates, sales channel, component activity attribution or the representative case population. The Euroins case describes a separate contract. Verify all study-specific terms, dates, component separability and follow-up against the actual records.
+    - No cited source supplies per-cover material quantities or defensible ranges. Collect actual service and resource records with supplier scopes, activity data, allocation denominators and treatment routes. Unsupported counts, quantities, defaults and zeros remain unresolved.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T17:36:25Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-021.md#cpc-71337
+    code: "71337"
+    mapping_type: narrower
+    scope: 直接承保人为一趟已识别休闲旅行提供、可独立归属的单次保险出行前取消保障，按一个实际有效保障期计量，纳入无索赔或已观察的有条件理赔。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-021.json

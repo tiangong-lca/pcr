@@ -1,10 +1,761 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71640"
-  title: "Pension fund management services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.pension-fund-management-services"
+  classification_refs: "CPC 3.0 71640, narrower"
+  covered_products: "One external fiduciary manager's actually performed discretionary management of invested UK defined-benefit pension assets under one mandate and trustee-reconciled period"
+  excluded_products: "In-house trustee activity, defined-contribution assets and additional contribution accounts, consultancy, actuarial services, member administration, independent custody and brokerage, holding without management, investment and benefit payments"
+  representative_product: "One trustee-reconciled period of delegated discretionary defined-benefit pension asset management with evidenced allocation or monitored continuation"
+  production_route: "Verify effective mandate and period → perform delegated allocation decisions or documented monitored continuation → compile and deliver the matched period record → reconcile receipt, service and closeout with the trustee"
+  market_state: "External discretionary defined-benefit mandate demonstrably fulfilled over a closed reporting period"
+functional_unit:
+  what: "Supply actual discretionary management of invested UK defined-benefit pension assets to the commissioning pension scheme trustee"
+  how_much: "One completed and trustee-reconciled reporting period for one distinct manager, trustee, effective mandate and defined-benefit asset scope"
+  how_well: "Verify live delegated decision authority, actual allocation management or supervised continuation, matched service record delivery, and trustee reconciliation of covered work and period."
+  how_long_or_cycle: "Use the declared, non-overlapping contract reporting interval and reconcile its completion. Link required closeout work and corrections by their actual activity dates."
+  reference_flow_link: "accepted_management_period"
+system_boundary:
+  rules:
+    - rule_id: include_performed_management
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable manager work on discretionary allocation review and decision, supervision of an evidenced continuation, implementation coordination within the mandate, and preparation, delivery and reconciliation of the management report. Keep the trustee's own operations, separate independent oversight and consultancy outside."
+      source_ids:
+        - ds-smith-trustee-2023
+        - ds-smith-trustee-2024
+        - adm-uk-trustee-2025
+        - tpr-fiduciary-roles
+    - rule_id: split_underlying_services
+      applies_to: "foreground_system_boundary"
+      rule: "Treat deposited holdings and pooled positions as context. Include subcontracted activity only where the manager procures an integral task for the identified mandate and its physical activity is separable. Background operations of pooled assets, unrelated fund management, independent custody, market brokerage and trustee-procured work stay outside this scope. Use custody records only when relevant as independent confirmation of fulfilled work."
+      source_ids:
+        - ds-smith-trustee-2024
+        - adm-uk-trustee-2025
+        - tpr-fiduciary-roles
+        - ghgp-product-standard
+    - rule_id: reconcile_effective_period
+      applies_to: "foreground_system_boundary"
+      rule: "Link active segments, decisions or documented monitored continuity, delivered reports, trustee reconciliation, and corrections to the same mandate and period. A dormant or suspended mandate, receipt of advice only or an unresolved closeout yields no eligible output. Separate actual shorter accepted periods from full periods and reconcile overlaps when a manager or remit changes. Use one declared reporting cadence for the same mandate and scope so a nested interim report does not repeat part of another counted period."
+      source_ids:
+        - ds-smith-trustee-2023
+        - ds-smith-trustee-2024
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Effective trustee delegation to an external manager with funded defined-benefit assets in scope at the start of the service interval or established entry during the interval"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Actually performed discretionary management of a UK defined-benefit asset scope for one trustee-reconciled external mandate reporting period"
+  recursive_input_rule: "Treat the pension fund and invested assets as starting conditions. Trace the manager's actual delegated decisions, monitoring, implementation coordination, reporting and closeout and the physical resources of verified integral purchased services."
+  upstream_dataset_requirement: "Match actual office and device resources, digital workloads, delegated operating support, materials and treatment in physical units by scope, geography and activity date."
+  disclosure: "Declare manager and trustee roles, active duration and closeout, actual resource locations at coarse resolution, service and supplier coverage and separation from custody, trustee governance and invested assets."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Trustee-reconciled period of external discretionary management of UK defined-benefit pension assets"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "coded trustee and external manager"
+    - "executed remit and authority in force"
+    - "defined-benefit asset scope"
+    - "declared reporting interval and actual active duration"
+    - "actual management or monitored decision to continue"
+    - "matched service report and trustee acceptance"
+    - "scope changes and corrections"
+    - "coarse operating geography"
+    - "supplier and physical resource coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_management_period
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Apply cp_management_period to count 1 Item(s) for one unique, delivered and trustee-reconciled interval of an effective and actually performed mandate. Internal reports, traded instruments, sub-managers and corrections add no outputs."
+  - id: measure_effective_duration
+    applies_to: "accepted_management_period"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "d"
+    rule: "Sum actual eligible calendar days by disjoint effective segment. Record the declared interval and any gaps, suspensions and transition dates. Duration characterizes the reference output and comparability."
+process_map:
+  - id: db_discretionary_management
+    name: "Perform and reconcile delegated management of defined-benefit pension assets"
+    inclusion: "required"
+    inclusion_condition: "Effective invested DB mandate, evidenced active discretionary management and matched trustee-reconciled closeout"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: db_discretionary_management
+    label: "Perform and reconcile delegated management of defined-benefit pension assets"
+    inputs:
+      product:
+        - row_id: manager_electricity
+          role: "Attributable manager electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual metered electricity for mandate work at included offices or on managed endpoints. Reconcile overlapping site meters and device or supplier coverage."
+          amount:
+            expression: "Attributable metered electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: workstation_production
+          role: "Attributable office workstation production"
+          name: "Office workstation production"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the production share of actual workstations used for the management remit. Attribute evidenced device treatment separately."
+          amount:
+            expression: "Attributable production-equivalent office workstation quantity per reference flow from cp_devices."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_devices
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: mandate_compute
+          role: "Hosted computing for the mandate"
+          name: "Hosted computing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include actual purchased computing for decision work or reporting where the supplier verifies the workload unit and equipment, energy and network coverage."
+          amount:
+            expression: "Attributable measured hosted service-hours per reference flow from cp_compute, using the documented supplier workload unit."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: delegated_operations
+          role: "Purchased mandate-specific operating support"
+          name: "Delegated mandate operating service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include separately evidenced operations procured by the manager that directly implement or reconcile this mandate. Use worked service-hours only when compatible process data and disjoint supplier coverage are verified. Keep independent custody, brokerage and general pooled-fund operations outside this row."
+          amount:
+            expression: "Attributable verified supplier operating service-hours per reference flow from cp_delegation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delegation
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_paper
+          role: "Consumed office paper"
+          name: "Office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include paper actually consumed for mandate records or delivery. Keep unused general purchases outside the attributable quantity."
+          amount:
+            expression: "Attributable used paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_management_period
+          role: "Accepted defined-benefit management period"
+          name: "Trustee-reconciled period of external discretionary management of UK defined-benefit pension assets"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one unique eligible period for the executed remit, actual management and matched trustee closeout. Link report versions and exceptions to that period."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_management_period
+              source_ids:
+                - unsd-cpc3-pension-management
+                - ds-smith-trustee-2023
+                - ds-smith-trustee-2024
+                - adm-uk-trustee-2025
+            ranges: []
+      waste:
+        - row_id: office_paper_waste
+          role: "Separately collected office paper waste"
+          name: "Separately collected office paper waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include separately transferred paper waste with verified treatment coverage. Record any other actual waste stream and route on its own."
+          amount:
+            expression: "Attributable office paper waste mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_mandate_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign directly measured work and exchanges to this mandate first. Subdivide other mandates, consulting, defined-contribution management, trustee operations and separately procured services. Allocate a remaining common pool using a documented causal driver such as actual work or device time, metered workload or area-use time. Reconcile direct and assigned shares and disclose any residual."
+    source_ids:
+      - ds-smith-trustee-2024
+      - tpr-fiduciary-roles
+      - ghgp-product-standard
+  - rule_id: deduplicate_supplier_coverage
+    applies_to: "foreground_burden_allocation"
+    rule: "Trace which manager, affiliate or other supplier carried out each integral task and which equipment, power, computing and worker activity their inventories already cover. Do not add the same task as both a directly measured exchange and a purchased support exchange. Report delivery, monitoring and reconciliation as parts of one service, and identify any separately supplied outputs before allocation."
+    source_ids:
+      - ds-smith-trustee-2024
+      - adm-uk-trustee-2025
+      - ghgp-product-standard
+  - rule_id: match_cohort_and_driver
+    applies_to: "foreground_burden_allocation"
+    rule: "Match resource and output cohorts by reporting cadence, actual service duration, effective scope and supplier coverage. Retain attributable closeout and correction resources once by the originating period and actual activity date. Keep work for incomplete periods traceable and segregated until closure. Assets under management, investment flows, performance, fees, contributions and investment-related emissions provide no physical allocation basis."
+    source_ids:
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_management_period
+      process_id: "db_discretionary_management"
+      flow_role: "accepted_management_period"
+      record_type: "Executed mandate, management activity and trustee closeout records"
+      raw_fields: "Coded trustee and manager, approved DB remit, actual start and end, authority and invested status, active or suspended date segments, actual decision or monitored continuation indicators, issued report version, receipt, trustee reconciliation and corrections"
+      collection_method: "Match effective delegation and invested DB scope to actual documented management and the delivered management record. Obtain trustee confirmation of service reconciliation and document separate active or omitted time. Keep authority details, positions and member records outside the environmental dataset."
+      unit: "Item(s)"
+      frequency: "Each reporting close and subsequent correction"
+      temporal_coverage: "Declared reporting interval, actual effective segments, and separately dated closeout activities"
+      site_scope: "UK defined-benefit scheme and evidenced service regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Executed mandate, de-identified work and decision status records, delivery and matching trustee reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "db_discretionary_management"
+      flow_role: "manager_electricity"
+      record_type: "Consumption and work records"
+      raw_fields: "Grid region and voltage, period, metered kWh, device submeter coverage, dedicated load and matched pool driver"
+      collection_method: "Match meter readings and relevant work. Separate submetered loads and supplier coverage before allocating a remaining shared pool."
+      unit: "kWh"
+      frequency: "Each meter reading or allocation period"
+      temporal_coverage: "Actual included work dates and dated closeout"
+      site_scope: "Included office and remote-work regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter data, work activity and coverage reconciliation"
+    - protocol_id: cp_devices
+      process_id: "db_discretionary_management"
+      flow_role: "workstation_production"
+      record_type: "Device inventory and use records"
+      raw_fields: "Device class, eligible utilization and matching lifetime utilization, production boundary, evidenced device life and actual treatment coverage"
+      collection_method: "Match actual device production and usage records. Attribute only the in-scope lifetime share. Separate treatment and avoid overlap with supplier assets."
+      unit: "Item(s)"
+      frequency: "Each asset and allocation period"
+      temporal_coverage: "Included device use and documented lifetime"
+      site_scope: "Included device supply and operating regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset and utilization records, life evidence, matched boundary and equipment share reconciliation"
+    - protocol_id: cp_compute
+      process_id: "db_discretionary_management"
+      flow_role: "mandate_compute"
+      record_type: "Supplier workload and boundary record"
+      raw_fields: "Provider region, actual reported workload and matched total, defined service-hour unit, energy and hardware and network coverage"
+      collection_method: "Match actual managed workloads to provider records and a verified background unit. Do not infer service-hours from calendar availability. Compare coverage with directly measured exchanges."
+      unit: "h"
+      frequency: "Each supplier reporting period"
+      temporal_coverage: "Actual in-scope computation and dated closeout"
+      site_scope: "Included supplier and operating regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Defined supplier unit and matched usage, dates, scope and overlap evidence"
+    - protocol_id: cp_delegation
+      process_id: "db_discretionary_management"
+      flow_role: "delegated_operations"
+      record_type: "Procured mandate support coverage and activity record"
+      raw_fields: "Coded supplier and task remit, actual in-scope service-hours and verified shared workload if applicable, physical boundary and task completion"
+      collection_method: "Match procured mandate-specific tasks and delivery records, verify disjoint supplier coverage and compatible physical units for each activity. Keep independent custody and pooled-fund routine operations outside."
+      unit: "h"
+      frequency: "Each completed task and supplier reporting interval"
+      temporal_coverage: "Actual delegated work and verified closeout activities"
+      site_scope: "Included manager and supplier service regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched procurement and output record, actual workload evidence and overlap reconciliation"
+    - protocol_id: cp_materials
+      process_id: "db_discretionary_management"
+      flow_role: "office_paper, office_paper_waste"
+      record_type: "Consumable issue and separate waste transfer records"
+      raw_fields: "Grade, actual use, documented mass, separately transferred quantity and treatment route"
+      collection_method: "Match actual issue and use to the mandate, apply measured or verified unit mass, and reconcile waste handling and treatment records."
+      unit: "kg"
+      frequency: "Each issue or waste transfer period"
+      temporal_coverage: "Actual material use, transfer and treatment periods"
+      site_scope: "Included workplaces and treatment regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Materials logs, measurement or conversion basis and transfer and treatment evidence"
+  calculation_rules:
+    - id: count_reconciled_periods
+      applies_to: "accepted_management_period"
+      rule: "Count each unique eligible trustee, external manager, effective mandate, DB asset scope and accepted non-overlapping interval once. Verify positive eligible duration and actual allocation management or a documented decision to continue after review. Require linked trustee reconciliation of the matched closeout. Count zero for merely scheduled, inactive, undelivered or unresolved periods. Sum actual eligible calendar days without double counting overlapping records. Keep partial intervals separate from full periods."
+      inputs:
+        - cp_management_period
+      output: "Eligible period count in Item(s) and actual effective duration in d"
+      source_ids:
+        - ds-smith-trustee-2023
+        - ds-smith-trustee-2024
+        - adm-uk-trustee-2025
+    - id: assign_physical_exchanges
+      applies_to: "manager_electricity, workstation_production, mandate_compute, delegated_operations, office_paper, office_paper_waste"
+      rule: "Add the directly evidenced quantity and the assigned share of the residual pool. Multiply the residual pool by the eligible measured driver divided by the positive matched total driver. For equipment production, use eligible utilization over evidenced lifetime utilization. Reconcile pool and coverage so each task and actual quantity is included once."
+      inputs:
+        - cp_electricity
+        - cp_devices
+        - cp_compute
+        - cp_delegation
+        - cp_materials
+      output: "Attributable activity quantities in their own units"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_per_accepted_period
+      applies_to: "all inventory flows"
+      rule: "Divide in-scope attributable quantities by the positive number of accepted periods in the same resource population and declared comparable duration and remit. Use measured totals directly for one accepted period and its attributable resources. Segregate partial periods, changes and time gaps in pooled results."
+      inputs:
+        - cp_management_period
+        - "attributable activity quantities"
+      output: "Physical exchanges per reference flow in their own units"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_active_mandate
+      applies_to: "accepted_management_period"
+      requirement: "Establish manager and trustee identities by code, actual delegated authority and eligible invested DB scope. Require active work, dated issue and trustee confirmation of the matched period. A no-trade period requires evidenced review and confirmed decision to continue."
+      evidence: "cp_management_period, executed remit, work record, relevant independent confirmation and reconciliation"
+    - id: quality_attributable_resources
+      applies_to: "all inventory flows"
+      requirement: "Verify geographic, temporal and coverage matches and use the compatible original activity units. Distinguish documented non-use from unavailable measurement. Disclose material data gaps, model boundaries, overlaps, and allocation sensitivity."
+      evidence: "cp_electricity, cp_devices, cp_compute, cp_delegation and cp_materials"
+    - id: quality_timing_and_scope
+      applies_to: "all inventory flows"
+      requirement: "Retain coded period, activity and supplier linkages and actual active duration. Trace scope changes, delayed closeout and corrections without disclosing member details, exact portfolio positions, investment strategy, values or facility identities."
+      evidence: "cp_management_period and dated operating and supplier records"
+validation_rules:
+  - rule_id: validate_delegated_management
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm an external manager performed actual discretionary allocation management of an invested UK DB scope under an effective mandate. Exclude trustee governance, advice only, member administration, holding without decision work, custody and other separately supplied services."
+    source_ids:
+      - unsd-cpc3-pension-management
+      - ds-smith-trustee-2024
+      - adm-uk-trustee-2025
+      - tpr-fiduciary-roles
+  - rule_id: validate_period_close
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify 1 Item(s) for each unique eligible non-overlapping reporting cycle with positive effective duration, matched records, received deliverable and trustee reconciliation. Verify any no-trade period through actual review and a recorded continuation decision. Exclude pending, duplicate, suspended and inactive time or intervals as applicable."
+    source_ids:
+      - ds-smith-trustee-2023
+      - ds-smith-trustee-2024
+      - adm-uk-trustee-2025
+  - rule_id: validate_operating_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require a positive denominator tied to resource coverage and compatible physical units. Confirm disjoint allocation and supplier coverage, clarify any measurement gaps, and exclude investment capital, benefit payments, portfolio emissions and financial proxies from physical quantities."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "External discretionary management service for one reconciled period of a UK defined-benefit pension asset mandate"
+  downstream_use: "Use as an operating service input where DB remit, external supplier role, duration and physical coverage are comparable."
+  allowed_use: "Physically evidenced actually performed mandate period accepted and reconciled by the trustee"
+  excluded_use: "Whole pension scheme or invested portfolio footprint, consultancy, member administration, independent custody, trustee governance and monetary proxies"
+  required_metadata: "Coded trustee and external manager, effective delegated DB scope, reporting and active intervals, actual work or supervised continuation, report and closeout status, operating regions, supplier and physical coverage"
+  required_quality_disclosure: "Active duration and exclusions, no-trade evidence when relevant, reporting and correction times, boundary and allocation, supplier overlap, data gaps and sensitivity"
+  update_trigger: "Change in reported mandate scope, active period, provider or participating supplier, work delivery model, allocation driver or significant measured activity"
+data_sources:
+  - id: "unsd-cpc3-pension-management"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 393–394, subclasses 71640, 71690 and 71702. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=393"
+    used_for: "Pension investment allocation management and distinction from administration, consulting and pooling without management."
+  - id: "ds-smith-trustee-2023"
+    type: "literature"
+    reference: "DS Smith Group Pension Scheme Trustee, Annual Implementation Statement for the year ended 30 April 2023, §1, pp. 1–2 and §6, pp. 8–9. https://www.dssmith.com/contentassets/a08edd37be584cfa8d9675fb20cbc3ac/ds-smith_implementation-statement-30-april-2023-vff.pdf#page=1"
+    used_for: "Actual invested DB assets, management by the named fiduciary provider, trustee review, and distinct advisory and DC roles. No matched private mandate or physical quantities."
+  - id: "ds-smith-trustee-2024"
+    type: "literature"
+    reference: "DS Smith Group Pension Scheme Trustee, Annual Implementation Statement for the year ended 30 April 2024, §1, pp. 1–2 and §6, pp. 9–10. https://www.dssmith.com/contentassets/a08edd37be584cfa8d9675fb20cbc3ac/ds-smith---implementation-statement.pdf#page=1"
+    used_for: "Evidence over a separate year of delegated DB management and trustee report review, with distinct advisory, independent oversight and underlying management roles. Does not provide the selected service closeout or physical quantities."
+  - id: "adm-uk-trustee-2025"
+    type: "literature"
+    reference: "ADM UK Pension Plan Trustees, Engagement Policy Implementation Statement for the year ended 31 March 2025, sections 1 and 3, PDF pp. 1 and 4. https://be.v3.aptiaoneview.co.uk/resources/files/ADM%20UK%20Pension%20Plan%20Implementation%20Statement%202025.pdf#page=4"
+    used_for: "A separate UK DB mandate with actually invested assets and fulfilled discretionary management while the provider also gave distinct advice. No matched terms, acceptance or physical inventory for a study."
+  - id: "tpr-fiduciary-roles"
+    type: "official_guidance"
+    reference: "The Pensions Regulator, Tender for fiduciary management services, sections Investment services provided under fiduciary management mandates, Oversight and Delegation. https://www.thepensionsregulator.gov.uk/en/document-library/scheme-management-detailed-guidance/funding-and-investment-detailed-guidance/tender-and-set-objectives-for-investment-service-providers/tender-for-fiduciary-management-services"
+    used_for: "General distinction between delegated decisions, advice and retained trustee oversight. Individual scope, fulfillment and resource records require study evidence."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "World Resources Institute and World Business Council for Sustainable Development, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Unit of analysis, system boundary, data quality and physical attribution. No case-specific physical quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3e588098f6aaba9cc7269e21fee875019d8c7a0f522afce3f7c512fabbaa1e8a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6432"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6432
+          line: 56
+          column: 1
+        end:
+          offset: 9380
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Effective trustee delegation to an external manager with funded defined-benefit assets in scope at the start of the service interval or established entry during the interval |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Actually performed discretionary management of a UK defined-benefit asset scope for one trustee-reconciled external mandate reporting period |\n| recursive_input_rule | Treat the pension fund and invested assets as starting conditions. Trace the manager's actual delegated decisions, monitoring, implementation coordination, reporting and closeout and the physical resources of verified integral purchased services. |\n| upstream_dataset_requirement | Match actual office and device resources, digital workloads, delegated operating support, materials and treatment in physical units by scope, geography and activity date. |\n| disclosure | Declare manager and trustee roles, active duration and closeout, actual resource locations at coarse resolution, service and supplier coverage and separation from custody, trustee governance and invested assets. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `include_performed_management` | Include attributable manager work on discretionary allocation review and decision, supervision of an evidenced continuation, implementation coordination within the mandate, and preparation, delivery and reconciliation of the management report. Keep the trustee's own operations, separate independent oversight and consultancy outside. | `ds-smith-trustee-2023` `ds-smith-trustee-2024` `adm-uk-trustee-2025` `tpr-fiduciary-roles` |\n| `split_underlying_services` | Treat deposited holdings and pooled positions as context. Include subcontracted activity only where the manager procures an integral task for the identified mandate and its physical activity is separable. Background operations of pooled assets, unrelated fund management, independent custody, market brokerage and trustee-procured work stay outside this scope. Use custody records only when relevant as independent confirmation of fulfilled work. | `ds-smith-trustee-2024` `adm-uk-trustee-2025` `tpr-fiduciary-roles` `ghgp-product-standard` |\n| `reconcile_effective_period` | Link active segments, decisions or documented monitored continuity, delivered reports, trustee reconciliation, and corrections to the same mandate and period. A dormant or suspended mandate, receipt of advice only or an unresolved closeout yields no eligible output. Separate actual shorter accepted periods from full periods and reconcile overlaps when a manager or remit changes. Use one declared reporting cadence for the same mandate and scope so a nested interim report does not repeat part of another counted period. | `ds-smith-trustee-2023` `ds-smith-trustee-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 73
+          text: "# External discretionary management of UK defined-benefit pension assets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6432
+              line: 56
+              column: 1
+            end:
+              offset: 6453
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15715"
+      family: "allocation"
+      span:
+        start:
+          offset: 15715
+          line: 202
+          column: 1
+        end:
+          offset: 17327
+          line: 210
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `subdivide_mandate_work` | Assign directly measured work and exchanges to this mandate first. Subdivide other mandates, consulting, defined-contribution management, trustee operations and separately procured services. Allocate a remaining common pool using a documented causal driver such as actual work or device time, metered workload or area-use time. Reconcile direct and assigned shares and disclose any residual. | `ds-smith-trustee-2024` `tpr-fiduciary-roles` `ghgp-product-standard` |\n| `deduplicate_supplier_coverage` | Trace which manager, affiliate or other supplier carried out each integral task and which equipment, power, computing and worker activity their inventories already cover. Do not add the same task as both a directly measured exchange and a purchased support exchange. Report delivery, monitoring and reconciliation as parts of one service, and identify any separately supplied outputs before allocation. | `ds-smith-trustee-2024` `adm-uk-trustee-2025` `ghgp-product-standard` |\n| `match_cohort_and_driver` | Match resource and output cohorts by reporting cadence, actual service duration, effective scope and supplier coverage. Retain attributable closeout and correction resources once by the originating period and actual activity date. Keep work for incomplete periods traceable and segregated until closure. Assets under management, investment flows, performance, fees, contributions and investment-related emissions provide no physical allocation basis. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 73
+          text: "# External discretionary management of UK defined-benefit pension assets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15715
+              line: 202
+              column: 1
+            end:
+              offset: 15755
+              line: 202
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25343"
+      family: "validation"
+      span:
+        start:
+          offset: 25343
+          line: 239
+          column: 1
+        end:
+          offset: 26635
+          line: 247
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_delegated_management` | Confirm an external manager performed actual discretionary allocation management of an invested UK DB scope under an effective mandate. Exclude trustee governance, advice only, member administration, holding without decision work, custody and other separately supplied services. | `unsd-cpc3-pension-management` `ds-smith-trustee-2024` `adm-uk-trustee-2025` `tpr-fiduciary-roles` |\n| `validate_period_close` | Verify 1 Item(s) for each unique eligible non-overlapping reporting cycle with positive effective duration, matched records, received deliverable and trustee reconciliation. Verify any no-trade period through actual review and a recorded continuation decision. Exclude pending, duplicate, suspended and inactive time or intervals as applicable. | `ds-smith-trustee-2023` `ds-smith-trustee-2024` `adm-uk-trustee-2025` |\n| `validate_operating_inventory` | Require a positive denominator tied to resource coverage and compatible physical units. Confirm disjoint allocation and supplier coverage, clarify any measurement gaps, and exclude investment capital, benefit payments, portfolio emissions and financial proxies from physical quantities. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 73
+          text: "# External discretionary management of UK defined-benefit pension assets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25343
+              line: 239
+              column: 1
+            end:
+              offset: 25365
+              line: 239
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_performed_management"
+      identity_kind: "explicit"
+      unit_id: "normative_6432"
+      source_span:
+        start:
+          offset: 7706
+          line: 71
+          column: 1
+        end:
+          offset: 8171
+          line: 71
+          column: 466
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "split_underlying_services"
+      identity_kind: "explicit"
+      unit_id: "normative_6432"
+      source_span:
+        start:
+          offset: 8172
+          line: 72
+          column: 1
+        end:
+          offset: 8746
+          line: 72
+          column: 575
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "reconcile_effective_period"
+      identity_kind: "explicit"
+      unit_id: "normative_6432"
+      source_span:
+        start:
+          offset: 8747
+          line: 73
+          column: 1
+        end:
+          offset: 9378
+          line: 73
+          column: 632
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_mandate_work"
+      identity_kind: "explicit"
+      unit_id: "normative_15715"
+      source_span:
+        start:
+          offset: 15809
+          line: 206
+          column: 1
+        end:
+          offset: 16303
+          line: 206
+          column: 495
+    - pointer: "/allocation_rules/1"
+      rule_id: "deduplicate_supplier_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_15715"
+      source_span:
+        start:
+          offset: 16304
+          line: 207
+          column: 1
+        end:
+          offset: 16816
+          line: 207
+          column: 513
+    - pointer: "/allocation_rules/2"
+      rule_id: "match_cohort_and_driver"
+      identity_kind: "explicit"
+      unit_id: "normative_15715"
+      source_span:
+        start:
+          offset: 16817
+          line: 208
+          column: 1
+        end:
+          offset: 17325
+          line: 208
+          column: 509
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_delegated_management"
+      identity_kind: "explicit"
+      unit_id: "normative_25343"
+      source_span:
+        start:
+          offset: 25419
+          line: 243
+          column: 1
+        end:
+          offset: 25836
+          line: 243
+          column: 418
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_period_close"
+      identity_kind: "explicit"
+      unit_id: "normative_25343"
+      source_span:
+        start:
+          offset: 25837
+          line: 244
+          column: 1
+        end:
+          offset: 26283
+          line: 244
+          column: 447
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_operating_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_25343"
+      source_span:
+        start:
+          offset: 26284
+          line: 245
+          column: 1
+        end:
+          offset: 26633
+          line: 245
+          column: 350
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6432"
+      source_span:
+        start:
+          offset: 6432
+          line: 56
+          column: 1
+        end:
+          offset: 6453
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6432"
+      source_span:
+        start:
+          offset: 6481
+          line: 60
+          column: 1
+        end:
+          offset: 7652
+          line: 67
+          column: 229
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15715"
+      source_span:
+        start:
+          offset: 15715
+          line: 202
+          column: 1
+        end:
+          offset: 15755
+          line: 202
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25343"
+      source_span:
+        start:
+          offset: 25343
+          line: 239
+          column: 1
+        end:
+          offset: 25365
+          line: 239
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3e588098f6aaba9cc7269e21fee875019d8c7a0f522afce3f7c512fabbaa1e8a"
+  generated_content_sha256: "sha256:6dbc907e4b16628d6252b5d54340b7ae30867801fe089f851354d614f631662d"

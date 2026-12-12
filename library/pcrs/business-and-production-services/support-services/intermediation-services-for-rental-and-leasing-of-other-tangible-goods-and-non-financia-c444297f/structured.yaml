@@ -1,10 +1,734 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85660"
-  title: "Intermediation services for rental and leasing of other tangible goods and non-financial intangible assets"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-rental-and-leasing-of-other-tangible-goods-and-non-financia-c444297f"
+  classification_refs: "CPC 3.0 85660 Intermediation services for rental and leasing of other tangible goods and non-financial intangible assets, narrower scope"
+  covered_products: "Paid UK digital marketplace intermediation of one completed rental of an ordinary household lawn mower between independent households"
+  excluded_products: "Principal rental, commercial or mixed household and business rental, vehicles, listings without completed mediation, physical equipment provision and separately supplied logistics, insurance or financial operations"
+  representative_product: "One distinct eligible booking with recorded handover, accepted return and final commercial closeout"
+  production_route: "Establish independent household roles, mediate booking, collect evidence of handover and return, then reconcile the settlement and documented adjustments"
+  market_state: "A performed marketplace service with completed rental and settled compensation at the declared cut-off"
+functional_unit:
+  what: "Broker and close a paid digital rental transaction for one ordinary household lawn mower within the declared UK household route"
+  how_much: "One distinct completed, accepted and financially closed intermediation episode"
+  how_well: "Match the same eligible mower rental and independent household roles to actual marketplace action, physical handover and confirmed accepted return, final rental payment and cleared positive marketplace remuneration"
+  how_long_or_cycle: "From attributable platform listing and booking work through confirmed return, settlement and actual exception processing at the declared cut-off"
+  reference_flow_link: "closed_mower_mediation"
+system_boundary:
+  rules:
+    - rule_id: boundary_roles
+      applies_to: "book_household_rental"
+      rule: "Include documented independent marketplace matching and booking of one household mower. Separate the household lender's provision of the equipment and the renter's physical use from the platform process. Verify the actual roles, including any separately supplied marketplace technology."
+      source_ids:
+        - unsd-cpc3-85660
+        - hygglo-uk-terms
+        - hygglo-mower-review
+    - rule_id: boundary_booking
+      applies_to: "book_household_rental"
+      rule: "Include attributable platform catalog, availability matching, booking and recorded digital coordination for handover or return. Physical collection, transport and handover have separate boundaries, even when the platform keeps their records."
+      source_ids:
+        - hygglo-workflow
+        - hygglo-uk-terms
+        - ghgp-product-standard
+    - rule_id: boundary_closeout
+      applies_to: "reconcile_return"
+      rule: "Include actual platform processing for accepted return, payment reconciliation, durable receipts and applicable digital document storage, and any provider-performed case work. Keep rental payment, platform fees, refunds and taxes as contextual evidence. Separate independent payment transfer, insurance and other distinct services."
+      source_ids:
+        - hygglo-return-closure
+        - hygglo-lender-payout
+        - hygglo-uk-terms
+        - ghgp-product-standard
+    - rule_id: boundary_status
+      applies_to: "reconcile_return"
+      rule: "Reconcile handover and accepted return independently of automated status, then match the rental payment, payout and positive retained marketplace fee to the booking. An early status flag, rating or booking charge alone cannot establish eligibility."
+      source_ids:
+        - hygglo-return-closure
+        - hygglo-lender-payout
+        - hygglo-status-correction
+boundary_abstraction:
+  declared_starting_condition: "An evidenced digital marketplace engagement in the UK for one ordinary household mower and two eligible independent households"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Attributable listing, item and date matching, digital handover or return coordination, payment administration, document retention through the stated coverage and actual closeout or exception work"
+  recursive_input_rule: "Link each actual purchased service at its verified boundary once. Reconcile direct operation and technology supplier coverage before adding exchanges."
+  upstream_dataset_requirement: "Match region, resource class, time and unit for electricity and contracted technology inputs. Document coverage for electricity and provider assets already included by another supplier."
+  disclosure: "Record de-identified eligibility, provider roles, evidenced booking, acceptance, payment disposition, cut-off, actual resource coverage and uncertainty. Publish no precise transaction locations, personal data, individual financial values or equipment activities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Closed paid digital intermediation for household lawn mower rental"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "De-identified booking key and UK market"
+    - "ordinary household mower and verified domestic use"
+    - "independent household lender and renter and platform roles"
+    - "actual marketplace booking work"
+    - "matched handover and accepted return"
+    - "applicable terms and payer role and cleared platform remuneration"
+    - "settlement and exception cut-off"
+    - "resource and supplier boundaries and material gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_episode
+    applies_to: "closed_mower_mediation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one eligible distinct episode. Duplicate bookings, invoices, charge or refund entries, reminders, reviews and ordinary extensions of one continuous rental add no outputs."
+  - id: measure_electricity
+    applies_to: "booking_electricity, closeout_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Measure the attributable electricity or calculate measured kW times matching operating hours. Reconcile meters, resource scopes, periods and overlaps before aggregation."
+  - id: measure_hosted_compute
+    applies_to: "booking_compute"
+    required_property_ref:
+      name: "Service time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use actual attributable instance hours within an evidenced supplier capacity class. Rental days and time of possession are contextual and do not measure platform workload."
+process_map:
+  - id: book_household_rental
+    name: "Match and book household mower rental"
+    inclusion: "required"
+    inclusion_condition: "From attributable listing and availability work through actual booking and documented digital coordination"
+    role: "Connect an independent household lender and renter for the eligible rental"
+    quantitative_reference: "Per closed_mower_mediation"
+  - id: reconcile_return
+    name: "Reconcile accepted return and settled remuneration"
+    inclusion: "required"
+    inclusion_condition: "Through evidenced final disposition at the declared cut-off"
+    role: "Verify eligible handover, return and settlement and record platform closeout and exceptions actually performed"
+    quantitative_reference: "closed_mower_mediation"
+process_inventory:
+  - id: book_household_rental
+    label: "Match and book household mower rental"
+    inputs:
+      product:
+        - row_id: booking_electricity
+          role: "Marketplace booking electricity"
+          name: "Grid electricity delivered to the marketplace booking site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable electricity of platform-operated catalog, matching and booking resources. Reconcile common meter loads and supplier-covered technology."
+          amount:
+            expression: "Use attributable meter kWh or measured kW multiplied by matching operating hours from cp_booking_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_booking_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: booking_compute
+          role: "Purchased booking compute"
+          name: "Purchased virtual computing service for marketplace booking"
+          flow_type: "product"
+          property_unit: "Service time / h"
+          description: "Use a purchased computing exchange when actual attributable provision and a compatible supplier inventory are documented. Separate workloads for other item categories, and reconcile embedded electricity and technology resources."
+          amount:
+            expression: "Use attributable operating instance hours from cp_booking_compute with matching capacity class and supplier coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_booking_compute
+              source_ids:
+                - hygglo-uk-terms
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_return
+    label: "Reconcile accepted return and settled remuneration"
+    inputs:
+      product:
+        - row_id: closeout_electricity
+          role: "Marketplace closeout electricity"
+          name: "Grid electricity delivered to the marketplace closeout site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include separately attributable electricity for return and financial reconciliation, electronic record handling and documented correction work. Reconcile any resources already included at booking or with supplier coverage."
+          amount:
+            expression: "Use attributable metered electricity, or measured kW multiplied by matching operating hours, from cp_closeout_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closeout_power
+              source_ids:
+                - hygglo-status-correction
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: closed_mower_mediation
+          role: "Closed paid mower rental intermediation"
+          name: "Closed paid digital intermediation for household lawn mower rental"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the distinct episode when marketplace work, household roles, physical handover, accepted return and cleared final compensation are supported by matched records."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_closed_rental
+              source_ids:
+                - unsd-cpc3-85660
+                - hygglo-uk-terms
+                - hygglo-return-closure
+                - hygglo-lender-payout
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "direct and purchased platform resources"
+    rule: "Subdivide by actual provider, activity and resource coverage. Attribute exclusive workload directly and reconcile platform-operated and separately supplied technology resources once."
+    source_ids:
+      - hygglo-uk-terms
+      - ghgp-product-standard
+  - rule_id: allocate_shared
+    applies_to: "common catalog, booking and closeout resources"
+    rule: "Allocate an indivisible physical total with a documented causal driver such as measured workload for comparable compute classes or measured staff-system time at comparable loads. Include all relevant uses in a positive denominator and reconcile attributable and residual quantities. Fees, rental duration and counts of digital status entries cannot substitute for resource measurements."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_exceptions
+    applies_to: "corrections, failure and closed cohort"
+    rule: "Associate actual provider-side return corrections, extensions and refund or cancellation work with the original episode and deduplicate it. Keep attributable work for comparable failed or canceled attempts in the closed cohort, with zero output. Separate actual household and third-party work."
+    source_ids:
+      - hygglo-uk-terms
+      - hygglo-status-correction
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_booking_power
+      process_id: "book_household_rental"
+      flow_role: "booking_electricity"
+      record_type: "Meter and scoped booking activity record"
+      raw_fields: "Meter and supply scope, measured kWh or measured kW and matching operating hours, attributable workload, coverage overlap"
+      collection_method: "Reconcile measured resource use with catalog and actual booking activity and document shared attribution"
+      unit: "kWh"
+      frequency: "Each relevant resource period"
+      temporal_coverage: "Actual marketplace catalog and booking work"
+      site_scope: "Platform electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load, matching workload and allocation evidence"
+    - protocol_id: cp_booking_compute
+      process_id: "book_household_rental"
+      flow_role: "booking_compute"
+      record_type: "Purchased compute activity and supplier record"
+      raw_fields: "Supplier scope, resource class, instance hours, attributed workload and covered resources"
+      collection_method: "Match actual compute use by capacity class and period and reconcile linked supplier resources with other exchanges"
+      unit: "h"
+      frequency: "Each applicable supplier period"
+      temporal_coverage: "Actual purchased activity for eligible booking work"
+      site_scope: "Supplier operating region and boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual utilization record and compatible supplier inventory"
+    - protocol_id: cp_closeout_power
+      process_id: "reconcile_return"
+      flow_role: "closeout_electricity"
+      record_type: "Meter and provider closeout work record"
+      raw_fields: "De-identified episode or cohort, measured kWh or measured kW and operating hours, provider closeout work, retained record coverage and overlap"
+      collection_method: "Reconcile electricity used for evidenced processing or support and remove supplier and earlier-scope overlap"
+      unit: "kWh"
+      frequency: "Each applicable closeout period"
+      temporal_coverage: "Actual provider closure and exception work through declared cut-off"
+      site_scope: "Platform closeout supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or matched measured load and provider workload records"
+    - protocol_id: cp_closed_rental
+      process_id: "reconcile_return"
+      flow_role: "closed_mower_mediation"
+      record_type: "Matched booking, fulfillment and commercial records"
+      raw_fields: "De-identified booking key, household and intended-use eligibility, item class, provider roles, booking and physical handover and accepted return, applicable terms and payer, durable receipts and cleared remuneration, correction and cut-off"
+      collection_method: "Reconcile the same episode across actual booking, transfer and return evidence and settled rental and platform payment records. Deduplicate reissued and corrected records."
+      unit: "Item(s)"
+      frequency: "Each final closure or documented correction"
+      temporal_coverage: "Actual booking through declared final disposition"
+      site_scope: "UK market and documented household and marketplace roles"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned marketplace record, handover and accepted return evidence and matching settled fee and rental records"
+  calculation_rules:
+    - id: count_closed
+      applies_to: "closed_mower_mediation"
+      rule: "Count 1 Item(s) for each distinct eligible episode with documented actual platform mediation, physical handover, accepted return, cleared rental payment and cleared positive marketplace remuneration at the cut-off. Count verified canceled or reversed cases as zero and track unresolved cases separately."
+      inputs:
+        - "cp_closed_rental and same-episode eligibility"
+        - "delivered service"
+        - "return and payment records"
+      output: "Distinct eligible closed intermediation count"
+      source_ids:
+        - hygglo-uk-terms
+        - hygglo-return-closure
+        - hygglo-lender-payout
+        - hygglo-status-correction
+    - id: calculate_power
+      applies_to: "booking_electricity, closeout_electricity"
+      rule: "Sum attributable meter kWh, or measured kW times matching operating hours. Apply measured-resource attribution and remove overlap before summation."
+      inputs:
+        - cp_booking_power
+        - "cp_closeout_power and documented physical allocation"
+      output: "Attributable kWh by resource and stage"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Divide each reconciled physical exchange total once by the matching positive count of distinct eligible closed episodes for the same case or cohort. Preserve separate nonoverlapping supply scopes."
+      inputs:
+        - "Verified and allocated physical quantities and eligible count from cp_closed_rental"
+      output: "Environmental inventory per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_roles
+      applies_to: "book_household_rental"
+      requirement: "Verify household roles and domestic purpose, equipment eligibility, UK marketplace and separate supplier responsibility."
+      evidence: "De-identified scoped eligibility and booking records"
+    - id: quality_closeout
+      applies_to: "closed_mower_mediation"
+      requirement: "Confirm physical handover and accepted return, rental clearing and positive marketplace remuneration for the same booking. Verify corrections and do not publish personal details, handover location or commercial amounts."
+      evidence: "cp_closed_rental, matched digital receipts and status history with independent fulfillment evidence"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Verify physical units, process and supplier boundary, operating period and allocation basis. Distinguish confirmed absence of use from an unresolved resource."
+      evidence: "Site, supplier and observed workload records"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "book_household_rental"
+    rule: "Require an actual independent UK platform intermediary, eligible mower and household rental between verified household parties for domestic use. Exclude principal supply and unfinished listings."
+    source_ids:
+      - unsd-cpc3-85660
+      - hygglo-uk-terms
+      - hygglo-mower-review
+  - rule_id: validate_closeout
+    applies_to: "closed_mower_mediation"
+    rule: "Require 1 Item(s) only for actual performed mediation with evidenced handover, accepted return and commercial closure. Flag unresolved return, unverified payout, cancellation-only fees and duplicate status or booking records."
+    source_ids:
+      - hygglo-return-closure
+      - hygglo-lender-payout
+      - hygglo-status-correction
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Require actual attributable mediated resources, verified supplier coverage, compatible units and positive eligible episode denominator. Flag quantities based on payments, charges, rental days or unverified digital activity."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Environmental inventory for one closed paid UK household lawn mower rental intermediation"
+  downstream_use: "background_dataset"
+  allowed_use: "Environmental accounting of comparable digital household mower rental intermediation with matched fulfillment, payment and platform boundaries"
+  excluded_use: "Household equipment production, rental principal service, equipment use, private travel, logistics, finance, insurance or rental advice"
+  required_metadata: "De-identified eligibility and roles, selected market, cut-offs, fulfillment and settlement status and supplier scope"
+  required_quality_disclosure: "Resource evidence gaps, shared allocations, documented corrections, cancelled episodes and third-party overlap"
+  update_trigger: "Change in supplier roles, booking and closeout evidence, product or household eligibility, scope of actual marketplace work or resource attribution"
+data_sources:
+  - id: "unsd-cpc3-85660"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, p.453, subclass 85660. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=453"
+    used_for: "Paid intermediation separate from rental supply, including household equipment between households"
+  - id: "hygglo-mower-review"
+    type: "literature"
+    reference: "Hygglo UK listing ddc-petrol-lawn-mower, exact item Reviews and borrower entry, accessed 3 December 2026. https://hygglo.com/uk/i/ddc-petrol-lawn-mower"
+    used_for: "First-person actual borrowing of the listed equipment, independent of reviews for other items"
+  - id: "hygglo-uk-terms"
+    type: "literature"
+    reference: "Hygglo UK Terms of use effective 24 November 2025, section 1 and sections 4–8, accessed 3 December 2026. https://hygglo.com/uk/tos"
+    used_for: "UK party and supplier roles, booking and separate financial and fee scopes"
+  - id: "hygglo-workflow"
+    type: "literature"
+    reference: "Hygglo Help Center, How Hygglo works, borrower and lender handover, return, payment and review passages, accessed 3 December 2026. https://help.hygglo.info/en/articles/10415333-how-hygglo-works"
+    used_for: "First-party workflow connecting platform booking with physical handover and return, and payment and review milestones"
+  - id: "hygglo-return-closure"
+    type: "literature"
+    reference: "Hygglo Help Center, How to complete a rental period, borrower and lender sections, current revision 22 October 2026, accessed 3 December 2026. https://help.hygglo.info/en/articles/10566831-how-to-complete-a-rental-period"
+    used_for: "Lender confirmation of return, closure before a review prompt and payout eligibility"
+  - id: "hygglo-lender-payout"
+    type: "literature"
+    reference: "Hygglo Help Center, How and when do lenders get paid, payout timing and fee breakdown sections, accessed 3 December 2026. https://help.hygglo.info/en/articles/10439823-how-and-when-do-lenders-get-paid"
+    used_for: "Separate return, payout status, third-party payment scope and rental invoice evidence"
+  - id: "hygglo-status-correction"
+    type: "literature"
+    reference: "Hygglo Help Center, What if a rental was marked as picked up or returned by mistake?, lender and status correction sections, accessed 3 December 2026. https://help.hygglo.info/en/articles/11532267-what-if-a-rental-was-marked-as-picked-up-or-returned-by-mistake"
+    used_for: "Erroneous status and payout trigger, provider-performed correction distinguished from physical disposition"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Physical attribution, boundary, allocation and data quality"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b2aafdcbe470007caa9e45f697df8c1b48bb6c61ef4db6544dec1cdadd074961"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6116"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6116
+          line: 58
+          column: 1
+        end:
+          offset: 8971
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An evidenced digital marketplace engagement in the UK for one ordinary household mower and two eligible independent households |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Attributable listing, item and date matching, digital handover or return coordination, payment administration, document retention through the stated coverage and actual closeout or exception work |\n| recursive_input_rule | Link each actual purchased service at its verified boundary once. Reconcile direct operation and technology supplier coverage before adding exchanges. |\n| upstream_dataset_requirement | Match region, resource class, time and unit for electricity and contracted technology inputs. Document coverage for electricity and provider assets already included by another supplier. |\n| disclosure | Record de-identified eligibility, provider roles, evidenced booking, acceptance, payment disposition, cut-off, actual resource coverage and uncertainty. Publish no precise transaction locations, personal data, individual financial values or equipment activities. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_roles` | book_household_rental | Include documented independent marketplace matching and booking of one household mower. Separate the household lender's provision of the equipment and the renter's physical use from the platform process. Verify the actual roles, including any separately supplied marketplace technology. | `unsd-cpc3-85660` `hygglo-uk-terms` `hygglo-mower-review` |\n| `boundary_booking` | book_household_rental | Include attributable platform catalog, availability matching, booking and recorded digital coordination for handover or return. Physical collection, transport and handover have separate boundaries, even when the platform keeps their records. | `hygglo-workflow` `hygglo-uk-terms` `ghgp-product-standard` |\n| `boundary_closeout` | reconcile_return | Include actual platform processing for accepted return, payment reconciliation, durable receipts and applicable digital document storage, and any provider-performed case work. Keep rental payment, platform fees, refunds and taxes as contextual evidence. Separate independent payment transfer, insurance and other distinct services. | `hygglo-return-closure` `hygglo-lender-payout` `hygglo-uk-terms` `ghgp-product-standard` |\n| `boundary_status` | reconcile_return | Reconcile handover and accepted return independently of automated status, then match the rental payment, payout and positive retained marketplace fee to the booking. An early status flag, rating or booking charge alone cannot establish eligibility. | `hygglo-return-closure` `hygglo-lender-payout` `hygglo-status-correction` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 265
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 61
+          text: "# UK digital intermediation for household lawn mower rentals"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6116
+              line: 58
+              column: 1
+            end:
+              offset: 6137
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_13717"
+      family: "allocation"
+      span:
+        start:
+          offset: 13717
+          line: 165
+          column: 1
+        end:
+          offset: 15044
+          line: 173
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | direct and purchased platform resources | Subdivide by actual provider, activity and resource coverage. Attribute exclusive workload directly and reconcile platform-operated and separately supplied technology resources once. | `hygglo-uk-terms` `ghgp-product-standard` |\n| `allocate_shared` | common catalog, booking and closeout resources | Allocate an indivisible physical total with a documented causal driver such as measured workload for comparable compute classes or measured staff-system time at comparable loads. Include all relevant uses in a positive denominator and reconcile attributable and residual quantities. Fees, rental duration and counts of digital status entries cannot substitute for resource measurements. | `ghgp-product-standard` |\n| `allocate_exceptions` | corrections, failure and closed cohort | Associate actual provider-side return corrections, extensions and refund or cancellation work with the original episode and deduplicate it. Keep attributable work for comparable failed or canceled attempts in the closed cohort, with zero output. Separate actual household and third-party work. | `hygglo-uk-terms` `hygglo-status-correction` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 265
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 61
+          text: "# UK digital intermediation for household lawn mower rentals"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 13717
+              line: 165
+              column: 1
+            end:
+              offset: 13757
+              line: 165
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21297"
+      family: "validation"
+      span:
+        start:
+          offset: 21297
+          line: 202
+          column: 1
+        end:
+          offset: 22346
+          line: 210
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | book_household_rental | Require an actual independent UK platform intermediary, eligible mower and household rental between verified household parties for domestic use. Exclude principal supply and unfinished listings. | `unsd-cpc3-85660` `hygglo-uk-terms` `hygglo-mower-review` |\n| `validate_closeout` | closed_mower_mediation | Require 1 Item(s) only for actual performed mediation with evidenced handover, accepted return and commercial closure. Flag unresolved return, unverified payout, cancellation-only fees and duplicate status or booking records. | `hygglo-return-closure` `hygglo-lender-payout` `hygglo-status-correction` |\n| `validate_inventory` | all inventory rows | Require actual attributable mediated resources, verified supplier coverage, compatible units and positive eligible episode denominator. Flag quantities based on payments, charges, rental days or unverified digital activity. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 265
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 61
+          text: "# UK digital intermediation for household lawn mower rentals"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21297
+              line: 202
+              column: 1
+            end:
+              offset: 21319
+              line: 202
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_6116"
+      source_span:
+        start:
+          offset: 7387
+          line: 73
+          column: 1
+        end:
+          offset: 7780
+          line: 73
+          column: 394
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_booking"
+      identity_kind: "explicit"
+      unit_id: "normative_6116"
+      source_span:
+        start:
+          offset: 7781
+          line: 74
+          column: 1
+        end:
+          offset: 8133
+          line: 74
+          column: 353
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_6116"
+      source_span:
+        start:
+          offset: 8134
+          line: 75
+          column: 1
+        end:
+          offset: 8601
+          line: 75
+          column: 468
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_status"
+      identity_kind: "explicit"
+      unit_id: "normative_6116"
+      source_span:
+        start:
+          offset: 8602
+          line: 76
+          column: 1
+        end:
+          offset: 8969
+          line: 76
+          column: 368
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_13717"
+      source_span:
+        start:
+          offset: 13830
+          line: 169
+          column: 1
+        end:
+          offset: 14122
+          line: 169
+          column: 293
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_13717"
+      source_span:
+        start:
+          offset: 14123
+          line: 170
+          column: 1
+        end:
+          offset: 14608
+          line: 170
+          column: 486
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_exceptions"
+      identity_kind: "explicit"
+      unit_id: "normative_13717"
+      source_span:
+        start:
+          offset: 14609
+          line: 171
+          column: 1
+        end:
+          offset: 15042
+          line: 171
+          column: 434
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_21297"
+      source_span:
+        start:
+          offset: 21392
+          line: 206
+          column: 1
+        end:
+          offset: 21693
+          line: 206
+          column: 302
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_21297"
+      source_span:
+        start:
+          offset: 21694
+          line: 207
+          column: 1
+        end:
+          offset: 22046
+          line: 207
+          column: 353
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_21297"
+      source_span:
+        start:
+          offset: 22047
+          line: 208
+          column: 1
+        end:
+          offset: 22344
+          line: 208
+          column: 298
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6116"
+      source_span:
+        start:
+          offset: 6116
+          line: 58
+          column: 1
+        end:
+          offset: 6137
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6116"
+      source_span:
+        start:
+          offset: 6165
+          line: 62
+          column: 1
+        end:
+          offset: 7314
+          line: 69
+          column: 280
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_13717"
+      source_span:
+        start:
+          offset: 13717
+          line: 165
+          column: 1
+        end:
+          offset: 13757
+          line: 165
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21297"
+      source_span:
+        start:
+          offset: 21297
+          line: 202
+          column: 1
+        end:
+          offset: 21319
+          line: 202
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b2aafdcbe470007caa9e45f697df8c1b48bb6c61ef4db6544dec1cdadd074961"
+  generated_content_sha256: "sha256:4831c1e90565269cfcde119a29acdabbfd1a24e5ff18a22c2f59341375e68592"

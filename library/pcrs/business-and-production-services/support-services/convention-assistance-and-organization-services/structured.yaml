@@ -1,10 +1,841 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85941"
-  title: "Convention assistance and organization services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.convention-assistance-and-organization-services"
+  classification_refs: "CPC 3.0 85941 Convention assistance and organization services, narrower scope"
+  covered_products: "Association-led organization and delivery of one registered, in-person professional convention edition with a documented education and exchange program and a recorded closeout"
+  excluded_products: "Standalone assistance and venue hire as outputs, independent accommodation and travel, trade fairs and trade shows as the principal output, and separately delivered online programs or independent ancillary outputs"
+  representative_product: "One completed, multi-day in-person professional association convention with delivered plenaries and scheduled learning sessions, access for registered delegates, and reconciled venue and production obligations"
+  production_route: "Establish edition remit and source venue → design program and manage registration → set up and deliver the in-person program → strike and reconcile delivery and suppliers"
+  market_state: "In-person program completed, controlled access and actual delivery evidenced, material changes recorded, and association has signed off the edition and reconciled the included supplier scope"
+functional_unit:
+  what: "One professional association’s organization and delivery of the in-person core program of a convention edition for registered delegates"
+  how_much: "1 completed and closed in-person convention edition"
+  how_well: "Evidence shows actual delivery of the primary professional program, registered delegate access, resolved or disclosed program changes, and edition-level supplier and organizer closeout"
+  how_long_or_cycle: "From the first attributable edition commissioning or planning activity through venue setup, the live core program, strike and organizer closeout at the declared observation cutoff"
+  reference_flow_link: "completed_edition"
+system_boundary:
+  rules:
+    - rule_id: core_program
+      applies_to: "Association and delegate service"
+      rule: "Require edition-specific delivered professional sessions and actual in-person access. Include planning, sourcing, registration, speaker coordination, setup, program delivery, strike and closeout. Include program venues and approved ancillary inputs only when they serve the defined core delivery. Keep separately contracted fundraising, hospitality and trade show output separate."
+      source_ids:
+        - unsd-cpc-85941
+        - pcma-registration-2016
+        - pcma-held-2017
+        - visit-austin-host-2017
+        - bermuda-participation-2017
+    - rule_id: host_and_suppliers
+      applies_to: "Organizer, host, venue and suppliers"
+      rule: "Match the contracting or in-kind supplier, physical task, time and location to the edition. Make the venue, production crew and association boundaries explicit. Source verified separable inputs, including materials, electricity, heat, cooling, refrigerant losses, water, cleaning, production equipment, freight and waste where material. Retain one card for each actual exchange. Use an evidenced supplier inventory or covered direct exchanges with any nonoverlapping residual services."
+      source_ids:
+        - austin-partner-program-2017
+        - visit-austin-host-2017
+        - nzce-measurement-2023
+        - ghg-product-standard
+    - rule_id: hybrid_split
+      applies_to: "In-person and online outputs"
+      rule: "A separately programmed stream or rebroadcast is a distinct output even if the organizer is the same. Exclude its solely attributable production, hosting, content distribution and remote viewing. Where onsite rooms, cameras or staff served both, trace their actual use and allocate only the in-person share. A stream belongs to the core boundary only to the extent that recorded production directly serves the covered in-person delivery, such as venue overflow or accessibility support for registered on-site delegates."
+      source_ids:
+        - pcma-live-2017
+        - ghg-product-standard
+    - rule_id: financial_boundary
+      applies_to: "Access and arrangements"
+      rule: "Register receipts, discounts, refunds, sponsor funds and in-kind items with separate roles. Reconcile contracts and actual financial or in-kind settlement during closeout. Report supporting physical activity, even when an included resource is provided at no charge. Never substitute a fee, economic impact estimate or sponsorship offer for physical inventory. Include the association’s attributable booking or venue liaison work. Exclude delegate-arranged travel and lodging and identify separately supplied packages or side events."
+      source_ids:
+        - unsd-cpc-85941
+        - pcma-registration-2016
+        - pcma-hosted-buyers-2017
+        - austin-partner-program-2017
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "The association commissions or begins identifiable planning for one in-person convention edition."
+  starting_condition_role: "Start of the attributable foreground service. Procurement and program work can begin before registration opens."
+  product_classification_scope: "Delivery of one completed professional association convention edition within the broader assistance and organization activities of CPC 3.0 85941."
+  recursive_input_rule: "Include material outsourced functions assigned to the edition only once. Identify actual task, provider and whether its lifecycle inputs are separately measured or carried by the supplier model."
+  upstream_dataset_requirement: "Match nonoverlapping upstream inputs by actual geography, period, technology, service function and quantity unit. Use supplier coverage evidence before adding direct exchanges."
+  disclosure: "Document program delivery and closeout, venue-room and vendor scopes, force-majeure changes, allocated in-kind resources, separately delivered outputs, excluded travel and lodging, and material gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered and closed in-person professional association convention edition organization service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Association entity and program responsibility"
+    - "Stable edition key with name plus venue and dates"
+    - "Edition-specific scope and registration terms"
+    - "Evidence of core program delivery and registered access"
+    - "Actual in-person scale plus occupied venue area and hours"
+    - "Principal supplier and host roles"
+    - "Disclosed cancellations plus ancillary and online arrangements"
+    - "Dates of commissioning and strike plus sign-off and cutoff"
+    - "Actual resource coverage plus allocation drivers and open gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_edition
+    applies_to: "completed_edition"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Reconcile the original edition key with cp_edition and count each delivered and closed in-person edition once. Use the same N for all reference-normalized rows. Canceled editions, online outputs, repeated scans and multi-day sessions cannot increase N."
+  - id: preserve_basis
+    applies_to: "All inventory rows"
+    required_property_ref:
+      name: "Recorded exchange property"
+      uuid: ""
+    required_unit: "Recorded exchange unit"
+    rule: "Keep electricity, room service, device rental, catering, waste and other resource quantities in their observed units. Document conversions and preserve exact duration and area definitions. Keep physical quantities and cash separately."
+process_map:
+  - id: organize_edition
+    name: "Organization and delivery of one in-person edition"
+    inclusion: "required"
+    inclusion_condition: "The organizer supplies a dated professional program and evidences access and closeout"
+    role: "Edition planning, supplier and attendee coordination, setup, program delivery, strike and reconciliation"
+    quantitative_reference: "1 item"
+process_inventory:
+  - id: organize_edition
+    label: "Organization and delivery of one in-person edition"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Association office power"
+          name: "Grid electricity for the association’s edition work"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use metered electricity for attributable planning, registration and closeout work. Allocate shared office loads from actual hours or verified equipment use in the metering period."
+          amount:
+            expression: "Attributable office electricity in kWh divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: registration_hosting
+          role: "Hosted registration compute"
+          name: "External registration application compute service"
+          flow_type: "product"
+          property_unit: "Compute instance time / instance-hour"
+          description: "Include externally hosted compute for the in-person registrations when the supplier identifies service workload and separates it from linked digital registration or unrelated work."
+          amount:
+            expression: "Attributable hosted compute in instance-hours divided by N for the documented instance and geography."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_registration
+              source_ids:
+                - pcma-registration-2016
+                - nzce-measurement-2023
+            ranges: []
+        - row_id: meeting_room_service
+          role: "Contracted meeting space"
+          name: "Provision of an in-person convention meeting room"
+          flow_type: "product"
+          property_unit: "Room occupation time / room-hour"
+          description: "Use the actual room occupancy interval allocated to the core program where an applicable supplier inventory provides a room-hour basis. If the venue is disaggregated, this row can represent a verified residual room service only. Treat each materially distinct room/service specification separately."
+          amount:
+            expression: "Attributable meeting-room occupation hours divided by N for the matched room and supplier inventory."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_rooms
+              source_ids:
+                - visit-austin-host-2017
+                - nzce-measurement-2023
+            ranges: []
+        - row_id: venue_electricity
+          role: "Disaggregated venue power"
+          name: "Grid electricity supplied at the convention site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use this row where actual dedicated or allocated metering is consistent with the included convention area and time, and the same electricity is outside the venue and production supplier inventories."
+          amount:
+            expression: "Attributable venue electricity in kWh divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue_power
+              source_ids:
+                - nzce-measurement-2023
+                - ghg-product-standard
+            ranges: []
+        - row_id: projector_rental
+          role: "Rented session projector"
+          name: "Digital presentation projector rental service"
+          flow_type: "product"
+          property_unit: "Equipment time / projector-hour"
+          description: "Record contracted presentation-projector use for the in-person sessions, if used. Reconcile equipment and period against producer and venue invoices before including a separate rental. Keep streaming-specific kit and its allocated share distinct."
+          amount:
+            expression: "Attributable projector-hours divided by N for the matched model or category."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_projectors
+              source_ids:
+                - pcma-registration-2016
+                - pcma-live-2017
+                - nzce-measurement-2023
+            ranges: []
+        - row_id: catered_lunch
+          role: "Contracted lunch provision"
+          name: "Prepared convention lunch meal service"
+          flow_type: "product"
+          property_unit: "Number of meals / meal"
+          description: "Include a lunch delivered as part of the covered program only when the organizer or its appointed supplier is responsible and actual meal and coverage records are available. Distinguish menu-specific service models and separate included venue and catering loads."
+          amount:
+            expression: "Actual attributable prepared lunch meals divided by N by matched menu and service model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_lunch
+              source_ids:
+                - nzce-measurement-2023
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_edition
+          role: "Delivered service"
+          name: "Delivered and closed in-person professional association convention edition organization service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / item"
+          description: "This reference product crosses the organizer boundary when the defined program has been delivered, access is evidenced and the covered edition is closed."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_edition
+              source_ids:
+                - unsd-cpc-85941
+                - pcma-held-2017
+                - visit-austin-host-2017
+            ranges:
+              - role: allowed_range
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ghg-product-standard
+      waste:
+        - row_id: residual_waste
+          role: "Residual convention waste"
+          name: "Mixed non-recyclable convention residual waste"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / mass unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record separately measured mixed residual waste sent to the documented treatment route. Collect clean segregated recyclables and food waste as separate exchanges where material. Keep treatment already included by a supplier out of the disaggregated inventory."
+          amount:
+            expression: "Net attributable kilograms of residual waste divided by N, by treatment route."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - nzce-measurement-2023
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_first
+    applies_to: "Core program and other outputs"
+    rule: "Subdivide by supplier task, room, metered zone, equipment and operational interval. Assign exclusive loads directly to their served output. Retain the separate result for online programs, standalone trade shows, sponsor activations and side events. For an included edition canceled or reworked activity counts only to the extent it served that edition. A fully canceled separate edition produces no reference unit. Attribute shared preparation among those uses only with records."
+    source_ids:
+      - pcma-held-2017
+      - pcma-live-2017
+      - ghg-product-standard
+  - rule_id: shared_drivers
+    applies_to: "Common upstream and on-site service loads"
+    rule: "Apply Q_core = Q_direct + Q_shared × d_core / d_all for a defined exchange and comparable pool. d_all includes all benefiting uses plus idle capacity whenever the physical driver represents idle as a separate use. Use measured kWh where possible, comparable occupied area × time for comparable venue zones, or device-hours and logged staff time for the specific equipment or organization task. Keep unexplained and idle loads visible and reconcile the sums. If an evidenced driver remains unavailable, document the unresolved material share and test justified alternatives before releasing any quantitative result. Event revenue, attendance and venue-hour savings do not replace a verified causal driver."
+    source_ids:
+      - nzce-measurement-2023
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_office
+      process_id: "organize_edition"
+      flow_role: "Association office power"
+      record_type: "Office meter and work record"
+      raw_fields: "Meter ID, utility supply, billing period, metered kWh, venue excluded, eligible work time and total comparable work time"
+      collection_method: "Reconcile meter interval and work logs. Assign direct loads first and allocate the remaining office pool with a supported driver."
+      unit: "kWh"
+      frequency: "Per billing or meter interval"
+      temporal_coverage: "First edition work through the observation cutoff"
+      site_scope: "Association work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Match billing or calibrated meter records with time logs and retained driver totals"
+    - protocol_id: cp_registration
+      process_id: "organize_edition"
+      flow_role: "Hosted registration compute"
+      record_type: "Supplier usage export"
+      raw_fields: "Project and edition tags, work unit, instances, region, metered hours, access channel and covered services"
+      collection_method: "Join workload tags to the in-person channel. Subdivide supplier exports before assigning shared usage. Document any separately modelled storage or transfer."
+      unit: "instance-hour"
+      frequency: "Per workload or supplier reporting interval"
+      temporal_coverage: "Registration opening through reconciled closeout"
+      site_scope: "Supplier execution region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Retain traceable provider export and document the matching compute technology and cloud boundary"
+    - protocol_id: cp_rooms
+      process_id: "organize_edition"
+      flow_role: "Contracted meeting space"
+      record_type: "Venue contract and room completion record"
+      raw_fields: "Venue and room IDs, usable area, occupation start and end, setup and strike windows, covered utilities and support, competing uses"
+      collection_method: "Join room schedule to access, setup and release records. Include only actual held occupation, by room and mutually exclusive time intervals."
+      unit: "room-hour"
+      frequency: "Each occupied room and interval"
+      temporal_coverage: "Setup through venue release"
+      site_scope: "Each included venue and room"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Approved room schedule, signed release or use confirmation, facility inventory and overlap register"
+    - protocol_id: cp_venue_power
+      process_id: "organize_edition"
+      flow_role: "Disaggregated venue power"
+      record_type: "Venue metering and occupancy records"
+      raw_fields: "Supply and meter IDs, territorial grid, dates, interval kWh, zones, room areas and schedules of all material users"
+      collection_method: "Use dedicated readings where possible. Subtract dedicated loads before allocating any common residual pool using a verified physical driver. Do not add this row for electricity already included."
+      unit: "kWh"
+      frequency: "Per meter interval and zone"
+      temporal_coverage: "From setup to venue release"
+      site_scope: "Included venue meters and zones"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Venue energy export, room schedules, calibration details and reconciliation to the supplier coverage register"
+    - protocol_id: cp_projectors
+      process_id: "organize_edition"
+      flow_role: "Rented session projector"
+      record_type: "Rental checkout and session-use records"
+      raw_fields: "Equipment category and asset ID, supplier, installed venue, use windows, idle and shared use, covered electricity and asset lifecycle"
+      collection_method: "Join checked-out assets to actual program and operation. Attribute dedicated time directly and allocate documented shared hours. Make any rental-idle treatment explicit."
+      unit: "projector-hour"
+      frequency: "Per asset and event shift"
+      temporal_coverage: "Delivery and installation through return"
+      site_scope: "On-site core rooms and equipment depots where relevant"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Use logs, contract inventory and return record, reconciled to venue and producer coverage"
+    - protocol_id: cp_lunch
+      process_id: "organize_edition"
+      flow_role: "Contracted lunch provision"
+      record_type: "Caterer fulfillment and waste records"
+      raw_fields: "Service time and site, menu, actual prepared meals, unserved quantities, customer responsibilities and upstream coverage"
+      collection_method: "Reconcile prepared quantities with service completion. Keep leftovers and their treatment visible without charging meal production twice."
+      unit: "meal"
+      frequency: "Per catered lunch service"
+      temporal_coverage: "Meal production and delivery through recorded cleanup"
+      site_scope: "Caterer site and included core program venue"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier fulfillment statement, menu and production records, and evidence of overlap or separation"
+    - protocol_id: cp_waste
+      process_id: "organize_edition"
+      flow_role: "Residual convention waste"
+      record_type: "Waste manifests and bin or vehicle weighing logs"
+      raw_fields: "Stream and zone, container tare, gross and net mass, collection times, actual treatment and provider coverage"
+      collection_method: "Reconcile pickup net masses to the venue and dates. Split shared collections using representative weights by collection zone. Track changing destinations as separate routes."
+      unit: "kg"
+      frequency: "Per collection"
+      temporal_coverage: "From setup through final waste handover"
+      site_scope: "Included core program zones and the receiving route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weighing slips, signed handover, route records and allocation reconciliation"
+    - protocol_id: cp_edition
+      process_id: "organize_edition"
+      flow_role: "Delivered service"
+      record_type: "Edition delivery and organizer sign-off record"
+      raw_fields: "Edition key, responsibilities, original and final calendar, onsite scope, registration and access, changes, supplier reconciliations and cutoff"
+      collection_method: "Join association mandate, delivered schedule, controlled access evidence and supplier closeout by stable edition key. Check program changes, contracts, corrections and remaining issues."
+      unit: "item"
+      frequency: "Once per edition with subsequent disclosed corrections"
+      temporal_coverage: "From commissioning or identifiable planning to closeout"
+      site_scope: "Association and covered program venues"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated sign-off, delivered program, redacted access totals and reconciled supplier delivery records"
+  calculation_rules:
+    - id: core_count
+      applies_to: "completed_edition"
+      rule: "N = count of distinct edition keys with eligible core delivery, access and sign-off in cp_edition. N = 1 for a single eligible edition."
+      inputs:
+        - cp_edition
+      output: "Positive count of eligible reference outputs"
+      source_ids:
+        - unsd-cpc-85941
+        - pcma-held-2017
+    - id: allocate_inventory
+      applies_to: "All nonreference inventory rows"
+      rule: "For each matched exchange, sum its direct quantities and causally allocated shared quantities Q_core in that exchange’s recorded unit. Reconcile exclusive and allocated shares against the original pool and remove overlaps."
+      inputs:
+        - "Applicable resource protocol"
+        - "site and period"
+        - "direct and shared quantities"
+        - "included and total driver"
+        - "supplier coverage"
+      output: "Attributable exchange quantity by site and period"
+      source_ids:
+        - nzce-measurement-2023
+        - ghg-product-standard
+    - id: normalize_edition
+      applies_to: "All nonreference inventory rows"
+      rule: "Quantity per reference flow = sum of each exchange’s attributable Q_core across the eligible cohort divided by N. Keep each exchange in its matched physical or service unit. Never divide by delegates, delegate-days or room-hours."
+      inputs:
+        - allocate_inventory
+        - cp_edition
+        - N
+      output: "Exchange amount per one completed and closed in-person edition"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_delivery
+      applies_to: "Edition eligibility"
+      requirement: "Retain one joined, de-identified evidence chain for the association’s responsibilities, controlled access, delivered program, exceptions and closeout."
+      evidence: "Dated contract or association mandate, delivery log, access reconciliation and edition sign-off"
+    - id: dq_supplier
+      applies_to: "Supplied activities"
+      requirement: "Reconcile all material supplier and in-kind tasks to actual program windows and coverage. Distinguish verified absence from missing measurements. Use foreground quantities in consistent units and independently matched supplier data."
+      evidence: "Supplier activity and coverage matrix, dated confirmations, actual meter and activity logs and background-match record"
+    - id: dq_sharing
+      applies_to: "Shared loads and exclusions"
+      requirement: "Explain included versus separate services, drivers, idle shares, any uncertainty and differences among planning, ancillary activity and delivered program dates. Disclose excluded attendee travel and lodging and the partial inventory boundary."
+      evidence: "Reconciled physical driver totals, coverage and overlap matrix, sensitivity results and boundary disclosure"
+validation_rules:
+  - rule_id: validate_edition
+    applies_to: "Reference flow and eligibility"
+    rule: "Verify one stable edition key, responsible association, venue and actual dated professional program, registered access and signed organizer and supplier closeout. Compare documented changes and major exclusions with the declared boundary. An announcement or contract alone cannot establish delivery."
+    source_ids:
+      - unsd-cpc-85941
+      - pcma-registration-2016
+      - pcma-held-2017
+      - bermuda-participation-2017
+  - rule_id: validate_scope_split
+    applies_to: "Co-delivered activities"
+    rule: "Check contract and activity boundaries across association, host, venue, producer and other suppliers. Separate independent online delivery, trade show outputs and delegate travel or lodging. Flag shared resources without an evidenced split or duplicate direct and bundled inputs."
+    source_ids:
+      - unsd-cpc-85941
+      - pcma-live-2017
+      - ghg-product-standard
+  - rule_id: validate_quantity
+    applies_to: "Inventory and reporting"
+    rule: "Require N greater than zero, supporting records for material exchange amounts, compatible units and background scope, reconciliation to actual periods and supplies, and an explicit record of material unknowns. Keep estimated or unverified quantities outside completed quantitative claims. Confirm actual inventory amounts were never inferred from offered fees or event publicity."
+    source_ids:
+      - austin-partner-program-2017
+      - nzce-measurement-2023
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset when the foreground support, matched upstream inputs and review support that use"
+  downstream_use: "Use as a defined partial service inventory in conference procurement or a larger event-system study. Model travel, lodging, independent side events or digital programs separately where the study includes them."
+  allowed_use: "Comparable professional association in-person editions with the same output and declared comparability in scope, timing, area, scale and supplier coverage"
+  excluded_use: "Whole-event travel or economic impact footprint, stand-alone exhibition organization, online participation and generic CPC 3.0 85941 factor"
+  required_metadata: "Association, edition key, geography and dates, program and access scope, observation cutoff, venue area and hours, supplier boundaries, actual count N and drivers"
+  required_quality_disclosure: "Actual and excluded services, availability and traceability, shared loads and uncertainty, technology, geography and period of background sources, material unresolved quantities and identities"
+  update_trigger: "Changes in primary service function, core or side events, digital delivery, provider or venue asset mix, registration arrangements, or material physical driver and unit basis"
+data_sources:
+  - id: "unsd-cpc-85941"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 459, entries 85941 and 85942](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=459)"
+    used_for: "Defines convention organization, assistance, related arrangements and payment routes. Distinguishes trade shows."
+  - id: "pcma-registration-2016"
+    type: "literature"
+    reference: "[PCMA registration notice, 14 October 2016, opening paragraphs, Learning Labs and registration savings](https://www.pcma.org/press_release/convening-leaders-to-deliver-a-packed-and-inspiring-program-for-2017/)"
+    used_for: "Establishes the edition dates, commercial access offer and planned program. Conditional savings do not establish prices paid or participant lodging within scope."
+  - id: "pcma-held-2017"
+    type: "literature"
+    reference: "[PCMA post-event release, 24 February 2017, opening four paragraphs and Leaving a Legacy](https://www.pcma.org/press_release/pcmas-2017-convening-leaders-raises-bar-record-attendance/)"
+    used_for: "Confirms the actual Austin program, reported in-person attendance, host collaboration and distinct Foundation activity. Attendance is not sales or physical inventory."
+  - id: "visit-austin-host-2017"
+    type: "literature"
+    reference: "[Visit Austin, 9 January 2017, opening host and Convention Center statements](https://www.austintexas.org/articles/post/pcma-convening-leaders/)"
+    used_for: "Locates the core meeting and corroborates local host and venue roles. Forecasts and separate client events cannot stand in for edition quantities."
+  - id: "austin-partner-program-2017"
+    type: "official_guidance"
+    reference: "[City of Austin Council agenda item 20170928-015, 2017 Partner Programs, PDF p. 3, PCMA host-city sponsorships](https://services.austintexas.gov/edims/document.cfm?id=285430#page=3)"
+    used_for: "Identifies host-city partnership offers separate from a PCMA Foundation side event. Offered amounts and forecast attendees are neither settled receipts nor physical resources."
+  - id: "bermuda-participation-2017"
+    type: "literature"
+    reference: "[Bermuda Tourism Authority Q1 2017 Report, PDF p. 23, Sales Engagement Event, Professional Convention Management Association](https://www.gotobermuda.com/sites/default/files/2025-10/q1_2017_corporate_report_public.pdf#page=23)"
+    used_for: "Recipient-side corroboration of the dated Austin edition, education, networking and an opening reception. Its approximate attendance is not used for the model."
+  - id: "pcma-live-2017"
+    type: "literature"
+    reference: "[PCMA Convene, 1 March 2017, opening paragraphs and Mash-Up Studio interview](https://www.pcma.org/the-digital-experience-institute-streamed-pcma-convening-leaders-2017/)"
+    used_for: "Documents actual separately produced LIVE programming, supplier roles and onsite studio overlap. The account does not quantify shared loads or justify carrying online participation into the reference."
+  - id: "pcma-hosted-buyers-2017"
+    type: "literature"
+    reference: "[PCMA Convene, The Convening Leaders Hosted-Buyer Program Is Getting Bigger, opening paragraph](https://www.pcma.org/the-convening-leaders-hosted-buyer-program-is-getting-bigger/)"
+    used_for: "Reports 40 hosted event organizers in the 2017 Austin edition. The different 2018 terms described later do not establish 2017 entitlements or individual payments."
+  - id: "nzce-measurement-2023"
+    type: "handbook"
+    reference: "[Net Zero Carbon Events Measurement Methodology, December 2023, § 5 and table 29, PDF pp. 63–64](https://www.netzerocarbonevents.org/wp-content/uploads/NZCE_Measurement-Methodology_AW_13-Dec-23.pdf#page=63)"
+    used_for: "Supports collection of venue, logistics, meals, materials, energy and waste activity data. Use applicable categories within this service boundary."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI and WBCSD Product Life Cycle Accounting and Reporting Standard, 2011, chapters 6–9](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard-EReader_041613_0.pdf)"
+    used_for: "Supports the unit of analysis, process boundary, primary data and allocation using subdivided and physically justified resource pools."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c9482d672e04bce81efed428744e1915569286e88ade25c3367c3ee978533275"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6926"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6926
+          line: 59
+          column: 1
+        end:
+          offset: 10689
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The association commissions or begins identifiable planning for one in-person convention edition. |\n| starting_condition_role | Start of the attributable foreground service. Procurement and program work can begin before registration opens. |\n| product_classification_scope | Delivery of one completed professional association convention edition within the broader assistance and organization activities of CPC 3.0 85941. |\n| recursive_input_rule | Include material outsourced functions assigned to the edition only once. Identify actual task, provider and whether its lifecycle inputs are separately measured or carried by the supplier model. |\n| upstream_dataset_requirement | Match nonoverlapping upstream inputs by actual geography, period, technology, service function and quantity unit. Use supplier coverage evidence before adding direct exchanges. |\n| disclosure | Document program delivery and closeout, venue-room and vendor scopes, force-majeure changes, allocated in-kind resources, separately delivered outputs, excluded travel and lodging, and material gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| core_program | Association and delegate service | Require edition-specific delivered professional sessions and actual in-person access. Include planning, sourcing, registration, speaker coordination, setup, program delivery, strike and closeout. Include program venues and approved ancillary inputs only when they serve the defined core delivery. Keep separately contracted fundraising, hospitality and trade show output separate. | unsd-cpc-85941, pcma-registration-2016, pcma-held-2017, visit-austin-host-2017, bermuda-participation-2017 |\n| host_and_suppliers | Organizer, host, venue and suppliers | Match the contracting or in-kind supplier, physical task, time and location to the edition. Make the venue, production crew and association boundaries explicit. Source verified separable inputs, including materials, electricity, heat, cooling, refrigerant losses, water, cleaning, production equipment, freight and waste where material. Retain one card for each actual exchange. Use an evidenced supplier inventory or covered direct exchanges with any nonoverlapping residual services. | austin-partner-program-2017, visit-austin-host-2017, nzce-measurement-2023, ghg-product-standard |\n| hybrid_split | In-person and online outputs | A separately programmed stream or rebroadcast is a distinct output even if the organizer is the same. Exclude its solely attributable production, hosting, content distribution and remote viewing. Where onsite rooms, cameras or staff served both, trace their actual use and allocate only the in-person share. A stream belongs to the core boundary only to the extent that recorded production directly serves the covered in-person delivery, such as venue overflow or accessibility support for registered on-site delegates. | pcma-live-2017, ghg-product-standard |\n| financial_boundary | Access and arrangements | Register receipts, discounts, refunds, sponsor funds and in-kind items with separate roles. Reconcile contracts and actual financial or in-kind settlement during closeout. Report supporting physical activity, even when an included resource is provided at no charge. Never substitute a fee, economic impact estimate or sponsorship offer for physical inventory. Include the association’s attributable booking or venue liaison work. Exclude delegate-arranged travel and lodging and identify separately supplied packages or side events. | unsd-cpc-85941, pcma-registration-2016, pcma-hosted-buyers-2017, austin-partner-program-2017, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 9
+              column: 1
+            end:
+              offset: 290
+              line: 9
+              column: 75
+          text: "# Organization of an in-person professional association convention edition"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6926
+              line: 59
+              column: 1
+            end:
+              offset: 6947
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19115"
+      family: "allocation"
+      span:
+        start:
+          offset: 19115
+          line: 230
+          column: 1
+        end:
+          offset: 20632
+          line: 237
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_first | Core program and other outputs | Subdivide by supplier task, room, metered zone, equipment and operational interval. Assign exclusive loads directly to their served output. Retain the separate result for online programs, standalone trade shows, sponsor activations and side events. For an included edition canceled or reworked activity counts only to the extent it served that edition. A fully canceled separate edition produces no reference unit. Attribute shared preparation among those uses only with records. | pcma-held-2017, pcma-live-2017, ghg-product-standard |\n| shared_drivers | Common upstream and on-site service loads | Apply Q_core = Q_direct + Q_shared × d_core / d_all for a defined exchange and comparable pool. d_all includes all benefiting uses plus idle capacity whenever the physical driver represents idle as a separate use. Use measured kWh where possible, comparable occupied area × time for comparable venue zones, or device-hours and logged staff time for the specific equipment or organization task. Keep unexplained and idle loads visible and reconcile the sums. If an evidenced driver remains unavailable, document the unresolved material share and test justified alternatives before releasing any quantitative result. Event revenue, attendance and venue-hour savings do not replace a verified causal driver. | nzce-measurement-2023, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 9
+              column: 1
+            end:
+              offset: 290
+              line: 9
+              column: 75
+          text: "# Organization of an in-person professional association convention edition"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19115
+              line: 230
+              column: 1
+            end:
+              offset: 19155
+              line: 230
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28584"
+      family: "validation"
+      span:
+        start:
+          offset: 28584
+          line: 268
+          column: 1
+        end:
+          offset: 30014
+          line: 276
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_edition | Reference flow and eligibility | Verify one stable edition key, responsible association, venue and actual dated professional program, registered access and signed organizer and supplier closeout. Compare documented changes and major exclusions with the declared boundary. An announcement or contract alone cannot establish delivery. | unsd-cpc-85941, pcma-registration-2016, pcma-held-2017, bermuda-participation-2017 |\n| validate_scope_split | Co-delivered activities | Check contract and activity boundaries across association, host, venue, producer and other suppliers. Separate independent online delivery, trade show outputs and delegate travel or lodging. Flag shared resources without an evidenced split or duplicate direct and bundled inputs. | unsd-cpc-85941, pcma-live-2017, ghg-product-standard |\n| validate_quantity | Inventory and reporting | Require N greater than zero, supporting records for material exchange amounts, compatible units and background scope, reconciliation to actual periods and supplies, and an explicit record of material unknowns. Keep estimated or unverified quantities outside completed quantitative claims. Confirm actual inventory amounts were never inferred from offered fees or event publicity. | austin-partner-program-2017, nzce-measurement-2023, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 9
+              column: 1
+            end:
+              offset: 290
+              line: 9
+              column: 75
+          text: "# Organization of an in-person professional association convention edition"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28584
+              line: 268
+              column: 1
+            end:
+              offset: 28606
+              line: 268
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "core_program"
+      identity_kind: "explicit"
+      unit_id: "normative_6926"
+      source_span:
+        start:
+          offset: 8185
+          line: 74
+          column: 1
+        end:
+          offset: 8728
+          line: 74
+          column: 544
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "host_and_suppliers"
+      identity_kind: "explicit"
+      unit_id: "normative_6926"
+      source_span:
+        start:
+          offset: 8729
+          line: 75
+          column: 1
+        end:
+          offset: 9377
+          line: 75
+          column: 649
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "hybrid_split"
+      identity_kind: "explicit"
+      unit_id: "normative_6926"
+      source_span:
+        start:
+          offset: 9378
+          line: 76
+          column: 1
+        end:
+          offset: 9986
+          line: 76
+          column: 609
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "financial_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6926"
+      source_span:
+        start:
+          offset: 9987
+          line: 77
+          column: 1
+        end:
+          offset: 10687
+          line: 77
+          column: 701
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_19115"
+      source_span:
+        start:
+          offset: 19228
+          line: 234
+          column: 1
+        end:
+          offset: 19814
+          line: 234
+          column: 587
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_19115"
+      source_span:
+        start:
+          offset: 19815
+          line: 235
+          column: 1
+        end:
+          offset: 20630
+          line: 235
+          column: 816
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_edition"
+      identity_kind: "explicit"
+      unit_id: "normative_28584"
+      source_span:
+        start:
+          offset: 28679
+          line: 272
+          column: 1
+        end:
+          offset: 29119
+          line: 272
+          column: 441
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_scope_split"
+      identity_kind: "explicit"
+      unit_id: "normative_28584"
+      source_span:
+        start:
+          offset: 29120
+          line: 273
+          column: 1
+        end:
+          offset: 29507
+          line: 273
+          column: 388
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_quantity"
+      identity_kind: "explicit"
+      unit_id: "normative_28584"
+      source_span:
+        start:
+          offset: 29508
+          line: 274
+          column: 1
+        end:
+          offset: 30012
+          line: 274
+          column: 505
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6926"
+      source_span:
+        start:
+          offset: 6926
+          line: 59
+          column: 1
+        end:
+          offset: 6947
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6926"
+      source_span:
+        start:
+          offset: 6975
+          line: 63
+          column: 1
+        end:
+          offset: 8112
+          line: 70
+          column: 217
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19115"
+      source_span:
+        start:
+          offset: 19115
+          line: 230
+          column: 1
+        end:
+          offset: 19155
+          line: 230
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28584"
+      source_span:
+        start:
+          offset: 28584
+          line: 268
+          column: 1
+        end:
+          offset: 28606
+          line: 268
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c9482d672e04bce81efed428744e1915569286e88ade25c3367c3ee978533275"
+  generated_content_sha256: "sha256:00debe86501b2f5d2876a1cd1333c165d3ea2e3b3b4b847cae40320ee5ecae78"

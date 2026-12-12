@@ -1,10 +1,738 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85112"
-  title: "Permanent placement services, other than executive search services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.permanent-placement-services-other-than-executive-search-services"
+  classification_refs: "CPC 3.0 85112, narrower"
+  covered_products: "External employer-paid contingency placement of one directly employed, full-time, permanent UK operational accounting or finance support hire"
+  excluded_products: "Other occupations, candidate-paid or retained search, labour supply, temporary-to-permanent transfer, fixed-term hires, internal recruiting, standalone screening, onboarding, training and employment after hire"
+  representative_product: "One completed external placement of an accounts assistant or a purchase ledger clerk into a defined permanent vacancy with the UK employer"
+  production_route: "Accept vacancy brief under fee terms → source and screen candidates → submit qualified candidates and coordinate selection → confirm direct permanent start → verify fee and commercial closeout"
+  market_state: "One eligible agency placement with employer-confirmed start and separately reconciled placement fee and any guarantee"
+functional_unit:
+  what: "Deliver one employer-confirmed direct permanent placement in a defined full-time operational accounting or finance support vacancy"
+  how_much: "One qualifying agency placement of one candidate into one approved vacancy with one employer"
+  how_well: "The agency can evidence sourcing, screening and referral of the hired candidate. The employer confirms actual start under its full-time open-ended employment contract. The agency and employer records match a success-only fee and the final status of any credit, replacement or refund to that placement."
+  how_long_or_cycle: "From authorized acceptance of the vacancy brief through employer confirmation of the actual start, including repeat rounds. Reconcile the separate commercial period through the documented fee and any guarantee closeout."
+  reference_flow_link: "completed_placement"
+system_boundary:
+  rules:
+    - rule_id: boundary_placement_work
+      applies_to: "foreground_system_boundary"
+      rule: "Include documented briefing, advertising and outreach, screening, tests and referral, interview coordination, offer support and actual start confirmation performed for the vacancy. Include rejected prospects, withdrawals and repeat rounds belonging to the same engagement. Include agency-bought inputs and integral employer or candidate participation in commissioned activities, such as a required joint interview, with separate role tags. Exclude independent employer recruitment, ordinary hiring administration, future employee work, commuting, relocation and training."
+      source_ids:
+        - unsd-cpc3-permanent-placement
+        - robert-half-uk-finance-relocation
+        - grafton-active-care-finance-placements
+        - ghgp-product-standard
+    - rule_id: boundary_completion
+      applies_to: "foreground_system_boundary"
+      rule: "Use the employer-confirmed actual start as the delivery event. At closure, match the success fee to the same placement and document absent, expired or settled guarantee terms. Track post-start claims, credits, refunds and replacement work in linked records. Report material closeout and guarantee work as a separate part of the original placement's inventory when performed under its terms. Employee activity stays outside the boundary. A no-start, cancellation or fully reversed placement fee contributes zero eligible output. Leave disputed fees and unresolved guarantee outcomes pending. A partial credit whose final reconciliation leaves a fee earned for the placement changes the commercial record and creates no additional output. Reconcile any guarantee replacement with the original vacancy and fee. The linked replacement cannot add a second output."
+      source_ids:
+        - uk-et-2201125-2019
+        - transaction-finance-recruitment-peterborough
+        - robert-half-annual-report-2024
+    - rule_id: boundary_failed_work
+      applies_to: "foreground_system_boundary"
+      rule: "Keep closed unsuccessful engagements and their resources identifiable with zero eligible outputs. Include actual unsuccessful work within the target vacancy in its case inventory. For a representative agency cohort also include separately tracked failed engagements belonging to the same comparable service and closed cohort, once each. Track open and unrelated work outside that cohort and retain its share of pooled resources in denominator records."
+      source_ids:
+        - unsd-cpc3-permanent-placement
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Authorized vacancy brief and signed employer–agency terms defining direct permanent hiring and a fee payable only for successful placement"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "UK employer-procured, contingency-based recruitment service delivered for one direct full-time, open-ended operational accounting or finance support hire"
+  recursive_input_rule: "Treat prior candidate profiles as starting information. Include their current processing, sourcing activity and the assignment's share of actually used digital and physical supply. Deduplicate supplier-covered resources and prior work carried forward under the same vacancy."
+  upstream_dataset_requirement: "Match measured resource, site, technology and period to supplier or background inventories. Reconcile hosted screening, recruitment advertising, interviews, support purchases and related travel to the activities each supplier inventory covers."
+  disclosure: "Vacancy and actual start evidence, fee and guarantee periods, scope and dates by participant, rejected candidates and abandoned work, restart links, shared-resource drivers, site and supplier coverage and evidential gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed contingency placement for one permanent finance support hire"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Pseudonymous engagement/employer/vacancy/hire keys"
+    - "job category and UK site"
+    - "employment term and hours"
+    - "signed success-only fee conditions"
+    - "dated stages and screening scope"
+    - "direct actual start evidence"
+    - "fee and any credit or replacement status"
+    - "resource coverage and activity dates"
+    - "work mode and campaign allocation basis"
+reference_flows:
+  []
+measurement_rules:
+  - id: placement_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one eligible placement per verified engagement, vacancy and confirmed start using cp_placement. Reconcile competing referrals and any linked replacement against the same vacancy before counting. Screens, interviews, offers and fee entries are activity or accounting records."
+  - id: passenger_distance
+    applies_to: "car_travel, rail_travel"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Multiply distance on each completed leg by in-scope passengers and retain mode. Use evidenced occupancy only when linking to a vehicle-kilometre inventory."
+process_map:
+  - id: direct_placement
+    name: "Source, screen and deliver the contracted direct placement"
+    inclusion: "required"
+    inclusion_condition: "Eligible one-vacancy UK finance support placement with a confirmed permanent start and reconciled commercial outcome"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: direct_placement
+    label: "Source, screen and deliver the contracted direct placement"
+    inputs:
+      product:
+        - row_id: work_electricity
+          role: "Office and endpoint electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute measured electricity to integral agency, employer and candidate activities where material. Partition shared supplies by supply and interval."
+          amount:
+            expression: "Measured and attributed electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_share
+          role: "Laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the production share of the actual device where material and net of supplier overlap. Keep equipment operation in the applicable electricity or supplier inventory."
+          amount:
+            expression: "Attributable laptop production item fraction per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_recruitment
+          role: "Hosted recruitment platform service"
+          name: "Hosted recruitment platform service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the actual hosted screening or applicant-tracking service if used and material. Match the chosen inventory item to supplier coverage. Disaggregate platform components when they have different coverage or drivers."
+          amount:
+            expression: "Attributed supplier service inventory item fraction per reference flow from cp_hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: car_travel
+          role: "Passenger car transport"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include evidenced completed car legs for integral recruitment work or interviews where material. Match vehicle class, energy source and occupancy when applying the transport inventory."
+          amount:
+            expression: "Attributable car passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: rail_travel
+          role: "Passenger rail transport"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include evidenced completed rail legs for integral recruitment work or interviews where material. Match route and traction where they affect the inventory."
+          amount:
+            expression: "Attributable rail passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_placement
+          role: "Completed eligible placement"
+          name: "Completed contingency placement for one permanent finance support hire"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the service once from linked agency delivery, employer-confirmed direct permanent start and closed commercial evidence. Retain only pseudonymous links and workload totals in the shared inventory."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_placement
+              source_ids:
+                - unsd-cpc3-permanent-placement
+                - uk-et-2201125-2019
+                - grafton-active-care-finance-placements
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Attribute directly logged materials, travel and activity to the vacancy. Keep all attempts in the same engagement, including rejected candidates and no-start rounds. A shortlist, referral, invoice, replacement and the employee's future labour carry no independent co-product."
+    source_ids:
+      - unsd-cpc3-permanent-placement
+      - ghgp-product-standard
+  - rule_id: allocate_shared_resources
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide campaign, site, device and supplier pools first. Attribute each residual by a measured or demonstrated causal driver with a positive matched total, including open, failed and other work that used the same pool. Match device use, staffed workstation-hours or supplier workload units to the underlying resource. Use logged recruiter time only where the pool is demonstrably time-driven. Record any unassigned remainder and test materially plausible drivers. In a multi-vacancy campaign, retain separately traceable outputs and actual shared work."
+    source_ids:
+      - grafton-active-care-finance-placements
+      - ghgp-product-standard
+  - rule_id: deduplicate_physical_resources
+    applies_to: "foreground_burden_allocation"
+    rule: "Trace separately paid, bundled and reimbursed activities to the same physical exchange using supplier coverage, meter boundaries and trip or service identifiers. Retain the invoice, fee and any credits as financial evidence. Placement fees, salaries and refund percentages cannot substitute for physical resource drivers."
+    source_ids:
+      - uk-et-2201125-2019
+      - robert-half-annual-report-2024
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_placement
+      process_id: "direct_placement"
+      flow_role: "completed_placement"
+      record_type: "Engagement, hiring and fee ledger"
+      raw_fields: "pseudonymous agency, employer, vacancy and candidate keys, signed brief and contingency conditions, employment terms and work schedule, sourced and screened workload, dated referral and start, start confirmation, fee and credit references, guarantee date and disposition, failed rounds, replacement and restart links"
+      collection_method: "Reconcile the terms and stages to agency delivery and employer records for the same actual start. Reconcile the charge to the vacancy and record any guarantee closeout separately."
+      unit: "Item(s)"
+      frequency: "each vacancy and status event"
+      temporal_coverage: "authorized brief through confirmed start with commercial closeout separately dated"
+      site_scope: "agency and UK employer interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "executed terms, screening and submission records, employer confirmation, and matched charge and closeout"
+    - protocol_id: cp_electricity
+      process_id: "direct_placement"
+      flow_role: "work_electricity"
+      record_type: "Meter and site-use records"
+      raw_fields: "site and interval, meter hierarchy, kWh, measured terminal load where separately evidenced, duration, role, phase, driver and matching pool total"
+      collection_method: "Partition dedicated readings and subtract nested coverage. Match work logs and allocate residual by a verified resource driver."
+      unit: "kWh"
+      frequency: "each site and supply interval"
+      temporal_coverage: "actual placement work and separately tagged post-start work"
+      site_scope: "covered work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "traceable readings and hierarchy, use records and total reconciliation"
+    - protocol_id: cp_assets
+      process_id: "direct_placement"
+      flow_role: "laptop_share"
+      record_type: "Device register and use logs"
+      raw_fields: "device type, matched production inventory, lifetime use or a reconciled period share, logged campaign use and matched total use"
+      collection_method: "Match asset records to inventory scope and track cumulative allocated shares. Use measured use time or equivalent documented use basis."
+      unit: "Item(s)"
+      frequency: "per asset and interval"
+      temporal_coverage: "evidenced periods of attributable agency or integral work"
+      site_scope: "sites using the devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "device evidence, lifetime or reconciled interval basis and allocation ledger"
+    - protocol_id: cp_hosting
+      process_id: "direct_placement"
+      flow_role: "hosted_recruitment"
+      record_type: "Supplier scope and tenant workload"
+      raw_fields: "actual solution, interval, region, service inventory unit, covered hardware, electricity and network, attributable workload and matched total"
+      collection_method: "Use measured tenant workload for each matching supplier inventory component, with coverage and double-count check."
+      unit: "Item(s)"
+      frequency: "each supplier interval"
+      temporal_coverage: "periods of attributable workload"
+      site_scope: "service region and included components"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier unit definition, matched workload and reconciled coverage"
+    - protocol_id: cp_travel
+      process_id: "direct_placement"
+      flow_role: "car_travel, rail_travel"
+      record_type: "Trip and reimbursement records"
+      raw_fields: "pseudonymous traveller role, unique leg, purpose, completed status, date, mode, class, distance, occupancy, reimbursement and supplier scope"
+      collection_method: "Match completed legs to commissioned activity. Separate shared purposes and deduplicate tickets, invoices and reimbursement."
+      unit: "pkm"
+      frequency: "each actual leg"
+      temporal_coverage: "in-scope trips by phase"
+      site_scope: "actual included routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "itinerary and distance basis, occupancy as applicable, and deduplication evidence"
+  calculation_rules:
+    - id: attribute_power
+      applies_to: "work_electricity"
+      rule: "Sum attributable measured kWh, independently measured terminal kWh and attributed residual meter pools after removing nested and supplier-covered quantities. Multiply each residual by the engagement's driver share of that same metered interval. Convert measured watt-hours to kWh by dividing by 1000."
+      inputs:
+        - cp_electricity
+      output: "Attributed electricity per reference flow (kWh)"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_assets_platform
+      applies_to: "laptop_share, hosted_recruitment"
+      rule: "Multiply the relevant lifetime or period production inventory by attributable use divided by corresponding total use. Where the asset pool covers a period, use a reconciled production share for that period. Apply the same matched-share logic separately to each hosting inventory component and account for overlap with local electricity, networks and hardware."
+      inputs:
+        - cp_assets
+        - cp_hosting
+      output: "Attributed production or service inventory item fraction per reference flow"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_travel
+      applies_to: "car_travel, rail_travel"
+      rule: "Sum documented leg distance times in-scope passengers by mode after reconciling multiple records and shared trip purposes. Where needed, link to vehicle inventory using verified occupancy."
+      inputs:
+        - cp_travel
+      output: "Attributed travel per reference flow (pkm)"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_outputs
+      applies_to: "all inventory rows"
+      rule: "Use actual attributable exchanges of the case, including unsuccessful rounds and any material linked closeout or guarantee work, for its single reference output. For an agency cohort, sum exchanges across all comparable closed engagements, including failures with no eligible output, then divide by the positive count of uniquely eligible placements in that cohort. Reconcile linked replacement work and exchanges once and tag post-start work separately."
+      inputs:
+        - cp_placement
+        - "attributed exchange quantities"
+      output: "Exchange amount per reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_placement
+      applies_to: "completed_placement"
+      requirement: "Match the actual employer start to agency delivery records, executed success-only terms and identifiable fee closeout. An accepted offer, ad, payment or provider aggregate alone is insufficient. Verify alternative referral and replacement chains."
+      evidence: "cp_placement, employer start confirmation and agency closeout evidence"
+    - id: quality_coverage
+      applies_to: "all inventory rows"
+      requirement: "Preserve geography, dates, technology, activity coverage and evidence for each material resource. Distinguish evidenced absence from unavailable measurements. Report role mix, work mode and allocation sensitivity. Keep incomplete resource coverage visible and withhold unsupported exchange amounts or ranges."
+      evidence: "cp_electricity, cp_assets, cp_hosting, cp_travel, supplier boundary and cohort records"
+    - id: quality_privacy
+      applies_to: "all inventory rows"
+      requirement: "Record pseudonymous trace links and workload totals. Keep original candidate, employment and invoice records with authorized custodians."
+      evidence: "Pseudonymous ledger and controlled source register"
+validation_rules:
+  - rule_id: validate_direct_route
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify employer and agency roles, executed contingency fee terms, actual sourcing, screening and submission, and direct full-time open-ended finance support employment. Reject labour supply, temporary conversion, fees due without success and unsupported job or fee scope."
+    source_ids:
+      - unsd-cpc3-permanent-placement
+      - uk-gov-employment-agency-overview
+      - transaction-finance-recruitment-peterborough
+  - rule_id: validate_placement_count
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify exactly 1 Item(s) linked to completed_placement with a unique employer-confirmed actual start, delivered agency work and a closed fee outcome traceable to the same vacancy. Keep a count pending during unresolved guarantee or fee disputes. Assign zero output to no-start and fully reversed cases. Reject duplicate claims for alternative referrals, payments or replacements."
+    source_ids:
+      - unsd-cpc3-permanent-placement
+      - uk-et-2201125-2019
+      - transaction-finance-recruitment-peterborough
+  - rule_id: validate_resource_reconciliation
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require a traceable amount and unit for each included exchange and material coverage of failed work within the eligible scope. Check positive matched denominators, shared driver coverage of all pool users and absence of double counting across participant, meter, supplier and reimbursement records. Examine each excluded or unavailable material resource before claiming completeness."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Purchased placement service for one qualifying permanent accounting or finance support hire"
+  downstream_use: "Background service input for a UK hiring scenario with matching occupation, contractual boundary, resource scope and workload"
+  allowed_use: "Directly purchased completed contingency placement of a full-time permanent UK finance support hire using evidenced start, closed fee and actual resource records"
+  excluded_use: "Broad recruitment averages, agency labour supply, temporary conversion, retained search, wage- or fee-based footprints and post-start employment"
+  required_metadata: "Placement qualifiers and phase dates, case or complete closed cohort, confirmation and commercial evidence, work and travel mode, scope by participant, supplier coverage and allocation"
+  required_quality_disclosure: "Observed omissions and data gaps, failed work and replacements, case versus cohort scope, pool boundaries, attribution and sensitivity"
+  update_trigger: "Changes to occupation or hours, direct employment relation, success fee terms, selection and delivery procedure, geography, work mode, platform or other resource coverage"
+data_sources:
+  - id: "unsd-cpc3-permanent-placement"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 445–446, subclasses 85111, 85112 and class 8512. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=445"
+    used_for: "Contingency fee, permanent hiring and agency activities, narrower scope and separation from retained search and labour supply."
+  - id: "uk-gov-employment-agency-overview"
+    type: "official_guidance"
+    reference: "GOV.UK, Employment agencies and businesses, Overview, “Employment agencies” and “Employment businesses”. https://www.gov.uk/employment-agencies-and-businesses/overview"
+    used_for: "UK workplace roles and direct employer distinction."
+  - id: "robert-half-uk-finance-relocation"
+    type: "literature"
+    reference: "Robert Half UK, Finance team relocation, “Business situation”, “Our approach” and “Value delivered”. https://www.roberthalf.com/gb/en/insights/case-studies/finance/finance-relocation"
+    used_for: "Actual targeted sourcing and multiple permanent UK finance placements. The unnamed client's individual starts, signed terms and fees are undisclosed."
+  - id: "grafton-active-care-finance-placements"
+    type: "literature"
+    reference: "Grafton Banks Finance, Multiple vacancies with a growing company in Kent, Active Care Group and CFO account. https://graftonbanksfinance.co.uk/clients/case-studies/multiple-vacancies-growing-company.php"
+    used_for: "Named client and supplier, two filled permanent accounts assistant posts, tailored shortlist and interview and offer stages. Exact dates, individual start and fee evidence are undisclosed."
+  - id: "uk-et-2201125-2019"
+    type: "literature"
+    reference: "UK Employment Tribunal, London Central, case 2201125/2019, reserved judgment, paras. 2, 20, 23, 29 and 32–35. https://assets.publishing.service.gov.uk/media/5dd2b820ed915d085ecf17cf/Miss_R_Dixon_-v-_Brian_Statt___others_-_Case_Number_2201125_2019_-_Full.pdf#page=5"
+    used_for: "Accounts assistant hired by David Higham Associates Ltd, actual 3 December 2018 start, recruitment fee paid by the employer and refund terms discussed. Signed original fee trigger, open-ended term and final refund disposition are unverified."
+  - id: "robert-half-annual-report-2024"
+    type: "literature"
+    reference: "Robert Half Inc., 2024 Annual Report, Part I, Item 1, Permanent placement talent solutions, PDF p. 14. https://www.roberthalf.com/content/dam/roberthalf/documents/us/en/indexed/investor-center/Robert%20Half_2024%20Annual%20Report.pdf#page=14"
+    used_for: "Group evidence of employer-paid fees for successful full-time placements and finance and administrative service lines. Unlinked to terms of any specific case."
+  - id: "transaction-finance-recruitment-peterborough"
+    type: "literature"
+    reference: "Transaction Recruitment, Peterborough finance recruitment, FAQ on roles, vetting, success-only employer fees, no retainer and rebate periods. https://www.transactionrecruitment.co.uk/locations/peterborough"
+    used_for: "UK provider's published finance recruitment route and conditional closeout. Exact terms vary by vacancy and require actual engagement records."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/product-standard"
+    used_for: "Boundary, activity evidence, subdivision and physical allocation. No default resource quantities or ranges."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:37ae006cf043afbfcb79952df1241e45f07aa54f6ca513ab5ad2aeaca1f08126"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6642"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6642
+          line: 56
+          column: 1
+        end:
+          offset: 10273
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized vacancy brief and signed employer–agency terms defining direct permanent hiring and a fee payable only for successful placement |\n| starting_condition_role | foreground_start |\n| product_classification_scope | UK employer-procured, contingency-based recruitment service delivered for one direct full-time, open-ended operational accounting or finance support hire |\n| recursive_input_rule | Treat prior candidate profiles as starting information. Include their current processing, sourcing activity and the assignment's share of actually used digital and physical supply. Deduplicate supplier-covered resources and prior work carried forward under the same vacancy. |\n| upstream_dataset_requirement | Match measured resource, site, technology and period to supplier or background inventories. Reconcile hosted screening, recruitment advertising, interviews, support purchases and related travel to the activities each supplier inventory covers. |\n| disclosure | Vacancy and actual start evidence, fee and guarantee periods, scope and dates by participant, rejected candidates and abandoned work, restart links, shared-resource drivers, site and supplier coverage and evidential gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_placement_work` | Include documented briefing, advertising and outreach, screening, tests and referral, interview coordination, offer support and actual start confirmation performed for the vacancy. Include rejected prospects, withdrawals and repeat rounds belonging to the same engagement. Include agency-bought inputs and integral employer or candidate participation in commissioned activities, such as a required joint interview, with separate role tags. Exclude independent employer recruitment, ordinary hiring administration, future employee work, commuting, relocation and training. | `unsd-cpc3-permanent-placement` `robert-half-uk-finance-relocation` `grafton-active-care-finance-placements` `ghgp-product-standard` |\n| `boundary_completion` | Use the employer-confirmed actual start as the delivery event. At closure, match the success fee to the same placement and document absent, expired or settled guarantee terms. Track post-start claims, credits, refunds and replacement work in linked records. Report material closeout and guarantee work as a separate part of the original placement's inventory when performed under its terms. Employee activity stays outside the boundary. A no-start, cancellation or fully reversed placement fee contributes zero eligible output. Leave disputed fees and unresolved guarantee outcomes pending. A partial credit whose final reconciliation leaves a fee earned for the placement changes the commercial record and creates no additional output. Reconcile any guarantee replacement with the original vacancy and fee. The linked replacement cannot add a second output. | `uk-et-2201125-2019` `transaction-finance-recruitment-peterborough` `robert-half-annual-report-2024` |\n| `boundary_failed_work` | Keep closed unsuccessful engagements and their resources identifiable with zero eligible outputs. Include actual unsuccessful work within the target vacancy in its case inventory. For a representative agency cohort also include separately tracked failed engagements belonging to the same comparable service and closed cohort, once each. Track open and unrelated work outside that cohort and retain its share of pooled resources in denominator records. | `unsd-cpc3-permanent-placement` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 195
+              line: 8
+              column: 1
+            end:
+              offset: 257
+              line: 8
+              column: 63
+          text: "# Contingency placement for one permanent finance support hire"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6642
+              line: 56
+              column: 1
+            end:
+              offset: 6663
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15678"
+      family: "allocation"
+      span:
+        start:
+          offset: 15678
+          line: 185
+          column: 1
+        end:
+          offset: 17233
+          line: 193
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocate_direct_work` | Attribute directly logged materials, travel and activity to the vacancy. Keep all attempts in the same engagement, including rejected candidates and no-start rounds. A shortlist, referral, invoice, replacement and the employee's future labour carry no independent co-product. | `unsd-cpc3-permanent-placement` `ghgp-product-standard` |\n| `allocate_shared_resources` | Subdivide campaign, site, device and supplier pools first. Attribute each residual by a measured or demonstrated causal driver with a positive matched total, including open, failed and other work that used the same pool. Match device use, staffed workstation-hours or supplier workload units to the underlying resource. Use logged recruiter time only where the pool is demonstrably time-driven. Record any unassigned remainder and test materially plausible drivers. In a multi-vacancy campaign, retain separately traceable outputs and actual shared work. | `grafton-active-care-finance-placements` `ghgp-product-standard` |\n| `deduplicate_physical_resources` | Trace separately paid, bundled and reimbursed activities to the same physical exchange using supplier coverage, meter boundaries and trip or service identifiers. Retain the invoice, fee and any credits as financial evidence. Placement fees, salaries and refund percentages cannot substitute for physical resource drivers. | `uk-et-2201125-2019` `robert-half-annual-report-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 195
+              line: 8
+              column: 1
+            end:
+              offset: 257
+              line: 8
+              column: 63
+          text: "# Contingency placement for one permanent finance support hire"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15678
+              line: 185
+              column: 1
+            end:
+              offset: 15718
+              line: 185
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23939"
+      family: "validation"
+      span:
+        start:
+          offset: 23939
+          line: 222
+          column: 1
+        end:
+          offset: 25401
+          line: 230
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_direct_route` | Verify employer and agency roles, executed contingency fee terms, actual sourcing, screening and submission, and direct full-time open-ended finance support employment. Reject labour supply, temporary conversion, fees due without success and unsupported job or fee scope. | `unsd-cpc3-permanent-placement` `uk-gov-employment-agency-overview` `transaction-finance-recruitment-peterborough` |\n| `validate_placement_count` | Verify exactly 1 Item(s) linked to completed_placement with a unique employer-confirmed actual start, delivered agency work and a closed fee outcome traceable to the same vacancy. Keep a count pending during unresolved guarantee or fee disputes. Assign zero output to no-start and fully reversed cases. Reject duplicate claims for alternative referrals, payments or replacements. | `unsd-cpc3-permanent-placement` `uk-et-2201125-2019` `transaction-finance-recruitment-peterborough` |\n| `validate_resource_reconciliation` | Require a traceable amount and unit for each included exchange and material coverage of failed work within the eligible scope. Check positive matched denominators, shared driver coverage of all pool users and absence of double counting across participant, meter, supplier and reimbursement records. Examine each excluded or unavailable material resource before claiming completeness. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 195
+              line: 8
+              column: 1
+            end:
+              offset: 257
+              line: 8
+              column: 63
+          text: "# Contingency placement for one permanent finance support hire"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23939
+              line: 222
+              column: 1
+            end:
+              offset: 23961
+              line: 222
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_placement_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6642"
+      source_span:
+        start:
+          offset: 8004
+          line: 71
+          column: 1
+        end:
+          offset: 8742
+          line: 71
+          column: 739
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_6642"
+      source_span:
+        start:
+          offset: 8743
+          line: 72
+          column: 1
+        end:
+          offset: 9732
+          line: 72
+          column: 990
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_failed_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6642"
+      source_span:
+        start:
+          offset: 9733
+          line: 73
+          column: 1
+        end:
+          offset: 10271
+          line: 73
+          column: 539
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_work"
+      identity_kind: "explicit"
+      unit_id: "normative_15678"
+      source_span:
+        start:
+          offset: 15772
+          line: 189
+          column: 1
+        end:
+          offset: 16134
+          line: 189
+          column: 363
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_15678"
+      source_span:
+        start:
+          offset: 16135
+          line: 190
+          column: 1
+        end:
+          offset: 16790
+          line: 190
+          column: 656
+    - pointer: "/allocation_rules/2"
+      rule_id: "deduplicate_physical_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_15678"
+      source_span:
+        start:
+          offset: 16791
+          line: 191
+          column: 1
+        end:
+          offset: 17231
+          line: 191
+          column: 441
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_direct_route"
+      identity_kind: "explicit"
+      unit_id: "normative_23939"
+      source_span:
+        start:
+          offset: 24015
+          line: 226
+          column: 1
+        end:
+          offset: 24433
+          line: 226
+          column: 419
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_placement_count"
+      identity_kind: "explicit"
+      unit_id: "normative_23939"
+      source_span:
+        start:
+          offset: 24434
+          line: 227
+          column: 1
+        end:
+          offset: 24948
+          line: 227
+          column: 515
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_23939"
+      source_span:
+        start:
+          offset: 24949
+          line: 228
+          column: 1
+        end:
+          offset: 25399
+          line: 228
+          column: 451
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6642"
+      source_span:
+        start:
+          offset: 6642
+          line: 56
+          column: 1
+        end:
+          offset: 6663
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6642"
+      source_span:
+        start:
+          offset: 6691
+          line: 60
+          column: 1
+        end:
+          offset: 7950
+          line: 67
+          column: 238
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15678"
+      source_span:
+        start:
+          offset: 15678
+          line: 185
+          column: 1
+        end:
+          offset: 15718
+          line: 185
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23939"
+      source_span:
+        start:
+          offset: 23939
+          line: 222
+          column: 1
+        end:
+          offset: 23961
+          line: 222
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:37ae006cf043afbfcb79952df1241e45f07aa54f6ca513ab5ad2aeaca1f08126"
+  generated_content_sha256: "sha256:04712acbd5a08d3e2d47cccf5916fe92b6a65ed0e7e92ed9f2a85b7006765523"

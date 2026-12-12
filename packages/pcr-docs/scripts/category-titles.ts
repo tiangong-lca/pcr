@@ -1,5 +1,9 @@
 /** Presentation labels only; canonical PCR identities and source text remain unchanged. */
 const zh: Readonly<Record<string,string>> = {
+  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0": "金融及相关服务、不动产服务和租赁服务",
+  "financial-and-related-services": "金融及相关服务",
+  "legal-and-accounting-services": "法律和会计服务",
+  "support-services": "支持服务",
   "electricity-gas-and-water-distribution-on-own-account": "电力、燃气和水的自营分配服务",
   "postal-and-courier-services": "邮政和快递服务",
   "supporting-transport-services": "运输支持服务",
@@ -91,6 +95,11 @@ const zh: Readonly<Record<string,string>> = {
   "yarn-and-thread-woven-and-tufted-textile-fabrics": "纱线、机织和簇绒织物",
 };
 const en: Readonly<Record<string,string>> = {
+  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0":
+    "Financial and related services; real estate services; and rental and leasing services",
+  "financial-and-related-services": "Financial and related services",
+  "legal-and-accounting-services": "Legal and accounting services",
+  "support-services": "Support services",
   "professional-technical-and-business-services-except-research-developmen-146375cf":
     "Professional, technical and business services (except research, development, legal and accounting services)",
 };

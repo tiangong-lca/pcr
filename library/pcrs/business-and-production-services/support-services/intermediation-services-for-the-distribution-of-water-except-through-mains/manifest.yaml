@@ -1,37 +1,68 @@
 schema_version: 1
-id: pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-water-except-through-mains
+id: "pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-water-except-through-mains"
 title:
-  en-US: "Intermediation services for the distribution of water, except through mains"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Fee-based brokerage of independently supplied raw water delivered by tanker"
+  zh-CN: "由独立供水方以罐车交付原水的收费经纪服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+version: "0.1.0"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "85686"
     title: "Intermediation services for the distribution of water, except through mains"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved_flow_identities:
+    - row_id: "reconciled_shipment"
+      reason: "Confirm a Tiangong product flow for the completed brokerage service for one accepted and reconciled off-mains raw-water tanker shipment."
+    - row_id: "office_electricity"
+      reason: "Confirm the electricity flow for the actual brokerage office supply geography and interface."
+    - row_id: "cloud_compute"
+      reason: "Confirm the hosted virtual processor exchange, native activity unit and provider inventory scope against the observed contract."
+    - row_id: "gateway_service"
+      reason: "Confirm the online payment gateway processing exchange and actual gateway service unit and scope."
+    - row_id: "laptop_share"
+      reason: "Confirm the laptop exchange and upstream coverage for the observed equipment."
+  evidence_limitations:
+    - "The Tamil Nadu 2021 BookWater order describes actual supplier agreements, an original water-supply invoice and filed consumer terms and payment policy, and reports supplier and invoice particulars. It gives historical market evidence for the narrower scope."
+    - "Obtain the actual buyer acceptance terms, measured shipment volume, documented grade and receipt, and reconciled disbursements and fee records under controlled access. The public order does not verify those shipment records, current terms or current market operation."
+    - "No case-level environmental activity, representative amount ranges, supplier inventory factors or verified exchange UUIDs were established. Use actual site, workload, device and payment processing records and match all material upstream layers during dataset production."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T13:32:40Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-008.md#cpc-85686
+    code: "85686"
+    mapping_type: narrower
+    scope: 独立卖方对同一笔散装原水订单接单并通过非管道罐车交付，由另行收取服务费的平台撮合，按一次可核查收货、已核算费用及卖方款项的发运归一。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-008.json
+updated_at_utc: "2026-12-02T13:26:40.198Z"

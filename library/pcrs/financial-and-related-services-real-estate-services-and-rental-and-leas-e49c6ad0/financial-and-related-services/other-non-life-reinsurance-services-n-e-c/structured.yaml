@@ -1,10 +1,715 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71439"
-  title: "Other non-life reinsurance services, n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-non-life-reinsurance-services-n-e-c"
+  classification_refs: "CPC 3.0 71439, narrower"
+  covered_products: "Actual proportional treaty assumption of one distinct block of UK standalone direct legal-expense coverage for a documented reconciled reporting period"
+  excluded_products: "Original insurance, retrocession, other risk lines including assistance and general liability, legal and litigation services, standalone administration, portfolio transfer or commutation alone, and investment activity"
+  representative_product: "One completed reporting period of quota-share cover for an attached original legal-expense block between the matched cedent and reinsurer"
+  production_route: "Verify original eligibility and live treaty → reconcile attached risks and effective share → evidence risk carried over the selected interval → close and reconcile the period between parties"
+  market_state: "Contracted assumption actually supplied by a separate reinsurer under a live treaty, evidenced for the defined block and reconciled period"
+functional_unit:
+  what: "Supply quota-share risk assumption on one defined block of directly underwritten UK legal-expense coverage"
+  how_much: "One reconciled treaty reporting period for the identified cedent, reinsurer, legal-expense block and attached proportional share"
+  how_well: "Verify executed terms, attachment of eligible original coverage, actual positive coverage duration and share, and reconciled period records on both sides. A qualifying period can have zero claims and no cash movement."
+  how_long_or_cycle: "One exact treaty reporting interval with stated opening and close boundaries, changes in attachment or share, and period reconciliation. Link attributable later handling and show maturity separately."
+  reference_flow_link: "covered_period"
+system_boundary:
+  rules:
+    - rule_id: bound_assumed_risk
+      applies_to: "foreground_system_boundary"
+      rule: "Include the reinsurer's actual period-specific contract administration, exposure recording, monitoring and close, including any in-scope incremental reporting and review by the cedent. Recognize the service from actual attached coverage. Keep original insurance, pricing advice, underlying claims or legal services, investment, acquisition and other lines outside the boundary."
+      source_ids:
+        - unsd-cpc3-legal-expense-reinsurance
+        - arag-uk-cedent-fy2024
+        - arag-se-assuming-fy2024
+    - rule_id: reconcile_reporting_period
+      applies_to: "foreground_system_boundary"
+      rule: "Match the treaty and amendments, underlying eligible attached risks and active days, effective share and both parties' period records. Resolve overlapping agreements, gaps and changes before counting. Exclude commutation or acquisition events as output and separate any replacement treaty. Record claims and recovery status when incurred without requiring a claim or a cash settlement for coverage to qualify."
+      source_ids:
+        - arag-uk-cedent-fy2024
+        - arag-se-assuming-fy2024
+    - rule_id: trace_later_treaty_work
+      applies_to: "foreground_system_boundary"
+      rule: "Link subsequent administrative and recovery work attributable to the same ceded exposures to the original period through trace references. Record resource timing separately and account for those exchanges once. Keep prior-treaty run-off and separate services apart. Disclose incomplete development or unavailable treatment data."
+      source_ids:
+        - arag-uk-cedent-fy2024
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Executed treaty covering already originally underwritten UK legal-expense contracts, with verified attached eligible business and effective share"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Proportional assumption of named originally underwritten UK standalone legal-expense risk by a distinct treaty reinsurer over one reconciled reporting period"
+  recursive_input_rule: "Treat original insurance as the declared starting condition. Include only measured resources from the reinsurer and the cedent's incremental interface with the same treaty. Reconcile supplier coverage and book each physical exchange once."
+  upstream_dataset_requirement: "Match purchased electricity, equipment, hosted or other support, consumables and waste treatment to evidenced activity, period, geography, unit and supplier boundary."
+  disclosure: "Report treaty and block, period and coverage maturity, assumptions and amendments, resources by role, service chronology, overlap checks, separately recorded later work and physical data gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled quota-share reporting period for one block of UK direct legal-expense cover"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "coded cedent and reinsurer and affiliation"
+    - "treaty and amendment keys"
+    - "original coverage and block definition"
+    - "geography and accounting interval"
+    - "documented ceded share and attachment basis"
+    - "active policy count and policy-time"
+    - "reconciled period and transfer or run-off flags"
+    - "supplier and resource coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_period_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_period to count 1 Item(s) for each unique completed reported period for one evidenced block and treaty relationship. A covered original policy, transaction or claim cannot create a separate output."
+  - id: measure_exposure_context
+    applies_to: "covered_period"
+    required_property_ref:
+      name: "Time and proportional share"
+      uuid: ""
+    required_unit: "policy-day and dimensionless share"
+    rule: "Record active covered policy-days by summing each eligible policy's verified time in the reporting interval. Separate effective share segments and overlapping or transferred exposure. Treat coverage exposure and the contract share as qualifiers, separate from the reference output count and from physical allocation."
+process_map:
+  - id: legal_expense_quota_share
+    name: "Supply and reconcile the period of assumed legal-expense risk"
+    inclusion: "required"
+    inclusion_condition: "Match the distinct parties, live proportional assumption, attached original policies and closed period"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: legal_expense_quota_share
+    label: "Supply and reconcile the period of assumed legal-expense risk"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Purchased electricity for treaty work"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include dedicated measured electricity or attributable office and remote work electricity. Reconcile meter and supplier boundaries."
+          amount:
+            expression: "Attributed measured electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_production
+          role: "Laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Attribute actual equipment production over supported use where material. Keep device operation within electricity or supplier scope."
+          amount:
+            expression: "Attributable laptop production fraction per reference flow from cp_devices."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_devices
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_computing
+          role: "Hosted computing service"
+          name: "Hosted computing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include actual material hosted computing with a verified supplier service-hour matching the used resource. Document infrastructure, energy and network coverage and record other purchased support separately."
+          amount:
+            expression: "Verified attributed service-hours per reference flow from cp_supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_paper
+          role: "Office paper consumed"
+          name: "Office printer paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include paper actually consumed in eligible treaty service work where measured."
+          amount:
+            expression: "Attributed paper consumed per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: covered_period
+          role: "Reconciled period of actual assumed cover"
+          name: "Reconciled quota-share reporting period for one block of UK direct legal-expense cover"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count once per unique reinsurer–cedent relationship, treaty, legal-expense block and reconciled period. Retain changes in attachment and share within the same period record."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_period
+              source_ids:
+                - unsd-cpc3-legal-expense-reinsurance
+                - arag-uk-cedent-fy2024
+                - arag-se-assuming-fy2024
+            ranges: []
+      waste:
+        - row_id: office_paper_waste
+          role: "Separately collected office paper waste"
+          name: "Separately collected waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include attributable paper separately transferred to documented treatment. Identify other physical streams and treatment separately."
+          amount:
+            expression: "Attributed office paper waste per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_party_resources
+    applies_to: "foreground_burden_allocation"
+    rule: "Allocate measured direct treaty exchanges first. Distinguish original insurance, other treaty business and any administration sold independently. Subdivide shared facilities, equipment and work by party and resource pool. Use measured equipment time, floor area-time or matched work or compute usage where causal. Include all users in period-matched pool totals and disclose unallocated quantities."
+    source_ids:
+      - arag-uk-cedent-fy2024
+      - ghgp-product-standard
+  - rule_id: separate_financial_coverage
+    applies_to: "foreground_burden_allocation"
+    rule: "Record contract proportions and financial amounts as risk and financial scope evidence. Determine physical shares from measured or justified causal drivers. Keep premiums, claim amounts, limits, investments and contractual shares out of physical quantities and allocation. No co-product is counted from period reports, claims or recoveries."
+    source_ids:
+      - arag-uk-cedent-fy2024
+      - arag-se-assuming-fy2024
+      - ghgp-product-standard
+  - rule_id: deduplicate_support_and_tail
+    applies_to: "foreground_burden_allocation"
+    rule: "Match common group resources, supplier packages and actual incremental cedent work. Count shared or supplier-covered exchanges once, allocating only the supported disjoint portions. Link attributed later work by coverage period and actual activity date and reconcile to the current period's totals."
+    source_ids:
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_period
+      process_id: "legal_expense_quota_share"
+      flow_role: "covered_period"
+      record_type: "Treaty coverage and reconciled period records"
+      raw_fields: "coded parties, treaty terms and amendments, original class and contract references, actual attachment and termination, effective share segments, active counts and days, reporting and run-off references, mutual reconciliation"
+      collection_method: "Match executed treaty, underlying eligible coverage, cedent cession record and reinsurer assumption record. Reconcile period differences and identify transfers, claim status and settlement or accrual separately."
+      unit: "Item(s)"
+      frequency: "each period and coverage change"
+      temporal_coverage: "selected reporting period plus separately dated attributable later work"
+      site_scope: "UK-origin block and evidenced treaty parties"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "executed terms, verified policy linkage and matched period ledgers"
+    - protocol_id: cp_electricity
+      process_id: "legal_expense_quota_share"
+      flow_role: "office_electricity"
+      record_type: "Meter and facility use records"
+      raw_fields: "supply region and voltage, intervals, kWh, meter hierarchy, dedicated share and pool driver"
+      collection_method: "Reconcile dedicated loads, nested meters and supplier coverage. Allocate residual electricity using matching measured activity."
+      unit: "kWh"
+      frequency: "each meter period"
+      temporal_coverage: "actual period work and separately dated later activity"
+      site_scope: "included office and remote work regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings, matched activities and meter balance"
+    - protocol_id: cp_devices
+      process_id: "legal_expense_quota_share"
+      flow_role: "laptop_production"
+      record_type: "Asset and device use records"
+      raw_fields: "device type, use and matching total, production boundary and useful life, existing allocated and supplier coverage"
+      collection_method: "Verify the asset and the matching production inventory. Allocate over documented use and check lifetime and supplier overlap."
+      unit: "Item(s)"
+      frequency: "each device and allocation period"
+      temporal_coverage: "attributable period and supported device life"
+      site_scope: "included device use and supply regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset and use ledger, supported life and allocation balance"
+    - protocol_id: cp_supplier
+      process_id: "legal_expense_quota_share"
+      flow_role: "hosted_computing"
+      record_type: "Supplier service use and coverage"
+      raw_fields: "attributable and total service hours, supplier regions and verified unit, hardware, power and network scope"
+      collection_method: "Match the actual service and workload to supplier evidence. Record other purchased support in its own units. Check overlap with measured onsite and other supplier exchanges."
+      unit: "h"
+      frequency: "each supplier reporting period"
+      temporal_coverage: "actual included service periods"
+      site_scope: "relevant supplier and user regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "definition and coverage of the matched service unit, workload and overlap checks"
+    - protocol_id: cp_materials
+      process_id: "legal_expense_quota_share"
+      flow_role: "office_paper, office_paper_waste"
+      record_type: "Consumable and waste records"
+      raw_fields: "actual paper grade, issue, measured mass and documented waste transfer and route"
+      collection_method: "Match issue and transfer to attributed work. Use measured mass or documented unit mass and reconcile the waste route and prior coverage."
+      unit: "kg"
+      frequency: "each issue or waste transfer"
+      temporal_coverage: "actual resource consumption and treatment periods"
+      site_scope: "included work regions and treatment geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "tracked use, weights and receiving treatment records"
+  calculation_rules:
+    - id: count_unique_periods
+      applies_to: "covered_period"
+      rule: "Count one per unique matched treaty, parties, legal-expense block and completed reporting period with positive actual attached risk duration. Keep share and days context as separate exposure fields. Subdivide changing terms within that period and resolve duplicate attachment or origin."
+      inputs:
+        - cp_period
+      output: "delivered and reconciled periods in Item(s)"
+      source_ids:
+        - arag-uk-cedent-fy2024
+        - arag-se-assuming-fy2024
+    - id: attribute_disjoint_work
+      applies_to: "office_electricity, laptop_production, hosted_computing, office_paper, office_paper_waste"
+      rule: "Add direct amounts and the residual resource amount multiplied by the attributable measured driver divided by its matched positive pool total. Reconcile provider, cedent and supplier overlap, and track the same measurement or later work once."
+      inputs:
+        - cp_electricity
+        - cp_devices
+        - cp_supplier
+        - cp_materials
+      output: "attributable exchange quantity in its own unit"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Divide attributable exchange quantities by the positive count of matched reporting periods within the same block, duration, exposure and resource boundary. Use actual totals for one period. Report any comparable multi-period aggregation with defined strata, separately tracked later work and summed count."
+      inputs:
+        - cp_period
+        - "attributed exchange quantities"
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_attached_cover
+      applies_to: "covered_period"
+      requirement: "Verify eligible original cover, both party roles, actual attachment, effective share, closure and mutually reconciled performance. Record financial-only evidence, absence of claims, and any prior or replacement coverage separately."
+      evidence: "cp_period, terms, original coverage and reconciled period records"
+    - id: quality_physical_scope
+      applies_to: "all inventory rows"
+      requirement: "Verify real attributable quantities, coverage, allocation and treatment. Distinguish documented absence from unavailable measurements or suppliers. Disclose significant data gaps and test allocation sensitivities."
+      evidence: "cp_electricity, cp_devices, cp_supplier, cp_materials and disjoint pool evidence"
+    - id: quality_temporal_trace
+      applies_to: "all inventory rows"
+      requirement: "Align coverage and resource intervals and separate subsequent work by actual activity period. Document development status and any incomplete later handling. Preserve trace identifiers without policyholder or litigation contents."
+      evidence: "cp_period and dated, reconciled resource records"
+validation_rules:
+  - rule_id: validate_assumption
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify documented original legal-expense coverage, separate legal parties, executed proportional treaty, positive eligible attachment and retention of the cedent's direct role. Reject original insurance, retrocession, other lines and services without assumption."
+    source_ids:
+      - unsd-cpc3-legal-expense-reinsurance
+      - arag-uk-cedent-fy2024
+      - arag-se-assuming-fy2024
+  - rule_id: validate_reference
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify 1 Item(s) represents one completed matched reporting period and block. Confirm duration, actual attachment, share and both parties' reconciliation. Exclude duplicate records and separate commutations, replacement and prior run-off. Confirm that claim counts and monetary values do not enter the reference count."
+    source_ids:
+      - arag-uk-cedent-fy2024
+      - arag-se-assuming-fy2024
+  - rule_id: validate_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require a positive matching denominator, evidence of material physical and purchased service exchanges, transparent party and supplier allocations and reconciled pool totals. Keep exact period scope, data gaps and maturity visible before claiming completeness."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Purchased proportional treaty service for one reconciled period of original UK legal-expense cover"
+  downstream_use: "Background service input for a comparable legal-expense block, duration, risk attachment, resources and party roles"
+  allowed_use: "Actual evidenced and reconciled quota-share legal-expense cover for one period or a comparable declared set of periods"
+  excluded_use: "General reinsurance footprint, original cover, other coverage lines, standalone legal services, investment and financial-amount proxies"
+  required_metadata: "Coded counterparties and affiliation, treaty, original coverage and geography, interval, effective share, exposure and reconciliation, reporting maturity, suppliers and allocation"
+  required_quality_disclosure: "Scope, actual proof and data gaps, coverage and runoff timing, disjoint resource treatment, overlaps, driver sensitivity and exclusions"
+  update_trigger: "Changes in block eligibility, attachment or share, treaty parties or periods, work mode, geography, suppliers or material resource coverage"
+data_sources:
+  - id: "unsd-cpc3-legal-expense-reinsurance"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, printed pp. 387–388, subclasses 71339, 71435 and 71439 and group 714. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=387"
+    used_for: "Direct legal-expense insurance, reinsurance as assumption of another insurer's original risk, and residual non-life classification."
+  - id: "arag-uk-cedent-fy2024"
+    type: "literature"
+    reference: "ARAG Legal Expenses Insurance Company Limited, FY2024 filed audited accounts, PDF p. 4 (principal activity), pp. 43–44 (Notes 2–3), p. 52 (Note 20) and pp. 56–57, 70 (Note 31). https://find-and-update.company-information.service.gov.uk/company/00103274/filing-history/MzQ4MDUyMTQ1NWFkaXF6a2N4/document#page=44"
+    used_for: "Actual direct legal-expense business distinct from inward and other lines, named active ARAG SE quota share from the 2024 transition, retained direct obligations and affiliation. Exact sub-block attachment and share, period settlement and resource data need study evidence."
+  - id: "arag-se-assuming-fy2024"
+    type: "literature"
+    reference: "ARAG SE, 2024 Annual Report filed at UK Companies House, management report, PDF pp. 12–13 (printed pp. 9–10), inward reinsurance. https://find-and-update.company-information.service.gov.uk/company/FC039732/filing-history/MzQ3NjIwNzY0M2FkaXF6a2N4/document#page=12"
+    used_for: "Assuming party corroborates inward treaty business from the same UK cedent. No sub-block attachment, cession share, receipt or physical inventory defaults."
+  - id: "arag-uk-company-profile"
+    type: "literature"
+    reference: "ARAG Group, UK company profile, Growth and development and ARAG in the UK today. https://www.arag.com/en/company/locations/uk/"
+    used_for: "Acquisition and distinct insurance and legal service roles. General group context without matched treaty or physical data."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional unit, system boundary, measured resources and physical allocation. No treaty-specific amounts."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:a3811e4f092583e85c512a0afbd7d97e5802d8a99e7621d048d700bd8c3a6a25"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6310"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6310
+          line: 56
+          column: 1
+        end:
+          offset: 8946
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Executed treaty covering already originally underwritten UK legal-expense contracts, with verified attached eligible business and effective share |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Proportional assumption of named originally underwritten UK standalone legal-expense risk by a distinct treaty reinsurer over one reconciled reporting period |\n| recursive_input_rule | Treat original insurance as the declared starting condition. Include only measured resources from the reinsurer and the cedent's incremental interface with the same treaty. Reconcile supplier coverage and book each physical exchange once. |\n| upstream_dataset_requirement | Match purchased electricity, equipment, hosted or other support, consumables and waste treatment to evidenced activity, period, geography, unit and supplier boundary. |\n| disclosure | Report treaty and block, period and coverage maturity, assumptions and amendments, resources by role, service chronology, overlap checks, separately recorded later work and physical data gaps. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `bound_assumed_risk` | Include the reinsurer's actual period-specific contract administration, exposure recording, monitoring and close, including any in-scope incremental reporting and review by the cedent. Recognize the service from actual attached coverage. Keep original insurance, pricing advice, underlying claims or legal services, investment, acquisition and other lines outside the boundary. | `unsd-cpc3-legal-expense-reinsurance` `arag-uk-cedent-fy2024` `arag-se-assuming-fy2024` |\n| `reconcile_reporting_period` | Match the treaty and amendments, underlying eligible attached risks and active days, effective share and both parties' period records. Resolve overlapping agreements, gaps and changes before counting. Exclude commutation or acquisition events as output and separate any replacement treaty. Record claims and recovery status when incurred without requiring a claim or a cash settlement for coverage to qualify. | `arag-uk-cedent-fy2024` `arag-se-assuming-fy2024` |\n| `trace_later_treaty_work` | Link subsequent administrative and recovery work attributable to the same ceded exposures to the original period through trace references. Record resource timing separately and account for those exchanges once. Keep prior-treaty run-off and separate services apart. Disclose incomplete development or unavailable treatment data. | `arag-uk-cedent-fy2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 59
+          text: "# Quota-share reinsurance of UK direct legal-expense cover"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6310
+              line: 56
+              column: 1
+            end:
+              offset: 6331
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14150"
+      family: "allocation"
+      span:
+        start:
+          offset: 14150
+          line: 187
+          column: 1
+        end:
+          offset: 15543
+          line: 195
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `subdivide_party_resources` | Allocate measured direct treaty exchanges first. Distinguish original insurance, other treaty business and any administration sold independently. Subdivide shared facilities, equipment and work by party and resource pool. Use measured equipment time, floor area-time or matched work or compute usage where causal. Include all users in period-matched pool totals and disclose unallocated quantities. | `arag-uk-cedent-fy2024` `ghgp-product-standard` |\n| `separate_financial_coverage` | Record contract proportions and financial amounts as risk and financial scope evidence. Determine physical shares from measured or justified causal drivers. Keep premiums, claim amounts, limits, investments and contractual shares out of physical quantities and allocation. No co-product is counted from period reports, claims or recoveries. | `arag-uk-cedent-fy2024` `arag-se-assuming-fy2024` `ghgp-product-standard` |\n| `deduplicate_support_and_tail` | Match common group resources, supplier packages and actual incremental cedent work. Count shared or supplier-covered exchanges once, allocating only the supported disjoint portions. Link attributed later work by coverage period and actual activity date and reconcile to the current period's totals. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 59
+          text: "# Quota-share reinsurance of UK direct legal-expense cover"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14150
+              line: 187
+              column: 1
+            end:
+              offset: 14190
+              line: 187
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21600"
+      family: "validation"
+      span:
+        start:
+          offset: 21600
+          line: 223
+          column: 1
+        end:
+          offset: 22770
+          line: 231
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_assumption` | Verify documented original legal-expense coverage, separate legal parties, executed proportional treaty, positive eligible attachment and retention of the cedent's direct role. Reject original insurance, retrocession, other lines and services without assumption. | `unsd-cpc3-legal-expense-reinsurance` `arag-uk-cedent-fy2024` `arag-se-assuming-fy2024` |\n| `validate_reference` | Verify 1 Item(s) represents one completed matched reporting period and block. Confirm duration, actual attachment, share and both parties' reconciliation. Exclude duplicate records and separate commutations, replacement and prior run-off. Confirm that claim counts and monetary values do not enter the reference count. | `arag-uk-cedent-fy2024` `arag-se-assuming-fy2024` |\n| `validate_inventory` | Require a positive matching denominator, evidence of material physical and purchased service exchanges, transparent party and supplier allocations and reconciled pool totals. Keep exact period scope, data gaps and maturity visible before claiming completeness. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 59
+          text: "# Quota-share reinsurance of UK direct legal-expense cover"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21600
+              line: 223
+              column: 1
+            end:
+              offset: 21622
+              line: 223
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_assumed_risk"
+      identity_kind: "explicit"
+      unit_id: "normative_6310"
+      source_span:
+        start:
+          offset: 7542
+          line: 71
+          column: 1
+        end:
+          offset: 8036
+          line: 71
+          column: 495
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "reconcile_reporting_period"
+      identity_kind: "explicit"
+      unit_id: "normative_6310"
+      source_span:
+        start:
+          offset: 8037
+          line: 72
+          column: 1
+        end:
+          offset: 8533
+          line: 72
+          column: 497
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "trace_later_treaty_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6310"
+      source_span:
+        start:
+          offset: 8534
+          line: 73
+          column: 1
+        end:
+          offset: 8944
+          line: 73
+          column: 411
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_party_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_14150"
+      source_span:
+        start:
+          offset: 14244
+          line: 191
+          column: 1
+        end:
+          offset: 14726
+          line: 191
+          column: 483
+    - pointer: "/allocation_rules/1"
+      rule_id: "separate_financial_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_14150"
+      source_span:
+        start:
+          offset: 14727
+          line: 192
+          column: 1
+        end:
+          offset: 15179
+          line: 192
+          column: 453
+    - pointer: "/allocation_rules/2"
+      rule_id: "deduplicate_support_and_tail"
+      identity_kind: "explicit"
+      unit_id: "normative_14150"
+      source_span:
+        start:
+          offset: 15180
+          line: 193
+          column: 1
+        end:
+          offset: 15541
+          line: 193
+          column: 362
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_assumption"
+      identity_kind: "explicit"
+      unit_id: "normative_21600"
+      source_span:
+        start:
+          offset: 21676
+          line: 227
+          column: 1
+        end:
+          offset: 22056
+          line: 227
+          column: 381
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_21600"
+      source_span:
+        start:
+          offset: 22057
+          line: 228
+          column: 1
+        end:
+          offset: 22454
+          line: 228
+          column: 398
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_21600"
+      source_span:
+        start:
+          offset: 22455
+          line: 229
+          column: 1
+        end:
+          offset: 22768
+          line: 229
+          column: 314
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6310"
+      source_span:
+        start:
+          offset: 6310
+          line: 56
+          column: 1
+        end:
+          offset: 6331
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6310"
+      source_span:
+        start:
+          offset: 6359
+          line: 60
+          column: 1
+        end:
+          offset: 7488
+          line: 67
+          column: 210
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14150"
+      source_span:
+        start:
+          offset: 14150
+          line: 187
+          column: 1
+        end:
+          offset: 14190
+          line: 187
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21600"
+      source_span:
+        start:
+          offset: 21600
+          line: 223
+          column: 1
+        end:
+          offset: 21622
+          line: 223
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:a3811e4f092583e85c512a0afbd7d97e5802d8a99e7621d048d700bd8c3a6a25"
+  generated_content_sha256: "sha256:6d7290b350c2c641704f25d4b08a009bb85aa6b5c68d7481ce712c103cd79811"

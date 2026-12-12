@@ -1,10 +1,763 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85523"
-  title: "Intermediation services for retail trade of textiles, clothing and footwear"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-textiles-clothing-and-footwear"
+  classification_refs: "CPC 3.0 85523, narrower"
+  covered_products: "Compensated UK marketplace intermediation connecting a professional independent merchant and retail buyer for one retained new plain adult knitted casual crew-neck T-shirt"
+  excluded_products: "C2C, used goods, platform own-stock sales, wholesale, fabrics, footwear, customized or promotional garments, manufacture, retail physical operations, shipping and use"
+  representative_product: "One compensated connection for one qualifying retained garment unit tied to a reconciled order line and variant"
+  production_route: "Support documented variant listing → enable matching and checkout → reconcile digital service, order and disposition → confirm eligible retained unit at the cutoff"
+  market_state: "Paid third-party professional retail connection with confirmed completion and reconciled commercial treatment"
+functional_unit:
+  what: "Supply the marketplace connection service resulting in a qualifying third-party sale and retention of an eligible garment"
+  how_much: "One retained eligible garment unit within a unique completed compensated retail order line"
+  how_well: "Verify the independent professional merchant, marketplace and retail buyer roles, exact ordered variant and quantity, completion, net retained quantity and matched connection compensation."
+  how_long_or_cycle: "Include attributable listing activity through the paid order and period close with resolved platform-side corrections. Document the actual applicable review cutoff for cancellations, returns and refunds, and trace later changes separately."
+  reference_flow_link: "completed_mediation"
+system_boundary:
+  rules:
+    - rule_id: bound_marketplace_work
+      applies_to: "foreground_system_boundary"
+      rule: "Include the marketplace's actual variant-listing support and maintenance, matching and paid checkout, attributable digital support for size and shade questions, and digital order, return and refund work within the scope. Include documented purchased services supporting those activities. Exclude merchant garments, ordinary retail activity, storage, packing, outbound and reverse carriage, wear and laundering. Include an incremental merchant interface exchange only when explicitly attributable and disjoint."
+      source_ids:
+        - ebay-uk-tshirt-205351368366
+        - ebay-uk-user-agreement
+        - ebay-fy2025-connection-service
+        - ghgp-product-standard
+    - rule_id: reconcile_sale_and_corrections
+      applies_to: "foreground_system_boundary"
+      rule: "Reconcile paid order line, verified retained quantity and reconciled transaction fee or other documented attributable consideration for the connection. Require recorded fulfilment or buyer acceptance as completion evidence and close applied issues through the documented cutoff. Exclude cancelled, returned, fully reversed or unresolved units from the count. Count a retained unit with a partial adjustment once if qualifying compensation remains. Trace replacements to the original unit and count a genuinely separate sale only under its own reconciled line."
+      source_ids:
+        - ebay-uk-business-fees
+        - ebay-uk-fee-credits
+        - ebay-fy2025-connection-service
+    - rule_id: account_for_no_sale_work
+      applies_to: "foreground_system_boundary"
+      rule: "Retain failed checkouts, unresolved or reversed transactions and abandoned listings as resource activity with zero eligible outputs. Include their comparable activities in the relevant period resource pool when modeling a representative cohort. Record later correction events and resources against their original line once, and revise the counted output where the underlying disposition changes."
+      source_ids:
+        - ebay-uk-fee-credits
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "An eligible professional merchant listing for a new plain knitted T-shirt on a separate marketplace"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Third-party professional-to-consumer online connection in a UK market for a new plain knitted adult short-sleeve casual T-shirt with a reconciled compensated retained sale"
+  recursive_input_rule: "Treat the already produced merchant garment and its base product information as starting conditions. Include measured marketplace work and purchased support for the connection, with any specifically required incremental merchant interface work separately tagged."
+  upstream_dataset_requirement: "Match actual energy, office equipment, computing, support, materials and treatment to the measured resource unit, geography, technology and service coverage."
+  disclosure: "Declare the roles, garment variant and order linkage, paid and retained status, cutoff and changes, commercial coverage, variant and support drivers, supplier scope and data gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed compensated marketplace connection for one retained qualifying knitted T-shirt"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "coded marketplace and professional seller roles"
+    - "UK retail market and study period"
+    - "garment eligibility and new condition"
+    - "listing size and shade variant"
+    - "matched order line and quantity"
+    - "retained disposition and cutoff"
+    - "compensation and adjustments"
+    - "activity and resource coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_retained_unit
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_order to count 1 Item(s) per unique retained garment unit in a completed compensated order line at the declared cutoff. Multiple units require evidenced quantities and dispositions. Listing, contact and refund events create no independent output."
+  - id: match_resource_denominator
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Measured exchange property"
+      uuid: ""
+    required_unit: "Row-specific unit"
+    rule: "Preserve the exchange unit and allocate measured activities to the scope and interval represented by the counted eligible units. Workload, service activity counts and monetary totals are separate records."
+process_map:
+  - id: tshirt_marketplace
+    name: "Deliver and reconcile the marketplace connection"
+    inclusion: "required"
+    inclusion_condition: "Compensated third-party marketplace sale with an eligible retained garment unit"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: tshirt_marketplace
+    label: "Deliver and reconcile the marketplace connection"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable metered platform office or endpoint electricity. Remove overlap with nested meters, hosted computing and supplier-covered support."
+          amount:
+            expression: "Attributed measured electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_production
+          role: "Laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the life-cycle production share of an actually used laptop where material. Account for operating energy in its corresponding inventory."
+          amount:
+            expression: "Attributed laptop production fraction per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_computing
+          role: "Hosted computing service"
+          name: "Hosted computing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include actual purchased computing where material and matched to the supplier's defined service-hour. Partition and record activity drivers for catalog, checkout and corrections, and reconcile hosted infrastructure and energy coverage."
+          amount:
+            expression: "Attributed verified computing service-hours per reference flow from cp_hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: outsourced_support
+          role: "Outsourced online customer support"
+          name: "Outsourced online customer support service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include materially purchased support used for the connection, including applicable size or shade questions and digital corrections, using verified supplier service hours. Separate merchant-facing and buyer-facing coverage where the actual scopes differ."
+          amount:
+            expression: "Attributed verified online support service-hours per reference flow from cp_support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_paper
+          role: "Office printer paper"
+          name: "Office printer paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include material actually consumed in platform or scoped supplier work. Exclude packaging, shipping labels and other fulfilment materials."
+          amount:
+            expression: "Attributed paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_mediation
+          role: "Completed compensated connection"
+          name: "Completed compensated marketplace connection for one retained qualifying knitted T-shirt"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one matched retained unit with eligible sale and compensation after corrections through the declared cutoff. Use the unique order-line and variant evidence."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_order
+              source_ids:
+                - unsd-cpc3-clothing-marketplace
+                - ebay-uk-tshirt-205351368366
+                - ebay-fy2025-connection-service
+            ranges: []
+      waste:
+        - row_id: office_paper_waste
+          role: "Separately collected office paper waste"
+          name: "Separately collected waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual attributable office paper when transferred to documented treatment. Identify other waste streams or equipment treatment separately."
+          amount:
+            expression: "Attributed office paper waste per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_activity_pools
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide directly attributable platform and purchased work by role, connection and activity. Allocate shared listing resources using evidenced variant activity, such as update time or attributable workload across the active size and shade catalog. Allocate shared checkout work over the matched processed lines or measured workload. Attribute question and correction work from documented minutes or actual supplier work. Reconcile total and residual usage for each pool."
+    source_ids:
+      - ebay-uk-tshirt-205351368366
+      - ghgp-product-standard
+  - rule_id: separate_support_and_fulfilment
+    applies_to: "foreground_burden_allocation"
+    rule: "Treat listing, checkout and corrections as components of the connection. Separate physical fulfilment, advertising, separately priced services and any merchant-only activity from pooled resource coverage. Deduplicate shared input records across internal meters, hosted suppliers, support and payment processors. Exclude transaction value, fees and refunds as physical allocation drivers."
+    source_ids:
+      - ebay-fy2025-connection-service
+      - ghgp-product-standard
+  - rule_id: deduplicate_paid_outcomes
+    applies_to: "foreground_burden_allocation"
+    rule: "Trace every cancellation, replacement, return and credit to the original unit and the matched paid compensation record. Disaggregate mixed orders by the verified line and disposition. Listings, impressions, refunds, settlement lines, shipped units and paid checkout counts add no co-products."
+    source_ids:
+      - ebay-uk-business-fees
+      - ebay-uk-fee-credits
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "tshirt_marketplace"
+      flow_role: "completed_mediation"
+      record_type: "Listing, order and settlement records"
+      raw_fields: "pseudonymous parties, listing and variant keys, order and line keys, status and quantity, fulfilment or acceptance evidence, fee or matched paid consideration, adjustment and return state, cutoff"
+      collection_method: "Confirm professional seller and eligible variant. Reconcile payment, actual completion, sales disposition and compensation at the same line. Use a supported allocation if bundled consideration applies to the connection."
+      unit: "Item(s)"
+      frequency: "each order and status change"
+      temporal_coverage: "listing work, checkout and closed cutoff, with later corrections tagged"
+      site_scope: "UK retail channel and responsible platform suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated listing version, closed order, retained status and fee or compensated service reference"
+    - protocol_id: cp_electricity
+      process_id: "tshirt_marketplace"
+      flow_role: "office_electricity"
+      record_type: "Meter and operation records"
+      raw_fields: "supply region and voltage, interval, kWh, meter hierarchy, activity driver and matched total"
+      collection_method: "Match dedicated and residual loads to process activities and subtract supplier-covered electricity. Use measured drivers for common pools."
+      unit: "kWh"
+      frequency: "each meter and work interval"
+      temporal_coverage: "attributable work and shared meter periods"
+      site_scope: "platform and covered local work regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated reads, work records and matching energy balance"
+    - protocol_id: cp_assets
+      process_id: "tshirt_marketplace"
+      flow_role: "laptop_production"
+      record_type: "Asset, production and use records"
+      raw_fields: "device category, verified production scope, attributable use and matched total, lifetime and supplier coverage"
+      collection_method: "Match actual device and production boundary. Allocate production over matched life or period use and reconcile shared equipment."
+      unit: "Item(s)"
+      frequency: "each device and period"
+      temporal_coverage: "attributable use and disclosed life basis"
+      site_scope: "eligible work and asset supply regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "device record, usage and matched equipment scope"
+    - protocol_id: cp_hosting
+      process_id: "tshirt_marketplace"
+      flow_role: "hosted_computing"
+      record_type: "Supplier scope and computing use"
+      raw_fields: "supplier region and service-hour definition, attributable and total workload by variant, checkout or correction, covered electricity and hardware"
+      collection_method: "Match verified usage by function to supplier workload data and boundaries. Reconcile total scope and overlapping network, assets and power."
+      unit: "h"
+      frequency: "each supplier and activity interval"
+      temporal_coverage: "included listing, checkout and correction activity"
+      site_scope: "actual supplier service regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured activity and verified service unit and overlap check"
+    - protocol_id: cp_support
+      process_id: "tshirt_marketplace"
+      flow_role: "outsourced_support"
+      record_type: "Support supplier and work records"
+      raw_fields: "actual contract boundaries, service hours, catalog, sizing, shade and case-work totals, completed activity, scope and bundled resources"
+      collection_method: "Match supplier delivery and recorded hours to the relevant activity. Separate digital work, additional products and physical fulfilment."
+      unit: "h"
+      frequency: "each support period"
+      temporal_coverage: "actual supported listing and case intervals through cutoff"
+      site_scope: "covered online supplier operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "recorded supplier work and matched scope or staff-time accounting"
+    - protocol_id: cp_materials
+      process_id: "tshirt_marketplace"
+      flow_role: "office_paper, office_paper_waste"
+      record_type: "Consumable use and disposal"
+      raw_fields: "grade, purchased and issued quantity, measured mass, attributable activity and waste transfer route"
+      collection_method: "Match actual use and weigh or use verified unit mass. Reconcile measured waste and treatment for included work."
+      unit: "kg"
+      frequency: "each issue and treatment transfer"
+      temporal_coverage: "actual office use and documented treatment"
+      site_scope: "included operations and treatment geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured material use and disposal or treatment records"
+  calculation_rules:
+    - id: count_retained_connections
+      applies_to: "completed_mediation"
+      rule: "Count each unique retained eligible unit with compensated completed intermediation as of the declared cutoff. Reconcile returns, cancellations, adjustments and replacement linkage. Separate cases with no retained compensated sale."
+      inputs:
+        - cp_order
+      output: "eligible retained connections in Item(s)"
+      source_ids:
+        - ebay-uk-business-fees
+        - ebay-uk-fee-credits
+        - ebay-fy2025-connection-service
+    - id: attribute_work_and_supply
+      applies_to: "office_electricity, laptop_production, hosted_computing, outsourced_support, office_paper, office_paper_waste"
+      rule: "Add dedicated quantities and each residual pool multiplied by the appropriate attributable driver share of its positive total. Aggregate after deduplicating mixed-order, provider, energy and equipment coverage. Match the activity and time window for each scope."
+      inputs:
+        - cp_electricity
+        - cp_assets
+        - cp_hosting
+        - cp_support
+        - cp_materials
+      output: "attributed amounts in their own exchange units"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_resources
+      applies_to: "all inventory rows"
+      rule: "Divide the attributable exchange amounts by the positive count of matching retained completed connections. For a representative cohort include recorded attributable listing, checkout and correction work even when it generates zero eligible outputs. Document pending or later correction work separately and reconcile it once."
+      inputs:
+        - cp_order
+        - "attributable exchange quantities"
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_verified_outcome
+      applies_to: "completed_mediation"
+      requirement: "Match actual order, variant, condition, verified retention and connection compensation or documented paid allocation under actual terms. A public feedback entry, listed tariff, seller-wide count or payment alone is insufficient."
+      evidence: "cp_order and reconciled records for the actual line"
+    - id: quality_measured_resources
+      applies_to: "all inventory rows"
+      requirement: "Require meaningful matched activity and physical evidence for all material exchanges and supplier components. Distinguish evidenced absence, immaterial use and unavailable data. Disclose relevant scope, exclusions and allocation sensitivity."
+      evidence: "cp_electricity, cp_assets, cp_hosting, cp_support, cp_materials"
+    - id: quality_cutoff_and_privacy
+      applies_to: "all inventory rows"
+      requirement: "Report closure and later corrections with coded identifiers, aggregate work metrics and the applicable window. Preserve audit links under authorized custody and omit personal order details from published inventory."
+      evidence: "dated status and adjustment records with controlled evidentiary references"
+validation_rules:
+  - rule_id: validate_marketplace_role
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the separate intermediary, professional merchant and retail buyer roles and eligible variant. Exclude platform-held stock or physical fulfilment, fabric, footwear, promotional customization, used and wholesale offers."
+    source_ids:
+      - unsd-cpc3-clothing-marketplace
+      - ebay-uk-user-agreement
+  - rule_id: validate_reference
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify 1 Item(s) per eligible retained unit in a matched completed compensated line. Detect duplicate orders, payment lines and replacements. Reconcile refunds, credits and retention to the declared cutoff."
+    source_ids:
+      - ebay-uk-business-fees
+      - ebay-uk-fee-credits
+      - ebay-fy2025-connection-service
+  - rule_id: validate_resource_pools
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require actual attributable resource quantities, valid exchange units, positive denominators and reconcilable pools. Identify excluded retail, logistics or independent supplier components and disclose missing measurements before claiming completeness."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Compensated online marketplace connection for one retained eligible new knitted T-shirt"
+  downstream_use: "Service input for the matching UK third-party retail channel, professional seller roles, garment class, documented cutoff and operating workload"
+  allowed_use: "Verified compensated marketplace connection for an eligible retained unit or representative cohort with attributed resources and confirmed closure"
+  excluded_use: "Garment production and use, own-stock retail, C2C and used sellers, wholesale, shipping, broad clothing and monetary intensity estimates"
+  required_metadata: "Coded roles and order-line and variant links, quantity, condition, channel and study scope, retained status and cutoff, compensation coverage, activity and supplier boundaries"
+  required_quality_disclosure: "Scope and physical exclusions, listing and support workload, correction treatment, data gaps, shared-resource drivers and allocation sensitivity"
+  update_trigger: "Garment or variant scope, party roles or sale route, fee coverage, cutoff, infrastructure, supplier coverage or allocation changes"
+data_sources:
+  - id: "unsd-cpc3-clothing-marketplace"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 131, 335 and 450–451, 28225, 62333 and 855–85523. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451"
+    used_for: "Distinguishes the knitted garment, merchant online retail and retail intermediation."
+  - id: "ebay-uk-tshirt-205351368366"
+    type: "literature"
+    reference: "eBay UK item 205351368366, Item specifics, Seller business information, About this seller, Seller Feedback under This item, observed 3 December 2026. https://www.ebay.co.uk/itm/205351368366"
+    used_for: "Professional seller, plain new jersey garment, size and shade variants and reported receipt and use. The listing-level feedback and mutable listing do not establish a specific variant, order, geography, fee or settlement."
+  - id: "ebay-uk-user-agreement"
+    type: "official_guidance"
+    reference: "eBay UK, User Agreement, §§1–2, effective 10 August 2026 for existing users. https://www.ebay.co.uk/help/policies/member-behaviour-policies/user-agreement?id=4259"
+    used_for: "Marketplace relationship, direct buyer–seller contract and limited physical possession exceptions. Apply the terms effective for the study order."
+  - id: "ebay-uk-rate-card-feb2026"
+    type: "official_guidance"
+    reference: "eBay UK Seller Centre, fee structure changes effective 12 February 2026, per-order and category final value fees. https://www.ebay.co.uk/sellercentre/news/2026-january/rate-card-change"
+    used_for: "Dated evidence of fee-bearing UK marketplace sales. Supplies no order-specific amount."
+  - id: "ebay-uk-business-fees"
+    type: "official_guidance"
+    reference: "eBay UK, Fees for business sellers, updated 1 December 2026, Final value fees and Final value fees by category. https://www.ebay.co.uk/help/selling/selling-fees/store-fees?id=4809"
+    used_for: "Transaction fee and fee-category distinction, with no specific past order evidence."
+  - id: "ebay-uk-fee-credits"
+    type: "official_guidance"
+    reference: "eBay UK, Fee credits, Credits for refunds and cancelled orders, observed 3 December 2026. https://www.ebay.co.uk/help/selling/fees-credits-invoices/fee-credits?id=4128"
+    used_for: "Potential fees and credits responding to distinct cancellations and refunds. Establish the actual disposition and effective terms for the study order."
+  - id: "ebay-fy2025-connection-service"
+    type: "literature"
+    reference: "eBay Inc., FY2025 Form 10-K, Part II Item 7 Results of Operations and Item 8 Note 1, Revenue recognition and Marketplace revenues. https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/ebay-20251231.htm"
+    used_for: "Reports revenue from paid connections as distinct from optional advertising or shipping. The PCR's retained cutoff is an inventory boundary."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Function, system boundary, collection and allocation of measured resources. No case-specific values."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2e41c33aa362e795e80ba040df7620d03ee2d3a2ad7ad3800445c378a50e6858"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6031"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6031
+          line: 56
+          column: 1
+        end:
+          offset: 9046
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An eligible professional merchant listing for a new plain knitted T-shirt on a separate marketplace |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Third-party professional-to-consumer online connection in a UK market for a new plain knitted adult short-sleeve casual T-shirt with a reconciled compensated retained sale |\n| recursive_input_rule | Treat the already produced merchant garment and its base product information as starting conditions. Include measured marketplace work and purchased support for the connection, with any specifically required incremental merchant interface work separately tagged. |\n| upstream_dataset_requirement | Match actual energy, office equipment, computing, support, materials and treatment to the measured resource unit, geography, technology and service coverage. |\n| disclosure | Declare the roles, garment variant and order linkage, paid and retained status, cutoff and changes, commercial coverage, variant and support drivers, supplier scope and data gaps. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `bound_marketplace_work` | Include the marketplace's actual variant-listing support and maintenance, matching and paid checkout, attributable digital support for size and shade questions, and digital order, return and refund work within the scope. Include documented purchased services supporting those activities. Exclude merchant garments, ordinary retail activity, storage, packing, outbound and reverse carriage, wear and laundering. Include an incremental merchant interface exchange only when explicitly attributable and disjoint. | `ebay-uk-tshirt-205351368366` `ebay-uk-user-agreement` `ebay-fy2025-connection-service` `ghgp-product-standard` |\n| `reconcile_sale_and_corrections` | Reconcile paid order line, verified retained quantity and reconciled transaction fee or other documented attributable consideration for the connection. Require recorded fulfilment or buyer acceptance as completion evidence and close applied issues through the documented cutoff. Exclude cancelled, returned, fully reversed or unresolved units from the count. Count a retained unit with a partial adjustment once if qualifying compensation remains. Trace replacements to the original unit and count a genuinely separate sale only under its own reconciled line. | `ebay-uk-business-fees` `ebay-uk-fee-credits` `ebay-fy2025-connection-service` |\n| `account_for_no_sale_work` | Retain failed checkouts, unresolved or reversed transactions and abandoned listings as resource activity with zero eligible outputs. Include their comparable activities in the relevant period resource pool when modeling a representative cohort. Record later correction events and resources against their original line once, and revise the counted output where the underlying disposition changes. | `ebay-uk-fee-credits` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 204
+              line: 8
+              column: 1
+            end:
+              offset: 271
+              line: 8
+              column: 68
+          text: "# Online marketplace intermediation for a new plain knitted T-shirt"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6031
+              line: 56
+              column: 1
+            end:
+              offset: 6052
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14993"
+      family: "allocation"
+      span:
+        start:
+          offset: 14993
+          line: 202
+          column: 1
+        end:
+          offset: 16535
+          line: 210
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `subdivide_activity_pools` | Subdivide directly attributable platform and purchased work by role, connection and activity. Allocate shared listing resources using evidenced variant activity, such as update time or attributable workload across the active size and shade catalog. Allocate shared checkout work over the matched processed lines or measured workload. Attribute question and correction work from documented minutes or actual supplier work. Reconcile total and residual usage for each pool. | `ebay-uk-tshirt-205351368366` `ghgp-product-standard` |\n| `separate_support_and_fulfilment` | Treat listing, checkout and corrections as components of the connection. Separate physical fulfilment, advertising, separately priced services and any merchant-only activity from pooled resource coverage. Deduplicate shared input records across internal meters, hosted suppliers, support and payment processors. Exclude transaction value, fees and refunds as physical allocation drivers. | `ebay-fy2025-connection-service` `ghgp-product-standard` |\n| `deduplicate_paid_outcomes` | Trace every cancellation, replacement, return and credit to the original unit and the matched paid compensation record. Disaggregate mixed orders by the verified line and disposition. Listings, impressions, refunds, settlement lines, shipped units and paid checkout counts add no co-products. | `ebay-uk-business-fees` `ebay-uk-fee-credits` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 204
+              line: 8
+              column: 1
+            end:
+              offset: 271
+              line: 8
+              column: 68
+          text: "# Online marketplace intermediation for a new plain knitted T-shirt"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14993
+              line: 202
+              column: 1
+            end:
+              offset: 15033
+              line: 202
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23195"
+      family: "validation"
+      span:
+        start:
+          offset: 23195
+          line: 239
+          column: 1
+        end:
+          offset: 24216
+          line: 247
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_marketplace_role` | Verify the separate intermediary, professional merchant and retail buyer roles and eligible variant. Exclude platform-held stock or physical fulfilment, fabric, footwear, promotional customization, used and wholesale offers. | `unsd-cpc3-clothing-marketplace` `ebay-uk-user-agreement` |\n| `validate_reference` | Verify 1 Item(s) per eligible retained unit in a matched completed compensated line. Detect duplicate orders, payment lines and replacements. Reconcile refunds, credits and retention to the declared cutoff. | `ebay-uk-business-fees` `ebay-uk-fee-credits` `ebay-fy2025-connection-service` |\n| `validate_resource_pools` | Require actual attributable resource quantities, valid exchange units, positive denominators and reconcilable pools. Identify excluded retail, logistics or independent supplier components and disclose missing measurements before claiming completeness. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 204
+              line: 8
+              column: 1
+            end:
+              offset: 271
+              line: 8
+              column: 68
+          text: "# Online marketplace intermediation for a new plain knitted T-shirt"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23195
+              line: 239
+              column: 1
+            end:
+              offset: 23217
+              line: 239
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_marketplace_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6031"
+      source_span:
+        start:
+          offset: 7233
+          line: 71
+          column: 1
+        end:
+          offset: 7887
+          line: 71
+          column: 655
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "reconcile_sale_and_corrections"
+      identity_kind: "explicit"
+      unit_id: "normative_6031"
+      source_span:
+        start:
+          offset: 7888
+          line: 72
+          column: 1
+        end:
+          offset: 8567
+          line: 72
+          column: 680
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "account_for_no_sale_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6031"
+      source_span:
+        start:
+          offset: 8568
+          line: 73
+          column: 1
+        end:
+          offset: 9044
+          line: 73
+          column: 477
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_activity_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_14993"
+      source_span:
+        start:
+          offset: 15087
+          line: 206
+          column: 1
+        end:
+          offset: 15647
+          line: 206
+          column: 561
+    - pointer: "/allocation_rules/1"
+      rule_id: "separate_support_and_fulfilment"
+      identity_kind: "explicit"
+      unit_id: "normative_14993"
+      source_span:
+        start:
+          offset: 15648
+          line: 207
+          column: 1
+        end:
+          offset: 16134
+          line: 207
+          column: 487
+    - pointer: "/allocation_rules/2"
+      rule_id: "deduplicate_paid_outcomes"
+      identity_kind: "explicit"
+      unit_id: "normative_14993"
+      source_span:
+        start:
+          offset: 16135
+          line: 208
+          column: 1
+        end:
+          offset: 16533
+          line: 208
+          column: 399
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_marketplace_role"
+      identity_kind: "explicit"
+      unit_id: "normative_23195"
+      source_span:
+        start:
+          offset: 23271
+          line: 243
+          column: 1
+        end:
+          offset: 23589
+          line: 243
+          column: 319
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_23195"
+      source_span:
+        start:
+          offset: 23590
+          line: 244
+          column: 1
+        end:
+          offset: 23904
+          line: 244
+          column: 315
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_23195"
+      source_span:
+        start:
+          offset: 23905
+          line: 245
+          column: 1
+        end:
+          offset: 24214
+          line: 245
+          column: 310
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6031"
+      source_span:
+        start:
+          offset: 6031
+          line: 56
+          column: 1
+        end:
+          offset: 6052
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6031"
+      source_span:
+        start:
+          offset: 6080
+          line: 60
+          column: 1
+        end:
+          offset: 7179
+          line: 67
+          column: 197
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14993"
+      source_span:
+        start:
+          offset: 14993
+          line: 202
+          column: 1
+        end:
+          offset: 15033
+          line: 202
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23195"
+      source_span:
+        start:
+          offset: 23195
+          line: 239
+          column: 1
+        end:
+          offset: 23217
+          line: 239
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2e41c33aa362e795e80ba040df7620d03ee2d3a2ad7ad3800445c378a50e6858"
+  generated_content_sha256: "sha256:b2b159d671f0a0facc09cc4fa436e1402d9ef01c48e801bd0465d7e7ee067827"

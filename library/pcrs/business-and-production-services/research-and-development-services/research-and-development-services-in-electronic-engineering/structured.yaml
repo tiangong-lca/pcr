@@ -1,10 +1,825 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81124"
-  title: "Research and development services in electronic engineering"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-electronic-engineering"
+  classification_refs: "CPC 3.0 81124, narrower coverage"
+  covered_products: "Commissioned laboratory experimental development and bench characterization of prototype SiC UV photodiode-array readout electronics, with an accepted research evidence package"
+  excluded_products: "Electrical power engineering R&D, telecom networks or radio-link work, materials and wafer-process development as the research service, routine testing, standard integration, electronics manufacture or supply, field monitoring and own-account R&D originals"
+  representative_product: "Accepted commissioned UV sensor readout research campaign package"
+  production_route: "Commissioned question and baseline → bench setup and electronics trials → evidence interpretation and acceptance → prototype disposition and inventory closeout"
+  market_state: "One versioned research evidence package accepted under a commission for a named recipient"
+functional_unit:
+  what: "Deliver the documented findings of a commissioned prototype UV photodiode-array readout bench campaign"
+  how_much: "One accepted campaign package"
+  how_well: "Agreed configurations and test coverage, baseline, traceable run records and calibration references, findings with uncertainty and limitations, plus client acceptance of the evidence package"
+  how_long_or_cycle: "One actual campaign from authorized start through acceptance, with campaign-caused prototype disposition recorded at inventory closeout"
+  reference_flow_link: "accepted_campaign"
+system_boundary:
+  rules:
+    - rule_id: boundary_research_campaign
+      applies_to: "all campaign processes"
+      rule: "Include question planning, bench setup, exploratory trials and reruns, evidence analysis, acceptance and attributable prototype disposition. Charge aborted variants and troubleshooting to the campaign if used to investigate its question. Subdivide and exclude later routine compliance, manufacturing and field deployment."
+      source_ids:
+        - un-cpc3-electronic-engineering
+        - oecd-frascati-2015
+        - nasa-sbir-uv-readout-2023
+    - rule_id: boundary_facilities
+      applies_to: "bench and reporting"
+      rule: "Include directly metered instruments, workstations and any actual facility support such as ventilation or cooling allocated to campaign occupancy and equipment load. Screen separately metered heat, water, refrigerant loss and campaign-specific freight and instantiate each actual exchange separately. Identify instrument manufacture, operating energy and building services at their own metering and dataset boundaries."
+      source_ids:
+        - ghgp-product-standard-2011
+    - rule_id: boundary_prototype_supply
+      applies_to: "prototype and supplier records"
+      rule: "Record actual received prototype hardware and its attributable upstream build, including separable wafer work where embodied in received devices, or use one documented supplier inventory that covers the same scope. Keep inventory for dedicated builds, including prototypes later discarded. A customer-supplied device still needs a documented burden and disposition basis. Separate a fabrication campaign sold as its own service."
+      source_ids:
+        - nasa-sbir-uv-readout-2023
+        - saxena-sic-uv-instrumentation-2025
+        - ghgp-product-standard-2011
+    - rule_id: boundary_disposition
+      applies_to: "prototype closeout"
+      rule: "Reconcile each prototype as retained, returned, transferred, or discarded. Route campaign-caused discards through documented collection and treatment. Report a pending or unknown destination as a gap. Exclude the recipient's later operation, deployment, use of the findings and end-of-life occurring in a separate product life cycle."
+      source_ids:
+        - oecd-frascati-2015
+        - epa-warm-electronics-2023
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized commission with starting prototype status, supplied items, prior data, bench sites and equipment identified"
+  starting_condition_role: "Foreground campaign collection boundary with attributable upstream supply and treatment inventories"
+  product_classification_scope: "CPC 3.0 81124 limited to commissioned UV sensor readout laboratory campaigns"
+  recursive_input_rule: "For purchased R&D used by the campaign, link one scope-matched upstream inventory or expand its primary records in the model. Reconcile shared steps once across provider and internal ledgers."
+  upstream_dataset_requirement: "Actual electricity market and delivery interface, supplied hardware build and sourcing, attributable equipment embodied inventories, supplier activity scope and waste treatment route"
+  disclosure: "Report scope, site and period, failed and repeated trials, project and service boundaries, comparability limits, prototype disposition and unresolved upstream layers"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted commissioned UV sensor readout research campaign package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Commission and package ID/version"
+    - "commissioning party"
+    - "original baseline and unresolved electronics question"
+    - "optical sensing purpose and prototype variants"
+    - "agreed test coverage and conditions"
+    - "actual sites and dates"
+    - "result and uncertainty"
+    - "acceptance record"
+    - "supplier and shared-load boundary"
+    - "prototype disposition and inventory cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Record 1 item per accepted campaign using cp_delivery. Use one campaign ID for scope, activity and acceptance."
+  - id: same_campaign_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Campaign package count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use per declared reference flow for each exchange and collection result. Preserve raw numerator units."
+  - id: energy_conversion
+    applies_to: "electricity rows"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve the actual delivered electricity interface and convert its metered 1 kWh to 3.6 MJ using the same measurement interval and boundary."
+process_map:
+  - id: bench
+    name: "Bench setup, prototype integration and experimental characterization"
+    inclusion: "required"
+    inclusion_condition: "All eligible campaigns, including failed and repeated runs"
+    role: "Foreground laboratory work and attributable facility support"
+    quantitative_reference: "per declared reference flow"
+  - id: closeout
+    name: "Analyze evidence, deliver the package and reconcile prototypes"
+    inclusion: "required"
+    inclusion_condition: "All eligible campaigns, with disposition rows conditional on actual movements"
+    role: "Documentation, waste routing and reference output"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: bench
+    label: "Bench setup, prototype integration and experimental characterization"
+    inputs:
+      product:
+        - row_id: bench_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record delivered grid electricity to the bench for actual instruments, powered fixtures, optical test equipment and workstations, plus the share of electrically supplied room support. Retain the actual region and delivery interface. Enter separately any distinct supply interface or nonelectric support that applies."
+          amount:
+            expression: "Attributable delivered amount from cp_lab_energy, per declared reference flow. Convert to MJ using energy_conversion."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lab_energy
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_pcb
+          role: "Populated prototype readout printed circuit board"
+          name: "Populated prototype readout printed circuit board"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Conditional on receipt as a single populated readout board from an external source. Record its actual assembly configuration and supplied inventory. For in-house board assembly, expand the actual bare board and introduced components and attributable assembly activity instead of entering this purchased assembly."
+          amount:
+            expression: "Actual attributable boards received and assigned by serial or lot in cp_prototype, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prototype
+              source_ids:
+                - saxena-sic-uv-instrumentation-2025
+            ranges: []
+        - row_id: bench_detector
+          role: "Packaged SiC ultraviolet photodiode array"
+          name: "Packaged SiC ultraviolet photodiode array"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Conditional on a packaged array crossing the boundary as a distinct test specimen, including customer supply. Record assembly state and actual upstream build. Count an array installed on a received populated board inside the board inventory only."
+          amount:
+            expression: "Actual attributable distinct packaged arrays received and assigned in cp_prototype, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prototype
+              source_ids:
+                - nasa-sbir-uv-readout-2023
+                - saxena-sic-uv-instrumentation-2025
+            ranges: []
+        - row_id: bench_oscilloscope
+          role: "Digital oscilloscope"
+          name: "Digital oscilloscope"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Conditional on an actual digital oscilloscope whose embodied production inventory is not included in a supplier service. Attribute use by verified instrument booking and lifetime records. Screen other instruments, including optical and data acquisition equipment, as separate assets if applicable."
+          amount:
+            expression: "Attributable instrument fraction derived from cp_instrument, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_instrument
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: closeout
+    label: "Analyze evidence, deliver the package and reconcile prototypes"
+    inputs:
+      product:
+        - row_id: closeout_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record delivered grid electricity for attributable workstation analysis, data consolidation and documentation. Account for campaign-specific electrically powered site support where material and disjoint from the bench ledger."
+          amount:
+            expression: "Attributable delivered amount from cp_closeout_energy, per declared reference flow. Convert to MJ using energy_conversion."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_closeout_energy
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_campaign
+          role: "Accepted commissioned UV sensor readout research campaign package"
+          name: "Accepted commissioned UV sensor readout research campaign package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "The reference product is one uniquely identified version accepted against the contracted research scope. Verify delivery using cp_delivery and preserve linked evidence even if the experiment fails to distinguish detector current from readout noise."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - nasa-sbir-uv-readout-2023
+                - oecd-frascati-2015
+            ranges: []
+      waste:
+        - row_id: discarded_pcb
+          role: "Discarded populated prototype readout printed circuit board"
+          name: "Discarded populated prototype readout printed circuit board"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional on actual discard. Record populated board mass and receiving route, including mounted items remaining on the board. Reconcile retained or returned boards outside the discarded mass."
+          amount:
+            expression: "Traceable net mass from cp_disposition, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_disposition
+              source_ids:
+                - epa-warm-electronics-2023
+            ranges: []
+        - row_id: discarded_detector
+          role: "Discarded packaged SiC ultraviolet photodiode array"
+          name: "Discarded packaged SiC ultraviolet photodiode array"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional on a separate discard of the packaged array, identified and weighed apart from any board. Identify actual destination and handling documentation."
+          amount:
+            expression: "Traceable net mass from cp_disposition, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_disposition
+              source_ids:
+                - epa-warm-electronics-2023
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_subdivide
+    applies_to: "dedicated and shared campaign inputs"
+    rule: "Assign dedicated equipment runs, prototype purchases, and campaign-specific supplier activity directly. Subdivide shared processes with meters, bookings and supplier line items before allocating a common pool. Keep failed iterations with the beneficiary campaign."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocation_shared
+    applies_to: "room loads and reusable equipment"
+    rule: "Allocate only the non-overlapping share of room or shared equipment operating inventory. Use measured equipment contribution to load where possible; use load-weighted occupied time for unmetered variable load, or conditioned bench-area time for a demonstrably stable room baseload. Reconcile other users and idle capacity. For reusable equipment embodied inventory use campaign booked operating and setup hours divided by supported lifetime hours on the same basis. Document evidence and vary uncertain drivers; an unsupported material share leaves completeness open."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocation_outputs
+    applies_to: "delivered evidence and physical artifacts"
+    rule: "Treat the inseparable report, data, and interpretation as one service output. Document rights and the disposition of incidental prototypes. If hardware is independently delivered as a valuable product, subdivide its production and justify any residual causal allocation; flag cases whose shares cannot be reconciled. Keep discarded boards on actual treatment routes and exclude avoided device manufacture, hypothetical future savings, and recovered-material substitution credits."
+    source_ids:
+      - oecd-frascati-2015
+      - ghgp-product-standard-2011
+      - epa-warm-electronics-2023
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_lab_energy
+      process_id: "bench"
+      flow_role: "Bench electricity and room support"
+      record_type: "Meter and facility ledger"
+      raw_fields: "Meter ID and boundary; paired readings; timestamps; equipment state; campaign and room bookings; unrelated and idle loads; supply geography and interface"
+      collection_method: "Collect plug or circuit interval data for bench loads, including setup and failed trials. Reconcile facility readings on matching intervals and separate the plug loads already counted."
+      unit: "kWh"
+      frequency: "Each run and coincident meter interval"
+      temporal_coverage: "Authorized campaign start to last bench activity"
+      site_scope: "Each lab and separately metered facility zone"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter calibration, time alignment, facility totals and documented causal shares"
+    - protocol_id: cp_prototype
+      process_id: "bench"
+      flow_role: "Purchased or customer-supplied specimens"
+      record_type: "Procurement, build and stock ledger"
+      raw_fields: "Item ID; version; serial or lot; quantity; supplied configuration; supplier scope and location; assigned project; retained stock or transfer"
+      collection_method: "Join receipts and build records to specimen IDs and project use. Reconcile discrete builds, incoming populated boards and separately purchased devices with supplier inventory."
+      unit: "item"
+      frequency: "Each receipt, build or transfer"
+      temporal_coverage: "Campaign procurement through bench close"
+      site_scope: "Each lab and in-scope supplier"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Item-level reconciliation, supplier bill of materials or documented supply inventory"
+    - protocol_id: cp_instrument
+      process_id: "bench"
+      flow_role: "Reusable digital oscilloscope"
+      record_type: "Asset and booking records"
+      raw_fields: "Instrument asset ID and configuration; setup and use hours; supported lifetime hours on same basis; equipment production inventory; other project use"
+      collection_method: "Join calibrated instrument booking and run logs and verify lifetime basis using maintenance and utilization records. Collect operating energy separately at its actual interface."
+      unit: "item"
+      frequency: "Each booked setup or run; lifetime basis at closeout"
+      temporal_coverage: "Campaign bench work and documented service life"
+      site_scope: "Each laboratory asset used"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Asset register, run records, service-life evidence and share sensitivity"
+    - protocol_id: cp_closeout_energy
+      process_id: "closeout"
+      flow_role: "Analysis and report electricity"
+      record_type: "Meter and workload ledger"
+      raw_fields: "Workstation ID; metering boundary; paired readings; timestamps; assigned analysis and reporting workload; shared-load drivers"
+      collection_method: "Collect dedicated meter intervals or group device and campaign workload records with supported measured power and utilization. Screen related facility support through the same ledger and reconcile overlap with bench electricity."
+      unit: "kWh"
+      frequency: "Each attributable workload interval"
+      temporal_coverage: "Evidence analysis through acceptance and disposition closeout"
+      site_scope: "Each reporting site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter records, workload mapping, provenance and overlap check"
+    - protocol_id: cp_delivery
+      process_id: "closeout"
+      flow_role: "Accepted campaign package"
+      record_type: "Commission and acceptance record"
+      raw_fields: "Campaign ID; commissioned scope; baseline; version; agreed runs and deviations; data and findings; uncertainty; admissible exclusions; recipient and dated acceptance"
+      collection_method: "Join the commission to the run manifest and one accepted final package. Keep formally accepted null or inconclusive findings with their limitations."
+      unit: "item"
+      frequency: "Once at acceptance"
+      temporal_coverage: "One authorized campaign"
+      site_scope: "Commissioned performer and recipient"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Versioned package checklist and client acceptance record"
+    - protocol_id: cp_disposition
+      process_id: "closeout"
+      flow_role: "Discarded prototypes"
+      record_type: "Stock and disposal ledger"
+      raw_fields: "Specimen ID; final disposition; separately weighed waste stream; net mass and date; recipient and destination; transport and actual treatment evidence"
+      collection_method: "Match discarded items to inventory and waste receipts and track retained or returned items separately. Use measured net mass by stream and preserve the routing record."
+      unit: "kg"
+      frequency: "Each movement and final reconciliation"
+      temporal_coverage: "Campaign closeout and evidenced route for its discards"
+      site_scope: "Each lab and receiving treatment chain"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Calibrated scale or lot-matched weight record, outbound manifest and receiving evidence"
+  calculation_rules:
+    - id: calculate_campaign_energy
+      applies_to: "bench_electricity, closeout_electricity"
+      rule: "Sum attributable metered kWh and non-overlapping allocated kWh for the covered periods. Multiply by 3.6 MJ/kWh. Charge direct intervals and facility shares once across the stages."
+      inputs:
+        - cp_lab_energy
+        - cp_closeout_energy
+      output: "MJ per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calculate_room_share
+      applies_to: "bench_electricity, closeout_electricity"
+      rule: "Separate directly metered loads already counted. Multiply the relevant measured common pool by the campaign's supported load-weighted occupied time share for variable load or stable room baseload by conditioned bench-area time share. Use matching intervals and disclose idle and unresolved shares."
+      inputs:
+        - cp_lab_energy
+        - cp_closeout_energy
+        - "facility and booking records"
+      output: "Attributable facility electricity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calculate_instrument_share
+      applies_to: "bench_oscilloscope"
+      rule: "Divide eligible campaign setup and booked use hours by supported total lifetime hours on the same basis and apply that share to the instrument production inventory. Reconcile shared use records and disclose uncertainty in the lifetime estimate."
+      inputs:
+        - cp_instrument
+      output: "Instrument item fraction per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calculate_waste_stream
+      applies_to: "discarded_pcb, discarded_detector"
+      rule: "Sum net mass of matched discarded items by waste stream and actual route; include a mounted detector in the board waste mass unless the detector is removed and weighed as a distinct discard. Link collection and treatment once for each measured stream."
+      inputs:
+        - cp_disposition
+        - cp_prototype
+      output: "kg per declared reference flow by stream"
+      source_ids:
+        - epa-warm-electronics-2023
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: dq_research_evidence
+      applies_to: "all campaigns"
+      requirement: "Establish commissioned scope and the five R&D criteria at inception. Reconcile test conditions, baseline, repeat or failed runs, performance results and uncertainties to the version accepted by the recipient."
+      evidence: "Commission, test plan, run logs, calibration record, data and acceptance"
+    - id: dq_inventory_reconciliation
+      applies_to: "facility, equipment, purchased activity and waste"
+      requirement: "Reconcile site, period and item/routing boundaries before declaring completeness. A missing supplier layer, facility share, equipment lifetime or treatment route is unknown until supported. Use only a documented geographically and technologically representative supply or treatment dataset."
+      evidence: "Bounded meter and purchase ledger, equipment utilization, supplier scope, receiving evidence, gap and sensitivity record"
+    - id: dq_no_defaults
+      applies_to: "all exchanges"
+      requirement: "Use actual records or a documented supported estimate and label the distinction. Research award amount, claimed electronics performance and research hours alone supply no inventory factor."
+      evidence: "Data provenance, applicability and estimate register"
+validation_rules:
+  - rule_id: validate_eligibility
+    applies_to: "reference product"
+    rule: "Require a named commissioning party, original performance uncertainty, evidence for the five R&D criteria, defined bench work and one accepted versioned evidence package. Reject routine tests without a research question and hold when acceptance cannot be evidenced."
+    source_ids:
+      - un-cpc3-electronic-engineering
+      - oecd-frascati-2015
+  - rule_id: validate_denominator
+    applies_to: "reference and all exchanges"
+    rule: "Reconcile the package ID and amount of 1 item against the commissioned campaign and its acceptance. The inventory denominator is the same one accepted campaign, with recorded setup, failed work, successful work and closeout."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: validate_shared_and_discard
+    applies_to: "facility, equipment and prototype records"
+    rule: "Check meter and supplier allocation for overlap, compatible equipment time units and substantiated lifetime, and a disposition for each specimen. Confirm the waste exchange matches physical stream, net mass and actual route with no assumed avoided impacts. Report missing bases as inconclusive for the affected inventory."
+    source_ids:
+      - ghgp-product-standard-2011
+      - epa-warm-electronics-2023
+published_dataset_profile:
+  dataset_role: "Service inventory per accepted commissioned UV sensor readout bench campaign package"
+  downstream_use: "Research supply and project inventories for comparable commissioned laboratory work"
+  allowed_use: "Compare only campaigns with equivalent question, scope, test coverage, prototype responsibility, acceptance conditions and inventory boundary"
+  excluded_use: "Standalone electronics products, routine testing, field monitoring, device performance certification, forecasts of downstream savings"
+  required_metadata: "Commission, version and acceptance, site and dates, baseline and research uncertainty, configurations, run coverage, material and facility attribution, supplier coverage, disposition and treatment route"
+  required_quality_disclosure: "Measured versus estimated activities, unmeasured or excluded processes, evidence quality, uncertainty, allocation sensitivity and limits on coverage and comparability"
+  update_trigger: "Material change to experiment route, facilities, scope and acceptance, purchased prototype responsibility or disposal route"
+data_sources:
+  - id: "un-cpc3-electronic-engineering"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), printed p. 405 (81123 and 81124), and subclass 81400"
+    used_for: "Distinguishes electronics instrumentation and electro-optical R&D from adjacent electrical engineering and own-account originals."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), §§2.5–2.20, 2.47–2.50, 2.112–2.113"
+    used_for: "R&D criteria, prototyping and research reports, separation of routine testing and follow-on production."
+  - id: "nasa-sbir-uv-readout-2023"
+    type: "official_guidance"
+    reference: "[NASA SBIR Phase II: Integrated SiC Photodiode Arrays for UV-Spectroscopic Applications, contract 80NSSC23CA084](https://www.sbir.gov/awards/204321)"
+    used_for: "Primary award record and proposed work for a commissioned experimental readout evaluation. No campaign acceptance or inventory quantities."
+  - id: "saxena-sic-uv-instrumentation-2025"
+    type: "literature"
+    reference: "[Saxena et al. Innovative SiC ultraviolet instrumentation development with potential applications for the Habitable Worlds Observatory](https://doi.org/10.1117/1.JATIS.11.4.042225), section 5, figures 6–7 and acknowledgments"
+    used_for: "Primary technical evidence of PCB-related integration, preliminary measurement limits and planned coupled-readout experiments in related work funded by multiple projects including the cited award. No contract acceptance or LCI."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), chapters 6–9 and 11"
+    used_for: "Unit of analysis, boundary, primary data, subdivision, physical allocation and omission of avoided impacts from the attributional inventory."
+  - id: "epa-warm-electronics-2023"
+    type: "official_guidance"
+    reference: "[US EPA WARM Version 16, Electronics](https://www.epa.gov/system/files/documents/2023-12/warm_electronics_v16_dec.pdf), chapter 1"
+    used_for: "Discernible circuit-board waste and treatment pathway evidence. WARM scenario factors and credits are outside this inventory."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:757f30dfd0e009fd3d71139ad980d84dcd9033f7637fbd856e7d41b8656a1a64"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5878"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5878
+          line: 60
+          column: 1
+        end:
+          offset: 9047
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized commission with starting prototype status, supplied items, prior data, bench sites and equipment identified |\n| starting_condition_role | Foreground campaign collection boundary with attributable upstream supply and treatment inventories |\n| product_classification_scope | CPC 3.0 81124 limited to commissioned UV sensor readout laboratory campaigns |\n| recursive_input_rule | For purchased R&D used by the campaign, link one scope-matched upstream inventory or expand its primary records in the model. Reconcile shared steps once across provider and internal ledgers. |\n| upstream_dataset_requirement | Actual electricity market and delivery interface, supplied hardware build and sourcing, attributable equipment embodied inventories, supplier activity scope and waste treatment route |\n| disclosure | Report scope, site and period, failed and repeated trials, project and service boundaries, comparability limits, prototype disposition and unresolved upstream layers |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_research_campaign | all campaign processes | Include question planning, bench setup, exploratory trials and reruns, evidence analysis, acceptance and attributable prototype disposition. Charge aborted variants and troubleshooting to the campaign if used to investigate its question. Subdivide and exclude later routine compliance, manufacturing and field deployment. | un-cpc3-electronic-engineering; oecd-frascati-2015; nasa-sbir-uv-readout-2023 |\n| boundary_facilities | bench and reporting | Include directly metered instruments, workstations and any actual facility support such as ventilation or cooling allocated to campaign occupancy and equipment load. Screen separately metered heat, water, refrigerant loss and campaign-specific freight and instantiate each actual exchange separately. Identify instrument manufacture, operating energy and building services at their own metering and dataset boundaries. | ghgp-product-standard-2011 |\n| boundary_prototype_supply | prototype and supplier records | Record actual received prototype hardware and its attributable upstream build, including separable wafer work where embodied in received devices, or use one documented supplier inventory that covers the same scope. Keep inventory for dedicated builds, including prototypes later discarded. A customer-supplied device still needs a documented burden and disposition basis. Separate a fabrication campaign sold as its own service. | nasa-sbir-uv-readout-2023; saxena-sic-uv-instrumentation-2025; ghgp-product-standard-2011 |\n| boundary_disposition | prototype closeout | Reconcile each prototype as retained, returned, transferred, or discarded. Route campaign-caused discards through documented collection and treatment. Report a pending or unknown destination as a gap. Exclude the recipient's later operation, deployment, use of the findings and end-of-life occurring in a separate product life cycle. | oecd-frascati-2015; epa-warm-electronics-2023; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 62
+          text: "# Research and development services in electronic engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5878
+              line: 60
+              column: 1
+            end:
+              offset: 5899
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17988"
+      family: "allocation"
+      span:
+        start:
+          offset: 17988
+          line: 247
+          column: 1
+        end:
+          offset: 19743
+          line: 255
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | dedicated and shared campaign inputs | Assign dedicated equipment runs, prototype purchases, and campaign-specific supplier activity directly. Subdivide shared processes with meters, bookings and supplier line items before allocating a common pool. Keep failed iterations with the beneficiary campaign. | ghgp-product-standard-2011 |\n| allocation_shared | room loads and reusable equipment | Allocate only the non-overlapping share of room or shared equipment operating inventory. Use measured equipment contribution to load where possible; use load-weighted occupied time for unmetered variable load, or conditioned bench-area time for a demonstrably stable room baseload. Reconcile other users and idle capacity. For reusable equipment embodied inventory use campaign booked operating and setup hours divided by supported lifetime hours on the same basis. Document evidence and vary uncertain drivers; an unsupported material share leaves completeness open. | ghgp-product-standard-2011 |\n| allocation_outputs | delivered evidence and physical artifacts | Treat the inseparable report, data, and interpretation as one service output. Document rights and the disposition of incidental prototypes. If hardware is independently delivered as a valuable product, subdivide its production and justify any residual causal allocation; flag cases whose shares cannot be reconciled. Keep discarded boards on actual treatment routes and exclude avoided device manufacture, hypothetical future savings, and recovered-material substitution credits. | oecd-frascati-2015; ghgp-product-standard-2011; epa-warm-electronics-2023 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 62
+          text: "# Research and development services in electronic engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17988
+              line: 247
+              column: 1
+            end:
+              offset: 18028
+              line: 247
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27131"
+      family: "validation"
+      span:
+        start:
+          offset: 27131
+          line: 285
+          column: 1
+        end:
+          offset: 28360
+          line: 293
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_eligibility | reference product | Require a named commissioning party, original performance uncertainty, evidence for the five R&D criteria, defined bench work and one accepted versioned evidence package. Reject routine tests without a research question and hold when acceptance cannot be evidenced. | un-cpc3-electronic-engineering; oecd-frascati-2015 |\n| validate_denominator | reference and all exchanges | Reconcile the package ID and amount of 1 item against the commissioned campaign and its acceptance. The inventory denominator is the same one accepted campaign, with recorded setup, failed work, successful work and closeout. | ghgp-product-standard-2011 |\n| validate_shared_and_discard | facility, equipment and prototype records | Check meter and supplier allocation for overlap, compatible equipment time units and substantiated lifetime, and a disposition for each specimen. Confirm the waste exchange matches physical stream, net mass and actual route with no assumed avoided impacts. Report missing bases as inconclusive for the affected inventory. | ghgp-product-standard-2011; epa-warm-electronics-2023 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 62
+          text: "# Research and development services in electronic engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27131
+              line: 285
+              column: 1
+            end:
+              offset: 27153
+              line: 285
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_research_campaign"
+      identity_kind: "explicit"
+      unit_id: "normative_5878"
+      source_span:
+        start:
+          offset: 7046
+          line: 75
+          column: 1
+        end:
+          offset: 7505
+          line: 75
+          column: 460
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_facilities"
+      identity_kind: "explicit"
+      unit_id: "normative_5878"
+      source_span:
+        start:
+          offset: 7506
+          line: 76
+          column: 1
+        end:
+          offset: 8001
+          line: 76
+          column: 496
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_prototype_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_5878"
+      source_span:
+        start:
+          offset: 8002
+          line: 77
+          column: 1
+        end:
+          offset: 8587
+          line: 77
+          column: 586
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_5878"
+      source_span:
+        start:
+          offset: 8588
+          line: 78
+          column: 1
+        end:
+          offset: 9045
+          line: 78
+          column: 458
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_17988"
+      source_span:
+        start:
+          offset: 18101
+          line: 251
+          column: 1
+        end:
+          offset: 18459
+          line: 251
+          column: 359
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17988"
+      source_span:
+        start:
+          offset: 18460
+          line: 252
+          column: 1
+        end:
+          offset: 19116
+          line: 252
+          column: 657
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_17988"
+      source_span:
+        start:
+          offset: 19117
+          line: 253
+          column: 1
+        end:
+          offset: 19741
+          line: 253
+          column: 625
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_27131"
+      source_span:
+        start:
+          offset: 27226
+          line: 289
+          column: 1
+        end:
+          offset: 27591
+          line: 289
+          column: 366
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_27131"
+      source_span:
+        start:
+          offset: 27592
+          line: 290
+          column: 1
+        end:
+          offset: 27902
+          line: 290
+          column: 311
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_shared_and_discard"
+      identity_kind: "explicit"
+      unit_id: "normative_27131"
+      source_span:
+        start:
+          offset: 27903
+          line: 291
+          column: 1
+        end:
+          offset: 28358
+          line: 291
+          column: 456
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5878"
+      source_span:
+        start:
+          offset: 5878
+          line: 60
+          column: 1
+        end:
+          offset: 5899
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5878"
+      source_span:
+        start:
+          offset: 5927
+          line: 64
+          column: 1
+        end:
+          offset: 6973
+          line: 71
+          column: 183
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17988"
+      source_span:
+        start:
+          offset: 17988
+          line: 247
+          column: 1
+        end:
+          offset: 18028
+          line: 247
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27131"
+      source_span:
+        start:
+          offset: 27131
+          line: 285
+          column: 1
+        end:
+          offset: 27153
+          line: 285
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:757f30dfd0e009fd3d71139ad980d84dcd9033f7637fbd856e7d41b8656a1a64"
+  generated_content_sha256: "sha256:cb3676afadc4f60153360e2f59076c73681b60035573aed425fb97818f254963"

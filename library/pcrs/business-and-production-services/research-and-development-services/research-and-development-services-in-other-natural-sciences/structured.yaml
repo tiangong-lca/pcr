@@ -1,10 +1,804 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81119"
-  title: "Research and development services in other natural sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-other-natural-sciences"
+  classification_refs: "CPC 3.0 81119, narrower"
+  covered_products: "Externally authorized and separately accepted empirical research comparing static and continuous macroscopic force measurement for SI traceability and uncertainty"
+  excluded_products: "Physical-phenomenon research, instrumentation engineering, device or digital-twin development, nanometrology, routine calibration or testing, integrated interdisciplinary grant bundles, material or device manufacture and intellectual property assignment"
+  representative_product: "Accepted versioned comparative force traceability research package with traceable comparison evidence, uncertainty evaluation and documented limitations"
+  production_route: "Authorize scope, plan comparison, perform or retrieve measurements, evaluate traceability and uncertainty, verify and deliver, record acceptance"
+  market_state: "Completed and delivered work package with version and acceptance recorded by the designated recipient"
+functional_unit:
+  what: "Complete and deliver one comparative force measurement traceability R&D work package with observed comparison results, uncertainty evaluation and verification record"
+  how_much: "One accepted package for one separately defined authorization, comparison scope and delivery milestone"
+  how_well: "The delivered version meets the agreed coverage and review criteria, with identifiable reference links, comparative records, uncertainty components, findings and limits of applicability"
+  how_long_or_cycle: "From the first documented attributable research design or preparation to completion of verification, delivery and recorded acceptance of the package. Record dates of reused measurements, grant dates and later dissemination separately."
+  reference_flow_link: "accepted_force_traceability_research"
+system_boundary:
+  rules:
+    - rule_id: boundary_empirical_work
+      applies_to: "traceability_research"
+      rule: "Include attributable comparison design, preparation, actual reference or machine operation, recording of comparison data, failed and repeated runs, analysis of agreement and measurement uncertainty, verification and initial handoff through documented acceptance. Keep comparison-stage and analysis-stage records separable for allocation. Exclude later standards dissemination, lab expansion, end-user testing and production enabled by the results."
+      source_ids:
+        - vtt-comtraforce-final-2025
+        - comtraforce-d4-v1
+        - ghgp-product-standard
+    - rule_id: boundary_partners
+      applies_to: "traceability_research"
+      rule: "Include actual in-house and partner activity linked to the selected research. Screen laboratory power, shared building loads, computing, transfer-standard logistics, relevant capital and maintenance, consumables and waste. Separate each material exchange. For externally supplied lab activity, use verified disaggregated records or a matching provider inventory and reconcile coverage before combining."
+      source_ids:
+        - vtt-comtraforce-final-2025
+        - ghgp-product-standard
+    - rule_id: boundary_gate
+      applies_to: "accepted_force_traceability_research"
+      rule: "End the service with delivery and documented acceptance of the defined comparison package. Record the project-level report approval and public dissemination dates as separate events. Keep the study's timestamps distinct from the award periods and the dates of disseminated publications."
+      source_ids:
+        - starfos-cmi-8b19010
+        - vtt-comtraforce-final-2025
+        - comtraforce-d4-v1
+        - euramet-tcm-2024
+boundary_abstraction:
+  declared_starting_condition: "Documented commissioning or award authorization identifies the static-to-continuous comparison question, provider, designated recipient, deliverable and evidence of its acceptance criteria"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Macroscopic force measurement-science research comparing static and continuous results for evidence of SI traceability and uncertainty"
+  recursive_input_rule: "Record pre-existing reference calibrations and comparison datasets by source and vintage. Count current retrieval, reuse and analysis. Attribute prior measurement burdens only where a verified, materially relevant and separately accounted inventory is required. Reconcile overlapping burdens with supplying inventories and disclose unresolved material prior inputs."
+  upstream_dataset_requirement: "Match supplies, lab services, capital and freight to the actual technology, geography, times, exchange units and covered operations. Remove supplier overlap before combining direct records and upstream inventories."
+  disclosure: "Declare roles, the covered work and deliverable, the actual activity window and sites, existing reference vintages, successful and unsuccessful runs, upstream and asset coverage, sharing and uncertainty, omissions and evidence gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted comparative force measurement traceability R&D service package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "authorization and package ID"
+    - "documented roles of the parties"
+    - "research objective and investigated measurement conditions"
+    - "site and instrument information with reference provenance"
+    - "actual comparison and analysis windows"
+    - "agreed verification criteria"
+    - "uncertainty evidence and limits"
+    - "delivered and accepted version with milestone and acceptance evidence"
+    - "resource and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: package_count
+    applies_to: "accepted_force_traceability_research"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one package per eligible scope and milestone using cp_delivery. Individual contributors, runs, instruments, data files, technical reports, publications and corrections to the same delivered version do not create extra packages."
+  - id: operating_time_basis
+    applies_to: "laboratory_grid_electricity, analysis_grid_electricity, contracted_comparison_lab"
+    required_property_ref:
+      name: "Energy or service duration as declared for each exchange"
+      uuid: ""
+    required_unit: "kWh or h as declared for each exchange"
+    rule: "Retain metered electricity separately from instrument-hours, analysis time and person-hours. Derive electricity from measured state power and matching operating hours only for the same site, resource, state and period. Keep force and uncertainty measurements in scientific records separate from inventory amounts."
+process_map:
+  - id: traceability_research
+    name: "Compare force measurements and verify and deliver traceability evidence"
+    inclusion: "required"
+    inclusion_condition: "One externally authorized and accepted static-to-continuous comparison and uncertainty work package"
+    role: "foreground_service"
+    quantitative_reference: "accepted_force_traceability_research"
+process_inventory:
+  - id: traceability_research
+    label: "Compare force measurements and verify and deliver traceability evidence"
+    inputs:
+      product:
+        - row_id: laboratory_grid_electricity
+          role: "Laboratory grid electricity"
+          name: "Grid electricity delivered to the force measurement laboratory"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity serving measured or apportioned laboratory loads for attributable preparation, comparison runs and verification checks. Reconcile facility and device meters and keep the same loads out of any overlapping supplier service."
+          amount:
+            expression: "Determine attributable metered or measured-power-derived kWh using cp_lab_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_lab_power
+              source_ids:
+                - vtt-comtraforce-final-2025
+                - ghgp-product-standard
+            ranges: []
+        - row_id: analysis_grid_electricity
+          role: "Analysis grid electricity"
+          name: "Grid electricity delivered to the metrology analysis site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record separately modelled electricity serving comparison data handling, uncertainty analysis, verification and electronic handoff. Deduplicate equipment electricity within an already attributed laboratory meter."
+          amount:
+            expression: "Determine attributable metered or measured-power-derived kWh using cp_analysis_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis_power
+              source_ids:
+                - vtt-comtraforce-final-2025
+                - ghgp-product-standard
+            ranges: []
+        - row_id: contracted_comparison_lab
+          role: "Contracted laboratory comparison"
+          name: "Supplied macroscopic force comparison laboratory service"
+          flow_type: "product"
+          property_unit: "Service duration / h"
+          description: "Use an independently supplied laboratory comparison as a linked product exchange when a site and technology-specific inventory covers the actually supplied instrument-hours. Disaggregate materially different units or supplied scopes with records. Attribute the activity only once."
+          amount:
+            expression: "Determine attributable delivered instrument-hours using cp_supplier_lab."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier_lab
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: force_machine_share
+          role: "Allocated force machine manufacture"
+          name: "Laboratory force testing machine"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Where material and uncovered by the lab supply inventory, link the attributable manufacture share of the actual laboratory force testing machine. Count electricity and maintenance separately when they are outside the manufacturing inventory."
+          amount:
+            expression: "Determine the equivalent machine share from attributable and lifetime use using cp_machine."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_machine
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: transducer_share
+          role: "Allocated transfer transducer manufacture"
+          name: "Force transfer transducer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Where material, link the attributable manufacture share of the reusable force transfer transducer actually used and verify whether the machine or supplied lab inventory already covers it."
+          amount:
+            expression: "Determine the equivalent transducer share from attributable and lifetime use using cp_transducer."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transducer
+              source_ids:
+                - vtt-comtraforce-final-2025
+                - ghgp-product-standard
+            ranges: []
+        - row_id: transfer_road_freight
+          role: "Road freight of the transfer standard"
+          name: "Road freight transport of the transfer standard"
+          flow_type: "product"
+          property_unit: "Mass-distance / tkm"
+          description: "Use for actual attributable road freight movements of a transfer standard between sites. Match the connected inventory to the actual road service, including its treatment of shared and return legs."
+          amount:
+            expression: "Determine attributable tonne-kilometers from cp_road_freight."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_freight
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_force_traceability_research
+          role: "Accepted force traceability research package"
+          name: "Accepted comparative force measurement traceability R&D service package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the defined and accepted comparison research service with its evidence and accepted version. Verify eligibility and unique count with cp_delivery."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - vtt-comtraforce-final-2025
+                - comtraforce-d4-v1
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_activity
+    applies_to: "traceability_research"
+    rule: "First subdivide and directly assign recorded comparison intervals, power, analysis jobs, transfers and verification. For common loads use a causal driver consistent with the same load and period, such as state-weighted machine-hours for equipment with varied load. Reconcile the reference package's driver share against all served work, including engineering or routine calibration work. Record material unassignable resources and resulting uncertainty."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_supply_capital
+    applies_to: "traceability_research"
+    rule: "Reconcile direct and supplier records by provider, site, asset, interval and covered components. Use comparable units of attributable use and evidenced lifetime use for material shared capital, consistent with the selected manufacturing boundary. Keep manufacture, use, maintenance and end-of-life contributions distinct."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_outputs
+    applies_to: "accepted_force_traceability_research"
+    rule: "The evidence, comparisons and report are components of the same package. Allocate separately if distinct accepted comparison packages share resources. Use a justified physical driver and report the affected outputs and evidence. Grant shares, salaries, producer revenue and royalty receipts are monetary flows and do not stand for physical exchange amounts or physical allocation shares."
+    source_ids:
+      - starfos-cmi-8b19010
+      - comtraforce-d4-v1
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_delivery
+      process_id: "traceability_research"
+      flow_role: "accepted_force_traceability_research"
+      record_type: "Authorization, version and acceptance register"
+      raw_fields: "package key, scope, milestone, partner and recipient roles, comparison record keys, verification, uncertainty results, accepted version, acceptance evidence and date"
+      collection_method: "Match the authorized scope and identifiable delivered version to the designated recipient's acceptance record and validate its links to observations and findings."
+      unit: "Item(s)"
+      frequency: "each authorized milestone"
+      temporal_coverage: "recorded preparation to acceptance"
+      site_scope: "all attributed sites and designated recipient"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "authorized scope, evidence chain and recipient acceptance"
+    - protocol_id: cp_lab_power
+      process_id: "traceability_research"
+      flow_role: "laboratory_grid_electricity"
+      record_type: "Meter and laboratory run logs"
+      raw_fields: "task and run keys, asset and site, run state, actual meter deltas or state power and duration, shared driver totals, supply and meter boundary"
+      collection_method: "Reconcile interval readings with attributable run states or match measured power to the same state and period. Record setup, repeats, failed runs and materially attributable common loads."
+      unit: "kWh"
+      frequency: "each run, state and meter interval"
+      temporal_coverage: "attributable preparation, comparison and verification"
+      site_scope: "each participating lab site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "traceable meter and state records, overlap reconciliation and supply evidence"
+    - protocol_id: cp_analysis_power
+      process_id: "traceability_research"
+      flow_role: "analysis_grid_electricity"
+      record_type: "Meter readings and task records"
+      raw_fields: "analysis job or task key, site, device, meter delta or measured state power and duration, common loads and lab meter coverage"
+      collection_method: "Match attributable jobs or time logs to energy and remove intervals or components already covered by the laboratory meter."
+      unit: "kWh"
+      frequency: "each task and meter interval"
+      temporal_coverage: "analysis, review and digital handoff"
+      site_scope: "each analysis site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "attributable task log, energy provenance and meter reconciliation"
+    - protocol_id: cp_supplier_lab
+      process_id: "traceability_research"
+      flow_role: "contracted_comparison_lab"
+      record_type: "Laboratory service and supplier inventory record"
+      raw_fields: "work-order key, task, site, instrument, delivered hours, unit, meter and asset coverage and exclusions"
+      collection_method: "Match delivered instrument-hours to a supplier inventory on the same physical basis and reconcile omitted or overlapping material components."
+      unit: "h"
+      frequency: "each supplied service interval"
+      temporal_coverage: "actual supplied research work"
+      site_scope: "each contracted lab and instrument class"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier log, delivered quantity and matching inventory coverage"
+    - protocol_id: cp_machine
+      process_id: "traceability_research"
+      flow_role: "force_machine_share"
+      record_type: "Machine asset and usage register"
+      raw_fields: "equipment type, run linkage, project use, lifetime use, manufacturing boundary and maintenance coverage"
+      collection_method: "Use recorded project activity and actual or justified expected lifetime activity on the same basis for the installed machine."
+      unit: "Item(s)"
+      frequency: "each asset and attributed interval"
+      temporal_coverage: "actual machine use by the project"
+      site_scope: "each machine and lab location"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "asset registration, matched use basis, lifetime and coverage evidence"
+    - protocol_id: cp_transducer
+      process_id: "traceability_research"
+      flow_role: "transducer_share"
+      record_type: "Transfer standard asset and usage register"
+      raw_fields: "asset identifier, setup and sites, attributable and lifetime use, manufacturing inventory and overlap"
+      collection_method: "Trace use of each reusable transducer to the included run and use the same documented basis for lifetime use. Reconcile the machine and lab service boundaries."
+      unit: "Item(s)"
+      frequency: "each asset and attributed interval"
+      temporal_coverage: "actual transducer use by the project"
+      site_scope: "actual lab and transfer locations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "asset and use records, matched lifetime denominator and distinct coverage"
+    - protocol_id: cp_road_freight
+      process_id: "traceability_research"
+      flow_role: "transfer_road_freight"
+      record_type: "Actual shipment and route records"
+      raw_fields: "asset key, shipment and route, loaded mass, actual road distance, vehicle, shared or return movement and supplier coverage"
+      collection_method: "Match actual road legs to the research task. Attribute shipped mass and distance by the actual freight scope and remove covered legs."
+      unit: "tkm"
+      frequency: "each eligible road leg"
+      temporal_coverage: "attributable relocation and return movements"
+      site_scope: "actual origin, destination and road route"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "shipping and route evidence, reconciled load and supplier coverage"
+  calculation_rules:
+    - id: count_delivered_package
+      applies_to: "accepted_force_traceability_research"
+      rule: "Count one distinct accepted authorization, scope and milestone. Reconcile mirrors, multiple providers and versions submitted for that acceptance to the same package."
+      inputs:
+        - cp_delivery
+        - "accepted version and package key"
+      output: "positive count of eligible accepted packages"
+      source_ids:
+        - comtraforce-d4-v1
+    - id: sum_attributable_electricity
+      applies_to: "laboratory_grid_electricity, analysis_grid_electricity"
+      rule: "Sum attributable meter deltas. When no matching metered value exists, multiply measured state power in kW by logged duration in h for the same state. For shared loads multiply the non-overlapping electricity by the documented causal driver share."
+      inputs:
+        - cp_lab_power
+        - cp_analysis_power
+        - "meter and run records"
+        - "state power and time"
+        - "reconciled sharing ratios"
+      output: "attributable kWh resolved by site, supply and component"
+      source_ids:
+        - ghgp-product-standard
+    - id: sum_supplied_lab_time
+      applies_to: "contracted_comparison_lab"
+      rule: "Sum the actual attributable instrument-hours only within each matched supplier and inventory boundary. Include separately quantified material burdens left outside that boundary."
+      inputs:
+        - cp_supplier_lab
+        - "documented coverage and delivered hours"
+      output: "attributable h for each matching service and supply"
+      source_ids:
+        - ghgp-product-standard
+    - id: compute_capital_share
+      applies_to: "force_machine_share, transducer_share"
+      rule: "For each covered asset divide attributable use by evidenced positive lifetime use measured on the same physical basis. Sum separately by matched manufacturing inventory."
+      inputs:
+        - cp_machine
+        - cp_transducer
+        - "activity and lifetime records"
+      output: "equivalent Item(s) of manufacture by asset exchange"
+      source_ids:
+        - ghgp-product-standard
+    - id: compute_road_freight
+      applies_to: "transfer_road_freight"
+      rule: "For each matched leg multiply attributable loaded mass in tonnes by actual traveled kilometers. Reconcile shared and return movements against supplier coverage before aggregating."
+      inputs:
+        - cp_road_freight
+        - "attributable mass and distance records"
+      output: "attributable tkm by freight exchange"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_research_inventory
+      applies_to: "all inventory rows"
+      rule: "For one accepted package report each attributable exchange amount on the declared reference flow. For a comparable cohort divide the totals for each matched exchange by the positive count of distinct accepted packages in that cohort."
+      inputs:
+        - "cp_delivery and attributable matched exchange totals"
+      output: "quantity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_case_link
+      applies_to: "accepted_force_traceability_research"
+      requirement: "Trace the accepted version to its authorized comparison, SI reference provenance, empirical results, analytical uncertainty, verification and limitations. Distinguish the selected work from parallel project tasks and keep research, publication and acceptance dates distinct."
+      evidence: "cp_delivery, actual research work ledger, measurement and analysis records"
+    - id: quality_resource_records
+      applies_to: "all inventory rows"
+      requirement: "Distinguish observed, estimated, supplier-covered, absent and unresolved exchanges. Demonstrate physical units and complete shared-load denominators. Investment cost, technical force settings, uncertainty targets and elapsed award duration supply no resource amounts."
+      evidence: "actual meter, usage, asset and transport records, supplier boundaries and uncertainty disclosures"
+    - id: quality_comparability
+      applies_to: "traceability_research"
+      requirement: "Compare only packages with compatible research objectives, measurement regimes, recipient criteria, acquired versus reused data, and lab, computing, logistics and capital coverage."
+      evidence: "scope and acceptance register, workload and coverage records"
+validation_rules:
+  - rule_id: validate_science_scope
+    applies_to: "traceability_research"
+    rule: "Require a separately identifiable empirical static-to-continuous macroscopic force comparison serving a stated scientific traceability or uncertainty question, actual observations, documented roles and an accountable recipient. Exclude ordinary calibration services, physical-phenomenon experiments, device engineering, nanometrology and a grant-level aggregation of parallel activities."
+    source_ids:
+      - unsd-cpc3-force-metrology
+      - vtt-comtraforce-final-2025
+      - comtraforce-d4-v1
+  - rule_id: validate_reference
+    applies_to: "accepted_force_traceability_research"
+    rule: "Require 1 Item(s) at accepted_force_traceability_research with an authorized scope and milestone, comparable records, reference provenance, uncertainty review and acceptance evidence for the declared version. Public issuance of a report or acceptance of final project reporting alone is insufficient."
+    source_ids:
+      - comtraforce-d4-v1
+      - vtt-comtraforce-final-2025
+      - euramet-tcm-2024
+  - rule_id: validate_inventory_coverage
+    applies_to: "all inventory rows"
+    rule: "Check actual and separately traceable units, denominator values, source dates, asset shares and uncovered exchanges. Check failed or repeat run coverage, supplier/direct overlap and the relationship between reused measurements and research performed. An unresolved material exchange, amount or boundary prevents a complete inventory claim."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Comparative force measurement traceability R&D service inventory"
+  downstream_use: "background_dataset"
+  allowed_use: "Model one separately accepted empirical macroscopic force comparison package with matching scope, validation, sites and resource coverage"
+  excluded_use: "Generalize to all other natural-science R&D, assess technical calibration performance, replace routine calibration or testing inventories, cover instrument manufacture or represent an entire research grant"
+  required_metadata: "Reference qualifiers, attributable work, actors and acceptance, SI reference and measurement provenance, observation and analysis dates, local and supplier scopes, allocation and capital coverage"
+  required_quality_disclosure: "Representative data, exclusions, material identity and amount gaps, measurement versus inventory uncertainty, shared drivers, supplier overlap and comparability limits"
+  update_trigger: "Change in scientific scope, force measurement regime, laboratory or data route, acceptance criteria, resource coverage or physical sharing basis"
+data_sources:
+  - id: "unsd-cpc3-force-metrology"
+    type: "official_guidance"
+    reference: "UNSD, CPC Ver. 3.0 Explanatory Notes, 30 June 2025, PDF pp. 405–406, 410, 427–428 ([PDF](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)), accessed 2026-12-03"
+    used_for: "Scope of 81119 and adjacent physical sciences, engineering instrumentation, nanometrology, interdisciplinary R&D and technical testing"
+  - id: "starfos-cmi-8b19010"
+    type: "dataset"
+    reference: "TA ČR STARFOS, project 8B19010, funding, research fields, evaluation and dates ([record](https://starfos.tacr.cz/projekty/8B19010)), accessed 2026-12-03"
+    used_for: "Czech ministry and CMI roles, FORD 10700, completed award and dates"
+  - id: "cmi-comtraforce-18sib08"
+    type: "literature"
+    reference: "Czech Metrology Institute, 18SIB08 ComTraForce project description, partner list and CMI role ([project](https://cmi.gov.cz/node/1928)), accessed 2026-12-03"
+    used_for: "Connect CMI to the EURAMET consortium as a funded research partner"
+  - id: "vtt-comtraforce-final-2025"
+    type: "literature"
+    reference: "PTB and Korhonen, VTT-R-00032-25, VTT cover and approval pp. 1 and 3, attached report p. 1 and §4.3 pp. 16–19, especially Figures 12–14 ([signed PDF](https://sarjaweb.vtt.fi/julkaisut/muut/2025/VTT-R-00032-25.pdf#page=20)), accessed 2026-12-03"
+    used_for: "Recipient and partners, empirical influence studies, comparison, traceability and uncertainty findings, separate VTT approval"
+  - id: "vtt-comtraforce-project"
+    type: "literature"
+    reference: "VTT Technical Research Centre of Finland, 18SIB08 ComTraForce, effective dates and collaborative partners ([project record](https://cris.vtt.fi/en/projects/comprehensive-traceability-for-force-metrology-services/)), accessed 2026-12-03"
+    used_for: "Consortium period, PTB coordinator, separate VTT and CMI involvement"
+  - id: "comtraforce-d4-v1"
+    type: "literature"
+    reference: "Knott et al., ComTraForce Deliverable D4 v1.0, 27 February 2023, cover sheet, contributor list and sections 1–3 ([DOI version record](https://zenodo.org/records/7680252)), accessed 2026-12-03"
+    used_for: "Issued output developed from the static-to-continuous research, NPL lead and distinct PTB, CMI and VTT contributors"
+  - id: "euramet-tcm-2024"
+    type: "literature"
+    reference: "EURAMET TC-M Chair Annual Report 2023–2024, version 2.1, 14 May 2024, p. 6, ComTraForce ([PDF](https://www.euramet.org/download?cHash=8cdc804b29212f892310f4aae931c2fa&tx_eurametfiles_download%5Baction%5D=download&tx_eurametfiles_download%5Bcontroller%5D=File&tx_eurametfiles_download%5Bfiles%5D=50860&tx_eurametfiles_download%5Bidentifier%5D=%252Fdocs%252Fga%252FGA18%252Fdocuments_PS%252FG18.10.02-d07_TC_M_Report.pdf#page=6)), accessed 2026-12-03"
+    used_for: "Consortium completion and acceptance of project-level final reporting"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), chapters 7–9 ([PDF](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)), accessed 2026-12-03"
+    used_for: "Partial life-cycle boundaries, collection, quality and physical allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:851268be342cae0dcacb99bf42eba1882958a5f6237f9f0e9305c1519c3a4c79"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8000"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8000
+          line: 58
+          column: 1
+        end:
+          offset: 11013
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented commissioning or award authorization identifies the static-to-continuous comparison question, provider, designated recipient, deliverable and evidence of its acceptance criteria |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Macroscopic force measurement-science research comparing static and continuous results for evidence of SI traceability and uncertainty |\n| recursive_input_rule | Record pre-existing reference calibrations and comparison datasets by source and vintage. Count current retrieval, reuse and analysis. Attribute prior measurement burdens only where a verified, materially relevant and separately accounted inventory is required. Reconcile overlapping burdens with supplying inventories and disclose unresolved material prior inputs. |\n| upstream_dataset_requirement | Match supplies, lab services, capital and freight to the actual technology, geography, times, exchange units and covered operations. Remove supplier overlap before combining direct records and upstream inventories. |\n| disclosure | Declare roles, the covered work and deliverable, the actual activity window and sites, existing reference vintages, successful and unsuccessful runs, upstream and asset coverage, sharing and uncertainty, omissions and evidence gaps |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_empirical_work` | traceability_research | Include attributable comparison design, preparation, actual reference or machine operation, recording of comparison data, failed and repeated runs, analysis of agreement and measurement uncertainty, verification and initial handoff through documented acceptance. Keep comparison-stage and analysis-stage records separable for allocation. Exclude later standards dissemination, lab expansion, end-user testing and production enabled by the results. | `vtt-comtraforce-final-2025` `comtraforce-d4-v1` `ghgp-product-standard` |\n| `boundary_partners` | traceability_research | Include actual in-house and partner activity linked to the selected research. Screen laboratory power, shared building loads, computing, transfer-standard logistics, relevant capital and maintenance, consumables and waste. Separate each material exchange. For externally supplied lab activity, use verified disaggregated records or a matching provider inventory and reconcile coverage before combining. | `vtt-comtraforce-final-2025` `ghgp-product-standard` |\n| `boundary_gate` | accepted_force_traceability_research | End the service with delivery and documented acceptance of the defined comparison package. Record the project-level report approval and public dissemination dates as separate events. Keep the study's timestamps distinct from the award periods and the dates of disseminated publications. | `starfos-cmi-8b19010` `vtt-comtraforce-final-2025` `comtraforce-d4-v1` `euramet-tcm-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 263
+              line: 8
+              column: 58
+          text: "# Comparative force measurement traceability R&D services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8000
+              line: 58
+              column: 1
+            end:
+              offset: 8021
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17796"
+      family: "allocation"
+      span:
+        start:
+          offset: 17796
+          line: 202
+          column: 1
+        end:
+          offset: 19364
+          line: 210
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_activity` | traceability_research | First subdivide and directly assign recorded comparison intervals, power, analysis jobs, transfers and verification. For common loads use a causal driver consistent with the same load and period, such as state-weighted machine-hours for equipment with varied load. Reconcile the reference package's driver share against all served work, including engineering or routine calibration work. Record material unassignable resources and resulting uncertainty. | `ghgp-product-standard` |\n| `allocate_supply_capital` | traceability_research | Reconcile direct and supplier records by provider, site, asset, interval and covered components. Use comparable units of attributable use and evidenced lifetime use for material shared capital, consistent with the selected manufacturing boundary. Keep manufacture, use, maintenance and end-of-life contributions distinct. | `ghgp-product-standard` |\n| `allocate_outputs` | accepted_force_traceability_research | The evidence, comparisons and report are components of the same package. Allocate separately if distinct accepted comparison packages share resources. Use a justified physical driver and report the affected outputs and evidence. Grant shares, salaries, producer revenue and royalty receipts are monetary flows and do not stand for physical exchange amounts or physical allocation shares. | `starfos-cmi-8b19010` `comtraforce-d4-v1` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 263
+              line: 8
+              column: 58
+          text: "# Comparative force measurement traceability R&D services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17796
+              line: 202
+              column: 1
+            end:
+              offset: 17836
+              line: 202
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27730"
+      family: "validation"
+      span:
+        start:
+          offset: 27730
+          line: 243
+          column: 1
+        end:
+          offset: 29208
+          line: 251
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_science_scope` | traceability_research | Require a separately identifiable empirical static-to-continuous macroscopic force comparison serving a stated scientific traceability or uncertainty question, actual observations, documented roles and an accountable recipient. Exclude ordinary calibration services, physical-phenomenon experiments, device engineering, nanometrology and a grant-level aggregation of parallel activities. | `unsd-cpc3-force-metrology` `vtt-comtraforce-final-2025` `comtraforce-d4-v1` |\n| `validate_reference` | accepted_force_traceability_research | Require 1 Item(s) at accepted_force_traceability_research with an authorized scope and milestone, comparable records, reference provenance, uncertainty review and acceptance evidence for the declared version. Public issuance of a report or acceptance of final project reporting alone is insufficient. | `comtraforce-d4-v1` `vtt-comtraforce-final-2025` `euramet-tcm-2024` |\n| `validate_inventory_coverage` | all inventory rows | Check actual and separately traceable units, denominator values, source dates, asset shares and uncovered exchanges. Check failed or repeat run coverage, supplier/direct overlap and the relationship between reused measurements and research performed. An unresolved material exchange, amount or boundary prevents a complete inventory claim. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 263
+              line: 8
+              column: 58
+          text: "# Comparative force measurement traceability R&D services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27730
+              line: 243
+              column: 1
+            end:
+              offset: 27752
+              line: 243
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_empirical_work"
+      identity_kind: "explicit"
+      unit_id: "normative_8000"
+      source_span:
+        start:
+          offset: 9485
+          line: 73
+          column: 1
+        end:
+          offset: 10063
+          line: 73
+          column: 579
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_partners"
+      identity_kind: "explicit"
+      unit_id: "normative_8000"
+      source_span:
+        start:
+          offset: 10064
+          line: 74
+          column: 1
+        end:
+          offset: 10571
+          line: 74
+          column: 508
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8000"
+      source_span:
+        start:
+          offset: 10572
+          line: 75
+          column: 1
+        end:
+          offset: 11011
+          line: 75
+          column: 440
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_17796"
+      source_span:
+        start:
+          offset: 17909
+          line: 206
+          column: 1
+        end:
+          offset: 18438
+          line: 206
+          column: 530
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_supply_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_17796"
+      source_span:
+        start:
+          offset: 18439
+          line: 207
+          column: 1
+        end:
+          offset: 18842
+          line: 207
+          column: 404
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_17796"
+      source_span:
+        start:
+          offset: 18843
+          line: 208
+          column: 1
+        end:
+          offset: 19362
+          line: 208
+          column: 520
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_science_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_27730"
+      source_span:
+        start:
+          offset: 27825
+          line: 247
+          column: 1
+        end:
+          offset: 28346
+          line: 247
+          column: 522
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_27730"
+      source_span:
+        start:
+          offset: 28347
+          line: 248
+          column: 1
+        end:
+          offset: 28783
+          line: 248
+          column: 437
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_27730"
+      source_span:
+        start:
+          offset: 28784
+          line: 249
+          column: 1
+        end:
+          offset: 29206
+          line: 249
+          column: 423
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8000"
+      source_span:
+        start:
+          offset: 8000
+          line: 58
+          column: 1
+        end:
+          offset: 8021
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8000"
+      source_span:
+        start:
+          offset: 8049
+          line: 62
+          column: 1
+        end:
+          offset: 9412
+          line: 69
+          column: 249
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17796"
+      source_span:
+        start:
+          offset: 17796
+          line: 202
+          column: 1
+        end:
+          offset: 17836
+          line: 202
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27730"
+      source_span:
+        start:
+          offset: 27730
+          line: 243
+          column: 1
+        end:
+          offset: 27752
+          line: 243
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:851268be342cae0dcacb99bf42eba1882958a5f6237f9f0e9305c1519c3a4c79"
+  generated_content_sha256: "sha256:794c8cb1cd492af25b0f89f19bdf3b6667f1569a9ab64d356409dc98d8375524"

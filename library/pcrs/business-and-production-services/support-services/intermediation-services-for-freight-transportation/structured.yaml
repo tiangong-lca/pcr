@@ -1,10 +1,786 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85630"
-  title: "Intermediation services for freight transportation"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-freight-transportation"
+  classification_refs: "CPC 3.0 85630 Intermediation services for freight transportation, narrower scope"
+  covered_products: "Independent paid placement of one domestic road shipment of one operable passenger vehicle as cargo with a separate motor carrier"
+  excluded_products: "Physical carriage and drive-away, carrier's own dispatch, lead-only listings, multi-vehicle or multimodal brokerage, cargo custody, packing, warehousing, customs and separately supplied forwarding or consulting"
+  representative_product: "Broker's confirmed and separately compensated placement of one operable passenger vehicle road shipment"
+  production_route: "Receive a complete shipper order → vet and tender to an independent carrier → obtain that carrier's acceptance → confirm the arrangement to the shipper"
+  market_state: "Documented carrier acceptance and shipper confirmation with a separately identifiable brokerage remuneration and an independently contracted carriage obligation"
+functional_unit:
+  what: "Match a shipper's order for one operable passenger vehicle carried as cargo to a separate authorized motor carrier and issue a dispatch confirmation"
+  how_much: "1 accepted brokerage arrangement"
+  how_well: "The carrier accepted the single-order tender, the shipper was notified of the confirmed arrangement, the origin and destination and pickup window agree with the order, and brokerage compensation is separately identifiable"
+  how_long_or_cycle: "One order from complete request intake to communicated carrier acceptance. Assign correction and cancellation administration by the status rules below."
+  reference_flow_link: "confirmed_brokerage"
+system_boundary:
+  rules:
+    - rule_id: brokerage_role
+      applies_to: "contractual scope"
+      rule: "Confirm the broker controls brokerage work, the shipper controls the order and an authorized independent carrier accepts the transport obligation. Verify the entity, authority, shipper acceptance of the brokerage terms, the carrier's undertaking for this order and the broker's compensation and payer. Exclude traffic dispatched exclusively under a carrier's direction as its bona fide agent and arrangements under which the broker assumes carriage or through-transport responsibility."
+      source_ids:
+        - unsd-cpc-introduction
+        - unsd-cpc-85630
+        - usdot-broker-records
+        - usdot-dispatch-guidance
+        - fmcsa-montway-authority
+        - montway-customer-terms
+    - rule_id: service_endpoint
+      applies_to: "order and dispatch"
+      rule: "Include intake, quoting, carrier search and qualification, tender acceptance, and communicated dispatch confirmation. Include the broker's administrative work to correct, cancel and reconcile the same placement where incurred. Carrier dispatch control, driving, vehicle fuel, cargo custody and delivery are outside this service inventory. A transport document may establish the carrier's role or link records."
+      source_ids:
+        - montway-customer-terms
+        - montway-business-terms
+    - rule_id: separate_services
+      applies_to: "neighbouring services"
+      rule: "Keep cargo packing and handling, vehicle loading, custody, physical transport, storage, customs work, forwarding and standalone waybill or logistics consulting outputs outside this scope. Include an order confirmation as evidence of arranging the shipment. Standalone documents and multimodal organisation can fall within CPC 67910, whose note excludes freight intermediation."
+      source_ids:
+        - unsd-cpc-85630
+        - unsd-cpc-67910
+        - montway-customer-terms
+    - rule_id: fee_separation
+      applies_to: "financial records"
+      rule: "Tie separate brokerage compensation, its payer and carrier charges to the same order. Use itemized or independently reconcilable contract, invoice and remittance records, including refunds and credits. Pass-through carrier freight, detention and other carrier charges establish no broker product flow or environmental inventory quantity."
+      source_ids:
+        - usdot-broker-records
+        - montway-customer-terms
+        - montway-business-terms
+    - rule_id: resource_boundary
+      applies_to: "provider activity"
+      rule: "Include the brokerage share of metered operating electricity, business voice calling and hosted booking workload when incurred. Review other actual exchanges for materiality under the study boundary and document their identity and collection method separately. Assign service supply and infrastructure upstream where the matched dataset covers them, and reconcile any independently collected contribution to avoid double counting."
+      source_ids:
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Broker receives a complete customer order for one eligible shipment with pickup and delivery details and a separable arrangement mandate."
+  starting_condition_role: "Foreground intake gate. Record quote and intake work in the eligible service pool even if a request fails to reach this gate."
+  product_classification_scope: "Separately remunerated placement of this road freight order with an independent carrier, within the general CPC 85630 brokerage concept."
+  recursive_input_rule: "Treat any same-category purchased brokerage as a separately identified input only when a real distinct task and boundary are verified. Refer overlapping or opaque chains to scope review."
+  upstream_dataset_requirement: "Match contributed utilities and external communication and hosting services to verified scope, geography, period and units. Reconcile overlap with any provider inventory."
+  disclosure: "State the broker's mandate, the independent carrier's carriage obligation, applicable resource sites and suppliers, the placement endpoint, the fee split, and which other services belong to separate providers."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Confirmed road freight brokerage service for one vehicle"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Broker and resource sites"
+    - "reporting period and eligible order cohort"
+    - "masked order key"
+    - "shipper and independent carrier roles and carrier authority at placement"
+    - "contiguous US origin and destination and pickup window"
+    - "road-only single operable passenger vehicle carried as cargo"
+    - "booking channel"
+    - "evidenced carrier acceptance and shipper confirmation"
+    - "brokerage fee or commission payer and reconciliation basis"
+    - "changes and cancellations"
+    - "shared-resource allocation and missing data"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_confirmed
+    applies_to: "confirmed_brokerage"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Reconcile one unique brokerage order with an accepted carrier tender, transmitted booking confirmation and its settled status in cp_orders. Normalize to qualifying accepted brokerage arrangements from the same cohort. Cargo mass, vehicle count in a carrier's load, road distance and tonne-kilometres cannot serve as the denominator."
+  - id: physical_resources
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Exchange-specific"
+      uuid: ""
+    required_unit: "Recorded exchange unit"
+    rule: "Preserve the reporting periods and units for each resource. Convert measured electricity to kWh with a documented unit conversion when needed. Keep billed communications duration, hosting activity and money in their own units."
+process_map:
+  - id: place_order
+    name: "Arrange independent road carriage"
+    inclusion: "required"
+    inclusion_condition: "An eligible shipper order is tendered to an independent carrier and its acceptance is communicated"
+    role: "Brokerage receipt, carrier matching and confirmation, including attributable quote and exception workload"
+    quantitative_reference: "1 item"
+process_inventory:
+  - id: place_order
+    label: "Arrange independent road carriage"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Brokerage office electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include low-voltage electricity attributable to the broker's office and equipment within the declared meter boundary. Use the actual supply and interval records. Allocate shared power with physically supported data."
+          amount:
+            expression: "Reconciled brokerage electricity divided by the eligible accepted arrangement count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: voice_calling
+          role: "Purchased voice calling"
+          name: "Business voice telephony service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "Include the purchased voice calling exchange where the brokerage uses it for intake, carrier contacts, confirmation or exception administration. Match work line activity and billed usage to the cohort."
+          amount:
+            expression: "Reconciled brokerage calling minutes divided by the eligible accepted arrangement count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_voice
+              source_ids:
+                - montway-customer-terms
+                - ec-pef-2021
+            ranges: []
+        - row_id: booking_compute
+          role: "Hosted booking compute"
+          name: "Hosted virtual processor service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU-hour"
+          description: "Include purchased virtual processor time where the brokerage's hosted booking system exposes verified workload data. Confirm whether usage is metered execution or provisioned capacity and match the upstream service to that basis."
+          amount:
+            expression: "Reconciled booking virtual processor hours divided by the eligible accepted arrangement count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: confirmed_brokerage
+          role: "Confirmed brokerage arrangement"
+          name: "Confirmed road freight brokerage service for one vehicle"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count the eligible arrangement through its order and carrier acceptance, dispatch confirmation and remuneration evidence. Carrier delivery has a separate service output. Review purchased storage, locally used office assets, separately collected equipment waste and other actual exchanges if material. Add separate exchanges using case records and a scope-matched supply or treatment dataset. Document evidenced absence and missing data separately. Avoid imputing fleet combustion or electricity supply emissions as direct brokerage releases."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - montway-customer-terms
+                - usdot-broker-records
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "electricity, voice and compute"
+    rule: "Assign task-linked records and dedicated meters or workloads first. For shared pools, attribute active equipment electricity using measured operating-state draw and linked duty intervals. Use recorded work minutes to partition a demonstrated comparable shared office load. Allocate billed calling with call minutes and shared hosted processor service with matched tenant or measured workload time, tested against the corresponding total. Document and reconcile attributable idle service and all service groups."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: allocate_failure
+    applies_to: "unbooked quotes and order changes"
+    rule: "Charge the resources of repeated tenders and same-order amendments to that order. Pool abandoned, declined and pre-acceptance-cancelled requests with comparable in-scope order work by channel and site under the demonstrated resource driver. Keep them in the numerator, with zero items for these attempts. Disclose their status and counts."
+    source_ids:
+      - ec-pef-2021
+      - montway-customer-terms
+  - rule_id: allocate_completion
+    applies_to: "accepted orders, replacement and cancellation"
+    rule: "Count at most one confirmed accepted arrangement for an underlying order when dispatch confirmation and earned brokerage remuneration remain evidenced. A later cancellation without carriage can qualify when the contract treats brokerage as performed and records retain the separate brokerage compensation. Disclose this cohort separately and exclude pure penalties, reversals and unconfirmed orders from the output count. Same-order replacement, corrections, credits and rebooking do not create another item. A new item requires a distinct shipper order for a distinct placement with its own confirmed acceptance and separately evidenced remuneration."
+    source_ids:
+      - montway-customer-terms
+      - usdot-broker-records
+  - rule_id: allocation_limit
+    applies_to: "other services and unresolved data"
+    rule: "Allocate only the broker's work to this output. Report material shared pools with no justified work or resource driver as gaps. The fee and carrier rate document the transaction. They are not proxies for material, energy or activity. Publish no normalized result for a cohort with zero eligible accepted arrangements."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_orders
+      process_id: "place_order"
+      flow_role: "accepted output and service eligibility"
+      record_type: "brokerage agreement, order and dispatch ledger, carrier contract, financial records"
+      raw_fields: "order key, role and related ownership, authority, origin, destination, vehicle count and condition, pickup window, quote/tender/acceptance/notification times, decision status, changes, replacement links, commission/payer, carrier charges and adjustments"
+      collection_method: "Match broker order, carrier undertaking, dispatch notice and fee records. Deduplicate status changes and retain the event history."
+      unit: "item"
+      frequency: "each order and change"
+      temporal_coverage: "entire matched cohort with an explicit opening and closing rule"
+      site_scope: "all contributing brokerage channels"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled keys, authority evidence, redacted records of acceptance, notice and separate remuneration"
+    - protocol_id: cp_work
+      process_id: "place_order"
+      flow_role: "shared-office allocation and unsuccessful requests"
+      record_type: "task and time records"
+      raw_fields: "job or service group, task, channel, site, start and stop or duration, idle state, worker or device key, order status"
+      collection_method: "Join time sheets or activity records by task and timestamp, remove overlaps and reconcile the broker team's total allocated and idle time."
+      unit: "min"
+      frequency: "each task or representative documented observation period"
+      temporal_coverage: "matched to resource periods and order cohort"
+      site_scope: "all contributing office or remote teams"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "logged activity coverage, time-account reconciliation and documented contribution of abandoned work"
+    - protocol_id: cp_power
+      process_id: "place_order"
+      flow_role: "low-voltage electricity input"
+      record_type: "supply bills, meter logs, observed equipment duty"
+      raw_fields: "location, meter period and boundary, readings, kWh, supply geography, equipment and draw by state, logged duty, shared/idle use"
+      collection_method: "Prefer dedicated meters. Match shared consumption to equipment measurements, duty and cp_work as justified. Reconcile allocated and unallocated kWh with the meter."
+      unit: "kWh"
+      frequency: "each meter interval and reporting period"
+      temporal_coverage: "matched to cp_orders and work logs"
+      site_scope: "offices and other controlled sites contributing to the study cohort"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled bills, meter definitions and measured load or observed duty"
+    - protocol_id: cp_voice
+      process_id: "place_order"
+      flow_role: "purchased voice calling input"
+      record_type: "voice carrier records and brokerage call logs"
+      raw_fields: "supplier and service, period, channel, duration, masked line and task/order keys, allocation pool"
+      collection_method: "Link actual calling records directly where possible. Reconcile total assigned and unassigned minutes with metered use on the applicable billing basis."
+      unit: "min"
+      frequency: "each call, reconciled by invoice period"
+      temporal_coverage: "matched to cp_orders and work logs"
+      site_scope: "lines used by the broker for the eligible work"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier usage statement and de-identified task-linked call log"
+    - protocol_id: cp_compute
+      process_id: "place_order"
+      flow_role: "purchased hosted booking compute input"
+      record_type: "cloud service inventory and workload records"
+      raw_fields: "service and region, tenant, job keys, usage unit, processor capacity and time or measured CPU usage, idle, reporting interval"
+      collection_method: "Join purchased usage to booking workload by tenant and activity trace. Apply a documented resource driver to shared usage and reconcile to supplier records on the same metering basis."
+      unit: "vCPU-hour"
+      frequency: "each billing or metering interval"
+      temporal_coverage: "matched to cp_orders and work logs"
+      site_scope: "relevant hosted regions, accounts and workload"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider usage export and traceable service and workload scope with coverage disclosed"
+  calculation_rules:
+    - id: count_orders
+      applies_to: "confirmed_brokerage"
+      rule: "Count distinct eligible accepted order keys after status reconciliation. Include disclosed completed brokerage cancelled after acceptance only under allocate_completion."
+      inputs:
+        - cp_orders
+      output: "Eligible accepted arrangement count N"
+      source_ids:
+        - montway-customer-terms
+        - usdot-broker-records
+    - id: calc_power
+      applies_to: "office_electricity"
+      rule: "Sum directly attributed and reconciled shared kWh for the cohort, including eligible unsuccessful work, and divide by N."
+      inputs:
+        - cp_power
+        - cp_work
+        - cp_orders
+        - N
+      output: "kWh per accepted arrangement"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_voice
+      applies_to: "voice_calling"
+      rule: "Sum eligible directly linked and allocated calling minutes including eligible unsuccessful work, and divide by N."
+      inputs:
+        - cp_voice
+        - cp_orders
+        - N
+      output: "min per accepted arrangement"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_compute
+      applies_to: "booking_compute"
+      rule: "Sum directly attributed and allocated virtual processor hours for the cohort, using a consistent supplier basis and including eligible failed work, and divide by N."
+      inputs:
+        - cp_compute
+        - cp_orders
+        - N
+      output: "vCPU-hour per accepted arrangement"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_order_join
+      applies_to: "service boundary"
+      requirement: "Join orders, matched carriers, acceptance and notifications, and brokerage remuneration to carrier charges. Record split, credited, replaced and cancelled status. Keep personal information out of published inventories."
+      evidence: "Linked redacted contract, event and ledger records"
+    - id: dq_resource_match
+      applies_to: "foreground activity"
+      requirement: "Use periods, sites and workloads compatible with the orders counted. Document the treatment of work crossing cohort cutoffs, allocation coverage, proxy uncertainty, and sensitivity to pooled idle time and failed attempts."
+      evidence: "Bills, meters or usage logs, work records and reconciliation"
+    - id: dq_missing
+      applies_to: "foreground gaps"
+      requirement: "Distinguish recorded zero and evidenced non-use from missing data. Absence of supplier records does not establish zero. Report material unresolved quantities or unsuitable background matches as limitations."
+      evidence: "Coverage statement and matched or missing supplier data"
+validation_rules:
+  - rule_id: check_eligibility
+    applies_to: "order and reference"
+    rule: "Require one operable passenger vehicle tendered as cargo in a contiguous US road-only arrangement, identified distinct parties and their roles, accepted tender, documented shipper notice and reconciled remuneration. Verify separately supplied carriage using the transport undertaking."
+    source_ids:
+      - montway-customer-terms
+      - usdot-broker-records
+  - rule_id: check_count
+    applies_to: "count and cancellation"
+    rule: "Reconcile the positive count to one item per eligible underlying order, with no canceled-before-acceptance output. Audit duplicates, replacement, reversal and post-acceptance cancellation, including late accounting adjustments."
+    source_ids:
+      - montway-customer-terms
+      - usdot-broker-records
+  - rule_id: check_exchange
+    applies_to: "inventory consistency"
+    rule: "Verify a common eligible denominator, period and allocation scope. Require a valid collection method and documented driver per applicable row, an upstream data match or disclosed gap, and independent treatment of carrier transport."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: check_fee_split
+    applies_to: "brokerage only"
+    rule: "Treat a bundled undifferentiated charge or unresolved contract role as inconclusive for applicability. Confirm that passing through a freight payment does not add carriage to the brokerage output."
+    source_ids:
+      - usdot-broker-records
+      - montway-customer-terms
+      - montway-business-terms
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset when provider-granular collection and the required review support that use"
+  downstream_use: "Model the separate arrangement service for one matched domestic road shipment using an independent carrier"
+  allowed_use: "Technologically and geographically comparable separately compensated placements, with the same unit and cancellation treatment"
+  excluded_use: "Carrier fuel, route performance, transport intensity or tonne-kilometres, a freight quotation, an undifferentiated bundled logistics service, or a full CPC 85630 average"
+  required_metadata: "Resource country and sites, period, brokerage route and booking channel, carrier arrangement role, acceptance and fee accounting, cohort rules, inventory coverage and background sources"
+  required_quality_disclosure: "Count, share of failed attempts and accepted-then-cancelled orders, period alignment, electricity and provider service data coverage, allocation sensitivity and material unresolved exchanges"
+  update_trigger: "Change in brokerage or carrier role, confirmation rule, cancellation and fee structure, site or booking system, supplier scope or observed shared-work allocation"
+data_sources:
+  - id: "unsd-cpc-introduction"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Introduction, para. 33](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Introduction.pdf)"
+    used_for: "Non-financial intermediation as a distinct product in division 85"
+  - id: "unsd-cpc-85630"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 452–453](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=452)"
+    used_for: "Paid matching without provision of the freight transport service, broader than the road-only case"
+  - id: "unsd-cpc-67910"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, p. 377](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=377)"
+    used_for: "Other freight transport services and explicit exclusion for 85630 intermediation"
+  - id: "usdot-broker-records"
+    type: "standard"
+    reference: "[49 CFR Part 371, §§ 371.2–371.3](https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-371/subpart-A)"
+    used_for: "Broker, carrier-agent and brokerage definitions, and transaction records separating compensation, non-brokerage and passed-through carrier charges"
+  - id: "usdot-dispatch-guidance"
+    type: "official_guidance"
+    reference: "[FMCSA Definitions of Broker and Bona Fide Agents, final regulatory guidance, 88 FR 39368, parts IV.A, IV.B and IV.D](https://www.federalregister.gov/d/2023-13080)"
+    used_for: "Distinguishes compensated arrangement from carrier-agent dispatch and lead listings by the facts of the service"
+  - id: "fmcsa-montway-authority"
+    type: "official_guidance"
+    reference: "[FMCSA SAFER Company Snapshot, Montway LLC, USDOT 2239816, MC-611862](https://safer.fmcsa.dot.gov/query.asp?query_param=MC_MX&query_string=611862&query_type=queryCarrierSnapshot&searchtype=ANY)"
+    used_for: "Corroborates the example company's property broker operating authority"
+  - id: "montway-customer-terms"
+    type: "standard"
+    reference: "[Montway Auto Transport Terms and Conditions, §§ 1, 3, 6–9](https://www.montway.com/terms-and-conditions)"
+    used_for: "Public broker-only agreement, acceptance endpoint, carrier's own undertaking, broker remuneration and separate carrier balance, cancellation and changed quotes. No activity or quantity data."
+  - id: "montway-business-terms"
+    type: "standard"
+    reference: "[Montway LLC Terms and Conditions for Freight Broker Services, §§ 1–4, 6 and 15](https://www.montway.com/terms-conditions-b2b)"
+    used_for: "Corroborates separate carrier dispatch agreement and shipment role, and the broker's commission and carrier charges as distinct components, including within one invoice"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, §§ 4.2 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
+    used_for: "Activity data collection, subdivision and physical allocation principles. Brokerage-specific drivers require provider evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6dd306599a53ab039ef3e861e6aaccc410d0b7db63e23b2d2950c316b5f5c80e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5908"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5908
+          line: 59
+          column: 1
+        end:
+          offset: 9796
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Broker receives a complete customer order for one eligible shipment with pickup and delivery details and a separable arrangement mandate. |\n| starting_condition_role | Foreground intake gate. Record quote and intake work in the eligible service pool even if a request fails to reach this gate. |\n| product_classification_scope | Separately remunerated placement of this road freight order with an independent carrier, within the general CPC 85630 brokerage concept. |\n| recursive_input_rule | Treat any same-category purchased brokerage as a separately identified input only when a real distinct task and boundary are verified. Refer overlapping or opaque chains to scope review. |\n| upstream_dataset_requirement | Match contributed utilities and external communication and hosting services to verified scope, geography, period and units. Reconcile overlap with any provider inventory. |\n| disclosure | State the broker's mandate, the independent carrier's carriage obligation, applicable resource sites and suppliers, the placement endpoint, the fee split, and which other services belong to separate providers. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| brokerage_role | contractual scope | Confirm the broker controls brokerage work, the shipper controls the order and an authorized independent carrier accepts the transport obligation. Verify the entity, authority, shipper acceptance of the brokerage terms, the carrier's undertaking for this order and the broker's compensation and payer. Exclude traffic dispatched exclusively under a carrier's direction as its bona fide agent and arrangements under which the broker assumes carriage or through-transport responsibility. | unsd-cpc-introduction, unsd-cpc-85630, usdot-broker-records, usdot-dispatch-guidance, fmcsa-montway-authority, montway-customer-terms |\n| service_endpoint | order and dispatch | Include intake, quoting, carrier search and qualification, tender acceptance, and communicated dispatch confirmation. Include the broker's administrative work to correct, cancel and reconcile the same placement where incurred. Carrier dispatch control, driving, vehicle fuel, cargo custody and delivery are outside this service inventory. A transport document may establish the carrier's role or link records. | montway-customer-terms, montway-business-terms |\n| separate_services | neighbouring services | Keep cargo packing and handling, vehicle loading, custody, physical transport, storage, customs work, forwarding and standalone waybill or logistics consulting outputs outside this scope. Include an order confirmation as evidence of arranging the shipment. Standalone documents and multimodal organisation can fall within CPC 67910, whose note excludes freight intermediation. | unsd-cpc-85630, unsd-cpc-67910, montway-customer-terms |\n| fee_separation | financial records | Tie separate brokerage compensation, its payer and carrier charges to the same order. Use itemized or independently reconcilable contract, invoice and remittance records, including refunds and credits. Pass-through carrier freight, detention and other carrier charges establish no broker product flow or environmental inventory quantity. | usdot-broker-records, montway-customer-terms, montway-business-terms |\n| resource_boundary | provider activity | Include the brokerage share of metered operating electricity, business voice calling and hosted booking workload when incurred. Review other actual exchanges for materiality under the study boundary and document their identity and collection method separately. Assign service supply and infrastructure upstream where the matched dataset covers them, and reconcile any independently collected contribution to avoid double counting. | ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 9
+              column: 1
+            end:
+              offset: 271
+              line: 9
+              column: 53
+          text: "# Brokerage of domestic road freight for one vehicle"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5908
+              line: 59
+              column: 1
+            end:
+              offset: 5929
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_13912"
+      family: "allocation"
+      span:
+        start:
+          offset: 13912
+          line: 160
+          column: 1
+        end:
+          offset: 16207
+          line: 169
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_direct | electricity, voice and compute | Assign task-linked records and dedicated meters or workloads first. For shared pools, attribute active equipment electricity using measured operating-state draw and linked duty intervals. Use recorded work minutes to partition a demonstrated comparable shared office load. Allocate billed calling with call minutes and shared hosted processor service with matched tenant or measured workload time, tested against the corresponding total. Document and reconcile attributable idle service and all service groups. | ec-pef-2021 |\n| allocate_failure | unbooked quotes and order changes | Charge the resources of repeated tenders and same-order amendments to that order. Pool abandoned, declined and pre-acceptance-cancelled requests with comparable in-scope order work by channel and site under the demonstrated resource driver. Keep them in the numerator, with zero items for these attempts. Disclose their status and counts. | ec-pef-2021, montway-customer-terms |\n| allocate_completion | accepted orders, replacement and cancellation | Count at most one confirmed accepted arrangement for an underlying order when dispatch confirmation and earned brokerage remuneration remain evidenced. A later cancellation without carriage can qualify when the contract treats brokerage as performed and records retain the separate brokerage compensation. Disclose this cohort separately and exclude pure penalties, reversals and unconfirmed orders from the output count. Same-order replacement, corrections, credits and rebooking do not create another item. A new item requires a distinct shipper order for a distinct placement with its own confirmed acceptance and separately evidenced remuneration. | montway-customer-terms, usdot-broker-records |\n| allocation_limit | other services and unresolved data | Allocate only the broker's work to this output. Report material shared pools with no justified work or resource driver as gaps. The fee and carrier rate document the transaction. They are not proxies for material, energy or activity. Publish no normalized result for a cohort with zero eligible accepted arrangements. | ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 9
+              column: 1
+            end:
+              offset: 271
+              line: 9
+              column: 53
+          text: "# Brokerage of domestic road freight for one vehicle"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 13912
+              line: 160
+              column: 1
+            end:
+              offset: 13952
+              line: 160
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22155"
+      family: "validation"
+      span:
+        start:
+          offset: 22155
+          line: 198
+          column: 1
+        end:
+          offset: 23545
+          line: 207
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| check_eligibility | order and reference | Require one operable passenger vehicle tendered as cargo in a contiguous US road-only arrangement, identified distinct parties and their roles, accepted tender, documented shipper notice and reconciled remuneration. Verify separately supplied carriage using the transport undertaking. | montway-customer-terms, usdot-broker-records |\n| check_count | count and cancellation | Reconcile the positive count to one item per eligible underlying order, with no canceled-before-acceptance output. Audit duplicates, replacement, reversal and post-acceptance cancellation, including late accounting adjustments. | montway-customer-terms, usdot-broker-records |\n| check_exchange | inventory consistency | Verify a common eligible denominator, period and allocation scope. Require a valid collection method and documented driver per applicable row, an upstream data match or disclosed gap, and independent treatment of carrier transport. | ec-pef-2021 |\n| check_fee_split | brokerage only | Treat a bundled undifferentiated charge or unresolved contract role as inconclusive for applicability. Confirm that passing through a freight payment does not add carriage to the brokerage output. | usdot-broker-records, montway-customer-terms, montway-business-terms |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 9
+              column: 1
+            end:
+              offset: 271
+              line: 9
+              column: 53
+          text: "# Brokerage of domestic road freight for one vehicle"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22155
+              line: 198
+              column: 1
+            end:
+              offset: 22177
+              line: 198
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "brokerage_role"
+      identity_kind: "explicit"
+      unit_id: "normative_5908"
+      source_span:
+        start:
+          offset: 7208
+          line: 74
+          column: 1
+        end:
+          offset: 7870
+          line: 74
+          column: 663
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "service_endpoint"
+      identity_kind: "explicit"
+      unit_id: "normative_5908"
+      source_span:
+        start:
+          offset: 7871
+          line: 75
+          column: 1
+        end:
+          offset: 8373
+          line: 75
+          column: 503
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_services"
+      identity_kind: "explicit"
+      unit_id: "normative_5908"
+      source_span:
+        start:
+          offset: 8374
+          line: 76
+          column: 1
+        end:
+          offset: 8855
+          line: 76
+          column: 482
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "fee_separation"
+      identity_kind: "explicit"
+      unit_id: "normative_5908"
+      source_span:
+        start:
+          offset: 8856
+          line: 77
+          column: 1
+        end:
+          offset: 9305
+          line: 77
+          column: 450
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "resource_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_5908"
+      source_span:
+        start:
+          offset: 9306
+          line: 78
+          column: 1
+        end:
+          offset: 9794
+          line: 78
+          column: 489
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_13912"
+      source_span:
+        start:
+          offset: 14025
+          line: 164
+          column: 1
+        end:
+          offset: 14604
+          line: 164
+          column: 580
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_failure"
+      identity_kind: "explicit"
+      unit_id: "normative_13912"
+      source_span:
+        start:
+          offset: 14605
+          line: 165
+          column: 1
+        end:
+          offset: 15040
+          line: 165
+          column: 436
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_13912"
+      source_span:
+        start:
+          offset: 15041
+          line: 166
+          column: 1
+        end:
+          offset: 15813
+          line: 166
+          column: 773
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_limit"
+      identity_kind: "explicit"
+      unit_id: "normative_13912"
+      source_span:
+        start:
+          offset: 15814
+          line: 167
+          column: 1
+        end:
+          offset: 16205
+          line: 167
+          column: 392
+    - pointer: "/validation_rules/0"
+      rule_id: "check_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_22155"
+      source_span:
+        start:
+          offset: 22250
+          line: 202
+          column: 1
+        end:
+          offset: 22627
+          line: 202
+          column: 378
+    - pointer: "/validation_rules/1"
+      rule_id: "check_count"
+      identity_kind: "explicit"
+      unit_id: "normative_22155"
+      source_span:
+        start:
+          offset: 22628
+          line: 203
+          column: 1
+        end:
+          offset: 22945
+          line: 203
+          column: 318
+    - pointer: "/validation_rules/2"
+      rule_id: "check_exchange"
+      identity_kind: "explicit"
+      unit_id: "normative_22155"
+      source_span:
+        start:
+          offset: 22946
+          line: 204
+          column: 1
+        end:
+          offset: 23236
+          line: 204
+          column: 291
+    - pointer: "/validation_rules/3"
+      rule_id: "check_fee_split"
+      identity_kind: "explicit"
+      unit_id: "normative_22155"
+      source_span:
+        start:
+          offset: 23237
+          line: 205
+          column: 1
+        end:
+          offset: 23543
+          line: 205
+          column: 307
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5908"
+      source_span:
+        start:
+          offset: 5908
+          line: 59
+          column: 1
+        end:
+          offset: 5929
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5908"
+      source_span:
+        start:
+          offset: 5957
+          line: 63
+          column: 1
+        end:
+          offset: 7135
+          line: 70
+          column: 227
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_13912"
+      source_span:
+        start:
+          offset: 13912
+          line: 160
+          column: 1
+        end:
+          offset: 13952
+          line: 160
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22155"
+      source_span:
+        start:
+          offset: 22155
+          line: 198
+          column: 1
+        end:
+          offset: 22177
+          line: 198
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6dd306599a53ab039ef3e861e6aaccc410d0b7db63e23b2d2950c316b5f5c80e"
+  generated_content_sha256: "sha256:f804f41d90c200982657c998b7aba8cd8411ba67ce98aa7123575cef221df130"

@@ -1,10 +1,822 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82221"
-  title: "Accounting services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.accounting-services"
+  classification_refs: "CPC 3.0 82221, narrower"
+  covered_products: "Externally commissioned annual special-purpose financial statement compilation for one Australian private entity with a signed non-assurance report and documented client acceptance"
+  excluded_products: "Assurance, in-house preparation, bookkeeping, payroll, separately commissioned tax work, inseparable bundles and downstream statement use"
+  representative_product: "One single-entity annual package with balance sheet, profit and loss statement, relevant policies and notes and a signed non-assurance compilation report"
+  production_route: "Confirm terms and reporting basis → receive closing balances and schedules → map, adjust and reconcile → obtain acknowledgement and review final package → sign, deliver and record acceptance"
+  market_state: "Completed external compilation with its final statement package and signed report accepted by the commissioning client"
+functional_unit:
+  what: "Deliver one completed non-assurance compilation of annual special-purpose financial statements for one Australian private entity"
+  how_much: "One accepted engagement for one eligible Australian private entity and one annual reporting period"
+  how_well: "The agreed statement and note set reconciles to the compilation working papers, with documented corrections, client responsibility acknowledgement, firm pre-issuance review and the same signed final report version delivered and accepted"
+  how_long_or_cycle: "Actual engagement work from the authorized compilation kickoff to client acceptance and initial file closeout, including attributable iterations before acceptance"
+  reference_flow_link: "completed_compilation"
+system_boundary:
+  rules:
+    - rule_id: boundary_compile
+      applies_to: "foreground_system_boundary"
+      rule: "Include engagement-specific planning, actual secure intake of close balances and schedules, file conversion, account mapping to the agreed presentation, review of anomalies, client clarification and documented corrections, reconciliation to the source data, drafting of statements and notes, and firm quality review, signature, delivery and initial archive. Include attributable preparation of the agreed data export and client responses, written acknowledgement and acceptance as separate role-tagged work."
+      source_ids:
+        - apes315-2023
+        - nisus-compilation-2023
+        - ghgp-product-standard
+    - rule_id: boundary_separate
+      applies_to: "foreground_system_boundary"
+      rule: "Exclude generating the client's routine ledger and payroll, independently maintaining its books, separate assurance and tax engagements, and later statement use. If bundled, require separately identifiable terms and subdivided activity with actual resource lineage for the compilation. Tag any third-party compilation support once and reconcile activities already covered by its inventory."
+      source_ids:
+        - unsd-cpc3-accounting
+        - apes315-2023
+        - ghgp-product-standard
+    - rule_id: boundary_close
+      applies_to: "foreground_system_boundary"
+      rule: "Retain all linked iterations until acceptance and initial archive. A withdrawal, draft, rejected handoff or invoice alone creates no eligible output. Track separately documented work on abandoned engagements without assigning their output to completed engagements. For later corrections of an accepted package or continuing confidential retention and disposal, keep a linked resource record and declare observed or modelled coverage and its cutoff. These records add no output. Exclude continued use by the client or a third party."
+      source_ids:
+        - apes315-2023
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Authorized start of work under documented terms for one external annual special-purpose compilation with identifiable fee scope. Record actual receipt of the client's period-close files as the intake milestone."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Single private entity and single annual period, from engagement-specific kickoff through accepted signed compiled statements and initial file closeout"
+  recursive_input_rule: "Treat existing ledgers, payroll totals, prior statements and schedules as information. Include actual extraction and transfer for this engagement, current compilation work and separately sourced support once. Trace physical upstream inputs independently of the client's accounting entries."
+  upstream_dataset_requirement: "Match actual supply geography, technology, use interval and dataset scope for office energy, equipment, supplier operations, transport, materials and treatment. Identify significant uncovered operations and avoid nested supplier or facility inventories."
+  disclosure: "Reporting basis and statement package, engagement and reporting dates, client/compiler role split, actual rework, confidentiality and retention cutoff, supplier coverage, work mode, shared-resource drivers and data gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted annual special-purpose financial statement compilation for one Australian private entity"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Pseudonymous engagement and entity keys"
+    - "annual reporting period and actual work dates"
+    - "external provider and client roles"
+    - "applicable APES 315 edition and basis of applicability"
+    - "agreed reporting basis and purpose and intended users"
+    - "statement and note set"
+    - "accounting system and closing-balance batch"
+    - "documented compilation terms and separately identifiable fees"
+    - "written client responsibility acknowledgement"
+    - "firm pre-issuance review"
+    - "signed final report and matched delivery and acceptance"
+    - "activity geography and onsite or remote work"
+    - "material supplier and retained-record coverage"
+    - "treatment of revisions or withdrawal"
+reference_flows:
+  []
+measurement_rules:
+  - id: compilation_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count the accepted engagement, entity and annual period combination once using cp_engagement. Delivering more statements, pages, copies or versions adds no output. Currency, booked financial amounts, work hours and software activity establish context or support measured resources."
+  - id: travel_distance
+    applies_to: "car_travel"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Multiply documented leg distance by in-scope passengers for that leg. Use documented occupancy when linking to a vehicle-kilometre inventory. Reconcile trips and reimbursements by leg."
+process_map:
+  - id: compile_statements
+    name: "Compile and close the annual special-purpose statements"
+    inclusion: "required"
+    inclusion_condition: "One eligible annual compilation with matched signed final output and acceptance"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: compile_statements
+    label: "Compile and close the annual special-purpose statements"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record attributable grid electricity at used sites and for endpoints serving the engagement, including actual necessary client collaboration. Check whether a larger facility meter or supplier inventory includes those endpoints."
+          amount:
+            expression: "Measured or attributed kWh per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_share
+          role: "Laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Assign a use share of production for actual laptop assets when they are represented separately. Attribute operating electricity through the relevant electricity or supplier inventory."
+          amount:
+            expression: "Documented production share per reference flow from cp_device."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_device
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted processing service"
+          name: "Hosted virtual processor service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU h"
+          description: "Where independently measured and separable, include processing in the hosted compilation workspace for data conversion, reconciliation and report generation. Keep covered hosting components in the supplier's own scope."
+          amount:
+            expression: "Verified supplier vCPU h per reference flow from cp_compute where this basis matches the purchased service."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_storage
+          role: "Hosted secure storage service"
+          name: "Hosted data storage service"
+          flow_type: "product"
+          property_unit: "Storage volume-time / GB month"
+          description: "Include separately covered, evidenced storage for engagement-specific copies, working papers and initial archive. Identify the coverage of backups and any continuing retention period."
+          amount:
+            expression: "Verified supplier GB month per reference flow from cp_storage where this basis matches the purchased service."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: printing_paper
+          role: "Printing paper"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record paper physically used for working drafts or actual hard-copy delivery if it occurs. Separate any copy already accounted for in outsourced printing."
+          amount:
+            expression: "Measured or converted paper mass per reference flow from cp_printing."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_printing
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: car_travel
+          role: "Engagement motor-car travel"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include actual required car journeys for this specific engagement. Exclude ordinary commuting. Match each trip to the compiled service and its role."
+          amount:
+            expression: "Attributable passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_compilation
+          role: "Accepted annual compilation"
+          name: "Accepted annual special-purpose financial statement compilation for one Australian private entity"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The completed service is the single accepted annual package, including the signed non-assurance compilation report. Its contents and copies are evidence of the same output."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_engagement
+              source_ids:
+                - unsd-cpc3-accounting
+                - apes315-2023
+                - nisus-compilation-2023
+                - holloway-compilation-2023
+            ranges: []
+      waste:
+        - row_id: confidential_paper_waste
+          role: "Confidential waste paper"
+          name: "Confidential waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Account for paper actually discarded under controlled handling, with verified handover and treatment route. Exclude sheets delivered to the client or still retained at the declared cutoff."
+          amount:
+            expression: "Measured or attributed discarded paper mass per reference flow from cp_shredding."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_shredding
+              source_ids:
+                - apes315-2023
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_direct_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign directly traced hours and physical resources by engagement, role, work phase, device or supplier and time record. Keep adjustments, report drafts, statements, acknowledgements and copies under the same final service. Fees, salaries, financial-statement amounts, payments and taxes are financial information. A fee or invoice can evidence scope and commercial terms but is no physical quantity or allocation key."
+    source_ids:
+      - apes315-2023
+      - nisus-compilation-2023
+      - ghgp-product-standard
+  - rule_id: allocate_residual_pool
+    applies_to: "foreground_burden_allocation"
+    rule: "After subdivision, allocate shared office energy, equipment or supplier inventory by measured causal use within a consistent pool, period and unit. Examples include occupied workstation time for occupancy-driven loads, measured device use, hosted processor time and stored-volume time for their respective assets. Include all concurrent users, separate tax and bookkeeping work, open and withdrawn jobs in the matched total wherever they use that pool. Reconcile shares and disclose material residuals or alternative-driver sensitivities."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: avoid_overlap
+    applies_to: "foreground_burden_allocation"
+    rule: "Match utility and supplier system boundaries before adding endpoint power, data transfer, hosting, hardware or outsourced compilation. Use an aggregate supplier service or its mutually exclusive covered components once. Deduplicate utilities and service receipts, including client-paid spending that the accountant later recharges or credits."
+    source_ids:
+      - apes315-2023
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_engagement
+      process_id: "compile_statements"
+      flow_role: "completed_compilation"
+      record_type: "Restricted engagement, workspace and delivery records"
+      raw_fields: "Pseudonymous engagement/entity keys, annual period, dated terms and identifiable fee scope, applicable edition and reporting basis, received balance and schedule versions, conversion and reconciliation records, clarification and correction events, work time by actor, written client acknowledgement, pre-issuance firm review, signed report and delivered and accepted version, retention and later correction links"
+      collection_method: "Join term, intake, working-paper, report and dated client records by entity, period and engagement keys. Verify final delivery against acknowledgement, version-specific receipt and acceptance under the agreed terms. Keep raw business records under access control."
+      unit: "Item(s)"
+      frequency: "Each engagement and scope, input, revision, issuance or acceptance event"
+      temporal_coverage: "Actual kickoff through accepted delivery and initial closure with later work separately linked"
+      site_scope: "External provider, subcontractor and integral client interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated terms and fee evidence, restricted workpaper lineage, client acknowledgement and acceptance, matching signed report and statement package"
+    - protocol_id: cp_electricity
+      process_id: "compile_statements"
+      flow_role: "office_electricity"
+      record_type: "Meter and operating-use records"
+      raw_fields: "Site, supply, meter hierarchy, interval, kWh, measured watts and time if used, role-tagged occupied time, pool drivers and coverage"
+      collection_method: "Collect interval readings grouped by actual supply and site. Reconcile nested meters. Where no direct reading isolates an endpoint, link measured load and use or an evidenced pool and causal work driver."
+      unit: "kWh"
+      frequency: "Each site and interval"
+      temporal_coverage: "Actual included work and recorded archive interval"
+      site_scope: "Provider and integral work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or calibrated measurement records, occupancy and allocation ledger, no overlapping energy"
+    - protocol_id: cp_device
+      process_id: "compile_statements"
+      flow_role: "laptop_share"
+      record_type: "Equipment and use record"
+      raw_fields: "Asset model, coverage of production dataset, attributed use, total evidenced life use or reconciled inventory-period share, matching pool use"
+      collection_method: "Match device register, supplier production coverage and logs to hours on the engagement, then reconcile earlier allocations of the same asset."
+      unit: "Item(s)"
+      frequency: "Each device and work interval"
+      temporal_coverage: "Actual included work and matched lifetime or inventory period"
+      site_scope: "Actual device geographies"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset register, measured or logged use, comparable lifetime data or reconciled interval record"
+    - protocol_id: cp_compute
+      process_id: "compile_statements"
+      flow_role: "hosted_compute"
+      record_type: "Hosted processing telemetry and supplier boundary"
+      raw_fields: "Workspace, tasks and interval, provider region, captured vCPU h, shared pool totals and included hardware, operation and network"
+      collection_method: "Obtain task-linked provider telemetry or a metered attributable workload share, verify the native unit and remove components already covered in the same aggregate service."
+      unit: "vCPU h"
+      frequency: "Each workload and billing or measurement interval"
+      temporal_coverage: "Actual included compilation and anchored closeout activity"
+      site_scope: "Hosting provider region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier technical inventory, measured task or pool evidence, actual unit and boundary"
+    - protocol_id: cp_storage
+      process_id: "compile_statements"
+      flow_role: "hosted_storage"
+      record_type: "Secure-hosting storage log and supplier boundary"
+      raw_fields: "Workspace, unique storage tier and object class, region, volume over time, interval definition, backup coverage, retention cutoff and supplier boundaries"
+      collection_method: "Integrate measured storage over the matching supplier interval, with stated GB convention and month definition. Reconcile covered backups, replication and retention separate from downstream access."
+      unit: "GB month"
+      frequency: "Each storage tier and interval"
+      temporal_coverage: "Actual active work and explicitly declared storage cutoff"
+      site_scope: "Hosting and backup regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier unit, service coverage, access-controlled records and separate attribution of continuing retention"
+    - protocol_id: cp_printing
+      process_id: "compile_statements"
+      flow_role: "printing_paper"
+      record_type: "Document print log and material specification"
+      raw_fields: "Unique job, sheets actually consumed including spoiled sheets, grade, size, area and grammage or verified mass, internal or supplier production"
+      collection_method: "Match paper issue or print history to physical sheets, direct mass or grade-specific mass per sheet. Split by grade and remove nested service coverage."
+      unit: "kg"
+      frequency: "Each print job and paper grade"
+      temporal_coverage: "Actual in-scope activity"
+      site_scope: "Printing location"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Print/material evidence and traceable mass or paper specification"
+    - protocol_id: cp_travel
+      process_id: "compile_statements"
+      flow_role: "car_travel"
+      record_type: "Travel log and trip evidence"
+      raw_fields: "Purpose, date and unique leg, actual distance, in-scope travellers, occupancy, vehicle and geography, fare or reimbursement cross-reference"
+      collection_method: "Match completed legs and purpose to the engagement, verify occupancy when linking vehicle-distance data and deduplicate payer records."
+      unit: "pkm"
+      frequency: "Each completed leg"
+      temporal_coverage: "Actual included work and delivery"
+      site_scope: "Travel geographies"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated trip evidence, verified route and occupants"
+    - protocol_id: cp_shredding
+      process_id: "compile_statements"
+      flow_role: "confidential_paper_waste"
+      record_type: "Secure destruction or treatment record"
+      raw_fields: "Waste type and actual mass, batch, engagement share, entry and exit period, treatment and collection boundary"
+      collection_method: "Match weighed or documentably attributed waste to dispatch and treatment. Reconcile consumed paper with retained, delivered and discarded quantities and check supplier overlaps."
+      unit: "kg"
+      frequency: "Each documented batch"
+      temporal_coverage: "Actual included disposal or separately linked cutoff"
+      site_scope: "Generating site and treatment geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weight and chain-of-custody records, destination and treatment evidence"
+  calculation_rules:
+    - id: attribute_electricity
+      applies_to: "office_electricity"
+      rule: "Sum direct measured kWh and separately attributed residual kWh after reconciling nested measurements. Convert a measured load in watts times matched operating hours to kWh by dividing by 1000. For each residual pool multiply the net kWh by engagement use divided by total use for the same causal driver and period."
+      inputs:
+        - cp_electricity
+      output: "attributable kWh per reference flow"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_devices
+      applies_to: "laptop_share"
+      rule: "For each asset, assign production by engagement use divided by evidenced lifetime use or multiply a reconciled interval production share by the corresponding engagement share of interval use. Reconcile device shares over the matching life or period."
+      inputs:
+        - cp_device
+      output: "attributable item fraction per reference flow"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_hosting
+      applies_to: "hosted_compute, hosted_storage"
+      rule: "Sum metered attributable usage after removing overlaps. Where usage comes from a shared pool, multiply that pool's quantity by the matched attributable fraction for processor time or stored-volume time, respectively. Use the measured unit and matched supplier model, and keep each workload, data region and interval distinct where they change coverage."
+      inputs:
+        - cp_compute
+        - cp_storage
+      output: "attributable vCPU h and GB month per reference flow in separate records"
+      source_ids:
+        - ghgp-product-standard
+    - id: calculate_print_and_waste
+      applies_to: "printing_paper, confidential_paper_waste"
+      rule: "Sum actual paper mass by grade or multiply evidenced physical sheet count by sheet area in square metres and mass per area in grams per square metre, then divide by 1000 to obtain kg. Separately sum measured or attributed waste kg within the declared cutoff and reconcile the paper disposition."
+      inputs:
+        - cp_printing
+        - cp_shredding
+      output: "attributable input and waste kg per reference flow in separate records"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_travel
+      applies_to: "car_travel"
+      rule: "Sum completed attributable passenger-distance legs once using the distance rule above. Assign a multipurpose leg only with a documented attributable share."
+      inputs:
+        - cp_travel
+      output: "attributable pkm per reference flow"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_compilation
+      applies_to: "all inventory rows"
+      rule: "Sum actual in-boundary quantities attributed to the one accepted compilation. For comparable cohorts divide the sums by the positive number of distinct accepted engagement, entity and period combinations. Keep later linked resource records distinct and prevent duplicate counts."
+      inputs:
+        - cp_engagement
+        - "attributed exchange quantities"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - apes315-2023
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_eligibility
+      applies_to: "completed_compilation"
+      requirement: "Verify actual authorization, the private entity covered by the statements and its applicable annual period, signed report and statement version, written client responsibility acknowledgement and dated acceptance evidence. Verify separately documented fee scope with actual engagement records. A public copy or invoice alone cannot substantiate all conditions."
+      evidence: "cp_engagement, dated agreement and fee scope, matched working papers, signed report and acceptance record"
+    - id: quality_resource_coverage
+      applies_to: "all inventory rows"
+      requirement: "Document technology, region, actual work interval, scope, direct use and matched drivers for each material row. For remote work, shared hosting and ongoing archive coverage test overlap and omissions. Distinguish documented absence from a missing material quantity and disclose any dataset or evidence gap."
+      evidence: "cp_electricity, cp_device, cp_compute, cp_storage, cp_printing, cp_travel, cp_shredding"
+    - id: quality_confidentiality
+      applies_to: "all inventory rows"
+      requirement: "Export pseudonymous engagement and source keys and aggregated physical quantities. Retain client ledgers, report contents, fee amounts, acknowledgements and access logs in a restricted evidence register controlled by the authorized custodian."
+      evidence: "Source-to-row reconciliation and restricted register"
+validation_rules:
+  - rule_id: validate_compilation_route
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require one external compiler, one Australian private entity eligible to prepare special-purpose statements, one historical annual period, a documented reporting basis and the applicable APES 315 edition. Verify that the output expresses no assurance. Reject out-of-scope reviews, financial audits, routine books or payroll, separate tax work and inseparable bundles."
+    source_ids:
+      - unsd-cpc3-accounting
+      - apes315-2023
+  - rule_id: validate_accepted_output
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match the accepted package version and client acknowledgement to the reporting period, firm pre-issuance review and dated signed compilation report. Require dated delivery and acceptance and separately identifiable terms and fees. Reconcile inputs, corrections, workpapers, final release and closure under the same engagement key. Count exactly 1 Item(s) linked to completed_compilation once."
+    source_ids:
+      - apes315-2023
+      - nisus-compilation-2023
+      - holloway-compilation-2023
+  - rule_id: validate_resource_attribution
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require enough measured or verified records to substantiate material quantities and causal drivers. Check positive matched denominators, mutually exclusive supplier coverage, material remote resource treatment, declared retention cutoff and non-overlapping separately commissioned work. Missing flow identity or amounts remain coverage gaps. Reject substitution of financial totals for physical quantities."
+    source_ids:
+      - apes315-2023
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Purchased external annual special-purpose financial statement compilation with one accepted non-assurance package"
+  downstream_use: "Background service input for comparable externally commissioned annual compilations with documented workload and physical resource coverage"
+  allowed_use: "Same jurisdiction and applicable APES 315 compilation route, single entity and annual period, with comparable scope and resource coverage"
+  excluded_use: "Whole accounting-subclass averages, assurance, bookkeeping, payroll, acquisition, tax preparation and modelling directly from fees or financial statement amounts"
+  required_metadata: "Reference qualifiers, actual terms and completion evidence, scope split, selected statement basis and output, provider sites and supply regions, shared resource drivers and retention cutoff"
+  required_quality_disclosure: "Measured and allocated coverage, actual or modelled retention, exclusions, supplier duplication checks, limitations and unresolved material flow or quantity gaps"
+  update_trigger: "Change in compilation standard, reporting scope, entity complexity, provider, client interface, infrastructure, retention practice or delivery conditions"
+data_sources:
+  - id: "unsd-cpc3-accounting"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, subclasses 82210 and 82221–82223 and group 823, PDF p. 412, printed pp. 411–413. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=412"
+    used_for: "Basis for the narrower compilation scope and separation from audit, bookkeeping, payroll and distinct tax activities."
+  - id: "apes315-2023"
+    type: "standard"
+    reference: "APESB, APES 315 Compilation of Financial Information, March 2023, §§1.2, 2–12, and appendices 3–4. https://apesb.org.au/wp-content/uploads/2023/03/APES_315_March_2023.pdf"
+    used_for: "Effective for engagements commencing 1 April 2023 onward, with earlier adoption allowed. Sets the non-assurance role, terms, reporting basis, workpapers, review, client responsibility, signing and post-report action."
+  - id: "nisus-compilation-2023"
+    type: "literature"
+    reference: "Braiin Ltd SEC exhibit 2.10, Restated Share Sale Agreement, Schedule 3 Company Accounts, Nisus Payroll Pty Ltd 2023 Special Purpose Compilation Report dated 27 October 2023, Director's Declaration, Note 1, and Annexure A. https://www.sec.gov/Archives/edgar/data/2076975/000149315226001917/ex2-10.htm"
+    used_for: "Historical client, supplier, annual statement type, purpose and non-assurance disclaimer. Annexure A lists trial balance files in the data room, without establishing production-workspace use for the target year. No visible preparer signature, proof of fee or acceptance, or resource quantities."
+  - id: "holloway-compilation-2023"
+    type: "literature"
+    reference: "Holloway Aged Care Services Incorporated, financial statements for 30 June 2023, signed declaration on printed p. 22 and Hotchkin Hughes Pty Ltd compilation report dated 1 September 2023 on printed p. 23 (physical PDF p. 22). https://irp.cdn-website.com/77433653/files/uploaded/2023%20Financial%20Statements%20%28signed%29.pdf#page=22"
+    used_for: "A signed historical annual non-assurance compilation for an Australian incorporated association. Establishes output and responsibility pattern. No engagement fee, separate acceptance or physical usage measurements."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/product-standard"
+    used_for: "Boundary, data collection, physical resource allocation and coverage reconciliation. No accounting-service coefficients."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:20cd68cb394366b36586f62562c2011a2864078fa327e50ff5a47890d78da74c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6876"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6876
+          line: 56
+          column: 1
+        end:
+          offset: 10007
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized start of work under documented terms for one external annual special-purpose compilation with identifiable fee scope. Record actual receipt of the client's period-close files as the intake milestone. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Single private entity and single annual period, from engagement-specific kickoff through accepted signed compiled statements and initial file closeout |\n| recursive_input_rule | Treat existing ledgers, payroll totals, prior statements and schedules as information. Include actual extraction and transfer for this engagement, current compilation work and separately sourced support once. Trace physical upstream inputs independently of the client's accounting entries. |\n| upstream_dataset_requirement | Match actual supply geography, technology, use interval and dataset scope for office energy, equipment, supplier operations, transport, materials and treatment. Identify significant uncovered operations and avoid nested supplier or facility inventories. |\n| disclosure | Reporting basis and statement package, engagement and reporting dates, client/compiler role split, actual rework, confidentiality and retention cutoff, supplier coverage, work mode, shared-resource drivers and data gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_compile` | Include engagement-specific planning, actual secure intake of close balances and schedules, file conversion, account mapping to the agreed presentation, review of anomalies, client clarification and documented corrections, reconciliation to the source data, drafting of statements and notes, and firm quality review, signature, delivery and initial archive. Include attributable preparation of the agreed data export and client responses, written acknowledgement and acceptance as separate role-tagged work. | `apes315-2023` `nisus-compilation-2023` `ghgp-product-standard` |\n| `boundary_separate` | Exclude generating the client's routine ledger and payroll, independently maintaining its books, separate assurance and tax engagements, and later statement use. If bundled, require separately identifiable terms and subdivided activity with actual resource lineage for the compilation. Tag any third-party compilation support once and reconcile activities already covered by its inventory. | `unsd-cpc3-accounting` `apes315-2023` `ghgp-product-standard` |\n| `boundary_close` | Retain all linked iterations until acceptance and initial archive. A withdrawal, draft, rejected handoff or invoice alone creates no eligible output. Track separately documented work on abandoned engagements without assigning their output to completed engagements. For later corrections of an accepted package or continuing confidential retention and disposal, keep a linked resource record and declare observed or modelled coverage and its cutoff. These records add no output. Exclude continued use by the client or a third party. | `apes315-2023` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 162
+              line: 8
+              column: 1
+            end:
+              offset: 252
+              line: 8
+              column: 91
+          text: "# Annual special-purpose financial statement compilation for one Australian private entity"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6876
+              line: 56
+              column: 1
+            end:
+              offset: 6897
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17038"
+      family: "allocation"
+      span:
+        start:
+          offset: 17038
+          line: 217
+          column: 1
+        end:
+          offset: 18647
+          line: 225
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `assign_direct_work` | Assign directly traced hours and physical resources by engagement, role, work phase, device or supplier and time record. Keep adjustments, report drafts, statements, acknowledgements and copies under the same final service. Fees, salaries, financial-statement amounts, payments and taxes are financial information. A fee or invoice can evidence scope and commercial terms but is no physical quantity or allocation key. | `apes315-2023` `nisus-compilation-2023` `ghgp-product-standard` |\n| `allocate_residual_pool` | After subdivision, allocate shared office energy, equipment or supplier inventory by measured causal use within a consistent pool, period and unit. Examples include occupied workstation time for occupancy-driven loads, measured device use, hosted processor time and stored-volume time for their respective assets. Include all concurrent users, separate tax and bookkeeping work, open and withdrawn jobs in the matched total wherever they use that pool. Reconcile shares and disclose material residuals or alternative-driver sensitivities. | `ghgp-product-standard` |\n| `avoid_overlap` | Match utility and supplier system boundaries before adding endpoint power, data transfer, hosting, hardware or outsourced compilation. Use an aggregate supplier service or its mutually exclusive covered components once. Deduplicate utilities and service receipts, including client-paid spending that the accountant later recharges or credits. | `apes315-2023` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 162
+              line: 8
+              column: 1
+            end:
+              offset: 252
+              line: 8
+              column: 91
+          text: "# Annual special-purpose financial statement compilation for one Australian private entity"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17038
+              line: 217
+              column: 1
+            end:
+              offset: 17078
+              line: 217
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28765"
+      family: "validation"
+      span:
+        start:
+          offset: 28765
+          line: 259
+          column: 1
+        end:
+          offset: 30267
+          line: 267
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_compilation_route` | Require one external compiler, one Australian private entity eligible to prepare special-purpose statements, one historical annual period, a documented reporting basis and the applicable APES 315 edition. Verify that the output expresses no assurance. Reject out-of-scope reviews, financial audits, routine books or payroll, separate tax work and inseparable bundles. | `unsd-cpc3-accounting` `apes315-2023` |\n| `validate_accepted_output` | Match the accepted package version and client acknowledgement to the reporting period, firm pre-issuance review and dated signed compilation report. Require dated delivery and acceptance and separately identifiable terms and fees. Reconcile inputs, corrections, workpapers, final release and closure under the same engagement key. Count exactly 1 Item(s) linked to completed_compilation once. | `apes315-2023` `nisus-compilation-2023` `holloway-compilation-2023` |\n| `validate_resource_attribution` | Require enough measured or verified records to substantiate material quantities and causal drivers. Check positive matched denominators, mutually exclusive supplier coverage, material remote resource treatment, declared retention cutoff and non-overlapping separately commissioned work. Missing flow identity or amounts remain coverage gaps. Reject substitution of financial totals for physical quantities. | `apes315-2023` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 162
+              line: 8
+              column: 1
+            end:
+              offset: 252
+              line: 8
+              column: 91
+          text: "# Annual special-purpose financial statement compilation for one Australian private entity"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28765
+              line: 259
+              column: 1
+            end:
+              offset: 28787
+              line: 259
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_compile"
+      identity_kind: "explicit"
+      unit_id: "normative_6876"
+      source_span:
+        start:
+          offset: 8331
+          line: 71
+          column: 1
+        end:
+          offset: 8929
+          line: 71
+          column: 599
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_6876"
+      source_span:
+        start:
+          offset: 8930
+          line: 72
+          column: 1
+        end:
+          offset: 9409
+          line: 72
+          column: 480
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_close"
+      identity_kind: "explicit"
+      unit_id: "normative_6876"
+      source_span:
+        start:
+          offset: 9410
+          line: 73
+          column: 1
+        end:
+          offset: 10005
+          line: 73
+          column: 596
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct_work"
+      identity_kind: "explicit"
+      unit_id: "normative_17038"
+      source_span:
+        start:
+          offset: 17132
+          line: 221
+          column: 1
+        end:
+          offset: 17643
+          line: 221
+          column: 512
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_residual_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_17038"
+      source_span:
+        start:
+          offset: 17644
+          line: 222
+          column: 1
+        end:
+          offset: 18239
+          line: 222
+          column: 596
+    - pointer: "/allocation_rules/2"
+      rule_id: "avoid_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_17038"
+      source_span:
+        start:
+          offset: 18240
+          line: 223
+          column: 1
+        end:
+          offset: 18645
+          line: 223
+          column: 406
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_compilation_route"
+      identity_kind: "explicit"
+      unit_id: "normative_28765"
+      source_span:
+        start:
+          offset: 28841
+          line: 263
+          column: 1
+        end:
+          offset: 29283
+          line: 263
+          column: 443
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_accepted_output"
+      identity_kind: "explicit"
+      unit_id: "normative_28765"
+      source_span:
+        start:
+          offset: 29284
+          line: 264
+          column: 1
+        end:
+          offset: 29779
+          line: 264
+          column: 496
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_28765"
+      source_span:
+        start:
+          offset: 29780
+          line: 265
+          column: 1
+        end:
+          offset: 30265
+          line: 265
+          column: 486
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6876"
+      source_span:
+        start:
+          offset: 6876
+          line: 56
+          column: 1
+        end:
+          offset: 6897
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6876"
+      source_span:
+        start:
+          offset: 6925
+          line: 60
+          column: 1
+        end:
+          offset: 8277
+          line: 67
+          column: 237
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17038"
+      source_span:
+        start:
+          offset: 17038
+          line: 217
+          column: 1
+        end:
+          offset: 17078
+          line: 217
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28765"
+      source_span:
+        start:
+          offset: 28765
+          line: 259
+          column: 1
+        end:
+          offset: 28787
+          line: 259
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:20cd68cb394366b36586f62562c2011a2864078fa327e50ff5a47890d78da74c"
+  generated_content_sha256: "sha256:06d71de17348d63ba5b0c68e8e077541f34036b2ea65fe33c6a93d0b5213b5c0"

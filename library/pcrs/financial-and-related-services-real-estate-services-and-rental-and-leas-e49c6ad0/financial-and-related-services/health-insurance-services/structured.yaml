@@ -1,10 +1,723 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71322"
-  title: "Health insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.health-insurance-services"
+  classification_refs: "CPC 3.0 71322, narrower"
+  covered_products: "Actual accepted and reconciled initial period of fully insured standalone dental-expense cover for one enrolled employer group"
+  excluded_products: "Dental treatment, medical or vision cover, accident-only cover, self-funded administration, standalone distribution and reinsurance, and unobserved future or renewal periods"
+  representative_product: "A completed initial interval for a carrier-risk group dental policy with documented enrolled coverage and employer and issuer reconciliation"
+  production_route: "Confirm separate dental policy and risk acceptance → enrol and activate the covered group → maintain coverage and process relevant records → reconcile initial interval and claim status at cutoff"
+  market_state: "Actual elapsed coverage for an enrolled group with a documented initial period close and transparent claim observation status"
+functional_unit:
+  what: "Deliver a reconciled initial coverage interval of fully insured employer group dental-expense protection"
+  how_much: "One initial interval per unique policy, employer, insurer and enrolled group key"
+  how_well: "Match issued policy, carrier risk acceptance, actual group activation and active eligibility during the observed interval to employer and insurer close records under the same key"
+  how_long_or_cycle: "Include attributable setup and enrollment, actual initial coverage and the related period close. Declare effective dates, the completed observation interval and the time zone and cutoffs for insurance activity and claim work. Record later qualifying claim work separately against the same interval."
+  reference_flow_link: "reconciled_initial_dental_interval"
+system_boundary:
+  rules:
+    - rule_id: boundary_activate_group
+      applies_to: "insured_dental_interval"
+      rule: "Include attributable policy setup and underwriting, verification of accepted employer coverage, activation and scoped enrollment processing for the policy and actual group. Include only the employer's incremental work to confirm enrollment and initial cover. Exclude broad employee onboarding, unrelated offers and benefit distribution, and employer self-funding."
+      source_ids:
+        - dunn-dental-adoption-2022
+        - dunn-dental-performance-2024
+        - delta-wi-statutory-2023
+        - ghgp-product-standard
+    - rule_id: boundary_active_cover
+      applies_to: "insured_dental_interval"
+      rule: "Include actual administration of active cover, evidenced enrollment and policy changes, interval reconciliation and accepted close. Isolate any later renewal and overlapping coverage under their respective records. Record breaks and changes without assigning work or coverage to periods that have yet to occur."
+      source_ids:
+        - dunn-dental-performance-2024
+        - dunn-dental-performance-2025
+        - ghgp-product-standard
+    - rule_id: boundary_claim_activity
+      applies_to: "insured_dental_interval"
+      rule: "Include only recorded administrative work on claims matched to this policy, enrolled group and covered interval. State the observation cutoff and any verified file status. A zero-claim interval can qualify when the records corroborate no matched claims observed at cutoff. Report open and unresolved cases separately and do not infer their absence or final closure from an absence of payments. Record any later qualifying work once against the same coverage key with separate actual observation dates. Exclude clinical care and separately supplied administration-only services."
+      source_ids:
+        - delta-wi-statutory-2023
+        - dunn-dental-performance-2025
+        - ghgp-product-standard
+    - rule_id: boundary_resources
+      applies_to: "insured_dental_interval"
+      rule: "Include attributable offices, equipment, purchased infrastructure and other physical activities of the parties providing the covered service. Screen data storage and communication, consumables, travel, waste and direct releases and add material exchanges separately. Premiums, contributions, reserves and claim transfers are documentary evidence with no physical exchange quantities."
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+        - delta-wi-statutory-2023
+boundary_abstraction:
+  declared_starting_condition: "Identified employer group with a standalone dental-expense policy route and known insurer responsible for the risk"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Initial risk acceptance, activation and actual group dental protection through the first observed, reconciled coverage interval"
+  recursive_input_rule: "Keep the insurer, employer and supporting suppliers' shares of the same delivery under one output. Exclude distinct group distribution, primary treatment, other benefits and onward reinsurance. Include incremental employer and supplier work only once."
+  upstream_dataset_requirement: "Match actual supply, equipment manufacture, hosted systems, externally supplied claim document review and other material resources to unit, location, time and upstream scope. Confirm and reconcile supplier boundaries."
+  disclosure: "State policy and group key, actual enrollment scope and changes, role of risk bearer, interval, close, claim status and observation cutoff, provider workload, supplier boundaries, omissions and uncertainty. Preserve individual and commercial confidentiality."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled initial coverage interval of fully insured employer group dental insurance"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "pseudonymous policy and covered group key"
+    - "role of insurer and employer"
+    - "standalone dental scope and assumption of risk"
+    - "aggregate enrolled coverage and changes"
+    - "effective dates and time zone"
+    - "observed initial interval and reconciliation"
+    - "claim observation cutoff and known status"
+    - "role and operating regions of included participants"
+    - "allocation and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_initial_dental_interval
+    applies_to: "reconciled_initial_dental_interval"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_dental_cover to count one elapsed and reconciled initial interval for the accepted policy and group. An evidenced shorter initial reporting interval can qualify if the parties' records define, match and close its actual boundary. Do not annualise or count its unobserved remainder. Enrollment changes, people, claims, billing entries, renewed contracts and overlapping periods do not add units to the initial interval."
+process_map:
+  - id: insured_dental_interval
+    name: "Provide and reconcile the initial insured group dental interval"
+    inclusion: "required"
+    inclusion_condition: "Issued independent carrier-risk policy, actual enrolled coverage over an observed initial interval and matching close with claim status"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: insured_dental_interval
+    label: "Provide and reconcile the initial insured group dental interval"
+    inputs:
+      product:
+        - row_id: dental_office_electricity
+          role: "Electricity used for insurance service work"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for attributable worksite and self-operated system grid electricity. Match actual supply and meter scope. Exclude electricity already covered by a linked provider inventory."
+          amount:
+            expression: "Attributable electricity from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: dental_laptop_manufacture
+          role: "Laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use when the covered work uses a laptop and its manufacture is outside a supplied inventory. Match the actual device and keep operating electricity in its own supply exchange. Model other device types separately when material."
+          amount:
+            expression: "Attributable laptop manufacturing share from cp_laptop."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: dental_hosted_workspace
+          role: "Hosted enrollment and coverage workspace"
+          name: "Hosted group dental insurance administration workspace service"
+          flow_type: "product"
+          property_unit: "Workspace service time / workspace-month"
+          description: "Use when a supplied workspace for covered work has a matched supplier inventory per workspace-month. Verify hardware, electricity, storage and networking coverage. Account for separately provided material components using their actual compatible reference units."
+          amount:
+            expression: "Attributable hosted service time from cp_hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: dental_document_review
+          role: "Outsourced insurance claim-document review"
+          name: "Dental insurance claim document review service"
+          flow_type: "product"
+          property_unit: "Reviewer service time / reviewer-hour"
+          description: "Use only where the insurance supplier separately sources documentary review for matched insured claims and the supplier inventory uses a reviewer-hour scope. Confirm actual work and coverage. Exclude dental treatment, unrelated cases and standalone administration for other risk arrangements."
+          amount:
+            expression: "Attributable documented review time from cp_review."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review
+              source_ids:
+                - delta-wi-statutory-2023
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reconciled_initial_dental_interval
+          role: "Reconciled initial insured group dental interval"
+          name: "Reconciled initial coverage interval of fully insured employer group dental insurance"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Require policy issuance and attachment, actual covered enrollment and matching closed observation records for the initial interval. Claim occurrence or payment is unnecessary where the covered interval and claim observation status are verified."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dental_cover
+              source_ids:
+                - dunn-dental-adoption-2022
+                - dunn-dental-performance-2024
+                - dunn-dental-performance-2025
+                - delta-wi-statutory-2023
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_work_by_policy
+    applies_to: "insured_dental_interval"
+    rule: "Subdivide documented work by policy, elapsed calendar window, covered group, actor and stage. Attribute only the covered incremental share of procurement setup and enrollment. Distinguish claims work, support for other products, unrelated staff benefits and renewal work. Count one accepted service across all parties."
+    source_ids:
+      - ghgp-product-standard
+      - dunn-dental-performance-2024
+      - delta-wi-statutory-2023
+  - rule_id: allocate_shared_resources
+    applies_to: "insured_dental_interval"
+    rule: "Use a documented driver for the same shared resource and period, for example occupied work time for associated office loads or matched compute workload for shared hosting. Include each shared component only once and require reconciled positive totals for allocation. Enrollment quantities and closed claims describe workload scope. Verify a physical relationship before using activity counts as drivers. Do not allocate from premiums, transfers or covered expenditure."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_dental_cover
+      process_id: "insured_dental_interval"
+      flow_role: "reconciled_initial_dental_interval"
+      record_type: "Restricted issued contract, aggregate eligibility and coverage data, and paired closure evidence"
+      raw_fields: "pseudonymous group and policy key, insurer and employer roles, dental-only scope, policy and actual attachment dates, initial observed interval, aggregate effective enrollments and changes, reconciled plan and period statements, receipt and close date, claim status and cutoff"
+      collection_method: "Match employer and carrier records for one issued risk-bearing group policy. Reconcile active enrolled coverage and any timing differences against the contractual and actual observed interval and matched close. Verify reported claim status without exporting individual records."
+      unit: "Item(s)"
+      frequency: "each initial interval and coverage or documented status change"
+      temporal_coverage: "attributable setup to interval close and separate claim cutoff"
+      site_scope: "carrier, employer group and documented supporting providers"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "restricted evidence of issued risk assumption and effective roster and billing/status reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "insured_dental_interval"
+      flow_role: "dental_office_electricity"
+      record_type: "Meter data, activity and supplier boundary records"
+      raw_fields: "site, supply, metering interval, measured kWh or operating-state power and time, stage, site or system driver and positive total, provider overlap"
+      collection_method: "Match energy and work stage by site. Use compatible measured power and logged times when needed. Reconcile premises and endpoint meters and already supplied electricity before allocation."
+      unit: "kWh"
+      frequency: "per site or metered activity interval"
+      temporal_coverage: "covered work through disclosed cutoffs"
+      site_scope: "work sites and self-operated systems of included actors"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter or measured-state record and matched site and workload coverage"
+    - protocol_id: cp_laptop
+      process_id: "insured_dental_interval"
+      flow_role: "dental_laptop_manufacture"
+      record_type: "Equipment and usage register and manufacturing inventory"
+      raw_fields: "model, site, covered and total use, substantiated lifetime-use basis and upstream manufacturing coverage"
+      collection_method: "Link task usage to the actual device and assign the documented share of manufacture using equipment lifetime use. Keep operating electricity and separate equipment types distinct."
+      unit: "Item(s)"
+      frequency: "per asset and work interval"
+      temporal_coverage: "covered use through relevant close or claim cutoff"
+      site_scope: "sites where covered devices are used"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "traceable asset, use and lifetime quantities with matched manufacture coverage"
+    - protocol_id: cp_hosting
+      process_id: "insured_dental_interval"
+      flow_role: "dental_hosted_workspace"
+      record_type: "Provider inventory and service workload records"
+      raw_fields: "actual workspace, provider geography, interval and service unit, covered and total component load, hardware, operational energy and network coverage"
+      collection_method: "Match covered use to the supplier's declared workspace boundary and reporting interval. Reconcile overlap with equipment, other ICT services and internal operations."
+      unit: "workspace-month"
+      frequency: "each supplier interval"
+      temporal_coverage: "actual covered service use through applicable cutoffs"
+      site_scope: "hosting region and covered workspace"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "unit match, component coverage and measured workload allocation"
+    - protocol_id: cp_review
+      process_id: "insured_dental_interval"
+      flow_role: "dental_document_review"
+      record_type: "Delegated review work order, aggregate completed activity and supplier inventory"
+      raw_fields: "pseudonymous matched work locator, task scope, stage and dates, observed time, provided site or region, supplier unit and coverage, overlap"
+      collection_method: "Match review time to recorded work for the selected interval and actual service scope. Verify aggregate time and confirm that billed or bundled infrastructure is not duplicated. Do not collect treatment or individual details for this inventory."
+      unit: "reviewer-hour"
+      frequency: "each attributed task or provider reporting interval"
+      temporal_coverage: "actual qualifying work through claim cutoff"
+      site_scope: "actual external review service geography"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "reconciled task and time evidence and matched supplier coverage"
+  calculation_rules:
+    - id: reconcile_covered_interval
+      applies_to: "reconciled_initial_dental_interval"
+      rule: "Count one unique initial interval when policy and risk acceptance, actual eligible enrolled coverage, elapsed dates and documented close match. Keep claim status and activity observation separate. Treat future, renewed or overlapping portions outside the accepted initial interval as distinct records and do not use them as initial output."
+      inputs:
+        - cp_dental_cover
+      output: "accepted group dental coverage interval count in Item(s)"
+      source_ids:
+        - dunn-dental-adoption-2022
+        - dunn-dental-performance-2024
+        - dunn-dental-performance-2025
+        - delta-wi-statutory-2023
+    - id: attribute_stage_resources
+      applies_to: "dental_office_electricity, dental_laptop_manufacture, dental_hosted_workspace, dental_document_review"
+      rule: "Add direct quantities to the nonoverlapping shared amounts multiplied by the matched covered driver divided by its positive reconciled total for the same scope and interval. Use documented equipment lifetime shares. Keep actual enrollment, risk administration and matched claims activity distinct."
+      inputs:
+        - cp_electricity
+        - cp_laptop
+        - cp_hosting
+        - cp_review
+        - "covered and total activity"
+      output: "attributable quantity by exchange and stage"
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+    - id: normalize_coverage
+      applies_to: "all inventory rows"
+      rule: "For one initial interval use each attributed quantity. If reporting a comparable cohort, sum each like exchange and divide by its positive count of unique accepted initial intervals. Report comparable elapsed periods and claim observation windows or show the matched claims workload separately against the same output denominator."
+      inputs:
+        - cp_dental_cover
+        - "attributable quantities and declared comparison scope"
+      output: "amount per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_effective_cover
+      applies_to: "reconciled_initial_dental_interval"
+      requirement: "Verify independent carrier risk, aggregate covered enrollment, contract and interval close from matched records. Report observed, incomplete and verified absent claims statuses distinctly. Keep participant and third-party health information in protected source systems."
+      evidence: "cp_dental_cover and restricted policy, issuer status and employer reconciliation evidence"
+    - id: quality_resource_coverage
+      applies_to: "all inventory rows"
+      requirement: "Match material activities, place, time, numerator unit and supplier boundaries. Distinguish evidenced absence, justified exclusion and unavailable evidence. Material data gaps or duplicate supplier coverage prevent a complete inventory claim."
+      evidence: "primary activity records, upstream inventories and coverage and allocation evidence"
+    - id: quality_comparability
+      applies_to: "insured_dental_interval"
+      requirement: "Compare like in-force periods, enrolled group scope, enrollment and administration workload, claim observation cutoff, operating methods and provider coverage. Preserve partial-period and unresolved observations explicitly."
+      evidence: "scope and dates, aggregate activity metadata and supplier documentation"
+validation_rules:
+  - rule_id: validate_insurance_scope
+    applies_to: "insured_dental_interval"
+    rule: "Require a standalone employer dental-expense policy with direct carrier risk and a genuinely enrolled group. Reject medical, vision and accident-only cover, direct care, reinsurance and self-funded employer administration or distribution as output."
+    source_ids:
+      - unsd-cpc3-dental-insurance
+      - dunn-dental-performance-2024
+      - delta-wi-statutory-2023
+  - rule_id: validate_initial_interval
+    applies_to: "reconciled_initial_dental_interval"
+    rule: "Require exactly 1 Item(s), supported elapsed initial coverage, matching enrollment and period close, and documented cutoff and claim status. Reject proposals, unsigned or inactive policies, empty enrollment, overlapping periods, pending interval reconciliation and unsupported assertions of zero claims. Do not require a claim payment to establish coverage."
+    source_ids:
+      - dunn-dental-adoption-2022
+      - dunn-dental-performance-2024
+      - dunn-dental-performance-2025
+  - rule_id: validate_physical_inventory
+    applies_to: "all inventory rows"
+    rule: "Verify documented physical numerator units, positive accepted interval denominator, and consistent actor, stage, period and supplier boundaries. Reject duplicate resources, monetary proxies and clinical treatment inputs. Report unresolved material amounts and exclusions."
+    source_ids:
+      - itu-ict-lca-2024
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Initial coverage interval service inventory for fully insured employer group dental-expense coverage"
+  downstream_use: "background_dataset"
+  allowed_use: "Model a comparable issued dental insurance service with separately evidenced initial coverage and aligned group, period, workload and supplier scope"
+  excluded_use: "Clinical care or outcome, benefit or premium interpretation, insurer selection, self-funded administration, other risk classes, reinsurance or individual health information"
+  required_metadata: "Reference qualifiers, role and product scope, observed enrollment and coverage, attachment and close, claim cutoff, workload and upstream coverage, allocation evidence"
+  required_quality_disclosure: "Unverified physical quantities, differences in scope and observation windows, incomplete claim stages, supplier or allocation limits and any material exclusions"
+  update_trigger: "Change in risk bearer, insured group or policy scope, enrollment or administration process, claim cutoff or material resource and supplier coverage"
+data_sources:
+  - id: "unsd-cpc3-dental-insurance"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, subclass 71322 p. 385. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=385"
+    used_for: "Dental expense protection as underwriting services under health insurance."
+  - id: "dunn-dental-staff-2022"
+    type: "literature"
+    reference: "Dunn County Administration, 2023 Dental Insurance staff report, 19 October 2022, packet PDF pp. 43–45, particularly the recommendation. https://dunncountywi.gov/vertical/sites/%7B97C2FC1A-69D7-4F5C-BA23-79B5C833BED5%7D/uploads/Binder1%285%29.pdf#page=45"
+    used_for: "Contemporaneous proposal to use Delta Dental as fully insured carrier. Does not establish issued terms, enrollment or activity."
+  - id: "dunn-dental-adoption-2022"
+    type: "literature"
+    reference: "Dunn County Board of Supervisors, November 15, 2022 proceedings, Resolution 58, PDF pp. 12–13. https://dunncountywi.gov/vertical/sites/%7B97C2FC1A-69D7-4F5C-BA23-79B5C833BED5%7D/uploads/2._OFFICIAL_PROCEEDINGS-_November_15_2022.pdf#page=12"
+    used_for: "Recorded adoption of 2023 dental arrangements and authority to implement. Cover marked draft, with subsequent minutes approval recorded."
+  - id: "dunn-minutes-approval-2023"
+    type: "literature"
+    reference: "Dunn County Board of Supervisors, January 18, 2023 proceedings in February 15 packet, PDF p. 3, Approval of the Minutes. https://dunncountywi.gov/vertical/sites/%7B97C2FC1A-69D7-4F5C-BA23-79B5C833BED5%7D/uploads/County_Board_Packet_2.15.23.pdf#page=3"
+    used_for: "Corroborates the vote approving the November 15, 2022 minutes."
+  - id: "dunn-dental-performance-2024"
+    type: "literature"
+    reference: "Dunn County Board of Supervisors, October 16, 2024 official proceedings, PDF p. 14, dental insurance background. https://dunncountywi.gov/vertical/sites/%7B97C2FC1A-69D7-4F5C-BA23-79B5C833BED5%7D/uploads/02._OFFICIAL_PROCEEDINGS-_Oct_16_2024.pdf#page=14"
+    used_for: "Actual fully insured dental coverage through Delta Dental of Wisconsin from January 1, 2023 and prior employer premium contributions. The 2025 renewal is separately described."
+  - id: "dunn-dental-performance-2025"
+    type: "literature"
+    reference: "Dunn County Board of Supervisors, October 15, 2025 official proceedings, PDF p. 15, dental insurance background. https://dunncountywi.gov/vertical/sites/%7B97C2FC1A-69D7-4F5C-BA23-79B5C833BED5%7D/uploads/04._OFFICIAL_PROCEEDINGS-October_15_2025.pdf#page=15"
+    used_for: "Again confirms the actual coverage, issuer and previously elected-plan contribution, distinct from prospective 2026 renewal arrangements."
+  - id: "delta-wi-statutory-2023"
+    type: "literature"
+    reference: "Delta Dental of Wisconsin, Inc., statutory financial statements for December 31, 2023 and 2022, Note 1, PDF p. 10, filed with Wisconsin OCI. https://oci.wi.gov/Documents/Companies/AcqDDWIFinSttmntsDDWI2023.pdf#page=10"
+    used_for: "Insurer's legal identity and distinction between dental risk it writes and administration-only plans whose groups retain risk. No Dunn roster or interval close."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional unit, boundary, primary resource data and allocation by subdivision and physical relationships. No case-specific quantities or factors."
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), Part I, section 7 and Annex E. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Operational electricity and ICT equipment, shared services and supplier coverage. No case-specific quantities or factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:885a8e57c15041e27cd6bc49d66c30ff2a38faa600586d40790ff20be70ab933"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6516"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6516
+          line: 57
+          column: 1
+        end:
+          offset: 10052
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified employer group with a standalone dental-expense policy route and known insurer responsible for the risk |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Initial risk acceptance, activation and actual group dental protection through the first observed, reconciled coverage interval |\n| recursive_input_rule | Keep the insurer, employer and supporting suppliers' shares of the same delivery under one output. Exclude distinct group distribution, primary treatment, other benefits and onward reinsurance. Include incremental employer and supplier work only once. |\n| upstream_dataset_requirement | Match actual supply, equipment manufacture, hosted systems, externally supplied claim document review and other material resources to unit, location, time and upstream scope. Confirm and reconcile supplier boundaries. |\n| disclosure | State policy and group key, actual enrollment scope and changes, role of risk bearer, interval, close, claim status and observation cutoff, provider workload, supplier boundaries, omissions and uncertainty. Preserve individual and commercial confidentiality. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_activate_group` | insured_dental_interval | Include attributable policy setup and underwriting, verification of accepted employer coverage, activation and scoped enrollment processing for the policy and actual group. Include only the employer's incremental work to confirm enrollment and initial cover. Exclude broad employee onboarding, unrelated offers and benefit distribution, and employer self-funding. | `dunn-dental-adoption-2022` `dunn-dental-performance-2024` `delta-wi-statutory-2023` `ghgp-product-standard` |\n| `boundary_active_cover` | insured_dental_interval | Include actual administration of active cover, evidenced enrollment and policy changes, interval reconciliation and accepted close. Isolate any later renewal and overlapping coverage under their respective records. Record breaks and changes without assigning work or coverage to periods that have yet to occur. | `dunn-dental-performance-2024` `dunn-dental-performance-2025` `ghgp-product-standard` |\n| `boundary_claim_activity` | insured_dental_interval | Include only recorded administrative work on claims matched to this policy, enrolled group and covered interval. State the observation cutoff and any verified file status. A zero-claim interval can qualify when the records corroborate no matched claims observed at cutoff. Report open and unresolved cases separately and do not infer their absence or final closure from an absence of payments. Record any later qualifying work once against the same coverage key with separate actual observation dates. Exclude clinical care and separately supplied administration-only services. | `delta-wi-statutory-2023` `dunn-dental-performance-2025` `ghgp-product-standard` |\n| `boundary_resources` | insured_dental_interval | Include attributable offices, equipment, purchased infrastructure and other physical activities of the parties providing the covered service. Screen data storage and communication, consumables, travel, waste and direct releases and add material exchanges separately. Premiums, contributions, reserves and claim transfers are documentary evidence with no physical exchange quantities. | `itu-ict-lca-2024` `ghgp-product-standard` `delta-wi-statutory-2023` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 78
+          text: "# Initial coverage interval for fully insured employer group dental insurance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6516
+              line: 57
+              column: 1
+            end:
+              offset: 6537
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15436"
+      family: "allocation"
+      span:
+        start:
+          offset: 15436
+          line: 180
+          column: 1
+        end:
+          offset: 16584
+          line: 187
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_work_by_policy` | insured_dental_interval | Subdivide documented work by policy, elapsed calendar window, covered group, actor and stage. Attribute only the covered incremental share of procurement setup and enrollment. Distinguish claims work, support for other products, unrelated staff benefits and renewal work. Count one accepted service across all parties. | `ghgp-product-standard` `dunn-dental-performance-2024` `delta-wi-statutory-2023` |\n| `allocate_shared_resources` | insured_dental_interval | Use a documented driver for the same shared resource and period, for example occupied work time for associated office loads or matched compute workload for shared hosting. Include each shared component only once and require reconciled positive totals for allocation. Enrollment quantities and closed claims describe workload scope. Verify a physical relationship before using activity counts as drivers. Do not allocate from premiums, transfers or covered expenditure. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 78
+          text: "# Initial coverage interval for fully insured employer group dental insurance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15436
+              line: 180
+              column: 1
+            end:
+              offset: 15476
+              line: 180
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23985"
+      family: "validation"
+      span:
+        start:
+          offset: 23985
+          line: 215
+          column: 1
+        end:
+          offset: 25372
+          line: 223
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_insurance_scope` | insured_dental_interval | Require a standalone employer dental-expense policy with direct carrier risk and a genuinely enrolled group. Reject medical, vision and accident-only cover, direct care, reinsurance and self-funded employer administration or distribution as output. | `unsd-cpc3-dental-insurance` `dunn-dental-performance-2024` `delta-wi-statutory-2023` |\n| `validate_initial_interval` | reconciled_initial_dental_interval | Require exactly 1 Item(s), supported elapsed initial coverage, matching enrollment and period close, and documented cutoff and claim status. Reject proposals, unsigned or inactive policies, empty enrollment, overlapping periods, pending interval reconciliation and unsupported assertions of zero claims. Do not require a claim payment to establish coverage. | `dunn-dental-adoption-2022` `dunn-dental-performance-2024` `dunn-dental-performance-2025` |\n| `validate_physical_inventory` | all inventory rows | Verify documented physical numerator units, positive accepted interval denominator, and consistent actor, stage, period and supplier boundaries. Reject duplicate resources, monetary proxies and clinical treatment inputs. Report unresolved material amounts and exclusions. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 78
+          text: "# Initial coverage interval for fully insured employer group dental insurance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23985
+              line: 215
+              column: 1
+            end:
+              offset: 24007
+              line: 215
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_activate_group"
+      identity_kind: "explicit"
+      unit_id: "normative_6516"
+      source_span:
+        start:
+          offset: 7836
+          line: 72
+          column: 1
+        end:
+          offset: 8368
+          line: 72
+          column: 533
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_active_cover"
+      identity_kind: "explicit"
+      unit_id: "normative_6516"
+      source_span:
+        start:
+          offset: 8369
+          line: 73
+          column: 1
+        end:
+          offset: 8823
+          line: 73
+          column: 455
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_claim_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_6516"
+      source_span:
+        start:
+          offset: 8824
+          line: 74
+          column: 1
+        end:
+          offset: 9542
+          line: 74
+          column: 719
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6516"
+      source_span:
+        start:
+          offset: 9543
+          line: 75
+          column: 1
+        end:
+          offset: 10050
+          line: 75
+          column: 508
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_work_by_policy"
+      identity_kind: "explicit"
+      unit_id: "normative_15436"
+      source_span:
+        start:
+          offset: 15549
+          line: 184
+          column: 1
+        end:
+          offset: 16008
+          line: 184
+          column: 460
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_15436"
+      source_span:
+        start:
+          offset: 16009
+          line: 185
+          column: 1
+        end:
+          offset: 16582
+          line: 185
+          column: 574
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_insurance_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23985"
+      source_span:
+        start:
+          offset: 24080
+          line: 219
+          column: 1
+        end:
+          offset: 24475
+          line: 219
+          column: 396
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_initial_interval"
+      identity_kind: "explicit"
+      unit_id: "normative_23985"
+      source_span:
+        start:
+          offset: 24476
+          line: 220
+          column: 1
+        end:
+          offset: 24996
+          line: 220
+          column: 521
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23985"
+      source_span:
+        start:
+          offset: 24997
+          line: 221
+          column: 1
+        end:
+          offset: 25370
+          line: 221
+          column: 374
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6516"
+      source_span:
+        start:
+          offset: 6516
+          line: 57
+          column: 1
+        end:
+          offset: 6537
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6516"
+      source_span:
+        start:
+          offset: 6565
+          line: 61
+          column: 1
+        end:
+          offset: 7763
+          line: 68
+          column: 276
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15436"
+      source_span:
+        start:
+          offset: 15436
+          line: 180
+          column: 1
+        end:
+          offset: 15476
+          line: 180
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23985"
+      source_span:
+        start:
+          offset: 23985
+          line: 215
+          column: 1
+        end:
+          offset: 24007
+          line: 215
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:885a8e57c15041e27cd6bc49d66c30ff2a38faa600586d40790ff20be70ab933"
+  generated_content_sha256: "sha256:6281428b8c39840c8ff1802f23290ba608a1972072ccf0c9c718b005fa83129f"

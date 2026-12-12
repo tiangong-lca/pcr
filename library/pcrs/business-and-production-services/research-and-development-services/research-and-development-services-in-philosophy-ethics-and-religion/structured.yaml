@@ -1,10 +1,811 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81224"
-  title: "Research and development services in philosophy, ethics and religion"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-philosophy-ethics-and-religion"
+  classification_refs: "CPC 3.0 81224, narrower coverage"
+  covered_products: "Externally funded or commissioned text-based reconstruction and critical evaluation of an original normative argument in philosophical ethics, transferred as one identifiable research package"
+  excluded_products: "Literary, linguistic, historical and archival studies as principal outputs, environmental experiments, inseparable interdisciplinary research, theology and religious studies, routine ethics advice or approval, publishing, hosting and own-account R&D originals"
+  representative_product: "One transferred philosophical ethics argument research package"
+  production_route: "Funded or commissioned question and baseline → documented textual interpretation and argument evaluation → versioned research result and evidenced transfer"
+  market_state: "One completed version transferred under a defined award or commission to the agreed recipient or through its agreed access route"
+functional_unit:
+  what: "Deliver a traceable original normative argument investigation in philosophical ethics"
+  how_much: "One completed and transferred research package"
+  how_well: "Identified primary evidence, baseline scholarship, reconstructed argument, evaluation of support and objections, conclusion and limitations, and dated transfer evidence"
+  how_long_or_cycle: "One actual package from authorized start through documented transfer and attributable inventory closeout, within the declared research period"
+  reference_flow_link: "transferred_package"
+system_boundary:
+  rules:
+    - rule_id: boundary_investigation
+      applies_to: "research and revision"
+      rule: "Include question specification under the award, source selection and access, comparison of interpretations, reconstruction and criticism, inconclusive lines of reasoning, revisions and preparation of the defined result. Separate unrelated work or other award outputs using attributable records."
+      source_ids:
+        - un-cpc3-philosophy
+        - oecd-frascati-2015
+        - ec-net-final-report
+        - langone-ethics-of-place
+    - rule_id: boundary_support
+      applies_to: "offices, archives and suppliers"
+      rule: "Include relevant digital work and attributable office or archive workspace, project-specific travel, material device manufacture and consumables, actual project-caused discard, and purchased services necessary for producing and transferring the package. For digital suppliers, record workload, site or region, service period and coverage of electricity, equipment and facilities. Link covered layers once or collect the supplier activities separately. Expand other material actual exchanges by individual interface and route. Treat routine general library and archive operation as outside the foreground and attribute project use only where material."
+      source_ids:
+        - ghgp-product-standard-2011
+    - rule_id: boundary_transfer
+      applies_to: "transfer and subsequent activity"
+      rule: "End at documented recipient transfer or agreed controlled or public access to the named version, with attributable reporting and inventory closeout. Include preparation and deposit of the package. Exclude indefinite hosting, independent publishing and distribution after transfer, subsequent reading or implementation, and any claimed environmental benefit of the philosophical proposal."
+      source_ids:
+        - ec-net-results
+        - langone-ethics-of-place
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Effective external award or commission with performer, normative question, prior scholarship and supplied sources identified"
+  starting_condition_role: "Foreground boundary for the defined research package with attributable upstream inputs and actual treatment of project-caused discards"
+  product_classification_scope: "CPC 3.0 81224 limited to externally funded or commissioned, text-based original normative ethics argument research"
+  recursive_input_rule: "Link one scope-matched purchased research inventory or expand its primary activities. Reconcile provider and internal activity and energy boundaries before aggregation."
+  upstream_dataset_requirement: "Match actual supply geography and delivery interface for electricity, asset and paper production, research-specific transport, supplier scope and waste treatment."
+  disclosure: "State covered sites and dates, purpose and credits excluded, transfer route, award outputs modelled, shared sources, allocations, uncovered supplier resources, data gaps and cutoff."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Transferred philosophical ethics argument research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Award or commission and package ID and version"
+    - "performer and external funder or commissioning party"
+    - "target recipient or agreed access route"
+    - "initial knowledge baseline and unresolved normative question"
+    - "defined text corpus"
+    - "argument method and criticism"
+    - "actual research sites and dates"
+    - "conclusion and limitations"
+    - "transfer evidence and formal acceptance status if required"
+    - "attributable supplier and shared-resource boundary"
+    - "closure and inventory cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: package_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Record 1 Item(s) for the completed and transferred package using cp_transfer. Match the award, package and delivered version across the records."
+  - id: package_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use per declared reference flow for each exchange and collection result. Preserve the raw numerator unit of each exchange, and keep staffing or provider workload measures as drivers rather than product units."
+  - id: energy_conversion
+    applies_to: "electricity rows"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve site and delivery interface and convert metered 1 kWh to 3.6 MJ at the same boundary."
+process_map:
+  - id: investigate
+    name: "Define the question, interpret texts and evaluate the argument"
+    inclusion: "required"
+    inclusion_condition: "All eligible packages, including unsuccessful research iterations"
+    role: "Documented research production and attributable support"
+    quantitative_reference: "per declared reference flow"
+  - id: transfer
+    name: "Finalize, document transfer and reconcile the inventory"
+    inclusion: "required"
+    inclusion_condition: "All eligible packages, including attributable revision and discard"
+    role: "Package delivery and inventory closeout"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: investigate
+    label: "Define the question, interpret texts and evaluate the argument"
+    inputs:
+      product:
+        - row_id: research_electricity
+          role: "Grid alternating-current electricity for research"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record delivered grid electricity attributable to reading, argument analysis and related site operation. For shared space include only the reconciled site share. Open a separate exchange for any distinct delivered electricity interface."
+          amount:
+            expression: "Attributable measured and supported allocated electricity from cp_research_power, converted to MJ using the metered energy conversion in section 4."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_research_power
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: research_laptop
+          role: "Laptop computer production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When a laptop's embodied inventory is material, allocate its actual manufacture to the package by recorded use through transfer. Book this share once here. Meter and account for operation under the corresponding stage."
+          amount:
+            expression: "Attributable production item fraction using the equipment use and lifetime records in cp_asset."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: research_rail
+          role: "Passenger rail transport for source work or research review"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger transport performance / passenger-km"
+          description: "Record actual rail legs specifically needed for the package, for example a visit to inspect source texts or a session to evaluate its argument. Exclude ordinary commuting and unrelated dissemination. Allocate a shared leg by documented purposes and retain its true mode and geography."
+          amount:
+            expression: "Attributable passenger-km determined from the verified rail legs in cp_rail."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rail
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: project_paper
+          role: "Office printing paper used for research or transfer"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record attributable office printing paper if paper copies are made for in-scope work. Track its use through transfer and account for upstream production once here. Record actual printer electricity in the correct work stage."
+          amount:
+            expression: "Net paper used from cp_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: transfer
+    label: "Finalize, document transfer and reconcile the inventory"
+    inputs:
+      product:
+        - row_id: transfer_electricity
+          role: "Grid alternating-current electricity for transfer and closeout"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record delivered electricity attributable to preparing the final version, transferring it and closing the inventory. Assign dedicated load and the reconciled facility share without reusing research intervals or supplier energy already inside a purchased inventory."
+          amount:
+            expression: "Attributable measured and supported allocated electricity from cp_transfer_power, converted to MJ using the metered energy conversion in section 4."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_transfer_power
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: transferred_package
+          role: "Transferred philosophical ethics argument research package"
+          name: "Transferred philosophical ethics argument research package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record one identifiable completed version. Link the original research objective, documented source interpretation, resulting argument with its evaluation and limitations, and dated evidence of transfer."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_transfer
+              source_ids:
+                - oecd-frascati-2015
+                - ec-net-final-report
+                - ec-net-results
+                - langone-ethics-of-place
+            ranges: []
+      waste:
+        - row_id: discarded_paper
+          role: "Discarded office printing paper"
+          name: "Discarded office printing paper"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "When project paper is discarded, record its attributable mass by documented receiving route. Check retained or transferred copies separately and link treatment to actual destination."
+          amount:
+            expression: "Net attributable paper discarded from cp_discard."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_discard
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_subdivide
+    applies_to: "dedicated records and distinct award outputs"
+    rule: "Assign directly tagged research, revision, supplier and transfer activities to the beneficiary package. Subdivide shared text acquisition, reading and review by work records before assigning common pools. Reconcile the other beneficiaries and retain failed iterations in the work that caused them."
+    source_ids:
+      - ec-net-results
+      - ghgp-product-standard-2011
+  - rule_id: allocate_shared
+    applies_to: "facility, equipment, travel and digital providers"
+    rule: "Isolate direct metered load before applying a supported causal share to the residual common pool. Use workload and measured power for variable loads and matched occupied area-time for demonstrably stable room loads. Use asset allocation by recorded use over supported lifetime use. Reconcile shared trips and supplier workloads to the activity they serve. Match time and scope for numerator and denominator, document idle and other users' shares, and test material uncertain shares."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocate_output
+    applies_to: "research package, grant and paper"
+    rule: "Treat the linked argument, evidence notes and conclusion as a single research output. Split separately defined delivered research outputs using direct records or a supported residual causal driver. Grant and fee amounts, staff hours alone, publication counts, pages and downloads do not determine exchange quantities. Route discards to actual treatment and exclude substitution or claimed downstream benefits."
+    source_ids:
+      - oecd-frascati-2015
+      - ec-net-results
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_research_power
+      process_id: "investigate"
+      flow_role: "Research electricity"
+      record_type: "Meter and work ledger"
+      raw_fields: "Package and site ID, meter boundary and timestamps, readings, supply interface, device power and durations, room bookings, shared loads and allocation driver"
+      collection_method: "Collect synchronized plug or site readings. For an unmetered portion use supported operating power and duration or a documented causal facility share. Separate directly measured device power from the shared pool."
+      unit: "kWh"
+      frequency: "Each attributable interval"
+      temporal_coverage: "Question definition through research and argument review"
+      site_scope: "Each in-scope research workplace and separately identified supply"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter record, validated power and duration, time alignment and allocation reconciliation"
+    - protocol_id: cp_asset
+      process_id: "investigate"
+      flow_role: "Laptop production share"
+      record_type: "Asset and project use register"
+      raw_fields: "Asset ID, production dataset and configuration, package use hours, documented lifetime hours on the same basis, other uses and evidence of lifetime"
+      collection_method: "Join asset inventory and measured or logged use to the package through transfer. Apply the production footprint once and measure operating energy separately."
+      unit: "Item(s)"
+      frequency: "Each distinct asset and logged use interval, lifetime basis verified at close"
+      temporal_coverage: "Investigation through transfer and documented asset lifetime"
+      site_scope: "Each in-scope laptop used for the package"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Asset register, matched utilization, lifetime evidence and sensitivity"
+    - protocol_id: cp_rail
+      process_id: "investigate"
+      flow_role: "Passenger rail service"
+      record_type: "Travel and work records"
+      raw_fields: "Dated leg, stations, route distance and basis, real mode and class, traveller count, research purpose and other purposes"
+      collection_method: "Match ticket and actual trip to source access or argument review records. Verify route distance and reconcile any mix of purposes."
+      unit: "passenger-km"
+      frequency: "Each actual leg"
+      temporal_coverage: "During in-scope research and review"
+      site_scope: "Recorded routes and train services used by the package"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Ticket, itinerary and routed distance, work purpose attribution"
+    - protocol_id: cp_paper
+      process_id: "investigate"
+      flow_role: "Uncoated office printing paper"
+      record_type: "Print and stock records"
+      raw_fields: "Paper specification, package ID, sheet use and sheet mass or measured mass, date, returns"
+      collection_method: "Use weighed stock issued less unused returns, or reconcile paper specification and actual sheet use to mass. Cover research and final package preparation once."
+      unit: "kg"
+      frequency: "Each use batch and at closeout"
+      temporal_coverage: "Investigation through transfer"
+      site_scope: "Each site printing for the package"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Stock and print ledger, weighing or specification and reconciled counts"
+    - protocol_id: cp_transfer_power
+      process_id: "transfer"
+      flow_role: "Transfer and closeout electricity"
+      record_type: "Meter and work ledger"
+      raw_fields: "Package and site ID, dedicated meter boundary and timestamps, readings, supply interface, workload, validated power and duration, common-pool boundaries and supplier scope"
+      collection_method: "Collect final preparation and transfer intervals from site or device meters or a supported workload calculation. Reconcile site and supplier layers and overlaps with research intervals."
+      unit: "kWh"
+      frequency: "Each attributable interval"
+      temporal_coverage: "Final preparation through documented transfer and inventory closeout"
+      site_scope: "Each transfer and reporting site, identified supplier boundary if applicable"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter or validated workload records, supplier scope and overlap checks"
+    - protocol_id: cp_transfer
+      process_id: "transfer"
+      flow_role: "Transferred research package"
+      record_type: "Award or commission, research documentation and release record"
+      raw_fields: "Package ID and version, award and performer, external party, question and baseline, source corpus and argument evidence, objections and limitations, recipient or agreed access route, transfer date, acceptance evidence if required"
+      collection_method: "Reconcile the agreed scope and systematic research work to one dated, version-specific transmission, repository deposit or publication linked to the award's reported result. Verify acceptance separately when required."
+      unit: "Item(s)"
+      frequency: "Once for the reference version"
+      temporal_coverage: "Effective award or commission through documented transfer"
+      site_scope: "Performer, named recipient or agreed access route"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Version and source trail, report or transmission log, required acceptance if applicable"
+    - protocol_id: cp_discard
+      process_id: "transfer"
+      flow_role: "Discarded office printing paper"
+      record_type: "Waste and stock record"
+      raw_fields: "Paper stream, package ID, net mass, date, destination, carrier and receiving route, retained and transferred masses"
+      collection_method: "Match batch mass to collection and treatment evidence. Separate unused returns and retained or transferred copies."
+      unit: "kg"
+      frequency: "Each actual discard and reconciliation at closeout"
+      temporal_coverage: "Through attributable discard routing and inventory closeout"
+      site_scope: "Each generator and receiving route"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Weighed or traceable paper mass, stock reconciliation and treatment receipt"
+  calculation_rules:
+    - id: calc_electricity
+      applies_to: "research_electricity, transfer_electricity"
+      rule: "Subtract the direct loads from the measured common pool. Multiply the residual by the attributable causal share, then add dedicated kWh. Multiply the total by 3.6 MJ/kWh. Preserve geography and remove duplicated stage and supplier loads."
+      inputs:
+        - cp_research_power
+        - cp_transfer_power
+        - "matched facility and workload records"
+      output: "Attributable MJ per declared reference flow by supply interface"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_asset_share
+      applies_to: "research_laptop"
+      rule: "Divide package use hours by supported lifetime use hours for the same asset configuration and apply the fraction to its embodied production inventory. Exclude separately accounted operating energy."
+      inputs:
+        - cp_asset
+      output: "Attributable items of laptop production per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_rail
+      applies_to: "research_rail"
+      rule: "Sum actual route km times the number of passengers on each verified rail leg times that leg's documented package share."
+      inputs:
+        - cp_rail
+      output: "Attributable passenger-km per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_paper
+      applies_to: "project_paper, discarded_paper"
+      rule: "Sum the attributable net input paper mass and separately sum measured discard by route. Reconcile input with retained, transferred and discarded paper and disclose any variance."
+      inputs:
+        - cp_paper
+        - cp_discard
+      output: "Paper input kg and discard kg by route per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: dq_research
+      applies_to: "scope, result and transfer"
+      requirement: "Establish the five R&D criteria and funded relationship. Trace text editions, cited passages, competing interpretations, objections and conclusions to the version and recorded transfer. Record any required acceptance separately."
+      evidence: "Award or commission, baseline bibliography, analysis and revision records, release or transmission, acceptance if required"
+    - id: dq_attribution
+      applies_to: "all foreground exchanges"
+      requirement: "Reconcile facility and asset operation, embodied inventories, trips, supplies and purchased activity at the right site and time. Record missing material data as unresolved, disclose any documented estimate and test any important uncertain allocation."
+      evidence: "Meter and asset records, attributable workload and transport logs, sources and ranges for estimates, supplier boundary and sensitivity record"
+    - id: dq_gap
+      applies_to: "conditional flows and environmental claims"
+      requirement: "Confirm absent flows with screening evidence. Do not infer consumption or a default range from a grant sum, publication, work-hour count or hypothesized environmental benefit."
+      evidence: "Applicability record, source-specific ranges where available, project inventory and exclusion ledger"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "all research packages"
+    rule: "Require an unresolved normative question, eligible original research and a named external funding or commissioning relationship. Verify that the text-based analysis supports a documented reconstruction and critical evaluation. Reject separate principal outputs outside scope and flag insufficient scope evidence."
+    source_ids:
+      - un-cpc3-philosophy
+      - oecd-frascati-2015
+      - ec-net-final-report
+  - rule_id: validate_transfer
+    applies_to: "reference and all exchanges"
+    rule: "Match the award, version, transfer evidence, sites and dates to the same reference amount of 1 Item(s). Confirm the recipient or agreed access route, and verify any required formal acceptance independently. Keep findings, drafts and related reporting together as one investigated output."
+    source_ids:
+      - ec-net-award
+      - ec-net-results
+      - langone-ethics-of-place
+      - ghgp-product-standard-2011
+  - rule_id: validate_coverage
+    applies_to: "inventory and supplier chains"
+    rule: "Check energy conversion, supplier overlaps, comparable allocation denominators, actual mode and distance for travel, and paper mass and receiving routes. Report unresolved material exchange identities, quantities or allocation as incomplete. Exclude downstream effects of applying the conclusions."
+    source_ids:
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Service inventory per one transferred philosophical ethics argument research package"
+  downstream_use: "Research service supply and project inventories for comparable text-based philosophical ethics packages"
+  allowed_use: "Compare declared packages only with comparable research objectives, source and argument coverage, transfer obligations, sites, support and allocation boundaries."
+  excluded_use: "Literary services, routine ethics review, scientific field trials, generic hosting and publishing, institution-wide footprints, claims of ethical or environmental effectiveness or downstream savings"
+  required_metadata: "Award or commission, role of external party, package and version, recipient or access route and transfer date, research question, corpus and limitations, site period, supplier coverage and allocated resources"
+  required_quality_disclosure: "Source limitations, measured and estimated shares, coverage gaps, justified exclusions, cutoff, supplier overlaps reconciled, and allocation sensitivity"
+  update_trigger: "Material change to research objective, coverage or delivery, sites, workspace, provider, transport, allocation or evidence quality"
+data_sources:
+  - id: "un-cpc3-philosophy"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), printed pp. 409–410, subclasses 81222, 81223, 81224, 81300 and 81400, accessed 2026-12-03"
+    used_for: "Classification scope and adjacent outputs"
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), §§2.5–2.20 and 2.103–2.107, accessed 2026-12-03"
+    used_for: "Five R&D criteria and their application in the humanities"
+  - id: "ec-net-award"
+    type: "official_guidance"
+    reference: "[European Commission CORDIS NET 101105454, Fact Sheet](https://cordis.europa.eu/project/id/101105454), Project Information and Coordinated by, accessed 2026-12-03"
+    used_for: "External award and coordinator, signature date and project period"
+  - id: "univr-net-project"
+    type: "official_guidance"
+    reference: "[University of Verona NET project record](https://www.dimi.univr.it/?ent=progetto&id=6243&lang=en), project description and Project participants, accessed 2026-12-03"
+    used_for: "Research objective and named institutional performer"
+  - id: "ec-net-final-report"
+    type: "official_guidance"
+    reference: "[European Commission CORDIS NET 101105454, Reporting](https://cordis.europa.eu/project/id/101105454/reporting), period 1: context, work performed and progress beyond the state of the art, accessed 2026-12-03"
+    used_for: "Actual methods, normative uncertainty and reported work on an ethics of place"
+  - id: "ec-net-results"
+    type: "official_guidance"
+    reference: "[European Commission CORDIS NET 101105454, Results](https://cordis.europa.eu/project/id/101105454/results), Deliverables and Publications, Book chapters, DOI 10.1515/9783111150574-007, accessed 2026-12-03"
+    used_for: "Links the published result to the funded project and distinguishes other project outputs"
+  - id: "langone-ethics-of-place"
+    type: "literature"
+    reference: "[Laura Langone, Nietzsche’s Ethics of Place, De Gruyter 2024](https://www.degruyterbrill.com/document/doi/10.1515/9783111150574-007/html), pp. 55–68, bibliographic entry and abstract, corroborated by [Verona IRIS record](https://hdl.handle.net/11562/1142966), accessed 2026-12-03"
+    used_for: "Versioned research output and comparison of Nietzsche and bioregionalist ethics. The consulted public evidence is the bibliographic record and abstract."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–9, accessed 2026-12-03"
+    used_for: "Attributable boundary, data quality, allocation and supplier overlap control"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0b68902be697cd4815b76d60b2d3b2e5449959a3512ee28eb17760d49daf71db"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6946"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6946
+          line: 60
+          column: 1
+        end:
+          offset: 9856
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Effective external award or commission with performer, normative question, prior scholarship and supplied sources identified |\n| starting_condition_role | Foreground boundary for the defined research package with attributable upstream inputs and actual treatment of project-caused discards |\n| product_classification_scope | CPC 3.0 81224 limited to externally funded or commissioned, text-based original normative ethics argument research |\n| recursive_input_rule | Link one scope-matched purchased research inventory or expand its primary activities. Reconcile provider and internal activity and energy boundaries before aggregation. |\n| upstream_dataset_requirement | Match actual supply geography and delivery interface for electricity, asset and paper production, research-specific transport, supplier scope and waste treatment. |\n| disclosure | State covered sites and dates, purpose and credits excluded, transfer route, award outputs modelled, shared sources, allocations, uncovered supplier resources, data gaps and cutoff. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_investigation | research and revision | Include question specification under the award, source selection and access, comparison of interpretations, reconstruction and criticism, inconclusive lines of reasoning, revisions and preparation of the defined result. Separate unrelated work or other award outputs using attributable records. | un-cpc3-philosophy; oecd-frascati-2015; ec-net-final-report; langone-ethics-of-place |\n| boundary_support | offices, archives and suppliers | Include relevant digital work and attributable office or archive workspace, project-specific travel, material device manufacture and consumables, actual project-caused discard, and purchased services necessary for producing and transferring the package. For digital suppliers, record workload, site or region, service period and coverage of electricity, equipment and facilities. Link covered layers once or collect the supplier activities separately. Expand other material actual exchanges by individual interface and route. Treat routine general library and archive operation as outside the foreground and attribute project use only where material. | ghgp-product-standard-2011 |\n| boundary_transfer | transfer and subsequent activity | End at documented recipient transfer or agreed controlled or public access to the named version, with attributable reporting and inventory closeout. Include preparation and deposit of the package. Exclude indefinite hosting, independent publishing and distribution after transfer, subsequent reading or implementation, and any claimed environmental benefit of the philosophical proposal. | ec-net-results; langone-ethics-of-place; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 9
+              column: 1
+            end:
+              offset: 323
+              line: 9
+              column: 71
+          text: "# Research and development services in philosophy, ethics and religion"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6946
+              line: 60
+              column: 1
+            end:
+              offset: 6967
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17381"
+      family: "allocation"
+      span:
+        start:
+          offset: 17381
+          line: 213
+          column: 1
+        end:
+          offset: 19029
+          line: 221
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_subdivide | dedicated records and distinct award outputs | Assign directly tagged research, revision, supplier and transfer activities to the beneficiary package. Subdivide shared text acquisition, reading and review by work records before assigning common pools. Reconcile the other beneficiaries and retain failed iterations in the work that caused them. | ec-net-results; ghgp-product-standard-2011 |\n| allocate_shared | facility, equipment, travel and digital providers | Isolate direct metered load before applying a supported causal share to the residual common pool. Use workload and measured power for variable loads and matched occupied area-time for demonstrably stable room loads. Use asset allocation by recorded use over supported lifetime use. Reconcile shared trips and supplier workloads to the activity they serve. Match time and scope for numerator and denominator, document idle and other users' shares, and test material uncertain shares. | ghgp-product-standard-2011 |\n| allocate_output | research package, grant and paper | Treat the linked argument, evidence notes and conclusion as a single research output. Split separately defined delivered research outputs using direct records or a supported residual causal driver. Grant and fee amounts, staff hours alone, publication counts, pages and downloads do not determine exchange quantities. Route discards to actual treatment and exclude substitution or claimed downstream benefits. | oecd-frascati-2015; ec-net-results; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 9
+              column: 1
+            end:
+              offset: 323
+              line: 9
+              column: 71
+          text: "# Research and development services in philosophy, ethics and religion"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17381
+              line: 213
+              column: 1
+            end:
+              offset: 17421
+              line: 213
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26959"
+      family: "validation"
+      span:
+        start:
+          offset: 26959
+          line: 252
+          column: 1
+        end:
+          offset: 28284
+          line: 260
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | all research packages | Require an unresolved normative question, eligible original research and a named external funding or commissioning relationship. Verify that the text-based analysis supports a documented reconstruction and critical evaluation. Reject separate principal outputs outside scope and flag insufficient scope evidence. | un-cpc3-philosophy; oecd-frascati-2015; ec-net-final-report |\n| validate_transfer | reference and all exchanges | Match the award, version, transfer evidence, sites and dates to the same reference amount of 1 Item(s). Confirm the recipient or agreed access route, and verify any required formal acceptance independently. Keep findings, drafts and related reporting together as one investigated output. | ec-net-award; ec-net-results; langone-ethics-of-place; ghgp-product-standard-2011 |\n| validate_coverage | inventory and supplier chains | Check energy conversion, supplier overlaps, comparable allocation denominators, actual mode and distance for travel, and paper mass and receiving routes. Report unresolved material exchange identities, quantities or allocation as incomplete. Exclude downstream effects of applying the conclusions. | ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 9
+              column: 1
+            end:
+              offset: 323
+              line: 9
+              column: 71
+          text: "# Research and development services in philosophy, ethics and religion"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26959
+              line: 252
+              column: 1
+            end:
+              offset: 26981
+              line: 252
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_investigation"
+      identity_kind: "explicit"
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 8166
+          line: 75
+          column: 1
+        end:
+          offset: 8600
+          line: 75
+          column: 435
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_support"
+      identity_kind: "explicit"
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 8601
+          line: 76
+          column: 1
+        end:
+          offset: 9337
+          line: 76
+          column: 737
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 9338
+          line: 77
+          column: 1
+        end:
+          offset: 9854
+          line: 77
+          column: 517
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_17381"
+      source_span:
+        start:
+          offset: 17494
+          line: 217
+          column: 1
+        end:
+          offset: 17908
+          line: 217
+          column: 415
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17381"
+      source_span:
+        start:
+          offset: 17909
+          line: 218
+          column: 1
+        end:
+          offset: 18494
+          line: 218
+          column: 586
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_17381"
+      source_span:
+        start:
+          offset: 18495
+          line: 219
+          column: 1
+        end:
+          offset: 19027
+          line: 219
+          column: 533
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26959"
+      source_span:
+        start:
+          offset: 27054
+          line: 256
+          column: 1
+        end:
+          offset: 27473
+          line: 256
+          column: 420
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_26959"
+      source_span:
+        start:
+          offset: 27474
+          line: 257
+          column: 1
+        end:
+          offset: 27899
+          line: 257
+          column: 426
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_26959"
+      source_span:
+        start:
+          offset: 27900
+          line: 258
+          column: 1
+        end:
+          offset: 28282
+          line: 258
+          column: 383
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 6946
+          line: 60
+          column: 1
+        end:
+          offset: 6967
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6946"
+      source_span:
+        start:
+          offset: 6995
+          line: 64
+          column: 1
+        end:
+          offset: 8093
+          line: 71
+          column: 199
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17381"
+      source_span:
+        start:
+          offset: 17381
+          line: 213
+          column: 1
+        end:
+          offset: 17421
+          line: 213
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26959"
+      source_span:
+        start:
+          offset: 26959
+          line: 252
+          column: 1
+        end:
+          offset: 26981
+          line: 252
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0b68902be697cd4815b76d60b2d3b2e5449959a3512ee28eb17760d49daf71db"
+  generated_content_sha256: "sha256:03dec134e3e4bdd79425a7dd9aeb2b80e3c426e65467028ff84f4b893e4af05a"

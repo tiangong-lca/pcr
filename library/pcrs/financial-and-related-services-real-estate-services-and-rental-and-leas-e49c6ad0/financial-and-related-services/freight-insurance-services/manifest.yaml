@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.freight-insurance-services
 title:
-  en-US: "Freight insurance services"
-  zh-CN: null
-status: scaffold
+  en-US: First-party domestic road freight insurance services
+  zh-CN: 美国境内公路货物运输第一方保险服务
+version: 0.1.0
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,65 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71333"
-    title: "Freight insurance services"
-    mapping_type: exact
+    title: Freight insurance services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  translation_review: pending
+  classification_review:
+    status: accepted
+    reason: The court documents actual U.S. domestic road cargo coverage provided by Great West to a shipper with an insurable interest, separately from the carrier's liability policy. The PCR covers one independently attributable effective interval of that first-party service type within CPC 3.0 subclass 71333.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  verified_identity_support:
+    lookup_mode: archived_direct_read
+    source_ref: docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json
+    source_sha256: a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    reference_unit: Item(s)
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: freight_cover_interval
+        reason_code: lookup_unavailable
+        explanation: Verify a product flow specific to the first-party domestic road cargo cover interval. The native count property and group do not furnish an exchange identity.
+      - row_id: bind_power
+        reason_code: lookup_unavailable
+        explanation: Verify electricity geography, voltage, supply boundary, native property and unit group for the actual underwriting site.
+      - row_id: admin_power
+        reason_code: lookup_unavailable
+        explanation: Verify electricity geography, voltage, supply boundary, native property and unit group for the actual administration site.
+      - row_id: policy_paper
+        reason_code: lookup_unavailable
+        explanation: Verify the actual copy-paper product, native mass property and unit group where material.
+      - row_id: waste_policy_paper
+        reason_code: lookup_unavailable
+        explanation: Verify the observed waste paper type, receiving treatment, native mass property and unit group where material.
+      - row_id: claims_power
+        reason_code: lookup_unavailable
+        explanation: Verify electricity geography, voltage, supply boundary, native property and unit group for the actual claim servicing site.
+      - row_id: cargo_damage_survey
+        reason_code: lookup_unavailable
+        explanation: Verify the insurer-commissioned freight damage survey product and the actual supplier's delivery basis where material.
+  unresolved_evidence:
+    - The historical opinion establishes actual covered transit and claim payment but supplies neither the policy's full effective dates nor a declared shipment-specific issuance or pricing basis. Obtain actual term, qualifying exposure and administration data for the selected insurer and insured.
+    - Collect actual measured or supplier-supported material amounts and any justified ranges, including which conditional exchanges occur, actual outsourced claim effort, remaining liability close-out and observed follow-up. The cited records provide no physical resource values or bands for the insurer.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T16:49:43Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-017.md#cpc-71333
+    code: "71333"
+    mapping_type: narrower
+    scope: 美国国内公路在途货物的一段实际有效、对货主有直接保单权益的第一方货运保险服务，允许后续符合责任的理赔归属至原保险期间。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-017.json

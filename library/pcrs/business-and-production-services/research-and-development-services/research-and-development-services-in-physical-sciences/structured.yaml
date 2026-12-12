@@ -1,10 +1,798 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81116"
-  title: "Research and development services in physical sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-physical-sciences"
+  classification_refs: "CPC 3.0 81116, narrower"
+  covered_products: "Externally authorized ground-based optical astronomical photometric reference-data research that delivers one separately accepted calibration or standardization package"
+  excluded_products: "Other physical-science R&D, routine calibration, unprocessed observation supply, standalone archives, unrelated observatory operation, astronomical hardware manufacture and spacecraft operations"
+  representative_product: "Accepted versioned stellar photometric reference data with its calibration, provenance and verification documentation"
+  production_route: "Authorize research scope → acquire or retrieve observations → reduce and standardize → verify results and uncertainty → deliver the package and record acceptance"
+  market_state: "Completed research service with an identifiable package version and recorded acceptance by the recipient"
+functional_unit:
+  what: "Complete one ground-based optical photometric reference-data research work package and deliver the data with its calibration, provenance and verification documentation"
+  how_much: "One accepted package for one authorized scope, stellar target or field set, photometric system and declared delivery milestone"
+  how_well: "The delivered version meets the agreed field and passband coverage and verification criteria. Identifiable data and method records document the reference system, calibration results, uncertainty and limitations."
+  how_long_or_cycle: "From the recorded start of attributable design, acquisition or archive retrieval through verification, delivery and documented acceptance of the version. Record prior observation vintages separately from actual project activity dates."
+  reference_flow_link: "accepted_reference_data"
+system_boundary:
+  rules:
+    - rule_id: boundary_acquisition
+      applies_to: "photometric_research"
+      rule: "Include authorized design, instrument setup and target and calibration observations attributable to this package. Retain observing logs by site, instrument, configuration and actual operating state. Include attributable setup, monitoring and failed or weather-limited blocks when they consumed resources for the work. For archive reuse, capture the source version and dates and record actual retrieval and processing separately from historical acquisition."
+      source_ids:
+        - nasa-nagw2911
+        - landolt-equatorial-1992
+        - ghgp-product-standard
+    - rule_id: boundary_reduction
+      applies_to: "photometric_research"
+      rule: "Include attributable reduction and transformation, reference-standard selection or cross-check, repeat analysis, uncertainty review, integration, and initial delivery and verification of the accepted version. Trace results to the observed or retrieved records and corresponding calibration computation. Exclude downstream use by other researchers, general archive operation after the gate and separately authorized follow-on packages."
+      source_ids:
+        - nasa-nagw2911
+        - landolt-equatorial-1992
+        - itu-ict-lca-2024
+    - rule_id: boundary_screen
+      applies_to: "photometric_research"
+      rule: "Screen the actual observatory, computing, storage, data movement and field logistics, including directly attributable recipient work needed for the handoff. Screen shared telescope, detector and computing hardware and other facility infrastructure for material attributable production and maintenance contributions. Record each additional material exchange separately, such as diesel for a backup generator or fossil carbon dioxide from its onsite combustion, using the correct flow type and compartment. Reconcile all covered components against supplier inventories. Record and justify any omission."
+      source_ids:
+        - ghgp-product-standard
+        - itu-ict-lca-2024
+boundary_abstraction:
+  declared_starting_condition: "Documented commissioning or grant authorization for a defined research question, study targets and photometric system, with criteria for acceptance of the work package"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Research to develop or substantively revise ground-based optical photometric reference data through documented delivery and acceptance"
+  recursive_input_rule: "Record archive versions, prior standards and their source dates as inputs to scientific provenance. Quantify current retrieval and reprocessing. Carry a prior research inventory only where an attributable observation campaign or separately supplied research input is evidenced, the allocation basis is supported and the same inventory is absent elsewhere. Disclose and review unquantified material upstream burdens. Do not restart the full historical research or duplicate the archived campaign in the current foreground."
+  upstream_dataset_requirement: "Match electricity supply, observatory and computing service inventories, equipment and travel to the actual physical boundary, location, technology, interval and reference basis. Reconcile supplier and directly modelled components before combining them."
+  disclosure: "Declare the research purpose, recipient, project dates, prior observation vintages, included sites and processing routes, accepted version, resource coverage, omissions, unresolved quantities and allocation uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted ground-based astronomical photometric reference-data R&D service package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "authorization and package identifiers"
+    - "provider and recipient roles"
+    - "stellar fields or targets"
+    - "photometric system and passbands"
+    - "instrument configurations and sites"
+    - "new observation or archival reprocessing route"
+    - "data lineage and observation dates"
+    - "declared coverage and verification criteria"
+    - "actual outcome and uncertainty"
+    - "activity window and delivery milestone"
+    - "accepted version and acceptance evidence"
+    - "upstream and shared resource coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: package_count
+    applies_to: "accepted_reference_data"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count the eligible scope and milestone once using cp_acceptance. A table, file, star, passband, publication, viewing request, data copy, or correction before acceptance does not produce another package."
+  - id: resource_basis
+    applies_to: "telescope_grid_electricity, reduction_grid_electricity, purchased_observing_time, hosted_reduction_compute"
+    required_property_ref:
+      name: "Energy or service duration by exchange"
+      uuid: ""
+    required_unit: "kWh or h by exchange"
+    rule: "Preserve measured site electricity and supplier service duration as separate quantities. Derive electricity from logged duration only with measured power for the same equipment, state and time boundary. Exposure time, nights booked, CPU time and service hours are distinct records and must not substitute for one another."
+process_map:
+  - id: photometric_research
+    name: "Produce, verify and deliver photometric reference data"
+    inclusion: "required"
+    inclusion_condition: "One authorized and accepted research package with new ground-based observations or traceable reduction of archive observations"
+    role: "foreground_service"
+    quantitative_reference: "accepted_reference_data"
+process_inventory:
+  - id: photometric_research
+    label: "Produce, verify and deliver photometric reference data"
+    inputs:
+      product:
+        - row_id: telescope_grid_electricity
+          role: "Observatory grid electricity"
+          name: "Grid electricity delivered to the observatory"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for grid electricity serving the telescope, detector and materially attributable observatory loads when modelled with site records. Remove any loads already covered by a purchased observing inventory."
+          amount:
+            expression: "Attributable metered electricity from cp_observatory_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_observatory_power
+              source_ids:
+                - ghgp-product-standard
+                - landolt-equatorial-1992
+            ranges: []
+        - row_id: purchased_observing_time
+          role: "Purchased observatory observing time"
+          name: "Ground-based optical telescope observing service"
+          flow_type: "product"
+          property_unit: "Service duration / h"
+          description: "Use for an externally supplied ground-based optical observing service when the upstream inventory documents one delivered instrument-hour and what it covers. Include setup or unsuccessful blocks only as covered and evidenced. Reconcile any uncovered material resources separately."
+          amount:
+            expression: "Attributable delivered instrument hours from cp_supplier_observing."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier_observing
+              source_ids:
+                - landolt-equatorial-1992
+                - ghgp-product-standard
+            ranges: []
+        - row_id: reduction_grid_electricity
+          role: "Local computing grid electricity"
+          name: "Grid electricity delivered to the local computing site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for electricity delivered to the local computing used for acquisition support, reduction, checking and initial handoff when separately modelled. Assign the appropriate share of metered common loads when evidence supports it."
+          amount:
+            expression: "Attributable measured or power-derived electricity from cp_local_compute."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_local_compute
+              source_ids:
+                - landolt-equatorial-1992
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: hosted_reduction_compute
+          role: "Hosted reduction compute"
+          name: "Hosted computing instance service for photometric data reduction"
+          flow_type: "product"
+          property_unit: "Instance service duration / h"
+          description: "Use when an external supplier runs reduction workloads and documents the inventory per hour for the actual compute instance type. Add distinct supplier exchanges for other material services such as temporary storage when separate from that coverage."
+          amount:
+            expression: "Attributable instance hours matched to supplier coverage from cp_hosted_compute."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted_compute
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: workstation_share
+          role: "Local workstation manufacturing share"
+          name: "Scientific data processing workstation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use for a local workstation when its manufacturing contribution is material under the declared boundary and is outside the covered supplier inventory. Assess other relevant hardware, including any server and detector, as separately identified exchanges. Count workstation use electricity separately."
+          amount:
+            expression: "Attributable share of the workstation manufacturing inventory from cp_workstation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: observatory_air_travel
+          role: "Air travel for on-site work"
+          name: "Passenger air transport service"
+          flow_type: "product"
+          property_unit: "Passenger transport performance / passenger-km"
+          description: "Use for actual passenger flight legs attributable to on-site research when the upstream dataset supports the route class and passenger-distance basis. Record other material transport modes as their own exchanges."
+          amount:
+            expression: "Attributable passenger distance from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_reference_data
+          role: "Accepted photometric reference-data research package"
+          name: "Accepted ground-based astronomical photometric reference-data R&D service package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Link the approved authorization and agreed acceptance milestone to the delivered dataset version, its calibration and uncertainty documentation and the recipient's recorded acceptance."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - nasa-nagw2911
+                - landolt-equatorial-1992
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_research_work
+    applies_to: "photometric_research"
+    rule: "Subdivide observations, projects, computing jobs and trips using actual work IDs and records. Assign direct activity once. Separate historical acquisition, currently authorized activity and work for other users or research outputs. Assign shared loads only to documented users and reconcile their shares and any excluded activity to the measured resource total. A grant's share of proposed funding is not an allocation driver."
+    source_ids:
+      - nasa-nagw2911
+      - ghgp-product-standard
+  - rule_id: physical_drivers
+    applies_to: "telescope_grid_electricity, reduction_grid_electricity, purchased_observing_time, hosted_reduction_compute, workstation_share, observatory_air_travel"
+    rule: "Use a physical driver for the same resource, operating state and interval, such as metered energy or documented instrument block duration for a reasonably uniform observed load. Use metered power by state where loads differ. For computing, match the actual node or device metric and cover common loads once. For hardware production use attributable service use divided by evidenced total lifetime use for that asset. Treat unknown material shares as unresolved."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+  - rule_id: single_package
+    applies_to: "accepted_reference_data"
+    rule: "Treat the calibration report, documentation, catalog tables and mirrors of one accepted version as parts or copies of one package. Separate other independently authorized and accepted packages, then subdivide their work or document the physical driver for any shared processes. Reconcile revisions and corrections against the original package key and count a distinct output only for an independently authorized scope and milestone."
+    source_ids:
+      - nasa-nagw2911
+      - landolt-equatorial-1992
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "photometric_research"
+      flow_role: "accepted_reference_data"
+      record_type: "Scope authorization, activity ledger, calibration and acceptance records"
+      raw_fields: "project and milestone key, roles, scientific objective, fields, passbands and standards, instrument/site, observation and processing dates, source versions, planned criteria, actual verification and uncertainties, delivered version and checksum, acceptance authority and date, cutoff"
+      collection_method: "Reconcile the authorized scope and milestone to the work logs, source provenance, verification and versioned delivery. Verify acceptance by the designated recipient or formally delegated authority."
+      unit: "Item(s)"
+      frequency: "each milestone and delivery version"
+      temporal_coverage: "actual work from authorization through acceptance"
+      site_scope: "all attributable research and handoff sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "traceable scope and release ledger, acceptance evidence and version locator"
+    - protocol_id: cp_observatory_power
+      process_id: "photometric_research"
+      flow_role: "telescope_grid_electricity"
+      record_type: "Instrument and observatory logs and meter/utility records"
+      raw_fields: "site, source and voltage, instrument ID, operating state, start/end, delivered kWh or measured power by state, project use and total use in interval, meter boundaries"
+      collection_method: "Match measured loads or measured power by state and logged duration to actual observing and setup blocks. Reconcile metered overhead, outage, shared use and supplier coverage."
+      unit: "kWh"
+      frequency: "each block and meter interval"
+      temporal_coverage: "actual attributed observatory service dates"
+      site_scope: "each covered observatory and supply boundary"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "time and meter agreement, supply evidence and non-overlapping inventory"
+    - protocol_id: cp_supplier_observing
+      process_id: "photometric_research"
+      flow_role: "purchased_observing_time"
+      record_type: "Provider operation log and unit inventory"
+      raw_fields: "site, instrument, configuration, scheduled and actual time, actual project time, activity status, declared supplier inventory unit and included resources"
+      collection_method: "Match recorded actual instrument-hours to the supplier boundary. Identify covered unsuccessful blocks and any additional uncovered flows."
+      unit: "h"
+      frequency: "each supplied block"
+      temporal_coverage: "actual service intervals"
+      site_scope: "supplier observatory and instrument"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "log and supplier unit reconciliation, coverage statement"
+    - protocol_id: cp_local_compute
+      process_id: "photometric_research"
+      flow_role: "reduction_grid_electricity"
+      record_type: "Meter and scientific computing job or device-use logs"
+      raw_fields: "site, node or device, power/states, measured kWh or power and runtime, task ID, shared load and total-driver records, meter boundary"
+      collection_method: "Match attributable jobs and measured energy or measured operating power and runtime. Separate hardware loads from overhead or storage where metered separately. Reconcile all metering boundaries and overlap."
+      unit: "kWh"
+      frequency: "each job or session and meter interval"
+      temporal_coverage: "retrieval, reduction, verification and handoff work"
+      site_scope: "each local computing site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter and job reconciliation, supply match, measured power and uncertainty"
+    - protocol_id: cp_hosted_compute
+      process_id: "photometric_research"
+      flow_role: "hosted_reduction_compute"
+      record_type: "Hosted jobs, usage export and supplier inventory"
+      raw_fields: "region, instance type, task key, actual service duration, covered resources, common-load base, separate storage and transfer coverage"
+      collection_method: "Reconcile actual instance usage with the supplier inventory for the same technology, region and period. Count covered supplier components once."
+      unit: "h"
+      frequency: "each job and supplier interval"
+      temporal_coverage: "retrieved, reduced and verified product through initial delivery"
+      site_scope: "actual provider region and resource type"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier boundary, hours and segregated component records"
+    - protocol_id: cp_workstation
+      process_id: "photometric_research"
+      flow_role: "workstation_share"
+      record_type: "Asset register, use log and manufacturing inventory"
+      raw_fields: "asset model, project use, actual or justified expected lifetime use, manufacture inventory boundary, uncertainty"
+      collection_method: "Match the actual workstation and measure its project use on the same basis as total lifetime use. Reconcile asset and supplier inventory boundaries."
+      unit: "Item(s)"
+      frequency: "each asset and use interval"
+      temporal_coverage: "actual attributable project use"
+      site_scope: "local user and equipment sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "asset and activity records, documented lifetime denominator and manufacture-only coverage"
+    - protocol_id: cp_travel
+      process_id: "photometric_research"
+      flow_role: "observatory_air_travel"
+      record_type: "Itinerary, actually flown legs and field activity ledger"
+      raw_fields: "leg and route, actual distance and travel class, included travelers, attributable purpose and shared itinerary record"
+      collection_method: "Match legs taken to the work package, document any shared journeys, and reconcile actual travel and mode-specific coverage."
+      unit: "passenger-km"
+      frequency: "each flown leg"
+      temporal_coverage: "activity window for attributable field work"
+      site_scope: "actual flight routes"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "travel and work records with matching unit and itinerary allocation"
+  calculation_rules:
+    - id: count_accepted_packages
+      applies_to: "accepted_reference_data"
+      rule: "Count one package when a unique authorized scope and milestone has one version accepted by the designated authority. Reconcile resubmissions, mirrors and corrections to their original key."
+      inputs:
+        - cp_acceptance
+      output: "positive count of eligible accepted packages"
+      source_ids:
+        - nasa-nagw2911
+        - landolt-equatorial-1992
+    - id: attribute_energy
+      applies_to: "telescope_grid_electricity, reduction_grid_electricity"
+      rule: "Sum attributable metered energy. Where needed multiply matched measured state power in kW by logged state duration in h. For common metered loads, add only the share attributable to the package based on the reconciled total physical driver for that load and interval."
+      inputs:
+        - cp_observatory_power
+        - cp_local_compute
+        - "measured electricity"
+        - "state power and duration"
+        - "shared driver totals"
+      output: "attributable kWh by supply, site and non-overlapping component"
+      source_ids:
+        - ghgp-product-standard
+        - itu-ict-lca-2024
+    - id: attribute_supplied_hours
+      applies_to: "purchased_observing_time, hosted_reduction_compute"
+      rule: "Sum actual eligible instrument-hours or instance-hours separately. Subdivide by supplier, resource type and covered interval. Apply a documented share for any shared service interval."
+      inputs:
+        - cp_supplier_observing
+        - cp_hosted_compute
+        - "logged hours and supplier unit"
+      output: "attributable service quantity in the matched supplier unit"
+      source_ids:
+        - ghgp-product-standard
+        - itu-ict-lca-2024
+    - id: attribute_equipment_travel
+      applies_to: "workstation_share, observatory_air_travel"
+      rule: "Use the project's workstation use divided by evidenced lifetime use on the same basis. For each flight, multiply leg distance by included passengers and the documented project share, then sum by matching transport supply."
+      inputs:
+        - cp_workstation
+        - cp_travel
+        - "asset and travel records"
+      output: "equivalent workstation items for manufacture and passenger-km by transport supply"
+      source_ids:
+        - ghgp-product-standard
+        - itu-ict-lca-2024
+    - id: normalize_packages
+      applies_to: "all inventory rows"
+      rule: "Use the attributed resource total for one eligible accepted package. For a declared cohort, group comparable scopes and routes first. Divide each matching exchange total by the positive count of distinct accepted packages in that cohort."
+      inputs:
+        - cp_acceptance
+        - "attributable exchange totals by route and matched unit"
+      output: "quantity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_science
+      applies_to: "accepted_reference_data"
+      requirement: "Trace the accepted version to the source time windows, calibration references, actual fields and passbands, acceptance criteria, checks and unresolved scientific limitations. State observation and usable-data counts where known. Report historical data separately from the period of the included processing."
+      evidence: "cp_acceptance, registered source versions, observation and verification records"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Reconcile observing blocks, instrument states, computation intervals, system boundaries and each material supplier or physical exchange with the work ledger. Separate verified absence from unknown flows. Record evidence, material omissions and uncertainty. Public case evidence provides no representative project-level exchange quantities."
+      evidence: "cp_observatory_power, cp_supplier_observing, cp_local_compute, cp_hosted_compute, cp_workstation, cp_travel and documented scope review"
+    - id: quality_comparability
+      applies_to: "photometric_research"
+      requirement: "Only group equivalent scope and gate conditions. Keep archive-only reprocessing, new-observation-only and mixed acquisition packages in distinct groups. Compare field and passband coverage, detector configuration, uncertainty requirements, labor and resource intensity, included infrastructure and supplier coverage."
+      evidence: "authorized scope, observation and work logs, actual acceptance and inventory coverage"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "photometric_research"
+    rule: "Require a documented external authorization, an astronomical reference-data research objective, a ground-based optical acquisition or archive source, and a delivered calibration or standardization result. Reject work for unrelated programs, routine calibration, preliminary unpublished manuscript drafts without the declared accepted package, and standalone hardware or archive services."
+    source_ids:
+      - unsd-cpc3-physical-sciences
+      - nasa-nagw2911
+      - landolt-equatorial-1992
+  - rule_id: validate_release
+    applies_to: "accepted_reference_data"
+    rule: "Require 1 Item(s) at accepted_reference_data with the scope and milestone, traceable observation vintages and processing window, accepted version, documented acceptance, data provenance and calibration verification. Public availability, a grant report or receipt of preliminary measurements alone does not establish acceptance."
+    source_ids:
+      - nasa-nagw2911
+      - landolt-equatorial-1992
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Require actual traceable resource data, positive denominators where used, valid allocation coverage and matching source units. Check metered overlap, historical inventory reuse, coverage of failed runs, other works and supplied services. Unresolved material quantities, boundaries or shared activity block a complete inventory claim."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+published_dataset_profile:
+  dataset_role: "Ground-based astronomical photometric reference-data R&D service inventory"
+  downstream_use: "background_dataset"
+  allowed_use: "Model one externally authorized and accepted service with matching science scope, observing or archive route, resource coverage, sites and verification criteria"
+  excluded_use: "Scientific certification of the data, comparison of unlike scopes, substitution for a total observatory or spacecraft inventory, routine calibration and standalone hardware or archive services"
+  required_metadata: "Reference qualifiers, scope and recipient, site and instrument types, observation and processing windows, accepted version, material activity and supplier boundaries, and method and uncertainty evidence"
+  required_quality_disclosure: "Verified and unresolved activity, archived acquisition treatment, allocation and capital boundary, supplier coverage, upstream identity and amount gaps, data quality and comparability limits"
+  update_trigger: "Changes in scientific scope, instrument or passbands, archive vintage or acquisition route, verification acceptance, infrastructure, supplier coverage or physical allocation basis"
+data_sources:
+  - id: "unsd-cpc3-physical-sciences"
+    type: "official_guidance"
+    reference: "UNSD, CPC Ver. 3.0 Explanatory Notes, 30 June 2025, PDF p. 405, subclass 81116 ([PDF](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=405)), accessed 2026-12-03"
+    used_for: "Astronomical sciences included in the broader physical-science R&D subclass"
+  - id: "nasa-nagw2911"
+    type: "literature"
+    reference: "Landolt, Louisiana State University, final report to NASA, NASA-CR-192831, grant NAGW-2911, pp. 1–3, especially §§II–III ([NASA NTRS PDF](https://ntrs.nasa.gov/api/citations/19930014313/downloads/19930014313.pdf?attachment=true)), accessed 2026-12-03"
+    used_for: "Sponsor and research provider, completed equatorial analysis and data distribution, separate sites and projects, unfinished work and funding limitation"
+  - id: "landolt-equatorial-1992"
+    type: "literature"
+    reference: "Landolt (1992), Astronomical Journal 104, 340–371, especially §§2–3 and Table 2 ([DOI](https://doi.org/10.1086/116242), [NASA ADS full text](https://articles.adsabs.harvard.edu/pdf/1992AJ....104..340L)), accessed 2026-12-03"
+    used_for: "Observation history, instrument, computing and calibration process, source and contents of the released equatorial data"
+  - id: "landolt-baldwin-stone-1992"
+    type: "literature"
+    reference: "Landolt (1992), Astronomical Journal 104, 372–376, especially §§1–2 ([DOI](https://doi.org/10.1086/116243), [NASA ADS full text](https://adsabs.harvard.edu/pdf/1992AJ....104..372L#page=1)), accessed 2026-12-03"
+    used_for: "Separately completed southern hemisphere standard-star workstream"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), chapters 7–9 ([PDF](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)), accessed 2026-12-03"
+    used_for: "Partial life-cycle boundaries, activity data and physical allocation"
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T Recommendation L.1410 (11/2024), Part I on environmental life-cycle assessment of ICT goods, networks and services ([ITU](https://www.itu.int/rec/T-REC-L.1410-202411-I/en)), accessed 2026-12-03"
+    used_for: "Computing and hosted system boundaries, attribution and data requirements"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d6833092eb96fe1ddd2af831030a3b5f6483bf13198a45b6ce84d3659d74d15e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7176"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7176
+          line: 56
+          column: 1
+        end:
+          offset: 10642
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented commissioning or grant authorization for a defined research question, study targets and photometric system, with criteria for acceptance of the work package |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Research to develop or substantively revise ground-based optical photometric reference data through documented delivery and acceptance |\n| recursive_input_rule | Record archive versions, prior standards and their source dates as inputs to scientific provenance. Quantify current retrieval and reprocessing. Carry a prior research inventory only where an attributable observation campaign or separately supplied research input is evidenced, the allocation basis is supported and the same inventory is absent elsewhere. Disclose and review unquantified material upstream burdens. Do not restart the full historical research or duplicate the archived campaign in the current foreground. |\n| upstream_dataset_requirement | Match electricity supply, observatory and computing service inventories, equipment and travel to the actual physical boundary, location, technology, interval and reference basis. Reconcile supplier and directly modelled components before combining them. |\n| disclosure | Declare the research purpose, recipient, project dates, prior observation vintages, included sites and processing routes, accepted version, resource coverage, omissions, unresolved quantities and allocation uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_acquisition` | photometric_research | Include authorized design, instrument setup and target and calibration observations attributable to this package. Retain observing logs by site, instrument, configuration and actual operating state. Include attributable setup, monitoring and failed or weather-limited blocks when they consumed resources for the work. For archive reuse, capture the source version and dates and record actual retrieval and processing separately from historical acquisition. | `nasa-nagw2911` `landolt-equatorial-1992` `ghgp-product-standard` |\n| `boundary_reduction` | photometric_research | Include attributable reduction and transformation, reference-standard selection or cross-check, repeat analysis, uncertainty review, integration, and initial delivery and verification of the accepted version. Trace results to the observed or retrieved records and corresponding calibration computation. Exclude downstream use by other researchers, general archive operation after the gate and separately authorized follow-on packages. | `nasa-nagw2911` `landolt-equatorial-1992` `itu-ict-lca-2024` |\n| `boundary_screen` | photometric_research | Screen the actual observatory, computing, storage, data movement and field logistics, including directly attributable recipient work needed for the handoff. Screen shared telescope, detector and computing hardware and other facility infrastructure for material attributable production and maintenance contributions. Record each additional material exchange separately, such as diesel for a backup generator or fossil carbon dioxide from its onsite combustion, using the correct flow type and compartment. Reconcile all covered components against supplier inventories. Record and justify any omission. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 201
+              line: 8
+              column: 1
+            end:
+              offset: 268
+              line: 8
+              column: 68
+          text: "# Ground-based astronomical photometric reference-data R&D services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7176
+              line: 56
+              column: 1
+            end:
+              offset: 7197
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17364"
+      family: "allocation"
+      span:
+        start:
+          offset: 17364
+          line: 208
+          column: 1
+        end:
+          offset: 19235
+          line: 216
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_research_work` | photometric_research | Subdivide observations, projects, computing jobs and trips using actual work IDs and records. Assign direct activity once. Separate historical acquisition, currently authorized activity and work for other users or research outputs. Assign shared loads only to documented users and reconcile their shares and any excluded activity to the measured resource total. A grant's share of proposed funding is not an allocation driver. | `nasa-nagw2911` `ghgp-product-standard` |\n| `physical_drivers` | telescope_grid_electricity, reduction_grid_electricity, purchased_observing_time, hosted_reduction_compute, workstation_share, observatory_air_travel | Use a physical driver for the same resource, operating state and interval, such as metered energy or documented instrument block duration for a reasonably uniform observed load. Use metered power by state where loads differ. For computing, match the actual node or device metric and cover common loads once. For hardware production use attributable service use divided by evidenced total lifetime use for that asset. Treat unknown material shares as unresolved. | `ghgp-product-standard` `itu-ict-lca-2024` |\n| `single_package` | accepted_reference_data | Treat the calibration report, documentation, catalog tables and mirrors of one accepted version as parts or copies of one package. Separate other independently authorized and accepted packages, then subdivide their work or document the physical driver for any shared processes. Reconcile revisions and corrections against the original package key and count a distinct output only for an independently authorized scope and milestone. | `nasa-nagw2911` `landolt-equatorial-1992` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 201
+              line: 8
+              column: 1
+            end:
+              offset: 268
+              line: 8
+              column: 68
+          text: "# Ground-based astronomical photometric reference-data R&D services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17364
+              line: 208
+              column: 1
+            end:
+              offset: 17404
+              line: 208
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28268"
+      family: "validation"
+      span:
+        start:
+          offset: 28268
+          line: 248
+          column: 1
+        end:
+          offset: 29722
+          line: 256
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | photometric_research | Require a documented external authorization, an astronomical reference-data research objective, a ground-based optical acquisition or archive source, and a delivered calibration or standardization result. Reject work for unrelated programs, routine calibration, preliminary unpublished manuscript drafts without the declared accepted package, and standalone hardware or archive services. | `unsd-cpc3-physical-sciences` `nasa-nagw2911` `landolt-equatorial-1992` |\n| `validate_release` | accepted_reference_data | Require 1 Item(s) at accepted_reference_data with the scope and milestone, traceable observation vintages and processing window, accepted version, documented acceptance, data provenance and calibration verification. Public availability, a grant report or receipt of preliminary measurements alone does not establish acceptance. | `nasa-nagw2911` `landolt-equatorial-1992` |\n| `validate_inventory` | all inventory rows | Require actual traceable resource data, positive denominators where used, valid allocation coverage and matching source units. Check metered overlap, historical inventory reuse, coverage of failed runs, other works and supplied services. Unresolved material quantities, boundaries or shared activity block a complete inventory claim. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 201
+              line: 8
+              column: 1
+            end:
+              offset: 268
+              line: 8
+              column: 68
+          text: "# Ground-based astronomical photometric reference-data R&D services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28268
+              line: 248
+              column: 1
+            end:
+              offset: 28290
+              line: 248
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_acquisition"
+      identity_kind: "explicit"
+      unit_id: "normative_7176"
+      source_span:
+        start:
+          offset: 8823
+          line: 71
+          column: 1
+        end:
+          offset: 9399
+          line: 71
+          column: 577
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_reduction"
+      identity_kind: "explicit"
+      unit_id: "normative_7176"
+      source_span:
+        start:
+          offset: 9400
+          line: 72
+          column: 1
+        end:
+          offset: 9947
+          line: 72
+          column: 548
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_screen"
+      identity_kind: "explicit"
+      unit_id: "normative_7176"
+      source_span:
+        start:
+          offset: 9948
+          line: 73
+          column: 1
+        end:
+          offset: 10640
+          line: 73
+          column: 693
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_research_work"
+      identity_kind: "explicit"
+      unit_id: "normative_17364"
+      source_span:
+        start:
+          offset: 17477
+          line: 212
+          column: 1
+        end:
+          offset: 17999
+          line: 212
+          column: 523
+    - pointer: "/allocation_rules/1"
+      rule_id: "physical_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_17364"
+      source_span:
+        start:
+          offset: 18000
+          line: 213
+          column: 1
+        end:
+          offset: 18683
+          line: 213
+          column: 684
+    - pointer: "/allocation_rules/2"
+      rule_id: "single_package"
+      identity_kind: "explicit"
+      unit_id: "normative_17364"
+      source_span:
+        start:
+          offset: 18684
+          line: 214
+          column: 1
+        end:
+          offset: 19233
+          line: 214
+          column: 550
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_28268"
+      source_span:
+        start:
+          offset: 28363
+          line: 252
+          column: 1
+        end:
+          offset: 28870
+          line: 252
+          column: 508
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_release"
+      identity_kind: "explicit"
+      unit_id: "normative_28268"
+      source_span:
+        start:
+          offset: 28871
+          line: 253
+          column: 1
+        end:
+          offset: 29293
+          line: 253
+          column: 423
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_28268"
+      source_span:
+        start:
+          offset: 29294
+          line: 254
+          column: 1
+        end:
+          offset: 29720
+          line: 254
+          column: 427
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7176"
+      source_span:
+        start:
+          offset: 7176
+          line: 56
+          column: 1
+        end:
+          offset: 7197
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7176"
+      source_span:
+        start:
+          offset: 7225
+          line: 60
+          column: 1
+        end:
+          offset: 8750
+          line: 67
+          column: 237
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17364"
+      source_span:
+        start:
+          offset: 17364
+          line: 208
+          column: 1
+        end:
+          offset: 17404
+          line: 208
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28268"
+      source_span:
+        start:
+          offset: 28268
+          line: 248
+          column: 1
+        end:
+          offset: 28290
+          line: 248
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d6833092eb96fe1ddd2af831030a3b5f6483bf13198a45b6ce84d3659d74d15e"
+  generated_content_sha256: "sha256:244cd637c84b5d794413056cc419b94269c318f6a4f0765a1201c3395fe9b91d"

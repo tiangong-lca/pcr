@@ -1,10 +1,828 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71519"
-  title: "Other services related to investment banking"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-services-related-to-investment-banking"
+  classification_refs: "CPC 3.0 71519, narrower than the full subclass"
+  covered_products: "Completed firm-commitment underwriting service for new issuer ordinary shares in the base portion of one registered public offering"
+  excluded_products: "Selling-shareholder shares, additional issuer option shares, best-efforts engagements, secondary brokerage, exchange and regulatory operation, market making, custody and own-account investment"
+  representative_product: "One issuer base ordinary-share underwriting engagement closed by a firm-commitment syndicate with reconciled share delivery and payment"
+  production_route: "Engagement preparation and diligence → coordinate primary offering and initial distribution → reconcile issuer base-share acceptance, proceeds settlement and initial handoff"
+  market_state: "Completed underwriting of the defined issuer base portion, with share and payment delivery evidenced"
+functional_unit:
+  what: "Deliver firm-commitment underwriting for the new issuer ordinary shares in the base portion of one declared registered public issue"
+  how_much: "One completed issuer base engagement per issuer, public issue and declared ordinary-share class"
+  how_well: "Executed firm purchase obligation and evidence that the issuer's new base shares were accepted against settled payment, with the agreed initial distribution handoff recorded"
+  how_long_or_cycle: "From the first traceably attributable engagement preparation to confirmed share delivery, payment settlement and the initial handoff for the issuer base portion"
+  reference_flow_link: "accepted_underwriting"
+system_boundary:
+  rules:
+    - rule_id: boundary_primary
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual attributable diligence, preparation and syndicate coordination; underwriter work supporting the primary offer and initial distribution; acceptance of the issuer base shares, payment and the associated agreed primary handoff. Include same-engagement rework. Record participation and distinguish actual closing from first trading, registration and agreement dates."
+      source_ids:
+        - unsd-cpc-underwriting-2025
+        - reddit-final-prospectus-2024
+        - reddit-ipo-closing-2024
+        - reddit-annual-report-2024
+    - rule_id: boundary_tranches
+      applies_to: "foreground_system_boundary"
+      rule: "Isolate the issuer's base share issuance from the selling-shareholder and issuer option portions using the agreement and closure records. Record any simultaneous option separately. Assign only verified shared resources to the base scope and disclose resources that cannot be isolated."
+      source_ids:
+        - reddit-final-prospectus-2024
+        - reddit-ipo-closing-2024
+        - reddit-annual-report-2024
+    - rule_id: boundary_supply
+      applies_to: "foreground_system_boundary"
+      rule: "Include documents, counsel, roadshow support and settlement coordination actually delivered or obtained for the underwriters' base engagement. Identify providers, delegated work, and overlaps with issuer and peer work. Independently commissioned work by the issuer, exchange and agency operations are outside the boundary."
+      source_ids: []
+    - rule_id: boundary_cutoff
+      applies_to: "foreground_system_boundary"
+      rule: "The endpoint is reconciled issuance, purchase, payment and initial handoff for the base portion. Exclude independent broker executions, stabilization and market making, later transfers and long-term custody. Issuer business operations and use of issue proceeds belong to separate product systems."
+      source_ids:
+        - unsd-cpc-underwriting-2025
+        - reddit-ipo-closing-2024
+boundary_abstraction:
+  declared_starting_condition: "Earliest documented underwriting work attributable to the identified issuer and issue and assignable to the issuer's base ordinary-share portion"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Issuer base portion of one firm-commitment registered public ordinary-share offering, through reconciled primary closing and initial handoff"
+  recursive_input_rule: "Attribute documented subcontracted work and participating syndicate processes to the same engagement. Count each delivered activity once even where it appears in several member or provider records."
+  upstream_dataset_requirement: "Match the actual supply geography and technology for energy and equipment and the delivered basis, sites and coverage for purchased services. Disclose material unmatched inputs."
+  disclosure: "Issue and tranche boundary, actual sites and periods, participating and recorded syndicate members, supplier overlap, allocation records, handoff evidence, and coverage gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed firm-commitment underwriting of an issuer base ordinary-share offering"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Issuer and unique public issue key"
+    - "new ordinary-share class and base portion"
+    - "firm purchase obligation"
+    - "syndicate roles and member coverage"
+    - "distinct selling-holder and option portions"
+    - "activity period and locations"
+    - "closing and initial handoff evidence"
+    - "purchased support and allocation coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: engagement_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_acceptance. Count a delivered engagement only when the firm purchase, issuer base issuance and handoff, and cleared payment reconcile for the same declared scope."
+  - id: electricity_amount
+    applies_to: "preparation_electricity, coordination_electricity, close_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record measured energy with matching site and period. Convert supplier units with a documented factor and preserve the reference denominator."
+  - id: operational_service_units
+    applies_to: "underwriting_counsel, roadshow_hosting, issuance_settlement"
+    required_property_ref:
+      name: "Time or number of items"
+      uuid: ""
+    required_unit: "h or Item(s)"
+    rule: "Counsel uses delivered work hours, webcast hosting uses scoped provider hours and primary settlement uses verified service events. Match each quantity to its own provider inventory basis."
+process_map:
+  - id: prepare
+    name: "Prepare the issuer base underwriting engagement"
+    inclusion: "required"
+    inclusion_condition: "Actual work attributable to the declared issue and base portion"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: coordinate
+    name: "Coordinate the primary offer and initial distribution"
+    inclusion: "required"
+    inclusion_condition: "Actual coordination by covered principals and scoped suppliers"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Accept issuer base shares and reconcile closing and handoff"
+    inclusion: "required"
+    inclusion_condition: "Documentary handoff and payment evidence meets cp_acceptance"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare
+    label: "Prepare the issuer base underwriting engagement"
+    inputs:
+      product:
+        - row_id: preparation_electricity
+          role: "Preparation alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Cover measured power attributable to diligence and documentation. Track member sites and supported power supply. Separate allocated shared workspace energy from purchased workloads that already include power."
+          amount:
+            expression: "Attributable metered or bill-reconciled preparation electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prepare_power
+              source_ids: []
+            ranges: []
+        - row_id: underwriting_counsel
+          role: "Underwriters' offering counsel"
+          name: "Underwriting legal review service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "When purchased, account once for attributable time for the underwriting side's actual external legal review of the offering. Include covered closing review in this row where the same engagement delivered it. Distinguish legal work the issuer or selling holders obtained independently, and reconcile shared counsel records."
+          amount:
+            expression: "Attributable delivered counsel hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_counsel
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: coordinate
+    label: "Coordinate the primary offer and initial distribution"
+    inputs:
+      product:
+        - row_id: coordination_electricity
+          role: "Offer coordination alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for electricity used by covered underwriters in actual offer and distribution coordination. Reconcile common meters against preparation and closing. Keep third-party hosted power within its provider boundary."
+          amount:
+            expression: "Attributable metered or bill-reconciled coordination electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_coord_power
+              source_ids: []
+            ranges: []
+        - row_id: roadshow_hosting
+          role: "Offer webcast hosting"
+          name: "Roadshow webcast hosting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "When a purchased hosted roadshow serves the scoped engagement, account for hours of provider resources attributable to the issuer base work. Reconcile joint issuer and syndicate records and check whether the meeting, content delivery and network load are covered within the hosting inventory. Attendee time alone cannot establish hosting load."
+          amount:
+            expression: "Attributable provider-hosted webcast resource hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_webcast
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Accept issuer base shares and reconcile closing and handoff"
+    inputs:
+      product:
+        - row_id: close_electricity
+          role: "Closing alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual underwriting work power for acceptance, settlement coordination and verification. Confirm that overlapping facility, device or supplier totals have been removed from separately counted loads."
+          amount:
+            expression: "Attributable metered or bill-reconciled closing electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_close_power
+              source_ids: []
+            ranges: []
+        - row_id: issuance_settlement
+          role: "Primary issuance settlement service"
+          name: "Primary securities issuance settlement processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When an attributable processing service supports the defined closing, record its observed primary issuance settlement events and match the applicable delivery and payment route. Bound the service at the initial handoff and reconcile bundled provider activities before counting any additional separately delivered input."
+          amount:
+            expression: "Attributable primary issuance processing events per reference flow."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_settlement
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_underwriting
+          role: "Completed firm-commitment underwriting of an issuer base ordinary-share offering"
+          name: "Completed firm-commitment underwriting of an issuer base ordinary-share offering"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Accept one output at the verified closing and agreed initial handoff for the issuer base shares. Require documented purchase, reconciled delivery and cleared payment for that portion. A signed contract, first trading day or later share movement cannot prove this completed output."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - reddit-final-prospectus-2024
+                - reddit-ipo-closing-2024
+                - reddit-annual-report-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_and_shared
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign directly attributable activities to each delivery scope first. Subdivide jointly delivered work and allocate shared loads using a demonstrated physical or operational driver such as occupied resource hours or metered server usage. The driver must represent the measured resource across the same window and denominator coverage. Keep the excluded portions in the reconciliation when they consume the shared resource."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: member_and_provider_overlap
+    applies_to: "foreground_burden_allocation"
+    rule: "Reconcile one activity ledger across lead, participating principal and third-party work. For shared legal review or a roadshow, match coverage and actual task or resource use before assigning a base share. A lead-only record set describes partial coverage unless the remaining member activities are documented."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: financial_context
+    applies_to: "foreground_burden_allocation"
+    rule: "Securities, cash and contractual fee transfers serve as transaction evidence. Use base and other share counts for closing reconciliation and identify potential common work, without allocating physical impacts by commission, cash, share count, offer price or deal value. Withhold a complete base estimate when material workload shares lack evidence."
+    source_ids:
+      - reddit-final-prospectus-2024
+      - reddit-annual-report-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_prepare_power
+      process_id: "prepare"
+      flow_role: "preparation_electricity"
+      record_type: "Meter or utility record and work log"
+      raw_fields: "Site, meter, period, kWh, base and total resource driver"
+      collection_method: "Reconcile direct or allocated electricity with recorded preparation activity"
+      unit: "kWh"
+      frequency: "Each measured period"
+      temporal_coverage: "Attributable preparation window"
+      site_scope: "Covered underwriter work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, measured scope and usage ledger"
+    - protocol_id: cp_counsel
+      process_id: "prepare"
+      flow_role: "underwriting_counsel"
+      record_type: "Legal work order and time records"
+      raw_fields: "Provider, task and locations, delivered hours, deal and tranche coverage"
+      collection_method: "Sum attributable delivered task hours after reconciling shared engagements and duplicates"
+      unit: "h"
+      frequency: "Each delivered task"
+      temporal_coverage: "Preparation through agreed handoff"
+      site_scope: "Purchased counsel coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted time records and supplier inventory scope"
+    - protocol_id: cp_coord_power
+      process_id: "coordinate"
+      flow_role: "coordination_electricity"
+      record_type: "Meter or utility record and work log"
+      raw_fields: "Site, meter, period, kWh, activity and allocation driver, shared phase use"
+      collection_method: "Reconcile coordination electricity with direct activity or shared drivers and stage totals"
+      unit: "kWh"
+      frequency: "Each measured period"
+      temporal_coverage: "Offer and primary distribution coordination"
+      site_scope: "Covered coordination sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Bill or metered records, supply identity and stage ledger"
+    - protocol_id: cp_webcast
+      process_id: "coordinate"
+      flow_role: "roadshow_hosting"
+      record_type: "Host activity record and contract scope"
+      raw_fields: "Provider region, process coverage, resource hours, shared scope and attribution basis"
+      collection_method: "Check actual hosted resource hours and reconcile duplicate service coverage"
+      unit: "h"
+      frequency: "Each delivered session or measured period"
+      temporal_coverage: "Attributable offering window"
+      site_scope: "Actual hosting region and supported tasks"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier activity record and model boundary"
+    - protocol_id: cp_close_power
+      process_id: "close"
+      flow_role: "close_electricity"
+      record_type: "Meter or utility record and work log"
+      raw_fields: "Site, meter, period, kWh, closure activity and other included allocations"
+      collection_method: "Match site records to closing and exclude other stages' portions from the same meter"
+      unit: "kWh"
+      frequency: "Each measured period"
+      temporal_coverage: "Closing through confirmed handoff"
+      site_scope: "Actual covered closing sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill plus reconciled use and supply records"
+    - protocol_id: cp_settlement
+      process_id: "close"
+      flow_role: "issuance_settlement"
+      record_type: "Provider processing records"
+      raw_fields: "Provider, issuance route, completed event key and time, delivery and payment scope, package coverage"
+      collection_method: "Reconcile issued-base handoff to provider events and remove duplicate coverage across providers and parties"
+      unit: "Item(s)"
+      frequency: "Each settled event"
+      temporal_coverage: "Original issuance closing and handoff"
+      site_scope: "Primary route and identified processing provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted event trace and supplier inventory compatibility"
+    - protocol_id: cp_acceptance
+      process_id: "close"
+      flow_role: "accepted_underwriting"
+      record_type: "Underwriting agreement and reconciled close record"
+      raw_fields: "Issue and issuer keys, new class, base portion, principals and roles, share delivery and cleared payment evidence, initial handoff confirmation"
+      collection_method: "Match executed commitment to actual issue and payment records and confirm handoff. Reconcile issuer and underwriter records for the base portion independently of other portions."
+      unit: "Item(s)"
+      frequency: "Once per accepted issuer base engagement"
+      temporal_coverage: "Preparation start through completed initial handoff"
+      site_scope: "Issuer and participating member record scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted agreement, acceptance, settlement confirmation, share delivery ledger and handoff report"
+  calculation_rules:
+    - id: accepted_count
+      applies_to: "accepted_underwriting"
+      rule: "Count one closed engagement per cp_acceptance. Syndicate contributions and multiple accepted entries for the same issuer base scope add no reference outputs."
+      inputs:
+        - cp_acceptance
+      output: "Accepted service unit in Item(s)"
+      source_ids: []
+    - id: base_attributable_use
+      applies_to: "preparation_electricity, underwriting_counsel, coordination_electricity, roadshow_hosting, close_electricity, issuance_settlement"
+      rule: "Sum disjoint direct and attributable shared amounts. For a common resource multiply measured use by base-portion driver use divided by total corresponding driver use for the same period. Divide by the verified engagement count and report the original exchange numerator unit."
+      inputs:
+        - cp_prepare_power
+        - cp_counsel
+        - cp_coord_power
+        - cp_webcast
+        - cp_close_power
+        - cp_settlement
+        - cp_acceptance
+      output: "Exchange amount in its documented unit per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: quality_tranche
+      applies_to: "accepted_underwriting"
+      requirement: "Cross-check the issue, new share class, base issuance, eligible parties, completed purchase, payment and initial handoff. Distinguish issuer option and existing holders with actual records."
+      evidence: "Underwriting terms and matched transaction and delivery records with scope labels"
+    - id: quality_coverage
+      applies_to: "all inventory rows"
+      requirement: "Reconcile member and supplier data boundaries. Identify actual activity, proxy assumptions, absent resources and unmeasured material inputs separately. Protect private buyer, account and contractual detail."
+      evidence: "Redacted scope and allocation ledger, power and supplier coverage records, identified completeness limitations"
+    - id: quality_sources
+      applies_to: "all inventory rows"
+      requirement: "Verify upstream geographic, technological and temporal representativeness and inventory unit matches. Withhold any complete footprint claim where an important process or upstream link lacks support."
+      evidence: "Dataset and unit checks, supplier coverage and documented uncertainty"
+validation_rules:
+  - rule_id: validate_acceptance
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the issuer's base new ordinary shares were purchased under a firm commitment, delivered against cleared payment and reconciled to the agreed handoff. Verify the separate closing date and reject reliance on first trading or registration alone."
+    source_ids:
+      - reddit-final-prospectus-2024
+      - reddit-ipo-closing-2024
+      - reddit-annual-report-2024
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match the declared issuer base portion and members' work. Exclude selling-holder and optional issuance resources outside the base share, and avoid repeated project time or provider coverage across the different parties and stages."
+    source_ids:
+      - reddit-final-prospectus-2024
+      - reddit-ipo-closing-2024
+  - rule_id: validate_units
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify one engagement in Item(s) as the unique reference flow. Match actual physical and service numerator units to their inventories and reconcile common-resource allocation against a demonstrable total. Reject financial measures as quantity proxies."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: validate_coverage
+    applies_to: "foreground_dataset_conformance"
+    rule: "Mark missing member activity, upstream records and unavailable allocation evidence explicitly. A prospectus or annual aggregate alone supplies transaction context rather than a foreground quantity. Retain redacted audit evidence with controlled access to private details."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Foreground unit process or linked model of one verified firm-commitment issuer base underwriting engagement"
+  downstream_use: "Inventory or environmental assessment of delivered underwriting operations through primary closing and handoff"
+  allowed_use: "Comparable issuer base ordinary-share engagements with declared syndicate and provider coverage, equivalent closure, and compatible activity and supply geography"
+  excluded_use: "Securities quantities, investment advice, financed emissions, selling-holder or optional issuer portions, ongoing trading and custody, and issuer operational footprint"
+  required_metadata: "Reference qualifiers, closed issuer base scope and roles, attributable activity and geographic coverage, supplier-stage boundaries, allocation and closing evidence"
+  required_quality_disclosure: "Known member, supplier and geographic coverage, scope exclusions, estimates, missing records, and limitations on completeness and use"
+  update_trigger: "Changes in underwriting engagement, tranche, close or initial handoff, roster, provider overlap, consumption drivers or previously unavailable material evidence"
+data_sources:
+  - id: "unsd-cpc-underwriting-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=389), p. 389, subclass 71519"
+    used_for: "Securities underwriting and distinctions within the broader subclass"
+  - id: "reddit-final-prospectus-2024"
+    type: "literature"
+    reference: "[Reddit final Form 424B4 prospectus dated 20 March 2024](https://www.sec.gov/Archives/edgar/data/1713445/000162828024012380/reddit-final424b4.htm), cover and Underwriters pp. 223–224"
+    used_for: "Issuer base and selling-holder scopes, representatives and several principal commitments, option and delivery against payment"
+  - id: "reddit-ipo-closing-2024"
+    type: "literature"
+    reference: "[Reddit Form 8-K of 25 March 2024, Item 8.01](https://www.sec.gov/Archives/edgar/data/1713445/000162828024012880/reddit-8xk.htm) and [Form 8-K/A explanatory note and restated Item 8.01](https://www.sec.gov/Archives/edgar/data/1713445/000162828024012983/reddit-8xka.htm)"
+    used_for: "Historical completion, scope of actual new and existing shares and option exercise, correction of gross-proceeds reporting"
+  - id: "reddit-annual-report-2024"
+    type: "literature"
+    reference: "[Reddit FY2024 Annual Report, PDF p. 77, Note 1, Initial Public Offering](https://www.sec.gov/Archives/edgar/data/1713445/000171344525000096/redditannualreport2024.pdf#page=77) and [SEC financial statement note](https://www.sec.gov/Archives/edgar/data/1713445/000171344525000018/R10.htm)"
+    used_for: "Historical trading and closing dates, issuer issuance and actual receipt net of aggregate discounts and commissions"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf#page=65), Ch. 9, tables 9.1–9.2"
+    used_for: "Subdivision and physical drivers for shared resource attribution"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:59a58bf2ce7e65c14bbe4cfd018488606107dfcea271b90a7f49666086c1aecf"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6774"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6774
+          line: 59
+          column: 1
+        end:
+          offset: 9573
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Earliest documented underwriting work attributable to the identified issuer and issue and assignable to the issuer's base ordinary-share portion |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Issuer base portion of one firm-commitment registered public ordinary-share offering, through reconciled primary closing and initial handoff |\n| recursive_input_rule | Attribute documented subcontracted work and participating syndicate processes to the same engagement. Count each delivered activity once even where it appears in several member or provider records. |\n| upstream_dataset_requirement | Match the actual supply geography and technology for energy and equipment and the delivered basis, sites and coverage for purchased services. Disclose material unmatched inputs. |\n| disclosure | Issue and tranche boundary, actual sites and periods, participating and recorded syndicate members, supplier overlap, allocation records, handoff evidence, and coverage gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_primary` | Include actual attributable diligence, preparation and syndicate coordination; underwriter work supporting the primary offer and initial distribution; acceptance of the issuer base shares, payment and the associated agreed primary handoff. Include same-engagement rework. Record participation and distinguish actual closing from first trading, registration and agreement dates. | unsd-cpc-underwriting-2025, reddit-final-prospectus-2024, reddit-ipo-closing-2024, reddit-annual-report-2024 |\n| `boundary_tranches` | Isolate the issuer's base share issuance from the selling-shareholder and issuer option portions using the agreement and closure records. Record any simultaneous option separately. Assign only verified shared resources to the base scope and disclose resources that cannot be isolated. | reddit-final-prospectus-2024, reddit-ipo-closing-2024, reddit-annual-report-2024 |\n| `boundary_supply` | Include documents, counsel, roadshow support and settlement coordination actually delivered or obtained for the underwriters' base engagement. Identify providers, delegated work, and overlaps with issuer and peer work. Independently commissioned work by the issuer, exchange and agency operations are outside the boundary. |  |\n| `boundary_cutoff` | The endpoint is reconciled issuance, purchase, payment and initial handoff for the base portion. Exclude independent broker executions, stabilization and market making, later transfers and long-term custody. Issuer business operations and use of issue proceeds belong to separate product systems. | unsd-cpc-underwriting-2025, reddit-ipo-closing-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 236
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 73
+          text: "# Firm-commitment underwriting of a primary ordinary-share base offering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6774
+              line: 59
+              column: 1
+            end:
+              offset: 6795
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16628"
+      family: "allocation"
+      span:
+        start:
+          offset: 16628
+          line: 212
+          column: 1
+        end:
+          offset: 18008
+          line: 220
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `direct_and_shared` | Assign directly attributable activities to each delivery scope first. Subdivide jointly delivered work and allocate shared loads using a demonstrated physical or operational driver such as occupied resource hours or metered server usage. The driver must represent the measured resource across the same window and denominator coverage. Keep the excluded portions in the reconciliation when they consume the shared resource. | ghg-product-standard-2011 |\n| `member_and_provider_overlap` | Reconcile one activity ledger across lead, participating principal and third-party work. For shared legal review or a roadshow, match coverage and actual task or resource use before assigning a base share. A lead-only record set describes partial coverage unless the remaining member activities are documented. | ghg-product-standard-2011 |\n| `financial_context` | Securities, cash and contractual fee transfers serve as transaction evidence. Use base and other share counts for closing reconciliation and identify potential common work, without allocating physical impacts by commission, cash, share count, offer price or deal value. Withhold a complete base estimate when material workload shares lack evidence. | reddit-final-prospectus-2024, reddit-annual-report-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 236
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 73
+          text: "# Firm-commitment underwriting of a primary ordinary-share base offering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16628
+              line: 212
+              column: 1
+            end:
+              offset: 16668
+              line: 212
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23851"
+      family: "validation"
+      span:
+        start:
+          offset: 23851
+          line: 249
+          column: 1
+        end:
+          offset: 25203
+          line: 258
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_acceptance` | Verify the issuer's base new ordinary shares were purchased under a firm commitment, delivered against cleared payment and reconciled to the agreed handoff. Verify the separate closing date and reject reliance on first trading or registration alone. | reddit-final-prospectus-2024, reddit-ipo-closing-2024, reddit-annual-report-2024 |\n| `validate_scope` | Match the declared issuer base portion and members' work. Exclude selling-holder and optional issuance resources outside the base share, and avoid repeated project time or provider coverage across the different parties and stages. | reddit-final-prospectus-2024, reddit-ipo-closing-2024 |\n| `validate_units` | Verify one engagement in Item(s) as the unique reference flow. Match actual physical and service numerator units to their inventories and reconcile common-resource allocation against a demonstrable total. Reject financial measures as quantity proxies. | ghg-product-standard-2011 |\n| `validate_coverage` | Mark missing member activity, upstream records and unavailable allocation evidence explicitly. A prospectus or annual aggregate alone supplies transaction context rather than a foreground quantity. Retain redacted audit evidence with controlled access to private details. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 236
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 73
+          text: "# Firm-commitment underwriting of a primary ordinary-share base offering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23851
+              line: 249
+              column: 1
+            end:
+              offset: 23873
+              line: 249
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_primary"
+      identity_kind: "explicit"
+      unit_id: "normative_6774"
+      source_span:
+        start:
+          offset: 7939
+          line: 74
+          column: 1
+        end:
+          offset: 8452
+          line: 74
+          column: 514
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_tranches"
+      identity_kind: "explicit"
+      unit_id: "normative_6774"
+      source_span:
+        start:
+          offset: 8453
+          line: 75
+          column: 1
+        end:
+          offset: 8846
+          line: 75
+          column: 394
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_6774"
+      source_span:
+        start:
+          offset: 8847
+          line: 76
+          column: 1
+        end:
+          offset: 9196
+          line: 76
+          column: 350
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6774"
+      source_span:
+        start:
+          offset: 9197
+          line: 77
+          column: 1
+        end:
+          offset: 9571
+          line: 77
+          column: 375
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_16628"
+      source_span:
+        start:
+          offset: 16722
+          line: 216
+          column: 1
+        end:
+          offset: 17198
+          line: 216
+          column: 477
+    - pointer: "/allocation_rules/1"
+      rule_id: "member_and_provider_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_16628"
+      source_span:
+        start:
+          offset: 17199
+          line: 217
+          column: 1
+        end:
+          offset: 17573
+          line: 217
+          column: 375
+    - pointer: "/allocation_rules/2"
+      rule_id: "financial_context"
+      identity_kind: "explicit"
+      unit_id: "normative_16628"
+      source_span:
+        start:
+          offset: 17574
+          line: 218
+          column: 1
+        end:
+          offset: 18006
+          line: 218
+          column: 433
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_23851"
+      source_span:
+        start:
+          offset: 23927
+          line: 253
+          column: 1
+        end:
+          offset: 24287
+          line: 253
+          column: 361
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23851"
+      source_span:
+        start:
+          offset: 24288
+          line: 254
+          column: 1
+        end:
+          offset: 24597
+          line: 254
+          column: 310
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_units"
+      identity_kind: "explicit"
+      unit_id: "normative_23851"
+      source_span:
+        start:
+          offset: 24598
+          line: 255
+          column: 1
+        end:
+          offset: 24900
+          line: 255
+          column: 303
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_23851"
+      source_span:
+        start:
+          offset: 24901
+          line: 256
+          column: 1
+        end:
+          offset: 25201
+          line: 256
+          column: 301
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6774"
+      source_span:
+        start:
+          offset: 6774
+          line: 59
+          column: 1
+        end:
+          offset: 6795
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6774"
+      source_span:
+        start:
+          offset: 6823
+          line: 63
+          column: 1
+        end:
+          offset: 7885
+          line: 70
+          column: 191
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16628"
+      source_span:
+        start:
+          offset: 16628
+          line: 212
+          column: 1
+        end:
+          offset: 16668
+          line: 212
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23851"
+      source_span:
+        start:
+          offset: 23851
+          line: 249
+          column: 1
+        end:
+          offset: 23873
+          line: 249
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:59a58bf2ce7e65c14bbe4cfd018488606107dfcea271b90a7f49666086c1aecf"
+  generated_content_sha256: "sha256:744a3530427acb7cb962191d3f78f26cfbeff7b130a8b370aac26d7350ee162a"

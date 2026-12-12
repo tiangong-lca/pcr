@@ -1,10 +1,910 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82110"
-  title: "Legal advisory and representation services concerning criminal law"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.legal-advisory-and-representation-services-concerning-criminal-law"
+  classification_refs: "CPC 3.0 82110, Legal advisory and representation services concerning criminal law (narrower scope)"
+  covered_products: "Completed post-appointment trial-level criminal defense of one defendant in one U.S. federal district court case by one external CJA-appointed lawyer and associated provider staff, through the first trial-level judgment"
+  excluded_products: "Salaried public defender or predecessor-counsel services, uncompleted appointments, plea-only and stand-alone advisory services, capital proceedings, appeals, collateral proceedings, remanded or repeat trials, civil advice and certification, separately contracted defense specialist deliverables, and court, prosecution, policing, probation and detention operations"
+  representative_product: "A completed external CJA trial defense through the entry of judgment"
+  production_route: "Appointment intake and case handover → case record review and conferences → preparation and court appearances → trial, post-trial work within scope and sentencing as applicable → entry of first trial-level judgment"
+  market_state: "Delivered representation of one defendant through verified judgment, with the provider's record closed for this modelling interval"
+functional_unit:
+  what: "Provide the appointed defense for one defendant from the external CJA appointment through a completed trial and entry of the first judgment disposing of the charges against that defendant at trial level"
+  how_much: "One completed trial-level representation"
+  how_well: "Match the effective appointment, trial-level service scope, performed work and court entry of the corresponding judgment to one defendant and one appointed provider. Reconcile in-scope work and exceptions at the cutoff using provider records."
+  how_long_or_cycle: "From effective appointment to entry of the first trial-level judgment after completed trial. Include actual attributable work and rework within the interval."
+  reference_flow_link: "completed_defense"
+system_boundary:
+  rules:
+    - rule_id: b_provider_work
+      applies_to: "Appointed provider and staff"
+      rule: "Include actually performed intake and handover, client conferences and interviews, obtaining, reading and interpreting case records, research and drafting or rendering case documents, counsel's own witness contacts and other case work, appearances and trial, sentencing where applicable, within-window filing or transmission and attributable travel. Include rework once per activity and preserve actual activity where billing adjustments apply."
+      source_ids:
+        - unsd-cpc3-criminal
+        - davis-voucher
+        - davis-judgment
+        - cja-compensation
+    - rule_id: b_scope_cutoff
+      applies_to: "Appointment and judgment entry"
+      rule: "Start at effective appointment and end at entry of the first judgment following a completed trial. A substitution-in is eligible when the new provider performs through the cutoff. Track pre-appointment work, post-entry filing and file retention, appeal, remand and related proceedings as separate scopes even when the same appointment or billing trail continues."
+      source_ids:
+        - davis-voucher
+        - davis-judgment
+        - davis-appeal
+        - cja-appointment
+    - rule_id: b_procurer
+      applies_to: "Other entities and purchased services"
+      rule: "Exclude a predecessor or salaried public defender's service, court and clerk activity, court equipment and premises, prosecution, policing, detention and supervision. Distinguish counsel's attendance, travel, digital transmission and equipment from the receiving institution's operation. Record who ordered, authorized, delivered and paid for each external expert, investigator, interpreter or transcript. A distinct specialist deliverable remains separate; qualifying ancillary inputs purchased for and used by the appointed provider may enter only with actual measured scope and responsibility, linked once."
+      source_ids:
+        - cja-statute
+        - cja-appointment
+        - cja-compensation
+        - davis-voucher
+    - rule_id: b_physical_screen
+      applies_to: "Environmental exchanges"
+      rule: "Screen actual office, remote-work and case-directed travel, printing, delivery, digital transfer and hosting, equipment use, cooling or heating, and material waste. Add separate atomic exchanges for applicable modes, fuels, refrigerants, purchased services, waste and emissions. Record the unmeasured supplier layer or physical quantity as a gap and distinguish documented absence."
+      source_ids:
+        - davis-voucher
+        - cja-compensation
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Effective external CJA appointment for trial-level representation of one defendant in a qualifying federal district court case"
+  starting_condition_role: "Existing case records and evidence are information received. Include the new provider's actual intake, retrieval, review and delivery work."
+  product_classification_scope: "External criminal defense under the defined trial and appointment route, within the broader CPC 3.0 82110 subclass"
+  recursive_input_rule: "For in-scope support supplied to the appointed provider, reconcile service responsibility and measured coverage. Link the purchased support or its component exchanges once. Treat an outside representation mandate or independent specialist deliverable as a separate service."
+  upstream_dataset_requirement: "Match the actual supplier process, geography, technology, reference basis, time and resource coverage. Identify material missing upstream coverage."
+  disclosure: "Describe provider and recipient roles, time boundary, sites, resource layers, payment and procurement boundaries, and exclusion basis with privacy-preserving records."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed external CJA trial-level criminal defense"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "U.S. federal district and trial route"
+    - "pseudonymous defendant-case key"
+    - "external CJA provider and staff roles"
+    - "effective appointment and prior counsel cutoff"
+    - "trial and judgment entry dates"
+    - "provider reconciliation at cutoff"
+    - "work sites and travel geography"
+    - "party procuring each outside service"
+    - "excluded stages and material inventory gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_trial_defense
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count each eligible defendant-case-appointment key once using cp_case. Express the provider's resource exchanges per reference flow."
+  - id: convert_electricity
+    applies_to: "office_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Retain meter kWh and supply site and interval. Convert the case-attributed electricity using 1 kWh = 3.6 MJ."
+process_map:
+  - id: trial_defense
+    name: "Deliver appointed trial-level defense"
+    inclusion: "required"
+    inclusion_condition: "Effective external appointment, completed trial, linked judgment entry and provider-side reconciliation for the cutoff"
+    role: "Integrated provider activities and completed defense output"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: trial_defense
+    label: "Deliver appointed trial-level defense"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Workplace electricity"
+          name: "Low-voltage alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable electricity at the provider's work sites and for in-scope remote work. Reconcile devices already covered by the meter."
+          amount:
+            expression: "Use directly measured electricity or the justified share of a measured electricity pool. Convert kWh to MJ."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: laptop
+          role: "Manufacture of laptop used for casework"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If used, account for attributable manufacture separately from operating electricity. Add individual exchanges for other materially used equipment."
+          amount:
+            expression: "Multiply measured configured laptop mass by attributable use divided by lifetime use under the same driver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_device
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_storage
+          role: "Purchased electronic case-file storage"
+          name: "Hosted electronic record storage service"
+          flow_type: "product"
+          property_unit: "Data storage over time / GB h"
+          description: "Include the measured provider purchase if used. Identify backups covered by the supplier and add distinct material compute or data transfer only if outside that inventory."
+          amount:
+            expression: "Sum each case-attributed storage volume multiplied by its hours inside the service interval."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: print_paper
+          role: "Paper used by provider"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include case printing, drafts and reprints when paper is consumed. Screen printing consumables and purchased delivery separately."
+          amount:
+            expression: "Use measured attributable mass or multiply issued sheet count, sheet area and evidenced grammage and convert to kg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: hired_car_travel
+          role: "Purchased passenger-car travel"
+          name: "Hired passenger-car transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Use this row only for purchased passenger-car legs evidenced as case-directed. Add distinct goods transport or passenger modes when used. Reconcile the carrier's operating emissions with its inventory coverage."
+          amount:
+            expression: "Sum actual attributable leg distances multiplied by the corresponding number of case passengers, applying an evidenced shared-trip split when needed."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hired_car
+              source_ids:
+                - davis-voucher
+                - cja-compensation
+                - ghg-product-standard
+            ranges: []
+        - row_id: motor_gasoline
+          role: "Gasoline for a provider-operated car"
+          name: "Motor gasoline"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Include fuel only for a gasoline car operated by the provider for case work, including a staff-operated reimbursed trip if actual operation and fuel attribution are evidenced. Link upstream fuel supply separately from tailpipe emissions."
+          amount:
+            expression: "Use measured case fuel or prorate actual vehicle fuel for a matched interval using evidenced operating conditions and trips. A reimbursement amount supplies no fuel volume."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gasoline
+              source_ids:
+                - cja-compensation
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_defense
+          role: "Completed trial-stage defense"
+          name: "Completed external CJA trial-level criminal defense"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record one supported service through entry of judgment. The count is independent of hearing count, sentence, case merits and outcome, working hours, voucher records and payment."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_case
+              source_ids:
+                - davis-voucher
+                - davis-judgment
+                - cja-appointment
+            ranges: []
+      waste:
+        - row_id: waste_office_paper
+          role: "Office paper waste"
+          name: "Waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include waste generated by the provider during the service interval. Link documented treatment of that stream, including secure destruction when procured, and avoid duplicate handling or treatment coverage."
+          amount:
+            expression: "Use separately measured case waste or its justified share of the measured paper waste batch."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        - row_id: fossil_co2_tailpipe
+          role: "Provider-operated car exhaust"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Model the direct fossil CO2 associated with case-attributed fuel combustion by the provider when evidenced. Keep any material methane and nitrous oxide emissions separate. Leave carrier exhaust inside the transport inventory when covered."
+          amount:
+            expression: "Use actual measurements or multiply case-attributed fuel consumption by an evidenced fossil CO2 factor for the fuel, geographic context and combustion source, with matched units."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_combustion
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+allocation_rules:
+  - rule_id: a_case_split
+    applies_to: "Shared work and travel"
+    rule: "Assign direct work and directly measured resources to the matched case. Split activities and route legs that serve multiple matters or a personal purpose using recorded task time or journey data with a causal link to the resource. Use recorded activity and travel even when a court applies a reimbursement limit or proration."
+    source_ids:
+      - davis-voucher
+      - cja-compensation
+      - ghg-product-standard
+  - rule_id: a_pool
+    applies_to: "Shared resource pool"
+    rule: "Apply a documented physical driver matched to the resource, site and period after subtracting direct assignments. Use metered load, workload-linked device hours, comparable occupied workstation hours, or measured storage volumes over time as applicable. Document all other pool users, reconcile residuals and test driver sensitivity for material shares."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: a_single_output
+    applies_to: "Service delivery and overlap"
+    rule: "Count one service. Court submissions, attorney working time, voucher allowances, expense items and the judgment itself are evidence or financial events. Assign separately purchased work once to its documented procurer and do not attribute a court or client inventory to provider operations. Count activity for corrections and resubmissions within scope under the original case key."
+    source_ids:
+      - cja-statute
+      - cja-compensation
+      - davis-judgment
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "trial_defense"
+      flow_role: "Completed defense"
+      record_type: "Appointment, performance and judgment trail"
+      raw_fields: "Pseudonymous defendant-case-appointment key, provider role, effective date, trial occurrence, judgment identifier and entry date, any split mandate or transfer, trial-window reconciliation"
+      collection_method: "Match the appointment and defense activity to the entered trial judgment. Verify attorney and interval using controlled records."
+      unit: "Item(s)"
+      frequency: "Per appointment or case event"
+      temporal_coverage: "From appointment to judgment entry"
+      site_scope: "Provider and court interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Appointment record, provider completion reconciliation, entered judgment and event evidence"
+    - protocol_id: cp_work
+      process_id: "trial_defense"
+      flow_role: "Activity and purchasing attribution"
+      record_type: "Work log, scope and purchasing reconciliations"
+      raw_fields: "Case key, actor role, site, date, stage, activity category, actual time, billed or recommended time where available, own work or supplier, procurer and supplier scope"
+      collection_method: "Match actual activity and distinct external service responsibilities by dated event. Record unbilled work, exclude other phases, and keep administrative payment status separate."
+      unit: "h"
+      frequency: "Per event"
+      temporal_coverage: "From appointment to judgment entry"
+      site_scope: "All in-scope work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Permissioned redacted records, activity ledger and scope match"
+    - protocol_id: cp_power
+      process_id: "trial_defense"
+      flow_role: "Worksite electricity"
+      record_type: "Meter and occupancy or device logs"
+      raw_fields: "Site, voltage, geography, kWh, interval, equipment coverage, case and pool driver"
+      collection_method: "Match directly measured power or interval-matched submeter and shared use records."
+      unit: "kWh"
+      frequency: "Per meter interval"
+      temporal_coverage: "From appointment to judgment entry"
+      site_scope: "Provider and in-scope remote work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter reading or utility statement and driver reconciliation"
+    - protocol_id: cp_device
+      process_id: "trial_defense"
+      flow_role: "Laptop manufacture"
+      record_type: "Asset and use records"
+      raw_fields: "Configuration, device mass, case use, total useful lifetime use and life basis"
+      collection_method: "Match the actual device to stock or manufacturer records and case use logs."
+      unit: "kg"
+      frequency: "Per device used"
+      temporal_coverage: "Case interval and evidenced device life"
+      site_scope: "Actual device use sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset and work log, manufacturer or measured configuration data and life uncertainty"
+    - protocol_id: cp_storage
+      process_id: "trial_defense"
+      flow_role: "Hosted case-file storage"
+      record_type: "Supplier usage and coverage"
+      raw_fields: "Service, region, case storage volume, interval hours, allocation, backup and network coverage"
+      collection_method: "Match metered usage and actual supplier boundary. Use case-specific usage or reconcile the shared storage pool."
+      unit: "GB h"
+      frequency: "Each measured or billed interval"
+      temporal_coverage: "From appointment to judgment entry"
+      site_scope: "Actual hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage and metadata on included layers"
+    - protocol_id: cp_paper
+      process_id: "trial_defense"
+      flow_role: "Printing paper"
+      record_type: "Supply and print records"
+      raw_fields: "Grade, issued sheets, sheet area, grammage, reprints, waste and weight"
+      collection_method: "Weigh separately or reconcile actual sheets with stock and size or grammage evidence."
+      unit: "kg"
+      frequency: "Each run or material issue"
+      temporal_coverage: "From appointment to judgment entry"
+      site_scope: "Printing locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Print records and weight or stock specifications"
+    - protocol_id: cp_hired_car
+      process_id: "trial_defense"
+      flow_role: "Purchased passenger-car travel"
+      record_type: "Itinerary and carrier evidence"
+      raw_fields: "Case key and purpose code, mode, operator, leg kilometres, passengers, shared leg split"
+      collection_method: "Match actual event legs to itinerary, carrier records or a verified distance source and distinguish other modes."
+      unit: "passenger-km"
+      frequency: "Each completed leg"
+      temporal_coverage: "From appointment to judgment entry"
+      site_scope: "Actual routes and operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Evidence of performed trip, leg distance and case attendance"
+    - protocol_id: cp_gasoline
+      process_id: "trial_defense"
+      flow_role: "Gasoline for provider-operated car"
+      record_type: "Vehicle, trip and fuel log"
+      raw_fields: "Vehicle class, fuel, fuel volume, work leg interval and route, operating conditions, attributable split"
+      collection_method: "Match fuel records or attributable fuel readings to performed case legs. Reconcile shared trips to actual operating records."
+      unit: "L"
+      frequency: "Per leg or matched fuel period"
+      temporal_coverage: "From appointment to judgment entry"
+      site_scope: "Provider-operated routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified vehicle and fuel records, itinerary and shared-trip split"
+    - protocol_id: cp_waste
+      process_id: "trial_defense"
+      flow_role: "Office paper waste"
+      record_type: "Paper waste dispatch or batch record"
+      raw_fields: "Site, stream, mass, case share, timing, handling and receiving treatment"
+      collection_method: "Weigh attributable paper waste or derive the case share of a weighed batch and verify its treatment."
+      unit: "kg"
+      frequency: "Per batch"
+      temporal_coverage: "Provider generation in the service interval"
+      site_scope: "Provider site and receiving treatment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weight evidence and stream-specific handling and treatment records"
+    - protocol_id: cp_combustion
+      process_id: "trial_defense"
+      flow_role: "Fossil carbon dioxide to air"
+      record_type: "Emissions measurements or factor and fuel record"
+      raw_fields: "Fuel litres, fossil combustion factor and units, territory, applicability, operating coverage and factor source"
+      collection_method: "Use measured combustion emissions where available. Otherwise match the validated factor to actual in-boundary fuel, with consistent units."
+      unit: "kg"
+      frequency: "Per in-scope combustion record"
+      temporal_coverage: "From appointment to judgment entry"
+      site_scope: "Provider-operated routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Measured emissions or applicable documented factor and reconciled fuel record"
+  calculation_rules:
+    - id: count_unique_defense
+      applies_to: "completed_defense"
+      rule: "Match and deduplicate the defendant, case and eligible external provider's appointment. Count one when completion criteria are verified. Resolve duplicate vouchers, amendments and dockets to the same modeled output."
+      inputs:
+        - cp_case
+        - cp_work
+      output: "completed reference output count"
+      source_ids:
+        - davis-voucher
+        - davis-judgment
+        - cja-appointment
+    - id: allocate_measured_pool
+      applies_to: "office_electricity, laptop, hosted_storage, waste_office_paper"
+      rule: "Remove directly assigned quantities and their corresponding driver contributions from the measured pool. Multiply the remaining quantity by the ratio of case driver to the remaining total for the same resource and interval. Reconcile direct and shared allocations, unallocated residual and the measured total. Convert attributed electricity in kWh to MJ using factor 3.6."
+      inputs:
+        - cp_power
+        - cp_device
+        - cp_storage
+        - cp_waste
+        - cp_work
+      output: "attributable environmental exchange"
+      source_ids:
+        - ghg-product-standard
+    - id: sum_one_service
+      applies_to: "all inventory rows"
+      rule: "Sum each separately identified exchange attributable to the single eligible case service during its interval. Preserve each exchange's physical unit and one verified output as the denominator. Retain specific resource calculations and document unresolved coverage."
+      inputs:
+        - cp_case
+        - cp_work
+        - "attributable exchanges"
+      output: "amount per reference flow"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_completion
+      applies_to: "Appointment and trial closeout"
+      requirement: "Verify matching direction, role, time, trial and judgment record plus provider reconciliation of the service cutoff. Mark empty, substituted-out or ongoing representation ineligible. Public records may support historical operational evidence with incomplete provider inventory."
+      evidence: "Appointment and docket, case-stage ledger and redacted provider records"
+    - id: dq_money
+      applies_to: "Work and voucher status"
+      requirement: "Distinguish performed activity, claimed, recommended, approved and disbursed amounts. Reconcile personnel, procurement responsibility and all known activity adjustments and avoid treating fee categories as physical resource data."
+      evidence: "Time and expense records, any authentic reimbursement approval or payment evidence, trip and supplier records"
+    - id: dq_coverage
+      applies_to: "Physical exchanges"
+      requirement: "Identify the actual work site, transport operator and mode, utilities, equipment, digital providers, paper, delivery, waste and direct emissions. Separate documented zero, outside scope and unknown. For shared pools retain numerator, denominator, period, measured total and residual."
+      evidence: "Time-matched meters and logs, supply and partner records, documented gaps"
+    - id: dq_privacy
+      applies_to: "Confidential case records"
+      requirement: "Keep privileged communications, case merits, tactical detail, identifying documents and precise sensitive locations out of exchange records and public datasets. Retain pseudonymous keys, broad event codes, quantities, allocation evidence and minimal verification metadata under applicable access controls."
+      evidence: "Authorized access, controlled traceability and reviewed de-identified extracts"
+validation_rules:
+  - rule_id: v_provider
+    applies_to: "Service applicability"
+    rule: "Require one external CJA provider's effective appointment for one defendant in a non-capital U.S. federal district case, completion of the trial and matched judgment entry. Confirm provider and scope continuity from appointment to cutoff and disclose predecessor work, separate mandates and out-of-boundary stages."
+    source_ids:
+      - unsd-cpc3-criminal
+      - cja-appointment
+      - davis-voucher
+      - davis-judgment
+      - davis-appeal
+  - rule_id: v_reference
+    applies_to: "Reference amount"
+    rule: "Require the same pseudonymous key in the appointment, provider reconciliation and trial judgment evidence. Count one trial-level service for the key and keep each filing, appearance, resubmission and payment from generating an extra count."
+    source_ids:
+      - davis-voucher
+      - davis-judgment
+      - cja-compensation
+  - rule_id: v_inventory
+    applies_to: "Environmental evidence"
+    rule: "Require traceable physical or service activity data for each material applicable exchange and verify attribution, supply-chain overlap and units. Reject quantities inferred solely from work time, elapsed dates, fee schedules, reimbursements or monetary amounts. Report amount and identity gaps distinctly."
+    source_ids:
+      - davis-voucher
+      - cja-compensation
+      - ghg-product-standard
+  - rule_id: v_confidentiality
+    applies_to: "Disclosure and source provenance"
+    rule: "Verify that an authorized reviewer can validate the case match and physical amounts without publishing client information, nonpublic invoices or litigation material. Verify limitations, unresolved resource coverage and the approved disclosure basis."
+    source_ids:
+      - cja-disclosure
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "Attributional unit process for one eligible completed external CJA trial-level defense"
+  downstream_use: "Inventory for decision makers assessing the provision of trial-level criminal defense services by an external appointed provider"
+  allowed_use: "Model provider-side environmental exchanges for a route-matched service with evidenced completion and resource applicability"
+  excluded_use: "Comparison of case merits, attorney quality or court outcomes, legal advice, fee or staffing prediction, courthouse or criminal justice footprint, and application to different representation routes"
+  required_metadata: "Reference qualifiers, provider and recipient interfaces, site, time and supplier coverage, treatment of shared activity, verified completion and evidence provenance"
+  required_quality_disclosure: "Physical measurement basis and coverage, transport allocation and direct emissions, provider procurement boundary, cutoffs, evidence access and unresolved inputs or units"
+  update_trigger: "Change to appointment or completion scope, resource or supplier boundaries, methodology, or data coverage materially affecting the service inventory"
+data_sources:
+  - id: "unsd-cpc3-criminal"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=410), PDF p. 410, subclass 82110"
+    used_for: "Criminal representation, advice and related evidence and witness work in the broader subclass"
+  - id: "cja-statute"
+    type: "standard"
+    reference: "[18 U.S.C. § 3006A](https://uscode.house.gov/us/usc/119-118/t18/s3006A/), subsections (a)–(e)"
+    used_for: "Appointment model, private counsel participation, compensation and separately authorized services"
+  - id: "cja-appointment"
+    type: "official_guidance"
+    reference: "[U.S. Courts, Guide to Judiciary Policy, Vol. 7A, Ch. 2 § 220](https://www.uscourts.gov/administration-policies/judiciary-policies/guidelines-administering-cja-and-related-statutes-5), §§ 220.10, 220.15, 220.20, 220.25 and 220.30"
+    used_for: "Status and documented appointment of counsel and continuing representation under current guidance"
+  - id: "cja-compensation"
+    type: "official_guidance"
+    reference: "[U.S. Courts, Guide to Judiciary Policy, Vol. 7A, Ch. 2 § 230](https://www.uscourts.gov/administration-policies/judiciary-policies/guidelines-administering-cja-and-related-statutes-6), §§ 230.30, 230.33, 230.50, 230.56, 230.60, 230.63, 230.66 and 230.76"
+    used_for: "Current voucher handling, prorating, substitution, travel, overhead and contemporaneous records"
+  - id: "cja-disclosure"
+    type: "official_guidance"
+    reference: "[U.S. Courts, Guide to Judiciary Policy, Vol. 7A, Ch. 5 § 530](https://www.uscourts.gov/administration-policies/judiciary-policies/guidelines-administering-cja-and-related-statutes-15)"
+    used_for: "Controlled disclosure of CJA payment records"
+  - id: "davis-voucher"
+    type: "dataset"
+    reference: "[S.D. Fla. 1:17-cr-20582, D.E. 77](https://www.govinfo.gov/content/pkg/USCOURTS-flsd-1_17-cr-20582/pdf/USCOURTS-flsd-1_17-cr-20582-0.pdf), February 8, 2018, pp. 1–2 on appointment and disposition, pp. 2–4 on voucher"
+    used_for: "Actual external appointment, delivered trial work, claimed activity and expense categories, and magistrate recommendation"
+  - id: "davis-judgment"
+    type: "dataset"
+    reference: "[S.D. Fla. 1:17-cr-20582, D.E. 61, Judgment in a Criminal Case](https://www.supremecourt.gov/DocketPDF/20/20-6486/161270/20201119154104144_davis%20rakeem%20cert%20petition%20final%20to%20file.pdf#page=53), p. 1 of the signed judgment reproduced in Supreme Court docket 20-6486, Appendix 28"
+    used_for: "Matching trial-level counsel and judgment, date sentence imposed and date judgment entered"
+  - id: "davis-appeal"
+    type: "dataset"
+    reference: "[Eleventh Circuit No. 18-10140, opinion on remand](https://media.ca11.uscourts.gov/opinions/unpub/files/201810140.rem.pdf), April 20, 2020, pp. 1–3"
+    used_for: "Separate appellate case, origin in the district case, and later remand proceedings"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–9"
+    used_for: "Activity boundary, upstream coverage, primary resource records and allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d719b00d53ca5c3866ce771fef1c3747b9bb8e572e67a4942048341862dac8da"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6195"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6195
+          line: 57
+          column: 1
+        end:
+          offset: 9765
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Effective external CJA appointment for trial-level representation of one defendant in a qualifying federal district court case |\n| starting_condition_role | Existing case records and evidence are information received. Include the new provider's actual intake, retrieval, review and delivery work. |\n| product_classification_scope | External criminal defense under the defined trial and appointment route, within the broader CPC 3.0 82110 subclass |\n| recursive_input_rule | For in-scope support supplied to the appointed provider, reconcile service responsibility and measured coverage. Link the purchased support or its component exchanges once. Treat an outside representation mandate or independent specialist deliverable as a separate service. |\n| upstream_dataset_requirement | Match the actual supplier process, geography, technology, reference basis, time and resource coverage. Identify material missing upstream coverage. |\n| disclosure | Describe provider and recipient roles, time boundary, sites, resource layers, payment and procurement boundaries, and exclusion basis with privacy-preserving records. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_provider_work | Appointed provider and staff | Include actually performed intake and handover, client conferences and interviews, obtaining, reading and interpreting case records, research and drafting or rendering case documents, counsel's own witness contacts and other case work, appearances and trial, sentencing where applicable, within-window filing or transmission and attributable travel. Include rework once per activity and preserve actual activity where billing adjustments apply. | unsd-cpc3-criminal; davis-voucher; davis-judgment; cja-compensation |\n| b_scope_cutoff | Appointment and judgment entry | Start at effective appointment and end at entry of the first judgment following a completed trial. A substitution-in is eligible when the new provider performs through the cutoff. Track pre-appointment work, post-entry filing and file retention, appeal, remand and related proceedings as separate scopes even when the same appointment or billing trail continues. | davis-voucher; davis-judgment; davis-appeal; cja-appointment |\n| b_procurer | Other entities and purchased services | Exclude a predecessor or salaried public defender's service, court and clerk activity, court equipment and premises, prosecution, policing, detention and supervision. Distinguish counsel's attendance, travel, digital transmission and equipment from the receiving institution's operation. Record who ordered, authorized, delivered and paid for each external expert, investigator, interpreter or transcript. A distinct specialist deliverable remains separate; qualifying ancillary inputs purchased for and used by the appointed provider may enter only with actual measured scope and responsibility, linked once. | cja-statute; cja-appointment; cja-compensation; davis-voucher |\n| b_physical_screen | Environmental exchanges | Screen actual office, remote-work and case-directed travel, printing, delivery, digital transfer and hosting, equipment use, cooling or heating, and material waste. Add separate atomic exchanges for applicable modes, fuels, refrigerants, purchased services, waste and emissions. Record the unmeasured supplier layer or physical quantity as a gap and distinguish documented absence. | davis-voucher; cja-compensation; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 94
+          text: "# Trial-level criminal defense by external appointed counsel in a U.S. federal district court"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6195
+              line: 57
+              column: 1
+            end:
+              offset: 6216
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18062"
+      family: "allocation"
+      span:
+        start:
+          offset: 18062
+          line: 236
+          column: 1
+        end:
+          offset: 19520
+          line: 244
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_case_split | Shared work and travel | Assign direct work and directly measured resources to the matched case. Split activities and route legs that serve multiple matters or a personal purpose using recorded task time or journey data with a causal link to the resource. Use recorded activity and travel even when a court applies a reimbursement limit or proration. | davis-voucher; cja-compensation; ghg-product-standard |\n| a_pool | Shared resource pool | Apply a documented physical driver matched to the resource, site and period after subtracting direct assignments. Use metered load, workload-linked device hours, comparable occupied workstation hours, or measured storage volumes over time as applicable. Document all other pool users, reconcile residuals and test driver sensitivity for material shares. | ghg-product-standard |\n| a_single_output | Service delivery and overlap | Count one service. Court submissions, attorney working time, voucher allowances, expense items and the judgment itself are evidence or financial events. Assign separately purchased work once to its documented procurer and do not attribute a court or client inventory to provider operations. Count activity for corrections and resubmissions within scope under the original case key. | cja-statute; cja-compensation; davis-judgment; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 94
+          text: "# Trial-level criminal defense by external appointed counsel in a U.S. federal district court"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18062
+              line: 236
+              column: 1
+            end:
+              offset: 18102
+              line: 236
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28155"
+      family: "validation"
+      span:
+        start:
+          offset: 28155
+          line: 278
+          column: 1
+        end:
+          offset: 29770
+          line: 287
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_provider | Service applicability | Require one external CJA provider's effective appointment for one defendant in a non-capital U.S. federal district case, completion of the trial and matched judgment entry. Confirm provider and scope continuity from appointment to cutoff and disclose predecessor work, separate mandates and out-of-boundary stages. | unsd-cpc3-criminal; cja-appointment; davis-voucher; davis-judgment; davis-appeal |\n| v_reference | Reference amount | Require the same pseudonymous key in the appointment, provider reconciliation and trial judgment evidence. Count one trial-level service for the key and keep each filing, appearance, resubmission and payment from generating an extra count. | davis-voucher; davis-judgment; cja-compensation |\n| v_inventory | Environmental evidence | Require traceable physical or service activity data for each material applicable exchange and verify attribution, supply-chain overlap and units. Reject quantities inferred solely from work time, elapsed dates, fee schedules, reimbursements or monetary amounts. Report amount and identity gaps distinctly. | davis-voucher; cja-compensation; ghg-product-standard |\n| v_confidentiality | Disclosure and source provenance | Verify that an authorized reviewer can validate the case match and physical amounts without publishing client information, nonpublic invoices or litigation material. Verify limitations, unresolved resource coverage and the approved disclosure basis. | cja-disclosure; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 94
+          text: "# Trial-level criminal defense by external appointed counsel in a U.S. federal district court"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28155
+              line: 278
+              column: 1
+            end:
+              offset: 28177
+              line: 278
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_provider_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6195"
+      source_span:
+        start:
+          offset: 7497
+          line: 72
+          column: 1
+        end:
+          offset: 8064
+          line: 72
+          column: 568
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_scope_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6195"
+      source_span:
+        start:
+          offset: 8065
+          line: 73
+          column: 1
+        end:
+          offset: 8544
+          line: 73
+          column: 480
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_procurer"
+      identity_kind: "explicit"
+      unit_id: "normative_6195"
+      source_span:
+        start:
+          offset: 8545
+          line: 74
+          column: 1
+        end:
+          offset: 9275
+          line: 74
+          column: 731
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_physical_screen"
+      identity_kind: "explicit"
+      unit_id: "normative_6195"
+      source_span:
+        start:
+          offset: 9276
+          line: 75
+          column: 1
+        end:
+          offset: 9763
+          line: 75
+          column: 488
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_case_split"
+      identity_kind: "explicit"
+      unit_id: "normative_18062"
+      source_span:
+        start:
+          offset: 18175
+          line: 240
+          column: 1
+        end:
+          offset: 18600
+          line: 240
+          column: 426
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_18062"
+      source_span:
+        start:
+          offset: 18601
+          line: 241
+          column: 1
+        end:
+          offset: 19013
+          line: 241
+          column: 413
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_single_output"
+      identity_kind: "explicit"
+      unit_id: "normative_18062"
+      source_span:
+        start:
+          offset: 19014
+          line: 242
+          column: 1
+        end:
+          offset: 19518
+          line: 242
+          column: 505
+    - pointer: "/validation_rules/0"
+      rule_id: "v_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_28155"
+      source_span:
+        start:
+          offset: 28250
+          line: 282
+          column: 1
+        end:
+          offset: 28688
+          line: 282
+          column: 439
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_28155"
+      source_span:
+        start:
+          offset: 28689
+          line: 283
+          column: 1
+        end:
+          offset: 29015
+          line: 283
+          column: 327
+    - pointer: "/validation_rules/2"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_28155"
+      source_span:
+        start:
+          offset: 29016
+          line: 284
+          column: 1
+        end:
+          offset: 29420
+          line: 284
+          column: 405
+    - pointer: "/validation_rules/3"
+      rule_id: "v_confidentiality"
+      identity_kind: "explicit"
+      unit_id: "normative_28155"
+      source_span:
+        start:
+          offset: 29421
+          line: 285
+          column: 1
+        end:
+          offset: 29768
+          line: 285
+          column: 348
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6195"
+      source_span:
+        start:
+          offset: 6195
+          line: 57
+          column: 1
+        end:
+          offset: 6216
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6195"
+      source_span:
+        start:
+          offset: 6244
+          line: 61
+          column: 1
+        end:
+          offset: 7424
+          line: 68
+          column: 184
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18062"
+      source_span:
+        start:
+          offset: 18062
+          line: 236
+          column: 1
+        end:
+          offset: 18102
+          line: 236
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28155"
+      source_span:
+        start:
+          offset: 28155
+          line: 278
+          column: 1
+        end:
+          offset: 28177
+          line: 278
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d719b00d53ca5c3866ce771fef1c3747b9bb8e572e67a4942048341862dac8da"
+  generated_content_sha256: "sha256:f009cefbc3b25fef0784e5c754fb5c8e46ed9a2e3a3f88c1bf32478fd98987da"

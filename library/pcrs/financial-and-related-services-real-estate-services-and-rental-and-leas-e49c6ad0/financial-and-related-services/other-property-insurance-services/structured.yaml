@@ -1,10 +1,682 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71334"
-  title: "Other property insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-property-insurance-services"
+  classification_refs: "Narrower than CPC 3.0 71334 Other property insurance services. The subclass covers underwriting against property loss or damage outside the motor, commercial transport and freight subclasses and also includes non-commercial vessels and aircraft and specified boiler and machinery risk. This PCR restricts the property, peril, direct insurer's role and delivery route."
+  covered_products: "Direct first-party residential building escape-of-water cover, with cash settlement for covered damage where due and the corresponding no-claim or nonpayment operations."
+  excluded_products: "External flood and other perils; contents; third-party liability; motor, marine, aviation and freight cover; insurer-arranged reinstatement; separately contracted repairs and professional services; reinsurance and catastrophic aggregate products."
+  representative_product: "A delivered effective term of direct residential building escape-of-water insurance on a cash-settlement basis."
+  production_route: "Bind and administer cover, maintain in-force records and process any in-scope loss from the effective term through the declared claims cutoff."
+  market_state: "Actual insurance in force for a documented residential interest and peril under an evidenced schedule, wording and amendment history."
+functional_unit:
+  what: "Direct first-party cover against physical damage to one declared residential building from an insured escape of water, with cash settlement for qualifying damage."
+  how_much: "1 eligible delivered building cover term. A change or payment instalment within a term does not create another term."
+  how_well: "The insurer bears the defined risk and administers the cover and any claim under the evidenced terms, limits, excess and exclusions."
+  how_long_or_cycle: "Actual effective interval from initial or renewal cover commencement to expiry or earlier termination, with claim handling and necessary recordkeeping attributed from actual policy-related activity through a disclosed follow-up cutoff."
+  reference_flow_link: "delivered_cover"
+system_boundary:
+  rules:
+    - rule_id: match_in_force_scope
+      applies_to: "insurance_delivery"
+      rule: "Verify the responsible direct insurer, covered building and peril against the actual effective contract. If a multi-peril or composite policy cannot be separated with traceable contract and resource evidence, withhold a narrow result."
+      source_ids:
+        - unsd-cpc3-71334
+        - aviva-home-wording-2024
+    - rule_id: complete_term_and_tail
+      applies_to: "insurance_delivery"
+      rule: "Include evidenced administration, servicing and record retention for all delivered in-scope terms. Trace notifications, assessment, adjudication, settlement administration, refusal, withdrawal, complaint and reopening duties to the originating terms, within the justified follow-up cutoff. Reconcile pending cases and disclose any material unobserved tail. A verified no-claim term still bears its administration and shared support."
+      source_ids:
+        - aviva-home-wording-2024
+        - fos-drn-5882499
+        - ghg-product-2011
+    - rule_id: distinguish_settlement_from_repair
+      applies_to: "insurance_delivery"
+      rule: "Book premiums, excesses, insurer payments, reserves, recoveries and compensation separately in the monetary audit trail. Include actual payment processing and procured claims handling activities. A cash indemnity carries no implied material or energy exchange for the use of funds. Physical reinstatement separately contracted by the insured is a repair service. If the insurer commissions physical reinstatement itself, record that distinct delivery route outside this PCR."
+      source_ids:
+        - fos-drn-5882499
+        - aviva-home-wording-2024
+    - rule_id: track_suppliers_once
+      applies_to: "insurance_delivery"
+      rule: "Identify the actual insurer, handler, assessor and IT or premises provider by duty. Include material supplier and in-house activities only over their attributable scope. Verify power, equipment, travel and waste coverage before filling provider gaps as separate inventory entries."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Insurer underwrites a recorded residential risk for one declared building and grants cover under an identified schedule and wording."
+  starting_condition_role: "The contract establishes the risk and service gate. Attribute the actual quotation, underwriting and binding workload supporting delivered terms, including their documented share of unsuccessful underwriting within the activity pool."
+  product_classification_scope: "Direct first-party residential building cover for physical damage from insured escape of water and cash settlement where due."
+  recursive_input_rule: "Match a procured handling service to its documented stage or task only. An included supplier service replaces the same separately modelled burdens."
+  upstream_dataset_requirement: "Match supplier responsibility and actual service or physical flow, unit, geography, technology, period, use and life-cycle coverage. Model missing material stages with defensible data or disclose incompleteness."
+  disclosure: "Document term and claim cohorts, follow-up and open claims, supplier coverage, shared-resource allocation, and the separate financial and repair ledgers."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered residential building escape-of-water cash-settlement cover term"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - insurer_and_insured_interest
+    - jurisdiction_and_building_scope
+    - wording_schedule_and_endorsement_versions
+    - insured_peril_limits_excess_and_exclusions
+    - effective_start_end_and_cancellation
+    - settlement_route
+    - comparable_term_cohort_and_N
+    - claims_follow_up_cutoff_and_open_claims
+    - allocation_keys
+    - supplier_coverage_and_gaps
+reference_flows:
+  []
+measurement_rules:
+  - id: count_delivered_term
+    applies_to: "delivered_cover"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one evidenced in-force term for one declared building as the reference. Maintain distinct fields for effective days, claims, payments, insured value and physical activity quantities."
+  - id: match_native_numerators
+    applies_to: "insurance_delivery"
+    required_property_ref:
+      name: "Actual flow-specific property"
+      uuid: ""
+    required_unit: "Actual native compatible unit"
+    rule: "Keep meter electricity, compute consumption and completed assessment counts in their respective collection units. Document any conversion before dividing by the same cohort count. Money and elapsed days provide no conversion to physical flows."
+process_map:
+  - id: insurance_delivery
+    name: "Underwriting, in-force servicing and claims handling"
+    inclusion: "required"
+    inclusion_condition: "Documented direct insurer delivery for the eligible term cohort. Include actual claim activities when they occur."
+    role: "Foreground service and attributable supplier work"
+    quantitative_reference: "delivered_cover"
+process_inventory:
+  - id: insurance_delivery
+    label: "Underwriting, in-force servicing and claims handling"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Purchased electricity at the insurer office meter"
+          name: "Purchased electricity at the insurer office meter"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity delivered to the evidenced office meter and assigned to in-scope work, including actual allocated claims work in subsequent periods. Electricity included in a landlord or other provider dataset is reconciled before a separate row is linked."
+          amount:
+            expression: "Sum attributable metered electricity and divide by N. Match the office and supply geography, voltage and reporting period."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_resource
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: hosted_compute
+          role: "Supplier-provided virtual compute instance time"
+          name: "Supplier-provided virtual compute instance time"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Count metered hours of the actual disclosed virtual compute instance class procured for policy or claims workloads. Resolve each materially different class as a separate inventory exchange. Record region, configuration, metering convention and provider coverage."
+          amount:
+            expression: "Divide attributable measured hours for the verified instance class by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_resource
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: purchased_assessment
+          role: "Insurer-commissioned building-damage assessment"
+          name: "Insurer-commissioned building-damage assessment"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include when a supplier actually delivers a building-damage assessment under an insurer or delegated handler commission. Evidence the assessment handoff and its effect on the insurer's claim handling. An unaccepted repair offer alone establishes no completed assessment."
+          amount:
+            expression: "Count accepted assessments attributed to the cohort and divide by N. Check whether supplier travel and other resources are already included."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_claim
+              source_ids:
+                - fos-drn-5882499
+                - aviva-home-wording-2024
+                - ghg-product-2011
+            ranges: []
+        - row_id: business_laptop
+          role: "Delivered insurer business laptop"
+          name: "Delivered insurer business laptop"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Attribute the manufacturing share of documented insurer laptops to the eligible activity using lifetime use evidence. Use separately measured office electricity and link actual uncovered repair or end-of-life treatment once."
+          amount:
+            expression: "Divide the attributable lifetime-use shares of evidenced devices by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_resource
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_cover
+          role: "Delivered cover term"
+          name: "Delivered residential building escape-of-water cash-settlement cover term"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The output is the evidenced insurer commitment and service delivered for one eligible in-force building term, with its attributable retained duties. The term is one output whether it had multiple claims or none. Add one verified atomic row per actual material exchange beyond these cards. Establish which activities have evidence for postage, printed correspondence, telecommunications, claim travel, premise heat, water, hosted storage, in-house server and network infrastructure, equipment maintenance, replacements and end-of-life, office waste treatment or onsite emissions. Document actual waste streams and elementary species and link appropriate treatment or emission records. Metered or stock data and supplier coverage decide whether an exchange applies and who owns it. Public claim values supply no physical foreground defaults."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_term
+              source_ids:
+                - aviva-home-wording-2024
+                - fos-drn-5882499
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_before_shared
+    applies_to: "insurance_delivery"
+    rule: "Assign traced quantities to activities, building term and peril first. For a shared pool, calculate a share from a causal driver over the same period, site and complete user population. Use evidenced processing time or attributable transactions for shared administration, workload for shared compute and matched device lifetime use for capital. Test sensitive drivers and reconcile each pool to all served products."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: retain_nonpaying_work
+    applies_to: "insurance_delivery"
+    rule: "Carry attributable assessment, administration and complaint work for refused or withdrawn claims and retain their eligible terms in N. Record in-scope payments and recovery as money and attach actual processing workload to the correct terms. Payments, insurance amounts and protected asset value cannot be used as physical quantities or treated as co-products."
+    source_ids:
+      - fos-drn-5882499
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_term
+      process_id: "insurance_delivery"
+      flow_role: "Reference output and cohort"
+      record_type: "Policy register, schedule and versioned endorsements"
+      raw_fields: "Protected building key, term ID, interest, effective dates and status, limits, deductible, peril, insurer and renewal or cancellation"
+      collection_method: "Reconcile bound contract to in-force register and screen building, peril and delivery scope. Preserve actual dates and retain deduplicated eligible terms."
+      unit: "Item(s)"
+      frequency: "At bind or change and at cohort close"
+      temporal_coverage: "One declared effective-term cohort and claims cutoff"
+      site_scope: "Insurer book and jurisdiction for the declared building population"
+      aggregation_rule: "Count distinct eligible delivered terms as N."
+      quality_evidence: "Redacted policy schedule, wording, status history, cohort reconciliation and effective interval."
+    - protocol_id: cp_claim
+      process_id: "insurance_delivery"
+      flow_role: "Claims workload and supplier assessments"
+      record_type: "Claim and complaint logs, service orders, accepted reports and settlement ledger"
+      raw_fields: "Term and claim key, loss date, cause, notice, disposition, handling times, open or reopen dates, service completion, responsible repair party, payments and recovery in separate fields"
+      collection_method: "Join claim to the effective term and follow each status to cutoff. Count completed procured assessments from acceptance evidence and identify the party that separately commissioned repair. Deduplicate assessments and attach each quantity and claim status to its originating term before normalization."
+      unit: "Item(s) for assessments, h for handling, currency for financial reconciliation"
+      frequency: "Per claim, transaction or status change"
+      temporal_coverage: "Term-linked events through matched cutoff"
+      site_scope: "Originating insurer and actual delegated handler or supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked work order and report, insurer log, financial reconciliation, repair responsibility and open-claim schedule."
+    - protocol_id: cp_resource
+      process_id: "insurance_delivery"
+      flow_role: "Supporting operational resources and assets"
+      record_type: "Meter, usage, asset and work records"
+      raw_fields: "Site or supplier, activity dates, meter or instance ID, configuration, quantities, pool and all-user workload, device use and lifecycle stage, supplier exclusions"
+      collection_method: "Reconcile quantities to bills, telemetry, accepted supplier evidence and asset use. Trace directly or allocate using same-period all-user driver. Identify any upstream coverage already represented. Keep quantities in the numerator unit, assign directly traced quantities to the cohort and reconcile the allocation."
+      unit: "kWh for electricity, h for compute, Item(s) for laptop supply"
+      frequency: "Meter or usage cycle, per asset and supplying period"
+      temporal_coverage: "Actual activity periods associated with term cohort through cutoff"
+      site_scope: "Insurer sites and actual supplier locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter data, telemetry or supplier reports, pool totals, allocation trace and overlap check."
+  calculation_rules:
+    - id: term_count
+      applies_to: "delivered_cover"
+      rule: "N is the count of distinct eligible delivered building terms after matching contract, building and effective interval. Where N is zero there is no per-term result."
+      inputs:
+        - cp_term
+        - cp_claim
+      output: "N in Item(s)"
+      source_ids:
+        - aviva-home-wording-2024
+    - id: shared_quantity
+      applies_to: "office_electricity, hosted_compute, purchased_assessment, business_laptop"
+      rule: "Attributable quantity is the sum of directly traced quantities and the allocated share of each nonoverlapping pool in the same unit. A pool share is eligible workload divided by measured total workload for that pool. For manufacture use the attributable fraction of evidenced total useful-life workload."
+      inputs:
+        - cp_resource
+        - cp_claim
+        - "full pool totals and matched workload"
+      output: "Cohort numerator for each flow in its native unit"
+      source_ids:
+        - ghg-product-2011
+    - id: term_intensity
+      applies_to: "office_electricity, hosted_compute, purchased_assessment, business_laptop"
+      rule: "Divide each reconciled cohort numerator by positive N once. Use the same cohort and cutoff for all physical amounts and supplier activities."
+      inputs:
+        - shared_quantity
+        - term_count
+      output: "Inventory amounts per reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: claim_cutoff
+      applies_to: "insurance_delivery"
+      rule: "Record each notified claim's status at the common cutoff, identify open or reopened cases and report follow-up completeness. Test how a materially different tail changes attribution and disclose unsupported residual burden."
+      inputs:
+        - cp_claim
+        - cp_term
+      output: "Claim-status reconciliation and follow-up limitation"
+      source_ids:
+        - fos-drn-5882499
+        - ghg-product-2011
+  data_quality_requirements:
+    - id: in_force_evidence
+      applies_to: "delivered_cover"
+      requirement: "Use a verified contract and status history confirming the peril and in-force interval. Do not extrapolate from the historical case to current terms."
+      evidence: "Redacted policy, schedule and matched endorsements."
+    - id: cohort_completeness
+      applies_to: "insurance_delivery"
+      requirement: "Keep no-claim terms and pending, declined or withdrawn cases visible. Report cutoff and tail limitations before comparing results."
+      evidence: "Policy and claim reconciliation with timestamped cohort extract."
+    - id: no_overlap
+      applies_to: "insurance_delivery"
+      requirement: "Document actual supplier scope, separate financial postings and repair ownership, and trace direct or shared workloads once."
+      evidence: "Responsibility and supplier coverage records, meter basis and allocation reconciliation."
+    - id: unresolved_material_quantity
+      applies_to: "insurance_delivery"
+      requirement: "Disclose missing material activities, amounts or verified flow bindings. Withhold a complete result when major duties or numerators remain unsupported."
+      evidence: "Activity register, gap and uncertainty statement and reconciliation against actual resources."
+validation_rules:
+  - rule_id: validate_term_basis
+    applies_to: "delivered_cover"
+    rule: "Require a positive N, unique building terms, evidenced effective dates and wording, known peril and direct insurer, and disclosure of duration, classification boundary and cutoff. Reject conversion of quotes, currencies, claim counts or policy instalments into delivered terms."
+    source_ids:
+      - unsd-cpc3-71334
+      - aviva-home-wording-2024
+  - rule_id: validate_claim_and_route
+    applies_to: "insurance_delivery"
+    rule: "Reconcile term and claim keys and separate no-claim terms, nonpaying claims, open cases and cash settlements. Require evidence for actual insurer or supplier activity. Distinguish monetary transfers and separately contracted repairs from the insurer's physical service inputs."
+    source_ids:
+      - fos-drn-5882499
+      - aviva-home-wording-2024
+  - rule_id: validate_coverage
+    applies_to: "insurance_delivery"
+    rule: "Check responsibility, workload periods, all-user pools, supplier overlap, source representativeness and actual amounts before claiming complete coverage. A missing amount or current unresolved endpoint is a disclosed gap. Use zero only for verified absence within the assessed scope."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Attributional foreground product inventory for one delivered eligible building cover term on a cash-settlement basis"
+  downstream_use: "Compare or link an equivalent direct cover service with matched peril, security and cover conditions, duration, region, claim maturity and method."
+  allowed_use: "Insurer service operations and matched upstream support where declared terms and flow quantities are supported."
+  excluded_use: "Property reinstatement footprint, external-flood cover, financed or insurance-associated emissions accounting, or a portfolio or whole-policy generic factor."
+  required_metadata: "Product scope, insurer and jurisdiction, effective dates and cohort size, cover wording and key limits, route, follow-up cutoff, provider and driver boundaries."
+  required_quality_disclosure: "Missing or open claims and their materiality, allocation and sensitivities, identity or resource gaps, financial and repair boundary, supplier and time coverage."
+  update_trigger: "Wording, peril, duration, route, cohort maturity, supplier scope, activity evidence or the native flow binding changes materially."
+data_sources:
+  - id: "unsd-cpc3-71334"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 386, subclass 71334. [Official PDF](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Official broader underwriting scope and neighboring subclasses."
+  - id: "fos-drn-5882499"
+    type: "official_guidance"
+    reference: "UK Financial Ombudsman Service, DRN-5882499, pp. 1–3. October 2023 loss, response deadline 14 November 2025. [Final decision](https://www.financial-ombudsman.org.uk/decision/DRN-5882499.pdf)"
+    used_for: "Actual in-force insurer and insureds, flooring cash settlement and separate actual repair, decision and observation limits."
+  - id: "aviva-home-wording-2024"
+    type: "standard"
+    reference: "Aviva Insurance Limited, Aviva Online and Aviva Premium Home Insurance policy wording NHDHG15498 04.2024, printed pp. 3–5, 8–9, 11, 13–14, 28–31. [Policy wording](https://www.online.aviva.co.uk/StaticDocsAV/Home_wording_default_v6.pdf)"
+    used_for: "Distinct issuer wording for term and schedule, covered peril and settlement functions, claims versus no-claim servicing and cancellation."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, October 2011, chapters 6–9 and 13. [Product Standard](https://ghgprotocol.org/product-standard)"
+    used_for: "Attributable process boundary, primary data and quality, shared allocation and reporting."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:96ec7e6692e9d1d6ee22f900bfd7fce1ccda00b6e5688ea17a43887cd44b60f4"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7562"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7562
+          line: 58
+          column: 1
+        end:
+          offset: 10699
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Insurer underwrites a recorded residential risk for one declared building and grants cover under an identified schedule and wording. |\n| starting_condition_role | The contract establishes the risk and service gate. Attribute the actual quotation, underwriting and binding workload supporting delivered terms, including their documented share of unsuccessful underwriting within the activity pool. |\n| product_classification_scope | Direct first-party residential building cover for physical damage from insured escape of water and cash settlement where due. |\n| recursive_input_rule | Match a procured handling service to its documented stage or task only. An included supplier service replaces the same separately modelled burdens. |\n| upstream_dataset_requirement | Match supplier responsibility and actual service or physical flow, unit, geography, technology, period, use and life-cycle coverage. Model missing material stages with defensible data or disclose incompleteness. |\n| disclosure | Document term and claim cohorts, follow-up and open claims, supplier coverage, shared-resource allocation, and the separate financial and repair ledgers. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| match_in_force_scope | insurance_delivery | Verify the responsible direct insurer, covered building and peril against the actual effective contract. If a multi-peril or composite policy cannot be separated with traceable contract and resource evidence, withhold a narrow result. | unsd-cpc3-71334, aviva-home-wording-2024 |\n| complete_term_and_tail | insurance_delivery | Include evidenced administration, servicing and record retention for all delivered in-scope terms. Trace notifications, assessment, adjudication, settlement administration, refusal, withdrawal, complaint and reopening duties to the originating terms, within the justified follow-up cutoff. Reconcile pending cases and disclose any material unobserved tail. A verified no-claim term still bears its administration and shared support. | aviva-home-wording-2024, fos-drn-5882499, ghg-product-2011 |\n| distinguish_settlement_from_repair | insurance_delivery | Book premiums, excesses, insurer payments, reserves, recoveries and compensation separately in the monetary audit trail. Include actual payment processing and procured claims handling activities. A cash indemnity carries no implied material or energy exchange for the use of funds. Physical reinstatement separately contracted by the insured is a repair service. If the insurer commissions physical reinstatement itself, record that distinct delivery route outside this PCR. | fos-drn-5882499, aviva-home-wording-2024 |\n| track_suppliers_once | insurance_delivery | Identify the actual insurer, handler, assessor and IT or premises provider by duty. Include material supplier and in-house activities only over their attributable scope. Verify power, equipment, travel and waste coverage before filling provider gaps as separate inventory entries. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 76
+          text: "# Residential building escape-of-water insurance on a cash-settlement basis"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7562
+              line: 58
+              column: 1
+            end:
+              offset: 7583
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15874"
+      family: "allocation"
+      span:
+        start:
+          offset: 15874
+          line: 173
+          column: 1
+        end:
+          offset: 16917
+          line: 180
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_before_shared | insurance_delivery | Assign traced quantities to activities, building term and peril first. For a shared pool, calculate a share from a causal driver over the same period, site and complete user population. Use evidenced processing time or attributable transactions for shared administration, workload for shared compute and matched device lifetime use for capital. Test sensitive drivers and reconcile each pool to all served products. | ghg-product-2011 |\n| retain_nonpaying_work | insurance_delivery | Carry attributable assessment, administration and complaint work for refused or withdrawn claims and retain their eligible terms in N. Record in-scope payments and recovery as money and attach actual processing workload to the correct terms. Payments, insurance amounts and protected asset value cannot be used as physical quantities or treated as co-products. | fos-drn-5882499, ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 76
+          text: "# Residential building escape-of-water insurance on a cash-settlement basis"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15874
+              line: 173
+              column: 1
+            end:
+              offset: 15914
+              line: 173
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22766"
+      family: "validation"
+      span:
+        start:
+          offset: 22766
+          line: 208
+          column: 1
+        end:
+          offset: 23947
+          line: 216
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_term_basis | delivered_cover | Require a positive N, unique building terms, evidenced effective dates and wording, known peril and direct insurer, and disclosure of duration, classification boundary and cutoff. Reject conversion of quotes, currencies, claim counts or policy instalments into delivered terms. | unsd-cpc3-71334, aviva-home-wording-2024 |\n| validate_claim_and_route | insurance_delivery | Reconcile term and claim keys and separate no-claim terms, nonpaying claims, open cases and cash settlements. Require evidence for actual insurer or supplier activity. Distinguish monetary transfers and separately contracted repairs from the insurer's physical service inputs. | fos-drn-5882499, aviva-home-wording-2024 |\n| validate_coverage | insurance_delivery | Check responsibility, workload periods, all-user pools, supplier overlap, source representativeness and actual amounts before claiming complete coverage. A missing amount or current unresolved endpoint is a disclosed gap. Use zero only for verified absence within the assessed scope. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 76
+          text: "# Residential building escape-of-water insurance on a cash-settlement basis"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22766
+              line: 208
+              column: 1
+            end:
+              offset: 22788
+              line: 208
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "match_in_force_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7562"
+      source_span:
+        start:
+          offset: 8900
+          line: 73
+          column: 1
+        end:
+          offset: 9225
+          line: 73
+          column: 326
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "complete_term_and_tail"
+      identity_kind: "explicit"
+      unit_id: "normative_7562"
+      source_span:
+        start:
+          offset: 9226
+          line: 74
+          column: 1
+        end:
+          offset: 9769
+          line: 74
+          column: 544
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "distinguish_settlement_from_repair"
+      identity_kind: "explicit"
+      unit_id: "normative_7562"
+      source_span:
+        start:
+          offset: 9770
+          line: 75
+          column: 1
+        end:
+          offset: 10349
+          line: 75
+          column: 580
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "track_suppliers_once"
+      identity_kind: "explicit"
+      unit_id: "normative_7562"
+      source_span:
+        start:
+          offset: 10350
+          line: 76
+          column: 1
+        end:
+          offset: 10697
+          line: 76
+          column: 348
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_before_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_15874"
+      source_span:
+        start:
+          offset: 15987
+          line: 177
+          column: 1
+        end:
+          offset: 16469
+          line: 177
+          column: 483
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_nonpaying_work"
+      identity_kind: "explicit"
+      unit_id: "normative_15874"
+      source_span:
+        start:
+          offset: 16470
+          line: 178
+          column: 1
+        end:
+          offset: 16915
+          line: 178
+          column: 446
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_term_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_22766"
+      source_span:
+        start:
+          offset: 22861
+          line: 212
+          column: 1
+        end:
+          offset: 23225
+          line: 212
+          column: 365
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_claim_and_route"
+      identity_kind: "explicit"
+      unit_id: "normative_22766"
+      source_span:
+        start:
+          offset: 23226
+          line: 213
+          column: 1
+        end:
+          offset: 23597
+          line: 213
+          column: 372
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_22766"
+      source_span:
+        start:
+          offset: 23598
+          line: 214
+          column: 1
+        end:
+          offset: 23945
+          line: 214
+          column: 348
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7562"
+      source_span:
+        start:
+          offset: 7562
+          line: 58
+          column: 1
+        end:
+          offset: 7583
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7562"
+      source_span:
+        start:
+          offset: 7611
+          line: 62
+          column: 1
+        end:
+          offset: 8827
+          line: 69
+          column: 171
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15874"
+      source_span:
+        start:
+          offset: 15874
+          line: 173
+          column: 1
+        end:
+          offset: 15914
+          line: 173
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22766"
+      source_span:
+        start:
+          offset: 22766
+          line: 208
+          column: 1
+        end:
+          offset: 22788
+          line: 208
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:96ec7e6692e9d1d6ee22f900bfd7fce1ccda00b6e5688ea17a43887cd44b60f4"
+  generated_content_sha256: "sha256:52aecb8325c557ef3aabf4d9ca9fec330db1f22782d45708bbf63e4a03ecb462"

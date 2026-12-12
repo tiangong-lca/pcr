@@ -1,10 +1,778 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85121"
-  title: "Contract staffing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.contract-staffing-services"
+  classification_refs: "CPC 3.0 85121 limited to completed placements of independent individual commercial interior fit-out contractors"
+  covered_products: "One client-approved placement under written terms, with the individual actually performing the engagement and the original agency assignment closed with matching client evidence"
+  excluded_products: "Employee supply, later employee conversion, co-employment, standalone job advertising or payroll processing, and the contractor's completed fit-out work"
+  representative_product: "Agency matches one independent individual to the commercial fit-out client's written assignment, hands off the approved match and closes the performed engagement"
+  production_route: "Receive approved request → match an available individual → reconcile client acceptance and individual agreement → hand off placement → verify performance and close the original assignment"
+  market_state: "Client accepted the placement and confirms the engagement took place and ended, with revisions and applicable reconciliation linked to the original assignment"
+functional_unit:
+  what: "Provide the staffing agency's service of finding and supplying one independent individual commercial interior fit-out contractor for one client-authorized engagement"
+  how_much: "One performed, client-confirmed and closed placement"
+  how_well: "Match written terms, agency duties, individual status, client acceptance, actual performance and effective end, and the reconciled closeout"
+  how_long_or_cycle: "From the attributable search for the authorized appointment through the final agency closeout and relevant corrections to the declared cutoff"
+  reference_flow_link: "fitout_contractor_placement"
+system_boundary:
+  rules:
+    - rule_id: staff_actual_assignment
+      applies_to: "Staffing agency task ownership"
+      rule: "Include the agency's actual work to clarify the authorized request, find an available individual, hand off the client-accepted assignment, address placement-related changes and reconcile its completion. Include only suppliers' actual tasks acquired for these agency activities."
+      source_ids:
+        - unsd-cpc-3
+        - uk-tribunal-85121
+        - ghg-product-standard
+    - rule_id: separate_client_and_construction
+      applies_to: "Client use and construction work"
+      rule: "Exclude the client's construction management and site operations and all contractor construction labour, site travel, tools and materials, fit-out fabrication and physical transport. Use client evidence only to establish the staffing deliverable. A visit is eligible only if the agency actually performs a distinct necessary placement handoff task."
+      source_ids:
+        - uk-tribunal-85121
+        - ghg-product-standard
+    - rule_id: split_payment_admin
+      applies_to: "Evidentiary and commercial records"
+      rule: "Use the relevant closure records to verify performance, linked adjustments and settlement required by the studied agreement. Include agency time to reconcile assignment records. Treat standalone payment processing, disbursements and payroll or tax advice as distinct from staffing and do not translate fees into resources."
+      source_ids:
+        - unsd-cpc-3
+        - uk-tribunal-85121
+    - rule_id: cover_material_resources
+      applies_to: "Agency and supplier activity"
+      rule: "Screen actual workplace electricity and other utilities, equipment lifetime and use, consumables and waste, digital and purchased services and travel. Distinguish provider and subcontractor tasks and retain supported treatment or a material gap for each."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "An authorized commercial fit-out request for one independent contractor and the agency's attributable search or candidate-matching work"
+  starting_condition_role: "Start of foreground staffing activity, including a share of earlier candidate-pool maintenance only if causally connected to the same service cohort"
+  product_classification_scope: "CPC 3.0 85121 narrowed to a completed written assignment of one individual independent commercial interior fit-out contractor"
+  recursive_input_rule: "Cover the upstream provision of verified office electricity, purchased storage, availability-check support and agency handoff travel and any other applicable material input"
+  upstream_dataset_requirement: "Match supplier function, physical activity unit, metering or allocated scope, technology, region and period and remove overlaps across agency and supplier records"
+  disclosure: "Declare service roles, written assignment and status evidence, acceptance and closeout, cutoff, links to related work outside the boundary and consequential inventory gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed agency placement of one independent individual commercial interior fit-out contractor"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Distinct agency and client and individual roles"
+    - "Written staffing terms and agency duties"
+    - "Documented independent status and applicable jurisdiction"
+    - "Masked original assignment and commercial fit-out assignment type"
+    - "Client acceptance and effective start and end"
+    - "Actual performance and reconciled closeout with applicable corrections"
+    - "Separation of construction and payment administration"
+    - "Site and supplier coverage and causal allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_performed_placements
+    applies_to: "fitout_contractor_placement"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count unique eligible assignments against cp_assignment_close as N for the matching agency cohort. Do not count a posting, offer, signed but unperformed assignment or later payment as an output."
+  - id: preserve_agency_units
+    applies_to: "Agency resource input rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Keep each measured exchange numerator in its respective unit and divide its attributable quantity by N. Use payments and contractor hours only as corroborating business records where relevant."
+process_map:
+  - id: match_individual
+    name: "Match a contractor to an authorized request"
+    inclusion: "required"
+    inclusion_condition: "Written staffing request and actual attributable agency work"
+    role: "Collect agency matching activities and applicable shared resources"
+    quantitative_reference: "Resources per completed placement"
+  - id: handoff_assignment
+    name: "Hand off the accepted assignment"
+    inclusion: "required"
+    inclusion_condition: "Client acceptance of the assignment and the individual's agreement"
+    role: "Reconcile the agreed placement and record actual handoff and assignment adjustments"
+    quantitative_reference: "Resources per completed placement"
+  - id: close_placement
+    name: "Reconcile performance and close the original assignment"
+    inclusion: "required"
+    inclusion_condition: "Verified performance, end and reconciled assignment closure"
+    role: "Count the eligible staffing service"
+    quantitative_reference: "1 completed placement"
+process_inventory:
+  - id: match_individual
+    label: "Match a contractor to an authorized request"
+    inputs:
+      product:
+        - row_id: placement_office_electricity
+          role: "Placement agency office electricity"
+          name: "Purchased grid electricity in the agency workspace"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use measured agency electricity within the attributable work pool. Remove building or tenant loads already covered in another supplier dataset."
+          amount:
+            expression: "Attributable agency workspace electricity in kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office_energy
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: placement_record_storage
+          role: "Purchased placement-record storage"
+          name: "Managed storage service for agency assignment records"
+          flow_type: "product"
+          property_unit: "Stored volume over time / GB-month"
+          description: "Use measured volumes over the authorized retention interval. Remove duplicate storage embedded in a purchased end-to-end service."
+          amount:
+            expression: "Attributable occupied storage GB-month divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_record_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: purchased_availability_check
+          role: "Purchased contractor availability check"
+          name: "External contractor availability confirmation for an authorized assignment"
+          flow_type: "product"
+          property_unit: "Service operator time / h"
+          description: "Use actually purchased and supplier-verified availability-check work. Screen generic sourcing, unrelated screening and payment administration separately."
+          amount:
+            expression: "Attributable verified supplier operator hours divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_availability_check
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handoff_assignment
+    label: "Hand off the accepted assignment"
+    inputs:
+      product:
+        - row_id: agency_handoff_travel
+          role: "Purchased passenger transport for an agency handoff"
+          name: "Purchased passenger car transport for an actual agency placement handoff"
+          flow_type: "product"
+          property_unit: "Vehicle travel activity / vehicle-km"
+          description: "Include documented agency travel to perform a required in-person staffing handoff. Exclude contractor commutes, site transport, client travel and physical delivery."
+          amount:
+            expression: "Attributable agency handoff vehicle-km divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handoff_travel
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close_placement
+    label: "Reconcile performance and close the original assignment"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: fitout_contractor_placement
+          role: "Completed individual commercial fit-out contractor placement"
+          name: "Completed agency placement of one independent individual commercial interior fit-out contractor"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Close one matching assignment after confirming the agency's role, written terms, independent status, client acceptance, performance and reconciled end."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assignment_close
+              source_ids:
+                - unsd-cpc-3
+                - uk-tribunal-85121
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: trace_agency_service
+    applies_to: "Agency matching and placement support"
+    rule: "Trace assignable device use, storage, purchased services and handoff work to the authorized assignment first. Subdivide workplace, task and supplier use before assigning a verified share of a common pool. Use recorded equipment operation and metering, storage occupation time or observed task time where it causes resource use. Reconcile assigned and residual quantities to the source totals."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: manage_attempts_and_revisions
+    applies_to: "Aborted, amended or replaced assignments"
+    rule: "Include actual failed matching, no-start handoff and correction work where causally connected to the assessed service cohort. Retain zero output for unperformed or cancelled placements. Record an amendment, dispute or repeated closeout once against the original identifier. Link but separately count a replacement only if it satisfies its own approved, performed and closed scope."
+    source_ids:
+      - uk-tribunal-85121
+      - ghg-product-standard
+  - rule_id: align_resource_and_output_period
+    applies_to: "Completed cohort and shared suppliers"
+    rule: "Declare resource observation and closeout cutoffs. Carry resources for open assignments across periods with a reconciliation of opening and closing work and no duplication. Use actual scoped vehicle travel segments and activity for shared journeys. Split unrelated agency outputs and supplier services using their separate physical records. Contractor working hours, rates, payments and agency charges cannot allocate agency resources. Require N greater than zero for reported intensities."
+    source_ids:
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_assignment_close
+      process_id: "close_placement"
+      flow_role: "Accepted and closed contractor placement"
+      record_type: "Agency terms, client assignment and closeout, performance evidence"
+      raw_fields: "Masked original engagement and party keys, role and independent status evidence, agreed scope, client acceptance, actual start and end, performance, outcome, required reconciliation and correction links"
+      collection_method: "Match agency and client records and the individual's agreement. Confirm roles, actual performance and reconciled closure with the client. Cross-check related settlement where required by the engagement. Deduplicate by original assignment and individual."
+      unit: "Item(s)"
+      frequency: "Each assignment and amendment"
+      temporal_coverage: "Authorization through reconciled closeout and declared cutoff"
+      site_scope: "Staffing entity, individual and distinct client, all masked in published study data"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Written terms and traceable client acceptance, performance and closeout evidence"
+    - protocol_id: cp_office_energy
+      process_id: "match_individual"
+      flow_role: "Agency electricity"
+      record_type: "Utility meter and equipment use"
+      raw_fields: "Region, supply type, boundary, interval, kWh, equipment duty, eligible work pool"
+      collection_method: "Trace metered use or reconcile physically apportioned measured use to the compatible meter. Link measured activity to agency work with cp_agency_work."
+      unit: "kWh"
+      frequency: "Each observed meter interval"
+      temporal_coverage: "Matching through attributable closeout work"
+      site_scope: "Actual provider office and agency-controlled workstations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter scope reconciliation with activity logs and documented residual"
+    - protocol_id: cp_record_storage
+      process_id: "match_individual"
+      flow_role: "Supplier assignment-record storage"
+      record_type: "Supplier measured resource report"
+      raw_fields: "Supplier region, masked record group, occupied volume, duration, GB convention, retention and service coverage"
+      collection_method: "Sum supplier-verified attributable storage volume over time over the declared term. Reconcile jointly used storage and digital bundles."
+      unit: "GB-month"
+      frequency: "Each applicable supplier interval"
+      temporal_coverage: "Retention attributable to the assignment scope"
+      site_scope: "Actual supplier account and region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage extract and supplier coverage evidence"
+    - protocol_id: cp_availability_check
+      process_id: "match_individual"
+      flow_role: "Actual separately purchased availability support"
+      record_type: "Assignment request and supplier activity record"
+      raw_fields: "Masked request, actual performed check, supplier role, interval and task hours"
+      collection_method: "Match actual operator hours to approved requests and screen for overlapping in-house activity, other purchased checks and payroll services."
+      unit: "h"
+      frequency: "Each performed support activity"
+      temporal_coverage: "Scoped matching and pre-start availability"
+      site_scope: "Actual supplier service function and region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified task and usage record with defined service boundary"
+    - protocol_id: cp_handoff_travel
+      process_id: "handoff_assignment"
+      flow_role: "Actual purchased agency passenger transportation"
+      record_type: "Trip and agency handoff record"
+      raw_fields: "Mode, actual segment distance, masked handoff purpose, route time scope, other task shares and supplier coverage"
+      collection_method: "Match actual physical vehicle-km for separately procured agency travel to performed handoffs. Allocate shared segments using recorded purposes and travel activity."
+      unit: "vehicle-km"
+      frequency: "Each actual journey segment"
+      temporal_coverage: "Authorized handoff and related changes in scope"
+      site_scope: "Actual transport supplier and operating region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Corroborating journey and agency activity records"
+    - protocol_id: cp_agency_work
+      process_id: "match_individual"
+      flow_role: "Causal activity for agency resource assignment"
+      record_type: "Assignment logs and task or equipment records"
+      raw_fields: "Masked assignment or work-pool key, provider role, performed task and stage, device operation, recorded agency time and exceptions"
+      collection_method: "Separate matching, handoff and closure resources by observed task and location. Trace relevant aborted work to a supported pool, match resource period and identify residual quantities."
+      unit: "h"
+      frequency: "Each activity record or documented representative observation"
+      temporal_coverage: "Matching through closeout, including relevant amendments"
+      site_scope: "Actual agency sites and specific procured support as applicable"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed driver, scope and actual meter or supplier total"
+  calculation_rules:
+    - id: calc_placement_count
+      applies_to: "fitout_contractor_placement"
+      rule: "Count exactly one per unique approved, accepted, performed and closed placement and require a positive N."
+      inputs:
+        - cp_assignment_close
+      output: "Count N in Item(s)"
+      source_ids:
+        - unsd-cpc-3
+        - uk-tribunal-85121
+    - id: calc_office_electricity
+      applies_to: "placement_office_electricity"
+      rule: "Sum metered or causally attributed agency electricity and divide by N."
+      inputs:
+        - cp_office_energy
+        - cp_agency_work
+        - N
+      output: "kWh per placement"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_record_storage
+      applies_to: "placement_record_storage"
+      rule: "Sum attributable supplier usage in consistent GB-month and divide by N."
+      inputs:
+        - cp_record_storage
+        - cp_agency_work
+        - N
+      output: "GB-month per placement"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_availability_check
+      applies_to: "purchased_availability_check"
+      rule: "Sum actual distinct verified supplier availability-check hours and divide by N."
+      inputs:
+        - cp_availability_check
+        - cp_assignment_close
+        - N
+      output: "h per placement"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_handoff_travel
+      applies_to: "agency_handoff_travel"
+      rule: "Sum attributable actually purchased handoff vehicle-km and divide by N."
+      inputs:
+        - cp_handoff_travel
+        - cp_agency_work
+        - N
+      output: "vehicle-km per placement"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_role_independence
+      applies_to: "Contract and performance"
+      requirement: "Verify actual roles and the individual's independent status against contemporary records. Record whether a separate supplier handles payment and which party retained the underlying responsibilities."
+      evidence: "Matched agency and client evidence and checked individual assignment records with masked links"
+    - id: quality_closed_placement
+      applies_to: "Cohort and cutoffs"
+      requirement: "Verify work performed and closure with the client or its designated authorized representative. Distinguish normal completion, changes and cancelled or disputed records and reconcile eligible adjustments by original assignment."
+      evidence: "Client acceptance and effective end, matched performance and closure records and dated correction log"
+    - id: quality_physical_attribution
+      applies_to: "Foreground and supplier coverage"
+      requirement: "Match geography, period, measured activity and functional unit to actual service and resource boundaries. Disclose estimates, unavailable material quantities or identities and sensitivity to plausible evidence-backed allocation choices."
+      evidence: "Resource meter or verified supplier amounts, observed tasks, allocation reconciliation and gap register"
+validation_rules:
+  - rule_id: validate_role_boundary
+    applies_to: "Contract staffing and adjacent services"
+    rule: "Require a distinct client, a staffing agency with written placement obligations and an actually independent individual. Exclude employee supply, conversion, construction contracting and separate payroll administration."
+    source_ids:
+      - unsd-cpc-3
+      - uk-tribunal-85121
+  - rule_id: validate_count_and_close
+    applies_to: "Output"
+    rule: "Verify one original authorized and client-accepted assignment with evidence of actual performance, effective end and matched closeout. Exclude cancelled, unperformed or unresolved placements from the count and check amendments against the original key."
+    source_ids:
+      - uk-tribunal-85121
+      - ghg-product-standard
+  - rule_id: validate_agency_inventory
+    applies_to: "Resource exchanges"
+    rule: "Require N greater than zero, compatible activity units and source-supported allocations. Reconcile against supplier or site totals, including attributable work with zero completed placement. Hold quantitative use if material quantities, scope or exchange identities are unresolved."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and study verification, use per completed placement for comparable independent individual commercial interior fit-out contractor placements, matching agency duties, hiring arrangements, supplier coverage, time and region."
+  excluded_use: "Contractor hours, worker commute, staffing agency employee occupations, fit-out goods or construction, payroll administration, payroll or employment advice and service fee or contractor payment estimates"
+  required_metadata: "Masked and matched roles, written assignment and effective duration, independence and client evidence, scope and cutoff, agency sites and supplier data, physical attribution and excluded activities"
+  required_quality_disclosure: "Completion and closure evidence, handling of cancellations and revisions, observed resource data and allocation, supplier overlap, gaps and candidate scientific review status"
+  update_trigger: "Change in staffing duties or engagement type, status evidence, closeout protocol, shared capacity allocation, purchased services, sites or material inventory corrections"
+data_sources:
+  - id: "unsd-cpc-3"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 446–447](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=446)"
+    used_for: "Subclass 85121, agency-employment and temporary-to-permanent boundaries, co-employment and the payroll processing cross-reference"
+  - id: "uk-tribunal-85121"
+    type: "literature"
+    reference: "[UK Employment Tribunal, No. 4112482/2021, findings of fact, PDF pp. 5–9, paragraphs 13 and 19–32](https://assets.publishing.service.gov.uk/media/63dbb67ae90e075d9e6926d3/Mr_M_Diop_v_FCS_Recruitment_Limited_-_4112482.2021_-_Final.pdf#page=5), [discussion and disposal, PDF pp. 15–16, paragraphs 42–45](https://assets.publishing.service.gov.uk/media/63dbb67ae90e075d9e6926d3/Mr_M_Diop_v_FCS_Recruitment_Limited_-_4112482.2021_-_Final.pdf#page=15)"
+    used_for: "Performed first agency placement, separate second assignment and third-party payment processing, independent contractor finding, and actual contractor payments. Evidence of a private agency fee or formal client closeout is unavailable."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Inventory boundary, activity data quality and allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ec36634e811655202cf26a72710b36328f190336868d531979f934a34693052a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6775"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6775
+          line: 59
+          column: 1
+        end:
+          offset: 9644
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An authorized commercial fit-out request for one independent contractor and the agency's attributable search or candidate-matching work |\n| starting_condition_role | Start of foreground staffing activity, including a share of earlier candidate-pool maintenance only if causally connected to the same service cohort |\n| product_classification_scope | CPC 3.0 85121 narrowed to a completed written assignment of one individual independent commercial interior fit-out contractor |\n| recursive_input_rule | Cover the upstream provision of verified office electricity, purchased storage, availability-check support and agency handoff travel and any other applicable material input |\n| upstream_dataset_requirement | Match supplier function, physical activity unit, metering or allocated scope, technology, region and period and remove overlaps across agency and supplier records |\n| disclosure | Declare service roles, written assignment and status evidence, acceptance and closeout, cutoff, links to related work outside the boundary and consequential inventory gaps |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| staff_actual_assignment | Staffing agency task ownership | Include the agency's actual work to clarify the authorized request, find an available individual, hand off the client-accepted assignment, address placement-related changes and reconcile its completion. Include only suppliers' actual tasks acquired for these agency activities. | unsd-cpc-3, uk-tribunal-85121, ghg-product-standard |\n| separate_client_and_construction | Client use and construction work | Exclude the client's construction management and site operations and all contractor construction labour, site travel, tools and materials, fit-out fabrication and physical transport. Use client evidence only to establish the staffing deliverable. A visit is eligible only if the agency actually performs a distinct necessary placement handoff task. | uk-tribunal-85121, ghg-product-standard |\n| split_payment_admin | Evidentiary and commercial records | Use the relevant closure records to verify performance, linked adjustments and settlement required by the studied agreement. Include agency time to reconcile assignment records. Treat standalone payment processing, disbursements and payroll or tax advice as distinct from staffing and do not translate fees into resources. | unsd-cpc-3, uk-tribunal-85121 |\n| cover_material_resources | Agency and supplier activity | Screen actual workplace electricity and other utilities, equipment lifetime and use, consumables and waste, digital and purchased services and travel. Distinguish provider and subcontractor tasks and retain supported treatment or a material gap for each. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 195
+              line: 9
+              column: 1
+            end:
+              offset: 276
+              line: 9
+              column: 82
+          text: "# Placement of individual independent contractors for commercial interior fit-out"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6775
+              line: 59
+              column: 1
+            end:
+              offset: 6796
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15141"
+      family: "allocation"
+      span:
+        start:
+          offset: 15141
+          line: 184
+          column: 1
+        end:
+          offset: 16832
+          line: 192
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_agency_service | Agency matching and placement support | Trace assignable device use, storage, purchased services and handoff work to the authorized assignment first. Subdivide workplace, task and supplier use before assigning a verified share of a common pool. Use recorded equipment operation and metering, storage occupation time or observed task time where it causes resource use. Reconcile assigned and residual quantities to the source totals. | ghg-product-standard |\n| manage_attempts_and_revisions | Aborted, amended or replaced assignments | Include actual failed matching, no-start handoff and correction work where causally connected to the assessed service cohort. Retain zero output for unperformed or cancelled placements. Record an amendment, dispute or repeated closeout once against the original identifier. Link but separately count a replacement only if it satisfies its own approved, performed and closed scope. | uk-tribunal-85121, ghg-product-standard |\n| align_resource_and_output_period | Completed cohort and shared suppliers | Declare resource observation and closeout cutoffs. Carry resources for open assignments across periods with a reconciliation of opening and closing work and no duplication. Use actual scoped vehicle travel segments and activity for shared journeys. Split unrelated agency outputs and supplier services using their separate physical records. Contractor working hours, rates, payments and agency charges cannot allocate agency resources. Require N greater than zero for reported intensities. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 195
+              line: 9
+              column: 1
+            end:
+              offset: 276
+              line: 9
+              column: 82
+          text: "# Placement of individual independent contractors for commercial interior fit-out"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15141
+              line: 184
+              column: 1
+            end:
+              offset: 15181
+              line: 184
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23666"
+      family: "validation"
+      span:
+        start:
+          offset: 23666
+          line: 223
+          column: 1
+        end:
+          offset: 24777
+          line: 231
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_role_boundary | Contract staffing and adjacent services | Require a distinct client, a staffing agency with written placement obligations and an actually independent individual. Exclude employee supply, conversion, construction contracting and separate payroll administration. | unsd-cpc-3, uk-tribunal-85121 |\n| validate_count_and_close | Output | Verify one original authorized and client-accepted assignment with evidence of actual performance, effective end and matched closeout. Exclude cancelled, unperformed or unresolved placements from the count and check amendments against the original key. | uk-tribunal-85121, ghg-product-standard |\n| validate_agency_inventory | Resource exchanges | Require N greater than zero, compatible activity units and source-supported allocations. Reconcile against supplier or site totals, including attributable work with zero completed placement. Hold quantitative use if material quantities, scope or exchange identities are unresolved. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 195
+              line: 9
+              column: 1
+            end:
+              offset: 276
+              line: 9
+              column: 82
+          text: "# Placement of individual independent contractors for commercial interior fit-out"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23666
+              line: 223
+              column: 1
+            end:
+              offset: 23688
+              line: 223
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "staff_actual_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_6775"
+      source_span:
+        start:
+          offset: 8025
+          line: 74
+          column: 1
+        end:
+          offset: 8419
+          line: 74
+          column: 395
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_client_and_construction"
+      identity_kind: "explicit"
+      unit_id: "normative_6775"
+      source_span:
+        start:
+          offset: 8420
+          line: 75
+          column: 1
+        end:
+          offset: 8884
+          line: 75
+          column: 465
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "split_payment_admin"
+      identity_kind: "explicit"
+      unit_id: "normative_6775"
+      source_span:
+        start:
+          offset: 8885
+          line: 76
+          column: 1
+        end:
+          offset: 9302
+          line: 76
+          column: 418
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "cover_material_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6775"
+      source_span:
+        start:
+          offset: 9303
+          line: 77
+          column: 1
+        end:
+          offset: 9642
+          line: 77
+          column: 340
+    - pointer: "/allocation_rules/0"
+      rule_id: "trace_agency_service"
+      identity_kind: "explicit"
+      unit_id: "normative_15141"
+      source_span:
+        start:
+          offset: 15254
+          line: 188
+          column: 1
+        end:
+          offset: 15736
+          line: 188
+          column: 483
+    - pointer: "/allocation_rules/1"
+      rule_id: "manage_attempts_and_revisions"
+      identity_kind: "explicit"
+      unit_id: "normative_15141"
+      source_span:
+        start:
+          offset: 15737
+          line: 189
+          column: 1
+        end:
+          offset: 16238
+          line: 189
+          column: 502
+    - pointer: "/allocation_rules/2"
+      rule_id: "align_resource_and_output_period"
+      identity_kind: "explicit"
+      unit_id: "normative_15141"
+      source_span:
+        start:
+          offset: 16239
+          line: 190
+          column: 1
+        end:
+          offset: 16830
+          line: 190
+          column: 592
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_role_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_23666"
+      source_span:
+        start:
+          offset: 23761
+          line: 227
+          column: 1
+        end:
+          offset: 24082
+          line: 227
+          column: 322
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_count_and_close"
+      identity_kind: "explicit"
+      unit_id: "normative_23666"
+      source_span:
+        start:
+          offset: 24083
+          line: 228
+          column: 1
+        end:
+          offset: 24417
+          line: 228
+          column: 335
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_agency_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23666"
+      source_span:
+        start:
+          offset: 24418
+          line: 229
+          column: 1
+        end:
+          offset: 24775
+          line: 229
+          column: 358
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6775"
+      source_span:
+        start:
+          offset: 6775
+          line: 59
+          column: 1
+        end:
+          offset: 6796
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6775"
+      source_span:
+        start:
+          offset: 6824
+          line: 63
+          column: 1
+        end:
+          offset: 7952
+          line: 70
+          column: 189
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15141"
+      source_span:
+        start:
+          offset: 15141
+          line: 184
+          column: 1
+        end:
+          offset: 15181
+          line: 184
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23666"
+      source_span:
+        start:
+          offset: 23666
+          line: 223
+          column: 1
+        end:
+          offset: 23688
+          line: 223
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ec36634e811655202cf26a72710b36328f190336868d531979f934a34693052a"
+  generated_content_sha256: "sha256:cda220588cdaa8614686dc039c874ac07f802eb9e3644bdb344c7c1a3c719a8e"

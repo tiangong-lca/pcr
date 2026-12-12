@@ -1,10 +1,844 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81113"
-  title: "Research and development services in computer and information sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-computer-and-information-sciences"
+  classification_refs: "CPC 3.0 81113; narrower"
+  covered_products: "Agreed original compiler research on OpenACC-to-OpenMP translation for controlled HPC workloads"
+  excluded_products: "Numerical methods research; routine software design, migration and deployment; production workloads; maintenance; own-account originals and licensing"
+  representative_product: "One accepted directive-translation research study package"
+  production_route: "Define translation question and benchmark design, develop the prototype, verify and compare controlled workloads, and transfer reproducible evidence"
+  market_state: "Complete versioned research package at first documented acceptance by the named recipient"
+functional_unit:
+  what: "Transfer one agreed compiler translation study with its prototype, benchmark and verification evidence"
+  how_much: "One complete accepted study package"
+  how_well: "Declared directives and platforms, traceable prototype and comparator, output correctness criteria and observations, comparable performance runs and reported limits"
+  how_long_or_cycle: "One study from first attributable design through first accepted handoff, including in-scope failed attempts, reruns and revisions"
+  reference_flow_link: "accepted_study"
+system_boundary:
+  rules:
+    - rule_id: research_boundary
+      applies_to: "study design through accepted handoff"
+      rule: "Include attributable directive analysis, design, code changes, builds, benchmark preparation, comparison, reproduction checks, failed jobs and repeats, review, revisions and first accepted transfer. Include study-specific preparation of prior software or workloads. Treat earlier independent development as background. Exclude subsequent product rollout, end-user computing and support after acceptance."
+      source_ids:
+        - clacc-2018
+        - ecp-st-car-2019
+        - oecd-frascati-2015
+    - rule_id: comparable_work
+      applies_to: "test configurations and reruns"
+      rule: "Compare runs within defined groups holding workload, input, correctness tolerance and timed interval consistent. Declare compiler and runtime versions and flags, directive changes, host and target device, warm-up, repetitions and dispersion. Distinguish actual device offload from host fallback and record compile failures, mismatches and unresolved results. Report comparisons across changed platforms or modified workloads with their limitations."
+      source_ids:
+        - clacc-2018
+        - clacc-2024
+    - rule_id: physical_resources
+      applies_to: "actual services and physical interfaces"
+      rule: "Collect separately evidenced electricity, equipment use and external compute across all study stages. Where local development or review equipment and external builds are material, add the observed exchanges to their corresponding processes using the same equipment and supplier attribution rules. Add individual storage, networking, travel, materials, wastewater, cooling supply or waste exchanges where material and outside already counted interfaces. Link allocation to the actual jobs, sites and meters. Modeled problem domains, observed speedups and possible future savings remain research evidence. A rated power limit or benchmark time alone cannot substitute for metered consumption."
+      source_ids:
+        - clacc-2018
+        - clacc-2024
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Agreed research question with a named recipient, existing compiler and runtime identified, and initial workload scope stated"
+  starting_condition_role: "First attributable study design and prototype development with pre-existing tools and benchmarks treated as background inputs"
+  product_classification_scope: "Experimental compiler research in computer and information sciences within CPC 3.0 subclass 81113"
+  recursive_input_rule: "Connect a purchased research or computing input to an audited supplier inventory at the delivered interface. If equivalent supplier activities are expanded, remove the overlapping purchased-service inventory."
+  upstream_dataset_requirement: "Match actual electricity supply, site, date, host and accelerator class, and any provider node configuration and covered services. Trace any additional material exchanges to the observed input or treatment interface."
+  disclosure: "Record study and recipient boundaries, software and workload provenance, jobs and hardware placement, meter coverage, supplier interfaces, exclusions, allocations and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted directive-translation research study package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Agreement and named recipient"
+    - "question and novelty and uncertainty"
+    - "source language and standard versions"
+    - "directive subset and translation mode"
+    - "prototype commit with compiler and runtime configuration and comparator"
+    - "workload versions and input sizes"
+    - "node and device and execution placement"
+    - "output acceptance criterion and treatment of failures and repeats"
+    - "comparable timing interval and results and limits"
+    - "study period and sites and supplier coverage"
+    - "recipient acceptance criterion and record"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "accepted_study"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_acceptance to count one accepted package. Group revisions and intermediate transfers under the same accepted deliverable."
+  - id: reference_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared service package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Normalize each exchange to the accepted reference flow. Preserve the numerator unit and the physical or service interface."
+  - id: electricity_conversion
+    applies_to: "development_power; experiment_power; handoff_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve attributable meter readings in kWh and convert once using 1 kWh = 3.6 MJ."
+process_map:
+  - id: development
+    name: "Research design, translation prototype and builds"
+    inclusion: "required"
+    inclusion_condition: "The agreed question calls for original investigation of directive translation"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: experiments
+    name: "Controlled benchmark runs and reproduction"
+    inclusion: "required"
+    inclusion_condition: "Compare and verify the declared translation and comparator configurations"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: handoff
+    name: "Evidence review and first accepted handoff"
+    inclusion: "required"
+    inclusion_condition: "Package the study evidence and obtain documented acceptance"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: development
+    label: "Research design, translation prototype and builds"
+    inputs:
+      product:
+        - row_id: development_power
+          role: "Development alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include electricity attributable to study design, compiler development, benchmark preparation and prototype builds at the actual supply interface."
+          amount:
+            expression: "Use cp_development_power to reconcile attributable kWh, then convert once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_development_power
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: experiments
+    label: "Controlled benchmark runs and reproduction"
+    inputs:
+      product:
+        - row_id: experiment_power
+          role: "Experiment alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include energy for directly operated experiment equipment and attributable facility loads at the declared meter interface. Identify whether host, accelerator, idle load and ancillary equipment are already covered."
+          amount:
+            expression: "Use cp_experiment_power and reconcile against cp_jobs, including setup, failed runs, warm-ups and reruns. Convert attributable kWh once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_experiment_power
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: host_capital_use
+          role: "Experiment host capital use"
+          name: "Experiment host capital use"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Represent a material host equipment input when it is separately attributable. Match the inventory to the actual host class and what it includes."
+          amount:
+            expression: "Use cp_host, with attributable use or reserved capacity under the declared driver and a supported service-life denominator."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: accelerator_capital_use
+          role: "Experiment accelerator capital use"
+          name: "Experiment accelerator capital use"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include an accelerator with material, separately represented capital use. Record the physical device and partition mapping and check for coverage in the host equipment or external service inventory."
+          amount:
+            expression: "Use cp_accelerator. Reconcile physical-device time and evidenced fractional use. Treat logical partitions as shares of the underlying device."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_accelerator
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: external_compute
+          role: "Externally operated HPC service"
+          name: "Externally operated HPC compute service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include a separately delivered provider compute service where the provider inventory is the modelled interface, including an evidenced allocation under a research access agreement where applicable."
+          amount:
+            expression: "Use cp_external. Preserve the node class and number of nodes or the provider's measured allocation unit and its documented conversion to node-hours. Link the matching provider inventory."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_external
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handoff
+    label: "Evidence review and first accepted handoff"
+    inputs:
+      product:
+        - row_id: handoff_power
+          role: "Review and handoff alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include preparation, recipient review responses and first accepted electronic transfer attributable to the study. Assign overlapping experimental and delivery activities by their actual resource records."
+          amount:
+            expression: "Use cp_handoff_power to reconcile attributable kWh, then convert once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handoff_power
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_study
+          role: "Accepted directive-translation research study package"
+          name: "Accepted directive-translation research study package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Deliver the research report, versioned prototype and traceable reproduction evidence for the agreed scope. Record the recipient's first acceptance and the version accepted."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - clacc-2018
+                - ecp-st-car-2019
+                - oecd-frascati-2015
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_study_work
+    applies_to: "shared development, builds and compute"
+    rule: "Subdivide by study, job, equipment, site and interval. Assign dedicated work directly. For an actual shared meter use workload shares only for comparable loads, or documented power-weighted occupied time when load differences matter. Reconcile attributed shares and unassigned remainder to each observed total. Unresolved material intervals remain gaps."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: align_interfaces
+    applies_to: "host, accelerator, provider and facility loads"
+    rule: "Track host-hours, device-hours and node-hours separately. Apply a driver and service-life denominator at the same physical equipment level and with the same occupancy definition. Reconcile partition shares and host versus device meter coverage. Inventory a delivered provider service or its expanded supply processes once, including only uncovered facility electricity, cooling, storage and hosted equipment."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: no_study_credit
+    applies_to: "study artifacts and subsequent use"
+    rule: "Treat report, prototype and related upstream contributions that form one accepted package as supporting artifacts. Subdivide separately commissioned outputs using documented causation when present. Funding, projected adoption, benchmark speedup and hypothetical displaced production do not reduce foreground exchanges."
+    source_ids:
+      - clacc-2018
+      - ecp-st-car-2019
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_development_power
+      process_id: "development"
+      flow_role: "development_power"
+      record_type: "meter and project log"
+      raw_fields: "Site, meter, equipment, interval, kWh, project or build ID and share"
+      collection_method: "Link measured intervals to attributable work or apply an evidenced share. Sum each attributed interval once."
+      unit: "kWh"
+      frequency: "each applicable interval"
+      temporal_coverage: "first design through attributable builds"
+      site_scope: "actual development supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter identification, coverage and reconciliation"
+    - protocol_id: cp_jobs
+      process_id: "experiments"
+      flow_role: "experiment_power"
+      record_type: "scheduler, build and benchmark logs"
+      raw_fields: "Job and project, source and binaries, flags, workload version and input, platform and device, reserved and occupied time, actual offload, output check, timed interval, errors and repeat status"
+      collection_method: "Record the comparison matrix and join all attempts to scheduler or local job evidence. Keep distinct jobs and their failure records. Group only comparable timing observations."
+      unit: "h"
+      frequency: "each attempt"
+      temporal_coverage: "setup, runs and required reruns"
+      site_scope: "actual execution hosts and devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provenance, scheduler or local logs and verification evidence"
+    - protocol_id: cp_experiment_power
+      process_id: "experiments"
+      flow_role: "experiment_power"
+      record_type: "meter and synchronized job log"
+      raw_fields: "Meter and site, job, start and stop, measured kWh or timestamped power and interval, host and device coverage, concurrent loads"
+      collection_method: "Use interval energy or integrate measured power over its observed intervals. Reconcile with cp_jobs and use one measurement per interface and interval."
+      unit: "kWh"
+      frequency: "each measured interval"
+      temporal_coverage: "all attributable experiment work"
+      site_scope: "local compute or uncovered facility supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter coverage, sampling and shared load log"
+    - protocol_id: cp_host
+      process_id: "experiments"
+      flow_role: "host_capital_use"
+      record_type: "equipment register and occupation record"
+      raw_fields: "Host identity and class, included devices, occupied hours, study share and service-life capacity"
+      collection_method: "Join occupation records with the matching equipment inventory and usage driver. Sum attributable host time by equipment class and compatible boundary."
+      unit: "h"
+      frequency: "each attributable interval"
+      temporal_coverage: "experiment stage"
+      site_scope: "actual host"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "observed occupation and equipment service life"
+    - protocol_id: cp_accelerator
+      process_id: "experiments"
+      flow_role: "accelerator_capital_use"
+      record_type: "device inventory and allocation log"
+      raw_fields: "Physical device ID, partition mapping, occupied hours, fractional share, driver and service-life capacity"
+      collection_method: "Match partition and device logs to the equipment boundary and relevant jobs. Sum attributable physical-device hours after reconciling partition shares."
+      unit: "h"
+      frequency: "each attributable interval"
+      temporal_coverage: "accelerator-assisted experiments"
+      site_scope: "actual accelerator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "allocation record, device coverage and service life"
+    - protocol_id: cp_external
+      process_id: "experiments"
+      flow_role: "external_compute"
+      record_type: "provider statement and scheduler account"
+      raw_fields: "Site, service agreement, job and allocation IDs, machine and node class, assigned count, elapsed time and covered services"
+      collection_method: "Reconcile provider-attributed service time with experiment logs and supplier inventory. Aggregate only compatible delivered service units by site and node class."
+      unit: "h"
+      frequency: "each provider job"
+      temporal_coverage: "provider jobs within the study"
+      site_scope: "actual provider interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider record, interface and coverage documentation"
+    - protocol_id: cp_handoff_power
+      process_id: "handoff"
+      flow_role: "handoff_power"
+      record_type: "meter and handoff log"
+      raw_fields: "Site, meter, timestamps, kWh, review and transfer work, scope and share"
+      collection_method: "Link measured intervals to attributable handoff work or apply an evidenced share. Sum attributable share once."
+      unit: "kWh"
+      frequency: "each applicable interval"
+      temporal_coverage: "review through first accepted transfer"
+      site_scope: "actual handoff supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter coverage and handoff log"
+    - protocol_id: cp_acceptance
+      process_id: "handoff"
+      flow_role: "accepted_study"
+      record_type: "agreement and acceptance record"
+      raw_fields: "Provider, named recipient and authority, scope, criterion, accepted version, artifact manifest, acceptance date and limitations"
+      collection_method: "Join study agreement, delivery record and authorized acceptance to each package. Count one accepted package and retain intermediate versions as evidence."
+      unit: "Item(s)"
+      frequency: "first acceptance"
+      temporal_coverage: "agreed study cycle"
+      site_scope: "actual delivering party and recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "documented acceptance and stable version references"
+  calculation_rules:
+    - id: package_total
+      applies_to: "all inventory"
+      rule: "Divide attributable exchange totals in each compatible numerator unit by the accepted study count. For one reference flow the divisor is 1. Keep separately modelled sites, equipment classes and supplier interfaces distinct."
+      inputs:
+        - cp_acceptance
+        - "attributable exchange amounts"
+      output: "exchange amount per Item(s)"
+      source_ids:
+        - eu-pef-2021
+    - id: energy_total
+      applies_to: "development_power; experiment_power; handoff_power"
+      rule: "Attribute non-overlapping meter intervals to the study and convert kWh to MJ by multiplying by 3.6. If integrating sampled power, integrate measured kW over supported time intervals in h to obtain kWh. Identify any unmatched or missing intervals."
+      inputs:
+        - cp_development_power
+        - cp_experiment_power
+        - cp_handoff_power
+        - cp_jobs
+      output: "attributable MJ per Item(s)"
+      source_ids:
+        - eu-pef-2021
+    - id: equipment_total
+      applies_to: "host_capital_use; accelerator_capital_use; external_compute"
+      rule: "For capital use, multiply asset occupation time by the evidenced project share and relate it to the matching usable service-life time when allocating upstream capital burdens. For an external service use the recorded delivered node-hours, or assigned node count multiplied by elapsed hours if supported by the provider."
+      inputs:
+        - cp_host
+        - cp_accelerator
+        - cp_external
+        - cp_jobs
+      output: "separate host-hours, accelerator-hours and provider node-hours per Item(s)"
+      source_ids:
+        - eu-pef-2021
+    - id: benchmark_comparison
+      applies_to: "test reporting"
+      rule: "Compare measured elapsed time ratios only within a comparable, correctness-checked group and declare the timing interval and statistic. Record failures and non-comparable groups separately. Keep reported ratios out of the resource inventory."
+      inputs:
+        - cp_jobs
+        - "output verification"
+        - "comparator definition"
+      output: "scoped comparison and reproducibility evidence"
+      source_ids:
+        - clacc-2018
+        - clacc-2024
+  data_quality_requirements:
+    - id: comparison_trace
+      applies_to: "all benchmark observations"
+      requirement: "Preserve code and workload provenance, platform and timing settings, successful and failed attempts and the evidence for reproducible comparisons."
+      evidence: "artifact manifest, benchmark plan, job and output logs, result summary"
+    - id: physical_trace
+      applies_to: "physical records and provider service"
+      requirement: "Match measuring interfaces, sites, intervals, operator and host/device coverage. State missing material records as unresolved quantities in the dataset assessment."
+      evidence: "meter trace, scheduler and device records, allocation and supplier coverage"
+    - id: acceptance_trace
+      applies_to: "accepted_study"
+      requirement: "Establish that the named recipient accepted the identified version for the agreed question and conditions."
+      evidence: "agreement, delivery and recipient record with version or artifact digest"
+validation_rules:
+  - rule_id: confirm_study
+    applies_to: "reference output"
+    rule: "Check original directive-translation research scope, versioned evidence, matching recipient record and exactly one Item(s) for the package. If acceptance or research scope cannot be established, leave the reference claim incomplete."
+    source_ids:
+      - unsd-cpc3-2025
+      - oecd-frascati-2015
+      - ecp-st-car-2019
+  - rule_id: confirm_comparison
+    applies_to: "benchmark evidence"
+    rule: "Check the declared question, supported directive subset, expected output or tolerance, matched comparator, actual device placement, repeat treatment and evidence of failures. Make claims only at the level justified by the configurations."
+    source_ids:
+      - clacc-2018
+      - clacc-2024
+  - rule_id: reconcile_resources
+    applies_to: "inventory and calculation"
+    rule: "Verify the per-package basis and single energy conversion. Reconcile with interval and resource records. Check physically plausible allocation shares and coverage, including no double counting of provider, node, accelerator or meter interfaces. Mark unresolved material quantities, flow identities and ranges explicitly."
+    source_ids:
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory per accepted directive-translation research study package"
+  downstream_use: "Model the delivery of an equivalent agreed compiler experiment under stated workload, site, equipment and supplier settings"
+  allowed_use: "Attribution of recorded research resources and comparably scoped research studies with disclosed limitations"
+  excluded_use: "General computer-science R&D proxy, running or distributing production software, full facility or end-user inventory, inferred energy savings from benchmark speedup"
+  required_metadata: "Agreement, named recipient, accepted version, question, prototype and comparator, workload, platform, output criteria and repeat treatment, service periods, sites, resource attribution"
+  required_quality_disclosure: "Limits of experiment and meter coverage, comparator and portability limits, errors and reruns, supplier overlap, unresolved quantities and allocation"
+  update_trigger: "Changed recipient acceptance scope, research question, prototype or comparator, declared workload or platform, allocation, measured coverage or resource supplier"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 404–405, 410 and 417, subclasses 81113, 81115, 81400 and 83141. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=404"
+    used_for: "Computer and information sciences scope and adjacent mathematical R&D, own-account originals and application development"
+  - id: "clacc-2018"
+    type: "literature"
+    reference: "Joel E. Denny, Seyong Lee and Jeffrey S. Vetter, Clacc: Translating OpenACC to OpenMP in Clang, LLVM-HPC 2018, pp. 18–29. § III and Figs. 4–6, PDF pp. 10–12; § VI, PDF p. 12. https://www.osti.gov/servlets/purl/1489555#page=10"
+    used_for: "Original research prototype, controlled comparative observations, reported compilation failures, contributors and DOE/ECP support"
+  - id: "ecp-st-car-2019"
+    type: "official_guidance"
+    reference: "ECP, Software Technology Capability Assessment Report, ECP-RPT-ST-0001-2019–Public, § 4.2.11, WBS 2.3.2.09, printed pp. 90–91 (PDF pp. 103–104), Recent Progress. https://www.exascaleproject.org/wp-content/uploads/2019/02/ECP-ST-CAR.pdf#page=103"
+    used_for: "Receiving ECP program and reported prototype, benchmark investigation and upstream contributions"
+  - id: "llvm-clacc-rfc-2017"
+    type: "literature"
+    reference: "Joel E. Denny, Clang developers mailing list, 5 December 2017, Design Alternatives and Conclusions. https://lists.llvm.org/pipermail/cfe-dev/2017-December/056222.html"
+    used_for: "Traceable transfer of early research design alternatives to Clang developers for review"
+  - id: "clacc-2024"
+    type: "literature"
+    reference: "Joel E. Denny et al., Clacc: OpenACC for C/C++ in Clang, IJHPCA 38(5), pp. 427–446, first online 14 June 2024, abstract. https://doi.org/10.1177/10943420241261976"
+    used_for: "Later reported Frontier and Polaris benchmark coverage and compilation modes"
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "OECD, Frascati Manual 2015, ch. 2, §§ 2.5–2.8 and 2.68–2.74. https://doi.org/10.1787/9789264239012-en"
+    used_for: "Novel, uncertain, systematic and reproducible research and distinctions from routine software work"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I, §§ 3.2, 4.4.2, 4.5 and 4.6. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=consolidation%3A2021H2279%2F20211230_0000010"
+    used_for: "System boundary, electricity sourcing, allocation and foreground data quality"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8f24c482f14cfc910cf542a7c15327f891e36c7547ce016eb5fd267c70a30889"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7552"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7552
+          line: 62
+          column: 1
+        end:
+          offset: 10682
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Agreed research question with a named recipient, existing compiler and runtime identified, and initial workload scope stated |\n| starting_condition_role | First attributable study design and prototype development with pre-existing tools and benchmarks treated as background inputs |\n| product_classification_scope | Experimental compiler research in computer and information sciences within CPC 3.0 subclass 81113 |\n| recursive_input_rule | Connect a purchased research or computing input to an audited supplier inventory at the delivered interface. If equivalent supplier activities are expanded, remove the overlapping purchased-service inventory. |\n| upstream_dataset_requirement | Match actual electricity supply, site, date, host and accelerator class, and any provider node configuration and covered services. Trace any additional material exchanges to the observed input or treatment interface. |\n| disclosure | Record study and recipient boundaries, software and workload provenance, jobs and hardware placement, meter coverage, supplier interfaces, exclusions, allocations and uncertainty. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| research_boundary | study design through accepted handoff | Include attributable directive analysis, design, code changes, builds, benchmark preparation, comparison, reproduction checks, failed jobs and repeats, review, revisions and first accepted transfer. Include study-specific preparation of prior software or workloads. Treat earlier independent development as background. Exclude subsequent product rollout, end-user computing and support after acceptance. | clacc-2018; ecp-st-car-2019; oecd-frascati-2015 |\n| comparable_work | test configurations and reruns | Compare runs within defined groups holding workload, input, correctness tolerance and timed interval consistent. Declare compiler and runtime versions and flags, directive changes, host and target device, warm-up, repetitions and dispersion. Distinguish actual device offload from host fallback and record compile failures, mismatches and unresolved results. Report comparisons across changed platforms or modified workloads with their limitations. | clacc-2018; clacc-2024 |\n| physical_resources | actual services and physical interfaces | Collect separately evidenced electricity, equipment use and external compute across all study stages. Where local development or review equipment and external builds are material, add the observed exchanges to their corresponding processes using the same equipment and supplier attribution rules. Add individual storage, networking, travel, materials, wastewater, cooling supply or waste exchanges where material and outside already counted interfaces. Link allocation to the actual jobs, sites and meters. Modeled problem domains, observed speedups and possible future savings remain research evidence. A rated power limit or benchmark time alone cannot substitute for metered consumption. | clacc-2018; clacc-2024; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 256
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 71
+          text: "# Compiler research on OpenACC-to-OpenMP translation for HPC workloads"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7552
+              line: 62
+              column: 1
+            end:
+              offset: 7573
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17401"
+      family: "allocation"
+      span:
+        start:
+          offset: 17401
+          line: 218
+          column: 1
+        end:
+          offset: 18866
+          line: 226
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| separate_study_work | shared development, builds and compute | Subdivide by study, job, equipment, site and interval. Assign dedicated work directly. For an actual shared meter use workload shares only for comparable loads, or documented power-weighted occupied time when load differences matter. Reconcile attributed shares and unassigned remainder to each observed total. Unresolved material intervals remain gaps. | eu-pef-2021 |\n| align_interfaces | host, accelerator, provider and facility loads | Track host-hours, device-hours and node-hours separately. Apply a driver and service-life denominator at the same physical equipment level and with the same occupancy definition. Reconcile partition shares and host versus device meter coverage. Inventory a delivered provider service or its expanded supply processes once, including only uncovered facility electricity, cooling, storage and hosted equipment. | eu-pef-2021 |\n| no_study_credit | study artifacts and subsequent use | Treat report, prototype and related upstream contributions that form one accepted package as supporting artifacts. Subdivide separately commissioned outputs using documented causation when present. Funding, projected adoption, benchmark speedup and hypothetical displaced production do not reduce foreground exchanges. | clacc-2018; ecp-st-car-2019; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 256
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 71
+          text: "# Compiler research on OpenACC-to-OpenMP translation for HPC workloads"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17401
+              line: 218
+              column: 1
+            end:
+              offset: 17441
+              line: 218
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26114"
+      family: "validation"
+      span:
+        start:
+          offset: 26114
+          line: 258
+          column: 1
+        end:
+          offset: 27234
+          line: 266
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| confirm_study | reference output | Check original directive-translation research scope, versioned evidence, matching recipient record and exactly one Item(s) for the package. If acceptance or research scope cannot be established, leave the reference claim incomplete. | unsd-cpc3-2025; oecd-frascati-2015; ecp-st-car-2019 |\n| confirm_comparison | benchmark evidence | Check the declared question, supported directive subset, expected output or tolerance, matched comparator, actual device placement, repeat treatment and evidence of failures. Make claims only at the level justified by the configurations. | clacc-2018; clacc-2024 |\n| reconcile_resources | inventory and calculation | Verify the per-package basis and single energy conversion. Reconcile with interval and resource records. Check physically plausible allocation shares and coverage, including no double counting of provider, node, accelerator or meter interfaces. Mark unresolved material quantities, flow identities and ranges explicitly. | eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 256
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 71
+          text: "# Compiler research on OpenACC-to-OpenMP translation for HPC workloads"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26114
+              line: 258
+              column: 1
+            end:
+              offset: 26136
+              line: 258
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "research_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7552"
+      source_span:
+        start:
+          offset: 8838
+          line: 77
+          column: 1
+        end:
+          offset: 9355
+          line: 77
+          column: 518
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "comparable_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7552"
+      source_span:
+        start:
+          offset: 9356
+          line: 78
+          column: 1
+        end:
+          offset: 9884
+          line: 78
+          column: 529
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "physical_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7552"
+      source_span:
+        start:
+          offset: 9885
+          line: 79
+          column: 1
+        end:
+          offset: 10680
+          line: 79
+          column: 796
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_study_work"
+      identity_kind: "explicit"
+      unit_id: "normative_17401"
+      source_span:
+        start:
+          offset: 17514
+          line: 222
+          column: 1
+        end:
+          offset: 17948
+          line: 222
+          column: 435
+    - pointer: "/allocation_rules/1"
+      rule_id: "align_interfaces"
+      identity_kind: "explicit"
+      unit_id: "normative_17401"
+      source_span:
+        start:
+          offset: 17949
+          line: 223
+          column: 1
+        end:
+          offset: 18443
+          line: 223
+          column: 495
+    - pointer: "/allocation_rules/2"
+      rule_id: "no_study_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_17401"
+      source_span:
+        start:
+          offset: 18444
+          line: 224
+          column: 1
+        end:
+          offset: 18864
+          line: 224
+          column: 421
+    - pointer: "/validation_rules/0"
+      rule_id: "confirm_study"
+      identity_kind: "explicit"
+      unit_id: "normative_26114"
+      source_span:
+        start:
+          offset: 26209
+          line: 262
+          column: 1
+        end:
+          offset: 26534
+          line: 262
+          column: 326
+    - pointer: "/validation_rules/1"
+      rule_id: "confirm_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_26114"
+      source_span:
+        start:
+          offset: 26535
+          line: 263
+          column: 1
+        end:
+          offset: 26843
+          line: 263
+          column: 309
+    - pointer: "/validation_rules/2"
+      rule_id: "reconcile_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_26114"
+      source_span:
+        start:
+          offset: 26844
+          line: 264
+          column: 1
+        end:
+          offset: 27232
+          line: 264
+          column: 389
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7552"
+      source_span:
+        start:
+          offset: 7552
+          line: 62
+          column: 1
+        end:
+          offset: 7573
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7552"
+      source_span:
+        start:
+          offset: 7601
+          line: 66
+          column: 1
+        end:
+          offset: 8765
+          line: 73
+          column: 197
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17401"
+      source_span:
+        start:
+          offset: 17401
+          line: 218
+          column: 1
+        end:
+          offset: 17441
+          line: 218
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26114"
+      source_span:
+        start:
+          offset: 26114
+          line: 258
+          column: 1
+        end:
+          offset: 26136
+          line: 258
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8f24c482f14cfc910cf542a7c15327f891e36c7547ce016eb5fd267c70a30889"
+  generated_content_sha256: "sha256:89eb5d59e1f175d6fc4f868eb1b12cd7e3a2b585595c724e4c04dc97e3a7e785"

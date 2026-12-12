@@ -1,10 +1,932 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85670"
-  title: "Intermediation service for rental and leasing of cars, motorhomes and trailers"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-service-for-rental-and-leasing-of-cars-motorhomes-and-trailers"
+  classification_refs: "CPC 3.0 85670 (narrower scope)"
+  covered_products: "EasyTerra UK-facing online matching and execution of a commission-bearing Auto Europe-backed reservation for one self-drive passenger car, fulfilled under the renter's contract with an independent local lessor"
+  excluded_products: "Click referral, direct lessor sales, other broker routes, leasing, other vehicles, multi-vehicle or travel-package sales, optional insurance, excess cover and equipment, physical rental and travel"
+  representative_product: "One fulfilled and reconciled commission-bearing passenger car rental reservation intermediation service"
+  production_route: "Eligible offer selection → EasyTerra booking submission and Auto Europe confirmation → renter confirmation and voucher → authenticated lessor pickup and return → commission reconciliation and booking support closure"
+  market_state: "One eligible confirmed and fulfilled booking with positive net EasyTerra commission paid and reconciled, and order-specific exceptions closed at a documented cutoff"
+functional_unit:
+  what: "Deliver the matchmaking, confirmed booking and closing work for one eligible passenger car rental reservation through the EasyTerra UK-facing channel and the Auto Europe partner system."
+  how_much: "One fulfilled and reconciled commission-bearing reservation."
+  how_well: "Match one reservation episode across the confirmed offer, partner reservation, customer voucher, independent lessor's actual pickup and closed rental, commission remittance and any refunds, adjustments or support. Verify the applicable terms and a positive net EasyTerra commission."
+  how_long_or_cycle: "Follow the episode from its first booking submission to rental fulfilment, commission reconciliation and booking-specific support closure by a justified cutoff. Attribute eligible preparatory and unsuccessful work during matched periods."
+  reference_flow_link: "completed_reservation"
+system_boundary:
+  rules:
+    - rule_id: b_service
+      applies_to: "EasyTerra and Auto Europe"
+      rule: "Include attributable feed onboarding, offer and availability retrieval, comparison, submitted booking, partner confirmation, voucher delivery, amendment, cancellations, payment administration and reconciliation, and booking support. Include failed requests, retries and voucher handling as activity. Exclude separately supplied ads, unrelated marketing and click-only referral products."
+      source_ids:
+        - ukipo-easyterra-o002826
+        - easyterra-uk-desk-cancel
+        - unsd-cpc3-car-intermediation-2025
+    - rule_id: b_rental
+      applies_to: "independent lessor and renter"
+      rule: "Use the local rental contract and authenticated pickup and return or equivalent rental closure to establish fulfilment. Include only material order-facing digital confirmation and status relay attributable to the intermediation. Exclude desk rental contracting and physical handoff, vehicle manufacture, depot operations, cleaning, delivery, maintenance, depreciation, fuel or charging, renter travel and end of life from this service. Model the underlying rental separately when the goal requires it."
+      source_ids:
+        - autoeurope-uk-terms
+        - cma-car-intermediaries
+        - cma-car-intelligence
+        - unsd-cpc3-car-intermediation-2025
+    - rule_id: b_resources
+      applies_to: "workplace and suppliers"
+      rule: "Include evidenced office and support equipment use, booking compute and storage, message delivery, attributable payment processing and essential material booking-facing endpoint use. Account for attributable hardware manufacture and retirement and material disaggregated facility exchanges such as cooling water, backup diesel and refrigerant leaks. Use actual operating sites and one representation for each supplier layer."
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+    - rule_id: b_nonduplication
+      applies_to: "tiered brokerage"
+      rule: "Use a coverage ledger connecting EasyTerra's operator logs with Auto Europe's upstream activities and with the lessor's own records. Reconcile any embedded hosting, payment, broker costs and local status endpoint activity. Keep pass-through rental funds, deposits, local fees, protection and both brokers' retained amounts as separate financial fields. No commission, markup or rental price is a physical exchange amount."
+      source_ids:
+        - ukipo-easyterra-o002826
+        - autoeurope-uk-terms
+        - ghg-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "A UK consumer submits a reservation for one eligible self-drive passenger car through the UK-facing EasyTerra booking interface against an identifiable Auto Europe-backed offer."
+  starting_condition_role: "Trace the case from first submission. Attribute preparation of partner listings and availability, matching and failed checkout activity from the same route."
+  product_classification_scope: "Commission-bearing matching and booking execution through the EasyTerra UK-facing online channel, backed by Auto Europe, with the physical rental supplied by an independent lessor"
+  recursive_input_rule: "Represent Auto Europe's attributable availability, booking and settlement functions once as a documented upstream service or evidenced disaggregated inventory. Stop same-category recursion at this named service boundary and disclose the verified upstream coverage."
+  upstream_dataset_requirement: "Match actual supplier, function, unit, geography and period. Keep Auto Europe booking-system, cloud, network and payment coverage distinct, and identify any embedded energy, hardware and endpoint layers."
+  disclosure: "Report consumer market, pickup and return geography, operator and suppliers' operating regions, exact route terms, actual closure evidence, excluded activities, observed non-completions and residual coverage gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fulfilled commission-bearing passenger car rental reservation intermediation"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "UK-facing channel and verified consumer market"
+    - "roles of EasyTerra and Auto Europe and the independent lessor and renter"
+    - "dated agreement and actual rate terms and payer"
+    - "linked booking episode and partner reservation and voucher"
+    - "single self-drive car class and pickup and return sites and dates"
+    - "matched rental fulfilment and commission remittance and exception closure"
+    - "cohort and cutoff"
+    - "operating and supplier regions and inventory coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: reservation_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use the same per reference flow basis for the inventory. Count each unique eligible episode once after evidenced pickup, closed rental and positive net commission settlement. Retries, amendments, vouchers, commission lines, car-days and mileage do not multiply the output."
+  - id: electricity_unit
+    applies_to: "office_electricity, lessor_endpoint_electricity, hosting_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Convert measured electricity using 1 kWh = 3.6 MJ. Retain the site, supply voltage, region and meter boundary."
+process_map:
+  - id: match
+    name: "Load partner availability and match a renter's request"
+    inclusion: "required"
+    inclusion_condition: "Include the Auto Europe feed, availability lookups and eligible offer comparison plus attributable failed demand."
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: reserve
+    name: "Submit and confirm the reservation and issue the voucher"
+    inclusion: "required"
+    inclusion_condition: "Match partner system submission and response with the one eligible offer and customer booking notice, including amendments and duplicate handling."
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Verify independent rental fulfilment and close the fee and support records"
+    inclusion: "required"
+    inclusion_condition: "Reconcile actual pickup and rental close, commission remittance and adjustments, and open support with the accepted booking."
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: resources
+    name: "Supply attributable operational and upstream resources"
+    inclusion: "required"
+    inclusion_condition: "Measure site operating and equipment activity and purchased service functions by layer and count each once."
+    role: "supporting"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: match
+    label: "Load partner availability and match a renter's request"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reserve
+    label: "Submit and confirm the reservation and issue the voucher"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Verify independent rental fulfilment and close the fee and support records"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_reservation
+          role: "Fulfilled commission-bearing passenger car rental reservation intermediation"
+          name: "Fulfilled commission-bearing passenger car rental reservation intermediation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count one reconciled episode with an independent lessor's evidenced pickup and rental close, and positive net commission retained after reversals."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ukipo-easyterra-o002826
+                - autoeurope-uk-terms
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: resources
+    label: "Supply attributable operational and upstream resources"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "EasyTerra booking support premises electricity"
+          name: "Office electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Assign metered workplace load to the offer, booking, voucher, finance and support activities. Use the actual occupied workplace and electricity interface."
+          amount:
+            expression: "Actual attributable MJ per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: lessor_endpoint_electricity
+          role: "Lessor reservation status endpoint electricity"
+          name: "Reservation status terminal electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "When material and derived separately, include the electricity attributable to the lessor terminal's digital confirmation or status reply required by the broker reservation. Exclude rental desk work for executing the rental contract and handing over the car. Reconcile any status workload already represented in the partner service."
+          amount:
+            expression: "Actual attributable terminal MJ per reference flow for the substantiated digital activity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - autoeurope-uk-terms
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: hosting_electricity
+          role: "Disaggregated reservation hosting electricity"
+          name: "Data centre electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use when booking-system electricity is quantified as a distinct facility supply. Reconcile ICT and facility meters and supplier coverage."
+          amount:
+            expression: "Actual attributable MJ per reference flow for disaggregated hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_facility
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: partner_booking
+          role: "Upstream broker reservation processing"
+          name: "Upstream car reservation processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When using a supplied service dataset, verify the delivered reservation processing unit and which Auto Europe functions and facilities it covers. If measured and represented by activity instead, quantify disaggregated exchanges and leave the bundled service exchange out."
+          amount:
+            expression: "Actual attributable supplier processing units per reference flow where the supplier's verified unit counts reservation processing episodes."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_supply
+              source_ids:
+                - ukipo-easyterra-o002826
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: managed_hosting
+          role: "Purchased booking application hosting"
+          name: "Managed booking application hosting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use when managed hosting is an attributable purchased service. Match the configured instance and region and reconcile coverage of compute, storage, cooling and equipment before adding any disaggregated resources."
+          amount:
+            expression: "Actual attributable instance-hours per reference flow where the delivered hosting unit is verified."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_supply
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: network_transmission
+          role: "Purchased booking data transmission"
+          name: "Internet data transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Include a separately supplied data transmission layer for route and partner requests, confirmations or other booking messages when their measured volume and boundaries are verified. Check for links already represented in broker or hosting services."
+          amount:
+            expression: "Actual attributable transmitted data volume per reference flow when data volume is the delivered service unit."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_supply
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: payment_processing
+          role: "Purchased electronic payment processing"
+          name: "Electronic reservation payment processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Apply to a material verified processor service outside the upstream broker or hosting coverage. Use distinct actual event types and deduplicate replicated status postings."
+          amount:
+            expression: "Actual attributable processor event units per reference flow where a distinct event is the verified unit."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_supply
+              source_ids:
+                - autoeurope-uk-terms
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: laptop_manufacture
+          role: "Operator laptop manufacturing"
+          name: "Portable laptop computer"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Where applicable, allocate the actual configured unit's device manufacturing inventory by supported lifetime use. Screen equipment retirement and other material devices separately."
+          amount:
+            expression: "Actual attributable configured device mass per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_resource
+    applies_to: "shared operating and support capacity"
+    rule: "Subdivide identifiable EasyTerra and Auto Europe work and distinguish paid ads, click-only referrals, other partners and add-ons first. Allocate remaining feed and API activity by like request class and measured work, support by active booking case time, compute by tagged use or reserved capacity, storage by GB-hours and network by transmitted bytes. For shared equipment use documented power-weighted device time. Reconcile all beneficiary routes and residual capacity at the same site and period."
+    source_ids:
+      - gsf-sci-1-1-0
+      - ghg-product-standard-2011
+  - rule_id: a_cancellations
+    applies_to: "unsuccessful activity"
+    rule: "Keep attributable searches, timeouts, retries, failed payments, amendments, cancelled bookings and no-shows in the numerator. Attach replacements and retries to the original case only when the documented linkage shows one order episode. Exclude duplicate, no-show, cancelled, fully reversed, zero-net-commission and open episodes from the denominator."
+    source_ids:
+      - ukipo-easyterra-o002826
+      - easyterra-uk-desk-cancel
+      - autoeurope-uk-terms
+      - ghg-product-standard-2011
+  - rule_id: a_commercial
+    applies_to: "commissions and related services"
+    rule: "Treat the EasyTerra revenue and Auto Europe payment for that same commission as one transfer. Record the broker's own retained margin separately and reconcile fees across both parties by booking key, payer, payee and settlement line. Never sum mirrors, use gross rental price or margin to allocate resources, or credit avoided travel. Segregate add-on underwriting, claims and physical rental activity from shared booking pools."
+    source_ids:
+      - ukipo-easyterra-o002826
+      - autoeurope-uk-terms
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_route
+      process_id: "reserve"
+      flow_role: "matching, offer and booking execution"
+      record_type: "EasyTerra front end and partner system offer, API and voucher logs"
+      raw_fields: "pseudonymous root and revision keys, consumer market evidence and sales channel, partner and offer IDs, car category and self-drive flag, mandatory base rental terms and any separately sold extras, search/session ID, classified requests and outcomes, creation and confirmation timestamps, lessor entity and pickup and return sites, voucher and revision events"
+      collection_method: "Join tagged channel activity from offer selection and first submission through partner confirmation and customer delivery. Reconcile voucher reissues and partner changes to the root. Preserve failed and unmatched activities and link to an eligible pool by channel and offer class."
+      unit: "counts by event class; timestamps"
+      frequency: "each request, change and issue"
+      temporal_coverage: "selected first-submission cohort and preparatory and follow-up activity"
+      site_scope: "actual EasyTerra and Auto Europe service sites and relevant endpoints"
+      aggregation_rule: "Count unique requests at their actual workload and unique reservation roots separately. Keep response retries as workload."
+      quality_evidence: "Tagged channel and route, archived offer terms, partner confirmation, linked reservation and final voucher"
+    - protocol_id: cp_closure
+      process_id: "close"
+      flow_role: "independent rental, commission and support closure"
+      record_type: "lessor contract and checkout/return record, partner remittance and intermediary ledger, ticket history"
+      raw_fields: "linked reservation, voucher and lessor contract IDs, actual lessor and pickup/return city and country and timestamps, rental closed status, dated agency agreement and rate schedule and variations, fee calculation base and currency, gross and pass-through lines, payer/payee, paid commission posting, payout batch, reversals, reconciliation and unresolved or closed tickets"
+      collection_method: "Obtain authentic local lessor evidence of pickup and completed rental. Match the contract, checkout and close to the voucher and partner reservation. Compare partner remittance and EasyTerra ledger with the actual rate terms, and resolve exceptions through the cutoff. Keep raw guest details out of the study handoff."
+      unit: "Item(s); original settlement currencies recorded separately"
+      frequency: "each reservation and status or settlement update"
+      temporal_coverage: "first-submission cohort through justified fulfilment and finance and support cutoff"
+      site_scope: "actual lessor rental site and the documented booking and settlement entity boundaries"
+      aggregation_rule: "One verified eligible episode per pseudonymous root. Reconcile statement, payout and ledger mirrors without adding them. Preserve all failure and open categories."
+      quality_evidence: "Actual dated contract and fee schedules, lessor pickup and closure record, matched remittance and ledger and support disposition"
+    - protocol_id: cp_facility
+      process_id: "resources"
+      flow_role: "attributable office and hosting electricity and applied drivers"
+      record_type: "meter, site inventory, occupancy, device duty and hosting usage reports"
+      raw_fields: "site IDs and grid and voltage, interval kWh, coverage and meter topology, device-use time and power, support case duration, compute and memory use or reservation, storage and backup GB-hours, transmission bytes, facility versus ICT meter boundary"
+      collection_method: "Match actual use and meters to the workload drivers for each route and activity interval. Verify physical coverage against vendor service boundaries. Identify identifiable idle overhead and report any residual. Direct assignment first then causal allocation for shared draw. Reconcile facility sum and outside-meter records once."
+      unit: "kWh; W; device-h; core-h; GB-h; bytes"
+      frequency: "interval and workload event"
+      temporal_coverage: "matched service periods, including relevant prep and follow-up"
+      site_scope: "actual office sites, endpoint sites and hosting facilities by region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill records and meter topology, site and supply identifiers, tagged workload logs and period match"
+    - protocol_id: cp_supply
+      process_id: "resources"
+      flow_role: "upstream booking connection and contracted services"
+      record_type: "partner activity export, service terms and supplier inventory coverage"
+      raw_fields: "availability request and response type, reservation and voucher operations, network hops and transmitted bytes, storage and hosting use, payment authorizations and reversals by unique event, provider unit, ownership, sites, region, lifecycle and scope exclusions, event outcome and interval"
+      collection_method: "Reconcile partner service logs, contracts and supplier records on pseudonymous case or workload identifiers. Separate Auto Europe-specific ticket handling and settlement from EasyTerra work and local lessor operations. Record matching supplier-declared inventories or measured disaggregated quantities. Allocate bundled quantities only to verified distinct service units. Deduplicate mirrors and separately represented embedded resources."
+      unit: "verified service units; request or event count by class; bytes; usage hours"
+      frequency: "per event and reporting interval"
+      temporal_coverage: "aligned with the cohort, capacity windows and finance cutoff"
+      site_scope: "actual upstream broker, hosting, network and payment supplier service boundaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Partner and supplier scope statement, workload exports with request classes and reconciliation to covered layers"
+    - protocol_id: cp_assets
+      process_id: "resources"
+      flow_role: "attributable hardware and retirement activity"
+      record_type: "asset ledger, device use and retirement records"
+      raw_fields: "configured device net mass, workplace and ownership, case or workload use, service life basis, productive and reserved hours, use geography and actual or specified treatment route"
+      collection_method: "Measure configured mass without packaging and match documented use, lifetime and retirement records to actual asset type. Verify manufacture and end-of-life boundaries against suppliers. Use the attributable device-use fraction of total lifetime use. Keep retirement and operating power separate and reconcile embedded assets."
+      unit: "kg; device-h"
+      frequency: "acquisition, use intervals and retirement"
+      temporal_coverage: "asset service life and matched cohort activity periods"
+      site_scope: "actual use, equipment supply and treatment regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset specification or measurement, workload and lifetime evidence and retirement route"
+  calculation_rules:
+    - id: c_count
+      applies_to: "completed_reservation"
+      rule: "Select roots by first eligible booking submission in the declared window. Join the final voucher to actual pickup and rental closure and check net paid EasyTerra commission and support closure. Count distinct eligible roots once and report each excluded outcome."
+      inputs:
+        - cp_route
+        - cp_closure
+      output: "N, closed fee-bearing reservations in Item(s)"
+      source_ids:
+        - ukipo-easyterra-o002826
+        - autoeurope-uk-terms
+    - id: c_fee
+      applies_to: "settlement evidence"
+      rule: "In the actual currency reconcile the eligible contractual commission base and schedule to the paid posting and signed order-linked adjustments. Preserve positive net commission only where the remittance and EasyTerra ledger agree after adjustments. Remove duplicated mirrored lines and keep gross hire, tax, deposits, separately sold add-ons and Auto Europe retained amounts distinct. Disclose and reconcile currency conversion only when required."
+      inputs:
+        - cp_route
+        - cp_closure
+      output: "reconciled commission and separate amounts by counterparty and currency, used as eligibility evidence"
+      source_ids:
+        - ukipo-easyterra-o002826
+        - autoeurope-uk-terms
+    - id: c_share
+      applies_to: "operating and supplier exchanges"
+      rule: "For each site, interval and exchange add the route's direct assignments to the unassigned pool multiplied by its causal driver divided by the same driver for all beneficiaries. Retain attributable failed-case workload and reconcile coverage by supplier function. Convert assigned kWh to MJ with 3.6 MJ/kWh. Apply a matching evidenced facility overhead ratio at most once and only to ICT-only electricity."
+      inputs:
+        - cp_route
+        - cp_facility
+        - cp_supply
+      output: "attributable activity and physical exchanges for the matched cohort"
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+    - id: c_asset
+      applies_to: "laptop_manufacture"
+      rule: "Multiply actual configured device mass by route-attributed use divided by supported total lifetime use for the same device. Keep disaggregated retirement exchanges distinct from manufacture and avoid supplier-embedded duplication."
+      inputs:
+        - cp_assets
+        - cp_supply
+      output: "attributable kg of configured device"
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+    - id: c_normalize
+      applies_to: "inventory inputs"
+      rule: "Divide every attributable exchange for the cohort by the same positive N after matching the operating and closure windows. When N is zero or material evidence or supplier coverage is unresolved, disclose the gap and withhold a complete inventory."
+      inputs:
+        - cp_route
+        - cp_closure
+        - cp_facility
+        - cp_supply
+        - cp_assets
+      output: "actual quantity per reference flow in its verified native unit"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+  data_quality_requirements:
+    - id: dq_join
+      applies_to: "reservation evidence"
+      requirement: "Retain a reproducible pseudonymous join from the UK-facing offer and partner response to the final voucher, dated lessor contract and actual rental fulfilment, remittance and booking support closure. Historical documents, standard terms and a planned pickup are contextual evidence."
+      evidence: "cp_route, cp_closure"
+    - id: dq_cohort
+      applies_to: "end-to-end population"
+      requirement: "Report counts by final outcome, eligible and excluded routes, unmatched and censored episodes, material missing resources and cutoff rationale. Record period and provenance of actual operational inputs and matching agreement versions."
+      evidence: "cp_route, cp_closure, cp_facility, cp_supply, cp_assets"
+    - id: dq_layers
+      applies_to: "region and service boundary"
+      requirement: "Keep consumer market, pickup and return locations and actual operating regions separate. Use documented supplier boundary, measurement interval, region and native exchange identity. Disclose coverage of subcontracted workloads, shared allocations and uncertainty."
+      evidence: "cp_closure, cp_facility, cp_supply, cp_assets"
+validation_rules:
+  - rule_id: v_route
+    applies_to: "applicability"
+    rule: "Verify one UK-facing EasyTerra booking by a UK consumer for one self-drive passenger car, using Auto Europe's partner booking system and a separately contracting independent lessor. Require recorded matchmaking and booking execution and check for other broker routes, extra products or packaging with travel."
+    source_ids:
+      - ukipo-easyterra-o002826
+      - unsd-cpc3-car-intermediation-2025
+      - autoeurope-uk-terms
+  - rule_id: v_close
+    applies_to: "reference output"
+    rule: "Verify actual lessor pickup and completed rental, the actual commission terms and settled positive net payment from Auto Europe to EasyTerra, and booking support closure on one root. A voucher, fee tariff, cancellation charge, booking total or aggregate commission report alone cannot qualify an episode."
+    source_ids:
+      - ukipo-easyterra-o002826
+      - easyterra-uk-desk-cancel
+      - autoeurope-uk-terms
+      - cma-car-intelligence
+  - rule_id: v_reconciliation
+    applies_to: "geography, charges and layers"
+    rule: "Verify separate consumer-market, pickup and operational geography. Reconcile the payer, recipient, gross customer charge, lessor and pass-through sums, partner retained margin, intermediary commission, deposits, reversals and add-ons. Detect duplicate postings and overlapping firm, hosting and payment inventories."
+    source_ids:
+      - ukipo-easyterra-o002826
+      - cma-car-intermediaries
+      - autoeurope-uk-terms
+      - ghg-product-standard-2011
+  - rule_id: v_basis
+    applies_to: "normalized inventory"
+    rule: "Verify one stable denominator and matched periods, closure status, exclusions and physical allocation drivers. Test zero output and material unresolved exchanges explicitly. Check that extra charges do not become physical quantities and that rental fulfilment, fleet and travel stay outside the intermediation inventory."
+    source_ids:
+      - unsd-cpc3-car-intermediation-2025
+      - gsf-sci-1-1-0
+      - ghg-product-standard-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Separately identifiable online car reservation intermediation per fulfilled and reconciled commission-bearing booking on the declared route."
+  allowed_use: "Intermediation input when the downstream system separates the independent physical rental and overlapping broker layers, or comparison of channels with equivalent booking, fulfilment, settlement and resource boundaries."
+  excluded_use: "Proxy for the car rental or operation, all CPC 85670 services, another partner or direct channel, optional coverage or a bundled trip, or an avoided mobility credit."
+  required_metadata: "Contract roles and terms, confirmed booking and settlement basis, proof of customer and lessor geography, actual operating and supplier sites, fleet exclusion, observation window and outcome count, exchange units and supplier coverage."
+  required_quality_disclosure: "Closure and evidence coverage, traceability of finance and booked activities, failed and unresolved episode treatment, shared capacity and hosting and upstream coverage, ranges and other unresolved inventory evidence."
+  update_trigger: "Change in partner, commission basis, customer or lessor eligibility, booking workflow, included services, actual geographies, settlement process or material resource coverage."
+data_sources:
+  - id: "unsd-cpc3-car-intermediation-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 454 (85670) and p. 397 (73111). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=454"
+    used_for: "Separates third-party car rental reservations from actual rental and identifies the subclass's wider vehicle and channel scope."
+  - id: "ukipo-easyterra-o002826"
+    type: "official_guidance"
+    reference: "UK IPO trade mark decision O/0028/26, paragraphs 21–38 and 56–63, especially pp. 11–17, TK2, TK4, TK5, TK6, TK8 and TK9. https://www.ipo.gov.uk/t-challenge-decision-results/o002826.pdf"
+    used_for: "Actual EasyTerra matching, partner system booking and confirmation; Auto Europe-paid commission and UK market independent of pickup geography; evidence limits for actual order-level linkage and the distinct Booking.com route."
+  - id: "autoeurope-uk-terms"
+    type: "standard"
+    reference: "Auto Europe UK General Business Terms, August 2025, sections 2–4, 6, 8–9 and 18–21. https://www.autoeurope.co.uk/general-business-terms/"
+    used_for: "Documents broker, independent local lessor and renter roles, reservation and pickup/return, payment, charges, deposits, protection and support. Verify the actual terms in force for the study booking."
+  - id: "easyterra-uk-desk-cancel"
+    type: "handbook"
+    reference: "EasyTerra UK customer support, “Can I cancel the booking at the rental desk?”, accessed 2 December 2026. https://www.easyterra.co.uk/faq/can-i-cancel-the-booking-at-the-rental-desk"
+    used_for: "Identifies booking administration and cancellation as intermediary work and explains why applicable offer terms matter."
+  - id: "cma-car-intermediaries"
+    type: "official_guidance"
+    reference: "UK CMA, Car rental intermediaries, case concluded 29 March 2018, conclusion of enforcement action and linked undertakings. https://www.gov.uk/cma-cases/car-rental-intermediaries"
+    used_for: "Distinguishes intermediary information and supplier data checks, compulsory charges, excess, deposits and dispute resolution in other documented intermediary cases."
+  - id: "cma-car-intelligence"
+    type: "official_guidance"
+    reference: "UK CMA intelligence report, Annex A, analysis of Citizens Advice contacts (April 2012–May 2014), pp. 7–10. https://assets.publishing.service.gov.uk/media/55a3cd9fe5274a6fed000003/Annex_A_-_CMA_Intelligence_Report.pdf#page=9"
+    used_for: "Historical consumer reports distinguish booking from actual pickup and local lessor terms, and show why planned pickup and multi-intermediary records require reconciliation. These cases have no evidenced link to EasyTerra."
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD Product Life Cycle Accounting and Reporting Standard, chapters 7–9. https://ghgprotocol.org/product-standard"
+    used_for: "Life-cycle boundary, foreground data quality and allocation principles."
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation Software Carbon Intensity Specification v1.1.0, software boundary, energy and embodied emissions. https://sci.greensoftware.foundation/"
+    used_for: "Guides attribution of software, hosting, operating energy and equipment use as distinct layers."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c35ffa21476670b5e0beab40979966f6ae3b0226d5090831174aa67de500711a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7001"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7001
+          line: 57
+          column: 1
+        end:
+          offset: 10751
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A UK consumer submits a reservation for one eligible self-drive passenger car through the UK-facing EasyTerra booking interface against an identifiable Auto Europe-backed offer. |\n| starting_condition_role | Trace the case from first submission. Attribute preparation of partner listings and availability, matching and failed checkout activity from the same route. |\n| product_classification_scope | Commission-bearing matching and booking execution through the EasyTerra UK-facing online channel, backed by Auto Europe, with the physical rental supplied by an independent lessor |\n| recursive_input_rule | Represent Auto Europe's attributable availability, booking and settlement functions once as a documented upstream service or evidenced disaggregated inventory. Stop same-category recursion at this named service boundary and disclose the verified upstream coverage. |\n| upstream_dataset_requirement | Match actual supplier, function, unit, geography and period. Keep Auto Europe booking-system, cloud, network and payment coverage distinct, and identify any embedded energy, hardware and endpoint layers. |\n| disclosure | Report consumer market, pickup and return geography, operator and suppliers' operating regions, exact route terms, actual closure evidence, excluded activities, observed non-completions and residual coverage gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_service | EasyTerra and Auto Europe | Include attributable feed onboarding, offer and availability retrieval, comparison, submitted booking, partner confirmation, voucher delivery, amendment, cancellations, payment administration and reconciliation, and booking support. Include failed requests, retries and voucher handling as activity. Exclude separately supplied ads, unrelated marketing and click-only referral products. | ukipo-easyterra-o002826; easyterra-uk-desk-cancel; unsd-cpc3-car-intermediation-2025 |\n| b_rental | independent lessor and renter | Use the local rental contract and authenticated pickup and return or equivalent rental closure to establish fulfilment. Include only material order-facing digital confirmation and status relay attributable to the intermediation. Exclude desk rental contracting and physical handoff, vehicle manufacture, depot operations, cleaning, delivery, maintenance, depreciation, fuel or charging, renter travel and end of life from this service. Model the underlying rental separately when the goal requires it. | autoeurope-uk-terms; cma-car-intermediaries; cma-car-intelligence; unsd-cpc3-car-intermediation-2025 |\n| b_resources | workplace and suppliers | Include evidenced office and support equipment use, booking compute and storage, message delivery, attributable payment processing and essential material booking-facing endpoint use. Account for attributable hardware manufacture and retirement and material disaggregated facility exchanges such as cooling water, backup diesel and refrigerant leaks. Use actual operating sites and one representation for each supplier layer. | gsf-sci-1-1-0; ghg-product-standard-2011 |\n| b_nonduplication | tiered brokerage | Use a coverage ledger connecting EasyTerra's operator logs with Auto Europe's upstream activities and with the lessor's own records. Reconcile any embedded hosting, payment, broker costs and local status endpoint activity. Keep pass-through rental funds, deposits, local fees, protection and both brokers' retained amounts as separate financial fields. No commission, markup or rental price is a physical exchange amount. | ukipo-easyterra-o002826; autoeurope-uk-terms; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 321
+              line: 9
+              column: 76
+          text: "# Commission-bearing online passenger car rental reservation intermediation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7001
+              line: 57
+              column: 1
+            end:
+              offset: 7022
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20576"
+      family: "allocation"
+      span:
+        start:
+          offset: 20576
+          line: 244
+          column: 1
+        end:
+          offset: 22346
+          line: 252
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_resource | shared operating and support capacity | Subdivide identifiable EasyTerra and Auto Europe work and distinguish paid ads, click-only referrals, other partners and add-ons first. Allocate remaining feed and API activity by like request class and measured work, support by active booking case time, compute by tagged use or reserved capacity, storage by GB-hours and network by transmitted bytes. For shared equipment use documented power-weighted device time. Reconcile all beneficiary routes and residual capacity at the same site and period. | gsf-sci-1-1-0; ghg-product-standard-2011 |\n| a_cancellations | unsuccessful activity | Keep attributable searches, timeouts, retries, failed payments, amendments, cancelled bookings and no-shows in the numerator. Attach replacements and retries to the original case only when the documented linkage shows one order episode. Exclude duplicate, no-show, cancelled, fully reversed, zero-net-commission and open episodes from the denominator. | ukipo-easyterra-o002826; easyterra-uk-desk-cancel; autoeurope-uk-terms; ghg-product-standard-2011 |\n| a_commercial | commissions and related services | Treat the EasyTerra revenue and Auto Europe payment for that same commission as one transfer. Record the broker's own retained margin separately and reconcile fees across both parties by booking key, payer, payee and settlement line. Never sum mirrors, use gross rental price or margin to allocate resources, or credit avoided travel. Segregate add-on underwriting, claims and physical rental activity from shared booking pools. | ukipo-easyterra-o002826; autoeurope-uk-terms; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 321
+              line: 9
+              column: 76
+          text: "# Commission-bearing online passenger car rental reservation intermediation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20576
+              line: 244
+              column: 1
+            end:
+              offset: 20616
+              line: 244
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32448"
+      family: "validation"
+      span:
+        start:
+          offset: 32448
+          line: 282
+          column: 1
+        end:
+          offset: 34303
+          line: 291
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_route | applicability | Verify one UK-facing EasyTerra booking by a UK consumer for one self-drive passenger car, using Auto Europe's partner booking system and a separately contracting independent lessor. Require recorded matchmaking and booking execution and check for other broker routes, extra products or packaging with travel. | ukipo-easyterra-o002826; unsd-cpc3-car-intermediation-2025; autoeurope-uk-terms |\n| v_close | reference output | Verify actual lessor pickup and completed rental, the actual commission terms and settled positive net payment from Auto Europe to EasyTerra, and booking support closure on one root. A voucher, fee tariff, cancellation charge, booking total or aggregate commission report alone cannot qualify an episode. | ukipo-easyterra-o002826; easyterra-uk-desk-cancel; autoeurope-uk-terms; cma-car-intelligence |\n| v_reconciliation | geography, charges and layers | Verify separate consumer-market, pickup and operational geography. Reconcile the payer, recipient, gross customer charge, lessor and pass-through sums, partner retained margin, intermediary commission, deposits, reversals and add-ons. Detect duplicate postings and overlapping firm, hosting and payment inventories. | ukipo-easyterra-o002826; cma-car-intermediaries; autoeurope-uk-terms; ghg-product-standard-2011 |\n| v_basis | normalized inventory | Verify one stable denominator and matched periods, closure status, exclusions and physical allocation drivers. Test zero output and material unresolved exchanges explicitly. Check that extra charges do not become physical quantities and that rental fulfilment, fleet and travel stay outside the intermediation inventory. | unsd-cpc3-car-intermediation-2025; gsf-sci-1-1-0; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 321
+              line: 9
+              column: 76
+          text: "# Commission-bearing online passenger car rental reservation intermediation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32448
+              line: 282
+              column: 1
+            end:
+              offset: 32470
+              line: 282
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_service"
+      identity_kind: "explicit"
+      unit_id: "normative_7001"
+      source_span:
+        start:
+          offset: 8530
+          line: 72
+          column: 1
+        end:
+          offset: 9047
+          line: 72
+          column: 518
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_rental"
+      identity_kind: "explicit"
+      unit_id: "normative_7001"
+      source_span:
+        start:
+          offset: 9048
+          line: 73
+          column: 1
+        end:
+          offset: 9699
+          line: 73
+          column: 652
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7001"
+      source_span:
+        start:
+          offset: 9700
+          line: 74
+          column: 1
+        end:
+          offset: 10211
+          line: 74
+          column: 512
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_nonduplication"
+      identity_kind: "explicit"
+      unit_id: "normative_7001"
+      source_span:
+        start:
+          offset: 10212
+          line: 75
+          column: 1
+        end:
+          offset: 10749
+          line: 75
+          column: 538
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_resource"
+      identity_kind: "explicit"
+      unit_id: "normative_20576"
+      source_span:
+        start:
+          offset: 20689
+          line: 248
+          column: 1
+        end:
+          offset: 21289
+          line: 248
+          column: 601
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_cancellations"
+      identity_kind: "explicit"
+      unit_id: "normative_20576"
+      source_span:
+        start:
+          offset: 21290
+          line: 249
+          column: 1
+        end:
+          offset: 21787
+          line: 249
+          column: 498
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_commercial"
+      identity_kind: "explicit"
+      unit_id: "normative_20576"
+      source_span:
+        start:
+          offset: 21788
+          line: 250
+          column: 1
+        end:
+          offset: 22344
+          line: 250
+          column: 557
+    - pointer: "/validation_rules/0"
+      rule_id: "v_route"
+      identity_kind: "explicit"
+      unit_id: "normative_32448"
+      source_span:
+        start:
+          offset: 32543
+          line: 286
+          column: 1
+        end:
+          offset: 32963
+          line: 286
+          column: 421
+    - pointer: "/validation_rules/1"
+      rule_id: "v_close"
+      identity_kind: "explicit"
+      unit_id: "normative_32448"
+      source_span:
+        start:
+          offset: 32964
+          line: 287
+          column: 1
+        end:
+          offset: 33396
+          line: 287
+          column: 433
+    - pointer: "/validation_rules/2"
+      rule_id: "v_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_32448"
+      source_span:
+        start:
+          offset: 33397
+          line: 288
+          column: 1
+        end:
+          offset: 33865
+          line: 288
+          column: 469
+    - pointer: "/validation_rules/3"
+      rule_id: "v_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_32448"
+      source_span:
+        start:
+          offset: 33866
+          line: 289
+          column: 1
+        end:
+          offset: 34301
+          line: 289
+          column: 436
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7001"
+      source_span:
+        start:
+          offset: 7001
+          line: 57
+          column: 1
+        end:
+          offset: 7022
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7001"
+      source_span:
+        start:
+          offset: 7050
+          line: 61
+          column: 1
+        end:
+          offset: 8457
+          line: 68
+          column: 231
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20576"
+      source_span:
+        start:
+          offset: 20576
+          line: 244
+          column: 1
+        end:
+          offset: 20616
+          line: 244
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32448"
+      source_span:
+        start:
+          offset: 32448
+          line: 282
+          column: 1
+        end:
+          offset: 32470
+          line: 282
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c35ffa21476670b5e0beab40979966f6ae3b0226d5090831174aa67de500711a"
+  generated_content_sha256: "sha256:1c2551661a99bd16ccf5ec7a2e5e70647aa6f97b32f507629cfeeadc85e3e675"

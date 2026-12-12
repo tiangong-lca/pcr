@@ -1,10 +1,801 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71431"
-  title: "Motor vehicle reinsurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.motor-vehicle-reinsurance-services"
+  classification_refs: "CPC 3.0 71431, narrower association"
+  covered_products: "Direct proportional assumption of covered private collector motor risks for an original insurer, with a completed calendar-month close"
+  excluded_products: "Direct insurance, stand-alone claims or brokerage services, nonmotor cover, other transport, excess-of-loss or facultative placements, retrocession, legacy transition and runoff"
+  representative_product: "One reconciled month of actual covered exposure in a motor-only cohort of new or renewed policy terms under one direct quota-share treaty"
+  production_route: "Identify the newly attached policy cohorts, assume and administer the ceded share, and reconcile and deliver the scoped month-end report"
+  market_state: "Ongoing risk coverage evidenced for one completed reporting month"
+functional_unit:
+  what: "Carry the treaty's gross ceded share of qualifying private collector motor risk and deliver the corresponding verified monthly close to the original insurer"
+  how_much: "One completed calendar month for one reinsurer, one original cedant, one effective treaty and one defined motor portfolio"
+  how_well: "Verify actual exposure during the month and reconcile the same treaty, cohort, in-force period, gross assumed share, scope changes and month-end report accepted by the cedant"
+  how_long_or_cycle: "From month opening through calendar close, including documented post-close work needed to complete the same month's handoff, with the observation cutoff stated"
+  reference_flow_link: "motor_quota_month"
+system_boundary:
+  rules:
+    - rule_id: boundary_assumption
+      applies_to: "assuming reinsurer and delivering parties"
+      rule: "Include only actual work to identify or reconcile eligible attachments, maintain the assumed portfolio, process reinsurance-level loss records and produce the cedant's monthly close. Include attributable post-close work for the same output through accepted handoff. Outstanding losses at cutoff can remain open. Assign later development to its actual service month without counting the original close twice."
+      source_ids:
+        - sec-essentia-quota-share-2026
+        - sec-hagerty-2026-q3-10q
+    - rule_id: boundary_roles
+      applies_to: "delegated work and original insurer"
+      rule: "Separate direct policy sales, underwriting for the original insurer, holder-facing claims and repair or emergency services from treaty-side coverage, loss reconciliation and reporting. Include only the attributable reinsurance task if the same person or system serves both functions. Exclude insured vehicle production, use, damage and repair."
+      source_ids:
+        - unsd-cpc3-motor-reinsurance-2025
+        - sec-essentia-quota-share-2026
+        - sec-hagerty-2026-q3-10q
+    - rule_id: boundary_risk_period
+      applies_to: "treaty and portfolio"
+      rule: "Separate the covered cohort from pre-existing transition liabilities, other treaties, unsegregated nonmotor business and onward retrocession. Use gross assumed exposure to specify the service, without netting coverage or its physical work by the share later ceded."
+      source_ids:
+        - sec-hagerty-2025-10k
+        - sec-essentia-quota-share-2026
+        - sec-hagerty-2026-q3-10q
+    - rule_id: boundary_financial_records
+      applies_to: "risk and financial evidence"
+      rule: "Use premiums, losses, reserves, fees, and exposures as reconciliation or scope data. Exclude their monetary amounts, financial assets and expected or avoided losses from physical inventory. Record the actual resources used for attributable work separately."
+      source_ids:
+        - sec-essentia-quota-share-2026
+        - sec-hagerty-2026-q3-10q
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "One effective treaty with separate cedant and reinsurer and a qualifying motor-only cohort first assumed from inception of each new or renewed policy term"
+  starting_condition_role: "Use treaty eligibility and opening in-force scope to distinguish ongoing covered exposure from new attachments, cancellations and earlier transition business"
+  product_classification_scope: "Gross direct quota-share assumption of private collector motor risks and reporting for one calendar month"
+  recursive_input_rule: "Use the original insurance policy register and prior close as context for identifying exposure. Carry forward coverage records and balances. Do not import the direct insurance service, previous month or onward reinsurance as an input."
+  upstream_dataset_requirement: "Trace actual locations and utilities, attributable equipment and supplier work, transport, materials and waste treatment. Link one inventory to a matched delivery or account for its underlying exchanges once."
+  disclosure: "Document cedant and assuming party, actual cohort and term, service locations, close and cutoffs, scope overlaps, exclusions and unresolved material data."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed direct quota-share collector motor reinsurance month"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "cedant and reinsurer legal entities and agent role"
+    - "signed treaty and effective edition"
+    - "named motor cohort and covered perils"
+    - "inception and rollover treatment"
+    - "agreed gross quota and actual in-force scope"
+    - "risk jurisdiction"
+    - "month and dating convention"
+    - "cedant acknowledgement and reconciliation"
+    - "delivery sites and suppliers"
+    - "observation cutoff and gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one treaty and defined portfolio for one calendar month only after qualifying exposure, reconciliation and accepted report delivery are evidenced."
+  - id: electricity_energy
+    applies_to: "office_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Keep original meter readings and delivery-point scope. Convert attributable kWh to MJ at 3.6 MJ/kWh."
+process_map:
+  - id: attach
+    name: "Accept and maintain the qualifying ceded cohort"
+    inclusion: "required"
+    inclusion_condition: "In-scope policies and actual exposure established for the selected month"
+    role: "Match the effective treaty and new or renewed motor portfolio, including evidenced amendments and cancellations"
+    quantitative_reference: "per declared reference flow"
+  - id: administer
+    name: "Administer the assumed portfolio and reconcile treaty loss records"
+    inclusion: "required"
+    inclusion_condition: "Actual coverage in the scoped month, with loss work only where evidenced"
+    role: "Maintain risk records and account for attributable reinsurance operations, with shared electricity recorded once under attachment"
+    quantitative_reference: "per declared reference flow"
+  - id: close
+    name: "Reconcile and deliver the monthly close"
+    inclusion: "required"
+    inclusion_condition: "Month-end records reconcile to the same motor cohort and cedant's documented receipt and acceptance"
+    role: "Compile and hand off the monthly report and resolve its corrections"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: attach
+    label: "Accept and maintain the qualifying ceded cohort"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Delivered office electricity"
+          name: "Grid electricity delivered to the office"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record electricity serving all three included tasks at the actual supply point once. Exclude electricity already represented in a supplier inventory."
+          amount:
+            expression: "Attributable metered electricity converted from kWh to MJ."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office_electricity
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: administer
+    label: "Administer the assumed portfolio and reconcile treaty loss records"
+    inputs:
+      product:
+        - row_id: treaty_hosting
+          role: "Purchased data hosting"
+          name: "Managed data hosting service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "When the study uses separately purchased hosting to run or retain treaty workloads, identify one actual supplier delivery and its unit and boundary. Count evidenced scoped deliveries only when the unit matches the supplier inventory. Otherwise reconcile attributable supplier resource exchanges and flag the unresolved hosting quantity."
+          amount:
+            expression: "Verified number of matched hosting deliveries in the common item unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Reconcile and deliver the monthly close"
+    inputs:
+      product:
+        - row_id: office_paper
+          role: "Paper used for the monthly close"
+          name: "Office copy paper"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include actual office paper consumed for the close when paper is used. Retain grade and weight evidence."
+          amount:
+            expression: "Actual attributable paper mass used."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: motor_quota_month
+          role: "Reconciled monthly reinsurance service"
+          name: "Completed direct quota-share collector motor reinsurance month"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count the actual assumed risk service after verifying coverage and the same cedant's acceptance of the monthly report."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_motor_close
+              source_ids:
+                - sec-essentia-quota-share-2026
+                - sec-hagerty-2026-q3-10q
+            ranges: []
+      waste:
+        - row_id: waste_office_paper
+          role: "Discarded office paper from the monthly close"
+          name: "Waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record paper discarded from in-scope tasks only when it enters a documented waste route. Retain a treatment record and distinguish transfers for continued use."
+          amount:
+            expression: "Actual attributable mass sent to the documented waste route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_by_work
+    applies_to: "shared premises, computing and services"
+    rule: "Assign dedicated records first, then subdivide shared functions. For remaining shared resources, use a causal driver for the same resource and interval, such as occupied desk hours for shared office power or metered compute workload for shared processing. Reconcile total and scoped activity and disclose material sensitivity. Policy counts, quota percentages and financial values do not provide resource shares."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocate_one_delivery
+    applies_to: "reinsurer, cedant, agent and suppliers"
+    rule: "Document a single owner for each included task and resource. Use a matching supplier inventory or its underlying attributable exchanges, once. Keep nonoverlapping periods, stages and meters separate."
+    source_ids:
+      - sec-essentia-quota-share-2026
+      - ghg-protocol-product-2011
+  - rule_id: allocate_single_reference
+    applies_to: "treaty-side records and reports"
+    rule: "Reconciliation, amendments and reporting complete the single coverage service. Counts of reports, policies or claims and financial amounts provide neither physical co-products nor additional reference units."
+    source_ids:
+      - sec-essentia-quota-share-2026
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_motor_cohort
+      process_id: "attach"
+      flow_role: "treaty scope and exposure evidence"
+      record_type: "treaty_and_aggregate_exposure_record"
+      raw_fields: "legal parties, treaty edition, nonpersonal cohort key, included motor perils, geography, coverage dates, effective quota, aggregate opening and closing exposure, attachments and cancellations, transition exclusions"
+      collection_method: "Match the signed terms and aggregate cedant and reinsurer coverage records. Verify each cohort was first assumed on inception of the relevant policy term and carried real exposure in the study month."
+      unit: "Native exposure measure for reconciliation"
+      frequency: "each month and attributable corrections"
+      temporal_coverage: "month opening, new and renewed terms in effect, and close"
+      site_scope: "cedant and reinsurer records, split by jurisdiction when needed"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "executed treaty, matched cohort register and reconciliation"
+    - protocol_id: cp_office_electricity
+      process_id: "attach"
+      flow_role: "office_electricity"
+      record_type: "meter_and_activity_record"
+      raw_fields: "site, delivery point, geography, voltage, interval, metered kWh, dedicated amounts, driver numerator and denominator, supplier coverage"
+      collection_method: "Match readings and task records for the same scope. Assign dedicated use first and reconcile shared use. Include sites serving all three in-scope tasks when attributable."
+      unit: "kWh recorded, MJ reported"
+      frequency: "each nonoverlapping metering interval"
+      temporal_coverage: "monthly work and attributable close work"
+      site_scope: "actual carrier, agent, reinsurer and provider locations where relevant to treaty tasks"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter data and reconciled work driver"
+    - protocol_id: cp_hosting
+      process_id: "administer"
+      flow_role: "treaty_hosting"
+      record_type: "provider_delivery_and_usage_record"
+      raw_fields: "supplier, site, delivery unit, actual workload, interval, resource boundary, causal share and overlapping energy or equipment"
+      collection_method: "Check provider service description and confirmed delivery, match scoped workload and inventory. Use disjoint service or detailed resource records."
+      unit: "item for matched delivery"
+      frequency: "each evidenced service interval"
+      temporal_coverage: "month and attributable close work"
+      site_scope: "actual hosting locations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "delivery records and matched supplier coverage"
+    - protocol_id: cp_paper
+      process_id: "close"
+      flow_role: "office_paper"
+      record_type: "materials_consumption_record"
+      raw_fields: "paper grade, site, interval, use, measured mass and work scope"
+      collection_method: "Match consumption or print records with actual paper mass. Document scientific or commercial data if a unit conversion is required."
+      unit: "kg"
+      frequency: "each evidenced use period"
+      temporal_coverage: "attributable work through close"
+      site_scope: "actual close sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "paper grade and measurement or verified conversion"
+    - protocol_id: cp_paper_waste
+      process_id: "close"
+      flow_role: "waste_office_paper"
+      record_type: "waste_weight_and_destination_record"
+      raw_fields: "site, stream, measured mass, collection period, destination and treatment"
+      collection_method: "Match discarded quantities to weighing and destination records. Separate reuse and shared streams by causal evidence."
+      unit: "kg"
+      frequency: "each attributable waste interval"
+      temporal_coverage: "attributable discarded paper from the same close"
+      site_scope: "actual close and waste service sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "mass evidence, collection and treatment records"
+    - protocol_id: cp_motor_close
+      process_id: "close"
+      flow_role: "motor_quota_month"
+      record_type: "matched_month_close_record"
+      raw_fields: "cohort key, reporting dates, in-force scope, agreed share, change reconciliation, report edition, cedant acknowledgement and cutoff"
+      collection_method: "Match the accepted month-end report to the signed treaty, cohort register and evidence of actual in-force coverage. Assign corrections to the same service and retain separately scoped later work."
+      unit: "item"
+      frequency: "once per distinct treaty and portfolio month"
+      temporal_coverage: "calendar month through accepted handoff"
+      site_scope: "supplier and original cedant records"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "accepted close and matching treaty and portfolio proof"
+    - protocol_id: cp_other_resources
+      process_id: "administer"
+      flow_role: "additional material atomic exchanges"
+      record_type: "direct_or_supplier_resource_record"
+      raw_fields: "actual site, provider, task, process, interval, exchange identity, amount, unit and coverage"
+      collection_method: "Check material equipment manufacture and retirement apportioned to use, purchased heat, cooling water, refrigerant loss, travel, paper at other stages and waste treatment when attributable. Capture each actual exchange separately and reconcile provider coverage."
+      unit: "native exchange unit"
+      frequency: "each measurement or delivery interval"
+      temporal_coverage: "attributable scoped work through accepted close"
+      site_scope: "all involved delivery and upstream locations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "measurements, supplier records, shared drivers and documented exclusions"
+  calculation_rules:
+    - id: calc_qualified_month
+      applies_to: "motor_quota_month"
+      rule: "Count one service item after matching one verified treaty, cedant, reinsurer, motor cohort, actual exposure and accepted calendar-month close. Corrections stay with the same unit."
+      inputs:
+        - cp_motor_cohort
+        - cp_motor_close
+      output: "one item per declared reference flow"
+      source_ids:
+        - sec-essentia-quota-share-2026
+        - sec-hagerty-2026-q3-10q
+    - id: calc_shared_resource
+      applies_to: "shared physical resource"
+      rule: "Assign dedicated resources directly. Allocate the residual measured resource Q as Q × W_scope / W_total for a justified resource-specific activity measure W. Require W_total > 0 and 0 ≤ W_scope ≤ W_total. Reconcile the shares to the measured residual."
+      inputs:
+        - "measured physical amount"
+        - "matched task records"
+        - "applicable collection protocol"
+      output: "attributable physical quantity per declared reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: calc_power
+      applies_to: "office_electricity"
+      rule: "Sum nonoverlapping attributable kWh by supply point and multiply by 3.6 MJ/kWh. Retain supplier scope and original readings."
+      inputs:
+        - cp_office_electricity
+        - "attributable kWh"
+      output: "MJ per declared reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: quality_matched_coverage
+      applies_to: "eligibility and handoff"
+      requirement: "Match effective treaty, motor-only cohort, active risk interval, signed share and acceptance. Separate transition, retrocession and direct-insurance roles."
+      evidence: "executed treaty, aggregate scope records, accepted report"
+    - id: quality_attribution
+      applies_to: "physical and supplier evidence"
+      requirement: "Preserve actual sites, interval, technology, native units and causal allocation drivers. Record primary, supplier and estimated coverage separately. Avoid duplication with bundled inventories."
+      evidence: "meter and activity records, supplier records, overlap and allocation reconciliation"
+    - id: quality_unresolved
+      applies_to: "omissions and evidence limits"
+      requirement: "Treat unknown material amounts, scope and native flow IDs as unresolved. Record evidence of absence separately. Group financial disclosures cannot establish material quantities, default ranges or a particular accepted motor-only report."
+      evidence: "gap register, verified scope, quantity and delivery evidence"
+validation_rules:
+  - rule_id: validate_output
+    applies_to: "reference and applicability"
+    rule: "Reject completeness without matching treaty, distinct legal parties, actual covered motor cohort and accepted monthly close. Reject denominators based on premium, vehicle counts, claims or assumed risk value."
+    source_ids:
+      - unsd-cpc3-motor-reinsurance-2025
+      - sec-essentia-quota-share-2026
+  - rule_id: validate_scope
+    applies_to: "boundary and evidence"
+    rule: "Reject pooling with transition liabilities, standalone direct insurance, unrelated services, other coverages or retrocession. Reject using group figures as treaty-level material or closure evidence."
+    source_ids:
+      - sec-hagerty-2025-10k
+      - sec-essentia-quota-share-2026
+      - sec-hagerty-2026-q3-10q
+  - rule_id: validate_inventory
+    applies_to: "quantities and allocation"
+    rule: "Reject duplicate resource records, inconsistent time and supply boundaries, unjustified allocation ratios and finance-derived physical amounts. Mark completeness unresolved when a material exchange, native identity or coverage remains unverified."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: validate_privacy
+    applies_to: "retained data"
+    rule: "Use aggregate records and nonpersonal case references. Exclude personal identifiers and claims details from the dataset."
+    source_ids:
+      - sec-essentia-quota-share-2026
+published_dataset_profile:
+  dataset_role: "Attributional foreground inventory for one verified month of direct quota-share collector motor coverage and reporting"
+  downstream_use: "Model comparable reinsurance delivery operations for the declared month, risk cohort, authority and suppliers"
+  allowed_use: "Compare the operational inventories of services with aligned coverage definitions, scale, cadence and physical inventory boundaries"
+  excluded_use: "Direct insurance and claims footprints, vehicle life cycles, financed or avoided emissions and decisions about insurance pricing, coverage or purchasing"
+  required_metadata: "Treaty parties and effective edition, motor cohort and assumed share, exposure and month conventions, reconciliation and acceptance, service sites and supplier roles"
+  required_quality_disclosure: "Acceptance evidence, physical coverage and allocation, gaps, cutoffs, unresolved flows and quantity ranges"
+  update_trigger: "Change of treaty branch, cedant or assuming party, portfolio coverage, close period, service location, delivery responsibilities or material allocation basis"
+data_sources:
+  - id: "unsd-cpc3-motor-reinsurance-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 388, subclass 71431](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=388)"
+    used_for: "Establishes motor policy reinsurance as class scope."
+  - id: "sec-hagerty-2025-10k"
+    type: "dataset"
+    reference: "[Hagerty FY2025 Form 10-K, accession 0001840776-26-000013](https://www.sec.gov/Archives/edgar/data/1840776/000184077626000013/hgty-20251231.htm), Item 1 Markel Alliance, Note 16 Reinsurance and Note 24 Reinsurance Agreement"
+    used_for: "Names the original insurer and legacy Evanston counterparty. Documents the 2025 shares and the 2026 contractual change, with assumption and cession accounted for separately. Historical scope evidence only."
+  - id: "sec-essentia-quota-share-2026"
+    type: "literature"
+    reference: "[Executed Essentia–Hagerty Re Quota Share Agreement, SEC Exhibit 10.4, accession 0001840776-26-000003](https://www.sec.gov/Archives/edgar/data/1840776/000184077626000003/a104markel-hagertyxessenti.htm), preamble, sections 2.01, 3.03 and 7.01(a), signature page"
+    used_for: "Establishes the separate roles, effective date, attachment, Section A and B distinction and monthly reporting by major line. The signed terms establish obligations and do not supply an accepted month-level report."
+  - id: "sec-hagerty-2026-q3-10q"
+    type: "dataset"
+    reference: "[Hagerty Form 10-Q, September 2026, accession 0001840776-26-000045](https://www.sec.gov/Archives/edgar/data/1840776/000184077626000045/hgty-20260930.htm), Note 3, Item 2 Earned Premium and Losses, and Cash Flows p. 77"
+    used_for: "Verifies actual treaty operation, US assumed premiums, auto loss experience and monthly settlement. The filing does not isolate Section B and motor-only monthly acceptance and supplies no physical quantities."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–9"
+    used_for: "Supports the service inventory boundary, resource data requirements and causal allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4fdffcd4f6d56500fe45a5a3d2e74fb329a1a5f0cc410e474581ea97894dc7b1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6170"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6170
+          line: 56
+          column: 1
+        end:
+          offset: 9412
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One effective treaty with separate cedant and reinsurer and a qualifying motor-only cohort first assumed from inception of each new or renewed policy term |\n| starting_condition_role | Use treaty eligibility and opening in-force scope to distinguish ongoing covered exposure from new attachments, cancellations and earlier transition business |\n| product_classification_scope | Gross direct quota-share assumption of private collector motor risks and reporting for one calendar month |\n| recursive_input_rule | Use the original insurance policy register and prior close as context for identifying exposure. Carry forward coverage records and balances. Do not import the direct insurance service, previous month or onward reinsurance as an input. |\n| upstream_dataset_requirement | Trace actual locations and utilities, attributable equipment and supplier work, transport, materials and waste treatment. Link one inventory to a matched delivery or account for its underlying exchanges once. |\n| disclosure | Document cedant and assuming party, actual cohort and term, service locations, close and cutoffs, scope overlaps, exclusions and unresolved material data. |\n\n### Inclusion and Exclusion Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_assumption` | assuming reinsurer and delivering parties | Include only actual work to identify or reconcile eligible attachments, maintain the assumed portfolio, process reinsurance-level loss records and produce the cedant's monthly close. Include attributable post-close work for the same output through accepted handoff. Outstanding losses at cutoff can remain open. Assign later development to its actual service month without counting the original close twice. | `sec-essentia-quota-share-2026`, `sec-hagerty-2026-q3-10q` |\n| `boundary_roles` | delegated work and original insurer | Separate direct policy sales, underwriting for the original insurer, holder-facing claims and repair or emergency services from treaty-side coverage, loss reconciliation and reporting. Include only the attributable reinsurance task if the same person or system serves both functions. Exclude insured vehicle production, use, damage and repair. | `unsd-cpc3-motor-reinsurance-2025`, `sec-essentia-quota-share-2026`, `sec-hagerty-2026-q3-10q` |\n| `boundary_risk_period` | treaty and portfolio | Separate the covered cohort from pre-existing transition liabilities, other treaties, unsegregated nonmotor business and onward retrocession. Use gross assumed exposure to specify the service, without netting coverage or its physical work by the share later ceded. | `sec-hagerty-2025-10k`, `sec-essentia-quota-share-2026`, `sec-hagerty-2026-q3-10q` |\n| `boundary_financial_records` | risk and financial evidence | Use premiums, losses, reserves, fees, and exposures as reconciliation or scope data. Exclude their monetary amounts, financial assets and expected or avoided losses from physical inventory. Record the actual resources used for attributable work separately. | `sec-essentia-quota-share-2026`, `sec-hagerty-2026-q3-10q`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 69
+          text: "# Direct quota-share reinsurance of private collector motor vehicles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6170
+              line: 56
+              column: 1
+            end:
+              offset: 6191
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14764"
+      family: "allocation"
+      span:
+        start:
+          offset: 14764
+          line: 187
+          column: 1
+        end:
+          offset: 16061
+          line: 195
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_by_work` | shared premises, computing and services | Assign dedicated records first, then subdivide shared functions. For remaining shared resources, use a causal driver for the same resource and interval, such as occupied desk hours for shared office power or metered compute workload for shared processing. Reconcile total and scoped activity and disclose material sensitivity. Policy counts, quota percentages and financial values do not provide resource shares. | `ghg-protocol-product-2011` |\n| `allocate_one_delivery` | reinsurer, cedant, agent and suppliers | Document a single owner for each included task and resource. Use a matching supplier inventory or its underlying attributable exchanges, once. Keep nonoverlapping periods, stages and meters separate. | `sec-essentia-quota-share-2026`, `ghg-protocol-product-2011` |\n| `allocate_single_reference` | treaty-side records and reports | Reconciliation, amendments and reporting complete the single coverage service. Counts of reports, policies or claims and financial amounts provide neither physical co-products nor additional reference units. | `sec-essentia-quota-share-2026`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 69
+          text: "# Direct quota-share reinsurance of private collector motor vehicles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14764
+              line: 187
+              column: 1
+            end:
+              offset: 14804
+              line: 187
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23122"
+      family: "validation"
+      span:
+        start:
+          offset: 23122
+          line: 225
+          column: 1
+        end:
+          offset: 24410
+          line: 234
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_output` | reference and applicability | Reject completeness without matching treaty, distinct legal parties, actual covered motor cohort and accepted monthly close. Reject denominators based on premium, vehicle counts, claims or assumed risk value. | `unsd-cpc3-motor-reinsurance-2025`, `sec-essentia-quota-share-2026` |\n| `validate_scope` | boundary and evidence | Reject pooling with transition liabilities, standalone direct insurance, unrelated services, other coverages or retrocession. Reject using group figures as treaty-level material or closure evidence. | `sec-hagerty-2025-10k`, `sec-essentia-quota-share-2026`, `sec-hagerty-2026-q3-10q` |\n| `validate_inventory` | quantities and allocation | Reject duplicate resource records, inconsistent time and supply boundaries, unjustified allocation ratios and finance-derived physical amounts. Mark completeness unresolved when a material exchange, native identity or coverage remains unverified. | `ghg-protocol-product-2011` |\n| `validate_privacy` | retained data | Use aggregate records and nonpersonal case references. Exclude personal identifiers and claims details from the dataset. | `sec-essentia-quota-share-2026` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 69
+          text: "# Direct quota-share reinsurance of private collector motor vehicles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23122
+              line: 225
+              column: 1
+            end:
+              offset: 23144
+              line: 225
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_assumption"
+      identity_kind: "explicit"
+      unit_id: "normative_6170"
+      source_span:
+        start:
+          offset: 7554
+          line: 73
+          column: 1
+        end:
+          offset: 8094
+          line: 73
+          column: 541
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_6170"
+      source_span:
+        start:
+          offset: 8095
+          line: 74
+          column: 1
+        end:
+          offset: 8596
+          line: 74
+          column: 502
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_risk_period"
+      identity_kind: "explicit"
+      unit_id: "normative_6170"
+      source_span:
+        start:
+          offset: 8597
+          line: 75
+          column: 1
+        end:
+          offset: 8998
+          line: 75
+          column: 402
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_financial_records"
+      identity_kind: "explicit"
+      unit_id: "normative_6170"
+      source_span:
+        start:
+          offset: 8999
+          line: 76
+          column: 1
+        end:
+          offset: 9410
+          line: 76
+          column: 412
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_by_work"
+      identity_kind: "explicit"
+      unit_id: "normative_14764"
+      source_span:
+        start:
+          offset: 14877
+          line: 191
+          column: 1
+        end:
+          offset: 15386
+          line: 191
+          column: 510
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_one_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_14764"
+      source_span:
+        start:
+          offset: 15387
+          line: 192
+          column: 1
+        end:
+          offset: 15720
+          line: 192
+          column: 334
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_single_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_14764"
+      source_span:
+        start:
+          offset: 15721
+          line: 193
+          column: 1
+        end:
+          offset: 16059
+          line: 193
+          column: 339
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_23122"
+      source_span:
+        start:
+          offset: 23217
+          line: 229
+          column: 1
+        end:
+          offset: 23549
+          line: 229
+          column: 333
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23122"
+      source_span:
+        start:
+          offset: 23550
+          line: 230
+          column: 1
+        end:
+          offset: 23880
+          line: 230
+          column: 331
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23122"
+      source_span:
+        start:
+          offset: 23881
+          line: 231
+          column: 1
+        end:
+          offset: 24212
+          line: 231
+          column: 332
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_privacy"
+      identity_kind: "explicit"
+      unit_id: "normative_23122"
+      source_span:
+        start:
+          offset: 24213
+          line: 232
+          column: 1
+        end:
+          offset: 24408
+          line: 232
+          column: 196
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6170"
+      source_span:
+        start:
+          offset: 6170
+          line: 56
+          column: 1
+        end:
+          offset: 6191
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6170"
+      source_span:
+        start:
+          offset: 6219
+          line: 60
+          column: 1
+        end:
+          offset: 7446
+          line: 67
+          column: 172
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14764"
+      source_span:
+        start:
+          offset: 14764
+          line: 187
+          column: 1
+        end:
+          offset: 14804
+          line: 187
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23122"
+      source_span:
+        start:
+          offset: 23122
+          line: 225
+          column: 1
+        end:
+          offset: 23144
+          line: 225
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4fdffcd4f6d56500fe45a5a3d2e74fb329a1a5f0cc410e474581ea97894dc7b1"
+  generated_content_sha256: "sha256:329e37e6abccf49c909d5dbef9236952ce74f982f8bc38d75d24242dc5bfa1bd"

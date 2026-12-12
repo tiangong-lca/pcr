@@ -1,10 +1,743 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85290"
-  title: "Other security services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.other-security-services"
+  classification_refs: "CPC 3.0 85290 limited to performed non-criminal civil administrative fingerprinting by a separate provider with authority-confirmed receipt"
+  covered_products: "One independently delivered civil fingerprinting service with verified receipt of the same original event and duplicate and correction reconciliation"
+  excluded_products: "Criminal or forensic work, eligibility or background decisions, standalone software, commissioning, appointment-only service and inseparable substantive bundles"
+  representative_product: "A contracted civil fingerprinting provider performs one required service, and the competent recipient confirms one valid filing event"
+  production_route: "Confirm the contracted civil service scope → perform the service → verify recipient acceptance and reconcile the original event"
+  market_state: "The service was performed and received, the eligible original event is closed, and relevant duplicate and correction outcomes are accounted for"
+functional_unit:
+  what: "Supply an independent fingerprinting service for one civil administrative event with valid receipt confirmed by the competent recipient"
+  how_much: "One completed and accepted original service event"
+  how_well: "Verify the civil service and contracted provider roles, actual completion, recipient confirmation of the same valid filing event and deduplicated final status"
+  how_long_or_cycle: "From attributable provision of service capacity for the declared cohort through verified receipt and closeout including applicable corrections by the declared cutoff"
+  reference_flow_link: "accepted_civil_fingerprint_event"
+system_boundary:
+  rules:
+    - rule_id: include_provider_activity
+      applies_to: "Actual delivery and receipt reconciliation"
+      rule: "Include provider resources for attributable readiness, actual delivery and reconciliation of accepted completion. Include actual corrective work attributable to the cohort. Use anonymous or aggregate evidence for all service counts and statuses."
+      source_ids:
+        - ny-dcjs-receipts-2024
+        - ghg-product-standard
+    - rule_id: separate_authority_functions
+      applies_to: "Recipient service boundary"
+      rule: "Use the recipient's confirmation as evidence of the service. Exclude the recipient's adjudication, criminal or forensic work, standalone screening, credentials or other eligibility decisions. Exclude separate commissioning, licensing and independent software services as outputs."
+      source_ids:
+        - unsd-cpc-3
+        - ny-dcjs-receipts-2024
+        - mn-dhs-vendor
+    - rule_id: separate_purchased_services
+      applies_to: "Supplier work and bundles"
+      rule: "Include measured ordinary support used by the provider only once. Separate supplier work and in-house coverage. Verify the deliverable and split ordinary shared support with a causal driver. Hold quantitative use when another material service cannot be split from the fingerprinting delivery."
+      source_ids:
+        - mn-dhs-vendor
+        - ghg-product-standard
+    - rule_id: screen_ordinary_resources
+      applies_to: "Provider and supplier environmental resources"
+      rule: "Screen attributable electricity, other utilities, equipment production and replacement, ordinary materials and waste, and purchased support. Match physical units and applicable geography at an aggregate level. Retain measured values, verified absence or an unresolved gap."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "A separate provider is responsible for the authorized civil service and actually commits attributable delivery resources"
+  starting_condition_role: "Start of the provider's service foreground, including ordinary attributable readiness for the declared cohort"
+  product_classification_scope: "CPC 3.0 85290 narrowed to independently performed and received non-criminal civil administrative fingerprinting"
+  recursive_input_rule: "Cover upstream provider electricity, general-purpose equipment and purchased ordinary workspace support where actually used and material"
+  upstream_dataset_requirement: "Match ordinary resource unit, supplier responsibility, broad environmental representativeness and measured coverage. Reconcile already included equipment or utilities."
+  disclosure: "Record the anonymous acceptance basis, aggregate scope and cutoff, treatment of rework and cancellation, and environmental coverage and allocation"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Third-party civil administrative fingerprinting service with confirmed receipt for one original event"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Non-criminal civil administrative service scope"
+    - "Distinct contracted provider and competent recipient roles"
+    - "Actual service delivered"
+    - "Anonymous evidence of valid receipt of the same original event"
+    - "Final state after duplicates and rework and cancellations"
+    - "Declared reporting and closeout cutoff"
+    - "Provider and supplier resource boundary and allocation"
+    - "Separate treatment of bundled services"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_civil_events
+    applies_to: "accepted_civil_fingerprint_event"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_valid_receipt to substantiate N distinct eligible acceptances in the declared service cohort. Count receipt of an actual service rather than booked appointments, charges, or repeats."
+  - id: preserve_resource_numerators
+    applies_to: "Agency-independent provider and supplier resources"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Retain the unit of each physically attributable resource or measured support activity and divide its quantity by N. Fees and public percentages are outside the resource calculation."
+process_map:
+  - id: provide_service_capacity
+    name: "Provide ordinary delivery capacity"
+    inclusion: "required"
+    inclusion_condition: "Attributable ordinary resources support the declared civil cohort"
+    role: "Record measured provider electricity and separately acquired ordinary support"
+    quantitative_reference: "Resources per valid receipt"
+  - id: deliver_civil_service
+    name: "Provide the contracted civil service"
+    inclusion: "required"
+    inclusion_condition: "The external provider actually performed the approved scope"
+    role: "Attribute ordinary equipment service and other relevant resource use"
+    quantitative_reference: "Resources per valid receipt"
+  - id: reconcile_civil_receipt
+    name: "Reconcile accepted civil delivery"
+    inclusion: "required"
+    inclusion_condition: "The competent recipient confirms valid receipt of the original qualifying event"
+    role: "Count one accepted original event"
+    quantitative_reference: "1 accepted civil service event"
+process_inventory:
+  - id: provide_service_capacity
+    label: "Provide ordinary delivery capacity"
+    inputs:
+      product:
+        - row_id: civil_office_electricity
+          role: "Civil service office electricity"
+          name: "Purchased grid electricity used for the civil service"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for aggregate measured provider electricity across the declared civil service boundary. Subdivide shared loads and reconcile independently covered supplier electricity."
+          amount:
+            expression: "Attributable civil service electricity in kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_civil_electricity
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: purchased_workspace_cleaning
+          role: "Purchased ordinary workspace cleaning"
+          name: "Purchased routine workspace cleaning service"
+          flow_type: "product"
+          property_unit: "Service operator time / h"
+          description: "Use only ordinary separately purchased cleaning performed for the provider operation. Split shared supplier visits and check whether facility packages already cover them."
+          amount:
+            expression: "Attributable and verified purchased workspace cleaning hours divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workspace_cleaning
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: deliver_civil_service
+    label: "Provide the contracted civil service"
+    inputs:
+      product:
+        - row_id: general_workstation_service
+          role: "General-purpose workstation equipment service"
+          name: "Service of general-purpose office workstation equipment"
+          flow_type: "product"
+          property_unit: "Equipment operating time / equipment-h"
+          description: "Use aggregated attributable ordinary equipment use. Match the upstream embodied equipment service to documented lifetime use and avoid counting equipment operation electricity under both equipment and electricity inputs."
+          amount:
+            expression: "Attributable general-purpose workstation equipment-hours divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation_use
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_civil_receipt
+    label: "Reconcile accepted civil delivery"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_civil_fingerprint_event
+          role: "Accepted civil fingerprinting service event"
+          name: "Third-party civil administrative fingerprinting service with confirmed receipt for one original event"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the original performed event after the competent recipient's valid receipt and correction status are reconciled using anonymous or aggregate evidence."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_valid_receipt
+              source_ids:
+                - unsd-cpc-3
+                - ny-dcjs-receipts-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: trace_ordinary_resources
+    applies_to: "Direct and shared environmental inputs"
+    rule: "Subdivide attributable delivery resources before allocation. Assign measured use directly where possible. For shared equipment, electricity or ordinary support, use documented equipment use or observed work directly related to consumption. Reconcile assigned and residual amounts to the same measured or supplier total."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: reconcile_accepted_and_rework
+    applies_to: "Duplicate, rework and canceled events"
+    rule: "Allocate actually incurred and evidenced work from unsuccessful, canceled and repeated events to the relevant service cohort where causal. Produce no separate output for that work. Reconcile all linked reports of the same original event before counting any valid receipt."
+    source_ids:
+      - ny-dcjs-receipts-2024
+      - ghg-product-standard
+  - rule_id: align_cohort_and_boundary
+    applies_to: "Cross-period and bundled activity"
+    rule: "Match the resource observation period and the acceptance cohort. Reconcile carried work and later corrections once to the affected cohort. Keep distinct supplier functions separate. Use service fees only as evidence of commercial roles. Require positive N for resource quantities per accepted event."
+    source_ids:
+      - mn-dhs-vendor
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_valid_receipt
+      process_id: "reconcile_civil_receipt"
+      flow_role: "One validated original civil service event"
+      record_type: "Anonymous completion and receipt attestation or matched aggregate reconciliation"
+      raw_fields: "Provider and recipient attested civil scope, eligible accepted total and reconciliation of excluded events"
+      collection_method: "Use provider and competent recipient attestations to verify actual delivery and valid receipt of the same original events. For aggregate evidence require matched scope and confirmation that duplicates, cancellations and linked corrections were reconciled."
+      unit: "Item(s)"
+      frequency: "Each anonymous accepted event or each attested cohort"
+      temporal_coverage: "Declared service and acceptance period with closeout cutoff"
+      site_scope: "Aggregate contracted provider and distinct competent recipient roles"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched attestation or reconciled and dated acceptance total with explicit exclusions"
+    - protocol_id: cp_civil_electricity
+      process_id: "provide_service_capacity"
+      flow_role: "Aggregate provider electricity"
+      record_type: "Aggregate meter or supplier energy summary"
+      raw_fields: "Electricity kWh, broad geographic coverage, observation period and ordinary resource boundary"
+      collection_method: "Trace measured electricity to the assessed service. For a shared pool use cp_resource_attribution and reconcile to measured total."
+      unit: "kWh"
+      frequency: "Each aggregate observation period"
+      temporal_coverage: "Included service activity and correction period"
+      site_scope: "Aggregate provider facility coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Documented meter coverage, matched observed activity and full resource reconciliation"
+    - protocol_id: cp_workstation_use
+      process_id: "deliver_civil_service"
+      flow_role: "General-purpose workstation service"
+      record_type: "Aggregate ordinary equipment use and lifetime evidence"
+      raw_fields: "Equipment-hours attributable to the cohort and aggregate documented equipment lifetime use"
+      collection_method: "Assign ordinary equipment use with observed activity and reconcile shared equipment. Match upstream embodied coverage to documented lifetime use and treat operational electricity once."
+      unit: "equipment-h"
+      frequency: "Each aggregate equipment observation period"
+      temporal_coverage: "Attributable provider service operation"
+      site_scope: "Aggregate ordinary provider equipment boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified use measure, lifetime basis and energy overlap check"
+    - protocol_id: cp_workspace_cleaning
+      process_id: "provide_service_capacity"
+      flow_role: "Purchased ordinary workspace cleaning"
+      record_type: "Aggregate supplier activity statement"
+      raw_fields: "Purchased support hours and scoped service evidence"
+      collection_method: "Assign actual purchased cleaning hours only to attributable activity. Verify supplier coverage against the included shared support pool."
+      unit: "h"
+      frequency: "Each aggregate supplier period"
+      temporal_coverage: "Actual supporting period for the declared cohort"
+      site_scope: "Pooled ordinary supplier facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier task scope, reconciled actual hours and overlap check"
+    - protocol_id: cp_resource_attribution
+      process_id: "provide_service_capacity"
+      flow_role: "Activity evidence for assigning shared resources"
+      record_type: "Aggregate observation or supplier resource statement"
+      raw_fields: "Observed support time, attributable resource total and allocation basis"
+      collection_method: "Document measured or observed activity for material resource pools and reconcile the attributed and residual quantities. Use only aggregated ordinary environmental activity."
+      unit: "h"
+      frequency: "Each observed resource interval"
+      temporal_coverage: "Service and associated closeout periods"
+      site_scope: "Aggregate assessed provider and supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supported causal driver, compatible unit and reconciled total"
+  calculation_rules:
+    - id: calc_accepted_events
+      applies_to: "accepted_civil_fingerprint_event"
+      rule: "Count once per eligible original event with valid receipt after exclusion and correction reconciliation. Use only verified totals and require positive N."
+      inputs:
+        - cp_valid_receipt
+      output: "Eligible count N in Item(s)"
+      source_ids:
+        - unsd-cpc-3
+        - ny-dcjs-receipts-2024
+    - id: calc_civil_electricity
+      applies_to: "civil_office_electricity"
+      rule: "Sum directly traced and causally allocated electricity and divide by N."
+      inputs:
+        - cp_civil_electricity
+        - cp_resource_attribution
+        - N
+      output: "kWh per accepted event"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_workstation_service
+      applies_to: "general_workstation_service"
+      rule: "Sum verified and attributable ordinary workstation equipment-hours and divide by N. Use an upstream equipment-service factor on a compatible lifetime and electricity basis."
+      inputs:
+        - cp_workstation_use
+        - cp_resource_attribution
+        - N
+      output: "equipment-h per accepted event"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_workspace_cleaning
+      applies_to: "purchased_workspace_cleaning"
+      rule: "Sum actual and separately evidenced purchased ordinary workspace cleaning hours attributable to the service and divide by N."
+      inputs:
+        - cp_workspace_cleaning
+        - cp_resource_attribution
+        - N
+      output: "h per accepted event"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_anonymous_receipt
+      applies_to: "Scope and eligible output"
+      requirement: "Verify actual independent civil service delivery and valid receipt using anonymous or aggregate evidence. Confirm original-event deduplication, correction closure and compatible period coverage."
+      evidence: "Matched provider and recipient aggregate summaries or anonymous attestation"
+    - id: quality_supplier_scope
+      applies_to: "Provider and supplier boundaries"
+      requirement: "Verify the nature of actual bought support and identify any overlapping in-house or separately supplied activity. Treat an inseparable wider service as unresolved for the scoped fingerprinting output."
+      evidence: "Supplier scope evidence, verified ordinary resource usage and boundary reconciliation"
+    - id: quality_ordinary_inventory
+      applies_to: "Environmental resource measurements"
+      requirement: "Verify representative period, physical unit, broad geography and activity evidence. Disclose important missing quantity or identity evidence and sensitivity to alternative causal allocations where relevant."
+      evidence: "Anonymized resource measurement summaries and resource pool reconciliation"
+validation_rules:
+  - rule_id: validate_civil_service_scope
+    applies_to: "Contractor and recipient roles"
+    rule: "Confirm the actual performed third-party civil service and the competent recipient's independent confirmation. Exclude criminal, adjudication, independent software and standalone setup work."
+    source_ids:
+      - unsd-cpc-3
+      - ny-dcjs-receipts-2024
+      - mn-dhs-vendor
+  - rule_id: validate_valid_receipt_count
+    applies_to: "Counted civil service"
+    rule: "Require anonymous or aggregate proof of actual delivery and receipt of the same original event. Reconcile duplicate and correction states, and exclude canceled, unresolved, unperformed and appointment-only events."
+    source_ids:
+      - ny-dcjs-receipts-2024
+      - ghg-product-standard
+  - rule_id: validate_material_resource_evidence
+    applies_to: "Foreground and supplier amounts"
+    rule: "Require N greater than zero and physically compatible and attributable quantities. Verify actual resource and supplier overlap resolution. Hold quantitative use for critical resource identity, coverage or amount gaps."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and evidence verification, apply per accepted original civil fingerprinting service for comparable independent contracted scope, period, ordinary resource use and broad environmental geography."
+  excluded_use: "Criminal services, independent screening and determinations, standalone software and setup, appointment counts or fee-based footprint estimates"
+  required_metadata: "Civil service scope, separate roles, anonymous evidence and aggregate acceptance coverage, cutoffs, environmental resource scope and causal allocation"
+  required_quality_disclosure: "Count completeness and deduplication, handling of cancellations and rework, any inseparable service bundle or shared supplier activity, and unresolved resources and review"
+  update_trigger: "Change in scope or provider responsibilities, confirmation or aggregate coverage, resource geography, ordinary purchased inputs or correction of material evidence"
+data_sources:
+  - id: "unsd-cpc-3"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 448](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=448)"
+    used_for: "Subclass 85290 explicitly includes fingerprinting services"
+  - id: "ny-dcjs-receipts-2024"
+    type: "official_guidance"
+    reference: "[New York State Division of Criminal Justice Services, RFP 2025-02, §§ 1.1–1.2, pp. 10–11](https://www.criminaljustice.ny.gov/pio/vendor/RFP%202025-02%20Final.pdf#page=11)"
+    used_for: "Retrospective evidence of an existing third-party service and authority-reported aggregate civil receipts. Individual acceptance and resource quantities remain unverified."
+  - id: "mn-dhs-vendor"
+    type: "official_guidance"
+    reference: "[Minnesota Department of Human Services, FAQs about IDEMIA, vendor agreement, payment and oversight](https://mn.gov/dhs/background-studies/faqs/idemia-transition/)"
+    used_for: "Separate Minnesota evidence of contracted service delivery and supplier compensation distinguished from the independent agency service"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Inventory boundary, attributable physical activity and allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8870f4afbd85f76ca2a3746b65f8748b8e86c72a569cb8735db72ab83e69bc39"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6117"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6117
+          line: 59
+          column: 1
+        end:
+          offset: 8777
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A separate provider is responsible for the authorized civil service and actually commits attributable delivery resources |\n| starting_condition_role | Start of the provider's service foreground, including ordinary attributable readiness for the declared cohort |\n| product_classification_scope | CPC 3.0 85290 narrowed to independently performed and received non-criminal civil administrative fingerprinting |\n| recursive_input_rule | Cover upstream provider electricity, general-purpose equipment and purchased ordinary workspace support where actually used and material |\n| upstream_dataset_requirement | Match ordinary resource unit, supplier responsibility, broad environmental representativeness and measured coverage. Reconcile already included equipment or utilities. |\n| disclosure | Record the anonymous acceptance basis, aggregate scope and cutoff, treatment of rework and cancellation, and environmental coverage and allocation |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| include_provider_activity | Actual delivery and receipt reconciliation | Include provider resources for attributable readiness, actual delivery and reconciliation of accepted completion. Include actual corrective work attributable to the cohort. Use anonymous or aggregate evidence for all service counts and statuses. | ny-dcjs-receipts-2024, ghg-product-standard |\n| separate_authority_functions | Recipient service boundary | Use the recipient's confirmation as evidence of the service. Exclude the recipient's adjudication, criminal or forensic work, standalone screening, credentials or other eligibility decisions. Exclude separate commissioning, licensing and independent software services as outputs. | unsd-cpc-3, ny-dcjs-receipts-2024, mn-dhs-vendor |\n| separate_purchased_services | Supplier work and bundles | Include measured ordinary support used by the provider only once. Separate supplier work and in-house coverage. Verify the deliverable and split ordinary shared support with a causal driver. Hold quantitative use when another material service cannot be split from the fingerprinting delivery. | mn-dhs-vendor, ghg-product-standard |\n| screen_ordinary_resources | Provider and supplier environmental resources | Screen attributable electricity, other utilities, equipment production and replacement, ordinary materials and waste, and purchased support. Match physical units and applicable geography at an aggregate level. Retain measured values, verified absence or an unresolved gap. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 192
+              line: 9
+              column: 1
+            end:
+              offset: 264
+              line: 9
+              column: 73
+          text: "# Third-party civil administrative fingerprinting with confirmed receipt"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6117
+              line: 59
+              column: 1
+            end:
+              offset: 6138
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_13550"
+      family: "allocation"
+      span:
+        start:
+          offset: 13550
+          line: 169
+          column: 1
+        end:
+          offset: 14879
+          line: 177
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_ordinary_resources | Direct and shared environmental inputs | Subdivide attributable delivery resources before allocation. Assign measured use directly where possible. For shared equipment, electricity or ordinary support, use documented equipment use or observed work directly related to consumption. Reconcile assigned and residual amounts to the same measured or supplier total. | ghg-product-standard |\n| reconcile_accepted_and_rework | Duplicate, rework and canceled events | Allocate actually incurred and evidenced work from unsuccessful, canceled and repeated events to the relevant service cohort where causal. Produce no separate output for that work. Reconcile all linked reports of the same original event before counting any valid receipt. | ny-dcjs-receipts-2024, ghg-product-standard |\n| align_cohort_and_boundary | Cross-period and bundled activity | Match the resource observation period and the acceptance cohort. Reconcile carried work and later corrections once to the affected cohort. Keep distinct supplier functions separate. Use service fees only as evidence of commercial roles. Require positive N for resource quantities per accepted event. | mn-dhs-vendor, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 192
+              line: 9
+              column: 1
+            end:
+              offset: 264
+              line: 9
+              column: 73
+          text: "# Third-party civil administrative fingerprinting with confirmed receipt"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 13550
+              line: 169
+              column: 1
+            end:
+              offset: 13590
+              line: 169
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20942"
+      family: "validation"
+      span:
+        start:
+          offset: 20942
+          line: 206
+          column: 1
+        end:
+          offset: 21984
+          line: 214
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_civil_service_scope | Contractor and recipient roles | Confirm the actual performed third-party civil service and the competent recipient's independent confirmation. Exclude criminal, adjudication, independent software and standalone setup work. | unsd-cpc-3, ny-dcjs-receipts-2024, mn-dhs-vendor |\n| validate_valid_receipt_count | Counted civil service | Require anonymous or aggregate proof of actual delivery and receipt of the same original event. Reconcile duplicate and correction states, and exclude canceled, unresolved, unperformed and appointment-only events. | ny-dcjs-receipts-2024, ghg-product-standard |\n| validate_material_resource_evidence | Foreground and supplier amounts | Require N greater than zero and physically compatible and attributable quantities. Verify actual resource and supplier overlap resolution. Hold quantitative use for critical resource identity, coverage or amount gaps. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 192
+              line: 9
+              column: 1
+            end:
+              offset: 264
+              line: 9
+              column: 73
+          text: "# Third-party civil administrative fingerprinting with confirmed receipt"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20942
+              line: 206
+              column: 1
+            end:
+              offset: 20964
+              line: 206
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_provider_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_6117"
+      source_span:
+        start:
+          offset: 7243
+          line: 74
+          column: 1
+        end:
+          offset: 7611
+          line: 74
+          column: 369
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_authority_functions"
+      identity_kind: "explicit"
+      unit_id: "normative_6117"
+      source_span:
+        start:
+          offset: 7612
+          line: 75
+          column: 1
+        end:
+          offset: 8006
+          line: 75
+          column: 395
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_purchased_services"
+      identity_kind: "explicit"
+      unit_id: "normative_6117"
+      source_span:
+        start:
+          offset: 8007
+          line: 76
+          column: 1
+        end:
+          offset: 8399
+          line: 76
+          column: 393
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "screen_ordinary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6117"
+      source_span:
+        start:
+          offset: 8400
+          line: 77
+          column: 1
+        end:
+          offset: 8775
+          line: 77
+          column: 376
+    - pointer: "/allocation_rules/0"
+      rule_id: "trace_ordinary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_13550"
+      source_span:
+        start:
+          offset: 13663
+          line: 173
+          column: 1
+        end:
+          offset: 14077
+          line: 173
+          column: 415
+    - pointer: "/allocation_rules/1"
+      rule_id: "reconcile_accepted_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_13550"
+      source_span:
+        start:
+          offset: 14078
+          line: 174
+          column: 1
+        end:
+          offset: 14471
+          line: 174
+          column: 394
+    - pointer: "/allocation_rules/2"
+      rule_id: "align_cohort_and_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_13550"
+      source_span:
+        start:
+          offset: 14472
+          line: 175
+          column: 1
+        end:
+          offset: 14877
+          line: 175
+          column: 406
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_civil_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_20942"
+      source_span:
+        start:
+          offset: 21037
+          line: 210
+          column: 1
+        end:
+          offset: 21346
+          line: 210
+          column: 310
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_valid_receipt_count"
+      identity_kind: "explicit"
+      unit_id: "normative_20942"
+      source_span:
+        start:
+          offset: 21347
+          line: 211
+          column: 1
+        end:
+          offset: 21665
+          line: 211
+          column: 319
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_material_resource_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_20942"
+      source_span:
+        start:
+          offset: 21666
+          line: 212
+          column: 1
+        end:
+          offset: 21982
+          line: 212
+          column: 317
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6117"
+      source_span:
+        start:
+          offset: 6117
+          line: 59
+          column: 1
+        end:
+          offset: 6138
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6117"
+      source_span:
+        start:
+          offset: 6166
+          line: 63
+          column: 1
+        end:
+          offset: 7170
+          line: 70
+          column: 164
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_13550"
+      source_span:
+        start:
+          offset: 13550
+          line: 169
+          column: 1
+        end:
+          offset: 13590
+          line: 169
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20942"
+      source_span:
+        start:
+          offset: 20942
+          line: 206
+          column: 1
+        end:
+          offset: 20964
+          line: 206
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8870f4afbd85f76ca2a3746b65f8748b8e86c72a569cb8735db72ab83e69bc39"
+  generated_content_sha256: "sha256:384b65a78bf8eedcc29ff5bb0635e21fba60fd7aca0aafa4f23ceee126d2641a"

@@ -1,10 +1,896 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71337"
-  title: "Travel insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.travel-insurance-services"
+  classification_refs: "CPC 3.0 71337, narrower scope covering direct first-party pre-departure cancellation under an evidenced single-trip travel policy"
+  covered_products: "One operationally attributable cancellation cover for one identified leisure trip and insured party or covered group, issued as standalone cover or as an identifiable policy component"
+  excluded_products: "Annual or multi-trip cover, inseparable bundles and other benefits, motor insurance, standalone brokerage and reinsurance, trip performance, medical care and independent dispute resolution"
+  representative_product: "One effective pre-departure cancellation cover in a single-trip leisure policy, with evidenced underwriting and servicing and actual attributable claim work if any"
+  production_route: "Verify exposure and terms → bind and issue cover → administer effective cover → handle actual linked claims and close out or report outstanding work"
+  market_state: "Protection actually in force for the covered trip and recipients during the declared interval, with attributable handling through the study cutoff"
+functional_unit:
+  what: "Assume and administer first-party financial risk of eligible pre-departure cancellation for one identified leisure trip"
+  how_much: "One evidenced effective cancellation-cover interval for one trip under one direct insurer's single-trip policy, covering the stated insured party or group"
+  how_well: "Verify binding, contractual applicability, the covered trip and recipients, relevant risks and exclusions, limits and deductibles, any endorsements, and the disposition or status of linked claims"
+  how_long_or_cycle: "Use the actual cancellation attachment and ending dates under the applicable terms. Attribute binding work before attachment and attributable claim work after the end of cover through documented closure or the stated observation cutoff."
+  reference_flow_link: "cancellation_cover"
+system_boundary:
+  rules:
+    - rule_id: boundary_cover
+      applies_to: "insurance protection"
+      rule: "Include attributable eligibility review, underwriting and binding, policy issuance, endorsements, in-force administration and expiry or early termination of cancellation cover. Verify its attachment and end against the actual policy schedule, wording, booking and relevant change records. Preserve the separation from in-trip cover, separate broker services, any reinsurance risk transfer and general investment operations."
+      source_ids:
+        - unsd-cpc3-travel-2025
+        - fos-drn-6033939
+        - fos-drn-4401522
+        - red-sands-sfcr-2024
+    - rule_id: boundary_claim
+      applies_to: "cancellation cases"
+      rule: "Include actual insurer or delegated case intake, checking booking, cancellation and refund records, assessing the claim, recording decisions, administering payment or denial, any linked recovery, and insurer-side handling of complaints or reopened cases. Keep occurrence, report, outcome, and closure or cutoff distinct. Include actual work on declined cases. Record later claimant recovery and independent ombudsman work outside this insurer service."
+      source_ids:
+        - fos-drn-6033939
+        - fos-drn-4401522
+    - rule_id: boundary_exposure
+      applies_to: "underlying travel and accounts"
+      rule: "Record bookings, penalties, refunds, excesses, premiums, reserves, indemnities, charge deductions and recoveries as exposure, contract or financial evidence. Keep actual transport, lodging, booking consumption, health care, repatriation and separately purchased distribution outside this inventory. The canceled trip creates no avoided-travel credit. A claims payment does not determine resources or prove delivery of underlying activities."
+      source_ids:
+        - unsd-cpc3-travel-2025
+        - fos-drn-6033939
+        - fos-drn-4401522
+    - rule_id: boundary_resources
+      applies_to: "supplier and asset boundaries"
+      rule: "Screen actual office energy, equipment use and lifecycle shares, hosted computing and storage, telecommunications, paper, dispatch, outsourced casework, travel, waste and direct releases. Include attributable delegated work purchased for delivery even if another firm performs it. Record the purchased service or its evidenced constituents once and distinguish it from a separately purchased brokerage policyholder service."
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+        - red-sands-sfcr-2024
+boundary_abstraction:
+  declared_starting_condition: "Identified trip and scope of cover requested for the insured party or group. Include attributable work leading to the actual binding of cancellation protection."
+  starting_condition_role: "Trip booking, inquiry and application evidence define assessed exposure, terms and the parties."
+  product_classification_scope: "Direct pre-departure cancellation underwriting and administration for one insured single leisure trip within CPC 3.0 subclass 71337"
+  recursive_input_rule: "Existing bookings and policies establish exposure and lineage. Link each attributable contracted operating service either as a scoped supplier inventory or through verified constituent exchanges."
+  upstream_dataset_requirement: "Match the actual suppliers, locations, technology, time and boundaries for energy, office materials, capital equipment, digital operation, contracted casework, travel and waste treatment where material."
+  disclosure: "Disclose insurer and delivery roles, statement of coverage and work boundaries, reporting window, claim follow-up, operating sites, provider inclusions, allocation choices and missing exchanges."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Effective single-trip pre-departure cancellation insurance cover"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Risk-bearing insurer and market or jurisdiction"
+    - "non-identifying keys for the policy and cancellation cover and trip"
+    - "covered-party scope or group count"
+    - "policy wording edition and any endorsement"
+    - "booked trip timing and covered geography"
+    - "actual cancellation attachment and end event with dates and time basis"
+    - "covered cancellation risks and exclusions"
+    - "limit and deductible with currency and basis"
+    - "bundle and distribution channel scope"
+    - "servicing sites and contracted roles"
+    - "claim outcome or outstanding status and observation cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: cover_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count effective cover by the stable insurer, policy, trip and cancellation-component key using cp_cover. Use the documented effective interval to confirm the single cover. Do not normalize by premium, travelers or claims."
+  - id: cover_comparability
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Pool only comparable jurisdiction, service channel, cover terms, trip exposures, actual duration and claims maturity. Report materially different or shortened coverage separately unless an evidenced treatment preserves equivalence."
+process_map:
+  - id: bind
+    name: "Underwrite and issue single-trip cancellation cover"
+    inclusion: "required"
+    inclusion_condition: "Review, document and bind cover that becomes effective"
+    role: "foreground preparation"
+    quantitative_reference: "per reference flow"
+  - id: administer
+    name: "Administer cancellation cover"
+    inclusion: "required"
+    inclusion_condition: "Maintain the effective cover, record changes and reconcile cover at its end"
+    role: "foreground delivery"
+    quantitative_reference: "per reference flow"
+  - id: claims
+    name: "Handle and follow up cancellation claims"
+    inclusion: "conditional"
+    inclusion_condition: "Cancellation inquiry involves actual case work, or an actual claim or related insurer-side follow-up was recorded"
+    role: "foreground support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: bind
+    label: "Underwrite and issue single-trip cancellation cover"
+    inputs:
+      product:
+        - row_id: bind_power
+          role: "Electricity for binding work"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include measured electricity for assessing eligibility, configuring the cancellation benefit and binding cover. Match each site's supply voltage and geography."
+          amount:
+            expression: "Measured or record-supported attributable exchange amount per reference flow from cp_bind_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bind_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: administer
+    label: "Administer cancellation cover"
+    inputs:
+      product:
+        - row_id: admin_power
+          role: "Electricity for policy administration"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure attributable office, workstation and support power for the in-force service. Reconcile loads assigned to underwriting or claims and any loads already included in a supplier's inventory."
+          amount:
+            expression: "Measured or record-supported attributable exchange amount per reference flow from cp_admin_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_admin_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: hosting_compute
+          role: "Hosted computing instance service"
+          name: "Hosted virtual computing instance service"
+          flow_type: "product"
+          property_unit: "Service use time / instance-hour"
+          description: "Use this exchange when the actual operator procures a hosted virtual instance to run in-scope workflows. Declare region, configuration, use and supplier scope. An instance-hour needs a supported supplier inventory for energy and infrastructure."
+          amount:
+            expression: "Measured or record-supported attributable exchange amount per reference flow from cp_hosting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: workstation_share
+          role: "Office computer workstation share"
+          name: "Office computer workstation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record a measured attributable share for an actual device that supports the scoped service. Match configuration and use to the supported manufacturing and end-of-life inventory and retain a shared asset ledger."
+          amount:
+            expression: "Measured or record-supported attributable exchange amount per reference flow from cp_workstation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_workstation
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: policy_paper
+          role: "Uncoated copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual paper use for printed coverage records. Separate paper stock, consumption and waste evidence."
+          amount:
+            expression: "Measured or record-supported attributable exchange amount per reference flow from cp_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: cancellation_cover
+          role: "Effective cancellation cover"
+          name: "Effective single-trip pre-departure cancellation insurance cover"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count only evidenced effective cancellation cover for the identified trip. Attach any attributable claim handling through the same reporting cutoff without repeating the output."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cover
+              source_ids:
+                - unsd-cpc3-travel-2025
+                - fos-drn-6033939
+                - fos-drn-4401522
+            ranges: []
+      waste:
+        - row_id: waste_policy_paper
+          role: "Discarded uncoated office copy paper"
+          name: "Discarded uncoated office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record this stream only when discarded paper arises. Verify actual weight and routed treatment. The act of printing a policy does not establish the amount or treatment of waste."
+          amount:
+            expression: "Measured or record-supported attributable exchange amount per reference flow from cp_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      elementary:
+        []
+  - id: claims
+    label: "Handle and follow up cancellation claims"
+    inputs:
+      product:
+        - row_id: claims_power
+          role: "Electricity for case handling"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Collect energy for the actual linked cancellation casework, including documented work after the coverage interval. Count provider energy separately only to the extent it falls outside a linked supplier service inventory."
+          amount:
+            expression: "Measured or record-supported attributable exchange amount per reference flow from cp_claims_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_claims_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: external_assessment
+          role: "Contracted cancellation claim file assessment"
+          name: "Contracted cancellation claim file assessment"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record a completed file assessment actually commissioned for the insurer's cancellation claim handling. Verify actual delivery and its inventory boundary. A separately provided medical evaluation for a traveler or a review by an independent ombudsman belongs outside this exchange."
+          amount:
+            expression: "Measured or record-supported attributable exchange amount per reference flow from cp_assessment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assessment
+              source_ids:
+                - fos-drn-6033939
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_bundle
+    applies_to: "mixed benefits and routes"
+    rule: "Directly assign resource records to the cancellation component first. For a shared underwriting, servicing or casework pool, use a substantiated use driver such as comparable measured task minutes or metered processing for the complete pool in its actual interval. Include all components and users in the denominator. Do not assume an equal split or use benefit limits, premium share or payouts as operational drivers. Without defensible attribution, report the component as unresolved and do not produce a standalone result."
+    source_ids:
+      - jrc-ilcd-detailed-guidance-2010
+      - unsd-cpc3-travel-2025
+  - rule_id: allocate_cohort
+    applies_to: "issued covers and conditional work"
+    rule: "Retain both successful and unsuccessful application activity in the appropriate operational pools, reconcile the evidenced share assigned to eligible cover, and document the treatment of unsuccessfully bound business. Assign linked actual claim workload to the original cover and retain no-claim covers in the denominator. Do not model separately sold services or financial recoveries as co-products of cancellation cover."
+    source_ids:
+      - fos-drn-6033939
+      - fos-drn-4401522
+      - jrc-ilcd-detailed-guidance-2010
+  - rule_id: allocate_assets
+    applies_to: "equipment, suppliers and support"
+    rule: "Match equipment use to a supported total lifetime service denominator or an already evidenced manufacturing share of the observation period. Conserve the whole manufacturing burden across all user groups and periods, document any residual or uncertainty, and retain measured use energy, service supplier scope and end-of-life burdens on a reconciled basis. Do not reapply the full asset inventory each period."
+    source_ids:
+      - jrc-ilcd-detailed-guidance-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_cover
+      process_id: "administer"
+      flow_role: "cancellation_cover"
+      record_type: "policy and exposure register"
+      raw_fields: "insurer; non-identifying policy, trip and component keys; party scope; wording and versions; binding and actual attachment/end time; eligible geography; limits and deductible; channel; endorsements"
+      collection_method: "Link policy schedule, booking evidence and current or historical coverage records; isolate the component and reconcile amendments and no-claim terms"
+      unit: "Item(s)"
+      frequency: "each binding, change and actual cover end"
+      temporal_coverage: "application and binding through end of cover"
+      site_scope: "insurer and delegated administrators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "actual schedule and governing wording, scope crosswalk and deduplicated register"
+    - protocol_id: cp_case_work
+      process_id: "claims"
+      flow_role: "claim and follow-up tasks"
+      record_type: "case and workload register"
+      raw_fields: "cover key; allegation or occurrence date; reporting date; assigned work, task durations and providers; decision, closure, reopening, complaint and cutoff; recovery status"
+      collection_method: "Join linked claims and insurer complaints, including declined cases and cases still pending. Record evidenced no-claim status separately and collect only non-identifying data."
+      unit: "task minute"
+      frequency: "each work entry and case transition"
+      temporal_coverage: "from intake to closure or observation cutoff, including post-cover work"
+      site_scope: "insurer and delegated claim handlers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled case and task logs; recoveries evidenced separately"
+    - protocol_id: cp_bind_power
+      process_id: "bind"
+      flow_role: "bind_power"
+      record_type: "utility and task records"
+      raw_fields: "site; supply and voltage; meter interval and kWh; stage and task driver totals; provider coverage; standby"
+      collection_method: "Collect submetered use or meter totals with actual causal shares. Reconcile site/stage totals and remove provider-covered usage."
+      unit: "kWh"
+      frequency: "each meter interval, with periodic pool reconciliation"
+      temporal_coverage: "attributable work through the applicable handling cutoff"
+      site_scope: "actual internal, outsourced or part-shared sites in scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter logs or invoices, power profile and positive denominator evidence"
+    - protocol_id: cp_admin_power
+      process_id: "administer"
+      flow_role: "admin_power"
+      record_type: "utility and task records"
+      raw_fields: "site; supply and voltage; meter interval and kWh; stage and task driver totals; provider coverage; standby"
+      collection_method: "Collect submetered use or meter totals with actual causal shares. Reconcile site/stage totals and remove provider-covered usage."
+      unit: "kWh"
+      frequency: "each meter interval, with periodic pool reconciliation"
+      temporal_coverage: "attributable work through the applicable handling cutoff"
+      site_scope: "actual internal, outsourced or part-shared sites in scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter logs or invoices, power profile and positive denominator evidence"
+    - protocol_id: cp_claims_power
+      process_id: "claims"
+      flow_role: "claims_power"
+      record_type: "utility and task records"
+      raw_fields: "site; supply and voltage; meter interval and kWh; stage and task driver totals; provider coverage; standby"
+      collection_method: "Collect submetered use or meter totals with actual causal shares. Reconcile site/stage totals and remove provider-covered usage."
+      unit: "kWh"
+      frequency: "each meter interval, with periodic pool reconciliation"
+      temporal_coverage: "attributable work through the applicable handling cutoff"
+      site_scope: "actual internal, outsourced or part-shared sites in scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter logs or invoices, power profile and positive denominator evidence"
+    - protocol_id: cp_hosting
+      process_id: "administer"
+      flow_role: "hosting_compute"
+      record_type: "contract and metered service records"
+      raw_fields: "provider, service region, allocated instance-hours and configuration; billing metering and upstream inventory boundary"
+      collection_method: "Verify the actually used hosted compute unit, region, configuration and supplier inventory scope. Keep distinct storage and network exchanges or document their inclusion in the provider inventory."
+      unit: "instance-hour"
+      frequency: "each supplier activity and inventory period"
+      temporal_coverage: "applicable service intervals through cutoff"
+      site_scope: "actual hosting provider and data-centre geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider usage exports, supplier inventory and service boundary reconciliation"
+    - protocol_id: cp_workstation
+      process_id: "administer"
+      flow_role: "workstation_share"
+      record_type: "equipment and utilization register"
+      raw_fields: "asset ID and configuration; attributable and total service activity; supported life or period fraction; existing allocations; repair and retirement scope"
+      collection_method: "Link measured utilization to verified manufacture and lifetime or pre-attributed period share; reconcile use and assigned fraction across departments and periods."
+      unit: "Item(s)"
+      frequency: "each asset assignment and accounting interval"
+      temporal_coverage: "actual supporting use through cutoff, with lifetime ledger"
+      site_scope: "identifiable owned or leased devices and recorded sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset ledger, actual utilization and supported denominator"
+    - protocol_id: cp_paper
+      process_id: "administer"
+      flow_role: "policy_paper; waste_policy_paper"
+      record_type: "materials and waste records"
+      raw_fields: "paper grade; unit mass or measured kg; stock and issue records; waste weight and route"
+      collection_method: "Weigh paper or convert actual counts with verified unit mass. Reconcile input, stock and routed waste separately."
+      unit: "kg"
+      frequency: "each issue or waste collection interval"
+      temporal_coverage: "actual administration through cover close or declared cutoff"
+      site_scope: "sites using or discarding the paper"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "stock reconciliation, physical measurements and treatment records"
+    - protocol_id: cp_assessment
+      process_id: "claims"
+      flow_role: "external_assessment"
+      record_type: "commissioned casework record"
+      raw_fields: "linked claim key; scope; commissioned work and actual delivery; provider location; any rework or covered constituent resources"
+      collection_method: "Match delivered case review to the commissioning record and corroborate the inventory boundary. Record distinct outsourced activities as individual exchanges when required."
+      unit: "Item(s)"
+      frequency: "each verified assessment delivery"
+      temporal_coverage: "case handling through actual closure or observation cutoff"
+      site_scope: "actual commissioned casework providers and sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "work order and delivered review, supplier inventory with attribution evidence"
+    - protocol_id: cp_other_resources
+      process_id: "administer"
+      flow_role: "other verified material exchanges"
+      record_type: "source-specific physical and service records"
+      raw_fields: "specific exchange, route or compartment, measured or supplier amount and native unit, scope, overlap and completeness"
+      collection_method: "Audit all binding, administration and claims operations, supplier and asset records. Screen for actual transport, supplies, telecommunications, server storage, utilities, fuels, refrigerants, wastes and releases; retain each actual material exchange separately."
+      unit: "observed unit of each specific exchange"
+      frequency: "each event, supplier activity or meter period"
+      temporal_coverage: "all actual delivery and included follow-up"
+      site_scope: "insurer and confirmed service suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "evidence for presence or absence, actual flow identity and matched supply or treatment"
+  calculation_rules:
+    - id: normalize_cover
+      applies_to: "all inventory rows"
+      rule: "For a comparable cohort with positive effective count N, divide each attributable exchange total by N. Count each effective key once, including no-claim covers. Directly attributed casework stays linked to the original cohort; record unresolved or immature tail separately."
+      inputs:
+        - cp_cover
+        - cp_case_work
+        - "attributable exchange totals"
+      output: "amount per reference flow"
+      source_ids:
+        - fos-drn-6033939
+        - fos-drn-4401522
+    - id: share_resources
+      applies_to: "all inventory rows"
+      rule: "Assign each same-unit pool using its measured total multiplied by the eligible driver divided by the positive driver total for all users of that pool and interval. Add direct measured amounts once. Reconcile assigned shares, other users and residual to the original total before normalizing."
+      inputs:
+        - cp_bind_power
+        - cp_admin_power
+        - cp_claims_power
+        - cp_hosting
+        - cp_workstation
+        - cp_case_work
+        - cp_other_resources
+        - "observed pool and driver totals"
+      output: "attributable exchange amount per reference flow"
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+  data_quality_requirements:
+    - id: quality_terms
+      applies_to: "cancellation_cover"
+      requirement: "Confirm actual distinct cancellation cover and policy wording for the study, source of dates, and evidence of an attributable component, especially for a bundle. A retail product description or historical decision cannot establish actual study terms."
+      evidence: "cp_cover; fos-drn-6033939; fos-drn-4401522"
+    - id: quality_case
+      applies_to: "claims"
+      requirement: "Verify presence or absence of case activity. Distinguish no claim, declined, settled, outstanding and reopened. Reconcile each case to the original cover and record closure or incomplete follow-up. Use comparable cohort maturity for comparisons and disclose unresolved tail work."
+      evidence: "cp_case_work; cp_assessment"
+    - id: quality_inventory
+      applies_to: "all inventory rows"
+      requirement: "Retain raw activity, unit conversion, causal drivers, provider and asset boundaries, unknown amounts and uncertainty. Claim payments or other financial records alone cannot establish resource amounts or an environmental range."
+      evidence: "cp_bind_power; cp_admin_power; cp_claims_power; cp_hosting; cp_workstation; cp_paper; cp_other_resources"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "reference and contract boundary"
+    rule: "Require every qualifier and one effective insured trip-cancellation cover linked to cancellation_cover. Verify the named risk bearer, issued policy, separate timing of the cancellation benefit, covered party or group and traceable component. Reject non-effective quotes, annual multi-trip coverage and unsupported allocation of a mixed bundle."
+    source_ids:
+      - unsd-cpc3-travel-2025
+      - fos-drn-6033939
+      - fos-drn-4401522
+  - rule_id: validate_followup
+    applies_to: "cases and reporting"
+    rule: "Require observed relation to the effective cover, separate cover and claims dates, and supported case status or no-claim status. Check declined and reopened workloads where applicable. Require cutoff and remaining open-work disclosure. Prevent treating claims payments, refunds, canceled travel or independently provided assistance as physical service inputs or credits."
+    source_ids:
+      - fos-drn-6033939
+      - fos-drn-4401522
+  - rule_id: validate_inventory
+    applies_to: "inputs, waste and supplier coverage"
+    rule: "Match every material flow to an appropriate technology, site, unit and supplier boundary. Reconcile allocation drivers and cohort counts, asset conservation and provider overlap. Require material gaps to be visible, and distinguish an observed lack of use from data unavailability."
+    source_ids:
+      - jrc-ilcd-detailed-guidance-2010
+published_dataset_profile:
+  dataset_role: "Operational inventory for an effective single-trip cancellation cover"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "The operational contribution of evidenced direct cancellation protection in a matching service scenario with explicit cover, region and follow-up bounds"
+  excluded_use: "Whole travel package or annual cover, claim entitlement, travel or medical footprint, insurance-associated or financed emissions, and comparisons without equivalent coverage and observation"
+  required_metadata: "All reference qualifiers; scope of delegated operations and exclusions; treatment of claims after the effective interval; inventory and supplier locations; cohort definition and allocation evidence"
+  required_quality_disclosure: "Unresolved exchange identities, missing or imputed resource amounts, boundary overlap checks, allocation uncertainty, actual claims maturity and any outstanding work"
+  update_trigger: "Material change in cover terms, jurisdiction, eligibility, allocation, outsourcing, claims maturity or evidence for inventory or comparability"
+data_sources:
+  - id: "unsd-cpc3-travel-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=387), PDF p. 387, subclass 71337."
+    used_for: "Wider travel-risk underwriting boundary, example benefit package, and explicit exclusion of motor vehicle insurance"
+  - id: "fos-drn-6033939"
+    type: "official_guidance"
+    reference: "[UK Financial Ombudsman Service decision DRN-6033939](https://www.financial-ombudsman.org.uk/decision/DRN-6033939.pdf), PDF pp. 1–4. Purchase, claim, payment and insurer complaint response on p. 1, policy and eligibility provisions on pp. 2–3, settlement and final decision on pp. 3–4."
+    used_for: "Actual single-trip purchase, insured cancellation component, insurer's role and paid outcome. The public decision gives excerpts of the actual terms and IPID. The full schedule, wording edition, channel, exact cover dates, workload and resource amounts require study records."
+  - id: "fos-drn-4401522"
+    type: "official_guidance"
+    reference: "[UK Financial Ombudsman Service decision DRN-4401522](https://www.financial-ombudsman.org.uk/decision/DRN-4401522.pdf), PDF pp. 1–3, purchase and claim facts, policy's period-of-insurance provision, decision."
+    used_for: "Separate actual Euroins single-trip case with evidenced cancellation timing, later attachment of other cover and declined accommodation claim. No default contract start rule, claim frequency or operating quantities."
+  - id: "red-sands-sfcr-2024"
+    type: "dataset"
+    reference: "[Red Sands Group Solvency and Financial Condition Report for FY2024](https://redsands.gi/uploads/docs/Red_Sands_Group_SFCR_2024_FINAL.pdf#page=5), published 20 May 2025, pp. 4–6, sections A.1 and A.2."
+    used_for: "Legal entity underwrites travel insurance and uses UK distribution partners. Group disclosures do not identify the case's retailer, contract edition, activities or per-cover inventory."
+  - id: "jrc-ilcd-detailed-guidance-2010"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook Detailed Guidance, JRC48157](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157), §§7.9.2 and 7.9.3.2."
+    used_for: "General subdivision and causal allocation of shared resources. Product-specific drivers, scope decisions and reconciliation need foreground evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c7e656de2352c705c34a60f69e14aa14d8527d7c4a2b0823e8e3b7416cec12e3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6969"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6969
+          line: 58
+          column: 1
+        end:
+          offset: 10482
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified trip and scope of cover requested for the insured party or group. Include attributable work leading to the actual binding of cancellation protection. |\n| starting_condition_role | Trip booking, inquiry and application evidence define assessed exposure, terms and the parties. |\n| product_classification_scope | Direct pre-departure cancellation underwriting and administration for one insured single leisure trip within CPC 3.0 subclass 71337 |\n| recursive_input_rule | Existing bookings and policies establish exposure and lineage. Link each attributable contracted operating service either as a scoped supplier inventory or through verified constituent exchanges. |\n| upstream_dataset_requirement | Match the actual suppliers, locations, technology, time and boundaries for energy, office materials, capital equipment, digital operation, contracted casework, travel and waste treatment where material. |\n| disclosure | Disclose insurer and delivery roles, statement of coverage and work boundaries, reporting window, claim follow-up, operating sites, provider inclusions, allocation choices and missing exchanges. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cover` | insurance protection | Include attributable eligibility review, underwriting and binding, policy issuance, endorsements, in-force administration and expiry or early termination of cancellation cover. Verify its attachment and end against the actual policy schedule, wording, booking and relevant change records. Preserve the separation from in-trip cover, separate broker services, any reinsurance risk transfer and general investment operations. | `unsd-cpc3-travel-2025`, `fos-drn-6033939`, `fos-drn-4401522`, `red-sands-sfcr-2024` |\n| `boundary_claim` | cancellation cases | Include actual insurer or delegated case intake, checking booking, cancellation and refund records, assessing the claim, recording decisions, administering payment or denial, any linked recovery, and insurer-side handling of complaints or reopened cases. Keep occurrence, report, outcome, and closure or cutoff distinct. Include actual work on declined cases. Record later claimant recovery and independent ombudsman work outside this insurer service. | `fos-drn-6033939`, `fos-drn-4401522` |\n| `boundary_exposure` | underlying travel and accounts | Record bookings, penalties, refunds, excesses, premiums, reserves, indemnities, charge deductions and recoveries as exposure, contract or financial evidence. Keep actual transport, lodging, booking consumption, health care, repatriation and separately purchased distribution outside this inventory. The canceled trip creates no avoided-travel credit. A claims payment does not determine resources or prove delivery of underlying activities. | `unsd-cpc3-travel-2025`, `fos-drn-6033939`, `fos-drn-4401522` |\n| `boundary_resources` | supplier and asset boundaries | Screen actual office energy, equipment use and lifecycle shares, hosted computing and storage, telecommunications, paper, dispatch, outsourced casework, travel, waste and direct releases. Include attributable delegated work purchased for delivery even if another firm performs it. Record the purchased service or its evidenced constituents once and distinguish it from a separately purchased brokerage policyholder service. | `jrc-ilcd-detailed-guidance-2010`, `red-sands-sfcr-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 269
+              line: 8
+              column: 53
+          text: "# Single-trip travel cancellation insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6969
+              line: 58
+              column: 1
+            end:
+              offset: 6990
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18630"
+      family: "allocation"
+      span:
+        start:
+          offset: 18630
+          line: 249
+          column: 1
+        end:
+          offset: 20446
+          line: 257
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_bundle` | mixed benefits and routes | Directly assign resource records to the cancellation component first. For a shared underwriting, servicing or casework pool, use a substantiated use driver such as comparable measured task minutes or metered processing for the complete pool in its actual interval. Include all components and users in the denominator. Do not assume an equal split or use benefit limits, premium share or payouts as operational drivers. Without defensible attribution, report the component as unresolved and do not produce a standalone result. | `jrc-ilcd-detailed-guidance-2010`, `unsd-cpc3-travel-2025` |\n| `allocate_cohort` | issued covers and conditional work | Retain both successful and unsuccessful application activity in the appropriate operational pools, reconcile the evidenced share assigned to eligible cover, and document the treatment of unsuccessfully bound business. Assign linked actual claim workload to the original cover and retain no-claim covers in the denominator. Do not model separately sold services or financial recoveries as co-products of cancellation cover. | `fos-drn-6033939`, `fos-drn-4401522`, `jrc-ilcd-detailed-guidance-2010` |\n| `allocate_assets` | equipment, suppliers and support | Match equipment use to a supported total lifetime service denominator or an already evidenced manufacturing share of the observation period. Conserve the whole manufacturing burden across all user groups and periods, document any residual or uncertainty, and retain measured use energy, service supplier scope and end-of-life burdens on a reconciled basis. Do not reapply the full asset inventory each period. | `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 269
+              line: 8
+              column: 53
+          text: "# Single-trip travel cancellation insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18630
+              line: 249
+              column: 1
+            end:
+              offset: 18670
+              line: 249
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29555"
+      family: "validation"
+      span:
+        start:
+          offset: 29555
+          line: 289
+          column: 1
+        end:
+          offset: 30959
+          line: 297
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | reference and contract boundary | Require every qualifier and one effective insured trip-cancellation cover linked to `cancellation_cover`. Verify the named risk bearer, issued policy, separate timing of the cancellation benefit, covered party or group and traceable component. Reject non-effective quotes, annual multi-trip coverage and unsupported allocation of a mixed bundle. | `unsd-cpc3-travel-2025`, `fos-drn-6033939`, `fos-drn-4401522` |\n| `validate_followup` | cases and reporting | Require observed relation to the effective cover, separate cover and claims dates, and supported case status or no-claim status. Check declined and reopened workloads where applicable. Require cutoff and remaining open-work disclosure. Prevent treating claims payments, refunds, canceled travel or independently provided assistance as physical service inputs or credits. | `fos-drn-6033939`, `fos-drn-4401522` |\n| `validate_inventory` | inputs, waste and supplier coverage | Match every material flow to an appropriate technology, site, unit and supplier boundary. Reconcile allocation drivers and cohort counts, asset conservation and provider overlap. Require material gaps to be visible, and distinguish an observed lack of use from data unavailability. | `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 269
+              line: 8
+              column: 53
+          text: "# Single-trip travel cancellation insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29555
+              line: 289
+              column: 1
+            end:
+              offset: 29577
+              line: 289
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_cover"
+      identity_kind: "explicit"
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 8283
+          line: 73
+          column: 1
+        end:
+          offset: 8839
+          line: 73
+          column: 557
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 8840
+          line: 74
+          column: 1
+        end:
+          offset: 9374
+          line: 74
+          column: 535
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_exposure"
+      identity_kind: "explicit"
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 9375
+          line: 75
+          column: 1
+        end:
+          offset: 9938
+          line: 75
+          column: 564
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 9939
+          line: 76
+          column: 1
+        end:
+          offset: 10480
+          line: 76
+          column: 542
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_bundle"
+      identity_kind: "explicit"
+      unit_id: "normative_18630"
+      source_span:
+        start:
+          offset: 18743
+          line: 253
+          column: 1
+        end:
+          offset: 19381
+          line: 253
+          column: 639
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_18630"
+      source_span:
+        start:
+          offset: 19382
+          line: 254
+          column: 1
+        end:
+          offset: 19939
+          line: 254
+          column: 558
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_18630"
+      source_span:
+        start:
+          offset: 19940
+          line: 255
+          column: 1
+        end:
+          offset: 20444
+          line: 255
+          column: 505
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_29555"
+      source_span:
+        start:
+          offset: 29650
+          line: 293
+          column: 1
+        end:
+          offset: 30116
+          line: 293
+          column: 467
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_followup"
+      identity_kind: "explicit"
+      unit_id: "normative_29555"
+      source_span:
+        start:
+          offset: 30117
+          line: 294
+          column: 1
+        end:
+          offset: 30574
+          line: 294
+          column: 458
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_29555"
+      source_span:
+        start:
+          offset: 30575
+          line: 295
+          column: 1
+        end:
+          offset: 30957
+          line: 295
+          column: 383
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 6969
+          line: 58
+          column: 1
+        end:
+          offset: 6990
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 7018
+          line: 62
+          column: 1
+        end:
+          offset: 8210
+          line: 69
+          column: 212
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18630"
+      source_span:
+        start:
+          offset: 18630
+          line: 249
+          column: 1
+        end:
+          offset: 18670
+          line: 249
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29555"
+      source_span:
+        start:
+          offset: 29555
+          line: 289
+          column: 1
+        end:
+          offset: 29577
+          line: 289
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c7e656de2352c705c34a60f69e14aa14d8527d7c4a2b0823e8e3b7416cec12e3"
+  generated_content_sha256: "sha256:730d726951428ce0862a94917daa6754fa31ce82353d2570cee9953bef3f9af2"

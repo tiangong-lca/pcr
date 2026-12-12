@@ -2,10 +2,11 @@ schema_version: 1
 id: pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-chemical-engineering
 title:
   en-US: "Research and development services in chemical engineering"
-  zh-CN: null
-status: scaffold
+  zh-CN: 化学工程研究与开发服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +29,74 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "81122"
     title: "Research and development services in chemical engineering"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  classification_review:
+    status: accepted
+    scope: Commissioned dynamic liquid-solvent CO₂ capture bench experiments with paired chemical-process modeling cover a narrower part of chemical engineering R&D under CPC 3.0 81122.
+  unresolved_flow_identities:
+    - row_id: bench_nas
+      reason: Verify a product flow for the actual NAS formulation and supplier boundary. The report does not disclose purchase or use quantities.
+    - row_id: bench_eempa
+      reason: Verify a product flow for the actual EEMPA formulation and supplier boundary. Distinguish tested and modeled-only variants.
+    - row_id: bench_premix
+      reason: Verify a flow for the supplied premix, its composition and delivery form.
+    - row_id: bench_feed_co2
+      reason: Verify a cylinder CO₂ product flow matched to the actual delivery grade and supply path.
+    - row_id: bench_feed_n2
+      reason: Verify a cylinder nitrogen product flow matched to the actual delivery grade and supply path.
+    - row_id: bench_water
+      reason: Verify the supply and treatment grade of deionized water at the boundary.
+    - row_id: bench_sample_vial
+      reason: Verify the actual vial construction and delivery scope before assigning a flow.
+    - row_id: bench_power
+      reason: Select electricity matched to the real market and point-of-delivery voltage.
+    - row_id: bench_steam
+      reason: Verify the supplied steam grade, return boundary and provider before assigning a flow.
+    - row_id: bench_condensate_return
+      reason: Verify the return stream and utility-provider handling at the actual steam supply boundary.
+    - row_id: bench_recovered_co2
+      reason: Verify the delivered CO₂ grade and end use before linking a separate usable gas product exchange.
+    - row_id: bench_depleted_gas
+      reason: Verify the composition-matched waste gas transfer identity and receiving treatment.
+    - row_id: bench_regenerator_gas
+      reason: Verify the regeneration waste gas composition, receiving route and transfer identity.
+    - row_id: bench_waste_nas
+      reason: Confirm the spent NAS composition, waste classification and receiving treatment flow.
+    - row_id: bench_waste_eempa
+      reason: Confirm the spent EEMPA composition, waste classification and receiving treatment flow.
+    - row_id: bench_rinse_waste
+      reason: Verify the contamination profile and receiving wastewater treatment flow.
+    - row_id: model_power
+      reason: Verify compute site and delivery interface or provider inventory coverage.
+    - row_id: model_hosting
+      reason: Confirm a scope-matched hosted CPU-node service and the provider-specific timed reference property and unit.
+    - row_id: delivery_power
+      reason: Verify the delivery office electricity market, meter boundary and interface.
+    - row_id: accepted_package
+      reason: Verify a product exchange for the narrowly scoped bench-and-model R&D package. The generic native count property and unit do not identify the service exchange.
+  unresolved_range_evidence:
+    - The public RTI report establishes trials and simulation tasks but provides no campaign-complete metered material, utility, compute, gas-fate or residue evidence from which to set inventory quantities or ranges.
+  evidence_limitations:
+    - The signed submission cover, DOE custody and reported exchanges of project deliverables do not establish recipient acceptance of an identified version of the narrower bench and model package.
+    - The reported RPB model overpredicted the experiments. Any dataset requires matched run records, validation limits, primary resource and disposition evidence, and provider boundary reconciliation before claiming completeness.
+    - Full-plant and grid scenario estimates, licensing and follow-on funding do not demonstrate that those facilities ran or that capture benefits were realized in the Phase 1 service.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T16:19:54Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-016.md#cpc-81122
+    code: "81122"
+    mapping_type: narrower
+    scope: 一份具名外部接收方首次验收的受托液体溶剂燃烧后 CO₂ 捕集化工研发包，将实际的吸收与再生台架实验及相同运行证据约束下的动态模型配对。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-016.json

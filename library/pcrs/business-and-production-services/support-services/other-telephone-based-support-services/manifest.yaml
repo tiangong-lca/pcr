@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.other-telephone-based-support-services
 title:
-  en-US: "Other telephone-based support services"
-  zh-CN: null
-status: scaffold
+  en-US: After-hours live business call answering with message delivery
+  zh-CN: 非营业时段商业来电人工代接及留言送达
+status: candidate
+version: 0.1.0
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,45 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85929"
-    title: "Other telephone-based support services"
-    mapping_type: exact
+    title: Other telephone-based support services
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: ready_electricity
+      reason: Match actual staffed standby sites and metered supply to the verified electricity exchange.
+    - row_id: answering_electricity
+      reason: Confirm actual answering site supply and uniquely allocated power coverage.
+    - row_id: inbound_voice
+      reason: Verify separately purchased actual inbound voice service, duration basis and compatible supplier inventory.
+    - row_id: headset_manufacture
+      reason: Verify actual operator headset model and compatible equipment manufacture exchange.
+    - row_id: workstation_manufacture
+      reason: Verify actual operator workstation model and compatible equipment manufacture exchange.
+    - row_id: handoff_electricity
+      reason: Match site and actual message administration and verification power to a verified supply.
+    - row_id: message_workspace
+      reason: Verify the actual purchased electronic message workspace, measured resource basis and upstream service exchange.
+    - row_id: delivered_answer
+      reason: The native item property and unit group establish the unit. The exact completed live answering and message delivery exchange UUID remains unverified.
+  evidence_limitations:
+    - Named case records support actual external live answering and client-side message delivery or forwarding. Per-call link and acceptance logs, service period or fee, actual provider workload and meter use and input quantity ranges are unavailable from the public accounts.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:04:57Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-038.md#cpc-85929
+    code: "85929"
+    mapping_type: narrower
+    scope: 替另一独立普通商业客户在标定的非营业时段人工接听一通实际接通的非紧急来电，并核实同一通来电的电子留言实际送达指定接收职能。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-038.json

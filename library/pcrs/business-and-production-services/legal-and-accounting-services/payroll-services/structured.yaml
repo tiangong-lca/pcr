@@ -1,10 +1,878 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82223"
-  title: "Payroll services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.payroll-services"
+  classification_refs: "CPC 3.0 82223, Payroll services (narrower scope)"
+  covered_products: "Standalone outsourced regular electronic payroll run delivered for one defined employer cohort and pay period"
+  excluded_products: "Staffing or employer-of-record service, general bookkeeping, bundled management, tax filing, deposit or cheque preparation, disbursement and remittance, standalone archive/record access, and paper delivery"
+  representative_product: "Accepted outsourced electronic payroll run"
+  production_route: "Approved inputs → validation → gross-to-net processing → reconciliation and corrections → release accepted electronic outputs"
+  market_state: "Contracted regular payroll run closed with employer acceptance of the reconciled register and delivery evidence for the corresponding electronic payslips"
+functional_unit:
+  what: "Produce and deliver the reconciled payroll register and corresponding electronic payslips for one defined cohort of the employer's employees"
+  how_much: "One accepted run for one regular pay period and one defined cohort. Record the actual count of distinct accepted employee records and any exclusions as qualifiers."
+  how_well: "The employer accepts the final version against the approved cohort roster and scoped inputs. For every included employee, reconcile the final payslip to the corresponding register record, check gross-to-net arithmetic and applicable fields, resolve exceptions, and verify secure delivery. Retain acceptance evidence and the version linkage."
+  how_long_or_cycle: "From receipt of approved inputs through final accepted release, with the declared closure and correction cutoff. Count only one output even if multiple job executions occur."
+  reference_flow_link: "accepted_run"
+system_boundary:
+  rules:
+    - rule_id: b_payroll_work
+      applies_to: "payroll foreground"
+      rule: "Include input validation, calculation, comparison of register and payslips, exception resolution, failed attempts tied to the service, reruns, and electronic handoff. Include job logging, storage, backups and data transfer attributable through the declared closure window. Preserve corrections to an original run as work on that run through the cutoff. Track material corrections identified later separately and revisit the affected dataset claim."
+      source_ids:
+        - gcloud-every-payroll-2024
+        - gsf-sci-1-1-0
+    - rule_id: b_funds_and_services
+      applies_to: "output boundary"
+      rule: "Include computation of wages, withholdings and deductions as provider activity. Treat the amounts as financial records. Exclude executing payment instructions or remittances, tax filing, separate general-ledger posting, routine employer-side HR/timekeeping, the employees' productive work, and their subsequent use of payslips."
+      source_ids:
+        - unsd-cpc3-payroll-2026
+        - hmrc-electronic-payslips
+        - irs-payroll-provider-roles
+    - rule_id: b_infrastructure
+      applies_to: "owned and purchased support"
+      rule: "Include workstations, provisioned compute and attributable storage, backup, network, facility and equipment burdens. Partition electricity by actual supply and meter. For a separately purchased hosting service, reconcile embedded electricity, cooling, equipment and network layers against owned totals. Declare post-cutoff archiving separately."
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+    - rule_id: b_additional_exchanges
+      applies_to: "site and supplier inventory"
+      rule: "Screen any actual separately billed network operation, premises heating, cooling water, backup fuel, refrigerant loss, hardware retirement and waste transfers. Add each applicable exchange as a separate atomic row with matched unit and evidence, or disclose the unmeasured layer. Do not infer an elementary release from a purchased utility or assume a direct release from electronic delivery."
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Employer-approved changes and pay inputs for the declared cohort, pay calendar and jurisdiction, with existing payroll rules and opening balances handed to the provider"
+  starting_condition_role: "The provider's receipt and validation start the foreground; prior timekeeping and HR data production remain outside the regular-run foreground"
+  product_classification_scope: "Standalone electronic calculation and record delivery for existing employees, a subset of CPC 3.0 82223"
+  recursive_input_rule: "When a separately contracted subprocessor supplies scoped payroll processing or final handoff, enter the verified upstream service once, or expand its attributable activities in place of that input. Reconcile the responsibility split and never add a second copy of the whole run."
+  upstream_dataset_requirement: "Match technology, region, time and included operations for electricity, provisioned hardware, purchased hosting and actual waste treatment. Include attributable supporting infrastructure or disclose missing layers explicitly."
+  disclosure: "Declare the opening state, correction cutoff, output acceptance, operational and supplier boundaries, relevant retention, residual shared burden, and any excluded stages or data gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted outsourced electronic payroll run"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Provider and employer roles"
+    - "employer cohort and inclusion criteria"
+    - "distinct employee record count"
+    - "pay period dates and cadence"
+    - "jurisdiction and pay-rule profile"
+    - "regular-run scope and handoff channel"
+    - "delivery and acceptance versions"
+    - "correction cutoff"
+    - "hosting/responsibility split"
+    - "actual office site and hosting region"
+    - "observation interval and exclusions"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use the unique accepted employer/cohort/pay-period key in cp_run. Count one run only after both required deliverables pass acceptance. Use the same per reference flow basis in each inventory row."
+  - id: electricity_unit
+    applies_to: "office_electricity; hosted_site_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Collect kWh at the applicable meter boundary and convert 1 kWh to 3.6 MJ. Keep supply region and voltage. Resource usage records support attribution, never a stand-alone kWh reading."
+  - id: hardware_mass
+    applies_to: "laptop_share; server_share"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Multiply the actual net device mass by its evidenced manufactured equipment share. Document installed configuration, allocation interval, resource share, and upstream manufacture linkage."
+process_map:
+  - id: intake
+    name: "Receive and validate employer inputs"
+    inclusion: "required"
+    inclusion_condition: "For each scoped payroll run; corrections to input versions are tracked"
+    role: "payroll-specific foreground activity"
+    quantitative_reference: "per reference flow"
+  - id: calculate
+    name: "Calculate gross-to-net and resolve exceptions"
+    inclusion: "required"
+    inclusion_condition: "Record the original calculation and each attempted correction or rerun"
+    role: "payroll-specific foreground activity"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Reconcile and securely release accepted payroll"
+    inclusion: "required"
+    inclusion_condition: "Both the register and corresponding payslips are required"
+    role: "payroll-specific foreground and reference output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Operate and supply payroll infrastructure"
+    inclusion: "required"
+    inclusion_condition: "Record actual staff/device, facility and compute resources, including shared and supplier layers"
+    role: "shared or dedicated support allocated to the foreground"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: intake
+    label: "Receive and validate employer inputs"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: calculate
+    label: "Calculate gross-to-net and resolve exceptions"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Reconcile and securely release accepted payroll"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_run
+          role: "Accepted outsourced electronic payroll run"
+          name: "Accepted outsourced electronic payroll run"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "The accepted register and electronic payslips together evidence this service. Compare the expected cohort, accepted register and delivery manifest using controlled employee keys. An incomplete delivery, provisional register or rejected version does not qualify."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_run
+              source_ids:
+                - unsd-cpc3-payroll-2026
+                - gcloud-every-payroll-2024
+                - hmrc-electronic-payslips
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Operate and supply payroll infrastructure"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Payroll office electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "The verified identity here applies to measured grid-average alternating current below 1 kV delivered to the user in China. Use a separately verified exchange for each different location, voltage or supply route. Allocate office electricity to operator workstation use and its evidenced share of common office load without duplicating facility-meter quantities."
+          amount:
+            expression: "Attributable metered office electricity converted from kWh to MJ per reference flow. See cp_office."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: hosted_site_electricity
+          role: "Operator-owned hosting site electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Apply to an operated server site when its supply matches grid-average alternating current below 1 kV delivered to the user in China. Verify any other interface independently. Reconcile metered ICT use and site overhead. Where the recorded supply/interface is the same as an office meter, partition a common total once into the corresponding non-overlapping shares."
+          amount:
+            expression: "Attributable metered hosting site electricity converted from kWh to MJ per reference flow. See cp_host."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: purchased_hosting
+          role: "Purchased managed payroll application hosting service"
+          name: "Managed payroll application hosting service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use when a third party supplies hosting for the payroll application as a service. Record the actual supplier-delivered service unit and the documented share of that unit assigned to the same cohort and period. A supplier service package embedding electricity or equipment replaces those overlapping exchanges. If the provider sells a different unit, establish its exact identity and declared conversion or use an independently disaggregated activity inventory."
+          amount:
+            expression: "Attributable supplier service units per reference flow. See cp_supplier."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: laptop_share
+          role: "Payroll operator laptop manufacture share"
+          name: "Portable laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when a provider-owned laptop supports payroll work. Attribute the production burden of the actual configured laptop only. Different devices or peripheral equipment require their own identities. For supplier-owned equipment already included in a purchased service, keep the amount with that service."
+          amount:
+            expression: "Attributable net device mass per reference flow. See cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: server_share
+          role: "Owned payroll rack server manufacture share"
+          name: "Rack-mounted server computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when a provider-owned rack server supports payroll. The allocated burden covers the configured server, excluding separately inventoried storage arrays, cooling equipment and network switches. Model supply and retirement separately where evidenced."
+          amount:
+            expression: "Attributable net device mass per reference flow. See cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - gsf-sci-1-1-0
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_then_shared
+    applies_to: "common resources"
+    rule: "Subdivide by job and submeter or directly assign recorded quantities first. For each remaining pool select a driver linked to physical consumption, such as power-weighted operator/device time for desks, core-hours adjusted for hardware/load for compute, or storage capacity-time for storage. State why the driver matches that pool, use the same resource interval in numerator and denominator, include other beneficiaries, and reconcile unassigned/idle load explicitly. A residual with no defensible driver remains a data gap."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+  - rule_id: a_attempts
+    applies_to: "failed or revised work"
+    rule: "Attach attributable work to the original run through its closure/correction cutoff. In a multi-run sample, allocate canceled attempts without a completed run to the same service stratum only when documented as serving that stratum, retaining their burden with zero output count. Reconcile work that cannot be assigned and disclose its effect."
+    source_ids:
+      - gcloud-every-payroll-2024
+      - ghg-product-standard-2011
+  - rule_id: a_deliverables
+    applies_to: "output and linked services"
+    rule: "Count the final register and corresponding payslips together as one delivered service. Partition separately contracted tax, payment or HR outputs before attribution. Keep monetary amounts and charges out of physical allocation and quantity estimation. Document unresolved shares when the records cannot substantiate a split."
+    source_ids:
+      - unsd-cpc3-payroll-2026
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_run
+      process_id: "close"
+      flow_role: "accepted_run"
+      record_type: "acceptance ledger and execution log"
+      raw_fields: "pseudonymous employer/cohort key; pay dates and profile; expected and accepted distinct employee counts; input/register/release versions; attempt and correction IDs; times; cutoff; acceptance and delivery status"
+      collection_method: "Reconcile the same employee/period keys across roster, register and delivery records under controlled access. Record missing and duplicate deliveries and exceptions. Verify approver, closure and final release."
+      unit: "item"
+      frequency: "each run and attempt"
+      temporal_coverage: "receipt through declared closure/correction cutoff"
+      site_scope: "provider, included subcontractors and employer acceptance interface"
+      aggregation_rule: "Exactly one accepted unit per unique key; report per reference flow"
+      quality_evidence: "approved input and release confirmation, redacted reconciliation, correction lineage"
+    - protocol_id: cp_office
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "meter readings and task log"
+      raw_fields: "site/voltage; meter interval and kWh; direct submeter kWh; devices and workload; occupied time and other beneficiaries"
+      collection_method: "Use calibrated submeter or attributable share of a bounded calibrated site meter. Reconcile directly attributed loads and the common remainder once and record load/drivers with actual task logs."
+      unit: "kWh"
+      frequency: "each meter interval and activity block"
+      temporal_coverage: "meter periods spanning attributable intake, processing, rework and closure"
+      site_scope: "actual offices used for payroll"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter boundary and calibration, driver evidence and total reconciliation"
+    - protocol_id: cp_host
+      process_id: "support"
+      flow_role: "hosted_site_electricity"
+      record_type: "meter readings and infrastructure logs"
+      raw_fields: "region/voltage; metered site and ICT kWh; job/core-hours; processing hardware; bytes stored and duration; reserved resources, logging/backups, network scope; overhead status"
+      collection_method: "Reconcile disjoint computing, storage and network pools against facility totals. For measured ICT-only kWh, use verified same-site, same-period power usage effectiveness (PUE) only if reconciled overhead is otherwise unavailable. Include provisioned and reserved load."
+      unit: "kWh"
+      frequency: "each meter interval and job"
+      temporal_coverage: "execution, retries and attributable provisioning/storage through cutoff"
+      site_scope: "actual operated server sites and regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "metering and overhead evidence, period/resource reconciliation and uncertainty"
+    - protocol_id: cp_supplier
+      process_id: "support"
+      flow_role: "purchased_hosting"
+      record_type: "service and supplier activity ledger"
+      raw_fields: "supplier and service unit; delivered units; region and period; allocated usage; included energy, cooling, equipment, storage, backup and network; exclusions; source data"
+      collection_method: "Verify actual contracted units and consumed shares using usage records. Obtain a matched supplier inventory and separate any excluded or duplicate layer. A fee, a CO2e-only summary or CPU usage alone does not establish a foreground inventory."
+      unit: "item"
+      frequency: "each reporting period and contracted delivery"
+      temporal_coverage: "same service usage interval including attributable reruns and closure"
+      site_scope: "contracted platform and named regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier delivery and usage record, system boundaries and upstream evidence"
+    - protocol_id: cp_assets
+      process_id: "support"
+      flow_role: "laptop_share; server_share"
+      record_type: "equipment mass and usage ledger"
+      raw_fields: "asset and configuration; unboxed net kg; usage/resource shares; supported service life or projection; all beneficiaries and cumulative shares"
+      collection_method: "Weigh the configured device or use a configuration-specific traceable mass record. Derive resource-time fractions from actual workloads and a justified installed service life. Reconcile manufacturing shares and their uncertainty over that life."
+      unit: "kg"
+      frequency: "each change of device/configuration and allocation interval"
+      temporal_coverage: "installed or justified projected service life with observed run usage"
+      site_scope: "actual operator-owned hardware only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset record, device mass and utilisation, service life evidence, share ledger"
+  calculation_rules:
+    - id: interval_share
+      applies_to: "shared pools"
+      rule: "Partition by site and interval. For a pool, multiply the unassigned measured total after direct assignments by the run's evidenced driver divided by the total comparable driver for all beneficiaries. Sum with the run's direct quantity. Keep each pool, region, supply and numerator unit distinct."
+      inputs:
+        - cp_run
+        - cp_office
+        - cp_host
+        - cp_supplier
+        - cp_assets
+      output: "Attributable inventory quantities by exchange per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: office_energy
+      applies_to: "office_electricity"
+      rule: "Apply interval_share to the office meter and multiply attributable kWh by 3.6 MJ/kWh."
+      inputs:
+        - cp_run
+        - cp_office
+      output: "MJ per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+    - id: host_energy
+      applies_to: "hosted_site_electricity"
+      rule: "Apply interval_share to the site electricity. When only IT electricity is metered and same-site, same-period PUE is substantiated, multiply the matched attributable IT kWh once by the dimensionless site PUE. If facility energy already includes the overhead, skip PUE. Multiply resulting kWh by 3.6 MJ/kWh."
+      inputs:
+        - cp_run
+        - cp_host
+      output: "MJ per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: hosting_units
+      applies_to: "purchased_hosting"
+      rule: "Multiply actual delivered units by the evidenced payroll-run share of the same delivered interval/resource, reconciling all beneficiaries. Add no embedded quantities already covered by a linked supplier inventory."
+      inputs:
+        - cp_run
+        - cp_supplier
+      output: "item per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+    - id: device_share
+      applies_to: "laptop_share; server_share"
+      rule: "Multiply configured net mass by the payroll run's evidenced resource-time fraction of the device's lifetime allocation pool. Sum fractions across all beneficiaries and periods and ensure their total does not exceed one. Quantify sensitivity where lifetime is projected and reconcile subsequent updates."
+      inputs:
+        - cp_run
+        - cp_assets
+      output: "attributable kg of each device per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: matching_runs
+      applies_to: "aggregated dataset"
+      rule: "For repeated matching runs, select scheduled pay periods by their scheduled pay dates in the declared observation window and follow every included run through its cutoff, including when collection extends beyond the sampling window. Sum comparable attributable exchange quantities for these runs and the relevant canceled attempts, including attributable failures and rework, then divide by the positive count of unique accepted run keys from the same selection. Preserve the separate values for individual runs and retain cohort size and rule-profile ranges."
+      inputs:
+        - cp_run
+        - cp_office
+        - cp_host
+        - cp_supplier
+        - cp_assets
+      output: "each exchange in its native unit per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+  data_quality_requirements:
+    - id: dq_acceptance
+      applies_to: "accepted_run"
+      requirement: "Verify one complete set of accepted outcomes including the employer's signoff and delivery evidence. Retain audit linkage under authorized access; downstream inventory contains aggregate counts, coverage, timestamps or reviewable references, without employee identifiers, wages, deductions, credentials or payslips."
+      evidence: "cp_run"
+    - id: dq_pool_trace
+      applies_to: "shared resources"
+      requirement: "Reconcile assigned, other-beneficiary and unassigned quantities against the actual meter or supplier pool, recording driver choice and residual. Test sensitivity to a plausible alternative when a shared share is material. Separate measured and estimated layers and report uncertainty."
+      evidence: "cp_office; cp_host; cp_supplier; cp_assets"
+    - id: dq_scope_match
+      applies_to: "repeated runs or comparisons"
+      requirement: "Establish comparable cohort size, regular cadence, jurisdiction, payroll and exception complexity, included service and technical boundaries. Retain actual profile distribution and exclusions. Workload does not scale linearly with employee count unless documented with suitable primary evidence."
+      evidence: "cp_run; cp_host; cp_supplier"
+validation_rules:
+  - rule_id: v_acceptance
+    applies_to: "accepted_run"
+    rule: "Check one employer, defined cohort, one regular period, declared pay-rule profile and one final acceptance for a unique key. Check cohort reconciliation and final register-to-payslip linkage, and completion of delivery. Reject counting duplicate, cancelled, provisional or rejected runs as output."
+    source_ids:
+      - gcloud-every-payroll-2024
+      - hmrc-electronic-payslips
+  - rule_id: v_attempts
+    applies_to: "cp_run; matching_runs"
+    rule: "Verify every included attempt or correction is attributed to its original run or evidenced matching stratum and has no separate output unless a genuinely distinct qualifying run was accepted. Reconcile numerator and positive accepted count to the same sampling selection and cutoff records before averaging."
+    source_ids:
+      - gcloud-every-payroll-2024
+      - gsf-sci-1-1-0
+  - rule_id: v_supply
+    applies_to: "support"
+    rule: "Check non-overlapping meter and supplier scopes, kWh-to-MJ conversion, evidence for any PUE, device shares and grid matches. Require same-period numerator/denominator for shares. Flag applicable input identities, missing readings, unresolved residuals and missing upstream layers as incomplete."
+    source_ids:
+      - gsf-sci-1-1-0
+      - ghg-product-standard-2011
+  - rule_id: v_service_scope
+    applies_to: "applicability and reporting"
+    rule: "Check records for standalone processing and the contracted exclusions. Separate the employment relationship, money movements and general-ledger activities from foreground output and burden. A valid reference and verified operating inventory do not establish legal compliance, environmental equivalence or complete life-cycle coverage."
+    source_ids:
+      - unsd-cpc3-payroll-2026
+      - irs-payroll-provider-roles
+      - ghg-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Foreground inventory for one accepted regular electronic payroll run with explicit upstream links and quality disclosure"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Payroll service input for a matching cohort, cadence, pay-rule profile, service and delivery boundary"
+  excluded_use: "Economy-wide or staffing proxy, payroll tax or disbursement model, employee work inventory, comparison across mismatched cohorts or service scope, or full life-cycle use with omitted layers"
+  required_metadata: "Reference qualifiers, acceptance evidence by controlled reference, counts of accepted runs and recorded attempts, activity/meter/supplier boundaries, actual workplace and grid regions, allocation drivers, correction cutoff and upstream links"
+  required_quality_disclosure: "Data period, primary and estimated portions, scope and representativeness, residual and uncertainty, omitted emissions/resources, unresolved identities and supplier gaps"
+  update_trigger: "Change in cohort/pay rules or cadence, provider responsibility, closure or delivery scope, computing architecture, assigned drivers, sites or supply, and materially corrected workload or acceptance data"
+data_sources:
+  - id: "unsd-cpc3-payroll-2026"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, October 2026, CPC3 rows 3657–3658, 3676 and 3866; https://unsdsna.azure-api.net/files/pages/cpc/CPC_Ver3_Exp_Notes_2026-10-23_for_Website.xlsx"
+    used_for: "Standalone payroll processing and documents, broader functions, and separation from bookkeeping, bundled management and long-term staffing"
+  - id: "unsd-cpc3-payroll-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, p. 412; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=412"
+    used_for: "Corroborates the inclusion and exclusions of 82223; earlier release of the same classification"
+  - id: "gcloud-every-payroll-2024"
+    type: "handbook"
+    reference: "Every, Payroll Service Definition, April 2024, section 4 and section 5; https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/720505/886175233948090-service-definition-document-2024-05-02-0837.pdf"
+    used_for: "Primary service example of input handoff, calculation, record review, fixes, signed-off outputs and contract responsibility split, without sector activity estimates"
+  - id: "hmrc-electronic-payslips"
+    type: "official_guidance"
+    reference: "UK HM Revenue & Customs, Running payroll: Payslips; https://www.gov.uk/running-payroll/payslips"
+    used_for: "Electronic payslip delivery and example of gross pay, deductions and net pay fields for the UK"
+  - id: "irs-payroll-provider-roles"
+    type: "official_guidance"
+    reference: "US Internal Revenue Service, Third party payer arrangements – Payroll service providers and reporting agents; https://www.irs.gov/government-entities/third-party-payer-arrangements-payroll-service-providers-and-reporting-agents"
+    used_for: "Illustrates an outsourcing arrangement with retained employer responsibility and distinct payment/tax duties in the US"
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification v1.1.0, energy, embodied emissions, boundary and quantification; https://sci.greensoftware.foundation/"
+    used_for: "Measuring/allocating computing energy and hardware and accounting for facility overhead; no default PUE, emissions or hardware quantities"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9; https://ghgprotocol.org/product-standard"
+    used_for: "Boundary completeness, collection and allocation by subdivision and physical drivers. The present PCR specifies its own service reference and does not claim conformity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0f2d3a7fe09626b4b7fe2773b4d8de87821360a23093a1bfba58cd136eef8585"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5910"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5910
+          line: 60
+          column: 1
+        end:
+          offset: 9268
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Employer-approved changes and pay inputs for the declared cohort, pay calendar and jurisdiction, with existing payroll rules and opening balances handed to the provider |\n| starting_condition_role | The provider's receipt and validation start the foreground; prior timekeeping and HR data production remain outside the regular-run foreground |\n| product_classification_scope | Standalone electronic calculation and record delivery for existing employees, a subset of CPC 3.0 82223 |\n| recursive_input_rule | When a separately contracted subprocessor supplies scoped payroll processing or final handoff, enter the verified upstream service once, or expand its attributable activities in place of that input. Reconcile the responsibility split and never add a second copy of the whole run. |\n| upstream_dataset_requirement | Match technology, region, time and included operations for electricity, provisioned hardware, purchased hosting and actual waste treatment. Include attributable supporting infrastructure or disclose missing layers explicitly. |\n| disclosure | Declare the opening state, correction cutoff, output acceptance, operational and supplier boundaries, relevant retention, residual shared burden, and any excluded stages or data gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_payroll_work | payroll foreground | Include input validation, calculation, comparison of register and payslips, exception resolution, failed attempts tied to the service, reruns, and electronic handoff. Include job logging, storage, backups and data transfer attributable through the declared closure window. Preserve corrections to an original run as work on that run through the cutoff. Track material corrections identified later separately and revisit the affected dataset claim. | gcloud-every-payroll-2024; gsf-sci-1-1-0 |\n| b_funds_and_services | output boundary | Include computation of wages, withholdings and deductions as provider activity. Treat the amounts as financial records. Exclude executing payment instructions or remittances, tax filing, separate general-ledger posting, routine employer-side HR/timekeeping, the employees' productive work, and their subsequent use of payslips. | unsd-cpc3-payroll-2026; hmrc-electronic-payslips; irs-payroll-provider-roles |\n| b_infrastructure | owned and purchased support | Include workstations, provisioned compute and attributable storage, backup, network, facility and equipment burdens. Partition electricity by actual supply and meter. For a separately purchased hosting service, reconcile embedded electricity, cooling, equipment and network layers against owned totals. Declare post-cutoff archiving separately. | gsf-sci-1-1-0; ghg-product-standard-2011 |\n| b_additional_exchanges | site and supplier inventory | Screen any actual separately billed network operation, premises heating, cooling water, backup fuel, refrigerant loss, hardware retirement and waste transfers. Add each applicable exchange as a separate atomic row with matched unit and evidence, or disclose the unmeasured layer. Do not infer an elementary release from a purchased utility or assume a direct release from electronic delivery. | gsf-sci-1-1-0; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 9
+              column: 1
+            end:
+              offset: 233
+              line: 9
+              column: 36
+          text: "# Outsourced electronic payroll run"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5910
+              line: 60
+              column: 1
+            end:
+              offset: 5931
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17274"
+      family: "allocation"
+      span:
+        start:
+          offset: 17274
+          line: 211
+          column: 1
+        end:
+          offset: 18870
+          line: 219
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_then_shared | common resources | Subdivide by job and submeter or directly assign recorded quantities first. For each remaining pool select a driver linked to physical consumption, such as power-weighted operator/device time for desks, core-hours adjusted for hardware/load for compute, or storage capacity-time for storage. State why the driver matches that pool, use the same resource interval in numerator and denominator, include other beneficiaries, and reconcile unassigned/idle load explicitly. A residual with no defensible driver remains a data gap. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n| a_attempts | failed or revised work | Attach attributable work to the original run through its closure/correction cutoff. In a multi-run sample, allocate canceled attempts without a completed run to the same service stratum only when documented as serving that stratum, retaining their burden with zero output count. Reconcile work that cannot be assigned and disclose its effect. | gcloud-every-payroll-2024; ghg-product-standard-2011 |\n| a_deliverables | output and linked services | Count the final register and corresponding payslips together as one delivered service. Partition separately contracted tax, payment or HR outputs before attribution. Keep monetary amounts and charges out of physical allocation and quantity estimation. Document unresolved shares when the records cannot substantiate a split. | unsd-cpc3-payroll-2026; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 9
+              column: 1
+            end:
+              offset: 233
+              line: 9
+              column: 36
+          text: "# Outsourced electronic payroll run"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17274
+              line: 211
+              column: 1
+            end:
+              offset: 17314
+              line: 211
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26987"
+      family: "validation"
+      span:
+        start:
+          offset: 26987
+          line: 250
+          column: 1
+        end:
+          offset: 28691
+          line: 259
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_acceptance | accepted_run | Check one employer, defined cohort, one regular period, declared pay-rule profile and one final acceptance for a unique key. Check cohort reconciliation and final register-to-payslip linkage, and completion of delivery. Reject counting duplicate, cancelled, provisional or rejected runs as output. | gcloud-every-payroll-2024; hmrc-electronic-payslips |\n| v_attempts | cp_run; matching_runs | Verify every included attempt or correction is attributed to its original run or evidenced matching stratum and has no separate output unless a genuinely distinct qualifying run was accepted. Reconcile numerator and positive accepted count to the same sampling selection and cutoff records before averaging. | gcloud-every-payroll-2024; gsf-sci-1-1-0 |\n| v_supply | support | Check non-overlapping meter and supplier scopes, kWh-to-MJ conversion, evidence for any PUE, device shares and grid matches. Require same-period numerator/denominator for shares. Flag applicable input identities, missing readings, unresolved residuals and missing upstream layers as incomplete. | gsf-sci-1-1-0; ghg-product-standard-2011 |\n| v_service_scope | applicability and reporting | Check records for standalone processing and the contracted exclusions. Separate the employment relationship, money movements and general-ledger activities from foreground output and burden. A valid reference and verified operating inventory do not establish legal compliance, environmental equivalence or complete life-cycle coverage. | unsd-cpc3-payroll-2026; irs-payroll-provider-roles; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 9
+              column: 1
+            end:
+              offset: 233
+              line: 9
+              column: 36
+          text: "# Outsourced electronic payroll run"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26987
+              line: 250
+              column: 1
+            end:
+              offset: 27009
+              line: 250
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_payroll_work"
+      identity_kind: "explicit"
+      unit_id: "normative_5910"
+      source_span:
+        start:
+          offset: 7346
+          line: 75
+          column: 1
+        end:
+          offset: 7878
+          line: 75
+          column: 533
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_funds_and_services"
+      identity_kind: "explicit"
+      unit_id: "normative_5910"
+      source_span:
+        start:
+          offset: 7879
+          line: 76
+          column: 1
+        end:
+          offset: 8330
+          line: 76
+          column: 452
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_infrastructure"
+      identity_kind: "explicit"
+      unit_id: "normative_5910"
+      source_span:
+        start:
+          offset: 8331
+          line: 77
+          column: 1
+        end:
+          offset: 8771
+          line: 77
+          column: 441
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_additional_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_5910"
+      source_span:
+        start:
+          offset: 8772
+          line: 78
+          column: 1
+        end:
+          offset: 9266
+          line: 78
+          column: 495
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_then_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17274"
+      source_span:
+        start:
+          offset: 17387
+          line: 215
+          column: 1
+        end:
+          offset: 18001
+          line: 215
+          column: 615
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_17274"
+      source_span:
+        start:
+          offset: 18002
+          line: 216
+          column: 1
+        end:
+          offset: 18441
+          line: 216
+          column: 440
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_deliverables"
+      identity_kind: "explicit"
+      unit_id: "normative_17274"
+      source_span:
+        start:
+          offset: 18442
+          line: 217
+          column: 1
+        end:
+          offset: 18868
+          line: 217
+          column: 427
+    - pointer: "/validation_rules/0"
+      rule_id: "v_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_26987"
+      source_span:
+        start:
+          offset: 27082
+          line: 254
+          column: 1
+        end:
+          offset: 27467
+          line: 254
+          column: 386
+    - pointer: "/validation_rules/1"
+      rule_id: "v_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_26987"
+      source_span:
+        start:
+          offset: 27468
+          line: 255
+          column: 1
+        end:
+          offset: 27859
+          line: 255
+          column: 392
+    - pointer: "/validation_rules/2"
+      rule_id: "v_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_26987"
+      source_span:
+        start:
+          offset: 27860
+          line: 256
+          column: 1
+        end:
+          offset: 28222
+          line: 256
+          column: 363
+    - pointer: "/validation_rules/3"
+      rule_id: "v_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26987"
+      source_span:
+        start:
+          offset: 28223
+          line: 257
+          column: 1
+        end:
+          offset: 28689
+          line: 257
+          column: 467
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5910"
+      source_span:
+        start:
+          offset: 5910
+          line: 60
+          column: 1
+        end:
+          offset: 5931
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5910"
+      source_span:
+        start:
+          offset: 5959
+          line: 64
+          column: 1
+        end:
+          offset: 7273
+          line: 71
+          column: 200
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17274"
+      source_span:
+        start:
+          offset: 17274
+          line: 211
+          column: 1
+        end:
+          offset: 17314
+          line: 211
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26987"
+      source_span:
+        start:
+          offset: 26987
+          line: 250
+          column: 1
+        end:
+          offset: 27009
+          line: 250
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0f2d3a7fe09626b4b7fe2773b4d8de87821360a23093a1bfba58cd136eef8585"
+  generated_content_sha256: "sha256:0c15c4e7effe813bd82a8b8f3165f7b06982fa9991ab0d1bfa49e67923f5ed8a"

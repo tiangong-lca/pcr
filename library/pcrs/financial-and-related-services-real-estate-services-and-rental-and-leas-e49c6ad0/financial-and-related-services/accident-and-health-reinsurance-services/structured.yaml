@@ -1,10 +1,802 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71420"
-  title: "Accident and health reinsurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.accident-and-health-reinsurance-services"
+  classification_refs: "CPC 3.0 71420, narrower association"
+  covered_products: "Assumption and administration of a signed excess-of-loss participation for an AD&D portfolio ceded by the primary insurer, on a losses-occurring basis"
+  excluded_products: "Direct cover; broker-only placement; stand-alone adjusting; facultative and quota-share arrangements; onward retrocession as output; general medical, disability, life and annuity cover"
+  representative_product: "One subscribing reinsurer's separately assumed share of a defined AD&D treaty layer for its actual coverage term"
+  production_route: "Risk assessment and execution → in-force coverage and monitoring → eligible loss verification, accounting and close-out"
+  market_state: "Effective contractual protection delivered to a cedant, with administration and run-off attributable to the original term"
+functional_unit:
+  what: "Supply the cedant with one reinsurer's signed excess-of-loss protection for the eligible AD&D portfolio under one identifiable treaty layer"
+  how_much: "One participation in the declared portfolio and layer for its actual coverage term, with the signed share recorded as a qualifier"
+  how_well: "Verify scope, effective dates, portfolio eligibility, currency, retention, limits, aggregate deductible when applicable, signed share and performance of treaty reporting and settlement obligations"
+  how_long_or_cycle: "Count the actual loss-occurring interval from the participation's effective start to expiry or earlier termination. Attribute treaty-specific underwriting before inception and subsequent eligible run-off through documented discharge to the same participation, with any outstanding work disclosed as incomplete."
+  reference_flow_link: "adnd_layer_participation"
+system_boundary:
+  rules:
+    - rule_id: boundary_assumed_risk
+      applies_to: "assuming reinsurer"
+      rule: "Include attributable pre-bind exposure review and pricing, execution and amendments, in-force monitoring, cession/account review, reporting, and reinsurer-side claim review and liability discharge for the same occurrence term. Track run-off as additional attributable work on the original term. Exclude new occurrences outside the effective coverage interval."
+      source_ids:
+        - sec-prudential-adnd-treaty-2014
+    - rule_id: boundary_policy_and_transfer
+      applies_to: "insurance and claims"
+      rule: "Retain policies, eligibility, claim files and monetary transfers as evidence and accounting. Exclude cedant origination, ordinary policy administration and policyholder claim settlement, healthcare or other covered loss activities, premiums, recoveries, reserves and collateral as inventory exchanges. Include actual resources required by the reinsurer's own settlement work or its commissioned supplier."
+      source_ids:
+        - unsd-cpc3-reinsurance-2025
+        - sec-prudential-adnd-treaty-2014
+    - rule_id: boundary_operations
+      applies_to: "actual delivery resources"
+      rule: "Screen the actual office, hosting, communications, equipment, paper, travel, facilities and waste route. Collect each material exchange separately by actual process, provider and unit. Use supplier inventories or expand their evidenced resource exchanges for the same delivery once. For each meter or provider period, reconcile coverage, allocation and material omissions."
+      source_ids:
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "An identifiable AD&D portfolio is offered for a specified occurrence-based layer by a primary insurer"
+  starting_condition_role: "Portfolio and proposed layer establish the exposure assessed by the assuming reinsurer"
+  product_classification_scope: "AD&D excess-of-loss protection for the cedant's original eligible AD&D business"
+  recursive_input_rule: "Treat eligible primary policies and exposure records as contract context. For any separately procured and demonstrably attributable onward reinsurance, link a separate provider inventory once where included in the study, disclosing its scope, share and deduplication."
+  upstream_dataset_requirement: "Match actual utility geography and delivery points and supplier service boundaries; document actual equipment use, upstream utility, goods and service inventories, and waste treatment where material"
+  disclosure: "Reinsurer and serving sites, eligible portfolio and layer, placement and actual coverage dates, tail and cutoff, material exclusions, physical suppliers, and treatment of any onward reinsurance"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "AD&D excess-of-loss treaty layer participation"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "treaty and layer identifier"
+    - "cedant and assuming reinsurer"
+    - "signed participation share and changes"
+    - "eligible AD&D portfolio"
+    - "territory and exposure by occurrence period"
+    - "actual effective start and end with applicable time basis"
+    - "coverage trigger and exclusions"
+    - currency
+    - retention
+    - "limits and aggregation"
+    - "deductible and reinstatement if applicable"
+    - "run-off status and observation cutoff"
+    - "delivering sites and supplier boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one actual participation per documented reinsurer, treaty, layer and occurrence term. Record endorsements, share changes and continued handling as qualifiers and records within that term."
+  - id: electricity_energy
+    applies_to: "all electricity rows"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Measure or allocate attributable electricity on the actual supply boundary, then convert with 1 kWh = 3.6 MJ exactly."
+process_map:
+  - id: bind
+    name: "Treaty underwriting and binding"
+    inclusion: "required"
+    inclusion_condition: "Exposure review, layer pricing and execution attributable to the signed participation"
+    role: "foreground preparation"
+    quantitative_reference: "per declared reference flow"
+  - id: service
+    name: "Protection and treaty account administration"
+    inclusion: "required"
+    inclusion_condition: "Maintain the participation and review cessions, statements, amendments, monitoring and closure records; issue one service output"
+    role: "foreground delivery"
+    quantitative_reference: "per declared reference flow"
+  - id: claims
+    name: "Ceded loss review and run-off"
+    inclusion: "conditional"
+    inclusion_condition: "Notices, validation, recoveries or other surviving obligations require reinsurer work during or after coverage"
+    role: "foreground support"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: bind
+    label: "Treaty underwriting and binding"
+    inputs:
+      product:
+        - row_id: bind_electricity
+          role: "Office alternating-current electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record measured supply supporting the actual underwriting and binding work."
+          amount:
+            expression: "Convert attributable metered kWh to MJ using the electricity measurement rule."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bind_power
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: placement_brokerage
+          role: "Purchased treaty-placement brokerage"
+          name: "AD&D treaty placement brokerage service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include one documented external placement delivery only to the extent it is a material purchased input attributable to this participation. Obtain a compatible supplier inventory if it was supplied."
+          amount:
+            expression: "Count actual delivered placements and apply the documented share of the supplier's resource delivery attributable to the declared participation."
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_placement
+              source_ids:
+                - sec-prudential-adnd-treaty-2014
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: service
+    label: "Protection and treaty account administration"
+    inputs:
+      product:
+        - row_id: service_electricity
+          role: "Office alternating-current electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record electricity supporting the treaty's actual accounts, monitoring and records administration."
+          amount:
+            expression: "Convert attributable metered kWh to MJ using the electricity measurement rule."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_service_power
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: treaty_record_hosting
+          role: "Purchased hosting of treaty records"
+          name: "Treaty record hosting service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include actual externally hosted records that serve the declared treaty, including required retention through documented close-out. The supplier delivery unit is one identified hosting delivery over the documented provider interval with allocated resources reconciled to provider records."
+          amount:
+            expression: "Count the documented hosting deliveries and attribute their substantiated resource shares to the participation using recorded workload/storage by interval. Link a supplier inventory with the same delivery boundary."
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: adnd_layer_participation
+          role: "Delivered protection"
+          name: "AD&D excess-of-loss treaty layer participation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Record the reinsurer's protection of the declared AD&D portfolio/layer for the actual occurrence term. Follow the term into run-off and disclose the status of surviving obligations."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treaty
+              source_ids:
+                - sec-prudential-adnd-treaty-2014
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: claims
+    label: "Ceded loss review and run-off"
+    inputs:
+      product:
+        - row_id: claims_electricity
+          role: "Office alternating-current electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record the electricity attributable to verifying eligible ceded losses, resolving recovery and discharge of surviving treaty obligations, including after expiry."
+          amount:
+            expression: "Convert attributable metered kWh to MJ using the electricity measurement rule."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_claims_power
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: ceded_loss_review
+          role: "Purchased ceded loss review"
+          name: "Ceded AD&D loss file review service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include documented external file review commissioned by the assuming reinsurer where applicable. Include only the supplier's actual review delivery, with its attributable resources."
+          amount:
+            expression: "Count completed and verified review deliveries on the matched supplier inventory basis. Reconcile any shared review to the treaty's documented resource share."
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_review
+              source_ids:
+                - sec-prudential-adnd-treaty-2014
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_resources
+    applies_to: "shared physical resources"
+    rule: "Subdivide by treaty, task, provider and meter interval first. Allocate remaining workplace energy by documented relevant workstation or occupied-area hours, and shared hosting by actual process usage such as measured compute time or stored GB-hours where causally supported. Use one metric for each measured resource pool, account for idle and overhead once, and reconcile shares plus excluded activity to the metered or supplier total. Where coverage or the driver cannot be justified, disclose the gap and keep the inventory incomplete."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocate_joint_delivery
+    applies_to: "subscribing reinsurers and common suppliers"
+    rule: "Collect the chosen reinsurer's delivery resources and its attributable share of material common suppliers. Use actual measured workload or supplier records for common operations. Signed risk participation apportions contractual liabilities; premiums, limits, loss payments and claimant counts do not allocate physical resources. Keep supplier-embedded resources from being added again as reinsurer foreground."
+    source_ids:
+      - sec-prudential-adnd-treaty-2014
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_treaty
+      process_id: "service"
+      flow_role: "adnd_layer_participation"
+      record_type: "executed_contract_and_coverage_record"
+      raw_fields: "executed treaty and participation identifiers, eligible portfolio classes and exposure totals by actual occurrence interval, cedant and reinsurer, original and amended shares, retention, limit, aggregate deductible, reinstatement, exclusions, territory, currency, actual start/end and time basis, reports, outstanding duties, discharge and observation cutoffs"
+      collection_method: "Reconcile signed treaty and endorsements with actual in-force exposure, correspondence and closure records. Use identifiable portfolio totals with protected claim details."
+      unit: "item"
+      frequency: "inception, each change, each reporting period and close-out"
+      temporal_coverage: "full actual occurrence term and attributable work before start and through verified discharge or stated cutoff"
+      site_scope: "assuming reinsurer, with cedant evidence for coverage"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "executed signed line, endorsements, exposure summaries and recorded closure status"
+    - protocol_id: cp_bind_power
+      process_id: "bind"
+      flow_role: "bind_electricity"
+      record_type: "meter_record"
+      raw_fields: "meter and site, electricity supply, interval, kWh, task logs, driver and total"
+      collection_method: "Attribute metered electricity to exposure review and binding using directly measured use or reconciled resource drivers."
+      unit: "kWh"
+      frequency: "meter interval"
+      temporal_coverage: "attributable pre-bind work and any subsequently executed terms adjustments assigned here"
+      site_scope: "actual underwriting sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier/meter records, activity logs and reconciliation"
+    - protocol_id: cp_service_power
+      process_id: "service"
+      flow_role: "service_electricity"
+      record_type: "meter_record"
+      raw_fields: "meter and site, electricity supply, interval, kWh, task logs, driver and total"
+      collection_method: "Attribute metered electricity to monitoring, cession processing, financial reporting and records administration, separating any metered supplier delivery."
+      unit: "kWh"
+      frequency: "meter interval"
+      temporal_coverage: "coverage and attributable account and archival tasks through close or cutoff"
+      site_scope: "actual account administration sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier/meter records, activity logs and reconciliation"
+    - protocol_id: cp_claims_power
+      process_id: "claims"
+      flow_role: "claims_electricity"
+      record_type: "meter_record"
+      raw_fields: "meter and site, electricity supply, interval, kWh, task logs, claim cohort, driver and total"
+      collection_method: "Attribute metered electricity to treaty loss review and residual duties. Reconcile with bind and service meter shares and confirm documented absence where no claim work occurred."
+      unit: "kWh"
+      frequency: "meter interval"
+      temporal_coverage: "each occurrence cohort's attributable review and run-off through discharge or cutoff"
+      site_scope: "actual claims review sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier/meter records, treaty work log and reconciliation"
+    - protocol_id: cp_placement
+      process_id: "bind"
+      flow_role: "placement_brokerage"
+      record_type: "supplier_delivery_record"
+      raw_fields: "brokerage order, scope, provider, placement deliveries, attributable workload share, matching supplier system boundary"
+      collection_method: "Reconcile actual services used for this participation with supplier evidence. Link one matching delivery inventory."
+      unit: "item"
+      frequency: "each confirmed delivery"
+      temporal_coverage: "documented placement and binding work"
+      site_scope: "broker or supplying sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "service schedule, confirmation and supplier allocation records"
+    - protocol_id: cp_hosting
+      process_id: "service"
+      flow_role: "treaty_record_hosting"
+      record_type: "supplier_delivery_record"
+      raw_fields: "provider, hosting delivery bounds including dates and geography, treaty jobs or storage activity, total workloads, hardware and facility coverage"
+      collection_method: "Use actual provision records and workload/storage logs to attribute shared service inventories. Match provider intervals and prevent electricity, equipment or overhead duplication."
+      unit: "item"
+      frequency: "per documented provider interval"
+      temporal_coverage: "each attributable hosting interval through required close-out or cutoff"
+      site_scope: "actual hosting supplier and facilities"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "usage records, service scope, provider inventory and total reconciliation"
+    - protocol_id: cp_review
+      process_id: "claims"
+      flow_role: "ceded_loss_review"
+      record_type: "supplier_delivery_record"
+      raw_fields: "purchased service identifier, protected claim reference, review scope, completion date, delivery count, attributable share, covered resources"
+      collection_method: "Match accepted review to the contract occurrence cohort and the supplier's evidenced inventory. Separate primary-claim work and tasks already included in internal logs."
+      unit: "item"
+      frequency: "each completed review delivery"
+      temporal_coverage: "covered notices and later attributable reviews through discharge or cutoff"
+      site_scope: "actual external reviewer sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "work order, accepted review log, supplier scope and inventory"
+    - protocol_id: cp_recovery
+      process_id: "claims"
+      flow_role: "treaty recovery reconciliation"
+      record_type: "contract_accounting_record"
+      raw_fields: "anonymized loss/cohort identifier, occurrence date, eligible net loss and original benefit, retention, limit, deductible ledger and adjustments, available aggregate, expense eligibility, currency, signed share, notices, settlements and later recoveries"
+      collection_method: "Reproduce the ceded statement under actual contractual definitions and order from the signed treaty, amendments and recovery records. Keep claims and reimbursements outside the inventory."
+      unit: "declared treaty currency"
+      frequency: "each notice, recovery and subsequent adjustment"
+      temporal_coverage: "from eligible occurrence through discharge or cutoff"
+      site_scope: "assuming reinsurer and cedant accounting"
+      aggregation_rule: "retain original treaty and occurrence linkage in the monetary ledger"
+      quality_evidence: "signed treaty, approved statements and reconciled balances"
+    - protocol_id: cp_other_resources
+      process_id: "service"
+      flow_role: "additional material atomic exchanges"
+      record_type: "measured_resource_or_supplier_record"
+      raw_fields: "stage, site, time, atomic exchange identity, amount/unit, provider, shared activity totals, and waste destination or emission compartment when relevant"
+      collection_method: "Collect the actual qualifying resource or discharge at its contributing stage. Subdivide measured records before applying reconciled allocation. Document absence and material data gaps separately."
+      unit: "native exchange unit"
+      frequency: "actual measurement or supplier interval"
+      temporal_coverage: "attributable work through discharge or stated cutoff"
+      site_scope: "all contributing sites and suppliers"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "original meter, supplier, equipment activity, travel or waste records as applicable"
+  calculation_rules:
+    - id: participation_basis
+      applies_to: "all inventory rows"
+      rule: "For one documented treaty participation, sum the attributable resources and outputs across bind, service and claims, dividing every total by the one delivered reference item. For a demonstrably equivalent cohort only, divide pooled attributable resources by N, the positive count of unique delivered participation terms. Retain run-off against the originating term and keep materially changed layer/portfolio conditions separate."
+      inputs:
+        - cp_treaty
+        - cp_bind_power
+        - cp_service_power
+        - cp_claims_power
+        - cp_placement
+        - cp_hosting
+        - cp_review
+        - cp_other_resources
+      output: "each measured or supplied exchange per declared reference flow"
+      source_ids:
+        - sec-prudential-adnd-treaty-2014
+        - ghg-protocol-product-2011
+    - id: electricity_unit
+      applies_to: "all electricity rows"
+      rule: "Attributed MJ = attributable measured kWh × 3.6. Allocate shared records before conversion and normalization."
+      inputs:
+        - cp_bind_power
+        - cp_service_power
+        - cp_claims_power
+      output: "MJ per declared reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: recovery_ledger
+      applies_to: "contractual accounting"
+      rule: "For each eligible life/accident, determine the net loss L under the signed definitions. The basic layer amount before period adjustments is min(max(L − R, 0), C) for stated retention R and per-loss limit C. Apply the contract's original benefit trigger, interactions between policies, expense treatment, reinstatement, aggregate deductible and limit, later recoveries and signed share using the contract's actual ordering and statements. Reconcile the final monetary amount to the ledger. Never transform it into an inventory input or output."
+      inputs:
+        - cp_treaty
+        - cp_recovery
+      output: "reimbursable amounts and adjustments in treaty currency only"
+      source_ids:
+        - sec-prudential-adnd-treaty-2014
+  data_quality_requirements:
+    - id: coverage_trace
+      applies_to: "reference item"
+      requirement: "Verify one assuming reinsurer's signed share, underlying covered business, occurrence dates and layer, any amendments or early termination and actual administration evidence. Keep contract terms and identifiable beneficiaries in controlled records while reporting aggregated exposure and non-identifying cohort evidence."
+      evidence: "cp_treaty, executed endorsements and coverage reports"
+    - id: resource_completeness
+      applies_to: "all operations"
+      requirement: "Reconcile resources to period, site, phase and supplier boundary. Capture relevant run-off separately from renewals and flag unobserved work where discharge remains open. Treat an evidenced zero-claim term as one service with its actual continuing operations. Missing observations cannot be reported as zero."
+      evidence: "cp_treaty, meter and supplier records, allocation and tail reconciliation"
+    - id: missing_exchange_identity
+      applies_to: "material exchanges"
+      requirement: "Before dataset finalization, confirm matched native exchange identities with their flow properties, exact units, geography and supplier boundaries. Collect actual amounts or supported ranges. Document unresolved material exchanges as gaps."
+      evidence: "matched source datasets, amount records and coverage review"
+validation_rules:
+  - rule_id: validate_participation
+    applies_to: "adnd_layer_participation"
+    rule: "Require one actual identified occurrence-based AD&D treaty participation, executed contract and real portfolio evidence. Check the declared share, effectiveness and term, layer restrictions, coverage exclusions and run-off status. Reject direct insurance, other risk classes, generic broker intermediation or claim-count substitution."
+    source_ids:
+      - unsd-cpc3-reinsurance-2025
+      - sec-prudential-adnd-treaty-2014
+  - rule_id: validate_resources
+    applies_to: "process inventory"
+    rule: "Require an attributable amount and collection path for each material atomic exchange and no overlap across phases, parties or supplier inventories. Reconcile shared burdens, verify measurement conversion and mark missing material identity, amount, upstream linkage or unobserved tail as incomplete."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: validate_recovery
+    applies_to: "accounting records"
+    rule: "Verify the loss trigger, retention, per-loss and period limits, applicable aggregate deductible and adjustment, signed line, currency and any remaining liabilities against original evidence. Reject any monetary transfer or insured activity classified as a physical exchange."
+    source_ids:
+      - sec-prudential-adnd-treaty-2014
+published_dataset_profile:
+  dataset_role: "Reinsurer foreground service inventory for a declared AD&D treaty layer participation with matched supplier links where applicable"
+  downstream_use: "An insurer's attributable purchased reinsurance service inventory or a study of reinsurer delivery operations"
+  allowed_use: "Studies matching the declared service function, coverage, layer structure, provider share, geography and temporal scope"
+  excluded_use: "Direct insurance, generalized accident and health insurance or reinsurance averages, healthcare or accident loss inventory, premium spending factors, financed or insurance-associated emissions, avoided losses and contractual or solvency certification"
+  required_metadata: "Actual qualifier set, term and tail status, meter/supplier boundary, allocation methods and exclusion decisions"
+  required_quality_disclosure: "Unresolved identities and amounts, incomplete tail data, omitted activities, supplier coverage and any comparability limitations"
+  update_trigger: "Material changes in portfolio eligibility, risk layer, term, share, retrocession or outsourcing, operational routes, or later material run-off evidence"
+data_sources:
+  - id: "unsd-cpc3-reinsurance-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 384–388, especially p. 387 subclasses 71410 and 71420"
+    used_for: "Distinguishes direct insurance and reinsurance and supports the narrower accident service boundary. Both neighboring notes mention annuities; the PCR excludes annuities."
+  - id: "sec-prudential-adnd-treaty-2014"
+    type: "dataset"
+    reference: "[SEC Exhibit (xviii), Prudential AD&D excess-of-loss reinsurance agreement effective 1 January 2014](https://www.sec.gov/Archives/edgar/data/1008003/000082897215000007/groupaddexcessloss.htm), Coverage and Term (p. 2), Special Termination and Territory (p. 3), Exclusions and Definitions (pp. 4–5), Retention and Limit (pp. 5–6), Net Retained Liability (p. 6), Reports and Remittances (p. 7), Loss Notices and Settlements (p. 10), Intermediary (p. 19) and executed RGA Interests and Liabilities Contract"
+    used_for: "Historical actual agreement proves the actors, AD&D coverage trigger, actual execution, signed several share and contract constraints. Its financial terms inform the example ledger only. Exposure totals, settlement results and resource amounts must come from the studied participation's own records."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard (2011)](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chs. 6–9"
+    used_for: "General principles for reference, boundary, primary data quality and allocation. It provides no treaty-specific factors or quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6684ddc8e121976636736d08656881381dc700c45efeb7bd579062166b84b3b9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6500"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6500
+          line: 56
+          column: 1
+        end:
+          offset: 9199
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identifiable AD&D portfolio is offered for a specified occurrence-based layer by a primary insurer |\n| starting_condition_role | Portfolio and proposed layer establish the exposure assessed by the assuming reinsurer |\n| product_classification_scope | AD&D excess-of-loss protection for the cedant's original eligible AD&D business |\n| recursive_input_rule | Treat eligible primary policies and exposure records as contract context. For any separately procured and demonstrably attributable onward reinsurance, link a separate provider inventory once where included in the study, disclosing its scope, share and deduplication. |\n| upstream_dataset_requirement | Match actual utility geography and delivery points and supplier service boundaries; document actual equipment use, upstream utility, goods and service inventories, and waste treatment where material |\n| disclosure | Reinsurer and serving sites, eligible portfolio and layer, placement and actual coverage dates, tail and cutoff, material exclusions, physical suppliers, and treatment of any onward reinsurance |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_assumed_risk` | assuming reinsurer | Include attributable pre-bind exposure review and pricing, execution and amendments, in-force monitoring, cession/account review, reporting, and reinsurer-side claim review and liability discharge for the same occurrence term. Track run-off as additional attributable work on the original term. Exclude new occurrences outside the effective coverage interval. | `sec-prudential-adnd-treaty-2014` |\n| `boundary_policy_and_transfer` | insurance and claims | Retain policies, eligibility, claim files and monetary transfers as evidence and accounting. Exclude cedant origination, ordinary policy administration and policyholder claim settlement, healthcare or other covered loss activities, premiums, recoveries, reserves and collateral as inventory exchanges. Include actual resources required by the reinsurer's own settlement work or its commissioned supplier. | `unsd-cpc3-reinsurance-2025`, `sec-prudential-adnd-treaty-2014` |\n| `boundary_operations` | actual delivery resources | Screen the actual office, hosting, communications, equipment, paper, travel, facilities and waste route. Collect each material exchange separately by actual process, provider and unit. Use supplier inventories or expand their evidenced resource exchanges for the same delivery once. For each meter or provider period, reconcile coverage, allocation and material omissions. | `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 8
+              column: 1
+            end:
+              offset: 311
+              line: 8
+              column: 80
+          text: "# Accidental death and dismemberment excess-of-loss treaty reinsurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6500
+              line: 56
+              column: 1
+            end:
+              offset: 6521
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16743"
+      family: "allocation"
+      span:
+        start:
+          offset: 16743
+          line: 214
+          column: 1
+        end:
+          offset: 18034
+          line: 221
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_resources` | shared physical resources | Subdivide by treaty, task, provider and meter interval first. Allocate remaining workplace energy by documented relevant workstation or occupied-area hours, and shared hosting by actual process usage such as measured compute time or stored GB-hours where causally supported. Use one metric for each measured resource pool, account for idle and overhead once, and reconcile shares plus excluded activity to the metered or supplier total. Where coverage or the driver cannot be justified, disclose the gap and keep the inventory incomplete. | `ghg-protocol-product-2011` |\n| `allocate_joint_delivery` | subscribing reinsurers and common suppliers | Collect the chosen reinsurer's delivery resources and its attributable share of material common suppliers. Use actual measured workload or supplier records for common operations. Signed risk participation apportions contractual liabilities; premiums, limits, loss payments and claimant counts do not allocate physical resources. Keep supplier-embedded resources from being added again as reinsurer foreground. | `sec-prudential-adnd-treaty-2014`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 8
+              column: 1
+            end:
+              offset: 311
+              line: 8
+              column: 80
+          text: "# Accidental death and dismemberment excess-of-loss treaty reinsurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16743
+              line: 214
+              column: 1
+            end:
+              offset: 16783
+              line: 214
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27540"
+      family: "validation"
+      span:
+        start:
+          offset: 27540
+          line: 253
+          column: 1
+        end:
+          offset: 28829
+          line: 261
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_participation` | adnd_layer_participation | Require one actual identified occurrence-based AD&D treaty participation, executed contract and real portfolio evidence. Check the declared share, effectiveness and term, layer restrictions, coverage exclusions and run-off status. Reject direct insurance, other risk classes, generic broker intermediation or claim-count substitution. | `unsd-cpc3-reinsurance-2025`, `sec-prudential-adnd-treaty-2014` |\n| `validate_resources` | process inventory | Require an attributable amount and collection path for each material atomic exchange and no overlap across phases, parties or supplier inventories. Reconcile shared burdens, verify measurement conversion and mark missing material identity, amount, upstream linkage or unobserved tail as incomplete. | `ghg-protocol-product-2011` |\n| `validate_recovery` | accounting records | Verify the loss trigger, retention, per-loss and period limits, applicable aggregate deductible and adjustment, signed line, currency and any remaining liabilities against original evidence. Reject any monetary transfer or insured activity classified as a physical exchange. | `sec-prudential-adnd-treaty-2014` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 8
+              column: 1
+            end:
+              offset: 311
+              line: 8
+              column: 80
+          text: "# Accidental death and dismemberment excess-of-loss treaty reinsurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27540
+              line: 253
+              column: 1
+            end:
+              offset: 27562
+              line: 253
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_assumed_risk"
+      identity_kind: "explicit"
+      unit_id: "normative_6500"
+      source_span:
+        start:
+          offset: 7761
+          line: 71
+          column: 1
+        end:
+          offset: 8207
+          line: 71
+          column: 447
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_policy_and_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_6500"
+      source_span:
+        start:
+          offset: 8208
+          line: 72
+          column: 1
+        end:
+          offset: 8738
+          line: 72
+          column: 531
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6500"
+      source_span:
+        start:
+          offset: 8739
+          line: 73
+          column: 1
+        end:
+          offset: 9197
+          line: 73
+          column: 459
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_16743"
+      source_span:
+        start:
+          offset: 16856
+          line: 218
+          column: 1
+        end:
+          offset: 17479
+          line: 218
+          column: 624
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_joint_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_16743"
+      source_span:
+        start:
+          offset: 17480
+          line: 219
+          column: 1
+        end:
+          offset: 18032
+          line: 219
+          column: 553
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_participation"
+      identity_kind: "explicit"
+      unit_id: "normative_27540"
+      source_span:
+        start:
+          offset: 27635
+          line: 257
+          column: 1
+        end:
+          offset: 28093
+          line: 257
+          column: 459
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_27540"
+      source_span:
+        start:
+          offset: 28094
+          line: 258
+          column: 1
+        end:
+          offset: 28469
+          line: 258
+          column: 376
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_recovery"
+      identity_kind: "explicit"
+      unit_id: "normative_27540"
+      source_span:
+        start:
+          offset: 28470
+          line: 259
+          column: 1
+        end:
+          offset: 28827
+          line: 259
+          column: 358
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6500"
+      source_span:
+        start:
+          offset: 6500
+          line: 56
+          column: 1
+        end:
+          offset: 6521
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6500"
+      source_span:
+        start:
+          offset: 6549
+          line: 60
+          column: 1
+        end:
+          offset: 7688
+          line: 67
+          column: 211
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16743"
+      source_span:
+        start:
+          offset: 16743
+          line: 214
+          column: 1
+        end:
+          offset: 16783
+          line: 214
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27540"
+      source_span:
+        start:
+          offset: 27540
+          line: 253
+          column: 1
+        end:
+          offset: 27562
+          line: 253
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6684ddc8e121976636736d08656881381dc700c45efeb7bd579062166b84b3b9"
+  generated_content_sha256: "sha256:3bceb3eec8d7e989aaca6b0ab89de941756ce16b20e95acb2ea9677110be806c"

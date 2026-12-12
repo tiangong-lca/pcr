@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.financial-leasing-services
 title:
-  en-US: "Financial leasing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Business equipment finance leasing at initial availability"
+  zh-CN: "商用设备融资租赁的首次交付服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,50 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71152"
     title: "Financial leasing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+    basis: "UNSD CPC 3.0 Explanatory Notes, 30 June 2025, p. 383, and D. Minn., Civil No. 08-5523, D.E. 56, pp. 2–4 and 6–11, support the narrower initial delivery of finance leasing for commercial equipment acquired from a separate seller."
+  scientific_review:
+    status: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: activated_equipment_lease
+      reason: "No verified native flow has been established for the scoped initial-availability service. The native Number of items property and unit group do not identify this service exchange."
+    - row_id: office_electricity
+      reason: "Actual delivery geography, voltage and supply coverage are site-specific, and a matching native flow has not been verified."
+    - row_id: office_copy_paper
+      reason: "Actual consumed paper grade and matching native product flow require foreground verification."
+    - row_id: provider_e_signature
+      reason: "Actual provider service scope, completed request basis and matching native product flow require verification if the service occurs."
+    - row_id: waste_office_paper
+      reason: "Actual discarded paper stream and treatment route need matching native waste flow verification."
+  range_evidence_needs:
+    - row_id: activated_equipment_lease
+      reason: "One Item(s) is a defined reference basis. Actual receipt, title, dated commencement and applicable cohort count require matched foreground records. The public court record gives no exact activation date or separately reproduced acceptance certificate."
+    - row_id: office_electricity
+      reason: "Obtain attributable site meter quantities and measured allocation drivers. Public evidence supplies no per-delivery usage range."
+    - row_id: office_copy_paper
+      reason: "Obtain paper grade and consumption mass or documented sheet count and matching sheet mass. Public evidence supplies no per-delivery usage range."
+    - row_id: provider_e_signature
+      reason: "Obtain actual occurrence, completed request count, retry coverage and matched supplier scope. Public evidence supplies no per-delivery usage range."
+    - row_id: waste_office_paper
+      reason: "Obtain attributable dispatch mass and treatment evidence. Public evidence supplies no per-delivery waste range."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T19:30:59Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-030.md#cpc-71152
+    code: "71152"
+    mapping_type: narrower
+    scope: One completed commencement of a business equipment finance lease by a lessor that actually purchased the customer-selected equipment from a distinct supplier, holds title and makes the received equipment available to the business customer under matched lease activation evidence.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-030.json

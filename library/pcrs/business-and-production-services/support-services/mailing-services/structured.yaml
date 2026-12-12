@@ -1,10 +1,905 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85934"
-  title: "Mailing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.mailing-services"
+  classification_refs: "CPC 3.0 85934, narrower association"
+  covered_products: "External physical preparation and verified postal handoff for one identifiable bulk cohort of preprinted municipal utility letters"
+  excluded_products: "Utility supply and billed data, document creation and processing, printing, non-letter formats, digital statements, independent courier work, monetary postage and postal network operations after handoff"
+  representative_product: "A completed bulk municipal water or sewer bill mailing cohort prepared from city-printed bills by an external provider"
+  production_route: "Receipt of preprinted bill sets, actual preparation and quality checks, reconciliation, and verified postal handoff"
+  market_state: "Completed mailing preparation service with one accepted and traceable commercial letter-mail cohort"
+functional_unit:
+  what: "Prepare a segregated physical municipal utility-letter cohort and hand it into the postal operator's custody"
+  how_much: "One verified accepted cohort with an exact positive count N of accepted physical pieces"
+  how_well: "Meet declared client and postal preparation criteria, reconcile piece counts and documented exceptions, and verify transfer and acceptance at the identified postal entry point"
+  how_long_or_cycle: "From receipt of already printed bill sets at the provider's preparation boundary to the recorded postal acceptance and physical handoff closing that cohort"
+  reference_flow_link: "accepted_mailing_cohort"
+system_boundary:
+  rules:
+    - rule_id: boundary_received_material
+      applies_to: "incoming bill sets and inserts"
+      rule: "Begin at documented receipt by the preparation provider. Record physical intake of preprinted bills and any inserts for reconciliation. Hold upstream creation and printing of these stocks outside the standalone preparation inventory. Link their upstream supply separately when assembling a wider mail system and count it once. Include material production for envelopes, tags, straps and other consumables used in preparation, irrespective of who supplies them."
+      source_ids:
+        - garden-grove-roper-2016
+        - unsd-cpc3-mailing-notes
+    - rule_id: boundary_preparation
+      applies_to: "preparation provider"
+      rule: "Include actual receiving, staging, setup, folding, insertion, sealing, addressing or marking, presorting or traying, inspection, spoilage, secure waste handling and correction. Include operational electricity, material supplies, applicable facility loads and attributable use of machines and reusable handling assets. Include preparation-related address and presort work serving the physical letter job. Keep separate digital statement processing and separately supplied utility content outside the boundary."
+      source_ids:
+        - garden-grove-roper-2016
+        - unsd-cpc3-mailing-notes
+        - usps-dmm203
+    - rule_id: boundary_postal_entry
+      applies_to: "provider handoff"
+      rule: "Include handling and any in-scope movement operated by the preparation provider up to verified physical transfer and acceptance at the declared entry point. A postal acceptance unit at the provider site qualifies with evidence of the actual custody transfer. Exclude standalone courier legs and subsequent postal sorting, transport, delivery, undeliverable return and recipient disposal. Where the route relies on a separately procured movement for entry, record it as an excluded interface and document the custody chain to acceptance."
+      source_ids:
+        - unsd-cpc3-mailing-notes
+        - garden-grove-roper-2016
+        - usps-dmm236
+    - rule_id: boundary_resource_screen
+      applies_to: "equipment, logistics and facilities"
+      rule: "Screen actual energy sources, address-label stock and adhesive, meter or address-marking ink, machinery and trays, maintenance parts, water, HVAC and refrigerant, provider vehicle fuels and emissions, and waste treatment for material exchanges. Add an atomic row for each material exchange used. Assign reusable equipment burdens by their measured service shares and record loss treatment once. Disclose missing coverage and support any claimed absence. Keep paper recycling credits subject to the selected study method and defensible material data."
+      source_ids:
+        - jrc-ilcd-allocation
+boundary_abstraction:
+  declared_starting_condition: "Received, already printed municipal utility bill sets with a reconciled job manifest and the client's letter preparation specifications"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "A defined bulk municipal utility-letter preparation and handoff service within CPC 3.0 85934"
+  recursive_input_rule: "Treat any purchased preparation supporting the same cohort as a verified input stage once. Subdivide its foreground exchanges or link the provider inventory, with exclusive coverage for each stage."
+  upstream_dataset_requirement: "Link preparation materials, actual energy, waste handling, equipment use and attributable provider handoff transport to datasets of matching technology, geography, period and scope. Record customer-supplied printed stocks as a separate starting-condition interface."
+  disclosure: "Declare ownership of printed material and other stocks, participating sites, postal entry and custody cutoff, equipment and carrier responsibilities, allocation pools, rejected pieces and exclusions"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted bulk municipal utility-letter preparation and handoff cohort"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Supplying municipality and preparation provider"
+    - "preparation site and production window"
+    - "anonymous linked job and postal acceptance keys"
+    - "exact N and accepted composition"
+    - "physical format and weight band"
+    - "sheets and authorized insert specification"
+    - "envelope specification"
+    - "postal class and preparation route"
+    - "entry point and acceptance time"
+    - "submission and release records plus handoff evidence"
+    - "exception and rework disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_cohort
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one completed service output per verified cohort. Record N separately as accepted physical pieces and retain the exact composition."
+  - id: match_resource_basis
+    applies_to: "inventory exchanges"
+    required_property_ref:
+      name: "Property of each measured exchange"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Use one accepted cohort as the denominator for every attributable exchange. Preserve counts, measured masses, electricity and fuel in their physical units and link each quantity to the same cohort."
+  - id: verify_count_and_mass
+    applies_to: "material records"
+    required_property_ref:
+      name: "Mass and declared material count"
+      uuid: ""
+    required_unit: "kg and Item(s)"
+    rule: "Determine net material mass by weighing or by multiplying each verified material count by a representative measured unit mass of the same stock and configuration. Record scales, sampling and tare."
+  - id: exclude_monetary_basis
+    applies_to: "postage, invoices and inventory"
+    required_property_ref:
+      name: "Financial control fields"
+      uuid: ""
+    required_unit: "Currency where applicable"
+    rule: "Use postage statements and invoices for reconciliation. Record actual physical flows, separately from tariffs, pass-through postage and billing values."
+process_map:
+  - id: mail_preparation
+    name: "Municipal utility-letter preparation and postal handoff"
+    inclusion: "required"
+    inclusion_condition: "One independently attributable accepted bulk cohort"
+    role: "Receipt, preparation and quality control, corrections, provider-operated staging and handoff through postal acceptance"
+    quantitative_reference: "accepted_mailing_cohort"
+process_inventory:
+  - id: mail_preparation
+    label: "Municipal utility-letter preparation and postal handoff"
+    inputs:
+      product:
+        - row_id: preprinted_bill_stock
+          role: "Received bill paper"
+          name: "Preprinted utility bill sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net mass physically received for the job, including subsequent rejects. Track unused returned stock by disposition. This is a starting-condition record with separate upstream ownership."
+          amount:
+            expression: "Verified net received bill sheet kg from cp_client_stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_client_stock
+              source_ids:
+                - garden-grove-roper-2016
+            ranges: []
+        - row_id: authorized_bill_insert
+          role: "Received bill insert"
+          name: "Preprinted paper billing insert"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net mass of the authorized client-supplied paper insert when used. Keep its supply boundary and count separate from the bill sheets."
+          amount:
+            expression: "Verified net received insert kg from cp_client_stock where applicable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_client_stock
+              source_ids:
+                - garden-grove-roper-2016
+                - indio-infosend-2025
+            ranges: []
+        - row_id: mail_envelope
+          role: "Envelope stock consumed"
+          name: "Paper mailing envelope"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net stock issued less intact returns. Include envelopes spoiled or consumed in rework. Specify the actual construction and measured unit mass."
+          amount:
+            expression: "Net issued envelope kg from cp_preparation_material."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_preparation_material
+              source_ids:
+                - usps-dmm203
+            ranges: []
+        - row_id: tray_tag
+          role: "Tray tag stock consumed"
+          name: "Paper postal tray tag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where paper tray tags are used, count consumed tags, including replacements, and weigh matching stock."
+          amount:
+            expression: "Measured consumed paper tag kg from cp_preparation_material where applicable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_preparation_material
+              source_ids:
+                - usps-dmm203
+            ranges: []
+        - row_id: tray_strapping
+          role: "Tray strap stock consumed"
+          name: "Polypropylene tray strapping"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where this polymer is confirmed and used, weigh consumed material or determine it from measured length and mass per unit length. Record a different actual strap material as its own exchange."
+          amount:
+            expression: "Measured consumed strap kg from cp_preparation_material where applicable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_preparation_material
+              source_ids:
+                - usps-dmm203
+            ranges: []
+        - row_id: preparation_electricity
+          role: "Electricity used in preparation"
+          name: "Electricity delivered to preparation facility"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Capture the applicable supply and meter interval. Include the cohort's traced shares of preparation, setup, standby, rework and facility loads. Preserve the supply geography and voltage."
+          amount:
+            expression: "Measured attributable kWh from cp_electricity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - jrc-ilcd-allocation
+            ranges: []
+        - row_id: inserter_machine_use
+          role: "Inserter use"
+          name: "Envelope inserting machine operation"
+          flow_type: "product"
+          property_unit: "Operating time / h"
+          description: "When an inserter is used, record attributed machine hours for equipment production and maintenance allocation. Keep its operating electricity in the electricity row and prevent overlap with any supplier equipment inventory."
+          amount:
+            expression: "Verified attributable operating hours from cp_equipment where applicable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_equipment
+              source_ids:
+                - jrc-ilcd-allocation
+            ranges: []
+        - row_id: handoff_diesel
+          role: "Diesel for provider handoff"
+          name: "Road diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record actual fuel attributable to provider-operated transfer before postal acceptance when a diesel vehicle was used. Add combustion emissions using the measured fuel and a documented in-scope factor or verified vehicle inventory. Record other fuels or electric charging separately where applicable."
+          amount:
+            expression: "Attributable litres of actual diesel use from cp_handoff_vehicle where applicable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff_vehicle
+              source_ids:
+                - usps-dmm236
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_mailing_cohort
+          role: "Accepted preparation and handoff service"
+          name: "Accepted bulk municipal utility-letter preparation and handoff cohort"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record 1 Item(s) for one accepted cohort and preserve its exact accepted physical piece count N and composition."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accepted_cohort
+              source_ids:
+                - usps-dmm203
+                - usps-dmm236
+                - indio-infosend-2025
+            ranges: []
+      waste:
+        - row_id: rejected_bill_paper
+          role: "Bill paper rejected in preparation"
+          name: "Discarded utility bill sheet paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the segregated rejected bill paper and retain evidence of confidential destruction or other treatment. Count each waste consignment once. Where necessary, represent the actual separately identified mixed waste instead of duplicating its components."
+          amount:
+            expression: "Verified net kg of segregated bill paper via cp_preparation_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_preparation_waste
+              source_ids:
+                - indio-infosend-2025
+            ranges: []
+        - row_id: rejected_envelope_stock
+          role: "Envelope stock rejected in preparation"
+          name: "Discarded paper envelope stock"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the segregated rejected envelope stock and record its actual treatment. For an inseparable mixed reject, account for the actual mixed stream once rather than retaining both component masses as waste outputs."
+          amount:
+            expression: "Verified net kg of segregated envelope stock via cp_preparation_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_preparation_waste
+              source_ids:
+                - indio-infosend-2025
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_meter_first
+    applies_to: "mixed lines, modes and jobs"
+    rule: "Separate resources directly by job, machine, stage and site where possible. For a measured shared pool, use contemporaneous, causal activity across every served job, including out-of-scope jobs. For machine electricity, use metered line cycles or operating and idle minutes weighted by measured power state. Use documented served area and occupied time for facility loads only where they represent actual use. Allocate provider handoff movement using trip records and occupied tray capacity and route segments where they explain fuel sharing."
+    source_ids:
+      - jrc-ilcd-allocation
+  - rule_id: allocation_rework_and_assets
+    applies_to: "losses, rework and shared equipment"
+    rule: "Assign setups, misfeeds, damaged rejects and rework to the job that caused them. If one job splits into eligible cohorts, assign traced resources to each and allocate residuals using measured causal activity. Cover startup and idle resources in the pool and keep the allocated shares consistent with the measured total. Allocate owned equipment production and maintenance over documented service life and attributable operating hours, and reusable trays over verified uses. Preserve an unresolved state if records cannot separate unrelated routes or if a material shared pool lacks a defensible driver."
+    source_ids:
+      - jrc-ilcd-allocation
+      - usps-dmm236
+  - rule_id: allocation_waste_and_failed_jobs
+    applies_to: "non-output material and zero-acceptance jobs"
+    rule: "Record reject treatment using actual disposition and the study's documented recycling approach. Finished letters are the physical carrier of the service and generate one service output for the accepted cohort. Where a comparable job fails completely, retain its loads in the same route-period pool if that pool represents routine failures across the assessed population and explicitly disclose the attribution. Otherwise retain its loads as an unassigned failure with no reference output and report the consequential coverage gap."
+    source_ids:
+      - jrc-ilcd-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_accepted_cohort
+      process_id: "mail_preparation"
+      flow_role: "accepted_mailing_cohort"
+      record_type: "job, client acceptance and postal entry"
+      raw_fields: "anonymous job and entry keys, format, weight band, bill sheets, insert and envelope specification, accepted sublot assignment, postal class, route, first submission, corrected release, provider release counts, acceptance count and time, entry point, custody evidence, exception statuses"
+      collection_method: "Join production and quality logs to the applicable postal acceptance statement, receipt or electronic entry record and actual custody evidence. Validate the accepted configuration with job instructions. Retain only redacted audit evidence."
+      unit: "Item(s)"
+      frequency: "every cohort"
+      temporal_coverage: "from receipt through final acceptance or recorded exception"
+      site_scope: "preparation site and postal entry point"
+      aggregation_rule: "per reference flow, count one verified accepted cohort and separately preserve N"
+      quality_evidence: "redacted signed or auditable client/job close-out, operator acceptance evidence and custody transfer linked to the same job"
+    - protocol_id: cp_client_stock
+      process_id: "mail_preparation"
+      flow_role: "preprinted bill sheet and insert interfaces"
+      record_type: "client receipt and intake"
+      raw_fields: "separate sheet and insert stock identifiers, quantities, configuration, weights, takebacks, rejects"
+      collection_method: "Reconcile client packing lists with issue, rework and disposition logs. Weigh net stock directly or record a sample mass using calibrated equipment."
+      unit: "kg"
+      frequency: "every issue, return and reject event"
+      temporal_coverage: "same job from intake through final dispositions"
+      site_scope: "preparation receiving and work area"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "redacted receipt reconciled to stock, sampling and weight records"
+    - protocol_id: cp_preparation_material
+      process_id: "mail_preparation"
+      flow_role: "envelope, paper tray tag and polypropylene tray strap"
+      record_type: "stock issue and returns"
+      raw_fields: "material identity, lot, issued and returned count or length, matching unit mass, tare, loss and rework"
+      collection_method: "Match inventory moves and machine consumption to the job. Weigh each material separately or measure count or length with a representative measured unit mass."
+      unit: "kg"
+      frequency: "each stock event"
+      temporal_coverage: "setup through last rework and closure"
+      site_scope: "preparation lines and handoff staging"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "stock ledger, scale check, technical material specification and disposition reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "mail_preparation"
+      flow_role: "preparation_electricity"
+      record_type: "submeters, cycle and facility logs"
+      raw_fields: "metered gross and attributable loads, readings, timestamps, kWh, supply, machine states, observed load, pool members and drivers"
+      collection_method: "Read lines and site meters over the same resource interval. Reconcile shared quantities to metered totals after basis-consistent allocation. Use measured power with recorded duration only for matching equipment states."
+      unit: "kWh"
+      frequency: "each job or resource interval"
+      temporal_coverage: "setup through last rework, including attributable standby"
+      site_scope: "serving site, lines and facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "time-stamped meter data, process-state records, supply and reconciliation evidence"
+    - protocol_id: cp_equipment
+      process_id: "mail_preparation"
+      flow_role: "inserter_machine_use"
+      record_type: "asset and operation records"
+      raw_fields: "equipment type, active hours, service life, cumulative comparable hours, maintenance parts and provider dataset coverage"
+      collection_method: "Check asset register and service records against job runtime. Establish verified service life and review equipment and maintenance scope of linked dataset."
+      unit: "h"
+      frequency: "each job, with asset records reviewed per reporting period"
+      temporal_coverage: "job plus documented asset lifetime for allocation"
+      site_scope: "equipment and its actual serving lines"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "current asset records, runtime log and ownership and scope check"
+    - protocol_id: cp_handoff_vehicle
+      process_id: "mail_preparation"
+      flow_role: "handoff_diesel"
+      record_type: "provider trip and fuel records"
+      raw_fields: "vehicle and fuel, start and stop custody points, route segments, distance, actual fuel, loading and tray occupancy, empty running"
+      collection_method: "Read matched fuel/vehicle and dispatch records up to handoff. Allocate shared loads using actual route and occupancy. Screen outsourced courier and postal operations separately."
+      unit: "L"
+      frequency: "each in-scope trip"
+      temporal_coverage: "provider-operated movement through custody transfer"
+      site_scope: "participating vehicle and route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider custody assignment, linked fuel/trip records and entry evidence"
+    - protocol_id: cp_preparation_waste
+      process_id: "mail_preparation"
+      flow_role: "rejected bill paper and envelope waste"
+      record_type: "reject, segregation and treatment records"
+      raw_fields: "cause, distinct waste stream, job key, net mass, mixed status, disposition, treatment and receiving confirmation"
+      collection_method: "Weigh each distinct stream and reconcile with reject logs and treatment evidence. Protect document confidentiality; record treatment scope and any shared waste allocation."
+      unit: "kg"
+      frequency: "each scrap event or verified treatment consignment"
+      temporal_coverage: "preparation, rework and assigned treatment"
+      site_scope: "preparation provider and actual treatment operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "scale and collection records plus redacted destruction certificate or treatment confirmation"
+  calculation_rules:
+    - id: reconcile_accepted_pieces
+      applies_to: "physical letters and reference cohort"
+      rule: "Establish N from the accepted, uniquely assigned piece records. Reconcile each processing attempt to accepted pieces, pending or held pieces, rejects, alternate routes and duplicates as disjoint final attempt statuses. Link corrections to original attempts and reconcile valid accepted allocations summed across jobs to the actual handoff total. Count 1 qualifying cohort only when N is positive and actual acceptance and custody transfer are verified."
+      inputs:
+        - cp_accepted_cohort
+        - cp_client_stock
+        - cp_preparation_waste
+      output: "exact N, composition and one service output"
+      source_ids:
+        - usps-dmm203
+        - usps-dmm236
+        - indio-infosend-2025
+    - id: net_material_inventory
+      applies_to: "materials and rejects"
+      rule: "For each material retain measured net mass or multiply reconciled count or length by representative measured mass per unit. Reconcile received or issued material to finished piece contents, waste, residuals and intact returns. Separate measured spreads and reconcile significant discrepancies."
+      inputs:
+        - cp_client_stock
+        - cp_preparation_material
+        - cp_preparation_waste
+      output: "net material and reject kg per reference flow"
+      source_ids: []
+    - id: shared_inventory
+      applies_to: "shared electricity, equipment and transport pools"
+      rule: "Multiply each measured shared exchange total by the job's observed driver divided by the sum of drivers over all outputs served by that pool. Add separately metered quantities once. Document zero or unavailable pool drivers and withhold any materially incomplete result."
+      inputs:
+        - cp_electricity
+        - cp_equipment
+        - cp_handoff_vehicle
+      output: "attributed exchange amount in its original unit per reference flow"
+      source_ids:
+        - jrc-ilcd-allocation
+  data_quality_requirements:
+    - id: dq_handoff
+      applies_to: "accepted output"
+      requirement: "Reconcile a single homogeneous cohort against both provider job release and actual postal operator acceptance and custody transfer. A pending statement, rate estimate, digital acknowledgment or invoice alone is insufficient."
+      evidence: "matched redacted client or production, postal acceptance and physical entry records"
+    - id: dq_resource_trace
+      applies_to: "energy, materials, assets and transport"
+      requirement: "Verify units, measurement periods, materials and applicable records for the declared route. Trace material losses, shared equipment, standby, rework and in-scope provider transport."
+      evidence: "meter and calibration records, stock movements, asset and trip ledgers, measured allocation drivers and supplier scope"
+    - id: dq_privacy
+      applies_to: "all data and evidence"
+      requirement: "Expose only aggregate piece counts and pseudonymous job and reconciliation keys. Keep customer names, addresses, account and meter identifiers, bill images and unredacted postal files outside the dataset."
+      evidence: "redacted sample and evidence access controls"
+    - id: dq_no_defaults
+      applies_to: "quantities and data gaps"
+      requirement: "Disclose actual data coverage, uncertainty, unresolved flows and significant deviations. Collect foreground resource quantities and derive any proposed ranges from scope-matched measurements. No generic volume or postage figure establishes a physical quantity, coefficient or range for this method."
+      evidence: "measurement notes, coverage and applicability review"
+validation_rules:
+  - rule_id: validate_cohort
+    applies_to: "reference flow"
+    rule: "Require exact positive integer N, actual uniform composition and a single attributable acceptance event. Match client assignment, postal route and custody evidence. Require a reportable reconciliation and reason for every exception, with rejected and repeated attempts excluded from the output count."
+    source_ids:
+      - usps-dmm203
+      - usps-dmm236
+      - indio-infosend-2025
+  - rule_id: validate_boundary
+    applies_to: "foreground and linked inventory"
+    rule: "Trace preprinted client stock as a starting interface. Verify the boundary from receipt to actual postal handoff, the use of real physical flows, and the coverage of losses and rework. Screen duplicate coverage across input materials, printing, energy, equipment, waste and carrier legs. Confirm that standalone courier and postal distribution and monetary charges are outside the preparation inventory."
+    source_ids:
+      - garden-grove-roper-2016
+      - unsd-cpc3-mailing-notes
+      - usps-dmm236
+  - rule_id: validate_allocations
+    applies_to: "shared pools"
+    rule: "Require nonoverlapping measured pools and causal drivers covering all served activity. Reconcile assigned totals to the measured resources. Flag unresolved route separation, zero drivers, unassigned material losses and missing resource evidence before claiming a complete route-specific inventory."
+    source_ids:
+      - jrc-ilcd-allocation
+  - rule_id: validate_disclosure
+    applies_to: "foreground package"
+    rule: "Retain exact N, unit, period, material composition and identity status, supporting records, limitations and documented non-applicability. Release anonymized evidence only and require verified exchange identities before using the inventory as a linked dataset."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Background-linked unit process for the external physical preparation and handoff of one accepted bulk municipal utility-letter cohort"
+  downstream_use: "Component of a broader postal or municipal communication study, with distinct upstream bill printing and downstream postal service inventories"
+  allowed_use: "Route-specific modelling of matched client/provider preparation conditions, exact cohort composition and documented postal entry"
+  excluded_use: "All CPC 85934 work, postal delivery or courier estimates, printing and electronic billing footprints, and comparison of unequivalent cohort compositions"
+  required_metadata: "Preparation provider and site, anonymous job and entry references, exact N, composition and applicable postal class, process and acceptance period, entry method and scope, ownership interfaces and asset allocation"
+  required_quality_disclosure: "Reconciliation completeness, measurement coverage, waste treatment, shared pool drivers, technology/geography/period, uncertainties, gaps and confidential evidence handling"
+  update_trigger: "A change in material configuration, process route, ownership or custody boundary, postal preparation requirements, resource data quality, or material allocation conditions"
+data_sources:
+  - id: "unsd-cpc3-mailing-notes"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 explanatory notes, 30 June 2025, p. 458, subclass 85934](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=458)"
+    used_for: "Definition and courier exclusion; no evidence of individual jobs or inventories"
+  - id: "garden-grove-roper-2016"
+    type: "official_guidance"
+    reference: "[City of Garden Grove, 22 March 2016, agenda item 4.c, Background and Discussion](https://gardengrove.novusagenda.com/AgendaPublic/CoverSheet.aspx?ItemID=311&MeetingID=36)"
+    used_for: "Client retrospective on prep and mailing from locally preprinted bills before July 2014; distinguish subsequent emergency and proposed integrated routes"
+  - id: "corona-infosend-2024"
+    type: "official_guidance"
+    reference: "[City of Corona, Report 24-0381, FY2025 renewals, printed 30 May 2024, p. 9, action g(ii)](https://pub-corona.escribemeetings.com/filestream.ashx?documentid=17723#page=9)"
+    used_for: "Corroboration of actual combined printing and mailing service since 2004; no separated foreground activity or accepted batch"
+  - id: "santa-ana-infosend-2008"
+    type: "official_guidance"
+    reference: "[City of Santa Ana and InfoSend, First Amendment to Agreement A-2007-050, 27 March 2008, recital A](https://publicdocs.santa-ana.org/WebLink/DocView.aspx?dbid=1&id=47477&repo=Clerk)"
+    used_for: "Contract distinction between physical print-mail and electronic bill presentment and payment; no standalone preparation inventory"
+  - id: "indio-infosend-2025"
+    type: "official_guidance"
+    reference: "[City of Indio and Indio Water Authority, 4 June 2025 agenda packet, item 11.4, p. 124, sections D.4–5 and E.1–2](https://indio.civicweb.net/document/184084/City%20Council%20_%20Indio%20Water%20Authority%20-%2004%20Jun%202.pdf?handle=3ECA4A7D30C34A1C87D22AD4A0071856#page=124)"
+    used_for: "Prospective multiple bills per envelope, receipt, production, suppressions, inserts and USPS release evidence; no observed Roper cohort or actual inventory"
+  - id: "usps-dmm203"
+    type: "standard"
+    reference: "[USPS Domestic Mail Manual 203, sections 1.0 to 3.0 and 5.0](https://pe.usps.com/text/dmm300/203.htm)"
+    used_for: "Commercial-mail documentation, identity links, applicable counts and tray preparation; verify applicable edition and route"
+  - id: "usps-dmm236"
+    type: "standard"
+    reference: "[USPS Domestic Mail Manual 236, sections 1.0 to 2.0](https://pe.usps.com/text/dmm300/236.htm)"
+    used_for: "First-Class letter-mail entry, verification and correction on applicable routes; no claim about the historical Roper class"
+  - id: "jrc-ilcd-allocation"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook General Guide to LCA, 2010, §§7.9.2 and 7.9.3.2](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
+    used_for: "Principles for subdivision and physical-causality allocation; the actual drivers and coefficients require foreground records"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:72d1995084437f450b45539d9b1f92b788dd88912258b4c6412c0e902c1f6592"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7085"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7085
+          line: 58
+          column: 1
+        end:
+          offset: 10824
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received, already printed municipal utility bill sets with a reconciled job manifest and the client's letter preparation specifications |\n| starting_condition_role | foreground_start |\n| product_classification_scope | A defined bulk municipal utility-letter preparation and handoff service within CPC 3.0 85934 |\n| recursive_input_rule | Treat any purchased preparation supporting the same cohort as a verified input stage once. Subdivide its foreground exchanges or link the provider inventory, with exclusive coverage for each stage. |\n| upstream_dataset_requirement | Link preparation materials, actual energy, waste handling, equipment use and attributable provider handoff transport to datasets of matching technology, geography, period and scope. Record customer-supplied printed stocks as a separate starting-condition interface. |\n| disclosure | Declare ownership of printed material and other stocks, participating sites, postal entry and custody cutoff, equipment and carrier responsibilities, allocation pools, rejected pieces and exclusions |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_received_material` | incoming bill sets and inserts | Begin at documented receipt by the preparation provider. Record physical intake of preprinted bills and any inserts for reconciliation. Hold upstream creation and printing of these stocks outside the standalone preparation inventory. Link their upstream supply separately when assembling a wider mail system and count it once. Include material production for envelopes, tags, straps and other consumables used in preparation, irrespective of who supplies them. | garden-grove-roper-2016, unsd-cpc3-mailing-notes |\n| `boundary_preparation` | preparation provider | Include actual receiving, staging, setup, folding, insertion, sealing, addressing or marking, presorting or traying, inspection, spoilage, secure waste handling and correction. Include operational electricity, material supplies, applicable facility loads and attributable use of machines and reusable handling assets. Include preparation-related address and presort work serving the physical letter job. Keep separate digital statement processing and separately supplied utility content outside the boundary. | garden-grove-roper-2016, unsd-cpc3-mailing-notes, usps-dmm203 |\n| `boundary_postal_entry` | provider handoff | Include handling and any in-scope movement operated by the preparation provider up to verified physical transfer and acceptance at the declared entry point. A postal acceptance unit at the provider site qualifies with evidence of the actual custody transfer. Exclude standalone courier legs and subsequent postal sorting, transport, delivery, undeliverable return and recipient disposal. Where the route relies on a separately procured movement for entry, record it as an excluded interface and document the custody chain to acceptance. | unsd-cpc3-mailing-notes, garden-grove-roper-2016, usps-dmm236 |\n| `boundary_resource_screen` | equipment, logistics and facilities | Screen actual energy sources, address-label stock and adhesive, meter or address-marking ink, machinery and trays, maintenance parts, water, HVAC and refrigerant, provider vehicle fuels and emissions, and waste treatment for material exchanges. Add an atomic row for each material exchange used. Assign reusable equipment burdens by their measured service shares and record loss treatment once. Disclose missing coverage and support any claimed absence. Keep paper recycling credits subject to the selected study method and defensible material data. | jrc-ilcd-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 146
+              line: 8
+              column: 1
+            end:
+              offset: 228
+              line: 8
+              column: 83
+          text: "# Bulk physical mailing preparation and postal handoff for municipal utility bills"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7085
+              line: 58
+              column: 1
+            end:
+              offset: 7106
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18852"
+      family: "allocation"
+      span:
+        start:
+          offset: 18852
+          line: 261
+          column: 1
+        end:
+          offset: 20946
+          line: 269
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_meter_first` | mixed lines, modes and jobs | Separate resources directly by job, machine, stage and site where possible. For a measured shared pool, use contemporaneous, causal activity across every served job, including out-of-scope jobs. For machine electricity, use metered line cycles or operating and idle minutes weighted by measured power state. Use documented served area and occupied time for facility loads only where they represent actual use. Allocate provider handoff movement using trip records and occupied tray capacity and route segments where they explain fuel sharing. | jrc-ilcd-allocation |\n| `allocation_rework_and_assets` | losses, rework and shared equipment | Assign setups, misfeeds, damaged rejects and rework to the job that caused them. If one job splits into eligible cohorts, assign traced resources to each and allocate residuals using measured causal activity. Cover startup and idle resources in the pool and keep the allocated shares consistent with the measured total. Allocate owned equipment production and maintenance over documented service life and attributable operating hours, and reusable trays over verified uses. Preserve an unresolved state if records cannot separate unrelated routes or if a material shared pool lacks a defensible driver. | jrc-ilcd-allocation, usps-dmm236 |\n| `allocation_waste_and_failed_jobs` | non-output material and zero-acceptance jobs | Record reject treatment using actual disposition and the study's documented recycling approach. Finished letters are the physical carrier of the service and generate one service output for the accepted cohort. Where a comparable job fails completely, retain its loads in the same route-period pool if that pool represents routine failures across the assessed population and explicitly disclose the attribution. Otherwise retain its loads as an unassigned failure with no reference output and report the consequential coverage gap. | jrc-ilcd-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 146
+              line: 8
+              column: 1
+            end:
+              offset: 228
+              line: 8
+              column: 83
+          text: "# Bulk physical mailing preparation and postal handoff for municipal utility bills"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18852
+              line: 261
+              column: 1
+            end:
+              offset: 18892
+              line: 261
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29996"
+      family: "validation"
+      span:
+        start:
+          offset: 29996
+          line: 302
+          column: 1
+        end:
+          offset: 31685
+          line: 311
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_cohort` | reference flow | Require exact positive integer N, actual uniform composition and a single attributable acceptance event. Match client assignment, postal route and custody evidence. Require a reportable reconciliation and reason for every exception, with rejected and repeated attempts excluded from the output count. | usps-dmm203, usps-dmm236, indio-infosend-2025 |\n| `validate_boundary` | foreground and linked inventory | Trace preprinted client stock as a starting interface. Verify the boundary from receipt to actual postal handoff, the use of real physical flows, and the coverage of losses and rework. Screen duplicate coverage across input materials, printing, energy, equipment, waste and carrier legs. Confirm that standalone courier and postal distribution and monetary charges are outside the preparation inventory. | garden-grove-roper-2016, unsd-cpc3-mailing-notes, usps-dmm236 |\n| `validate_allocations` | shared pools | Require nonoverlapping measured pools and causal drivers covering all served activity. Reconcile assigned totals to the measured resources. Flag unresolved route separation, zero drivers, unassigned material losses and missing resource evidence before claiming a complete route-specific inventory. | jrc-ilcd-allocation |\n| `validate_disclosure` | foreground package | Retain exact N, unit, period, material composition and identity status, supporting records, limitations and documented non-applicability. Release anonymized evidence only and require verified exchange identities before using the inventory as a linked dataset. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 146
+              line: 8
+              column: 1
+            end:
+              offset: 228
+              line: 8
+              column: 83
+          text: "# Bulk physical mailing preparation and postal handoff for municipal utility bills"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29996
+              line: 302
+              column: 1
+            end:
+              offset: 30018
+              line: 302
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_received_material"
+      identity_kind: "explicit"
+      unit_id: "normative_7085"
+      source_span:
+        start:
+          offset: 8325
+          line: 73
+          column: 1
+        end:
+          offset: 8904
+          line: 73
+          column: 580
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_preparation"
+      identity_kind: "explicit"
+      unit_id: "normative_7085"
+      source_span:
+        start:
+          offset: 8905
+          line: 74
+          column: 1
+        end:
+          offset: 9529
+          line: 74
+          column: 625
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_postal_entry"
+      identity_kind: "explicit"
+      unit_id: "normative_7085"
+      source_span:
+        start:
+          offset: 9530
+          line: 75
+          column: 1
+        end:
+          offset: 10179
+          line: 75
+          column: 650
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resource_screen"
+      identity_kind: "explicit"
+      unit_id: "normative_7085"
+      source_span:
+        start:
+          offset: 10180
+          line: 76
+          column: 1
+        end:
+          offset: 10822
+          line: 76
+          column: 643
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_meter_first"
+      identity_kind: "explicit"
+      unit_id: "normative_18852"
+      source_span:
+        start:
+          offset: 18965
+          line: 265
+          column: 1
+        end:
+          offset: 19590
+          line: 265
+          column: 626
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rework_and_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_18852"
+      source_span:
+        start:
+          offset: 19591
+          line: 266
+          column: 1
+        end:
+          offset: 20303
+          line: 266
+          column: 713
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_waste_and_failed_jobs"
+      identity_kind: "explicit"
+      unit_id: "normative_18852"
+      source_span:
+        start:
+          offset: 20304
+          line: 267
+          column: 1
+        end:
+          offset: 20944
+          line: 267
+          column: 641
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_29996"
+      source_span:
+        start:
+          offset: 30091
+          line: 306
+          column: 1
+        end:
+          offset: 30480
+          line: 306
+          column: 390
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_29996"
+      source_span:
+        start:
+          offset: 30481
+          line: 307
+          column: 1
+        end:
+          offset: 31008
+          line: 307
+          column: 528
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_allocations"
+      identity_kind: "explicit"
+      unit_id: "normative_29996"
+      source_span:
+        start:
+          offset: 31009
+          line: 308
+          column: 1
+        end:
+          offset: 31372
+          line: 308
+          column: 364
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_29996"
+      source_span:
+        start:
+          offset: 31373
+          line: 309
+          column: 1
+        end:
+          offset: 31683
+          line: 309
+          column: 311
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7085"
+      source_span:
+        start:
+          offset: 7085
+          line: 58
+          column: 1
+        end:
+          offset: 7106
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7085"
+      source_span:
+        start:
+          offset: 7134
+          line: 62
+          column: 1
+        end:
+          offset: 8252
+          line: 69
+          column: 216
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18852"
+      source_span:
+        start:
+          offset: 18852
+          line: 261
+          column: 1
+        end:
+          offset: 18892
+          line: 261
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29996"
+      source_span:
+        start:
+          offset: 29996
+          line: 302
+          column: 1
+        end:
+          offset: 30018
+          line: 302
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:72d1995084437f450b45539d9b1f92b788dd88912258b4c6412c0e902c1f6592"
+  generated_content_sha256: "sha256:82b15998e8cc253db73e2a8cf5fbc9a399af3235d97e150ed44f7dde3f60af2b"

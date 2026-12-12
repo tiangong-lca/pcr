@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.contract-staffing-services
 title:
-  en-US: "Contract staffing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Placement of individual independent contractors for commercial interior fit-out"
+  zh-CN: "商业室内装修独立个体承包人配置服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: "0.1.0"
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,49 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85121"
     title: "Contract staffing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "One independently verified placement by a staffing agency of one self-employed individual contractor for a commercial interior fit-out client. The client accepts the written assignment, the contractor actually performs it, and the related agency assignment record is closed. Construction and separately supplied payment administration are excluded."
+  classification_review:
+    status: accepted
+    scope: "CPC 85121 contract staffing limited to completed placements of individual independent commercial interior fit-out contractors."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: fitout_contractor_placement
+      reason: "Verified native count property and unit group establish the unit. The scoped staffing output exchange UUID is unverified."
+    - row_id: placement_office_electricity
+      reason: "Verify the actual electricity supply, measurement boundary and corresponding exchange."
+    - row_id: placement_record_storage
+      reason: "Verify purchased storage scope, volume over time and corresponding exchange."
+    - row_id: purchased_availability_check
+      reason: "Verify actual separate contractor-availability support, its measured activity unit and corresponding exchange."
+    - row_id: agency_handoff_travel
+      reason: "Verify separately purchased agency passenger transport, measured vehicle distance and corresponding exchange."
+  unresolved_evidence:
+    - "UK Employment Tribunal No. 4112482/2021 documents actual work, the first client's assignment form, signed agency terms, independent contractor status and actual contractor payment. The judgment does not establish final private client acceptance or a linked staffing closeout record, the agency's compensation or the contents of unproduced client terms."
+    - "Actual resource quantities, timing, geographical and supplier coverage, driver measurements and compatible exchange identities are study-specific and remain unverified. The judgment supplies no physical inventory quantity or range."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:17:01Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-039.md#cpc-85121
+    code: "85121"
+    mapping_type: narrower
+    scope: 代表商业室内装修客户实际供给一个独立个体承包人的独立用工配置机构按原创合同完成、由客户签认且关闭的一次工单。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-039.json

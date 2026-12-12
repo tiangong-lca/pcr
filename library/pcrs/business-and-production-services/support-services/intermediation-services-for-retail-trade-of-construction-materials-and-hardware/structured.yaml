@@ -1,10 +1,763 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85526"
-  title: "Intermediation services for retail trade of construction materials and hardware"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-construction-materials-and-hardware"
+  classification_refs: "CPC 3.0 85526, narrower"
+  covered_products: "One paid, completed and reconciled intermediation service for a UK domestic retail order of new manually operated adjustable hand spanners"
+  excluded_products: "Wholesale and resale orders, resale by a platform as principal, other goods and used tools, listing or referral alone, separate advertising, freight, payment or credit services, and the supplied tools"
+  representative_product: "Completed order between a professional third-party merchant and a consumer with documented delivery or acceptance and an order-linked platform fee retained at reconciliation"
+  production_route: "List eligible seller inventory → match buyer and confirm order → process checkout and linked status messages → verify completion → reconcile order proceeds and fees through cutoff"
+  market_state: "Accepted, financially reconciled fee-bearing intermediation for one identifiable retained order"
+functional_unit:
+  what: "Complete one qualifying marketplace intermediation service for a UK domestic retail order of new adjustable hand spanners"
+  how_much: "One accepted platform order and merchant key, regardless of the number of eligible spanners, messages, payments or packages linked to it"
+  how_well: "Verify buyer payment, completed delivery or other recorded buyer acceptance, a retained eligible retail sale and a positive retained order-linked intermediation fee against reconciled marketplace and seller records through cutoff"
+  how_long_or_cycle: "From the eligible listing and matching work to accepted order and initial settlement reconciliation. Declare a consistent cutoff and time zone at or after initial reconciliation and include affecting adjustments through that cutoff. Report known later changes separately."
+  reference_flow_link: "reconciled_spanner_intermediation"
+system_boundary:
+  rules:
+    - rule_id: boundary_marketplace
+      applies_to: "marketplace_order"
+      rule: "Include incremental seller and platform work for listing and maintaining eligible offers, matching and ordering, checkout integration, acceptance and customer support for the order, and reconciliation of the linked sale and transaction fee. Include attributable platform-operated and delegated digital activity. Exclude ordinary seller promotion, provider acquisition campaigns, separately purchased listing-only services and separately contracted advertising."
+      source_ids:
+        - ebay-uk-user-agreement
+        - ebay-q3-2026-form10q
+        - ghgp-product-standard
+    - rule_id: boundary_settlement
+      applies_to: "marketplace_order"
+      rule: "Include order-specific payment status, payout administration and the linked platform handling of fee credits, refunds and disputes through the declared cutoff. Include the attributable settlement integration workload. Separate standalone acquirer, funding and payment service inventories from the platform intermediation and include only a documented serving component when it is necessary and inside the declared service boundary. Keep the actual goods fulfillment, packaging, delivery and return transport separate. Delivery evidence qualifies the order."
+      source_ids:
+        - ebay-uk-sales-reconciliation
+        - ebay-uk-fee-credits
+        - ebay-q3-2026-form10q
+    - rule_id: boundary_exceptions
+      applies_to: "marketplace_order"
+      rule: "Record cancellations, unresolved states, returns and fee reversals by the original order key. Exclude fully reversed and unsettled orders from the denominator. Count a partly refunded order once only when the retained eligible sale and positive transaction fee reconcile and all material in-scope cases are closed at cutoff. Account for attributable retries or unsuccessful listing, checkout and resolution activity in its applicable route workload."
+      source_ids:
+        - ebay-uk-transaction-charges
+        - ebay-uk-sales-reconciliation
+        - ebay-uk-fee-credits
+        - ghgp-product-standard
+    - rule_id: boundary_physical
+      applies_to: "marketplace_order"
+      rule: "Include material attributable operating electricity, equipment stages, computing, storage and data transport for the platform and incremental seller work, and screen material buyer-endpoint use for the necessary service interaction. Exclude the broader shopping and use of the tool. Record any further material resources, wastes or direct releases in distinct supported exchanges. Monetary amounts, shown or paid, are ledger evidence with no physical quantities."
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+        - ebay-q3-2026-form10q
+boundary_abstraction:
+  declared_starting_condition: "Identified professional seller, new adjustable manual spanner listing, and a declared UK domestic consumer retail route"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Marketplace intermediation for one completed and reconciled domestic retail order of new adjustable manual hand spanners"
+  recursive_input_rule: "Represent one platform, merchant and order relationship once. Charge and payout records, outsourced system components and seller-side records support the same output. Link any separate supplied process only for its attributable work with an exclusive system boundary."
+  upstream_dataset_requirement: "Match actual electricity supply, device manufacture, server manufacture, computing, network and each additional material supplier component by unit, place, technology, time and coverage. Reconcile nested facilities and vendor inventories before summing them."
+  disclosure: "State the eligible listing and order scope, platform and seller roles, evidence of domestic delivery and consumer sale, acceptance criterion and cutoff, net settlement and reversal treatment, supplier overlaps, attributable activity, omissions and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled marketplace intermediation for an adjustable hand spanner retail order"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "pseudonymous platform order and merchant key"
+    - "professional seller and platform roles"
+    - "UK dispatch and delivery with verified retail consumer role"
+    - "new adjustable manual hand spanner scope"
+    - "payment and acceptance status and dates"
+    - "order-specific transaction fee and payout reconciliation status"
+    - "refunds and credits through cutoff"
+    - "covered platform and supporting activities"
+    - "operating regions and supplier scope"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_order
+    applies_to: "reconciled_spanner_intermediation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one eligible accepted platform order and merchant key using cp_order. Items, split parcels, retry events, payout batches and case records do not add outputs. Count zero for canceled, fully reversed, fee-free or unresolved orders at cutoff."
+process_map:
+  - id: marketplace_order
+    name: "Intermediation of a retail spanner order"
+    inclusion: "required"
+    inclusion_condition: "Verify the in-scope completed sale, linked retained platform fee and initial reconciliation at cutoff"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: marketplace_order
+    label: "Intermediation of a retail spanner order"
+    inputs:
+      product:
+        - row_id: marketplace_electricity
+          role: "Electricity used in the service"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for attributable grid electricity at participating work sites, service endpoints and self-operated platform infrastructure. Use this row where an included supplier inventory does not already cover electricity. Split supplies by geography, technology or other material boundary."
+          amount:
+            expression: "Attributable electricity from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: marketplace_laptop
+          role: "Laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use for the share of manufacture of a laptop actually used in the covered work. Split other hardware types and use an equipment lifecycle scope with operation counted through its actual supply once."
+          amount:
+            expression: "Attributable laptop manufacturing share from cp_laptop."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: marketplace_server
+          role: "Server manufacture share"
+          name: "Computer server"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use for operation of owned or otherwise physically identified server equipment when its manufacture is outside a matched hosting inventory. Use the actual server configuration and supported lifetime service basis. Count operating and facility electricity separately once."
+          amount:
+            expression: "Attributable server manufacturing share from cp_server."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_server
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: marketplace_hosting
+          role: "External hosted computing"
+          name: "Hosted virtual compute instance service"
+          flow_type: "product"
+          property_unit: "Instance service time / instance-hour"
+          description: "Use for a supplied computing instance with a matched inventory in instance-hours for the actual instance class and provider region. Track distinct provider units and additional service components separately. Reconcile electricity, hardware, storage, backup and network coverage."
+          amount:
+            expression: "Attributable hosted instance service time from cp_hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: marketplace_network
+          role: "Data transport"
+          name: "Network data transport service"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Use for covered traffic outside a linked hosting or other network inventory when provider scope and unit support GB for the specified network segment. Define the endpoint boundary and reconcile duplicates. Use actual supplier units where they differ."
+          amount:
+            expression: "Attributable traffic volume from cp_network."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_network
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reconciled_spanner_intermediation
+          role: "Reconciled eligible marketplace intermediation"
+          name: "Reconciled marketplace intermediation for an adjustable hand spanner retail order"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Require an accepted and paid order, retained eligible sale, cleared seller settlement and a positive order-linked intermediation fee after credits through cutoff. Treat multiple products, parcels and financial entries on the same eligible order as evidence for a single service."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_order
+              source_ids:
+                - ebay-delta-spanner-listing
+                - ebay-uk-business-fees
+                - ebay-uk-sales-reconciliation
+                - ebay-uk-fee-credits
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_work
+    applies_to: "marketplace_order"
+    rule: "Subdivide actual activity by order, listing, actor and stage. Separate paid promotion, seller's own procurement and shipping, payment financing and standalone services. Attribute explicit fees to check service eligibility without using them as resource weights. One accepted order gives one intermediation output, including all necessary actors' shares."
+    source_ids:
+      - ebay-q3-2026-form10q
+      - ebay-uk-user-agreement
+      - ghgp-product-standard
+  - rule_id: allocate_shared_work
+    applies_to: "marketplace_order"
+    rule: "When subdivision cannot isolate a measured resource, match the driver to that resource and its actual interval. Use, for example, covered compute time by class, metered data by network segment, or occupied task time for a related workplace. Shared listing and failed activity may serve an identifiable route cohort. Use measured attributable load for shared activity and disclose the scope and denominator. Use eligible unique orders for normalization. Tool count, gross merchandise value, fee and order value cannot allocate shared resource use."
+    source_ids:
+      - itu-ict-lca-2024
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "marketplace_order"
+      flow_role: "reconciled_spanner_intermediation"
+      record_type: "Restricted listing, platform transaction and payout reports, seller settlement and exception records"
+      raw_fields: "pseudonymous merchant and order key, listing identifier and eligible item or SKU class, condition, professional seller contract, UK dispatch and destination indicators, consumer role evidence, paid status, completion event and date, fee class and signed amounts, transaction or reference ID, cleared payout line and payout ID, refunds, fee credits, disputes and cutoff"
+      collection_method: "Match seller and listing to the order. Verify payment and delivery or recorded buyer acceptance. Join the platform order and transaction to the cleared payout line and matched seller settlement, using the platform payout identifier when clearing is batched. Reconcile the gross amount, adjustments, deductions and actual order-specific transaction fee. Verify the retained in-scope sale and fee as of cutoff."
+      unit: "Item(s)"
+      frequency: "each order, status and adjustment"
+      temporal_coverage: "attributable listing and order work through verified reconciliation and cutoff"
+      site_scope: "platform and seller route, with UK domestic scope verified"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "restricted verification of qualified scope, actual order, fee, acceptance, clearance and exceptions"
+    - protocol_id: cp_electricity
+      process_id: "marketplace_order"
+      flow_role: "marketplace_electricity"
+      record_type: "Meter data, activity records and supply inventory"
+      raw_fields: "site and interval, location, delivery technology, measured kWh or measured power and attributable time, matched load and total, meter coverage and supplier overlap"
+      collection_method: "Match consumption and covered activity by site, system and interval. For endpoint calculations use measured state power and logged operating time and reconcile nested meters and already purchased electricity coverage."
+      unit: "kWh"
+      frequency: "per metered or recorded work interval"
+      temporal_coverage: "actual attributable activity through cutoff"
+      site_scope: "participating work sites, endpoints and self-operated systems"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter or operating-state evidence and reconciled coverage"
+    - protocol_id: cp_laptop
+      process_id: "marketplace_order"
+      flow_role: "marketplace_laptop"
+      record_type: "Equipment record, actual activity and manufacturing inventory"
+      raw_fields: "actual model, use site, task duration and total lifetime use basis, inventory coverage"
+      collection_method: "Trace actual activity to the device model and calculate its share of documented lifetime use. Model only the matching manufacture fraction here."
+      unit: "Item(s)"
+      frequency: "per equipment unit and use interval"
+      temporal_coverage: "documented covered usage through cutoff"
+      site_scope: "sites using covered laptops"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "device trace, use duration and justified lifetime inventory basis"
+    - protocol_id: cp_server
+      process_id: "marketplace_order"
+      flow_role: "marketplace_server"
+      record_type: "Server asset, workload counters and manufacturing inventory"
+      raw_fields: "actual server class and components, site, supported lifetime workload and expected duty, covered and total utilization, provider overlap"
+      collection_method: "Use measured class-specific resource use and a substantiated service-life workload to assign the server manufacture share. Document the treatment of idle capacity and use the same workload basis across all served activity. Reconcile any coverage in an external inventory."
+      unit: "Item(s)"
+      frequency: "per server class, asset and workload interval"
+      temporal_coverage: "documented covered usage through cutoff"
+      site_scope: "platform or other physically identified server facility"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "technical asset match, workload evidence and justified lifetime basis"
+    - protocol_id: cp_hosting
+      process_id: "marketplace_order"
+      flow_role: "marketplace_hosting"
+      record_type: "Provider inventory, workload and instance activity metadata"
+      raw_fields: "supplier region, instance class, service unit and period, attributable and total use, included hardware, energy, storage and network components"
+      collection_method: "Align measured covered workload and actual capacity with the provider inventory. Match the declared unit and isolate overlap with data centres and other suppliers."
+      unit: "instance-hour"
+      frequency: "each instance and supplier interval"
+      temporal_coverage: "documented covered workload through cutoff"
+      site_scope: "provider workload and infrastructure geography"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier boundary, instance-class match and workload reconciliation"
+    - protocol_id: cp_network
+      process_id: "marketplace_order"
+      flow_role: "marketplace_network"
+      record_type: "Traffic measurements and supplier network records"
+      raw_fields: "network segment and registered endpoint, region, interval, covered and total transfer volumes, supplier unit and convention, hosting overlap"
+      collection_method: "Reconcile sending and receiving views of each measured segment without repeating traffic. Match the supported data volume convention and verify the overlap with supplied hosting or platform network."
+      unit: "GB"
+      frequency: "each traffic and supplier interval"
+      temporal_coverage: "documented covered network activity through cutoff"
+      site_scope: "actual covered link and provider geography"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "counted segment traffic, provider boundary and reconciled aggregate"
+  calculation_rules:
+    - id: reconcile_order
+      applies_to: "reconciled_spanner_intermediation"
+      rule: "For each joined order use actual settlement components to reconcile funds and clearing in recorded currency. Calculate retained order-specific intermediation fee as charged fee less its credits or reversals. Reconcile any adjustments to the same eligible sale. When acceptance, reconciliation, retained eligible sale and positive retained fee are evidenced by cutoff, count the unique order key once."
+      inputs:
+        - cp_order
+      output: "accepted intermediation count in Item(s)"
+      source_ids:
+        - ebay-uk-sales-reconciliation
+        - ebay-uk-transaction-charges
+        - ebay-uk-fee-credits
+    - id: attribute_activity
+      applies_to: "marketplace_electricity, marketplace_laptop, marketplace_server, marketplace_hosting, marketplace_network"
+      rule: "Sum directly attributable quantities and nonoverlapping shared quantities. For each shared amount multiply the record by covered driver use divided by the positive reconciled driver total for that resource and interval. Use documented lifetime shares for hardware manufacture. Retain attributable activity of cancellations and rework once within the covered route."
+      inputs:
+        - cp_electricity
+        - cp_laptop
+        - cp_server
+        - cp_hosting
+        - cp_network
+        - "driver and total activities"
+      output: "amount by distinct exchange"
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+    - id: normalize_order
+      applies_to: "all inventory rows"
+      rule: "Use each attributable quantity for one accepted order. If aggregating a declared comparable cohort, sum each like exchange's attributable quantities and divide by the positive count of unique qualified orders. Include attributable in-scope non-converting activity served by that same workload pool and reconcile it once before normalization."
+      inputs:
+        - cp_order
+        - "attributed amounts and comparable cohort coverage"
+      output: "amount per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_order
+      applies_to: "reconciled_spanner_intermediation"
+      requirement: "Independently verify eligibility, original order, completed service, clearance and retained fee through cutoff. Public sale counters or reviews support the example and do not replace joined foreground records. Verify consumer and UK scope from evidence tied to the order, and retain access-controlled references without publishing buyer identifiers."
+      evidence: "cp_order, signed or recorded merchant role, verified delivery or acceptance and financial linkage"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Match infrastructure, people or device activities, time, site, reference units and upstream inventory boundaries. Distinguish measured absence, justified exclusions and unresolved activity quantities. Material unquantified or overlapping contributions prevent a complete inventory claim."
+      evidence: "activity and meter records, device inventories, provider inventories and coverage reconciliation"
+    - id: quality_comparison
+      applies_to: "marketplace_order"
+      requirement: "Compare only appropriately matched scopes for platform and seller duties, digital architecture, listing, payment and resolution phases, order mix, cutoff and supplier coverage. Disclose unverified activity, shared drivers, failures and scope changes."
+      evidence: "route metadata, stage records, actor responsibilities and comparison groups"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "marketplace_order"
+    rule: "Require an independent professional seller, a retail consumer, an eligible new manual adjustable hand spanner order in the UK domestic route and a transaction intermediation role for the platform. Exclude resale, uncertain end-use status, mixed out-of-scope orders and platform first-party retail."
+    source_ids:
+      - unsd-cpc3-hardware-retail
+      - ebay-uk-user-agreement
+      - ebay-delta-spanner-listing
+  - rule_id: validate_completion
+    applies_to: "reconciled_spanner_intermediation"
+    rule: "Require 1 Item(s) on the accepted row, verified buyer payment and delivery or recorded buyer acceptance, joined cleared seller settlement and positive retained transaction fee. Reject cart events or listings without sale, duplicate orders, canceled, unsettled, fee-free or fully reversed sales. Reconcile partial refunds and credits and reject unresolved material disputes at cutoff."
+    source_ids:
+      - ebay-uk-sales-reconciliation
+      - ebay-uk-business-fees
+      - ebay-uk-fee-credits
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Check documented allocation, correct numerator units and a positive denominator of eligible unique orders. Check for repeated activity, payout work, or nested supplier and equipment coverage. Keep separately delivered products and physical logistics out of the intermediation inventory, and disclose material coverage gaps."
+    source_ids:
+      - itu-ict-lca-2024
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Financially reconciled online retail intermediation service for new adjustable hand spanners"
+  downstream_use: "background_dataset"
+  allowed_use: "Model a purchased marketplace intermediation service for a comparable UK domestic consumer order, where seller independence, completion, fee, cutoff and physical scope are comparable"
+  excluded_use: "Product or logistics footprint, wholesale or first-party retail, advertising, finance, payment-only services, price, rate or buyer-behaviour estimates"
+  required_metadata: "Reference qualifiers, order route and boundaries, settlement and acceptance support, cutoff and outcome coverage, included roles and system geography, supplier scope and allocation"
+  required_quality_disclosure: "Limits in eligibility, reversal and outcome coverage, attributable activity, supplier scope, data quality and uncertainty"
+  update_trigger: "Material changes to intermediation role, eligible goods or retail route, order and refund workflow, operating resources, or supplier boundaries"
+data_sources:
+  - id: "unsd-cpc3-hardware-retail"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, subclass 85526 p. 451, and subclass 62265 p. 328, referring to class 4292 and hand-operated spanners, and subclass 42921 p. 218. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451"
+    used_for: "Exact intermediation subclass and hardware retail commodity correspondence. The goods classification supports scope and is separate from service identity."
+  - id: "ebay-delta-spanner-listing"
+    type: "literature"
+    reference: "eBay UK, item 115741881093, Item specifics, Seller business information, sold indicator and buyer-authored verified purchase under Seller Feedback, This item. https://www.ebay.co.uk/itm/115741881093"
+    used_for: "New manual adjustable spanner sold through the route, registered seller role and company number, and verified purchase feedback about the tool and delivery. No exact order fee, geography or end-use evidence."
+  - id: "companies-house-delta-tool"
+    type: "literature"
+    reference: "Companies House, DELTA TOOL CO LIMITED, company number 11238907, overview and nature of business. https://find-and-update.company-information.service.gov.uk/company/11238907"
+    used_for: "Identifies the registered seller entity named by company number in the listing and company-level Internet retail activity."
+  - id: "ebay-uk-user-agreement"
+    type: "standard"
+    reference: "eBay UK User Agreement, sections 1–2. https://www.ebay.co.uk/help/policies/member-behaviour-policies/user-agreement?id=4259"
+    used_for: "Marketplace role and underlying buyer–seller contract. Verify terms applicable to the specific studied order."
+  - id: "ebay-uk-business-fees"
+    type: "handbook"
+    reference: "eBay UK Seller Centre, Fees, final value fee section. https://www.ebay.co.uk/sellercentre/selling/start-selling/fees"
+    used_for: "Transaction-linked seller fees and difference from listing costs. Does not verify fee booked or paid for a particular historic order."
+  - id: "ebay-q3-2026-form10q"
+    type: "literature"
+    reference: "eBay Inc., Form 10-Q for the period ending September 30, 2026, Item 2, Net Revenues, Key Operating Metrics and Cost of Net Revenues. https://www.sec.gov/Archives/edgar/data/1065088/000106508826000212/ebay-20260930.htm"
+    used_for: "Actual connection-service commission revenue, separation of paid transactions, advertising and shipping, and relevance of processing and data-centre operation. Gives no order-level quantities."
+  - id: "ebay-uk-sales-reconciliation"
+    type: "handbook"
+    reference: "eBay UK, Reconciling your eBay sales transactions, Transaction report, including single and multi-item orders and payout IDs, and the financial statement and credit note sections. https://www.ebay.co.uk/help/fees-billing/sell-fees-payments/reconciling-ebay-sales-transactions?id=4847"
+    used_for: "Links order, selling costs and payout record types for reconciling marketplace and seller records."
+  - id: "ebay-uk-transaction-charges"
+    type: "handbook"
+    reference: "eBay UK, How fees and selling costs are charged, Transaction fees and payout deduction guidance. https://www.ebay.co.uk/help/selling/fees-selling-costs-charged/fees-selling-costs-charged?id=5297"
+    used_for: "Treats fees, payout deductions and other selling costs as distinct records."
+  - id: "ebay-uk-fee-credits"
+    type: "handbook"
+    reference: "eBay UK, Fee credits, eligibility and business seller examples. https://www.ebay.co.uk/help/selling/fees-credits-invoices/fee-credits?id=4128"
+    used_for: "Order-specific fee credits, refunds and exceptions. Actual credits must be checked on the studied order under period-specific rules."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional unit, system boundaries, primary evidence and subdivision and allocation by physical relationships. No marketplace-specific measurements."
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), Part I, section 7 and Annex E. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT equipment, grid energy, networks and hosted service inventory scope. No provider-specific quantities or emission factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4501e365f07eb95da5df5ffe6e1d4c17e41f9939dbecf0d6d8d8c100fd1c3183"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6623"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6623
+          line: 55
+          column: 1
+        end:
+          offset: 10452
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified professional seller, new adjustable manual spanner listing, and a declared UK domestic consumer retail route |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Marketplace intermediation for one completed and reconciled domestic retail order of new adjustable manual hand spanners |\n| recursive_input_rule | Represent one platform, merchant and order relationship once. Charge and payout records, outsourced system components and seller-side records support the same output. Link any separate supplied process only for its attributable work with an exclusive system boundary. |\n| upstream_dataset_requirement | Match actual electricity supply, device manufacture, server manufacture, computing, network and each additional material supplier component by unit, place, technology, time and coverage. Reconcile nested facilities and vendor inventories before summing them. |\n| disclosure | State the eligible listing and order scope, platform and seller roles, evidence of domestic delivery and consumer sale, acceptance criterion and cutoff, net settlement and reversal treatment, supplier overlaps, attributable activity, omissions and uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_marketplace` | marketplace_order | Include incremental seller and platform work for listing and maintaining eligible offers, matching and ordering, checkout integration, acceptance and customer support for the order, and reconciliation of the linked sale and transaction fee. Include attributable platform-operated and delegated digital activity. Exclude ordinary seller promotion, provider acquisition campaigns, separately purchased listing-only services and separately contracted advertising. | `ebay-uk-user-agreement` `ebay-q3-2026-form10q` `ghgp-product-standard` |\n| `boundary_settlement` | marketplace_order | Include order-specific payment status, payout administration and the linked platform handling of fee credits, refunds and disputes through the declared cutoff. Include the attributable settlement integration workload. Separate standalone acquirer, funding and payment service inventories from the platform intermediation and include only a documented serving component when it is necessary and inside the declared service boundary. Keep the actual goods fulfillment, packaging, delivery and return transport separate. Delivery evidence qualifies the order. | `ebay-uk-sales-reconciliation` `ebay-uk-fee-credits` `ebay-q3-2026-form10q` |\n| `boundary_exceptions` | marketplace_order | Record cancellations, unresolved states, returns and fee reversals by the original order key. Exclude fully reversed and unsettled orders from the denominator. Count a partly refunded order once only when the retained eligible sale and positive transaction fee reconcile and all material in-scope cases are closed at cutoff. Account for attributable retries or unsuccessful listing, checkout and resolution activity in its applicable route workload. | `ebay-uk-transaction-charges` `ebay-uk-sales-reconciliation` `ebay-uk-fee-credits` `ghgp-product-standard` |\n| `boundary_physical` | marketplace_order | Include material attributable operating electricity, equipment stages, computing, storage and data transport for the platform and incremental seller work, and screen material buyer-endpoint use for the necessary service interaction. Exclude the broader shopping and use of the tool. Record any further material resources, wastes or direct releases in distinct supported exchanges. Monetary amounts, shown or paid, are ledger evidence with no physical quantities. | `itu-ict-lca-2024` `ghgp-product-standard` `ebay-q3-2026-form10q` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 86
+          text: "# Online marketplace intermediation for retail orders of new adjustable hand spanners"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6623
+              line: 55
+              column: 1
+            end:
+              offset: 6644
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16479"
+      family: "allocation"
+      span:
+        start:
+          offset: 16479
+          line: 193
+          column: 1
+        end:
+          offset: 17704
+          line: 200
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_work` | marketplace_order | Subdivide actual activity by order, listing, actor and stage. Separate paid promotion, seller's own procurement and shipping, payment financing and standalone services. Attribute explicit fees to check service eligibility without using them as resource weights. One accepted order gives one intermediation output, including all necessary actors' shares. | `ebay-q3-2026-form10q` `ebay-uk-user-agreement` `ghgp-product-standard` |\n| `allocate_shared_work` | marketplace_order | When subdivision cannot isolate a measured resource, match the driver to that resource and its actual interval. Use, for example, covered compute time by class, metered data by network segment, or occupied task time for a related workplace. Shared listing and failed activity may serve an identifiable route cohort. Use measured attributable load for shared activity and disclose the scope and denominator. Use eligible unique orders for normalization. Tool count, gross merchandise value, fee and order value cannot allocate shared resource use. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 86
+          text: "# Online marketplace intermediation for retail orders of new adjustable hand spanners"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16479
+              line: 193
+              column: 1
+            end:
+              offset: 16519
+              line: 193
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26160"
+      family: "validation"
+      span:
+        start:
+          offset: 26160
+          line: 229
+          column: 1
+        end:
+          offset: 27625
+          line: 237
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | marketplace_order | Require an independent professional seller, a retail consumer, an eligible new manual adjustable hand spanner order in the UK domestic route and a transaction intermediation role for the platform. Exclude resale, uncertain end-use status, mixed out-of-scope orders and platform first-party retail. | `unsd-cpc3-hardware-retail` `ebay-uk-user-agreement` `ebay-delta-spanner-listing` |\n| `validate_completion` | reconciled_spanner_intermediation | Require 1 Item(s) on the accepted row, verified buyer payment and delivery or recorded buyer acceptance, joined cleared seller settlement and positive retained transaction fee. Reject cart events or listings without sale, duplicate orders, canceled, unsettled, fee-free or fully reversed sales. Reconcile partial refunds and credits and reject unresolved material disputes at cutoff. | `ebay-uk-sales-reconciliation` `ebay-uk-business-fees` `ebay-uk-fee-credits` |\n| `validate_inventory` | all inventory rows | Check documented allocation, correct numerator units and a positive denominator of eligible unique orders. Check for repeated activity, payout work, or nested supplier and equipment coverage. Keep separately delivered products and physical logistics out of the intermediation inventory, and disclose material coverage gaps. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 86
+          text: "# Online marketplace intermediation for retail orders of new adjustable hand spanners"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26160
+              line: 229
+              column: 1
+            end:
+              offset: 26182
+              line: 229
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_marketplace"
+      identity_kind: "explicit"
+      unit_id: "normative_6623"
+      source_span:
+        start:
+          offset: 8000
+          line: 70
+          column: 1
+        end:
+          offset: 8583
+          line: 70
+          column: 584
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_settlement"
+      identity_kind: "explicit"
+      unit_id: "normative_6623"
+      source_span:
+        start:
+          offset: 8584
+          line: 71
+          column: 1
+        end:
+          offset: 9266
+          line: 71
+          column: 683
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_exceptions"
+      identity_kind: "explicit"
+      unit_id: "normative_6623"
+      source_span:
+        start:
+          offset: 9267
+          line: 72
+          column: 1
+        end:
+          offset: 9873
+          line: 72
+          column: 607
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_6623"
+      source_span:
+        start:
+          offset: 9874
+          line: 73
+          column: 1
+        end:
+          offset: 10450
+          line: 73
+          column: 577
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16479"
+      source_span:
+        start:
+          offset: 16592
+          line: 197
+          column: 1
+        end:
+          offset: 17061
+          line: 197
+          column: 470
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16479"
+      source_span:
+        start:
+          offset: 17062
+          line: 198
+          column: 1
+        end:
+          offset: 17702
+          line: 198
+          column: 641
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26160"
+      source_span:
+        start:
+          offset: 26255
+          line: 233
+          column: 1
+        end:
+          offset: 26679
+          line: 233
+          column: 425
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_26160"
+      source_span:
+        start:
+          offset: 26680
+          line: 234
+          column: 1
+        end:
+          offset: 27206
+          line: 234
+          column: 527
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_26160"
+      source_span:
+        start:
+          offset: 27207
+          line: 235
+          column: 1
+        end:
+          offset: 27623
+          line: 235
+          column: 417
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6623"
+      source_span:
+        start:
+          offset: 6623
+          line: 55
+          column: 1
+        end:
+          offset: 6644
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6623"
+      source_span:
+        start:
+          offset: 6672
+          line: 59
+          column: 1
+        end:
+          offset: 7927
+          line: 66
+          column: 278
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16479"
+      source_span:
+        start:
+          offset: 16479
+          line: 193
+          column: 1
+        end:
+          offset: 16519
+          line: 193
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26160"
+      source_span:
+        start:
+          offset: 26160
+          line: 229
+          column: 1
+        end:
+          offset: 26182
+          line: 229
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4501e365f07eb95da5df5ffe6e1d4c17e41f9939dbecf0d6d8d8c100fd1c3183"
+  generated_content_sha256: "sha256:c3b5d950114cf609ad59b740fd79682352b217708eb088f411c7b35c5132ec1f"

@@ -1,10 +1,725 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85810"
-  title: "Intermediation services for specialized construction services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-specialized-construction-services"
+  classification_refs: "CPC 3.0 85810 Intermediation services for specialized construction services, narrower scope"
+  covered_products: "A separately paid referral for an authorized residential exterior siding installation request, confirmed with both parties and followed by direct engagement of an independent installer"
+  excluded_products: "Construction supply and subcontracting as principal, other trades, mixed whole-building contracts, material retail or resale, advertising, directories, lead lists, bundled memberships and pre-priced installation sold on the intermediary's own account"
+  representative_product: "One verified, paid residential exterior siding referral"
+  production_route: "Accept authorized request → verify trade and installer eligibility → introduce parties and confirm direct engagement → reconcile the associated fee and adjustments"
+  market_state: "Supplied referral evidenced by the joint engagement record and positive net fee settlement"
+functional_unit:
+  what: "Bring the authorized client for one residential exterior siding installation request together with one independent installer, resulting in verified direct engagement and a separately settled referral fee"
+  how_much: "1 verified paid referral service"
+  how_well: "Evidence for the same request and installer identifies client authority, an eligible specialty and site, affirmative two-sided confirmation of the introduction, a direct client–installer agreement and a positive net paid referral fee."
+  how_long_or_cycle: "From the intermediary's recorded intake to verified engagement and fee settlement, whichever occurs last. Track later disputes and adjustments through a declared evidence cut-off."
+  reference_flow_link: "completed_siding_referral"
+system_boundary:
+  rules:
+    - rule_id: sb_match
+      applies_to: "request_matching"
+      rule: "Include attributable intake, consent and trade screening, installer qualification, referral-related communications and necessary pre-engagement measurement supplied with the referral. Include broker travel only for a documented in-scope visit."
+      source_ids:
+        - unsd-cpc3-85810
+        - nj-coronel-brigati-2014
+    - rule_id: sb_close
+      applies_to: "engagement_fee"
+      rule: "Include confirmed handoff, evidence of direct engagement, referral fee administration, adjustment, dispute and reversal handling through the applicable cut-off. Include actual local and purchased digital operations at their traced boundaries."
+      source_ids:
+        - nj-coronel-brigati-2014
+        - angi-2025-form-10k
+    - rule_id: sb_separate
+      applies_to: "broker and installer activity"
+      rule: "Exclude installer quoting and site visits, construction, supervision, materials and waste, installation payments, subsequent repair and use of the building, and other independently supplied services. Account for referral fees, commission pass-throughs and credits as financial evidence."
+      source_ids:
+        - unsd-cpc3-85810
+        - nj-coronel-brigati-2014
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The intermediary receives a residential exterior siding request in its covered referral line and records the client's authority and the known trade and location."
+  starting_condition_role: "The building and proposed installation define the match. Record them using de-identified scope fields."
+  product_classification_scope: "Matchmaking and handoff for residential exterior siding installation, limited to an independently supplied engagement with an actual separately settled referral fee."
+  recursive_input_rule: "Link repeat contacts and settlement corrections to the original request and engagement. Link each external in-scope workload at its actual supplier boundary and remove overlap with foreground resources."
+  upstream_dataset_requirement: "Match office electricity, purchased digital services and any travel to actual technology, supply geography, period and included emissions. Link material broker capital, consumables and waste to compatible supply or treatment datasets."
+  disclosure: "Record roles, trade and site scope, matching and fee evidence, operating period, case outcomes, in-scope visits, resource attribution and material omissions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Verified paid residential exterior siding referral service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Residential siding trade and market"
+    - "authorized client and independent installer roles"
+    - "intermediary role and applicable terms"
+    - "intake date and channel"
+    - "any bundled measurement scope"
+    - "two-sided confirmation and direct engagement evidence"
+    - "fee payer and net settlement status"
+    - "completion date"
+    - "intake cohort and cut-off"
+    - "operational sites and digital scope"
+    - "unresolved evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_referral
+    applies_to: "completed_siding_referral"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count the verified service from cp_engagement. Consolidate repeated submissions, introductions, quotes and fee adjustments for the same request and installer engagement."
+  - id: measure_power
+    applies_to: "broker_office_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered electricity or integrate measured power over logged time by operating state. Reconcile attributable use to the intermediary's electricity supply boundary."
+  - id: measure_hosting
+    applies_to: "broker_hosting_compute"
+    required_property_ref:
+      name: "Virtual compute time"
+      uuid: ""
+    required_unit: "vCPU·h"
+    rule: "Sum metered processor-hours for the matching region, configuration and activity. Use a compatible independently measured compute service dataset."
+  - id: measure_fuel
+    applies_to: "broker_visit_gasoline"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "L"
+    rule: "Use actual gasoline consumption for evidenced intermediary-operated travel segments. Reconcile estimated segment shares based on vehicle-specific measured consumption to actual fuel totals."
+  - id: measure_emissions
+    applies_to: "broker_visit_fossil_carbon_dioxide"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use measured mass or documented fuel quantities and a compatible direct-emission factor. Record the air compartment and avoid overlap with any linked transport dataset."
+process_map:
+  - id: request_matching
+    name: "Request qualification and match"
+    inclusion: "required"
+    inclusion_condition: "Applicable intake, screening, matching and any documented intermediary measurement visit"
+    role: "Qualify the underlying siding trade, client authority and installer eligibility, and introduce the parties"
+    quantitative_reference: "Link records to completed_siding_referral"
+  - id: engagement_fee
+    name: "Engagement confirmation and referral fee"
+    inclusion: "required"
+    inclusion_condition: "Confirm direct engagement and reconcile separate settlement, or document terminal disposition"
+    role: "Link handoff proof, direct agreement and referral fee events"
+    quantitative_reference: "completed_siding_referral"
+process_inventory:
+  - id: request_matching
+    label: "Request qualification and match"
+    inputs:
+      product:
+        - row_id: broker_office_electricity
+          role: "Intermediary office electricity"
+          name: "Office electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Cover attributable workstations, communications devices and material premises load used for intake, matching and administration. Allocate energy that also serves settlement once using the combined measured office boundary."
+          amount:
+            expression: "Attributable office electricity for the reconciled cohort divided by its positive verified paid referral count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: broker_hosting_compute
+          role: "Separately metered hosting compute"
+          name: "Virtual processor hosting service"
+          flow_type: "product"
+          property_unit: "Virtual compute time / vCPU·h"
+          description: "Include independently metered virtual processor usage when messaging, matching or record maintenance for this service uses purchased hosting. If the supplier provides a verified bundled workload inventory, use that boundary once and replace the component rows it already covers."
+          amount:
+            expression: "Attributable metered hosted processor-hours for the reconciled cohort divided by its positive verified paid referral count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - angi-2025-form-10k
+                - ec-pef-2021
+            ranges: []
+        - row_id: broker_visit_gasoline
+          role: "Gasoline for intermediary-operated visits"
+          name: "Gasoline"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Include documented intermediary-operated travel for a pre-engagement referral visit when the intermediary uses gasoline. Separate the installer’s travel and construction activity."
+          amount:
+            expression: "Attributable gasoline consumed on documented in-scope visits for the reconciled cohort divided by its positive verified paid referral count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_broker_travel
+              source_ids:
+                - nj-coronel-brigati-2014
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: broker_visit_fossil_carbon_dioxide
+          role: "Fossil carbon dioxide from intermediary-operated visits"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the attributable mass of fossil carbon dioxide released to air by intermediary-operated travel with direct combustion. Assess other material exhaust species separately."
+          amount:
+            expression: "Attributable direct fossil carbon dioxide mass for the reconciled cohort divided by its positive verified paid referral count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_broker_travel
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+  - id: engagement_fee
+    label: "Engagement confirmation and referral fee"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_siding_referral
+          role: "Verified paid residential exterior siding referral service"
+          name: "Verified paid residential exterior siding referral service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One verified referral links the eligible request, confirmed two-sided handoff, direct client–installer engagement and positive net settlement for the separately supplied referral."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_engagement
+              source_ids:
+                - unsd-cpc3-85810
+                - nj-coronel-brigati-2014
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_physical
+    applies_to: "shared intermediary resources"
+    rule: "Subdivide first by case, activity, meter and supplier. Allocate remaining material loads by measured physical drivers that explain use, such as device load and time by work state, occupied area-time for comparable office space, or metered usage by hosting configuration. Reconcile the shares to source totals, exclude independently supplied activities and test material sensitivity."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_attempts
+    applies_to: "referral cohort"
+    rule: "Retain real resources of in-scope rejected, duplicate, unmatched, cancelled, disputed and reversed cases up to disposition. Retain dispute handling and repeated contact within the intended route once. Exclude their nonqualifying outcomes from the completed count. Fees, gross job value, number of leads trafficked, panel area and unrelated work volume shall not allocate broker resources."
+    source_ids:
+      - nj-coronel-brigati-2014
+      - angi-2025-form-10k
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_match
+      process_id: "request_matching"
+      flow_role: "Eligibility and handoff"
+      record_type: "Protected intake, qualification and handoff records"
+      raw_fields: "Request and attempt keys, authorized client role, trade and market, scope and location qualifiers, consent, installer qualification and availability, channel, timestamps, duplicate and retry flags, handoff evidence, disposition"
+      collection_method: "Match the authorized request and installer to the same siding work and location. Link handoff and two-sided acceptance records to cp_engagement and retain failed or open attempts."
+      unit: "item"
+      frequency: "Every intake, attempt and status change"
+      temporal_coverage: "Intake through handoff or terminal disposition and declared cut-off"
+      site_scope: "Intermediary operations and relevant project market"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched logs, authorized request and eligible installer evidence, disposition ledger"
+    - protocol_id: cp_office_power
+      process_id: "request_matching"
+      flow_role: "Office electricity"
+      record_type: "Meter data and recorded occupancy or device operation"
+      raw_fields: "Site, dates, meter, load, device state, time, occupied area and driver totals"
+      collection_method: "Submeter or measure power by state and attribute by logged operation. Subdivide cumulative load across activities and reconcile to site totals without duplicating settlement use."
+      unit: "kWh"
+      frequency: "Meter period and evidenced activity intervals"
+      temporal_coverage: "Cohort activity through disposition"
+      site_scope: "Intermediary office sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and load data, scope coverage and reconciled allocation"
+    - protocol_id: cp_hosting
+      process_id: "request_matching"
+      flow_role: "Hosted compute"
+      record_type: "Supplier metering and workload logs"
+      raw_fields: "Tenancy, region, instance configuration, processor time, service scope, billing period and attributable workload"
+      collection_method: "Collect measured use and supplier boundaries. Reconcile shared use by comparable workload and subtract overlap with any bundled inventory."
+      unit: "vCPU·h"
+      frequency: "Instrumented period and supplier reconciliation"
+      temporal_coverage: "Same cohort and activity period"
+      site_scope: "Host and actual processing locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage and region, covered components, compatible background"
+    - protocol_id: cp_broker_travel
+      process_id: "request_matching"
+      flow_role: "Visit fuel and combustion"
+      record_type: "Broker visit log, vehicle activity, fuel measurement and emission evidence"
+      raw_fields: "Case, purpose, route, vehicle and powertrain, segment distance, measured consumption, fuel grade and boundary, direct fossil mass measurement or compatible factor, air compartment"
+      collection_method: "Include broker-controlled travel for referral activities. Subdivide on documented trip legs or measured use, reconcile to actual consumption and derive direct fossil carbon dioxide only once."
+      unit: "L for gasoline, kg for fossil carbon dioxide"
+      frequency: "Each in-scope visit or applicable measurement period"
+      temporal_coverage: "Intake through pre-engagement match and disposition"
+      site_scope: "Actual intermediary trip segments"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Trip and vehicle records, fuel reconciliation, emissions measurement or documented factor"
+    - protocol_id: cp_engagement
+      process_id: "engagement_fee"
+      flow_role: "Verified paid referral output"
+      record_type: "Protected engagement and settlement records"
+      raw_fields: "Request and match key, parties and roles, two-sided confirmation, direct client–installer agreement, material contract terms, fee payer and basis, itemized fee, actual settlement, credits, disputes, adjustment and disposition dates"
+      collection_method: "Confirm the same eligible engagement from both parties. Reconcile positive net fee settlement to the referral through the cut-off. Separate installation payment, discounts and other services."
+      unit: "item"
+      frequency: "Each handoff confirmation, engagement, settlement and adjustment"
+      temporal_coverage: "Intake cohort through documented closing or disposition and adjustment cut-off"
+      site_scope: "Intermediary settlement operation and defined project market"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated confirmations, direct engagement and cleared net settlement records, discrepancy log"
+  calculation_rules:
+    - id: count_paid_referrals
+      applies_to: "completed_siding_referral"
+      rule: "Count once per distinct qualifying request and direct installer engagement with confirmed handoff and reconciled positive net referral settlement through the cut-off. Count only an active or fulfilled direct engagement when any contractual fee trigger beyond introduction has also been evidenced."
+      inputs:
+        - cp_match
+        - cp_engagement
+      output: "Verified paid referral count"
+      source_ids:
+        - unsd-cpc3-85810
+        - nj-coronel-brigati-2014
+    - id: normalize_referral_resources
+      applies_to: "broker_office_electricity, broker_hosting_compute, broker_visit_gasoline, broker_visit_fossil_carbon_dioxide"
+      rule: "Divide the total attributable quantity of each included exchange for the reconciled intake cohort by its positive count of verified paid referrals. Include attributable resources for nonqualifying outcomes."
+      inputs:
+        - "Attributed exchange quantity from the linked protocol"
+        - "reconciled count from count_paid_referrals"
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: calculate_visit_emissions
+      applies_to: "broker_visit_fossil_carbon_dioxide"
+      rule: "Use representative direct measurement when available. Otherwise multiply each attributed fuel quantity by a compatible direct fossil carbon dioxide factor, account for fossil fraction if needed and sum in kilograms."
+      inputs:
+        - cp_broker_travel
+        - "matched direct fossil emission factor or measurement"
+      output: "Attributed direct fossil carbon dioxide before normalization"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_service_evidence
+      applies_to: "request, match and fee"
+      requirement: "Reconcile de-identified keys across intake, confirmed contact, the direct agreement, and actual paid fee and later adjustments. Publish aggregate evidence and scope while protecting identifiable records."
+      evidence: "Matched acknowledgments, protected original records and reconciled settlement ledger"
+    - id: dq_outcome_coverage
+      applies_to: "cohort and denominator"
+      requirement: "Report counts and resource coverage by disposition, adjustment window, excluded cases, duplicates, missing outcomes and materially revised results. Disclose sample size and avoid extending one case to a representative cohort."
+      evidence: "Intake census, reconciled outcome register and cut-off"
+    - id: dq_physical_coverage
+      applies_to: "material exchanges"
+      requirement: "Document measured or supplier-evidenced quantities, technologies, driver and unit compatibility, geography and uncertainty. Mark missing material evidence as incomplete."
+      evidence: "Meter, supplier, trip and facility records, reconciliation and coverage statements"
+validation_rules:
+  - rule_id: vr_scope_and_fee
+    applies_to: "completed_siding_referral"
+    rule: "Verify an authorized siding-only request, eligible installer, two-sided confirmation, actual direct engagement and separately earned and settled positive net fee. Reject unverified contact, charges alone, installation consideration, and contracts that make the intermediary responsible for the underlying work."
+    source_ids:
+      - unsd-cpc3-85810
+      - nj-coronel-brigati-2014
+      - angi-2025-form-10k
+  - rule_id: vr_cohort
+    applies_to: "matched cohort and outcomes"
+    rule: "Reconcile the intake window, linked attempts, disputes and payment adjustments. Count each eligible engagement once. Withhold a representative result when the denominator is zero or unresolved material coverage affects it."
+    source_ids:
+      - nj-coronel-brigati-2014
+      - ftc-homeadvisor-order-2023
+      - ec-pef-2021
+  - rule_id: vr_inventory
+    applies_to: "all inventory rows"
+    rule: "Verify attributable broker resources and background links, duplicate facility or digital energy, actual in-scope visit boundaries and direct emissions. Flag missing material quantities and any installer inventory or monetary transfers modeled as physical exchanges."
+    source_ids:
+      - nj-coronel-brigati-2014
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory for one verified paid referral of independent residential exterior siding installation"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Equivalent siding referral routes with evidence of comparable independent roles, direct engagement, settlement, channel, operating region, resource coverage and cut-off"
+  excluded_use: "All construction intermediation, construction materials sales, advertising and generic lead generation, installed siding, installer activities, construction quantities or estimates of job outcomes"
+  required_metadata: "Reference qualifiers, evidence and site boundaries, closure and cut-off, cohort counts and exclusions, attribution drivers, material flow and supplier coverage"
+  required_quality_disclosure: "Report evidence for actual completion, treatment of visits and digital operations, material allocations and uncertainty, unresolved quantities or identities and representativeness limits."
+  update_trigger: "Changes to trade and service scope, roles, eligibility, contractual fee triggers and settlement, channel and IT suppliers, visit requirements, or material operating mix"
+data_sources:
+  - id: "unsd-cpc3-85810"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 456, subclass 85810, and the notes for subclasses 54760 and 85526. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=456"
+    used_for: "Specialized construction intermediation scope, underlying clapboard or panel installation work and adjacent goods intermediation"
+  - id: "nj-coronel-brigati-2014"
+    type: "official_guidance"
+    reference: "Superior Court of New Jersey, Appellate Division, Coronel v. Brigati, No. A-1776-13T2, 12 December 2014, Part I and subsection D under Part II, 2014 WL 6991681. https://www.casemine.com/judgement/us/5914f1cdadd7b0493497ce9e"
+    used_for: "Judicial opinion documenting an actual siding handoff brokered by Perin, preliminary measurement, LNC's own performance, the owner's direct payment to LNC and the described referral fee. No signed standalone referral agreement, itemized fee settlement or physical inventory."
+  - id: "angi-2025-form-10k"
+    type: "literature"
+    reference: "Angi Inc., Form 10-K for the fiscal year ended 31 December 2025, Part I Item 1, U.S. Businesses and Revenue, and Part II Item 7, Key Terms and Cost of Revenue. https://www.sec.gov/Archives/edgar/data/1705110/000170511026000011/angi-20251231.htm"
+    used_for: "Actual aggregate paid matching route distinct from advertising, subscriptions and pre-priced work. Context for hosting and shared operations without a verified individual siding referral or quantities."
+  - id: "ftc-homeadvisor-order-2023"
+    type: "official_guidance"
+    reference: "Federal Trade Commission, HomeAdvisor, Inc., Docket No. D-9407, Final Decision and Order, issued 20 April 2023, Definitions B and Provision I.A–B, pp. 2–3. https://www.ftc.gov/system/files/ftc_gov/pdf/D09407HomeAdvisorFinalConsent.pdf#page=2"
+    used_for: "Evidence of lead-origin, eligibility and quality misrepresentation risk. No qualifying referral or quantity."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I §§ 3.2, 4.5 and 4.6.1. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Functional unit, physical subdivision and company-specific foreground data"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c83b20bebca820c505a58f46749f5485caf7107a06b24467976bd3821cee7bb3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7008"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7008
+          line: 62
+          column: 1
+        end:
+          offset: 9416
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The intermediary receives a residential exterior siding request in its covered referral line and records the client's authority and the known trade and location. |\n| starting_condition_role | The building and proposed installation define the match. Record them using de-identified scope fields. |\n| product_classification_scope | Matchmaking and handoff for residential exterior siding installation, limited to an independently supplied engagement with an actual separately settled referral fee. |\n| recursive_input_rule | Link repeat contacts and settlement corrections to the original request and engagement. Link each external in-scope workload at its actual supplier boundary and remove overlap with foreground resources. |\n| upstream_dataset_requirement | Match office electricity, purchased digital services and any travel to actual technology, supply geography, period and included emissions. Link material broker capital, consumables and waste to compatible supply or treatment datasets. |\n| disclosure | Record roles, trade and site scope, matching and fee evidence, operating period, case outcomes, in-scope visits, resource attribution and material omissions. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| sb_match | request_matching | Include attributable intake, consent and trade screening, installer qualification, referral-related communications and necessary pre-engagement measurement supplied with the referral. Include broker travel only for a documented in-scope visit. | `unsd-cpc3-85810`, `nj-coronel-brigati-2014` |\n| sb_close | engagement_fee | Include confirmed handoff, evidence of direct engagement, referral fee administration, adjustment, dispute and reversal handling through the applicable cut-off. Include actual local and purchased digital operations at their traced boundaries. | `nj-coronel-brigati-2014`, `angi-2025-form-10k` |\n| sb_separate | broker and installer activity | Exclude installer quoting and site visits, construction, supervision, materials and waste, installation payments, subsequent repair and use of the building, and other independently supplied services. Account for referral fees, commission pass-throughs and credits as financial evidence. | `unsd-cpc3-85810`, `nj-coronel-brigati-2014`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 67
+          text: "# Paid intermediation for residential exterior siding installation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7008
+              line: 62
+              column: 1
+            end:
+              offset: 7029
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15263"
+      family: "allocation"
+      span:
+        start:
+          offset: 15263
+          line: 183
+          column: 1
+        end:
+          offset: 16322
+          line: 190
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_physical | shared intermediary resources | Subdivide first by case, activity, meter and supplier. Allocate remaining material loads by measured physical drivers that explain use, such as device load and time by work state, occupied area-time for comparable office space, or metered usage by hosting configuration. Reconcile the shares to source totals, exclude independently supplied activities and test material sensitivity. | `ec-pef-2021` |\n| alloc_attempts | referral cohort | Retain real resources of in-scope rejected, duplicate, unmatched, cancelled, disputed and reversed cases up to disposition. Retain dispute handling and repeated contact within the intended route once. Exclude their nonqualifying outcomes from the completed count. Fees, gross job value, number of leads trafficked, panel area and unrelated work volume shall not allocate broker resources. | `nj-coronel-brigati-2014`, `angi-2025-form-10k`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 67
+          text: "# Paid intermediation for residential exterior siding installation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15263
+              line: 183
+              column: 1
+            end:
+              offset: 15303
+              line: 183
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23969"
+      family: "validation"
+      span:
+        start:
+          offset: 23969
+          line: 220
+          column: 1
+        end:
+          offset: 25187
+          line: 228
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| vr_scope_and_fee | completed_siding_referral | Verify an authorized siding-only request, eligible installer, two-sided confirmation, actual direct engagement and separately earned and settled positive net fee. Reject unverified contact, charges alone, installation consideration, and contracts that make the intermediary responsible for the underlying work. | `unsd-cpc3-85810`, `nj-coronel-brigati-2014`, `angi-2025-form-10k` |\n| vr_cohort | matched cohort and outcomes | Reconcile the intake window, linked attempts, disputes and payment adjustments. Count each eligible engagement once. Withhold a representative result when the denominator is zero or unresolved material coverage affects it. | `nj-coronel-brigati-2014`, `ftc-homeadvisor-order-2023`, `ec-pef-2021` |\n| vr_inventory | all inventory rows | Verify attributable broker resources and background links, duplicate facility or digital energy, actual in-scope visit boundaries and direct emissions. Flag missing material quantities and any installer inventory or monetary transfers modeled as physical exchanges. | `nj-coronel-brigati-2014`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 67
+          text: "# Paid intermediation for residential exterior siding installation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23969
+              line: 220
+              column: 1
+            end:
+              offset: 23991
+              line: 220
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_match"
+      identity_kind: "explicit"
+      unit_id: "normative_7008"
+      source_span:
+        start:
+          offset: 8366
+          line: 77
+          column: 1
+        end:
+          offset: 8690
+          line: 77
+          column: 325
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_close"
+      identity_kind: "explicit"
+      unit_id: "normative_7008"
+      source_span:
+        start:
+          offset: 8691
+          line: 78
+          column: 1
+        end:
+          offset: 9015
+          line: 78
+          column: 325
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_7008"
+      source_span:
+        start:
+          offset: 9016
+          line: 79
+          column: 1
+        end:
+          offset: 9414
+          line: 79
+          column: 399
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_15263"
+      source_span:
+        start:
+          offset: 15376
+          line: 187
+          column: 1
+        end:
+          offset: 15827
+          line: 187
+          column: 452
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_15263"
+      source_span:
+        start:
+          offset: 15828
+          line: 188
+          column: 1
+        end:
+          offset: 16320
+          line: 188
+          column: 493
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_scope_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_23969"
+      source_span:
+        start:
+          offset: 24064
+          line: 224
+          column: 1
+        end:
+          offset: 24494
+          line: 224
+          column: 431
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_23969"
+      source_span:
+        start:
+          offset: 24495
+          line: 225
+          column: 1
+        end:
+          offset: 24836
+          line: 225
+          column: 342
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23969"
+      source_span:
+        start:
+          offset: 24837
+          line: 226
+          column: 1
+        end:
+          offset: 25185
+          line: 226
+          column: 349
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7008"
+      source_span:
+        start:
+          offset: 7008
+          line: 62
+          column: 1
+        end:
+          offset: 7029
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7008"
+      source_span:
+        start:
+          offset: 7057
+          line: 66
+          column: 1
+        end:
+          offset: 8293
+          line: 73
+          column: 175
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15263"
+      source_span:
+        start:
+          offset: 15263
+          line: 183
+          column: 1
+        end:
+          offset: 15303
+          line: 183
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23969"
+      source_span:
+        start:
+          offset: 23969
+          line: 220
+          column: 1
+        end:
+          offset: 23991
+          line: 220
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c83b20bebca820c505a58f46749f5485caf7107a06b24467976bd3821cee7bb3"
+  generated_content_sha256: "sha256:388faa9f3eb80da543dfa325f7978ee835f0e632841f6b050bca642e34f2481d"

@@ -1,10 +1,973 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81112"
-  title: "Research and development services in chemical sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-chemical-sciences"
+  classification_refs: "CPC 3.0 81112; narrower"
+  covered_products: "Specified laboratory research service on the surface photo-oxidation of known LDPE film"
+  excluded_products: "Routine assay or certification; field fate or ecotoxicology; process scale-up; materials engineering; commercial manufacture; R&D originals for sale; licensing"
+  representative_product: "One accepted LDPE surface photo-oxidation research service package"
+  production_route: "Research planning, specimen preparation, controlled laboratory weathering, spectroscopy, interpretation and first accepted handoff"
+  market_state: "One complete package accepted by the commissioner or designated grant deliverable recipient under the agreed scope"
+functional_unit:
+  what: "Investigate one documented LDPE surface photo-oxidation question and deliver the agreed research package"
+  how_much: "One complete accepted research service package"
+  how_well: "Agreed question and scope; sample and control traceability; spectra and interpretation; uncertainty and limitations; recorded acceptance"
+  how_long_or_cycle: "Attributable research from the documented project start through first accepted handoff, including repeats before acceptance"
+  reference_flow_link: "research_service"
+system_boundary:
+  rules:
+    - rule_id: study_route
+      applies_to: "all processes"
+      rule: "Include planning, preparation, controlled weathering and controls, spectroscopy, interpretation, quality review and first accepted handoff. Include attributable calibration, background measurements, invalid or cancelled runs, and repeats before acceptance. Link each run to its sample or control and project."
+      source_ids:
+        - weather-mic-final-report-2019
+        - zvekic-ldpe-infrared-2022
+        - oecd-frascati-2015
+    - rule_id: supply_route
+      applies_to: "foreground and suppliers"
+      rule: "Link upstream materials and utility supply, relevant equipment and facilities, actual freight, and documented waste treatment for a cradle-to-delivery result. Match each actual carrier, grade and supply interface. End service delivery at first acceptance. Later customer use, publication activity and licensing fall outside that cutoff."
+      source_ids:
+        - eu-pef-2021
+        - unsd-cpc3-2025
+    - rule_id: waste_route
+      applies_to: "retained specimens and waste"
+      rule: "Reconcile prepared, split, consumed, transferred, retained and discarded LDPE. Record separate quantities and treatment for each stream and link treated waste through the technosphere. Add each direct elementary release only when its substance, compartment and quantity are supported at the release point. Spectral changes alone do not quantify releases."
+      source_ids:
+        - eu-pef-2021
+        - weather-mic-final-report-2019
+boundary_abstraction:
+  declared_starting_condition: "Documented work scope and identified recipient at the start of attributable research on known LDPE film; record prior knowledge and pre-existing samples"
+  starting_condition_role: "Foreground laboratory research service with linked upstream supplies and treatment"
+  product_classification_scope: "Laboratory surface photo-oxidation chemistry investigation within CPC 3.0 81112"
+  recursive_input_rule: "Use the bounded supplier inventory for a separately procured service. Direct expansion replaces the purchased service inventory with its disaggregated production inventory."
+  upstream_dataset_requirement: "Match specimen form and grade, site and electricity interface, utility and consumable quality, equipment and supplier scope, freight route, and treatment destination"
+  disclosure: "Declare actual controls and repeats, sites and time cutoff, retained samples, supplier boundaries, exclusions and unexplained residuals. Identify missing upstream and treatment links."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted LDPE surface photo-oxidation research service package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "project and recipient"
+    - "commissioned or grant work scope"
+    - "chemistry question and knowledge gap"
+    - "LDPE grade"
+    - "film form"
+    - "additive disclosure and sample origin"
+    - "weathering and control scope"
+    - "surface-oxidation endpoint"
+    - "spectroscopy and interpretation scope"
+    - replicates
+    - "invalid runs and repeats"
+    - "report and data version"
+    - "acceptance evidence and date"
+    - "period and sites"
+    - "owned and outsourced interfaces"
+    - "allocation and inventory limits"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "research_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use cp_acceptance to count one accepted package. Count interim versions and pre-acceptance corrections in the same package."
+  - id: same_reference
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared service package count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Aggregate quantities per reference flow. Retain each exchange numerator in its declared unit."
+  - id: meter_unit
+    applies_to: "electricity rows"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve meter readings in kWh and convert once to MJ for the same supply interface using 1 kWh = 3.6 MJ. Retain meter and time identifiers."
+process_map:
+  - id: preparation
+    name: "Research planning and specimen preparation"
+    inclusion: "required"
+    inclusion_condition: "All services; define scope and trace LDPE specimens"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: exposure
+    name: "Controlled weathering and controls"
+    inclusion: "required"
+    inclusion_condition: "Actual study campaign, with internal or provider interfaces"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: spectroscopy
+    name: "Spectroscopy and measurement review"
+    inclusion: "required"
+    inclusion_condition: "Actual laboratory measurements; distinguish internal and procured work"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: delivery
+    name: "Interpretation and accepted handoff"
+    inclusion: "required"
+    inclusion_condition: "One completed package, including attributable computation and review"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: closeout
+    name: "Material reconciliation and waste handling"
+    inclusion: "required"
+    inclusion_condition: "All services; document actual disposal and retention"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: preparation
+    label: "Research planning and specimen preparation"
+    inputs:
+      product:
+        - row_id: ldpe_film
+          role: "Unweathered low-density polyethylene film"
+          name: "Unweathered low-density polyethylene film"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Issued film becomes study specimens or controls. Match the actual film grade, supplier and batch and reconcile net stock withdrawal."
+          amount:
+            expression: "Measure attributable net film withdrawal using cp_material."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - weather-mic-final-report-2019
+                - martinez-ldpe-film-2015
+            ranges: []
+        - row_id: preparation_power
+          role: "Laboratory alternating-current electricity"
+          name: "Laboratory alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable planning, specimen preparation and shared support loads at the declared interface."
+          amount:
+            expression: "Use the reconciled meter and phase log through cp_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: rinse_water
+          role: "Deionized water for specimen-contact tool rinsing"
+          name: "Deionized water for specimen-contact tool rinsing"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include if this specific supplied grade is used. Identify separately any upstream feed water already included in on-site water preparation."
+          amount:
+            expression: "Record issued mass or convert measured volume using documented density and conditions using cp_material."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: exposure
+    label: "Controlled weathering and controls"
+    inputs:
+      product:
+        - row_id: weathering_power
+          role: "Laboratory alternating-current electricity"
+          name: "Laboratory alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include chamber and attributable environmental control loads. Reconcile shared or concurrent runs using a metered batch and a justified loading share."
+          amount:
+            expression: "Measure attributable operating, startup and standby intervals using cp_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - eu-pef-2021
+                - weather-mic-final-report-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: spectroscopy
+    label: "Spectroscopy and measurement review"
+    inputs:
+      product:
+        - row_id: spectroscopy_power
+          role: "Laboratory alternating-current electricity"
+          name: "Laboratory alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include internal instrument and directly related workstation loads, including backgrounds, checks, unusable scans and repeats."
+          amount:
+            expression: "Measure and reconcile instrument session electricity using cp_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - zvekic-ldpe-infrared-2022
+                - eu-pef-2021
+            ranges: []
+        - row_id: external_atr_measurement
+          role: "Purchased ATR-FTIR measurement service for LDPE specimens"
+          name: "Purchased ATR-FTIR measurement service for LDPE specimens"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use for a provider-delivered measurement package only when procured. Identify the actual delivery and included provider resources."
+          amount:
+            expression: "Count accepted scoped provider measurement packages using cp_supplier."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - zvekic-ldpe-infrared-2022
+                - eu-pef-2021
+            ranges: []
+        - row_id: cellulose_wipe
+          role: "Cellulose laboratory instrument wipe"
+          name: "Cellulose laboratory instrument wipe"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include only this wipe material if actually consumed in instrument care. Record distinct consumables separately."
+          amount:
+            expression: "Record attributable net dry issued mass using cp_material."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: delivery
+    label: "Interpretation and accepted handoff"
+    inputs:
+      product:
+        - row_id: delivery_power
+          role: "Laboratory alternating-current electricity"
+          name: "Laboratory alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include electricity attributable to interpretation, review, packaging of data and first handoff; partition any shared instrument workstation interval once."
+          amount:
+            expression: "Use attributable workstation and support meter records through cp_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: research_service
+          role: "Accepted LDPE surface photo-oxidation research service package"
+          name: "Accepted LDPE surface photo-oxidation research service package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "This product flow comprises the agreed version of the report and evidence set accepted by the named recipient."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - oecd-frascati-2015
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: closeout
+    label: "Material reconciliation and waste handling"
+    inputs:
+      product:
+        - row_id: closeout_power
+          role: "Laboratory alternating-current electricity"
+          name: "Laboratory alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Account for electricity used for attributable specimen and waste handling at closeout when it occurs. Distinguish earlier operating intervals already assigned to the study and energy included by the waste receiver."
+          amount:
+            expression: "Record attributable closeout load using cp_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_ldpe
+          role: "Discarded LDPE film specimens"
+          name: "Discarded LDPE film specimens"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record the actual segregated specimen waste; reconcile unexposed and exposed material against tested, retained and discarded specimens."
+          amount:
+            expression: "Use net dispatch mass and documented treatment using cp_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - weather-mic-final-report-2019
+                - eu-pef-2021
+            ranges: []
+        - row_id: discarded_wipes
+          role: "Spent cellulose instrument wipes"
+          name: "Spent cellulose instrument wipes"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include when the wipe stream leaves for treatment. Identify the contamination state and receiving waste classification."
+          amount:
+            expression: "Use attributable net as-discarded mass and treatment evidence through cp_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: collected_rinse_wastewater
+          role: "Collected aqueous tool-rinse wastewater containing LDPE residue"
+          name: "Collected aqueous tool-rinse wastewater containing LDPE residue"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies only to this actually collected stream when sent for treatment. Record an actual sewer connection or another liquid waste route according to evidence."
+          amount:
+            expression: "Record net transferred mass, or convert measured volume at documented density and conditions using cp_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_and_shared
+    applies_to: "project and shared equipment"
+    rule: "Subdivide by project or batch using observed meter and material records first. Allocate inseparable shared resources by a measured causal driver such as the integrated load of an instrument session, or occupied capacity and duration for simultaneous exposure only when tests justify the relationship. Reconcile assigned and residual amounts to the meter or material total. For relevant capital equipment use documented service life and project use with sensitivity for shared assets."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: research_iterations
+    applies_to: "rejected trials, controls and acceptance"
+    rule: "Attribute repeat work, controls, invalid measurements and correction work that serve the accepted study, including work that produced no usable data. Keep an independently abandoned study with no accepted output in a separately disclosed inventory and distinguish its resources from those of the accepted service."
+    source_ids:
+      - oecd-frascati-2015
+      - weather-mic-final-report-2019
+  - rule_id: additional_deliverables
+    applies_to: "mixed scopes and retained material"
+    rule: "Assign directly traceable inputs to their own deliverable first. Independently accepted work requires a separate declared output and physically justified attribution. If attribution cannot be justified, disclose the indivisible joint inventory as incomplete for this stand-alone service. Reserve no separate output share for the indexed spectra and report within the package. Record retained samples as stock and actual waste treatment without automatic recycling credits."
+    source_ids:
+      - eu-pef-2021
+      - oecd-frascati-2015
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "delivery"
+      flow_role: "reference output"
+      record_type: "acceptance_record"
+      raw_fields: "agreement or award; project; question; recipient; document and dataset version; acceptance criteria; sign-off date; limitations"
+      collection_method: "Match the agreed scope to the versioned report and evidence set. Confirm first acceptance in a signed completion or recipient acknowledgement record."
+      unit: "item"
+      frequency: "At first acceptance"
+      temporal_coverage: "Complete declared work period"
+      site_scope: "Commissioning or grant recipient and project sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Agreed deliverables, version inventory and signed or equivalent acceptance evidence"
+    - protocol_id: cp_energy
+      process_id: "preparation_exposure_spectroscopy_delivery_closeout"
+      flow_role: "dedicated or shared electricity"
+      record_type: "meter_record"
+      raw_fields: "site; supply interface and voltage; meter and equipment IDs; interval; kWh; operating state; run, phase and project; allocation share; uncertainty"
+      collection_method: "Read a calibrated plug meter or submeter over each interval. Reconcile to campaign logs, controlled run schedules and the parent meter. For shared loads document the measured causal driver and unresolved residual."
+      unit: "kWh"
+      frequency: "Each recorded interval and run"
+      temporal_coverage: "From actual project start through acceptance and attributable closeout"
+      site_scope: "All actual controlled sites and owned supply interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, timestamp coverage and reconciliation against the meter total"
+    - protocol_id: cp_material
+      process_id: "preparation_spectroscopy"
+      flow_role: "individual issued material"
+      record_type: "weighing_record"
+      raw_fields: "material and grade; batch; input origin; sample or use ID; net weight or volume and density; opening and closing stock; receipt and return"
+      collection_method: "Weigh issued material net of its container or use verified transfer records. Reconcile supplier and customer-supplied material, controls, repeats, specimen transfers and remaining stock."
+      unit: "kg"
+      frequency: "Each lot, issue and return"
+      temporal_coverage: "Entire study including failed work"
+      site_scope: "Actual laboratory or material supplier site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated balance or verified documented quantity, supplier evidence and stock ledger"
+    - protocol_id: cp_supplier
+      process_id: "spectroscopy"
+      flow_role: "procured ATR-FTIR measurement service"
+      record_type: "delivery_record"
+      raw_fields: "provider; deliverable and version; sample and run identifiers; scope; acceptance; provider data; included supplies and wastes"
+      collection_method: "Inspect the accepted provider measurement package and its attributable inventory. Identify which utilities, freight, material and treatment it already includes."
+      unit: "item"
+      frequency: "Each scoped delivery"
+      temporal_coverage: "Actual provider work dates"
+      site_scope: "Actual provider facility and service interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider records, acceptance and inventory scope reconciliation"
+    - protocol_id: cp_waste
+      process_id: "closeout"
+      flow_role: "individual waste transfer"
+      record_type: "receiver_record"
+      raw_fields: "stream; material or contamination state; date; weights and tare or volume and measured density; storage change; receiver and treatment"
+      collection_method: "Weigh each segregated waste lot net of container or use receiver records. Confirm actual treatment and reconcile waste, retained specimens and stock using sample or waste identifiers. Record disposal generated by the study even if the scheduled pickup occurs after acceptance."
+      unit: "kg"
+      frequency: "Each lot and transfer"
+      temporal_coverage: "Attributable generated waste through documented closeout"
+      site_scope: "Actual project lab and downstream receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Balance reconciliation, dispatch proof, receiver receipt, treatment evidence and measured or documented quantities"
+  calculation_rules:
+    - id: convert_electricity
+      applies_to: "preparation_power; weathering_power; spectroscopy_power; delivery_power; closeout_power"
+      rule: "Multiply the attributed measured electricity in kWh by 3.6 for MJ at the identical supply interface. Apply the conversion once."
+      inputs:
+        - cp_energy
+        - "measured kWh"
+      output: "MJ"
+      source_ids:
+        - eu-pef-2021
+    - id: sum_attributed_inventory
+      applies_to: "all inventory rows"
+      rule: "Sum recorded quantities for each distinct exchange after resolving measured allocations, configuration, stock and actual transfers. Express the sum per reference flow with one accepted package and preserve the original numerator unit or one documented conversion."
+      inputs:
+        - cp_acceptance
+        - cp_energy
+        - cp_material
+        - cp_supplier
+        - cp_waste
+      output: "per reference flow"
+      source_ids:
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: study_trace
+      applies_to: "laboratory research work"
+      requirement: "Bind the project and question to every experimental series, control, failed run, repeat, spectra set and interpretation. Record which work supports the delivered package."
+      evidence: "research plan; sample and run register; cp_acceptance"
+    - id: quantity_trace
+      applies_to: "actual resource and waste totals"
+      requirement: "Disclose meter coverage, calibration, missing periods, shared load drivers, allocation residuals, supplier coverage, and estimated or missing amounts separately. Treat unknown as a gap."
+      evidence: "cp_energy; cp_material; cp_waste; cp_supplier"
+    - id: comparability
+      applies_to: "service description"
+      requirement: "Restrict comparison to equivalent chemistry questions, material form, control and repeat scope, deliverables, scientific evidence completeness and inventory boundaries. Package count alone does not establish equivalence."
+      evidence: "cp_acceptance; oecd-frascati-2015"
+validation_rules:
+  - rule_id: check_scope
+    applies_to: "research_service"
+    rule: "Verify original laboratory LDPE surface-chemistry inquiry, an identified recipient, agreed scope, and an accepted versioned report and evidence set. Reject counts based on runs, samples, files or publications."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-rd-2026
+      - oecd-frascati-2015
+  - rule_id: check_units
+    applies_to: "all inventory rows"
+    rule: "Verify one counted reference product, matching reference basis and linked protocols, exchange units and traceable one-time conversions."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: check_runs
+    applies_to: "laboratory work and meters"
+    rule: "Reconcile specimen, session and meter ledgers, including controlled runs, invalid work, repeats and allocated idle or supporting loads. Reconcile internal and provider inventories to avoid duplicate exchanges."
+    source_ids:
+      - weather-mic-final-report-2019
+      - zvekic-ldpe-infrared-2022
+      - eu-pef-2021
+  - rule_id: check_completeness
+    applies_to: "suppliers, waste and releases"
+    rule: "Keep a dataset incomplete if applicable measured exchanges, treatment routes, provider layers or flow identities remain unresolved. Distinguish verified absence, recorded zero and unknown. Link each release to specific environmental evidence."
+    source_ids:
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "foreground_dataset"
+  downstream_use: "secondary_dataset"
+  allowed_use: "Inventory of the declared bounded chemistry research service, with matching upstream and treatment links"
+  excluded_use: "Routine assay template; general chemical R&D benchmark; environmental fate result; product compliance or superiority claim"
+  required_metadata: "Project and recipient; question, material and case scope; controls and actual study period; report and data version; acceptance; sites; boundary and suppliers; allocation and waste destinations"
+  required_quality_disclosure: "Missing records, meter coverage, supplier and treatment gaps, unresolved identities, representativeness, and attribution uncertainty"
+  update_trigger: "Change in scope, sample state, actual route, run or supplier coverage, resource allocation, acceptance, or treatment"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, p. 404 and entries 81114, 81122, 81126, 81300, 81400, 8344 and 73330. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=404"
+    used_for: "Official chemical sciences classification and adjacent scope boundaries; no inventory factors"
+  - id: "unsd-cpc3-rd-2026"
+    type: "official_guidance"
+    reference: "UNSD, Introduction to the CPC Version 3.0, workshop presentation, p. 27. https://unstats.un.org/unsd/classifications/Workshops/AddisAbaba2026/Session4-Introduction-to-the-CPC-Ver-3-0.pdf#page=27"
+    used_for: "Evidence of CPC 3.0's shift from the earlier R&D stage split to subject matter"
+  - id: "weather-mic-joint-call"
+    type: "official_guidance"
+    reference: "JPI Oceans, WEATHER-MIC (2016–2018), approved Joint Call project. https://jpi-oceans.eu/en/weather-mic-2016-2018"
+    used_for: "Primary funding and consortium scope evidence; does not establish purchaser acceptance, service inventory or category average"
+  - id: "weather-mic-final-report-2019"
+    type: "literature"
+    reference: "WEATHER-MIC consortium, project final report, pp. 2–3 and WP1, JPI Oceans. https://jpi-oceans.eu/sites/jpi-oceans.eu/files/managed/Publications%20files/weather-mic-how-microplastic-weathering-changes-its-transport-fate-and-toxicity-in-the-marine-environment.pdf#page=2"
+    used_for: "Documents funded research, including BMBF grants 03F0733A/B and FTIR characterization of UV-related LDPE surface oxidation; evidence for the chemical task only"
+  - id: "zvekic-ldpe-infrared-2022"
+    type: "literature"
+    reference: "Zvekic, Richards, Tong and Krogh (2022), Environmental Science: Processes & Impacts 24, 52–61. https://doi.org/10.1039/D1EM00392E"
+    used_for: "Independent primary time-resolved ATR-FTIR study of photochemical change in LDPE and other polymers; supports the scope and evidence linkage, with no transferred quantities or experimental settings"
+  - id: "martinez-ldpe-film-2015"
+    type: "literature"
+    reference: "Martínez-Romo et al. (2015), Journal of Spectroscopy, 586514, and corrected figure labels (2017). https://doi.org/10.1155/2015/586514 and https://doi.org/10.1155/2017/3878546"
+    used_for: "Primary evidence that photo-oxidation of LDPE film can be investigated by infrared analysis. No reported experimental quantities, figure values or process conditions are adopted."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "OECD, Frascati Manual 2015, chapter 2, §§ 2.5–2.8. https://doi.org/10.1787/9789264239012-en"
+    used_for: "Criteria to distinguish systematic original research from routine tests and to retain evidence of uncertain outcomes"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279, Annex I, §§ 3.2.1–3.2.2, 4.4.2–4.4.4, 4.5 and 4.6. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Boundary, primary quantities, electricity interface, subdivision, physical allocation and data quality principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e6f0ca60d8f35e329ae1a951d21be5d18485031464edb5405b2d76f07be90bd4"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5644"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5644
+          line: 60
+          column: 1
+        end:
+          offset: 8099
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented work scope and identified recipient at the start of attributable research on known LDPE film; record prior knowledge and pre-existing samples |\n| starting_condition_role | Foreground laboratory research service with linked upstream supplies and treatment |\n| product_classification_scope | Laboratory surface photo-oxidation chemistry investigation within CPC 3.0 81112 |\n| recursive_input_rule | Use the bounded supplier inventory for a separately procured service. Direct expansion replaces the purchased service inventory with its disaggregated production inventory. |\n| upstream_dataset_requirement | Match specimen form and grade, site and electricity interface, utility and consumable quality, equipment and supplier scope, freight route, and treatment destination |\n| disclosure | Declare actual controls and repeats, sites and time cutoff, retained samples, supplier boundaries, exclusions and unexplained residuals. Identify missing upstream and treatment links. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| study_route | all processes | Include planning, preparation, controlled weathering and controls, spectroscopy, interpretation, quality review and first accepted handoff. Include attributable calibration, background measurements, invalid or cancelled runs, and repeats before acceptance. Link each run to its sample or control and project. | weather-mic-final-report-2019; zvekic-ldpe-infrared-2022; oecd-frascati-2015 |\n| supply_route | foreground and suppliers | Link upstream materials and utility supply, relevant equipment and facilities, actual freight, and documented waste treatment for a cradle-to-delivery result. Match each actual carrier, grade and supply interface. End service delivery at first acceptance. Later customer use, publication activity and licensing fall outside that cutoff. | eu-pef-2021; unsd-cpc3-2025 |\n| waste_route | retained specimens and waste | Reconcile prepared, split, consumed, transferred, retained and discarded LDPE. Record separate quantities and treatment for each stream and link treated waste through the technosphere. Add each direct elementary release only when its substance, compartment and quantity are supported at the release point. Spectral changes alone do not quantify releases. | eu-pef-2021; weather-mic-final-report-2019 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 9
+              column: 1
+            end:
+              offset: 316
+              line: 9
+              column: 77
+          text: "# Laboratory research on surface photo-oxidation of low-density polyethylene"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5644
+              line: 60
+              column: 1
+            end:
+              offset: 5665
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20342"
+      family: "allocation"
+      span:
+        start:
+          offset: 20342
+          line: 378
+          column: 1
+        end:
+          offset: 22018
+          line: 386
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_and_shared | project and shared equipment | Subdivide by project or batch using observed meter and material records first. Allocate inseparable shared resources by a measured causal driver such as the integrated load of an instrument session, or occupied capacity and duration for simultaneous exposure only when tests justify the relationship. Reconcile assigned and residual amounts to the meter or material total. For relevant capital equipment use documented service life and project use with sensitivity for shared assets. | eu-pef-2021 |\n| research_iterations | rejected trials, controls and acceptance | Attribute repeat work, controls, invalid measurements and correction work that serve the accepted study, including work that produced no usable data. Keep an independently abandoned study with no accepted output in a separately disclosed inventory and distinguish its resources from those of the accepted service. | oecd-frascati-2015; weather-mic-final-report-2019 |\n| additional_deliverables | mixed scopes and retained material | Assign directly traceable inputs to their own deliverable first. Independently accepted work requires a separate declared output and physically justified attribution. If attribution cannot be justified, disclose the indivisible joint inventory as incomplete for this stand-alone service. Reserve no separate output share for the indexed spectra and report within the package. Record retained samples as stock and actual waste treatment without automatic recycling credits. | eu-pef-2021; oecd-frascati-2015 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 9
+              column: 1
+            end:
+              offset: 316
+              line: 9
+              column: 77
+          text: "# Laboratory research on surface photo-oxidation of low-density polyethylene"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20342
+              line: 378
+              column: 1
+            end:
+              offset: 20382
+              line: 378
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27488"
+      family: "validation"
+      span:
+        start:
+          offset: 27488
+          line: 413
+          column: 1
+        end:
+          offset: 28718
+          line: 422
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_scope | research_service | Verify original laboratory LDPE surface-chemistry inquiry, an identified recipient, agreed scope, and an accepted versioned report and evidence set. Reject counts based on runs, samples, files or publications. | unsd-cpc3-2025; unsd-cpc3-rd-2026; oecd-frascati-2015 |\n| check_units | all inventory rows | Verify one counted reference product, matching reference basis and linked protocols, exchange units and traceable one-time conversions. | eu-pef-2021 |\n| check_runs | laboratory work and meters | Reconcile specimen, session and meter ledgers, including controlled runs, invalid work, repeats and allocated idle or supporting loads. Reconcile internal and provider inventories to avoid duplicate exchanges. | weather-mic-final-report-2019; zvekic-ldpe-infrared-2022; eu-pef-2021 |\n| check_completeness | suppliers, waste and releases | Keep a dataset incomplete if applicable measured exchanges, treatment routes, provider layers or flow identities remain unresolved. Distinguish verified absence, recorded zero and unknown. Link each release to specific environmental evidence. | eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 9
+              column: 1
+            end:
+              offset: 316
+              line: 9
+              column: 77
+          text: "# Laboratory research on surface photo-oxidation of low-density polyethylene"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27488
+              line: 413
+              column: 1
+            end:
+              offset: 27510
+              line: 413
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "study_route"
+      identity_kind: "explicit"
+      unit_id: "normative_5644"
+      source_span:
+        start:
+          offset: 6814
+          line: 75
+          column: 1
+        end:
+          offset: 7235
+          line: 75
+          column: 422
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "supply_route"
+      identity_kind: "explicit"
+      unit_id: "normative_5644"
+      source_span:
+        start:
+          offset: 7236
+          line: 76
+          column: 1
+        end:
+          offset: 7648
+          line: 76
+          column: 413
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "waste_route"
+      identity_kind: "explicit"
+      unit_id: "normative_5644"
+      source_span:
+        start:
+          offset: 7649
+          line: 77
+          column: 1
+        end:
+          offset: 8097
+          line: 77
+          column: 449
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_20342"
+      source_span:
+        start:
+          offset: 20455
+          line: 382
+          column: 1
+        end:
+          offset: 21007
+          line: 382
+          column: 553
+    - pointer: "/allocation_rules/1"
+      rule_id: "research_iterations"
+      identity_kind: "explicit"
+      unit_id: "normative_20342"
+      source_span:
+        start:
+          offset: 21008
+          line: 383
+          column: 1
+        end:
+          offset: 21442
+          line: 383
+          column: 435
+    - pointer: "/allocation_rules/2"
+      rule_id: "additional_deliverables"
+      identity_kind: "explicit"
+      unit_id: "normative_20342"
+      source_span:
+        start:
+          offset: 21443
+          line: 384
+          column: 1
+        end:
+          offset: 22016
+          line: 384
+          column: 574
+    - pointer: "/validation_rules/0"
+      rule_id: "check_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_27488"
+      source_span:
+        start:
+          offset: 27583
+          line: 417
+          column: 1
+        end:
+          offset: 27885
+          line: 417
+          column: 303
+    - pointer: "/validation_rules/1"
+      rule_id: "check_units"
+      identity_kind: "explicit"
+      unit_id: "normative_27488"
+      source_span:
+        start:
+          offset: 27886
+          line: 418
+          column: 1
+        end:
+          offset: 28074
+          line: 418
+          column: 189
+    - pointer: "/validation_rules/2"
+      rule_id: "check_runs"
+      identity_kind: "explicit"
+      unit_id: "normative_27488"
+      source_span:
+        start:
+          offset: 28075
+          line: 419
+          column: 1
+        end:
+          offset: 28402
+          line: 419
+          column: 328
+    - pointer: "/validation_rules/3"
+      rule_id: "check_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_27488"
+      source_span:
+        start:
+          offset: 28403
+          line: 420
+          column: 1
+        end:
+          offset: 28716
+          line: 420
+          column: 314
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5644"
+      source_span:
+        start:
+          offset: 5644
+          line: 60
+          column: 1
+        end:
+          offset: 5665
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5644"
+      source_span:
+        start:
+          offset: 5693
+          line: 64
+          column: 1
+        end:
+          offset: 6741
+          line: 71
+          column: 201
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20342"
+      source_span:
+        start:
+          offset: 20342
+          line: 378
+          column: 1
+        end:
+          offset: 20382
+          line: 378
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27488"
+      source_span:
+        start:
+          offset: 27488
+          line: 413
+          column: 1
+        end:
+          offset: 27510
+          line: 413
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e6f0ca60d8f35e329ae1a951d21be5d18485031464edb5405b2d76f07be90bd4"
+  generated_content_sha256: "sha256:f6aabb3c8453cee99fb8027c1d0358bebdaa6da4f143c9bb14291b59a4e81f1d"

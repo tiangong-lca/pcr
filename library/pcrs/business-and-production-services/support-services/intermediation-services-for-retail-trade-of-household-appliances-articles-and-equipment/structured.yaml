@@ -1,10 +1,895 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85524"
-  title: "Intermediation services for retail trade of household appliances, articles and equipment"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-household-appliances-articles-and-equipment"
+  classification_refs: "CPC 3.0 85524 intermediation for retail of household appliances, articles and equipment, narrower route for wooden household bed frames"
+  covered_products: "One reconciled marketplace sale line for a single new standalone wooden bed frame with domestic UK mainland merchant fulfilment and household buyer acceptance and retention"
+  excluded_products: "Own-title or direct retail, furniture and related physical goods or fulfilment, mattress bundles, used furniture, trade resale, assembly and separately sold advertisements"
+  representative_product: "A received and retained new wooden double or king household bed frame, transacted through a paid marketplace listing for an independent professional retailer"
+  production_route: "Register merchant and version frame listing by size → confirm selected order line → process and reconcile transaction → check merchant fulfilment and buyer retention → close exceptions and fee evidence"
+  market_state: "Eligible frame received and retained, applicable platform remuneration and merchant proceeds reconciled, and linked exceptions closed"
+functional_unit:
+  what: "Facilitate one remunerated sale line for one new standalone wooden household bed frame sold by a professional merchant to a household consumer"
+  how_much: "1 retained and reconciled marketplace frame sale line"
+  how_well: "Match the selected eligible variant, separate retailer, domestic fulfilment, buyer receipt and retention, attributable earned platform remuneration and cleared merchant settlement"
+  how_long_or_cycle: "From attributable catalogue and listing work through order handling and reconciled receipt and retention, including platform support and corrections through the documented cutoff"
+  reference_flow_link: "retained_frame_line"
+system_boundary:
+  rules:
+    - rule_id: online_functions
+      applies_to: "Marketplace delivery"
+      rule: "Include attributable merchant onboarding, catalogue and variant maintenance, image serving, search and matching, checkout and payment support, and platform case intake and escalation through agreed closeout. Link work to order and listing versions or evidenced shared pools."
+      source_ids:
+        - ebay-uk-user-terms
+        - ebay-frame-listing
+        - ebay-seller-returns
+        - ghg-product-standard
+    - rule_id: separate_goods
+      applies_to: "Product and merchant operations"
+      rule: "Separate retailer sourcing, physical goods, stock, packaging, shipment, replacement parts, collection, return, repair, assembly and later use from the marketplace. A platform message or return label is evidence of case handling. Model purchased physical transport separately if provided and never count the carriage both in the case and in the physical supply inventory."
+      source_ids:
+        - unsd-cpc-3
+        - ebay-frame-listing
+        - ebay-uk-user-terms
+        - ebay-seller-returns
+    - rule_id: handle_frame_case
+      applies_to: "Dimensions and order issues"
+      rule: "Use historical listing and order records for the variant, boxed access constraints where relevant, and correct product delivery. Include attributable platform intake for damage, missing components, size mismatch and returns and record actions by merchant or platform. Record merchant-provided parts and physical redelivery in the goods route."
+      source_ids:
+        - ebay-frame-listing
+        - ebay-seller-returns
+        - ebay-payment-disputes
+    - rule_id: coverage_and_cutoff
+      applies_to: "Supplier coverage and observation periods"
+      rule: "Verify the fee, payout, refund and dispute observation windows and declare the cutoff. Tie later case work back to the relevant cohort. Screen hosting, assets, site and attributable device energy, transport, waste and direct emissions, and model material distinct exchanges. Verify payment and digital supplier overlap before adding covered components."
+      source_ids:
+        - ebay-payments-uk
+        - ebay-payment-disputes
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Operating marketplace, eligible merchant account and attributable catalogue setup, listing publication or revision"
+  starting_condition_role: "Start of platform work needed to present and intermediate the qualifying frame line, including allocated reusable listing work"
+  product_classification_scope: "CPC 3.0 85524 retail intermediation narrowed to the defined standalone new wooden household bed frame channel"
+  recursive_input_rule: "Recursively model evidenced energy, infrastructure, hardware and contracted marketplace support within non-overlapping boundaries"
+  upstream_dataset_requirement: "Match actual supplier contract and activity, region, period, unit, technology and coverage. Disclose material proxy and allocation gaps."
+  disclosure: "Record parties and title responsibility, applicable scope and case window, listing revision and variant, exclusions and independent merchant work, supplier coverage, overlap and missing resource evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed and reconciled intermediation of one retained wooden bed frame sale line"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Marketplace and professional merchant roles and applicable dated terms"
+    - "Household buyer role and verified domestic UK mainland dispatch and delivery"
+    - "Masked original order and eligible line keys"
+    - "Listing revision and selected frame size plus condition and mattress exclusion"
+    - "Buyer receipt and documented retention cutoff"
+    - "Earned platform service compensation and reconciled merchant settlement with applicable credits"
+    - "Case and replacement links with unresolved state and cohort dates"
+    - "Sites and suppliers with workload and allocation coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_retained_lines
+    applies_to: "retained_frame_line"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Verify one eligible original line for one standalone frame using cp_line_close. Use the total eligible line count N as the shared denominator."
+  - id: preserve_units
+    applies_to: "Inventory rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Keep actual activity units, such as outbound GB, vCPU-hour, kWh or purchased processing events, in each numerator and divide by N. Frame dimensions, mass, carton count and payment amounts do not measure marketplace resource use."
+process_map:
+  - id: present_frame
+    name: "Present merchant and frame variants"
+    inclusion: "required"
+    inclusion_condition: "A professional merchant offers eligible standalone frame variants"
+    role: "Publish and maintain variant and media records"
+    quantitative_reference: "Resources per retained marketplace line"
+  - id: transact_line
+    name: "Arrange checkout and record proceeds"
+    inclusion: "required"
+    inclusion_condition: "The buyer accepts an eligible merchant line and pays"
+    role: "Record settlement and transaction evidence"
+    quantitative_reference: "Resources per retained marketplace line"
+  - id: close_line
+    name: "Confirm retention and resolve cases"
+    inclusion: "required"
+    inclusion_condition: "The accepted line has verified receipt, retention and financial reconciliation"
+    role: "Close cases and count the eligible output"
+    quantitative_reference: "1 retained and reconciled marketplace line"
+process_inventory:
+  - id: present_frame
+    label: "Present merchant and frame variants"
+    inputs:
+      product:
+        - row_id: catalogue_media_transfer
+          role: "Catalogue image delivery"
+          name: "Outbound catalogue image transfer service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Count separately purchased outbound catalogue media transfer for the relevant listings. Resolve shared images and actual delivery bytes by supplier logs without duplicating traffic covered by a hosted application dataset."
+          amount:
+            expression: "Attributable outbound catalogue image data GB divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_media
+              source_ids:
+                - ebay-frame-listing
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: transact_line
+    label: "Arrange checkout and record proceeds"
+    inputs:
+      product:
+        - row_id: checkout_compute
+          role: "Checkout processing compute"
+          name: "Hosted virtual compute service for marketplace checkout"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU-hour"
+          description: "Include actual hosted checkout computation where purchased. Maintain a consistent supplier usage basis and separate shopping, payment and support workloads only where the service coverage warrants it."
+          amount:
+            expression: "Attributable hosted checkout vCPU-hour divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: paid_capture
+          role: "Card capture processing"
+          name: "Purchased card payment capture service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use supplier-reported captured card payment events when covered by the purchase. Keep the actual payment method and batch or shared checkout scope. Record authorization and capture overlap and avoid treating payout as another capture."
+          amount:
+            expression: "Attributable purchased card capture events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capture
+              source_ids:
+                - ebay-payments-uk
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close_line
+    label: "Confirm retention and resolve cases"
+    inputs:
+      product:
+        - row_id: support_site_power
+          role: "Marketplace support site electricity"
+          name: "Purchased grid electricity at the marketplace support site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include verified electricity used by marketplace staff to handle attributable enquiries or cases. Use task and equipment use records and distinguish merchant-run support and externally supplied support site electricity."
+          amount:
+            expression: "Attributable marketplace support site electricity kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support_power
+              source_ids:
+                - ebay-seller-returns
+                - ghg-product-standard
+            ranges: []
+        - row_id: separate_refund
+          role: "Separable refund processing"
+          name: "Purchased card refund processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include verified purchased processing for a refund tied to attributable activity where supplier coverage is separate. Link partial refunds and retries to the original capture and confirm that existing payment services exclude the separately modeled events."
+          amount:
+            expression: "Attributable separately covered card refund events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refund
+              source_ids:
+                - ebay-payments-uk
+                - ebay-payment-disputes
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retained_frame_line
+          role: "Retained frame-line intermediation"
+          name: "Completed and reconciled intermediation of one retained wooden bed frame sale line"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one eligible single-frame line from matched historical listing, buyer receipt and retention, dispute disposition, earned intermediation remuneration and cleared merchant settlement."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_line_close
+              source_ids:
+                - ebay-frame-listing
+                - ebay-uk-user-terms
+                - ebay-fee-ledger
+                - ebay-payments-uk
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: attribute_variants
+    applies_to: "Shared catalogue and failed attempts"
+    rule: "Assign dedicated inventory directly by versioned listing, variant or checkout workload. Partition shared images, clicks and listing maintenance using attributable bytes or measured task effort. Include relevant unsuccessful listing and checkout work using an evidenced allocation to the same service, channel and period. Such attempts have zero eligible output. Reconcile eligible, other and unassigned usage to each supplier or facility total."
+    source_ids:
+      - ebay-frame-listing
+      - ghg-product-standard
+  - rule_id: assign_case_work
+    applies_to: "Seller, platform and bundled processors"
+    rule: "Allocate actual platform intake and coordination using tracked case time and device duty. Separate merchant response and physical fulfilment unless an evidenced shared platform service is explicitly in scope. For purchases shared across checkout lines, identify actual supplier activity and allocate each processing event once using comparable workload or measured steps. Keep capture, payout, refund and dispute steps distinct where separately covered."
+    source_ids:
+      - ebay-payments-uk
+      - ebay-seller-returns
+      - ebay-payment-disputes
+      - ghg-product-standard
+  - rule_id: retain_once
+    applies_to: "Corrections, claims and acceptance"
+    rule: "Assign a line once to the original accepted and retained frame sale. A refused, returned, cancelled, fully refunded, fully fee-reversed or unresolved line contributes zero. When a documented replacement or partial adjustment preserves the eligible retained line and evidenced earned compensation with applicable settlement, count the original once. Trace returns, refunds and corrections to that line and record late cases once against the originating cohort."
+    source_ids:
+      - ebay-seller-returns
+      - ebay-payment-disputes
+      - ebay-fee-ledger
+  - rule_id: separate_remuneration
+    applies_to: "Reconciliation and physical quantities"
+    rule: "Use applicable marketplace fees, credits, reimbursements and transaction records to verify compensation and settlement. Use causal metered or activity drivers for environmental attribution. Price, commission percentage, frame mass, dimensions and tax do not allocate resources. If a material pool has no evidenced causal split, report the gap and hold quantitative use. Require N greater than zero."
+    source_ids:
+      - ebay-fee-ledger
+      - ebay-business-fees
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_line_close
+      process_id: "close_line"
+      flow_role: "Eligible reference output"
+      record_type: "Versioned listing and order, carrier and buyer confirmation, fee and settlement records"
+      raw_fields: "Masked parties and original line key, merchant professional and buyer household roles, applicable terms, domestic scope, listing version and selected size, wood and condition and bundle attributes, dispatch and receipt, retention and cutoff, amount and remuneration basis, seller settlement, related exceptions and replacements"
+      collection_method: "Join the historically selected variant, order line and buyer receipt with reconciled fee and cleared merchant settlement. Verify retention at closeout and any agreed correction. Reconcile eligible charges, credits and sales proceeds to the purchase and payout ledger. For remuneration through a broader two-sided agreement, require actual commercial records identifying the paid intermediation service and linking it to this line. An account fee alone cannot establish eligibility."
+      unit: "Item(s)"
+      frequency: "Each eligible order line and linked correction"
+      temporal_coverage: "Reporting cohort and declared observation cutoff"
+      site_scope: "Eligible UK mainland channel and settlement entities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Masked join keys, dated receipt and closeout, evidence that platform earns compensation and the professional merchant is principal"
+    - protocol_id: cp_media
+      process_id: "present_frame"
+      flow_role: "Catalogue data transfer"
+      record_type: "CDN usage and marketplace version/media logs"
+      raw_fields: "Supplier region, outbound bytes and GB convention, variant and listing revision, asset key, period, billed scope and coverage"
+      collection_method: "Reconcile actual outbound catalogue images served to the listing version and channel. Partition shared assets through request and transfer logs on the same supplier unit."
+      unit: "GB"
+      frequency: "Each supplier usage interval"
+      temporal_coverage: "Listing work and merchant order cohort"
+      site_scope: "Actual endpoints, supplier sites and eligible marketplace channel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider usage export, version trace and reconciled shared traffic"
+    - protocol_id: cp_compute
+      process_id: "transact_line"
+      flow_role: "Hosted checkout compute"
+      record_type: "Provider metering, checkout logs and job attributes"
+      raw_fields: "Project key, region, instance or service type, vCPU-hour basis, period, eligible process and pool metadata"
+      collection_method: "Trace supplier metered or provisioned vCPU use on one consistent basis to observed checkout workload. Reconcile channel and workload partitions to the supplier pool."
+      unit: "vCPU-hour"
+      frequency: "Each metered or billed interval"
+      temporal_coverage: "Eligible order cohort including attributable failed or corrective workload"
+      site_scope: "Checkout operator and supplier regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider and workload exports, attribution and coverage reconciliation"
+    - protocol_id: cp_capture
+      process_id: "transact_line"
+      flow_role: "Purchased card payment capture"
+      record_type: "Processor event records and marketplace line linkage"
+      raw_fields: "Masked event, checkout and line keys, payment method, outcome, time, retry or duplicate, bundled scope"
+      collection_method: "Match actual card capture events to the checkout and eligible line. Partition joint activities across lines using evidenced effort or event scope. Verify the purchase definition and other bundled steps."
+      unit: "Item(s)"
+      frequency: "Each card capture"
+      temporal_coverage: "Cohort and applicable settlement observation"
+      site_scope: "Actual contracting entity and payment service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Processor event definition, deduplication and batch reconciliation"
+    - protocol_id: cp_support_power
+      process_id: "close_line"
+      flow_role: "Marketplace support consumption"
+      record_type: "Site metering, purchased electricity and activity records"
+      raw_fields: "Site meter and region, supply voltage, kWh interval, device draw and use, case work time and scope"
+      collection_method: "Reconcile actual device or site loads and attribute with cp_work. Keep marketplace team consumption disjoint from merchant staff and purchases covering the same physical electricity."
+      unit: "kWh"
+      frequency: "Each eligible site meter interval"
+      temporal_coverage: "Reporting period and attributable later corrections through cutoff"
+      site_scope: "Actual marketplace support sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered load and cause-based reconciliation to measured total"
+    - protocol_id: cp_refund
+      process_id: "close_line"
+      flow_role: "Purchased refund processing"
+      record_type: "Processor logs and adjustment ledger"
+      raw_fields: "Masked refund, capture and line keys, event status and date, service scope and duplicate, linked claim or return"
+      collection_method: "Match purchased refund processing to the original line and its adjustments. Identify overlaps with other modeled payment coverage and actual processed retries."
+      unit: "Item(s)"
+      frequency: "Each applicable refund and adjustment"
+      temporal_coverage: "Cohort and declared case closeout"
+      site_scope: "Actual processor scope and marketplace entity"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reconciliation of identified events, final status and purchase boundary"
+    - protocol_id: cp_work
+      process_id: "close_line"
+      flow_role: "Listing and exception workload"
+      record_type: "Task and case histories, devices and shared provider pool"
+      raw_fields: "Masked listing, line and case keys, variant, provider and actor, role, task status and duration, observed workload counter or measured draw"
+      collection_method: "Identify and separate platform intake, merchant fulfilment work, shared listing maintenance and unsupported tasks. Allocate causally supported work to the same service, channel and cohort, and retain distinct records for zero-output cases."
+      unit: "min"
+      frequency: "Each logged task or representative evidenced sample"
+      temporal_coverage: "Original order period and attributable follow-up"
+      site_scope: "Marketplace and its purchased platform-facing support"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual activity or supported sampling, assigned and residual pool totals"
+  calculation_rules:
+    - id: count_lines
+      applies_to: "retained_frame_line"
+      rule: "Count distinct original eligible single-frame lines after applying retain_once and reconciling delivery, retention, earned remuneration and settlement through the cutoff."
+      inputs:
+        - cp_line_close
+      output: "Eligible count N"
+      source_ids:
+        - ebay-frame-listing
+        - ebay-fee-ledger
+        - ebay-seller-returns
+    - id: calc_media
+      applies_to: "catalogue_media_transfer"
+      rule: "Sum direct and allocated catalogue outbound GB on one verified provider basis and divide by N."
+      inputs:
+        - cp_media
+        - cp_work
+        - N
+      output: "GB per retained frame line"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_compute
+      applies_to: "checkout_compute"
+      rule: "Sum attributable checkout vCPU-hour on one verified basis and divide by N."
+      inputs:
+        - cp_compute
+        - cp_work
+        - N
+      output: "vCPU-hour per retained frame line"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_capture
+      applies_to: "paid_capture"
+      rule: "Sum deduplicated and attributable captured card events with mixed-checkout coverage resolved and divide by N."
+      inputs:
+        - cp_capture
+        - cp_line_close
+        - N
+      output: "Capture events per retained frame line"
+      source_ids:
+        - ebay-payments-uk
+        - ghg-product-standard
+    - id: calc_support
+      applies_to: "support_site_power"
+      rule: "Sum measured or causally partitioned marketplace support electricity and divide by N."
+      inputs:
+        - cp_support_power
+        - cp_work
+        - N
+      output: "kWh per retained frame line"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_refund
+      applies_to: "separate_refund"
+      rule: "Sum separately covered and deduplicated attributable processed refund events and divide by N."
+      inputs:
+        - cp_refund
+        - cp_line_close
+        - N
+      output: "Refund events per retained frame line"
+      source_ids:
+        - ebay-payment-disputes
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_variant
+      applies_to: "Domestic purchase and receipts"
+      requirement: "Check actual order-time listing, size and frame-only condition, household buyer and commercial seller, and confirm domestic receipt and retention. Keep personally identifying information and complete addresses in protected files."
+      evidence: "Linked and masked listing and line records, proof of fulfilment and buyer acknowledgement or equivalent verified evidence"
+    - id: quality_finance
+      applies_to: "Remuneration and case status"
+      requirement: "Verify the applicable agreement, fee scope, gross and net settlement and cleared merchant balance alongside returns, replacements and case disposition. A public review does not supply these records."
+      evidence: "Order-linked remuneration and payout records, dates and adjustment ledger"
+    - id: quality_resources
+      applies_to: "Allocation and coverage"
+      requirement: "Require measured or supplier activity for all material included resources. Reconcile coverage, period, representativeness and shared workload to the supplier or site total. Preserve unresolved quantities or identities as gaps."
+      evidence: "Supplier metering, facilities and task logs, documented exclusions and inventory match"
+validation_rules:
+  - rule_id: validate_merchant_frame
+    applies_to: "Route and eligibility"
+    rule: "Confirm a professional merchant’s sale to a household buyer under direct purchase terms. Check the ordered new wooden frame variant, separate furniture and any mattress or assembly, and verify domestic fulfilment and retained status."
+    source_ids:
+      - unsd-cpc-3
+      - ebay-frame-listing
+      - companies-house-happy-beds
+      - ebay-uk-user-terms
+  - rule_id: validate_retention
+    applies_to: "Line count and commercial closeout"
+    rule: "Link the original line to actual buyer receipt, retention, earned marketplace remuneration, settled merchant funds and closed corrections. Each eligible original line contributes one item. Rejected, reversed or unsettled lines contribute zero and retain attributable work where evidenced."
+    source_ids:
+      - ebay-fee-ledger
+      - ebay-payments-uk
+      - ebay-seller-returns
+      - ebay-payment-disputes
+  - rule_id: validate_inventory
+    applies_to: "Foreground and supplier scopes"
+    rule: "Require N to be positive, all activity units to match their records, and complete traceable allocation for material sources. Check platform, merchant, carrier and processor separation, and hold quantitative use for unresolved overlap or missing material quantities or exchange identities."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and foreground verification, use per retained marketplace frame line in comparable domestic business-to-consumer trade with matching operator and merchant roles, digital channel, service scope and closeout basis."
+  excluded_use: "Furniture lifecycle footprint, merchant retail, transport, installation or assembly, other goods or sales channels, and price-based impact inference"
+  required_metadata: "Roles and applicable terms, masked order and listing keys and variant, receipt and retention, compensation and settlement state, cohort and observation cutoff, resource coverage and allocation"
+  required_quality_disclosure: "Closed case and receipt coverage, unassigned or missing resources, exclusions and upstream non-overlap, data reliability and proxy limits"
+  update_trigger: "Change to role, product scope or size handling, marketplace channel, payment and settlement terms, supplier coverage or case process, or material correction in order or resource records"
+data_sources:
+  - id: "unsd-cpc-3"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 451](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451), with group 381 on pp. 187–188 and subclass 62241 on p. 325"
+    used_for: "Retail intermediation and household furniture product boundaries"
+  - id: "ebay-frame-listing"
+    type: "literature"
+    reference: "[eBay UK item 204293779699, Item specifics, Seller business information, displayed seller terms §§2–3 and 6 and 11, and This item verified feedback and seller reply](https://www.ebay.co.uk/itm/204293779699)"
+    used_for: "Listed frame specification and seller terms, actual item-specific buyer receipt account and retailer reply. Public listing revisions and feedback do not establish a particular historical size, payout or closeout."
+  - id: "companies-house-happy-beds"
+    type: "official_guidance"
+    reference: "[Companies House, Happy Beds Limited, company number 10884409, company overview](https://find-and-update.company-information.service.gov.uk/company/10884409)"
+    used_for: "Register evidence matching the commercial merchant to the seller disclosure"
+  - id: "ebay-uk-user-terms"
+    type: "standard"
+    reference: "[eBay UK User Agreement, §2 About eBay, §8 Fees, and managed payments and direct sale contract terms](https://www.ebay.co.uk/help/policies/member-behavior-policies/user-agreement?id=4259)"
+    used_for: "Distinct platform, professional merchant and consumer roles and fee authority"
+  - id: "ebay-business-fees"
+    type: "handbook"
+    reference: "[eBay UK Fees for business sellers, types of fees and Final value fees](https://www.ebay.co.uk/help/selling/selling-fees/store-fees?id=4809)"
+    used_for: "Published commercial listing and transaction fee categories, with no historical fee assumption"
+  - id: "ebay-fee-ledger"
+    type: "handbook"
+    reference: "[eBay UK How fees and selling costs are charged, Viewing your fees and selling costs and Your order earnings](https://www.ebay.co.uk/help/selling/fees-selling-costs-charged/fees-selling-costs-charged?id=5297)"
+    used_for: "Per-order charge breakdown and merchant proceeds reconciliation"
+  - id: "ebay-payments-uk"
+    type: "standard"
+    reference: "[eBay UK Payments Terms of Use, Payment Entities and Additional Payments Terms for eBay Commerce UK Ltd. §2](https://pages.ebay.co.uk/payment/2.0/terms.html)"
+    used_for: "Acquisition and settlement for the payee by the relevant payment entity, separation of refund, chargeback and payout. Verify terms effective at the historical sale."
+  - id: "ebay-seller-returns"
+    type: "handbook"
+    reference: "[eBay UK How to handle a return request as a seller, seller resolution and Ask eBay to step in and help](https://www.ebay.co.uk/help/selling/managing-returns-refunds/handle-return-request-seller?id=4115)"
+    used_for: "Distinguish merchant remedy, marketplace case work and returns or adjustment handling"
+  - id: "ebay-payment-disputes"
+    type: "handbook"
+    reference: "[eBay UK Handling payment disputes, evidence for damaged or missing parts cases and outcome sections](https://www.ebay.co.uk/help/selling/getting-paid/handling-payment-disputes?id=4799)"
+    used_for: "Scope of platform dispute records, merchant resolution evidence, financial holds and reversal"
+  - id: "kingfisher-marketplace"
+    type: "literature"
+    reference: "[Kingfisher FY 2023/24 Final Results, Part 1, p. 22, Marketplace strengthening our 1P business](https://www.kingfisher.com/content/dam/kingfisher/Corporate/Documents/Other/2024/20240325-2023_24-Full-year-results_RNS_PART-1.pdf#page=22)"
+    used_for: "Separate reported third-party marketplace sales of bed frames in the UK, independently of the eBay case"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable process boundary, physical evidence collection, subdivision and causal allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:62d5b3ef4514d866f2a63498517506456ea1df9a1de2ed7b7d3ecc89a81fe9fd"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6969"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6969
+          line: 59
+          column: 1
+        end:
+          offset: 9979
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Operating marketplace, eligible merchant account and attributable catalogue setup, listing publication or revision |\n| starting_condition_role | Start of platform work needed to present and intermediate the qualifying frame line, including allocated reusable listing work |\n| product_classification_scope | CPC 3.0 85524 retail intermediation narrowed to the defined standalone new wooden household bed frame channel |\n| recursive_input_rule | Recursively model evidenced energy, infrastructure, hardware and contracted marketplace support within non-overlapping boundaries |\n| upstream_dataset_requirement | Match actual supplier contract and activity, region, period, unit, technology and coverage. Disclose material proxy and allocation gaps. |\n| disclosure | Record parties and title responsibility, applicable scope and case window, listing revision and variant, exclusions and independent merchant work, supplier coverage, overlap and missing resource evidence. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| online_functions | Marketplace delivery | Include attributable merchant onboarding, catalogue and variant maintenance, image serving, search and matching, checkout and payment support, and platform case intake and escalation through agreed closeout. Link work to order and listing versions or evidenced shared pools. | ebay-uk-user-terms, ebay-frame-listing, ebay-seller-returns, ghg-product-standard |\n| separate_goods | Product and merchant operations | Separate retailer sourcing, physical goods, stock, packaging, shipment, replacement parts, collection, return, repair, assembly and later use from the marketplace. A platform message or return label is evidence of case handling. Model purchased physical transport separately if provided and never count the carriage both in the case and in the physical supply inventory. | unsd-cpc-3, ebay-frame-listing, ebay-uk-user-terms, ebay-seller-returns |\n| handle_frame_case | Dimensions and order issues | Use historical listing and order records for the variant, boxed access constraints where relevant, and correct product delivery. Include attributable platform intake for damage, missing components, size mismatch and returns and record actions by merchant or platform. Record merchant-provided parts and physical redelivery in the goods route. | ebay-frame-listing, ebay-seller-returns, ebay-payment-disputes |\n| coverage_and_cutoff | Supplier coverage and observation periods | Verify the fee, payout, refund and dispute observation windows and declare the cutoff. Tie later case work back to the relevant cohort. Screen hosting, assets, site and attributable device energy, transport, waste and direct emissions, and model material distinct exchanges. Verify payment and digital supplier overlap before adding covered components. | ebay-payments-uk, ebay-payment-disputes, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 256
+              line: 9
+              column: 1
+            end:
+              offset: 328
+              line: 9
+              column: 73
+          text: "# Online marketplace intermediation for a new wooden household bed frame"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6969
+              line: 59
+              column: 1
+            end:
+              offset: 6990
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16448"
+      family: "allocation"
+      span:
+        start:
+          offset: 16448
+          line: 203
+          column: 1
+        end:
+          offset: 18823
+          line: 212
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| attribute_variants | Shared catalogue and failed attempts | Assign dedicated inventory directly by versioned listing, variant or checkout workload. Partition shared images, clicks and listing maintenance using attributable bytes or measured task effort. Include relevant unsuccessful listing and checkout work using an evidenced allocation to the same service, channel and period. Such attempts have zero eligible output. Reconcile eligible, other and unassigned usage to each supplier or facility total. | ebay-frame-listing, ghg-product-standard |\n| assign_case_work | Seller, platform and bundled processors | Allocate actual platform intake and coordination using tracked case time and device duty. Separate merchant response and physical fulfilment unless an evidenced shared platform service is explicitly in scope. For purchases shared across checkout lines, identify actual supplier activity and allocate each processing event once using comparable workload or measured steps. Keep capture, payout, refund and dispute steps distinct where separately covered. | ebay-payments-uk, ebay-seller-returns, ebay-payment-disputes, ghg-product-standard |\n| retain_once | Corrections, claims and acceptance | Assign a line once to the original accepted and retained frame sale. A refused, returned, cancelled, fully refunded, fully fee-reversed or unresolved line contributes zero. When a documented replacement or partial adjustment preserves the eligible retained line and evidenced earned compensation with applicable settlement, count the original once. Trace returns, refunds and corrections to that line and record late cases once against the originating cohort. | ebay-seller-returns, ebay-payment-disputes, ebay-fee-ledger |\n| separate_remuneration | Reconciliation and physical quantities | Use applicable marketplace fees, credits, reimbursements and transaction records to verify compensation and settlement. Use causal metered or activity drivers for environmental attribution. Price, commission percentage, frame mass, dimensions and tax do not allocate resources. If a material pool has no evidenced causal split, report the gap and hold quantitative use. Require N greater than zero. | ebay-fee-ledger, ebay-business-fees, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 256
+              line: 9
+              column: 1
+            end:
+              offset: 328
+              line: 9
+              column: 73
+          text: "# Online marketplace intermediation for a new wooden household bed frame"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16448
+              line: 203
+              column: 1
+            end:
+              offset: 16488
+              line: 203
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27178"
+      family: "validation"
+      span:
+        start:
+          offset: 27178
+          line: 245
+          column: 1
+        end:
+          offset: 28444
+          line: 253
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_merchant_frame | Route and eligibility | Confirm a professional merchant’s sale to a household buyer under direct purchase terms. Check the ordered new wooden frame variant, separate furniture and any mattress or assembly, and verify domestic fulfilment and retained status. | unsd-cpc-3, ebay-frame-listing, companies-house-happy-beds, ebay-uk-user-terms |\n| validate_retention | Line count and commercial closeout | Link the original line to actual buyer receipt, retention, earned marketplace remuneration, settled merchant funds and closed corrections. Each eligible original line contributes one item. Rejected, reversed or unsettled lines contribute zero and retain attributable work where evidenced. | ebay-fee-ledger, ebay-payments-uk, ebay-seller-returns, ebay-payment-disputes |\n| validate_inventory | Foreground and supplier scopes | Require N to be positive, all activity units to match their records, and complete traceable allocation for material sources. Check platform, merchant, carrier and processor separation, and hold quantitative use for unresolved overlap or missing material quantities or exchange identities. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 256
+              line: 9
+              column: 1
+            end:
+              offset: 328
+              line: 9
+              column: 73
+          text: "# Online marketplace intermediation for a new wooden household bed frame"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27178
+              line: 245
+              column: 1
+            end:
+              offset: 27200
+              line: 245
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "online_functions"
+      identity_kind: "explicit"
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 8124
+          line: 74
+          column: 1
+        end:
+          offset: 8528
+          line: 74
+          column: 405
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_goods"
+      identity_kind: "explicit"
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 8529
+          line: 75
+          column: 1
+        end:
+          offset: 9028
+          line: 75
+          column: 500
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "handle_frame_case"
+      identity_kind: "explicit"
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 9029
+          line: 76
+          column: 1
+        end:
+          offset: 9490
+          line: 76
+          column: 462
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "coverage_and_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 9491
+          line: 77
+          column: 1
+        end:
+          offset: 9977
+          line: 77
+          column: 487
+    - pointer: "/allocation_rules/0"
+      rule_id: "attribute_variants"
+      identity_kind: "explicit"
+      unit_id: "normative_16448"
+      source_span:
+        start:
+          offset: 16561
+          line: 207
+          column: 1
+        end:
+          offset: 17112
+          line: 207
+          column: 552
+    - pointer: "/allocation_rules/1"
+      rule_id: "assign_case_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16448"
+      source_span:
+        start:
+          offset: 17113
+          line: 208
+          column: 1
+        end:
+          offset: 17716
+          line: 208
+          column: 604
+    - pointer: "/allocation_rules/2"
+      rule_id: "retain_once"
+      identity_kind: "explicit"
+      unit_id: "normative_16448"
+      source_span:
+        start:
+          offset: 17717
+          line: 209
+          column: 1
+        end:
+          offset: 18293
+          line: 209
+          column: 577
+    - pointer: "/allocation_rules/3"
+      rule_id: "separate_remuneration"
+      identity_kind: "explicit"
+      unit_id: "normative_16448"
+      source_span:
+        start:
+          offset: 18294
+          line: 210
+          column: 1
+        end:
+          offset: 18821
+          line: 210
+          column: 528
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_merchant_frame"
+      identity_kind: "explicit"
+      unit_id: "normative_27178"
+      source_span:
+        start:
+          offset: 27273
+          line: 249
+          column: 1
+        end:
+          offset: 27641
+          line: 249
+          column: 369
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_retention"
+      identity_kind: "explicit"
+      unit_id: "normative_27178"
+      source_span:
+        start:
+          offset: 27642
+          line: 250
+          column: 1
+        end:
+          offset: 28072
+          line: 250
+          column: 431
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_27178"
+      source_span:
+        start:
+          offset: 28073
+          line: 251
+          column: 1
+        end:
+          offset: 28442
+          line: 251
+          column: 370
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 6969
+          line: 59
+          column: 1
+        end:
+          offset: 6990
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6969"
+      source_span:
+        start:
+          offset: 7018
+          line: 63
+          column: 1
+        end:
+          offset: 8051
+          line: 70
+          column: 222
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16448"
+      source_span:
+        start:
+          offset: 16448
+          line: 203
+          column: 1
+        end:
+          offset: 16488
+          line: 203
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27178"
+      source_span:
+        start:
+          offset: 27178
+          line: 245
+          column: 1
+        end:
+          offset: 27200
+          line: 245
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:62d5b3ef4514d866f2a63498517506456ea1df9a1de2ed7b7d3ecc89a81fe9fd"
+  generated_content_sha256: "sha256:64726edea8d677c4615edc03bd47a4d65a368fe9b567ff9ba93e52af608c5abf"

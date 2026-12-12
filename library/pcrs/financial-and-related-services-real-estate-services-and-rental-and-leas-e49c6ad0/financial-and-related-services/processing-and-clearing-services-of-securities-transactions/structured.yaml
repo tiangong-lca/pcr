@@ -1,10 +1,966 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71523"
-  title: "Processing and clearing services of securities transactions"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.processing-and-clearing-services-of-securities-transactions"
+  classification_refs: "CPC 3.0 71523, narrower within computer-based securities clearing and settlement"
+  covered_products: "One reconciled business-day service of NSCC CNS central clearing for locked-in standard cash trades in ordinary U.S.-listed common shares, across all member positions in the declared security perimeter"
+  excluded_products: "Separately supplied broker or venue execution, price formation and order routing, actual depository and bank movements and custody, portfolio management, non-CNS routes, bonds, exchange-traded funds, depositary receipts, unit investment trusts, derivatives, securities lending and other nonstandard routes"
+  representative_product: "A reconciled daily CNS netting and clearing service for a complete ordinary-common-share perimeter with member reports, delivered instructions, and linked dispositions for residual fails"
+  production_route: "Authorized intake of a previously matched trade → NSCC validation → CNS eligibility and guarantee/novation → netting including prior open obligations and relevant adjustments → participant position reports and required settlement instructions → reconciliation of closing positions and carry-forward"
+  market_state: "Member reports and required instructions are handed off and the stated day's report, instruction status and closing positions reconcile with auditable evidence"
+functional_unit:
+  what: "Deliver one daily NSCC CNS clearing service for the declared standard cash-equity perimeter through evidenced reporting, settlement-instruction handoff and position reconciliation"
+  how_much: "One reconciled clearing business day for the declared security perimeter, counted once"
+  how_well: "Reconcile validated and eligible transactions and applicable guarantee evidence, opening and closing positions, all relevant member-by-security net obligations and required instructions. Confirm member report delivery and instruction handoff, or documented rule-based disposition where no instruction is due. Link aged and newly carried fails without declaring the underlying securities delivered."
+  how_long_or_cycle: "One NSCC settlement business day, including all in-scope runs and their actual cutoff and time zone, linked earlier capture or guarantee work attributable to that day, and the closing position reconciliation. Distinguish trade date, scheduled settlement date and actual event and handoff times."
+  reference_flow_link: "cns_clearing_day_output"
+system_boundary:
+  rules:
+    - rule_id: boundary_trade_gate
+      applies_to: "intake and clearing guarantee"
+      rule: "Include NSCC acceptance and validation of locked-in submissions from an approved exchange or authorized broker-dealer, and checks of route, member and instrument eligibility. Verify that the trade was matched before submission and that NSCC validated the trade. Trace the applicable guarantee and novation under the dated rules for that route. Exclude bilateral comparison services, separately supplied order routing, matching of orders to execute trades, broker execution and price formation (including CPC 71521, where applicable)."
+      source_ids:
+        - unsd-cpc3-pinned
+        - dtcc-utc
+        - dtcc-cns
+        - dtcc-2025-audit
+    - rule_id: boundary_positions
+      applies_to: "CNS netting and handoff"
+      rule: "Include novation, netting, mark-to-market and other positions adjustments when applicable, member reporting, required settlement-instruction handoff, and the records needed to reconcile dispositions and carry-forward. Include only NSCC-side work to reconcile downstream statuses. Exclude DTC's depository book-entry security movements, actual settlement-bank or payment-system funds movements, safekeeping and custody. Exclude separate portfolio management, non-CNS clearing, and uncovered securities and trade types."
+      source_ids:
+        - unsd-cpc3-pinned
+        - dtcc-cns
+        - sec-cns-operation
+        - dtcc-2025-audit
+    - rule_id: boundary_resources
+      applies_to: "attributable infrastructure and service support"
+      rule: "Include direct and shared production services, attributable duplicate processing, checks, retries, exceptional processing, replicated storage, backup and recovery, reserved failover equipment and facility overhead. Include material network, asset manufacture and end of life, cooling, operator support and attributable software operation or maintenance, whether operator- or provider-supplied. Include only service-attributable communications; a wider study can add member-side operations without overlap."
+      source_ids:
+        - itu-l1410-2024
+        - dtcc-cns
+    - rule_id: boundary_financial
+      applies_to: "financial records"
+      rule: "Retain holdings, notionals, fees, collateral, guarantee exposure, margin and accounting entries only as financial context and reconciliation evidence. Include actual resource use of the associated in-scope operational controls. Netting's reduction in the number of downstream deliveries does not by itself establish electricity savings or a credit."
+      source_ids:
+        - dtcc-2025-audit
+        - sec-cns-operation
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "NSCC receives an authorized post-trade submission already matched by an approved source for eligible clearing members, with opening CNS positions and linked fails brought forward as records"
+  starting_condition_role: "Defines the provider gate at entrance to NSCC processing and the prior position state entering the dated clearing cycle"
+  product_classification_scope: "The NSCC CNS daily central clearing and instruction preparation portion of CPC 3.0 71523 for ordinary eligible U.S. cash equities"
+  recursive_input_rule: "Use trade, contractual, position and outside settlement-status records as reconciliation evidence. Include actual purchased support and their upstream physical inventories once. Do not recurse into preceding trade execution, investment holdings or previous-cycle clearing inventories."
+  upstream_dataset_requirement: "Match actual electricity supply, site and voltage, purchased computing configuration and region, the covered asset lifetime and stages, and actual emission and waste identities or receiving routes"
+  disclosure: "Declare observed protocol and provider coverage, included cycle and perimeter, report and instruction evidence, treatment of prior positions, material gaps, allocation, and infrastructure and service exclusions"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled NSCC CNS cash-equity clearing business day for a declared security perimeter"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "NSCC infrastructure and applicable rule edition"
+    - "CNS route and eligible common-share population"
+    - "reproducible security perimeter and all associated members or reconciliation coverage"
+    - "NSCC business date and time zone with run boundaries and cutoffs"
+    - "approved source and locked-in match with NSCC validation and guarantee event"
+    - "opening and closing positions with fail aging and adjustment dispositions"
+    - "report delivery and instruction handoff"
+    - "observed workload and resource regions with sharing and exclusions"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_day_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one delivered and reconciled day per date and declared full perimeter using cp_cycle and cp_positions. Do not count runs, messages, individual trades, clearing members, shares, rejects, replays or open fails as service outputs. Never add an overlapping tranche to the full day or treat distinct tranches as interchangeable units."
+  - id: electricity_conversion
+    applies_to: "purchased electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve readings in kWh and metering, supplier, geography and voltage evidence. Multiply reconciled attributable kWh by 3.6 MJ/kWh if the linked exchange is in MJ. Separate generator output from purchased electricity."
+  - id: host_units
+    applies_to: "purchased virtual CPU hosting"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Preserve actual provisioned time for each supported virtual CPU configuration and region when using an upstream inventory for provisioned hours. Keep provisioned and active hours distinct."
+process_map:
+  - id: cns_intake
+    name: "Authorized locked-in trade intake and validation"
+    inclusion: "required"
+    inclusion_condition: "In-scope post-trade intake, validation, rejects and upstream capture work attributable to the selected cohort"
+    role: "service foreground"
+    quantitative_reference: "per reference flow"
+  - id: cns_netting
+    name: "Guarantee, position netting and exception handling"
+    inclusion: "required"
+    inclusion_condition: "In-scope guarantee and novation controls, netting, marking and fail processing"
+    role: "service foreground"
+    quantitative_reference: "per reference flow"
+  - id: cns_close
+    name: "Position reporting, instruction handoff and cycle reconciliation"
+    inclusion: "required"
+    inclusion_condition: "All in-scope reports and instructions including corrections, permitted no-instruction outcomes and closing position evidence"
+    role: "service foreground and reference output"
+    quantitative_reference: "per reference flow"
+  - id: cns_infrastructure
+    name: "Infrastructure and operational support"
+    inclusion: "required"
+    inclusion_condition: "Material operator and purchased support with actual logical, physical and supplier coverage"
+    role: "supporting foreground"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: cns_intake
+    label: "Authorized locked-in trade intake and validation"
+    inputs:
+      product:
+        - row_id: intake_electricity
+          role: "Purchased electricity for intake processing"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use dedicated purchased electricity only when the intake load is separately measured."
+          amount:
+            expression: "Allocate intake electricity from cp_power using the site and supply boundary."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cns_netting
+    label: "Guarantee, position netting and exception handling"
+    inputs:
+      product:
+        - row_id: netting_electricity
+          role: "Purchased electricity for guarantee and netting processing"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use dedicated purchased electricity where these loads are separately measured."
+          amount:
+            expression: "Allocate guarantee, netting and exception processing electricity from cp_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cns_close
+    label: "Position reporting, instruction handoff and cycle reconciliation"
+    inputs:
+      product:
+        - row_id: close_electricity
+          role: "Purchased electricity for reporting and reconciliation"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use dedicated purchased electricity where these loads are separately measured."
+          amount:
+            expression: "Allocate reporting, handoff and reconciliation electricity from cp_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: cns_clearing_day_output
+          role: "Reconciled cash-equity clearing business day"
+          name: "Reconciled NSCC CNS cash-equity clearing business day for a declared security perimeter"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use one delivered daily clearing service for the full declared perimeter. It ends with recorded reporting and instruction handoff and reconciled balances, including tracked open fails."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cycle
+              source_ids:
+                - dtcc-utc
+                - dtcc-cns
+                - sec-cns-operation
+                - dtcc-2025-audit
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: cns_infrastructure
+    label: "Infrastructure and operational support"
+    inputs:
+      product:
+        - row_id: shared_electricity
+          role: "Purchased electricity for shared infrastructure"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use purchased electricity for shared active and standby infrastructure. Include unsplit stage loads here only once and distinguish site cooling and network electricity already included in a provider inventory."
+          amount:
+            expression: "Allocate the reconciled shared purchased electricity from cp_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cns_hosting
+          role: "Purchased reserved virtual CPU hosting"
+          name: "Reserved virtual CPU hosting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use only for an evidenced procurement and an upstream inventory consistent with the configuration and provisioned-hour basis. Independently add only material layers excluded from that inventory."
+          amount:
+            expression: "Allocate provisioned capacity hours from cp_hosting and reconcile supplier coverage."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cns_server
+          role: "Allocated server manufacture"
+          name: "Rack-mounted server"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for matching rack-mounted server manufacturing inventories expressed per unit of mass and outside purchased-service coverage. Verify asset-specific conversions if a compatible supplier inventory instead uses a documented device quantity."
+          amount:
+            expression: "Attribute server manufacture using the equipment mass, period share of useful life and supported service capacity fraction from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cns_water
+          role: "Purchased mains water for cooling"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include municipal supply when it crosses the facility boundary for cooling and is outside provider coverage."
+          amount:
+            expression: "Allocate cp_water readings. Where collected by volume, convert to mass using a documented density."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cns_diesel
+          role: "Diesel for on-site backup generation"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use actual fuel draw for included backup generation and tests, outside purchased-service coverage. Backup electricity produced inside the boundary is internal."
+          amount:
+            expression: "Convert allocated fuel consumption from cp_fuel using an evidenced net calorific value."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: cns_server_waste
+          role: "Retired server sent to treatment"
+          name: "Waste rack-mounted server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use actual retired server bodies when their downstream treatment is not covered by another inventory. Handle separately removed components as distinct flows where material."
+          amount:
+            expression: "Allocate recorded net waste mass from cp_waste using asset-history attribution and check treatment boundaries."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_first
+    applies_to: "shared and dedicated resources"
+    rule: "Subdivide or meter direct service loads first. For nonoverlapping shared pools, attribute active compute by measured energy or calibrated utilization by hardware class, storage by evidenced capacity-time and attributable reads/writes where material, and network by matched traffic volume or access use. Use compatible facility measurements for cooling and overhead. Assign standby and redundant capacity with its evidenced time and reserved service share. Include attributed attempts and retries in driver measurements."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: allocate_workload_verify
+    applies_to: "remaining shared resource pools"
+    rule: "Use homogeneous weighted job or transaction counts only when tested against measured resource use for the facility, interval and workload, including unusual processing such as fails and replays. Reconcile normalized shares against the whole measured pool and retain unresolved residuals and sensitivity. Never use trade value, margin, shares, claimed cost savings or market share as an inventory driver."
+    source_ids:
+      - itu-l1410-2024
+      - dtcc-2025-audit
+  - rule_id: allocate_single_service
+    applies_to: "clearing output and overlaps"
+    rule: "Participant reports, instructions, adjustments and balance messages are functions of the clearing output, with no separate credited co-product. Reconcile shared compute, positions and risk controls across routes and prevent overlapping day and tranche counts. Separate provider layers and nested meters to avoid duplication of electricity, cooling, assets and end-of-life treatment."
+    source_ids:
+      - dtcc-cns
+      - sec-cns-operation
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "cns_intake"
+      flow_role: "authorized cohort"
+      record_type: "operator_event_record"
+      raw_fields: "protected transaction and version keys; approved source and authorized member; instrument class and eligibility; trade date and scheduled settlement date; route; locked-in match evidence, validation, guarantee and corrections; business date and timestamps"
+      collection_method: "Join dated NSCC intake/eligibility logs to prior matched-trade evidence, NSCC validation and the applicable guarantee rule. Retain event order and route assignments for linked transactions and exception work. Preserve valid or superseded versions without double counting."
+      unit: "source-native event units"
+      frequency: "each event and correction"
+      temporal_coverage: "applicable cohort history and declared processing window"
+      site_scope: "relevant NSCC intake and control services"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "approved submitter and member scope, exact rule edition, join reconciliation and reason-coded discrepancies"
+    - protocol_id: cp_positions
+      process_id: "cns_netting_cns_close"
+      flow_role: "complete member-by-security position bridge"
+      record_type: "operator_position_record"
+      raw_fields: "security and pseudonymous member keys; signed opening positions; new due transactions, adjustments and marks; prior-fail origin and aging; downstream disposition confirmations; linked correction, carry-forward and instruction keys; signed close; run time and cutoffs"
+      collection_method: "Join the actual CNS position and correction records across runs and day edges. Reconcile by member and security on the full participating netting perimeter. Verify that excluded activities do not enter an isolated position group. Use accepted outside-system status records solely as disposition evidence."
+      unit: "shares for position quantities; native currency for accounting comparisons"
+      frequency: "each applicable run, disposition and daily close"
+      temporal_coverage: "opening through signed close and earlier linked position lineage"
+      site_scope: "all member positions and relevant NSCC services for each selected security"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "balanced position bridge, matching exception codes, linked prior fails and aged-fail reconciliation"
+    - protocol_id: cp_cycle
+      process_id: "cns_close"
+      flow_role: "cns_clearing_day_output"
+      record_type: "acceptance_record"
+      raw_fields: "agreed perimeter identifier, member coverage, business date, time zone and run cutoffs; linked intake and position checks; delivered report IDs; accepted instruction or documented no-instruction disposition; closing reconciliation sign-off or auditable equivalent"
+      collection_method: "Match protected NSCC reports and instruction dispatch records to member delivery evidence and acknowledged interface handoff, or traceable system receipt. Where the rules produce no instruction, verify that disposition from the position records. Require consistent close evidence and reconcile corrected reports to the final delivered version."
+      unit: "Item(s)"
+      frequency: "each observed business day"
+      temporal_coverage: "reconciled close with linked prior capture and later evidence received before study cutoff"
+      site_scope: "declared complete CNS clearing scope and member or interface endpoints as evidence only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "one countable day with covered membership, delivered reports and traceable dispositions, verified handoff and final reconciled close"
+    - protocol_id: cp_power
+      process_id: "cns_intake_cns_netting_cns_close_cns_infrastructure"
+      flow_role: "intake_electricity; netting_electricity; close_electricity; shared_electricity"
+      record_type: "meter_record"
+      raw_fields: "dated meter readings; meter hierarchy and supply geography, supplier and voltage; dedicated and shared loads; workload and facility usage; network and redundancy loads; upstream overlap"
+      collection_method: "Reconcile grid readings to bills, submeter boundaries and operating logs. Include measured standby and actual reruns. For shared layers collect total and service driver by matching site, hardware class and interval. Verify backup-generated electricity separately."
+      unit: "kWh"
+      frequency: "actual meter intervals and end-of-window check"
+      temporal_coverage: "qualifying date and attributed earlier operations or matched representative period"
+      site_scope: "operator-controlled meters and verified supplier supply intervals"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter records, coverage and driver reconciliation, same-period trace and duplicate coverage checks"
+    - protocol_id: cp_hosting
+      process_id: "cns_infrastructure"
+      flow_role: "cns_hosting"
+      record_type: "supplier_usage_record"
+      raw_fields: "region, configuration and reserved hours; provisioned versus active time; provider resource boundaries; replication and exclusions"
+      collection_method: "Use reconciled supplier usage and configuration-specific inventory. Identify whether electricity, cooling, networking, manufacture and end of life are covered and add verified missing material layers separately."
+      unit: "h"
+      frequency: "each billed interval and configuration change"
+      temporal_coverage: "matching observation period"
+      site_scope: "actual hosting region and service boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "service telemetry, supplier inventory and nonoverlapping boundary evidence"
+    - protocol_id: cp_assets
+      process_id: "cns_infrastructure"
+      flow_role: "cns_server"
+      record_type: "asset_record"
+      raw_fields: "type and measured or documented net equipment mass; installed active and reserve capacity; commissioning and retirement; useful life; distinct life-cycle layers"
+      collection_method: "Match actual installed configuration, reconcile capacity and service share, and allocate manufacture using elapsed operating-period share of evidenced useful life. Trace other material equipment classes and their lifecycle boundaries."
+      unit: "kg"
+      frequency: "each inventory and material hardware change"
+      temporal_coverage: "observation period and supported useful life"
+      site_scope: "operator sites and separately evidenced assets outside supplier coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset records, verified lifetime and supported region and manufacturing model"
+    - protocol_id: cp_water
+      process_id: "cns_infrastructure"
+      flow_role: "cns_water"
+      record_type: "utility_record"
+      raw_fields: "water source, meter readings, supply region, water balance, evidence for density where necessary"
+      collection_method: "Reconcile actual cooling mains supplies to facility operation and allocated cooling load. Track separate material withdrawal, evaporation and discharge quantities and routes."
+      unit: "kg"
+      frequency: "each applicable meter interval"
+      temporal_coverage: "observation period"
+      site_scope: "included sites with observed mains-cooled operation"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled utility records and water balance"
+    - protocol_id: cp_fuel
+      process_id: "cns_infrastructure"
+      flow_role: "cns_diesel"
+      record_type: "fuel_record"
+      raw_fields: "fuel specification and net calorific value; generator run and test logs; measured draw or stock balance"
+      collection_method: "Verify actual diesel usage for included backup duty, reconcile stock change and generator energy, and use applicable measured or verified factors for each material direct emission."
+      unit: "MJ"
+      frequency: "each applicable run and reporting period"
+      temporal_coverage: "observation period including recorded backup operations or tests"
+      site_scope: "included facilities and their actual generators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "fuel, generator and combustion evidence"
+    - protocol_id: cp_waste
+      process_id: "cns_infrastructure"
+      flow_role: "cns_server_waste"
+      record_type: "waste_transfer_record"
+      raw_fields: "retired asset configuration; net waste mass; transfer date; treatment route; service-use history"
+      collection_method: "Match retirement records with waste transfers and treatment destination. Verify the attribution period and treatment overlap. Document replacement-event effects on representativeness."
+      unit: "kg"
+      frequency: "each relevant retirement and transfer"
+      temporal_coverage: "observation period and evidenced prior asset use"
+      site_scope: "included facilities and actual treatment routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset register, weighing, recipient records and downstream inventory boundary"
+  calculation_rules:
+    - id: bridge_net_positions
+      applies_to: "each member and security"
+      rule: "Using the system's signed position convention, bridge opening carry-forward plus newly due eligible positions plus signed corrections and adjustments minus positions evidenced as discharged to the recorded closing position. Reconcile every intervening instruction or no-instruction disposition and the linked aged and newly open fails. Preserve the applicable separation of share-position and cash-accounting bridges. Record any unexplained residual as incomplete."
+      inputs:
+        - cp_intake
+        - cp_positions
+        - cp_cycle
+      output: "reconciled signed position and disposition by member and security"
+      source_ids:
+        - sec-cns-operation
+        - dtcc-cns
+        - dtcc-2025-audit
+    - id: count_complete_days
+      applies_to: "cns_clearing_day_output"
+      rule: "Count each unique dated eligible perimeter once after report delivery, handoff or authorized no-instruction disposition, and full reconciliation. Open fails carry forward with supported ancestry and do not create a second output. Later corrected records update the original daily evidence."
+      inputs:
+        - cp_cycle
+        - cp_positions
+        - bridge_net_positions
+      output: "completed day count in Item(s)"
+      source_ids:
+        - dtcc-cns
+        - sec-cns-operation
+    - id: attribute_resources
+      applies_to: "dedicated and shared exchanges"
+      rule: "Sum directly metered amounts and the service share of each disjoint shared pool. Multiply each pool quantity by the matching service driver fraction of the positive total for that pool. Reconcile assigned amounts plus residual to the pool total. Allocate equivalent capacity-time per site and interval for reserve, rather than applying active workload as its default basis."
+      inputs:
+        - cp_power
+        - cp_hosting
+        - cp_assets
+        - cp_water
+        - cp_fuel
+        - cp_waste
+      output: "attributable amount by exchange and infrastructure layer"
+      source_ids:
+        - itu-l1410-2024
+    - id: normalize_completed_day
+      applies_to: "physical and support exchanges"
+      rule: "Divide each attributable exchange quantity for the matched observation period by its positive count of reconciled days for the same perimeter. Attribute linked work outside clock-day boundaries once. Include related failure and retry effort, reconcile work-in-progress on both period edges, and verify coverage when matching actual service and resources across multiple days. Report an incomplete intensity if attribution, overlap or material evidence remains unresolved."
+      inputs:
+        - cp_cycle
+        - count_complete_days
+        - attribute_resources
+      output: "attributable amount per reference flow"
+      source_ids:
+        - itu-l1410-2024
+        - sec-cns-operation
+  data_quality_requirements:
+    - id: dq_cycle
+      applies_to: "real service and reconciliation"
+      requirement: "Require dated operator evidence available to controlled review, with protected member and security keys, approved submitter, route-specific validation and guarantee, complete member-by-security positions, carried-fail lineage, and delivery and handoff evidence. Preserve auditable subtotal and protected record locators without exposing account or trade records. Public aggregate trade volumes and SEC fail balances are contextual and cannot replace these records."
+      evidence: "cp_intake, cp_positions, cp_cycle and protected matching receipts"
+    - id: dq_layers
+      applies_to: "resource coverage"
+      requirement: "Reconcile dedicated, shared and hosted coverage for active, exceptional and idle capacity. Quantify material omitted layers with atomic rows where applicable, including each supported storage or network asset, network service, refrigerant loss to the correct compartment, elementary emission from fuel, wastewater and identifiable discarded equipment. Verify materiality and use zero only for documented absence. Record site, period, unit, exchange identity, source, collection and attribution for each row."
+      evidence: "meter hierarchy, utilization and reserve logs, supply and asset coverage, utility and service statements, refrigerant/combustion records and waste documentation"
+    - id: dq_period
+      applies_to: "comparability and uncertainty"
+      requirement: "Disclose actual workloads by route, resource geography, measured fraction, coverage of abnormal work and operating periods, unmatched amounts and allocation uncertainty. Assess period representativeness for peak and regular days, reserve tests, pooled calendar intervals and replacements. A published aggregate transaction record or a dated share balance provides no amount or range for the physical inventory."
+      evidence: "same-scope period records and supported uncertainty or allocation sensitivity"
+validation_rules:
+  - rule_id: validate_route
+    applies_to: "applicability"
+    rule: "Check authorized submissions, eligible members and ordinary cash-equity instrument positions, dated CNS acceptance and guarantee or novation evidence, and the documented prior match and NSCC validation. Reject a tranche without complete member and issue netting coverage, uncovered routes, and an attempt to treat the actual depository delivery as an NSCC clearing output."
+    source_ids:
+      - unsd-cpc3-pinned
+      - dtcc-utc
+      - dtcc-cns
+      - dtcc-2025-audit
+  - rule_id: validate_day
+    applies_to: "reference output"
+    rule: "Require one unique qualifying business day per declared perimeter, complete signed positions with closing reconciliation, linkage and dated disposition for all carried and new fails, delivered reports, and actual handoff or authorized no-instruction evidence. Reject irreconcilable positions and incomplete status evidence. Exclude retries and overlapping tranche and whole-perimeter days from additional counts."
+    source_ids:
+      - sec-cns-operation
+      - dtcc-cns
+      - sec-cns-fails
+  - rule_id: validate_resources
+    applies_to: "physical inventory and normalization"
+    rule: "Verify positive count and matching resource scope, direct versus shared and stacked supplier boundaries, actual activity amounts and supported conversion. Require evidence for any material physical or procured service identity and amount. Flag unresolved material data as incomplete. Keep all currency and share-accounting quantities outside physical inventory."
+    source_ids:
+      - itu-l1410-2024
+      - dtcc-2025-audit
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Operator-gate secondary inventory for a study requiring a comparable NSCC CNS daily central clearing service within a declared ordinary cash-equity perimeter"
+  allowed_use: "Like-for-like daily coverage and workload with matching central-counterparty route, instrument type, geography, handoff gate, observation period and supporting infrastructure"
+  excluded_use: "Per-trade or monetary scaling without a new validated workload study, a complete securities transaction journey, custody or actual depository settlement movement, other clearing houses, debt or derivatives, or the whole CPC subclass"
+  required_metadata: "NSCC and applicable rule edition, perimeter and member coverage, report and handoff acceptance, business dates and time zone, fail and correction dispositions, resource sites and supplier coverage, and Section 3 qualifiers"
+  required_quality_disclosure: "Reconciliation support and evidence limits, workload and resource observation periods, meter and workload coverage, uncommon events, exclusions, overlap controls and allocation sensitivity"
+  update_trigger: "Change in CNS eligibility, guarantee or settlement schedule, material netting process or custody interface, workload or resilience arrangements, electricity or hosting geography, or allocation evidence"
+data_sources:
+  - id: "unsd-cpc3-pinned"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 explanatory notes dated 30 June 2025, PDF pp. 389–390, subclasses 71521 and 71523. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=390"
+    used_for: "Official classification and narrower computer-based CNS clearing boundary within securities clearing and settlement."
+  - id: "dtcc-cns"
+    type: "handbook"
+    reference: "DTCC CNS service, The Engine Behind U.S. Securities Settlement, Key Features & Benefits, and Using This Service. https://www.dtcc.com/products-and-services/clearing-settlement-services/equities-clearing/cns"
+    used_for: "Supplier, eligible members, CNS daily netting and fail handling, NSCC instructions and distinct DTC transfer function."
+  - id: "dtcc-utc"
+    type: "handbook"
+    reference: "DTCC Universal Trade Capture, service description and eligibility. https://www.dtcc.com/products-and-services/clearing-settlement-services/equities-clearing/universal-trade-capture"
+    used_for: "Applicable equity trade capture, approved submitters, prior matching and validation before CNS routing."
+  - id: "dtcc-2025-audit"
+    type: "literature"
+    reference: "DTCC 2025 audited Consolidated Financial Statements, note 20 Guarantees, PDF p. 51 (printed p. 49). https://files.dtcc.com/download/assets/DTCC-Annual-Financial-Statement-2025.pdf/c077a934957a11f19784c258faf12821#page=51"
+    used_for: "NSCC central counterparty role, guarantee timing for the covered locked-in route and other submissions at the enterprise level, margin, open positions and daily marking. No case-level resource quantities."
+  - id: "sec-cns-operation"
+    type: "official_guidance"
+    reference: "SEC Release 34-103390 (SR-NSCC-2025-010), part II.A, PDF pp. 2–4, change notice describing CNS operation and citing NSCC Rule 11 and Procedure VII. https://www.sec.gov/files/rules/sro/nscc/2025/34-103390.pdf#page=3"
+    used_for: "Continuous netting by member and issue, prior open positions and DTC accounting boundary. Verify the NSCC rule edition applicable to the studied date."
+  - id: "nscc-apr-2025"
+    type: "literature"
+    reference: "DTCC 23 April 2025 release, NSCC section, 7 and 9 April operating figures. https://www.dtcc.com/press-releases/2025/dtcc-processes-record-volumes-across-services-amid-market-volatility"
+    used_for: "Actual reported NSCC volume and value on two different operating dates. Aggregate operational evidence only."
+  - id: "sec-cns-fails"
+    type: "official_guidance"
+    reference: "SEC Fails-to-Deliver Data description and April 2025 first-half archive, file cnsfails202504a, rows dated 20250407 and 20250409 for CUSIP 037833100. https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data and https://www.sec.gov/files/data/fails-deliver-data/cnsfails202504a.zip"
+    used_for: "Observed CNS outstanding common-share fail balances on the specified settlement dates. Archive SHA-256 cb0542b252fe59187c7d51443d71114416eec48acd89151c69e049025b029958. Member identities, age, current-day origin, clearing closure and resource quantities cannot be determined from these figures."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), §§ 7.1.1, 7.2.3.5, 7.3.3.1 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT inventory, lifecycle stages, service system boundaries and physical-driver allocation using actual study quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0fe5bd7f7d2334c3bb9dda799a01d0aa1e8dfea1f8e30500c1422190b8bc6a9f"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7462"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7462
+          line: 57
+          column: 1
+        end:
+          offset: 11298
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | NSCC receives an authorized post-trade submission already matched by an approved source for eligible clearing members, with opening CNS positions and linked fails brought forward as records |\n| starting_condition_role | Defines the provider gate at entrance to NSCC processing and the prior position state entering the dated clearing cycle |\n| product_classification_scope | The NSCC CNS daily central clearing and instruction preparation portion of CPC 3.0 71523 for ordinary eligible U.S. cash equities |\n| recursive_input_rule | Use trade, contractual, position and outside settlement-status records as reconciliation evidence. Include actual purchased support and their upstream physical inventories once. Do not recurse into preceding trade execution, investment holdings or previous-cycle clearing inventories. |\n| upstream_dataset_requirement | Match actual electricity supply, site and voltage, purchased computing configuration and region, the covered asset lifetime and stages, and actual emission and waste identities or receiving routes |\n| disclosure | Declare observed protocol and provider coverage, included cycle and perimeter, report and instruction evidence, treatment of prior positions, material gaps, allocation, and infrastructure and service exclusions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_trade_gate` | intake and clearing guarantee | Include NSCC acceptance and validation of locked-in submissions from an approved exchange or authorized broker-dealer, and checks of route, member and instrument eligibility. Verify that the trade was matched before submission and that NSCC validated the trade. Trace the applicable guarantee and novation under the dated rules for that route. Exclude bilateral comparison services, separately supplied order routing, matching of orders to execute trades, broker execution and price formation (including CPC 71521, where applicable). | `unsd-cpc3-pinned`; `dtcc-utc`; `dtcc-cns`; `dtcc-2025-audit` |\n| `boundary_positions` | CNS netting and handoff | Include novation, netting, mark-to-market and other positions adjustments when applicable, member reporting, required settlement-instruction handoff, and the records needed to reconcile dispositions and carry-forward. Include only NSCC-side work to reconcile downstream statuses. Exclude DTC's depository book-entry security movements, actual settlement-bank or payment-system funds movements, safekeeping and custody. Exclude separate portfolio management, non-CNS clearing, and uncovered securities and trade types. | `unsd-cpc3-pinned`; `dtcc-cns`; `sec-cns-operation`; `dtcc-2025-audit` |\n| `boundary_resources` | attributable infrastructure and service support | Include direct and shared production services, attributable duplicate processing, checks, retries, exceptional processing, replicated storage, backup and recovery, reserved failover equipment and facility overhead. Include material network, asset manufacture and end of life, cooling, operator support and attributable software operation or maintenance, whether operator- or provider-supplied. Include only service-attributable communications; a wider study can add member-side operations without overlap. | `itu-l1410-2024`; `dtcc-cns` |\n| `boundary_financial` | financial records | Retain holdings, notionals, fees, collateral, guarantee exposure, margin and accounting entries only as financial context and reconciliation evidence. Include actual resource use of the associated in-scope operational controls. Netting's reduction in the number of downstream deliveries does not by itself establish electricity savings or a credit. | `dtcc-2025-audit`; `sec-cns-operation`; `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 251
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 58
+          text: "# Central clearing of U.S. cash equities through NSCC CNS"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7462
+              line: 57
+              column: 1
+            end:
+              offset: 7483
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21240"
+      family: "allocation"
+      span:
+        start:
+          offset: 21240
+          line: 278
+          column: 1
+        end:
+          offset: 22963
+          line: 286
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_first` | shared and dedicated resources | Subdivide or meter direct service loads first. For nonoverlapping shared pools, attribute active compute by measured energy or calibrated utilization by hardware class, storage by evidenced capacity-time and attributable reads/writes where material, and network by matched traffic volume or access use. Use compatible facility measurements for cooling and overhead. Assign standby and redundant capacity with its evidenced time and reserved service share. Include attributed attempts and retries in driver measurements. | `itu-l1410-2024` |\n| `allocate_workload_verify` | remaining shared resource pools | Use homogeneous weighted job or transaction counts only when tested against measured resource use for the facility, interval and workload, including unusual processing such as fails and replays. Reconcile normalized shares against the whole measured pool and retain unresolved residuals and sensitivity. Never use trade value, margin, shares, claimed cost savings or market share as an inventory driver. | `itu-l1410-2024`; `dtcc-2025-audit` |\n| `allocate_single_service` | clearing output and overlaps | Participant reports, instructions, adjustments and balance messages are functions of the clearing output, with no separate credited co-product. Reconcile shared compute, positions and risk controls across routes and prevent overlapping day and tranche counts. Separate provider layers and nested meters to avoid duplication of electricity, cooling, assets and end-of-life treatment. | `dtcc-cns`; `sec-cns-operation`; `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 251
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 58
+          text: "# Central clearing of U.S. cash equities through NSCC CNS"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21240
+              line: 278
+              column: 1
+            end:
+              offset: 21280
+              line: 278
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34877"
+      family: "validation"
+      span:
+        start:
+          offset: 34877
+          line: 319
+          column: 1
+        end:
+          offset: 36419
+          line: 327
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | applicability | Check authorized submissions, eligible members and ordinary cash-equity instrument positions, dated CNS acceptance and guarantee or novation evidence, and the documented prior match and NSCC validation. Reject a tranche without complete member and issue netting coverage, uncovered routes, and an attempt to treat the actual depository delivery as an NSCC clearing output. | `unsd-cpc3-pinned`; `dtcc-utc`; `dtcc-cns`; `dtcc-2025-audit` |\n| `validate_day` | reference output | Require one unique qualifying business day per declared perimeter, complete signed positions with closing reconciliation, linkage and dated disposition for all carried and new fails, delivered reports, and actual handoff or authorized no-instruction evidence. Reject irreconcilable positions and incomplete status evidence. Exclude retries and overlapping tranche and whole-perimeter days from additional counts. | `sec-cns-operation`; `dtcc-cns`; `sec-cns-fails` |\n| `validate_resources` | physical inventory and normalization | Verify positive count and matching resource scope, direct versus shared and stacked supplier boundaries, actual activity amounts and supported conversion. Require evidence for any material physical or procured service identity and amount. Flag unresolved material data as incomplete. Keep all currency and share-accounting quantities outside physical inventory. | `itu-l1410-2024`; `dtcc-2025-audit` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 251
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 58
+          text: "# Central clearing of U.S. cash equities through NSCC CNS"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34877
+              line: 319
+              column: 1
+            end:
+              offset: 34899
+              line: 319
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_trade_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7462"
+      source_span:
+        start:
+          offset: 8926
+          line: 72
+          column: 1
+        end:
+          offset: 9583
+          line: 72
+          column: 658
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_positions"
+      identity_kind: "explicit"
+      unit_id: "normative_7462"
+      source_span:
+        start:
+          offset: 9584
+          line: 73
+          column: 1
+        end:
+          offset: 10227
+          line: 73
+          column: 644
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7462"
+      source_span:
+        start:
+          offset: 10228
+          line: 74
+          column: 1
+        end:
+          offset: 10841
+          line: 74
+          column: 614
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_financial"
+      identity_kind: "explicit"
+      unit_id: "normative_7462"
+      source_span:
+        start:
+          offset: 10842
+          line: 75
+          column: 1
+        end:
+          offset: 11296
+          line: 75
+          column: 455
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_21240"
+      source_span:
+        start:
+          offset: 21353
+          line: 282
+          column: 1
+        end:
+          offset: 21954
+          line: 282
+          column: 602
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_workload_verify"
+      identity_kind: "explicit"
+      unit_id: "normative_21240"
+      source_span:
+        start:
+          offset: 21955
+          line: 283
+          column: 1
+        end:
+          offset: 22463
+          line: 283
+          column: 509
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_single_service"
+      identity_kind: "explicit"
+      unit_id: "normative_21240"
+      source_span:
+        start:
+          offset: 22464
+          line: 284
+          column: 1
+        end:
+          offset: 22961
+          line: 284
+          column: 498
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route"
+      identity_kind: "explicit"
+      unit_id: "normative_34877"
+      source_span:
+        start:
+          offset: 34972
+          line: 323
+          column: 1
+        end:
+          offset: 35447
+          line: 323
+          column: 476
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_day"
+      identity_kind: "explicit"
+      unit_id: "normative_34877"
+      source_span:
+        start:
+          offset: 35448
+          line: 324
+          column: 1
+        end:
+          offset: 35951
+          line: 324
+          column: 504
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_34877"
+      source_span:
+        start:
+          offset: 35952
+          line: 325
+          column: 1
+        end:
+          offset: 36417
+          line: 325
+          column: 466
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7462"
+      source_span:
+        start:
+          offset: 7462
+          line: 57
+          column: 1
+        end:
+          offset: 7483
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7462"
+      source_span:
+        start:
+          offset: 7511
+          line: 61
+          column: 1
+        end:
+          offset: 8853
+          line: 68
+          column: 228
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21240"
+      source_span:
+        start:
+          offset: 21240
+          line: 278
+          column: 1
+        end:
+          offset: 21280
+          line: 278
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34877"
+      source_span:
+        start:
+          offset: 34877
+          line: 319
+          column: 1
+        end:
+          offset: 34899
+          line: 319
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0fe5bd7f7d2334c3bb9dda799a01d0aa1e8dfea1f8e30500c1422190b8bc6a9f"
+  generated_content_sha256: "sha256:6c7ace919077fed89bd93e27ccab5606dfc72a1053bb199f098c5e98a5e96695"

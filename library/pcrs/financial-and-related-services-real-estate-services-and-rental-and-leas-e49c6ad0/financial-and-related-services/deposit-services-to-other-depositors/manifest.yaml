@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.deposit-services-to-other-depositors
 title:
-  en-US: "Deposit services to other depositors"
-  zh-CN: null
-status: scaffold
+  en-US: Digital easy-access deposit account service for individual depositors
+  zh-CN: 面向个人存款人的数字随取储蓄存款账户服务
+status: candidate
+version: 0.1.0
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,48 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71122"
-    title: "Deposit services to other depositors"
-    mapping_type: exact
+    title: Deposit services to other depositors
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T11:46:37Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-004.md#cpc-71122
+    code: "71122"
+    mapping_type: narrower
+    scope: 实际吸收存款的银行为单一自然人提供已存在、非商业用途的数字易存取储蓄账户完整月。按当月交易路径、账户状态及约定访问和记录证据验收。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-004.json
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: platform_electricity
+      reason: Confirm actual supply geography, voltage, electricity product, flow property and unit group before UUID selection.
+    - row_id: hosted_compute
+      reason: Confirm contracted virtual CPU configuration, time basis and applicable inventory identity.
+    - row_id: retired_server
+      reason: Confirm the actual server waste stream, treatment scope, flow property and unit group.
+    - row_id: transfer_clearing
+      reason: Confirm actual provider interface, procured clearing output, measured item and applicable inventory identity.
+    - row_id: delivery_electricity
+      reason: Confirm actual supply geography, voltage, electricity product, flow property and unit group for the serving workplace.
+    - row_id: accepted_account_month
+      reason: Confirm a service flow where one item represents one qualifying full account month. The standard ILCD count property and unit group are independently verifiable.
+  evidence_limitations:
+    - Bank terms and regulator materials establish the product, the service interface and the classification boundary. No operator or supplier resource and availability data were available.
+    - Conditional exchange applicability, geographic links, supplier inventory coverage and shared pool drivers require actual data. The public sources supply no activity coefficients, footprint ranges or asset lifetimes.
+    - Tiangong identity search required OAuth and yielded no verified row. The semantic names are candidate identities and carry no selected UUIDs.

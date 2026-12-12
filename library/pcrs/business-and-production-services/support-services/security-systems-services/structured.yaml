@@ -1,10 +1,777 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85230"
-  title: "Security systems services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.security-systems-services"
+  classification_refs: "CPC 3.0 85230 Security systems services, narrower scope"
+  covered_products: "One accepted recurring period of delivered contracted remote fire-alarm monitoring for one already equipped nonresidential building"
+  excluded_products: "Equipment sales and installation, independent maintenance, other monitoring, guarding, advice and actual emergency response"
+  representative_product: "Reconciled period of ordinary remote fire-alarm monitoring for one nonresidential building"
+  production_route: "Document contract scope and provider boundaries, supply recurring coverage, reconcile aggregate eligible delivery and record acceptance"
+  market_state: "Actually supplied period with documented recipient acceptance and coverage reconciliation"
+functional_unit:
+  what: "Delivered and accepted ordinary remote fire-alarm monitoring for one already equipped nonresidential building"
+  how_much: "One distinct recipient-accepted period with a declared positive aggregate duration"
+  how_well: "A contract scope and period record identify a single eligible building and cover the designated recipient's reconciliation of accepted aggregate coverage"
+  how_long_or_cycle: "The declared and reconciled contract reporting period. Quantify and report attributable closeout work even if recorded after the reporting period."
+  reference_flow_link: "accepted_monitoring_period"
+system_boundary:
+  rules:
+    - rule_id: boundary_roles
+      applies_to: "provide_coverage"
+      rule: "Include ongoing contracted coverage and the provider work attributable to that supply. Where a second provider supplies part of the service, verify its scope and distinguish its inventory from direct resources. Separate operations of the covered building and independently supplied equipment, maintenance or other services."
+      source_ids:
+        - unsd-cpc3-85230
+        - bloomington-ap-2020
+        - adt-10k-2018
+        - iasg-10k-2004
+    - rule_id: boundary_capacity
+      applies_to: "provide_coverage"
+      rule: "Include resources demonstrably used or reserved to provide eligible coverage, including any integral attributable equipment or maintenance. Include resources actually used or reserved for the case when the recipient reconciles a reduced period. Separate resources belonging to other activities."
+      source_ids:
+        - ghgp-product-standard
+    - rule_id: boundary_closeout
+      applies_to: "reconcile_period"
+      rule: "Include attributable period reconciliation, acceptance record preparation and closeout. Keep physical response to incidents and any subsequent separately supplied activity outside this boundary."
+      source_ids:
+        - bloomington-ap-2020
+        - ghgp-product-standard
+    - rule_id: boundary_disclosure
+      applies_to: "all stages"
+      rule: "Publish environmental activity data and coverage only as non-identifying aggregates. Include only the resource categories, aggregate evidence of service delivery and contextual qualifiers needed to reproduce the environmental calculation."
+      source_ids:
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Existing equipped nonresidential building with an effective ordinary remote fire-alarm monitoring contract for a defined reporting period"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Attributable ongoing service provision and period reconciliation through evidenced acceptance"
+  recursive_input_rule: "Link each separately furnished and bounded supplier service once. Subdivide supplier and prime provider scope before linking a dataset so the same accepted period and resource are each represented once."
+  upstream_dataset_requirement: "Use compatible time, supply region, scope and unit for actual purchased capacity, electricity and material assets. Check which supplier loads are embedded in each linked dataset."
+  disclosure: "Report aggregate durations for contracted, delivered and accepted coverage, acceptance basis, attributable provider and supplier boundaries, allocation drivers, resource uncertainty and material gaps without operational or identifying data."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted nonresidential fire-alarm monitoring service period"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Contract and period record references held under authorized access"
+    - "general class of the single covered building"
+    - "provider and designated recipient roles"
+    - "ordinary remote fire-alarm monitoring scope"
+    - "aggregate coverage durations from contract through delivery and acceptance and the coverage ratio"
+    - "acceptance and reconciliation evidence"
+    - "provider and purchased coverage boundaries"
+    - "material inventory gaps and allocation basis"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_period
+    applies_to: "accepted_monitoring_period"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one distinct documented recipient-accepted period for a single building. Use the contract scope and aggregate accepted duration, deduplicating invoices and credit entries and reconciling overlapping coverage."
+  - id: measure_coverage
+    applies_to: "accepted_monitoring_period, purchased_monitoring"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Record contracted hours C, evidenced eligible delivered hours D and recipient-accepted hours A for the same period and scope. A counted period requires 0 < A ≤ D ≤ C. Report A divided by C. Record purchased service hours separately on a compatible supplier basis."
+  - id: measure_power
+    applies_to: "monitoring_electricity, reconciliation_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered electricity or measured load with matching aggregate usage duration. Match the resource window and covered use, with no duplicate supplier or meter coverage."
+  - id: measure_asset_share
+    applies_to: "provider_computer_share"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Calculate the manufacture-equivalent fraction from observed attributable and evidenced positive lifetime use on the same physical basis. Keep asset quantities separate from accepted service-period quantities."
+process_map:
+  - id: provide_coverage
+    name: "Provide ordinary contracted monitoring coverage"
+    inclusion: "required"
+    inclusion_condition: "During the contracted period for the eligible building, with attributable direct and purchased coverage"
+    role: "Supply recurring monitoring covered by the ordinary contract"
+    quantitative_reference: "Per accepted_monitoring_period"
+  - id: reconcile_period
+    name: "Reconcile and close the service period"
+    inclusion: "required"
+    inclusion_condition: "Through evidence reconciliation and recipient acceptance for the eligible period"
+    role: "Establish the accepted scope and duration, including any aggregate adjustment"
+    quantitative_reference: "accepted_monitoring_period"
+process_inventory:
+  - id: provide_coverage
+    label: "Provide ordinary contracted monitoring coverage"
+    inputs:
+      product:
+        - row_id: monitoring_electricity
+          role: "Provider electricity for ordinary coverage"
+          name: "Grid electricity delivered to the provider's premises"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributed aggregate electricity for directly provided coverage and dedicated reserved resource use. Reconcile premises and equipment meter boundaries and omit electrical load already covered by a supplier inventory."
+          amount:
+            expression: "Use attributable metered kWh or measured load multiplied by matching aggregate hours from cp_monitoring_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_monitoring_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: purchased_monitoring
+          role: "Separately purchased monitoring coverage"
+          name: "Purchased remote fire-alarm monitoring for the covered building"
+          flow_type: "product"
+          property_unit: "Service time / h"
+          description: "Include a separately contracted upstream portion of ordinary remote fire-alarm monitoring when provider records substantiate its scope and a linked inventory uses the same service-hour basis. Reconcile embedded loads and the final accepted output."
+          amount:
+            expression: "Use independently documented attributable supplier service hours from cp_purchased_coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_purchased_coverage
+              source_ids:
+                - iasg-10k-2004
+                - ghgp-product-standard
+            ranges: []
+        - row_id: provider_computer_share
+          role: "Provider computer manufacturing share"
+          name: "General-purpose provider computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Where material and evidenced, include the manufacturing share of a general-purpose provider computer used for the service. Use verified aggregate use records and a compatible manufacturing inventory. Subdivide overlapping assets in an upstream service inventory."
+          amount:
+            expression: "Divide attributable actual use by evidenced lifetime use on the same physical basis per cp_computer_share."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_computer_share
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_period
+    label: "Reconcile and close the service period"
+    inputs:
+      product:
+        - row_id: reconciliation_electricity
+          role: "Reconciliation electricity"
+          name: "Grid electricity delivered to the provider's reconciliation premises"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record attributable electricity for period reconciliation and acceptance documentation when separately covered by measurements or an evidenced allocation. Separate electricity already attributed to provision of coverage."
+          amount:
+            expression: "Use attributable metered kWh or measured load multiplied by matching aggregate hours from cp_closeout_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closeout_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_monitoring_period
+          role: "Accepted ordinary monitoring period"
+          name: "Accepted nonresidential fire-alarm monitoring service period"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one distinct case only after the recipient has accepted the eligible duration for the defined building and period. A reduced duration may qualify as its own declared period when the recipient accepts the adjustment. Keep its accepted aggregate duration explicit."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accepted_period
+              source_ids:
+                - unsd-cpc3-85230
+                - bloomington-ap-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_subdivide
+    applies_to: "direct and purchased activities"
+    rule: "Subdivide by actual provider, scope and resource. Directly assign dedicated flows, then reconcile direct and purchased resources. One actual purchased component is linked once even when both parties record its delivery."
+    source_ids:
+      - adt-10k-2018
+      - iasg-10k-2004
+      - ghgp-product-standard
+  - rule_id: allocate_shared
+    applies_to: "shared resources"
+    rule: "Allocate a measured shared resource using a documented causal physical driver such as aggregate attributable resource-hours divided by the total evidenced driver across all covered uses. Aggregate comparable coverage-hours are acceptable only if evidence shows that comparable coverage commits comparable resources. Account separately for materially different resource requirements."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_adjustment
+    applies_to: "changed acceptance and attributable reservation"
+    rule: "Keep dedicated and proportionate common consumption actually used or reserved for the case even if accepted duration is reduced. Derive any distribution over accepted and other uses from actual resource evidence. The accepted-to-contracted coverage ratio, fees and amounts credited do not supply an inventory allocation driver."
+    source_ids:
+      - bloomington-ap-2020
+      - adt-10k-2018
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_monitoring_power
+      process_id: "provide_coverage"
+      flow_role: "monitoring_electricity"
+      record_type: "Aggregate meter and asset use totals"
+      raw_fields: "Meter record reference, aggregate electricity or measured load and duration, direct and common scopes, supplier overlap"
+      collection_method: "Match the measured resource boundary to actual provision and apply an evidenced share of common use"
+      unit: "kWh"
+      frequency: "Per resource reporting period"
+      temporal_coverage: "Contracted case resource period"
+      site_scope: "Provider electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load records with compatible duration and documented shared-use denominator"
+    - protocol_id: cp_purchased_coverage
+      process_id: "provide_coverage"
+      flow_role: "purchased_monitoring"
+      record_type: "Supplier coverage reconciliation and inventory boundary"
+      raw_fields: "Bounded supplier coverage record, aggregate service hours and inventory coverage, separately included resources"
+      collection_method: "Verify actually supplied hours, match the same physical scope and reconcile overlapping input coverage"
+      unit: "h"
+      frequency: "Per supplier reconciliation"
+      temporal_coverage: "Actual attributable supplier service period"
+      site_scope: "Supplier region and resource boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier performance record and compatible upstream inventory"
+    - protocol_id: cp_computer_share
+      process_id: "provide_coverage"
+      flow_role: "provider_computer_share"
+      record_type: "Aggregate asset use and lifetime record"
+      raw_fields: "Aggregated attributable use, evidenced lifetime use on same physical basis, asset supply and overlap"
+      collection_method: "Match eligible use to documented lifetime and linked manufacturing inventory, omitting duplicate assets"
+      unit: "Item(s)"
+      frequency: "Per resource reconciliation"
+      temporal_coverage: "Actual use in case and supported lifetime use"
+      site_scope: "Provider asset boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Attributable and lifetime use records and compatible manufacturing inventory"
+    - protocol_id: cp_closeout_power
+      process_id: "reconcile_period"
+      flow_role: "reconciliation_electricity"
+      record_type: "Aggregate meter and use totals"
+      raw_fields: "Aggregate electricity or measured load and duration, attributable closeout scope, common use and overlap"
+      collection_method: "Reconcile closeout energy against coverage electricity, separately attributing only supported loads"
+      unit: "kWh"
+      frequency: "Per closeout reporting period"
+      temporal_coverage: "Actual attributable closeout period"
+      site_scope: "Provider electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Physical resource record and scope reconciliation"
+    - protocol_id: cp_accepted_period
+      process_id: "reconcile_period"
+      flow_role: "accepted_monitoring_period"
+      record_type: "Contract evidence and recipient reconciliation"
+      raw_fields: "Opaque case key, single eligible building class, aggregate hours for contracted, eligible delivered and accepted coverage, provider and recipient roles, adjustment and acceptance evidence"
+      collection_method: "Verify that the recipient accepted the delivered scope and positive aggregate duration. Count the eligible period once and reconcile duplicate or related financial entries."
+      unit: "Item(s)"
+      frequency: "Per service period closeout"
+      temporal_coverage: "Contracted reporting period and attributable acceptance work"
+      site_scope: "Non-identifying facility class and provider boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched agreement, provider record and recipient acceptance supporting aggregate scope and duration"
+  calculation_rules:
+    - id: calculate_accepted_period
+      applies_to: "accepted_monitoring_period"
+      rule: "Determine C, D and A in hours from the same period and scope in cp_accepted_period. Require C > 0 and 0 < A ≤ D ≤ C for an eligible output. Report F = A / C, then count 1 Item(s) for a distinct accepted period with declared duration A. Zero accepted hours give zero outputs. Separate unknown acceptance from confirmed absence."
+      inputs:
+        - "Contract scope"
+        - "delivered and accepted aggregate duration"
+        - "reconciliation evidence"
+      output: "Aggregate duration A, coverage ratio F and eligible period count"
+      source_ids:
+        - bloomington-ap-2020
+        - adt-10k-2018
+    - id: calculate_electricity
+      applies_to: "monitoring_electricity, reconciliation_electricity"
+      rule: "Sum exclusive attributable meter quantities. If using measured power, multiply measured kW by its matched aggregate hours. For shared power apply the supported physical allocation share to the nonduplicated common kWh."
+      inputs:
+        - cp_monitoring_power
+        - "cp_closeout_power and physical allocation evidence"
+      output: "Attributable kWh by provider and supply"
+      source_ids:
+        - ghgp-product-standard
+    - id: calculate_asset_share
+      applies_to: "provider_computer_share"
+      rule: "Divide each included asset's attributable use by its verified positive lifetime use on the same basis and sum compatible manufacture-equivalent fractions."
+      inputs:
+        - "cp_computer_share and linked manufacturing inventory"
+      output: "Attributable equivalent Item(s) of provider computers"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Divide each separately reconciled exchange total by the matching positive count of distinct eligible accepted periods. Use one for a single accepted case and combine only comparable periods in a closed cohort."
+      inputs:
+        - "Verified inventory totals and eligible count from cp_accepted_period"
+      output: "Attributable quantity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_delivery
+      applies_to: "accepted_monitoring_period"
+      requirement: "Distinguish contracted, delivered and recipient-accepted coverage. Reconcile the service period, adjustment, client and provider scope against records. Payment, contract renewal and advance invoicing cannot by themselves establish accepted hours."
+      evidence: "cp_accepted_period and independently matched evidence of supplied and accepted coverage"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Trace material direct and purchased resources, separate actual absence from unknown quantities, and retain compatible allocated totals, units and supply-region evidence."
+      evidence: "Physical measurement, supplier records and reconciled sharing drivers"
+    - id: quality_aggregation
+      applies_to: "published inventory"
+      requirement: "Release only non-identifying aggregate coverage and environmental activity data. Generalize geography to what the inventory requires and report limitations on comparison."
+      evidence: "Reviewed disclosure scope and aggregate quality record"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "provide_coverage"
+    rule: "Verify the ordinary remote fire-alarm monitoring contract for one already equipped nonresidential building. Separate equipment installation, independent maintenance, other services and actual emergency response, and verify any material integral resource within the recorded boundary."
+    source_ids:
+      - unsd-cpc3-85230
+      - bloomington-ap-2020
+      - adt-10k-2018
+  - rule_id: validate_acceptance
+    applies_to: "accepted_monitoring_period"
+    rule: "Require the reference amount 1 Item(s), an independently supported positive accepted duration and contract-reconciled coverage ratio. Reject duplicate entries and a declared output inferred solely from payment. A reduced accepted period must use its own stated duration."
+    source_ids:
+      - bloomington-ap-2020
+      - adt-10k-2018
+      - iasg-10k-2004
+  - rule_id: validate_resources
+    applies_to: "all inventory rows"
+    rule: "Check compatible physical units and link each actual supplier and exchange only once. Require documented drivers and a positive denominator for shared resources. Treat material unresolved flows and quantities as incomplete inventory."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: validate_disclosure
+    applies_to: "published inventory"
+    rule: "Check that disclosed data are non-identifying coverage and resource aggregates. Restrict the dataset to the environmental accounting purpose and confirm aggregate-only scope before comparative use."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Environmental inventory for one accepted ordinary remote monitoring period of the declared duration"
+  downstream_use: "background_dataset"
+  allowed_use: "Environmental accounting of comparable contracted ordinary remote fire-alarm monitoring scope, duration, provider boundaries and supply conditions"
+  excluded_use: "Other alarm monitoring services, installation, building operations, actual emergency response, safety performance claims and evaluation of operational design"
+  required_metadata: "Non-identifying aggregate reference qualifiers, covered duration and ratio, supply region, direct and purchased resource coverage, and acceptance evidence basis"
+  required_quality_disclosure: "Unresolved identities or quantities, physical allocation and supply coverage, data quality and representativeness of duration and supply scope"
+  update_trigger: "Change in eligible scope, accepted duration, evidence requirements, provider boundary, physical resource supply or allocation"
+data_sources:
+  - id: "unsd-cpc3-85230"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, printed and PDF p. 447, subclass 85230. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=447"
+    used_for: "Scope of security systems services and installed fire-alarm monitoring"
+  - id: "bloomington-ap-2020"
+    type: "literature"
+    reference: "City of Bloomington Utilities, Accounts Payable by G/L Distribution Report, 24 July 2020 pay date, ledger p. 4 of 7, meeting packet PDF p. 12, fire-alarm monitoring line. https://bloomington.in.gov/onboard/meetingFiles/7361/download#page=12"
+    used_for: "Historical paid distinct coverage interval and purchaser-provider relationship"
+  - id: "adt-10k-2018"
+    type: "literature"
+    reference: "ADT Inc., 2018 Form 10-K, Part I Item 1 and consolidated financial statements note on revenue recognition, Monitoring and Related Services. https://www.sec.gov/Archives/edgar/data/1703056/000170305619000042/adtinc10-k12x31x2018.htm"
+    used_for: "Separate monitoring supply, installation and future billings in a different historical provider"
+  - id: "iasg-10k-2004"
+    type: "literature"
+    reference: "Integrated Alarm Services Group Inc., 2004 Form 10-K, Part I Item 1 Our Services and Notes to Consolidated Financial Statements, Revenue Recognition. https://www.sec.gov/Archives/edgar/data/1200022/000120002205000042/iasg2004form10k.htm"
+    used_for: "Separate recurring and wholesale provision and recognition when the service was supplied"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Physical attribution, supply boundaries, inventory data collection and disclosure"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2a69b666108d8b9a11c15d53fedc80c4543475f6ec174fbcc933b03a6361defe"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6111"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6111
+          line: 59
+          column: 1
+        end:
+          offset: 8714
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing equipped nonresidential building with an effective ordinary remote fire-alarm monitoring contract for a defined reporting period |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Attributable ongoing service provision and period reconciliation through evidenced acceptance |\n| recursive_input_rule | Link each separately furnished and bounded supplier service once. Subdivide supplier and prime provider scope before linking a dataset so the same accepted period and resource are each represented once. |\n| upstream_dataset_requirement | Use compatible time, supply region, scope and unit for actual purchased capacity, electricity and material assets. Check which supplier loads are embedded in each linked dataset. |\n| disclosure | Report aggregate durations for contracted, delivered and accepted coverage, acceptance basis, attributable provider and supplier boundaries, allocation drivers, resource uncertainty and material gaps without operational or identifying data. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_roles` | provide_coverage | Include ongoing contracted coverage and the provider work attributable to that supply. Where a second provider supplies part of the service, verify its scope and distinguish its inventory from direct resources. Separate operations of the covered building and independently supplied equipment, maintenance or other services. | `unsd-cpc3-85230` `bloomington-ap-2020` `adt-10k-2018` `iasg-10k-2004` |\n| `boundary_capacity` | provide_coverage | Include resources demonstrably used or reserved to provide eligible coverage, including any integral attributable equipment or maintenance. Include resources actually used or reserved for the case when the recipient reconciles a reduced period. Separate resources belonging to other activities. | `ghgp-product-standard` |\n| `boundary_closeout` | reconcile_period | Include attributable period reconciliation, acceptance record preparation and closeout. Keep physical response to incidents and any subsequent separately supplied activity outside this boundary. | `bloomington-ap-2020` `ghgp-product-standard` |\n| `boundary_disclosure` | all stages | Publish environmental activity data and coverage only as non-identifying aggregates. Include only the resource categories, aggregate evidence of service delivery and contextual qualifiers needed to reproduce the environmental calculation. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 194
+              line: 9
+              column: 1
+            end:
+              offset: 275
+              line: 9
+              column: 82
+          text: "# Contracted remote fire-alarm monitoring for an existing nonresidential building"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6111
+              line: 59
+              column: 1
+            end:
+              offset: 6132
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14282"
+      family: "allocation"
+      span:
+        start:
+          offset: 14282
+          line: 181
+          column: 1
+        end:
+          offset: 15655
+          line: 189
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_subdivide` | direct and purchased activities | Subdivide by actual provider, scope and resource. Directly assign dedicated flows, then reconcile direct and purchased resources. One actual purchased component is linked once even when both parties record its delivery. | `adt-10k-2018` `iasg-10k-2004` `ghgp-product-standard` |\n| `allocate_shared` | shared resources | Allocate a measured shared resource using a documented causal physical driver such as aggregate attributable resource-hours divided by the total evidenced driver across all covered uses. Aggregate comparable coverage-hours are acceptable only if evidence shows that comparable coverage commits comparable resources. Account separately for materially different resource requirements. | `ghgp-product-standard` |\n| `allocate_adjustment` | changed acceptance and attributable reservation | Keep dedicated and proportionate common consumption actually used or reserved for the case even if accepted duration is reduced. Derive any distribution over accepted and other uses from actual resource evidence. The accepted-to-contracted coverage ratio, fees and amounts credited do not supply an inventory allocation driver. | `bloomington-ap-2020` `adt-10k-2018` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 194
+              line: 9
+              column: 1
+            end:
+              offset: 275
+              line: 9
+              column: 82
+          text: "# Contracted remote fire-alarm monitoring for an existing nonresidential building"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14282
+              line: 181
+              column: 1
+            end:
+              offset: 14322
+              line: 181
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22605"
+      family: "validation"
+      span:
+        start:
+          offset: 22605
+          line: 220
+          column: 1
+        end:
+          offset: 24049
+          line: 229
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | provide_coverage | Verify the ordinary remote fire-alarm monitoring contract for one already equipped nonresidential building. Separate equipment installation, independent maintenance, other services and actual emergency response, and verify any material integral resource within the recorded boundary. | `unsd-cpc3-85230` `bloomington-ap-2020` `adt-10k-2018` |\n| `validate_acceptance` | accepted_monitoring_period | Require the reference amount 1 Item(s), an independently supported positive accepted duration and contract-reconciled coverage ratio. Reject duplicate entries and a declared output inferred solely from payment. A reduced accepted period must use its own stated duration. | `bloomington-ap-2020` `adt-10k-2018` `iasg-10k-2004` |\n| `validate_resources` | all inventory rows | Check compatible physical units and link each actual supplier and exchange only once. Require documented drivers and a positive denominator for shared resources. Treat material unresolved flows and quantities as incomplete inventory. | `ghgp-product-standard` |\n| `validate_disclosure` | published inventory | Check that disclosed data are non-identifying coverage and resource aggregates. Restrict the dataset to the environmental accounting purpose and confirm aggregate-only scope before comparative use. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 194
+              line: 9
+              column: 1
+            end:
+              offset: 275
+              line: 9
+              column: 82
+          text: "# Contracted remote fire-alarm monitoring for an existing nonresidential building"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22605
+              line: 220
+              column: 1
+            end:
+              offset: 22627
+              line: 220
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_6111"
+      source_span:
+        start:
+          offset: 7314
+          line: 74
+          column: 1
+        end:
+          offset: 7752
+          line: 74
+          column: 439
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_capacity"
+      identity_kind: "explicit"
+      unit_id: "normative_6111"
+      source_span:
+        start:
+          offset: 7753
+          line: 75
+          column: 1
+        end:
+          offset: 8118
+          line: 75
+          column: 366
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_6111"
+      source_span:
+        start:
+          offset: 8119
+          line: 76
+          column: 1
+        end:
+          offset: 8406
+          line: 76
+          column: 288
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_6111"
+      source_span:
+        start:
+          offset: 8407
+          line: 77
+          column: 1
+        end:
+          offset: 8712
+          line: 77
+          column: 306
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_14282"
+      source_span:
+        start:
+          offset: 14395
+          line: 185
+          column: 1
+        end:
+          offset: 14732
+          line: 185
+          column: 338
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_14282"
+      source_span:
+        start:
+          offset: 14733
+          line: 186
+          column: 1
+        end:
+          offset: 15184
+          line: 186
+          column: 452
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_adjustment"
+      identity_kind: "explicit"
+      unit_id: "normative_14282"
+      source_span:
+        start:
+          offset: 15185
+          line: 187
+          column: 1
+        end:
+          offset: 15653
+          line: 187
+          column: 469
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_22605"
+      source_span:
+        start:
+          offset: 22700
+          line: 224
+          column: 1
+        end:
+          offset: 23082
+          line: 224
+          column: 383
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_22605"
+      source_span:
+        start:
+          offset: 23083
+          line: 225
+          column: 1
+        end:
+          offset: 23465
+          line: 225
+          column: 383
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_22605"
+      source_span:
+        start:
+          offset: 23466
+          line: 226
+          column: 1
+        end:
+          offset: 23773
+          line: 226
+          column: 308
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_22605"
+      source_span:
+        start:
+          offset: 23774
+          line: 227
+          column: 1
+        end:
+          offset: 24047
+          line: 227
+          column: 274
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6111"
+      source_span:
+        start:
+          offset: 6111
+          line: 59
+          column: 1
+        end:
+          offset: 6132
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6111"
+      source_span:
+        start:
+          offset: 6160
+          line: 63
+          column: 1
+        end:
+          offset: 7241
+          line: 70
+          column: 258
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14282"
+      source_span:
+        start:
+          offset: 14282
+          line: 181
+          column: 1
+        end:
+          offset: 14322
+          line: 181
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22605"
+      source_span:
+        start:
+          offset: 22605
+          line: 220
+          column: 1
+        end:
+          offset: 22627
+          line: 220
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2a69b666108d8b9a11c15d53fedc80c4543475f6ec174fbcc933b03a6361defe"
+  generated_content_sha256: "sha256:ca28f78165512d242064bd97935b4d813bac1e4b06e4936831636c08dfe4205d"

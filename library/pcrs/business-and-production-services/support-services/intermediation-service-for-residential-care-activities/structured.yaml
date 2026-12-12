@@ -1,10 +1,733 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85730"
-  title: "Intermediation service for residential care activities"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-service-for-residential-care-activities"
+  classification_refs: "CPC 3.0 85730 Intermediation service for residential care activities, narrower scope"
+  covered_products: "One independently supplied and facility-paid referral supporting accepted admission and actual move-in to an independent assisted living residence"
+  excluded_products: "Accommodation and residential care provision, ordinary housing brokerage, medical appointment intermediation, home care, standalone lead sales, advertising, unpaid referral and intermediate milestones without completed admission"
+  representative_product: "One distinct qualifying admission referral with matched family engagement, introduction, independently evidenced move-in and reconciled facility payment"
+  production_route: "Record the requested referral and actual introduction, verify independent application, acceptance and move-in, then reconcile the facility-paid referral fee and corrections"
+  market_state: "Referral performed, move-in independently confirmed and positive net compensation commercially settled at the declared cut-off"
+functional_unit:
+  what: "Connect a requesting family with an independent assisted living residence and close one evidenced, facility-paid referral after admission"
+  how_much: "One distinct completed eligible admission referral"
+  how_well: "Match actual referral work, the independent provider's accepted admission and verified move-in, and a cleared positive net facility fee for the same episode"
+  how_long_or_cycle: "From attributable engagement and introduction through admission confirmation, fee reconciliation and the declared cut-off for applicable adjustments"
+  reference_flow_link: "closed_admission_referral"
+system_boundary:
+  rules:
+    - rule_id: boundary_roles
+      applies_to: "coordinate_referral"
+      rule: "Include the independent intermediary's actual introduction and referral coordination at the family's request. Keep selection and admission decisions, accommodation, care and facility resources with the responsible parties. Separate health appointments, care assessments and ordinary housing transactions."
+      source_ids:
+        - unsd-cpc3-85730
+        - nj-facility-register
+        - apfm-terms
+    - rule_id: boundary_coordination
+      applies_to: "coordinate_referral"
+      rule: "Include attributable intake administration, communication, digital case records and evidenced third-party services used for actual introductions. A stand-alone listing, advertisement or lead sale does not qualify. Keep household and residence operations separate."
+      source_ids:
+        - apfm-2025-hearing
+        - apfm-terms
+        - ftc-2017-referral-market
+        - ghgp-product-standard
+    - rule_id: boundary_closeout
+      applies_to: "reconcile_admission"
+      rule: "Include intermediary work to document the independent admission and move-in status, reconcile payment, retain needed commercial records and process actual referral exceptions. Fee values and refunds are evidence and do not quantify exchanges. Separate the residential provider's operations and independently supplied financial clearing."
+      source_ids:
+        - apfm-methodology
+        - ftc-2017-referral-market
+        - ghgp-product-standard
+    - rule_id: boundary_attribution
+      applies_to: "reconcile_admission"
+      rule: "Require records linking family engagement, actual introduction, provider acceptance and move-in, contractual attribution and net settlement for the same episode. A first-person review may corroborate actual engagement and move-in. Its verified label alone cannot establish commissioned referral attribution or payment."
+      source_ids:
+        - apfm-baker-review
+        - apfm-methodology
+        - apfm-2025-hearing
+boundary_abstraction:
+  declared_starting_condition: "Documented family initiation of a referral engagement for an eligible independently operated assisted living residence"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Attributable intermediary operations for actual engagement, introduction and administrative follow-up, case and record management, admission confirmation and facility-fee reconciliation and corrections"
+  recursive_input_rule: "Link each actual purchased mediation component once under its evidenced scope. Reconcile hosting and other covered supplier resources with foreground resources."
+  upstream_dataset_requirement: "Match electricity supply region, supplier capacity class, activity period, scope and physical quantity. Document all material overlaps and separately supplied functions."
+  disclosure: "Declare de-identified roles, service period and cut-off, match and settlement evidence, scope of supplier resources, allocation and material gaps. Publish no participant identifiers, addresses, care information, transaction values or facility operational details."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Closed facility-paid assisted living admission referral"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "De-identified referral key and market"
+    - "family request and independent intermediary role"
+    - "residential provider eligibility and independence at service time"
+    - "actual introduction and matched admission acceptance"
+    - "independent move-in confirmation"
+    - "applicable facility-paid contract scope and verified positive net settlement"
+    - "closure and adjustment cut-off"
+    - "intermediary and external supplier resource boundaries and material gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_referral
+    applies_to: "closed_admission_referral"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one eligible reconciled admission referral. An introduction, application, admission confirmation, move-in and fee records for that episode add no separate output. Care days, invoices and repeated lead records are not output measures."
+  - id: measure_electricity
+    applies_to: "coordination_electricity, closeout_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered kWh or measured kW and actual matching operating hours for resource-side coordination and closeout. Match equipment, work, time and scope before combining measurements."
+  - id: measure_hosting
+    applies_to: "referral_compute"
+    required_property_ref:
+      name: "Service time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use actual attributable computing instance hours with a verified supplier and comparable capacity class. Care or occupancy duration does not measure platform resources."
+process_map:
+  - id: coordinate_referral
+    name: "Coordinate family-requested assisted living referral"
+    inclusion: "required"
+    inclusion_condition: "From first attributable engagement through evidenced introduction and eligible administrative follow-up"
+    role: "Connect requesting family and independent residential provider"
+    quantitative_reference: "Per closed_admission_referral"
+  - id: reconcile_admission
+    name: "Reconcile admitted referral and settled fee"
+    inclusion: "required"
+    inclusion_condition: "Through independent move-in evidence, commission collection and adjustment closure at the declared cut-off"
+    role: "Confirm final disposition and count distinct eligible outputs"
+    quantitative_reference: "closed_admission_referral"
+process_inventory:
+  - id: coordinate_referral
+    label: "Coordinate family-requested assisted living referral"
+    inputs:
+      product:
+        - row_id: coordination_electricity
+          role: "Referral coordination electricity"
+          name: "Grid electricity delivered to the referral coordination operation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for electricity used by intermediary-operated resources for eligible communications, administrative coordination and case record processing. Reconcile shared loads and purchased coverage."
+          amount:
+            expression: "Use attributable meter kWh or measured kW times matching operating hours from cp_coordination_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_coordination_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: referral_compute
+          role: "Purchased referral case computing"
+          name: "Purchased virtual computing service for referral case operations"
+          flow_type: "product"
+          property_unit: "Service time / h"
+          description: "Account for actual purchased compute attributable to referral work when compatible supplier records exist. Reconcile embedded electricity, supplied equipment and common storage with other covered resources."
+          amount:
+            expression: "Use attributable instance hours from cp_referral_compute with matching capacity class, period and supplier scope."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_referral_compute
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_admission
+    label: "Reconcile admitted referral and settled fee"
+    inputs:
+      product:
+        - row_id: closeout_electricity
+          role: "Referral closeout electricity"
+          name: "Grid electricity delivered to the referral closeout operation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include separately attributable intermediary electricity for administrative move-in confirmation, fee reconciliation, electronic evidence handling and correction work. Reconcile shared and purchased load coverage with coordination."
+          amount:
+            expression: "Use attributable meter kWh or measured power and matching operating hours from cp_closeout_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closeout_power
+              source_ids:
+                - apfm-methodology
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: closed_admission_referral
+          role: "Closed facility-paid admission referral"
+          name: "Closed facility-paid assisted living admission referral"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the distinct referral episode with independently confirmed admission and physical move-in only after evidencing the intermediary's actual and contractually attributable service and positive net settled compensation."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_closed_referral
+              source_ids:
+                - unsd-cpc3-85730
+                - apfm-terms
+                - apfm-methodology
+                - ftc-2017-referral-market
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "exclusive intermediary resources"
+    rule: "Subdivide by actual provider and service. Attribute exclusive resources directly and reconcile supplied scope once. Separate facility activity, advertising, lead sales and nonresidential brokerage."
+    source_ids:
+      - apfm-terms
+      - ftc-2017-referral-market
+      - ghgp-product-standard
+  - rule_id: allocate_shared
+    applies_to: "shared office, computing and case resources"
+    rule: "Allocate indivisible physical totals using a documented causal driver such as measured shared compute use or observed supported work time at comparable load. Use a positive denominator spanning all relevant uses of the resource and reconcile assigned and residual amounts. Rental or care charges and referral fees do not drive allocation."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_exceptions
+    applies_to: "duplicate introductions, adjustments and unsuccessful work"
+    rule: "Deduplicate repeated introductions and commercial entries linked to one admission. Direct corrections and reversals to the original case. For a defined closed cohort retain actual resource use for comparable in-scope unsuccessful cases and count those cases as zero. Separate resource use for independent noneligible services."
+    source_ids:
+      - apfm-methodology
+      - ftc-2017-referral-market
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_coordination_power
+      process_id: "coordinate_referral"
+      flow_role: "coordination_electricity"
+      record_type: "Meter and coordination workload records"
+      raw_fields: "Resource scope, metered kWh or measured kW and matching hours, functional workload, supplier and common load coverage"
+      collection_method: "Reconcile measured use to actual administrative referral activity and document attribution"
+      unit: "kWh"
+      frequency: "Each applicable resource period"
+      temporal_coverage: "Attributable engagement and introduction work"
+      site_scope: "Intermediary-operated electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load, observed work and allocation records"
+    - protocol_id: cp_referral_compute
+      process_id: "coordinate_referral"
+      flow_role: "referral_compute"
+      record_type: "Supplier use and coverage record"
+      raw_fields: "Supplier scope, service class, attributable instance hours, included assets and electricity"
+      collection_method: "Match observed workload and upstream inventory to actual supply and reconcile overlap"
+      unit: "h"
+      frequency: "Each supplier period"
+      temporal_coverage: "Actual contracted activity for eligible referrals"
+      site_scope: "Supplier resource region and boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual resource use quantity and compatible linked supplier inventory"
+    - protocol_id: cp_closeout_power
+      process_id: "reconcile_admission"
+      flow_role: "closeout_electricity"
+      record_type: "Meter and administrative closeout activity records"
+      raw_fields: "De-identified case or cohort, measured kWh or measured kW and matching hours, verified closure workload and overlap"
+      collection_method: "Match confirmed intermediary processing, including adjustments, with measurement and remove common or purchased scope already counted"
+      unit: "kWh"
+      frequency: "Each applicable closeout period"
+      temporal_coverage: "Actual administrative closure through cut-off"
+      site_scope: "Intermediary closeout electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load and scoped activity records"
+    - protocol_id: cp_closed_referral
+      process_id: "reconcile_admission"
+      flow_role: "closed_admission_referral"
+      record_type: "Matched referral, acceptance, move-in and settlement evidence"
+      raw_fields: "De-identified case key, family request and introduction, eligible independent provider roles, linked acceptance and confirmed move-in, applicable contract version, payer role, settled positive fee status, adjustments and cut-off"
+      collection_method: "Reconcile the same distinct episode using evidence from independent parties and dated settlement records. Check attribution and deduplicate revisions."
+      unit: "Item(s)"
+      frequency: "Each closure or evidenced correction"
+      temporal_coverage: "Actual engagement through declared final disposition"
+      site_scope: "Eligible US market and independent provider scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched introduction evidence, independent admission and move-in confirmation and reconciled fee record"
+  calculation_rules:
+    - id: count_closed
+      applies_to: "closed_admission_referral"
+      rule: "Count 1 Item(s) for each distinct eligible episode if actual contractually attributable referral work, accepted admission, independent move-in confirmation and cleared positive net facility compensation are evidenced at cut-off. Count confirmed non-admission or fully reversed outcomes as zero and track unresolved cases separately."
+      inputs:
+        - "cp_closed_referral and linked introduction"
+        - admission
+        - "move-in and settlement records"
+      output: "Count of distinct eligible closed referral episodes"
+      source_ids:
+        - apfm-methodology
+        - apfm-2025-hearing
+        - ftc-2017-referral-market
+    - id: calculate_power
+      applies_to: "coordination_electricity, closeout_electricity"
+      rule: "Sum attributable metered kWh or measured kW times matching hours. Apply documented physical attribution and remove overlap before aggregating."
+      inputs:
+        - cp_coordination_power
+        - "cp_closeout_power and compatible allocation evidence"
+      output: "Attributable kWh by stage and supply"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Divide each reconciled physical exchange total once by the matching positive count of distinct eligible closed referrals for the same case or cohort. Reconcile separate resource and supplier scopes individually."
+      inputs:
+        - "Verified exchange quantities and count from cp_closed_referral"
+      output: "Environmental inventory per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_roles
+      applies_to: "coordinate_referral"
+      requirement: "Verify actual family request and evidenced introduction, independent intermediary and residence roles and contemporaneous documented service category."
+      evidence: "De-identified referral chain and role and provider evidence for the service period"
+    - id: quality_closeout
+      applies_to: "closed_admission_referral"
+      requirement: "Verify independent admission and move-in, attributable contract, actual cleared positive net fee and closure at the declared cut-off. Do not use a verified review alone. Record changes without publishing identifying or commercial values."
+      evidence: "cp_closed_referral with matched counterparty confirmation and commercial records"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Verify physical units, measured resource and supplier period, allocation and overlap. Keep absence of use separate from unverified amount or scope."
+      evidence: "Site or supplier resource and activity records and allocation documentation"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "coordinate_referral"
+    rule: "Require a family-requested referral and independent assisted living provider, with actual intermediary engagement and no care supplied by the intermediary under the scoped service. Exclude advertising, standalone lead supply and medical booking."
+    source_ids:
+      - unsd-cpc3-85730
+      - apfm-terms
+      - apfm-baker-review
+  - rule_id: validate_closeout
+    applies_to: "closed_admission_referral"
+    rule: "Require 1 Item(s) only for a distinct completed admission referral with independently confirmed move-in, documented fee attribution and positive net settlement. Flag unresolved attribution, duplicate records and missing closure evidence."
+    source_ids:
+      - apfm-methodology
+      - apfm-2025-hearing
+      - ftc-2017-referral-market
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Require measured provider resources, compatible units and scope, a positive eligible count and a justified physical attribution. Flag duplicate resource coverage and monetary or occupancy proxies."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Environmental inventory for one closed facility-paid assisted living admission referral"
+  downstream_use: "background_dataset"
+  allowed_use: "Environmental accounting of comparable commissioned assisted living referrals with documented service, institutional independence, admission and settlement scope"
+  excluded_use: "Care and accommodations, housing brokerage, care outcomes or suitability, legal or admission advice, move-in logistics and financial services"
+  required_metadata: "De-identified reference qualifiers, jurisdiction and service scope, evidence of matched closure, response to adjustments and supplier boundaries"
+  required_quality_disclosure: "Role or resource gaps, physical allocation, commercial eligibility cut-off, failed-case handling and supplier overlap"
+  update_trigger: "Change in admission or attribution criteria, fee trigger, matching service scope, responsible providers or resource attribution"
+data_sources:
+  - id: "unsd-cpc3-85730"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, p.455, subclasses 85730 and 85720. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=455"
+    used_for: "Remunerated residential care intermediation separated from direct supply and health-service reservations"
+  - id: "apfm-baker-review"
+    type: "literature"
+    reference: "A Place for Mom, Baker Place record 61537, Assisted Living family review titled A Place For Mom dated 4 August 2014, marked Verified Review. https://www.aplaceformom.com/community/baker-place-61537"
+    used_for: "First-person actual family engagement and move-in to the exact residence"
+  - id: "nj-facility-register"
+    type: "dataset"
+    reference: "New Jersey Department of Health, facility record NJ25A000, Facility Type and Licensed Owner, accessed 3 December 2026. https://healthapps.nj.gov/facilities/fsFacilityDetails.aspx?item=NJ25A000"
+    used_for: "Current assisted living type and separate operator, without establishing historical status"
+  - id: "apfm-methodology"
+    type: "literature"
+    reference: "A Place for Mom, Our Data Methodology, community cost-data and review verification sections, accessed 3 December 2026. https://www.aplaceformom.com/about/methodology"
+    used_for: "Operator's facility-paid move-in referral route and limits of the verified review label"
+  - id: "apfm-terms"
+    type: "literature"
+    reference: "A Place for Mom Terms of Use, effective 31 July 2026, Our Services and Responsibility for services and care, accessed 3 December 2026. https://www.aplaceformom.com/terms-of-use"
+    used_for: "Separate marketplace connection, independent provider admission responsibility and provider-paid route"
+  - id: "ftc-2017-referral-market"
+    type: "literature"
+    reference: "Federal Trade Commission, Red Ventures Holdco, LP and Bankrate, Inc., proposed-consent analysis, Federal Register, 14 November 2017, pp. 52729–52730, section IV The Relevant Market. https://www.govinfo.gov/content/pkg/FR-2017-11-14/html/2017-24588.htm"
+    used_for: "Primary market analysis of operating third-party paid referral suppliers and a facility payment after move-in"
+  - id: "apfm-2025-hearing"
+    type: "literature"
+    reference: "Nevada Assembly Committee on Health and Human Services, 30 April 2025 minutes, pp.4–5, operator testimony and responses. https://archive.leg.state.nv.us/Session/83rd2025/Minutes/Assembly/HHS/Final/972.pdf#page=4"
+    used_for: "Separate first-party account of requested referrals, facility payments and distinction between public reviewers and referral users"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Physical boundary, data collection, allocation and reporting"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:a214ef5fc5ab5250d751350f53b0ef917bb7b2ba4282af897922597fea902ec7"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6543"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6543
+          line: 58
+          column: 1
+        end:
+          offset: 9504
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented family initiation of a referral engagement for an eligible independently operated assisted living residence |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Attributable intermediary operations for actual engagement, introduction and administrative follow-up, case and record management, admission confirmation and facility-fee reconciliation and corrections |\n| recursive_input_rule | Link each actual purchased mediation component once under its evidenced scope. Reconcile hosting and other covered supplier resources with foreground resources. |\n| upstream_dataset_requirement | Match electricity supply region, supplier capacity class, activity period, scope and physical quantity. Document all material overlaps and separately supplied functions. |\n| disclosure | Declare de-identified roles, service period and cut-off, match and settlement evidence, scope of supplier resources, allocation and material gaps. Publish no participant identifiers, addresses, care information, transaction values or facility operational details. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_roles` | coordinate_referral | Include the independent intermediary's actual introduction and referral coordination at the family's request. Keep selection and admission decisions, accommodation, care and facility resources with the responsible parties. Separate health appointments, care assessments and ordinary housing transactions. | `unsd-cpc3-85730` `nj-facility-register` `apfm-terms` |\n| `boundary_coordination` | coordinate_referral | Include attributable intake administration, communication, digital case records and evidenced third-party services used for actual introductions. A stand-alone listing, advertisement or lead sale does not qualify. Keep household and residence operations separate. | `apfm-2025-hearing` `apfm-terms` `ftc-2017-referral-market` `ghgp-product-standard` |\n| `boundary_closeout` | reconcile_admission | Include intermediary work to document the independent admission and move-in status, reconcile payment, retain needed commercial records and process actual referral exceptions. Fee values and refunds are evidence and do not quantify exchanges. Separate the residential provider's operations and independently supplied financial clearing. | `apfm-methodology` `ftc-2017-referral-market` `ghgp-product-standard` |\n| `boundary_attribution` | reconcile_admission | Require records linking family engagement, actual introduction, provider acceptance and move-in, contractual attribution and net settlement for the same episode. A first-person review may corroborate actual engagement and move-in. Its verified label alone cannot establish commissioned referral attribution or payment. | `apfm-baker-review` `apfm-methodology` `apfm-2025-hearing` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 223
+              line: 9
+              column: 1
+            end:
+              offset: 286
+              line: 9
+              column: 64
+          text: "# Facility-paid intermediation for admission to assisted living"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6543
+              line: 58
+              column: 1
+            end:
+              offset: 6564
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14322"
+      family: "allocation"
+      span:
+        start:
+          offset: 14322
+          line: 165
+          column: 1
+        end:
+          offset: 15682
+          line: 173
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | exclusive intermediary resources | Subdivide by actual provider and service. Attribute exclusive resources directly and reconcile supplied scope once. Separate facility activity, advertising, lead sales and nonresidential brokerage. | `apfm-terms` `ftc-2017-referral-market` `ghgp-product-standard` |\n| `allocate_shared` | shared office, computing and case resources | Allocate indivisible physical totals using a documented causal driver such as measured shared compute use or observed supported work time at comparable load. Use a positive denominator spanning all relevant uses of the resource and reconcile assigned and residual amounts. Rental or care charges and referral fees do not drive allocation. | `ghgp-product-standard` |\n| `allocate_exceptions` | duplicate introductions, adjustments and unsuccessful work | Deduplicate repeated introductions and commercial entries linked to one admission. Direct corrections and reversals to the original case. For a defined closed cohort retain actual resource use for comparable in-scope unsuccessful cases and count those cases as zero. Separate resource use for independent noneligible services. | `apfm-methodology` `ftc-2017-referral-market` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 223
+              line: 9
+              column: 1
+            end:
+              offset: 286
+              line: 9
+              column: 64
+          text: "# Facility-paid intermediation for admission to assisted living"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14322
+              line: 165
+              column: 1
+            end:
+              offset: 14362
+              line: 165
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21866"
+      family: "validation"
+      span:
+        start:
+          offset: 21866
+          line: 202
+          column: 1
+        end:
+          offset: 22937
+          line: 210
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | coordinate_referral | Require a family-requested referral and independent assisted living provider, with actual intermediary engagement and no care supplied by the intermediary under the scoped service. Exclude advertising, standalone lead supply and medical booking. | `unsd-cpc3-85730` `apfm-terms` `apfm-baker-review` |\n| `validate_closeout` | closed_admission_referral | Require 1 Item(s) only for a distinct completed admission referral with independently confirmed move-in, documented fee attribution and positive net settlement. Flag unresolved attribution, duplicate records and missing closure evidence. | `apfm-methodology` `apfm-2025-hearing` `ftc-2017-referral-market` |\n| `validate_inventory` | all inventory rows | Require measured provider resources, compatible units and scope, a positive eligible count and a justified physical attribution. Flag duplicate resource coverage and monetary or occupancy proxies. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 223
+              line: 9
+              column: 1
+            end:
+              offset: 286
+              line: 9
+              column: 64
+          text: "# Facility-paid intermediation for admission to assisted living"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21866
+              line: 202
+              column: 1
+            end:
+              offset: 21888
+              line: 202
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 7807
+          line: 73
+          column: 1
+        end:
+          offset: 8212
+          line: 73
+          column: 406
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_coordination"
+      identity_kind: "explicit"
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 8213
+          line: 74
+          column: 1
+        end:
+          offset: 8614
+          line: 74
+          column: 402
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 8615
+          line: 75
+          column: 1
+        end:
+          offset: 9071
+          line: 75
+          column: 457
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 9072
+          line: 76
+          column: 1
+        end:
+          offset: 9502
+          line: 76
+          column: 431
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_14322"
+      source_span:
+        start:
+          offset: 14435
+          line: 169
+          column: 1
+        end:
+          offset: 14757
+          line: 169
+          column: 323
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_14322"
+      source_span:
+        start:
+          offset: 14758
+          line: 170
+          column: 1
+        end:
+          offset: 15192
+          line: 170
+          column: 435
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_exceptions"
+      identity_kind: "explicit"
+      unit_id: "normative_14322"
+      source_span:
+        start:
+          offset: 15193
+          line: 171
+          column: 1
+        end:
+          offset: 15680
+          line: 171
+          column: 488
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_21866"
+      source_span:
+        start:
+          offset: 21961
+          line: 206
+          column: 1
+        end:
+          offset: 22304
+          line: 206
+          column: 344
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_21866"
+      source_span:
+        start:
+          offset: 22305
+          line: 207
+          column: 1
+        end:
+          offset: 22664
+          line: 207
+          column: 360
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_21866"
+      source_span:
+        start:
+          offset: 22665
+          line: 208
+          column: 1
+        end:
+          offset: 22935
+          line: 208
+          column: 271
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 6543
+          line: 58
+          column: 1
+        end:
+          offset: 6564
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 6592
+          line: 62
+          column: 1
+        end:
+          offset: 7734
+          line: 69
+          column: 281
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14322"
+      source_span:
+        start:
+          offset: 14322
+          line: 165
+          column: 1
+        end:
+          offset: 14362
+          line: 165
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21866"
+      source_span:
+        start:
+          offset: 21866
+          line: 202
+          column: 1
+        end:
+          offset: 21888
+          line: 202
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:a214ef5fc5ab5250d751350f53b0ef917bb7b2ba4282af897922597fea902ec7"
+  generated_content_sha256: "sha256:899a56273296c5615785da29eff97e656afa871413decaff0527751b212648ea"

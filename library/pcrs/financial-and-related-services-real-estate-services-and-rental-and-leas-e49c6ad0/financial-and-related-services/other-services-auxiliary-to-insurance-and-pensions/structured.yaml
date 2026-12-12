@@ -1,10 +1,747 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71690"
-  title: "Other services auxiliary to insurance and pensions"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-services-auxiliary-to-insurance-and-pensions"
+  classification_refs: "CPC 3.0 71690, narrower"
+  covered_products: "One eligible existing member's standard defined benefit annual statement administratively verified, issued and accepted by the commissioning fund"
+  excluded_products: "New enrollment, pension calculation advice, actuarial valuations, fund investments, underwriting, benefit or contribution payments, tax reporting, standalone print or software and future or failed issues"
+  representative_product: "One annual statement issued for an accepted member-period under a commissioned administration mandate and supported by channel and reconciliation records"
+  production_route: "Receive authorised annual statement work → check applicable input and version → produce and issue through the agreed channel → reconcile status and qualifying exceptions"
+  market_state: "Actual release to the eligible recipient through a confirmed channel, matched to fund acceptance and period and reconciled at the observation cutoff"
+functional_unit:
+  what: "Issue one accepted standard annual defined benefit statement for an eligible existing member"
+  how_much: "One administrative output for the same scheme, member and reporting period"
+  how_well: "Match scope acceptance to the applied member status, correct period, accepted statement version, eligible electronic publication or postal dispatch and reconciled status"
+  how_long_or_cycle: "From receipt of the commissioned statement work for the observed reporting period to confirmed issuance and status reconciliation at the declared cutoff. Record issue and observed exception dates."
+  reference_flow_link: "accepted_issued_annual_statement"
+system_boundary:
+  rules:
+    - rule_id: boundary_verify_statement
+      applies_to: "issue_annual_pension_statement"
+      rule: "Include attributable review of approved inputs, use of accepted statement version, production runs, issue-specific checks and commissioning-client acceptance. Retain only aggregate activity and protected de-identified record linkage. Keep routine general data maintenance, new enrollment, standalone actuarial work and advice outside."
+      source_ids:
+        - hf-statement-issuance-2025
+        - hf-admin-contract-chain-2025
+        - havering-statement-2025
+        - ghgp-product-standard
+    - rule_id: boundary_actual_channel
+      applies_to: "issue_annual_pension_statement"
+      rule: "Include actual qualifying portal release or postal handoff and linked issue work. Electronic issue requires evidenced availability to the intended eligible recipient and any notification required by the study's mandate. Postal issue requires evidenced carrier dispatch through the agreed route and no unresolved failed or returned status at cutoff. Verify actual recipient receipt separately where required. Treat copy, correction and resend events as work for the same statement."
+      source_ids:
+        - hf-statement-issuance-2025
+        - havering-statement-2025
+        - lpfa-annual-2020
+    - rule_id: boundary_exceptions
+      applies_to: "issue_annual_pension_statement"
+      rule: "Include attributable correction and exception work needed for the accepted version through the declared cutoff. Keep unresolved or unsuccessful work distinct, disclose its treatment and allocate shared resources over the full applicable pool. Exclude post-release member use or unrelated later administration."
+      source_ids:
+        - hf-statement-issuance-2025
+        - havering-statement-2025
+        - ghgp-product-standard
+    - rule_id: boundary_material_resources
+      applies_to: "issue_annual_pension_statement"
+      rule: "Include attributable worksites, equipment, hosting and actual channel resources. Screen internal and external paper, printing supplies, packaging, data transmission, transport, waste and direct releases. Retain genuinely material missing quantities as gaps. Pension balances, contributions, benefits and fees are documentary context only."
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "The independently commissioned administrator has accepted authorised work for the existing scheme's annual statement cycle"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Accepted annual statement verification, release and reconciliation for an actual eligible existing defined benefit scheme member"
+  recursive_input_rule: "Account once for the attributable administrative and delegated activities that support the same issue. Identify the client, contracting parties, operators and suppliers before attributing activity. Keep external activities as inputs where material and avoid double counting."
+  upstream_dataset_requirement: "Match electricity, devices, ICT service, printing, paper, packaging and postal inventories to the actual channel, technology, units, intervals and operating geography. Verify component and supplier boundaries."
+  disclosure: "State eligible group and reporting period, the acceptance criterion, actual channel, issue and exception status, receipt evidence, resource and supplier scope and material gaps. Protect all underlying member records."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted issued annual pension benefit statement service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "pseudonymous scheme and member-period linkage"
+    - "confirmed eligibility and observed status"
+    - "contracted service and performing roles"
+    - "accepted version and correct period"
+    - "actual release channel and issue evidence"
+    - "reconciliation cutoff and exception status"
+    - "geographic and supplier boundaries"
+    - "scope of member receipt evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_issued_statement
+    applies_to: "accepted_issued_annual_statement"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one unique accepted issued statement for the eligible scheme, member and reporting period using cp_issue. Link corrections, resends, multiple channels and changes of recorded member status to that same unit. Hold pending, misdirected, rejected and unresolved returned cases outside the completed count."
+process_map:
+  - id: issue_annual_pension_statement
+    name: "Validate and issue an accepted annual pension benefit statement"
+    inclusion: "required"
+    inclusion_condition: "Actual commissioned annual issue with eligible member and period, client acceptance and a verified release event"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: issue_annual_pension_statement
+    label: "Validate and issue an accepted annual pension benefit statement"
+    inputs:
+      product:
+        - row_id: statement_office_electricity
+          role: "Grid electricity for statement work"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Match worksite and own-operated equipment electricity to actual statement work and verified supply. Reconcile nested meters and purchased ICT coverage."
+          amount:
+            expression: "Attributable measured electricity from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: statement_laptop_manufacture
+          role: "Laptop manufacturing share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include a share of manufacture for the actual device used where supplier inventories do not already cover it. Separate device operation and other material device types."
+          amount:
+            expression: "Attributable laptop manufacturing share from cp_device."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_device
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: statement_hosted_processing
+          role: "Hosted computing for statement production or release"
+          name: "Hosted statement processing service"
+          flow_type: "product"
+          property_unit: "Configured computing instance time / instance-hour"
+          description: "Use where an external computing service has a matched inventory per instance-hour for its actual configuration. Verify hardware, processing electricity, storage and networking coverage. Screen separately supplied material infrastructure in compatible units."
+          amount:
+            expression: "Attributable configured instance-hours from cp_host."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: statement_printed_impression
+          role: "Purchased paper statement printing"
+          name: "Externally printed statement impression service"
+          flow_type: "product"
+          property_unit: "Count of printed sides / impression"
+          description: "Use where actual external print production has a matching inventory per printed side on the actual stock and configuration. Determine whether paper, marking supplies and finishing are included. Add independently supplied materials only where material and outside that scope."
+          amount:
+            expression: "Direct impressions and attributed shared impressions from cp_print."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_print
+              source_ids:
+                - lpfa-annual-2020
+                - ghgp-product-standard
+            ranges: []
+        - row_id: statement_postal_dispatch
+          role: "Purchased postal dispatch for a paper statement"
+          name: "Postal delivery service for one statement consignment"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use where actual carrier dispatch has a compatible inventory per consignment for the service, geography and mass class. Verify packaging and carrier coverage. Keep correspondence unrelated to the accepted annual statement and duplicate transport legs outside."
+          amount:
+            expression: "Actual attributable consignment quantity from cp_post."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_post
+              source_ids:
+                - lpfa-annual-2020
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_issued_annual_statement
+          role: "Accepted annual pension statement issued"
+          name: "Accepted issued annual pension benefit statement service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count one accepted issue supported by de-identified eligibility, period, acceptance and actual qualifying channel evidence. Record copies and successful replacement versions under the same unique scheme member and period key."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - unsd-cpc3-pension-admin
+                - hf-statement-issuance-2025
+                - hf-admin-contract-chain-2025
+                - havering-statement-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_statement_work
+    applies_to: "issue_annual_pension_statement"
+    rule: "Separate work by fund, eligible period, actual issue route, actor and stage. Assign directly attributable validation, generation, dispatch and corrections before allocating shared loads. Include each subcontracted activity once and retain actual work on unsuccessful issues separately."
+    source_ids:
+      - hf-statement-issuance-2025
+      - hf-admin-contract-chain-2025
+      - ghgp-product-standard
+  - rule_id: allocate_statement_resources
+    applies_to: "issue_annual_pension_statement"
+    rule: "Use a documented physical driver for the same resource and period, such as occupied work time for associated premises, measured compute workload for hosting or compatible printed-side and postal load measures. Use complete positive measured pools and verify each covered quantity is within its total. Member populations and benefit or account values are not resource measures. Eligible accepted count is the output denominator only."
+    source_ids:
+      - itu-ict-lca-2024
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_issue
+      process_id: "issue_annual_pension_statement"
+      flow_role: "accepted_issued_annual_statement"
+      record_type: "Restricted mandate, validation and issue-status attestations"
+      raw_fields: "pseudonymous scheme and member-period linkage, observed eligibility and role, accepted version and client scope, reported channel, actual release status and date, required notices or dispatch proof, correction and return status, receipt evidence and cutoff"
+      collection_method: "Match accepted scope, version, eligibility and reporting period to the actual electronic release or carrier handoff. Verify issue exceptions and deduplicate all related versions and channels in the custodians' authoritative records. Capture only de-identified status."
+      unit: "Item(s)"
+      frequency: "each issue or status change"
+      temporal_coverage: "commissioned statement work through reconciled cutoff"
+      site_scope: "commissioning authority and actual performing parties"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "protected linkage to client acceptance, source validation notes and actual channel release or handoff"
+    - protocol_id: cp_electricity
+      process_id: "issue_annual_pension_statement"
+      flow_role: "statement_office_electricity"
+      record_type: "Meter and workload logs"
+      raw_fields: "metered kWh or measured power and elapsed use, meter scope and period, supply location, task stage and covered and total workload, provider coverage"
+      collection_method: "Match metered amounts or documented power-time quantities to commissioned work at each site. Reconcile meter overlap and purchased supply before attributing shared energy."
+      unit: "kWh"
+      frequency: "each site and meter interval"
+      temporal_coverage: "scoped validation, production and release work through cutoff"
+      site_scope: "actual office and self-operated ICT"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "matched meter or power and time records with supplier boundaries"
+    - protocol_id: cp_device
+      process_id: "issue_annual_pension_statement"
+      flow_role: "statement_laptop_manufacture"
+      record_type: "Asset use and matched equipment inventory"
+      raw_fields: "device type, actual location, scoped use and supported lifetime use, manufacturing boundary"
+      collection_method: "Link work to the actual device. Apply the share of measured or documented lifetime use for the matched manufacturing dataset. Model operation separately."
+      unit: "Item(s)"
+      frequency: "each relevant device and interval"
+      temporal_coverage: "device use for covered stages"
+      site_scope: "observed device use sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "matched asset, use and lifetime evidence and manufacturing scope"
+    - protocol_id: cp_host
+      process_id: "issue_annual_pension_statement"
+      flow_role: "statement_hosted_processing"
+      record_type: "Provider usage logs and compatible resource inventory"
+      raw_fields: "actual configuration, region, operating period, used instance-hours, covered and total workload if shared, hardware energy storage and transmission scope"
+      collection_method: "Match actual provider activity and configuration to the exact unit and coverage of the compatible service inventory. Allocate measured shared use and remove overlaps with separately provided resources."
+      unit: "instance-hour"
+      frequency: "each covered batch or provider interval"
+      temporal_coverage: "actual processing for in-scope validation, generation or release"
+      site_scope: "known provider region and infrastructure"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "configuration and measured usage match, coverage and geographic evidence"
+    - protocol_id: cp_print
+      process_id: "issue_annual_pension_statement"
+      flow_role: "statement_printed_impression"
+      record_type: "Print production records and supplier inventory"
+      raw_fields: "actual printed-side counts, stock and print configuration, failed output and reprint scope, reported site and included materials, covered and total batch use"
+      collection_method: "Match stage and attributable impressions to actual job and provider unit. Distinguish documented attributable reprints and waste. Record materials and finishing supplied under the same inventory and any additional nonoverlapping inputs."
+      unit: "impression"
+      frequency: "each print job or compatible run"
+      temporal_coverage: "actual production for covered postal route"
+      site_scope: "actual print supplier and site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "verified compatible impression measurements, media class and scope"
+    - protocol_id: cp_post
+      process_id: "issue_annual_pension_statement"
+      flow_role: "statement_postal_dispatch"
+      record_type: "De-identified dispatch and carrier burden records"
+      raw_fields: "actual count or measured part of a consignment, route and mass class, mode and status, supplier location and included transport and packaging, shared-load evidence"
+      collection_method: "Match accepted statement handoff to actual purchased transport and compatible carrier inventory. Identify return and resend quantities attributable to the same accepted result, and resolve packaging and shared legs using recorded scope. Keep recipient addresses in source systems."
+      unit: "Item(s)"
+      frequency: "each carrier handoff and reporting interval"
+      temporal_coverage: "actual in-scope dispatch and linked handling through cutoff"
+      site_scope: "actual carrier service and route class"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "dispatch or carrier records and matched service, route and package scope"
+  calculation_rules:
+    - id: confirm_unique_statement
+      applies_to: "accepted_issued_annual_statement"
+      rule: "Count one when eligible member, correct reporting period and accepted version align with confirmed actual issuance and reconciled status at cutoff. Count a qualifying replacement once under that same key. Exclude unissued, proposed or unresolved cases."
+      inputs:
+        - cp_issue
+      output: "number of unique accepted issued statements in Item(s)"
+      source_ids:
+        - hf-statement-issuance-2025
+        - hf-admin-contract-chain-2025
+        - havering-statement-2025
+    - id: attribute_statement_resources
+      applies_to: "all input rows"
+      rule: "Add compatible observed direct quantities and nonoverlapping shared shares by stage and channel. Each shared share equals the measured pool quantity times its covered driver divided by the positive driver total of that same pool and period. For equipment manufacture use the evidenced share of lifetime use."
+      inputs:
+        - cp_electricity
+        - cp_device
+        - cp_host
+        - cp_print
+        - "cp_post and measured driver records"
+      output: "attributable amount per compatible exchange and channel"
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+    - id: normalize_statement_inventory
+      applies_to: "all inventory rows"
+      rule: "For one statement report each physical or purchased quantity per confirmed issue. For a comparable observed group, divide each sum of like nonoverlapping quantities by the positive number of unique accepted issued statements. Disclose actual channel mix and omit no material shared body of work without explanation. Separate unissued or unresolved status."
+      inputs:
+        - "cp_issue and attributable quantities by channel and scope"
+      output: "quantity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_confirm_issued
+      applies_to: "accepted_issued_annual_statement"
+      requirement: "Retain de-identified evidence of commissioning, eligibility, correct period, accepted version, actual qualifying channel and resolved status. Distinguish evidenced member receipt, absence of available receipt evidence and member receipt contract requirements."
+      evidence: "cp_issue matched release or handoff evidence and client attestation"
+    - id: quality_physical_inventory
+      applies_to: "all inventory rows"
+      requirement: "Verify actual physical activity, numerator units, geography, observation window, provider coverage and no overlap. Distinguish documented absence, justified exclusion and unresolved measurements. Retain material quantity gaps explicitly."
+      evidence: "matched activity logs, supplier inventories and allocation scope"
+    - id: quality_compare_channels
+      applies_to: "issue_annual_pension_statement"
+      requirement: "Compare equivalent mandate, administrative role, member-period scope, issue channel and acceptance and exception conditions. Report actual observed digital or postal mix, infrastructure variation and geographic differences where they influence physical models."
+      evidence: "channel and period metadata, case status aggregates and operating records"
+validation_rules:
+  - rule_id: validate_delegated_statement
+    applies_to: "issue_annual_pension_statement"
+    rule: "Verify the delegated provider, fund client and relevant supporting-party roles against the mandate and actual administrative production. Exclude actuarial or investment work, benefit payouts, underwriting and separate print, software or delivery services as final output."
+    source_ids:
+      - unsd-cpc3-pension-admin
+      - hf-admin-contract-chain-2025
+      - havering-statement-2025
+  - rule_id: validate_release_count
+    applies_to: "accepted_issued_annual_statement"
+    rule: "Require one eligible and accepted issue in Item(s) with the right period, actual qualifying electronic or postal release and reconciled exceptions. Reject generated-only, pending, misdirected or unresolved returns and multiple records of the same accepted statement. Obtain member receipt evidence where the mandate requires it."
+    source_ids:
+      - hf-statement-issuance-2025
+      - havering-statement-2025
+      - lpfa-annual-2020
+  - rule_id: validate_statement_footprint
+    applies_to: "all inventory rows"
+    rule: "Verify physical and purchased-service units, positive unique output denominator, supplier and stage overlap and declared channel scope. Reject population counts as physical resource quantities and account balances, contributions and payments as exchanges or allocation drivers."
+    source_ids:
+      - itu-ict-lca-2024
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Service inventory for one accepted annual pension statement issuance"
+  downstream_use: "background_dataset"
+  allowed_use: "Model observed, comparable defined benefit annual statement administration with evidenced mandate, issue route and acceptance"
+  excluded_use: "Benefit advice or payment, individual pension data use, actuarial or asset decisions, insurance underwriting or separate procurement services"
+  required_metadata: "Reference qualifiers, accepted issue and member-period scope, actual channels and parties, resource and time coverage, exception and allocation evidence"
+  required_quality_disclosure: "Missing measured quantities, unconfirmed status or receipt, channel and geography scope, supplier overlap and data gaps"
+  update_trigger: "Change in delegated scope, eligibility definition, statement or delivery route, acceptance status, supplier scope or material resource coverage"
+data_sources:
+  - id: "unsd-cpc3-pension-admin"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, subclass 71690, p. 393. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=393"
+    used_for: "Administration of pension funds, with adjacent actuarial and fund management services on the same page."
+  - id: "hf-statement-issuance-2025"
+    type: "literature"
+    reference: "Hammersmith & Fulham Pension Fund Committee, Pension Administration Update, 9 September 2025, separate item PDF p. 3 paragraph 8, full pack p. 61. https://democracy.lbhf.gov.uk/documents/s132322/Administration%20Update%20090925%20FINAL.pdf#page=3"
+    used_for: "LPPA's actual annual benefit statement issue to part of the fund member cohort and exceptions at the reporting cutoff."
+  - id: "hf-admin-contract-chain-2025"
+    type: "literature"
+    reference: "Same committee report, separate item PDF p. 2, Legal Implications. https://democracy.lbhf.gov.uk/documents/s132322/Administration%20Update%20090925%20FINAL.pdf#page=2"
+    used_for: "Exact administering authority, principal contract and subcontract roles reported by the recipient fund. The operations report names LPPA separately."
+  - id: "hf-pension-annual-2025"
+    type: "literature"
+    reference: "Hammersmith & Fulham Pension Fund, Annual Report 2024/25, separate appendix PDF p. 40, Scheme Administration, full pack p. 109. https://democracy.lbhf.gov.uk/documents/s132802/Appendix%206%20Pension%20Fund%20Annual%20Report%202024-25.pdf#page=40"
+    used_for: "Monitored commissioned delivery and annual statement reporting in a separate earlier reporting period."
+  - id: "havering-statement-2025"
+    type: "literature"
+    reference: "Havering Local Pension Board, 16 December 2025, public reports pack PDF p. 73, Pension Administration Strategy task 1.4.4. https://democracy.havering.gov.uk/documents/g8129/Public%20reports%20pack%2016th-Dec-2025%2016.00%20Local%20Pension%20Board.pdf?T=10#page=73"
+    used_for: "Different commissioned fund and actual LPPA issue to active and deferred members. Adjacent tasks distinguish actuarial data and tax-related statements."
+  - id: "lpfa-annual-2020"
+    type: "literature"
+    reference: "London Pensions Fund Authority, Pension Fund Annual Report 2019/20, PDF pp. 10 and 114, fund administration and communications. https://www.lpfa.org.uk/download/LPFA%20Annual%20Report%202019-2020.pdf#page=10 and https://www.lpfa.org.uk/download/LPFA%20Annual%20Report%202019-2020.pdf#page=114"
+    used_for: "Separate outsourced delivery actually issued annual statements. Documents distinct postal and electronic options as scope examples only."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Declared functional unit, activity boundary, direct subdivision and physically based allocation. No case-specific quantities."
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410, November 2024, Part I, section 7 and Annex E. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT equipment and shared service boundary and electricity and infrastructure evidence. No case-specific quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:55ac17d789f242777317bb4db6cfbb80e98fbb37c6341ad84d223e5a19688282"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6306"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6306
+          line: 57
+          column: 1
+        end:
+          offset: 9650
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The independently commissioned administrator has accepted authorised work for the existing scheme's annual statement cycle |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Accepted annual statement verification, release and reconciliation for an actual eligible existing defined benefit scheme member |\n| recursive_input_rule | Account once for the attributable administrative and delegated activities that support the same issue. Identify the client, contracting parties, operators and suppliers before attributing activity. Keep external activities as inputs where material and avoid double counting. |\n| upstream_dataset_requirement | Match electricity, devices, ICT service, printing, paper, packaging and postal inventories to the actual channel, technology, units, intervals and operating geography. Verify component and supplier boundaries. |\n| disclosure | State eligible group and reporting period, the acceptance criterion, actual channel, issue and exception status, receipt evidence, resource and supplier scope and material gaps. Protect all underlying member records. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_verify_statement` | issue_annual_pension_statement | Include attributable review of approved inputs, use of accepted statement version, production runs, issue-specific checks and commissioning-client acceptance. Retain only aggregate activity and protected de-identified record linkage. Keep routine general data maintenance, new enrollment, standalone actuarial work and advice outside. | `hf-statement-issuance-2025` `hf-admin-contract-chain-2025` `havering-statement-2025` `ghgp-product-standard` |\n| `boundary_actual_channel` | issue_annual_pension_statement | Include actual qualifying portal release or postal handoff and linked issue work. Electronic issue requires evidenced availability to the intended eligible recipient and any notification required by the study's mandate. Postal issue requires evidenced carrier dispatch through the agreed route and no unresolved failed or returned status at cutoff. Verify actual recipient receipt separately where required. Treat copy, correction and resend events as work for the same statement. | `hf-statement-issuance-2025` `havering-statement-2025` `lpfa-annual-2020` |\n| `boundary_exceptions` | issue_annual_pension_statement | Include attributable correction and exception work needed for the accepted version through the declared cutoff. Keep unresolved or unsuccessful work distinct, disclose its treatment and allocate shared resources over the full applicable pool. Exclude post-release member use or unrelated later administration. | `hf-statement-issuance-2025` `havering-statement-2025` `ghgp-product-standard` |\n| `boundary_material_resources` | issue_annual_pension_statement | Include attributable worksites, equipment, hosting and actual channel resources. Screen internal and external paper, printing supplies, packaging, data transmission, transport, waste and direct releases. Retain genuinely material missing quantities as gaps. Pension balances, contributions, benefits and fees are documentary context only. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 59
+          text: "# Issuance of an accepted annual pension benefit statement"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6306
+              line: 57
+              column: 1
+            end:
+              offset: 6327
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15530"
+      family: "allocation"
+      span:
+        start:
+          offset: 15530
+          line: 195
+          column: 1
+        end:
+          offset: 16630
+          line: 202
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_statement_work` | issue_annual_pension_statement | Separate work by fund, eligible period, actual issue route, actor and stage. Assign directly attributable validation, generation, dispatch and corrections before allocating shared loads. Include each subcontracted activity once and retain actual work on unsuccessful issues separately. | `hf-statement-issuance-2025` `hf-admin-contract-chain-2025` `ghgp-product-standard` |\n| `allocate_statement_resources` | issue_annual_pension_statement | Use a documented physical driver for the same resource and period, such as occupied work time for associated premises, measured compute workload for hosting or compatible printed-side and postal load measures. Use complete positive measured pools and verify each covered quantity is within its total. Member populations and benefit or account values are not resource measures. Eligible accepted count is the output denominator only. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 59
+          text: "# Issuance of an accepted annual pension benefit statement"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15530
+              line: 195
+              column: 1
+            end:
+              offset: 15570
+              line: 195
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24515"
+      family: "validation"
+      span:
+        start:
+          offset: 24515
+          line: 231
+          column: 1
+        end:
+          offset: 25890
+          line: 239
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_delegated_statement` | issue_annual_pension_statement | Verify the delegated provider, fund client and relevant supporting-party roles against the mandate and actual administrative production. Exclude actuarial or investment work, benefit payouts, underwriting and separate print, software or delivery services as final output. | `unsd-cpc3-pension-admin` `hf-admin-contract-chain-2025` `havering-statement-2025` |\n| `validate_release_count` | accepted_issued_annual_statement | Require one eligible and accepted issue in Item(s) with the right period, actual qualifying electronic or postal release and reconciled exceptions. Reject generated-only, pending, misdirected or unresolved returns and multiple records of the same accepted statement. Obtain member receipt evidence where the mandate requires it. | `hf-statement-issuance-2025` `havering-statement-2025` `lpfa-annual-2020` |\n| `validate_statement_footprint` | all inventory rows | Verify physical and purchased-service units, positive unique output denominator, supplier and stage overlap and declared channel scope. Reject population counts as physical resource quantities and account balances, contributions and payments as exchanges or allocation drivers. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 59
+          text: "# Issuance of an accepted annual pension benefit statement"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24515
+              line: 231
+              column: 1
+            end:
+              offset: 24537
+              line: 231
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_verify_statement"
+      identity_kind: "explicit"
+      unit_id: "normative_6306"
+      source_span:
+        start:
+          offset: 7608
+          line: 72
+          column: 1
+        end:
+          offset: 8121
+          line: 72
+          column: 514
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_actual_channel"
+      identity_kind: "explicit"
+      unit_id: "normative_6306"
+      source_span:
+        start:
+          offset: 8122
+          line: 73
+          column: 1
+        end:
+          offset: 8743
+          line: 73
+          column: 622
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_exceptions"
+      identity_kind: "explicit"
+      unit_id: "normative_6306"
+      source_span:
+        start:
+          offset: 8744
+          line: 74
+          column: 1
+        end:
+          offset: 9195
+          line: 74
+          column: 452
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_material_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6306"
+      source_span:
+        start:
+          offset: 9196
+          line: 75
+          column: 1
+        end:
+          offset: 9648
+          line: 75
+          column: 453
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_statement_work"
+      identity_kind: "explicit"
+      unit_id: "normative_15530"
+      source_span:
+        start:
+          offset: 15643
+          line: 199
+          column: 1
+        end:
+          offset: 16080
+          line: 199
+          column: 438
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_statement_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_15530"
+      source_span:
+        start:
+          offset: 16081
+          line: 200
+          column: 1
+        end:
+          offset: 16628
+          line: 200
+          column: 548
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_delegated_statement"
+      identity_kind: "explicit"
+      unit_id: "normative_24515"
+      source_span:
+        start:
+          offset: 24610
+          line: 235
+          column: 1
+        end:
+          offset: 25036
+          line: 235
+          column: 427
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_release_count"
+      identity_kind: "explicit"
+      unit_id: "normative_24515"
+      source_span:
+        start:
+          offset: 25037
+          line: 236
+          column: 1
+        end:
+          offset: 25507
+          line: 236
+          column: 471
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_statement_footprint"
+      identity_kind: "explicit"
+      unit_id: "normative_24515"
+      source_span:
+        start:
+          offset: 25508
+          line: 237
+          column: 1
+        end:
+          offset: 25888
+          line: 237
+          column: 381
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6306"
+      source_span:
+        start:
+          offset: 6306
+          line: 57
+          column: 1
+        end:
+          offset: 6327
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6306"
+      source_span:
+        start:
+          offset: 6355
+          line: 61
+          column: 1
+        end:
+          offset: 7535
+          line: 68
+          column: 234
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15530"
+      source_span:
+        start:
+          offset: 15530
+          line: 195
+          column: 1
+        end:
+          offset: 15570
+          line: 195
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24515"
+      source_span:
+        start:
+          offset: 24515
+          line: 231
+          column: 1
+        end:
+          offset: 24537
+          line: 231
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:55ac17d789f242777317bb4db6cfbb80e98fbb37c6341ad84d223e5a19688282"
+  generated_content_sha256: "sha256:501851ee9ec6b7c6f3106cdfaad5d59dc299beb03155fa00cda727bf25ccd6a5"

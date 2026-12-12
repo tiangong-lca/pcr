@@ -1,10 +1,813 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71522"
-  title: "Commodity brokerage services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.commodity-brokerage-services"
+  classification_refs: "CPC 3.0 71522 limited to verified paid institutional agency execution of listed non-option crude oil futures orders"
+  covered_products: "Execution for one original authorized institutional order with an evidenced distinct external broker acting on the client's behalf, accepted execution confirmation and received execution compensation after adjustments"
+  excluded_products: "Option brokerage, physical procurement and delivery, own-account or matched-principal trading, exchange operation, clearing, custody, portfolio management, advice and standalone introductions"
+  representative_product: "The external broker supplies the compensated execution component for one original crude oil futures order and both businesses' records identify the completed service"
+  production_route: "Receive authorized mandate and original order → provide execution on the client's behalf → deliver confirmation → reconcile accepted scope and received execution compensation"
+  market_state: "Actual execution is evidenced, confirmation received and reconciled by the client, and broker compensation for execution received with applicable adjustments matched"
+functional_unit:
+  what: "Provide externally supplied agency execution of one original authorized institutional order in an exchange-listed non-option crude oil futures contract"
+  how_much: "One confirmed, reconciled and paid original order execution service"
+  how_well: "Match client authorization, independent execution agency role, eligible instrument class, execution record, recipient confirmation, accepted outcome and attributable compensation received"
+  how_long_or_cycle: "From attributable order acceptance and execution support through delivery of the confirmation and reconciliation of the execution compensation up to the declared cutoff"
+  reference_flow_link: "confirmed_crude_futures_order"
+system_boundary:
+  rules:
+    - rule_id: capture_exec_work
+      applies_to: "Broker's service scope"
+      rule: "Include actual order intake, execution work for the client, and preparation, receipt verification and reconciliation of the execution confirmation, including attributable corrections. Include only supplier activity that the broker acquired to perform this scope."
+      source_ids:
+        - cpc-3-notes
+        - farmland-court-1989
+        - ghg-product-standard
+    - rule_id: split_neighboring_services
+      applies_to: "Execution versus market infrastructure"
+      rule: "Separate client investment decisions and actual exchange operation, clearing, custody, funds and collateral handling, and physical delivery and logistics. Exclude same-provider activities that belong to those functions. Use confirmation data from other functions only as evidence where relevant."
+      source_ids:
+        - cpc-3-notes
+        - usl-annual-2025
+        - farmland-court-1989
+        - marex-annual-2024
+    - rule_id: identify_net_execution
+      applies_to: "Execution fee and provider"
+      rule: "Trace the execution charge and its actual receipt to the specific service. When payment is collected through another party, check the documented beneficiary and received amount net of applicable reversals and identifiable pass-through charges. Record clearance of the service fee separately from clearing the financial contract."
+      source_ids:
+        - usl-annual-2025
+        - marex-annual-2024
+    - rule_id: screen_material_inputs
+      applies_to: "Agency operation and suppliers"
+      rule: "Review material electricity and other facility resources, allocation of equipment use and lifetime, digital inputs, purchased support and waste. Disclose gaps where actual quantities or supplier scope are unresolved. Confirm overlap between supplier service footprints and separately counted resources."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "External broker accepts an authorized institutional order in eligible crude oil futures for agency execution"
+  starting_condition_role: "Start of traceable brokerage work. Include demonstrably attributable shared preparation or capacity in the service cohort."
+  product_classification_scope: "CPC 3.0 71522 limited to external agency execution of one reconciled and paid listed crude oil futures order"
+  recursive_input_rule: "Include applicable upstream coverage of actual brokerage workspace energy, procured computing and records and separately procured in-scope confirmation support"
+  upstream_dataset_requirement: "Verify resource amount and unit, role, technology, place, period and the boundary of bundled supplier services"
+  disclosure: "Declare execution mandate and institutional role, accepted order definition and corrected state, fee reconciliation boundary, excluded functions, observation window and resource gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Confirmed and paid institutional agency execution of one listed crude oil futures order"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Institutional client and executing legal entity roles"
+    - "Masked original order and authorized brokerage scope"
+    - "Listed non-option crude oil futures class"
+    - "Actual execution and matched client receipt and acceptance"
+    - "Fully executed or accepted terminal partial state and correction status"
+    - "Received net execution compensation with pass-through exclusion"
+    - "Separate clearing and facility and custody boundaries"
+    - "Cohort period and cutoff and resource scope and allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: verify_order_count
+    applies_to: "confirmed_crude_futures_order"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count unique original eligible orders N using cp_execution_close. Exclude rejected, wholly unexecuted, reversed or unresolved orders and duplicate confirmations."
+  - id: retain_physical_units
+    applies_to: "Inventory rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Divide each attributable resource's actual physical or service activity quantity by N, preserving the exchange numerator unit. Financial asset amounts, contract counts within the order, underlying commodity quantities and compensation are not physical resource quantities."
+process_map:
+  - id: accept_agency_order
+    name: "Accept and check authorized agency scope"
+    inclusion: "required"
+    inclusion_condition: "Actual intake for an evidenced institutional execution mandate"
+    role: "Record the attributable broker workspace and scope check"
+    quantitative_reference: "Resources per completed order"
+  - id: provide_order_execution
+    name: "Provide the in-scope agency execution"
+    inclusion: "required"
+    inclusion_condition: "Evidence of actual execution on the authorized client's behalf"
+    role: "Attribute the executing broker's service resources"
+    quantitative_reference: "Resources per completed order"
+  - id: confirm_execution_close
+    name: "Confirm and reconcile brokerage execution"
+    inclusion: "required"
+    inclusion_condition: "Matched client confirmation, terminal accepted scope and received attributable compensation"
+    role: "Count one completed original service"
+    quantitative_reference: "1 completed order"
+process_inventory:
+  - id: accept_agency_order
+    label: "Accept and check authorized agency scope"
+    inputs:
+      product:
+        - row_id: brokerage_workspace_electricity
+          role: "Brokerage workspace electricity"
+          name: "Purchased grid electricity at the brokerage workspace"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual workspace consumption for the included broker activities through closure, with the applicable share of common workspace loads. Exclude colocated unrelated desks and supplier electricity covered separately."
+          amount:
+            expression: "Attributable measured brokerage workspace electricity in kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workspace_energy
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: provide_order_execution
+    label: "Provide the in-scope agency execution"
+    inputs:
+      product:
+        - row_id: purchased_execution_compute
+          role: "Purchased execution computing service"
+          name: "Purchased hosted computing service attributable to the broker's execution activity"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU-h"
+          description: "Use the provider's comparable physical activity basis for attributable virtual processor use. Apply a matching inventory factor for the provider's measured service. Where virtual processor hours cannot be verified, document a distinct compatible measured service basis or a gap."
+          amount:
+            expression: "Attributable supplier-metered virtual processor hours divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_execution_compute
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: confirm_execution_close
+    label: "Confirm and reconcile brokerage execution"
+    inputs:
+      product:
+        - row_id: purchased_confirmation_storage
+          role: "Purchased execution confirmation record storage"
+          name: "Managed storage service for execution confirmation and reconciliation records"
+          flow_type: "product"
+          property_unit: "Stored volume over time / GB-month"
+          description: "Use actual occupied volume over the declared attributable retention period. Remove overlaps with storage included in hosting or purchased support."
+          amount:
+            expression: "Attributable purchased record occupancy in GB-month divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_confirmation_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: purchased_confirmation_support
+          role: "Purchased execution confirmation support"
+          name: "External execution confirmation reconciliation support procured by the broker"
+          flow_type: "product"
+          property_unit: "Service operator time / h"
+          description: "Use supplier-verified work to match and reconcile the agency confirmation. Separate clearing, fund administration or custody supplied by the same organization."
+          amount:
+            expression: "Attributable actually purchased and verified confirmation support hours divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_confirmation_support
+              source_ids:
+                - usl-annual-2025
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: confirmed_crude_futures_order
+          role: "Confirmed and paid agency crude oil futures order execution"
+          name: "Confirmed and paid institutional agency execution of one listed crude oil futures order"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one reconciled original order only after verifying actual agency execution, the institutional client's receipt and accepted outcome, and execution compensation received."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_execution_close
+              source_ids:
+                - cpc-3-notes
+                - usl-annual-2025
+                - farmland-court-1989
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: trace_broker_resources
+    applies_to: "Direct and shared brokerage resources"
+    rule: "First trace metered or logged activity to the execution service and subdivide distinct desks and supplier services. Allocate common workplace loads with observed equipment duty or causally related broker staff use, computing with attributable provider-measured use, and storage with attributable occupation over time. Reconcile directly traced, allocated and remaining activity to the same metered or supplier total."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: reconcile_parent_and_exceptions
+    applies_to: "Fills, partial completion and corrections"
+    rule: "Count only original orders with a confirmed and paid final outcome. Distinguish full completion from terminal accepted partials. Relate retries, unfilled orders, cancelled work and disputes to the relevant service pool when actual work and attribution are evidenced and record no additional output. Update the original count and cohort for reversals and corrections."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: align_period_and_outsourcing
+    applies_to: "Cross-period work and subcontracted service"
+    rule: "Declare the resource and closeout periods and reconcile prior and subsequent in-scope work to the original cohort once. If a subcontractor supports the broker's deliverable, include its measured service once at the attributable share. An execution record passed to another firm for clearing does not justify adding the latter's function or counting the broker's output twice."
+    source_ids:
+      - farmland-court-1989
+      - ghg-product-standard
+  - rule_id: require_causal_drivers
+    applies_to: "Monetary and activity records"
+    rule: "Establish paid status with commercial records. Amounts paid, transaction values, underlying commodity amounts and asset holdings provide no physical allocation basis. Use a supported measured driver for material shared inputs and hold an unresolved material share out of quantitative use. Require N greater than zero."
+    source_ids:
+      - usl-annual-2025
+      - marex-annual-2024
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_execution_close
+      process_id: "confirm_execution_close"
+      flow_role: "One reconciled compensated brokerage execution"
+      record_type: "Agency mandate, execution and recipient confirmation, brokerage fee receipt and adjustments"
+      raw_fields: "Masked original and successor references, independent party roles, instrument category, order authorization, actual execution and receipt, accepted terminal state, compensation receipt, exclusions and corrections"
+      collection_method: "Match the original order to the performing legal entity's confirmation and independent client acceptance or reconciliation evidence. Verify received execution compensation net of applicable reversals and pass-through charges against the matched record and close the order once."
+      unit: "Item(s)"
+      frequency: "Each original order and material correction"
+      temporal_coverage: "Mandate and actual service through declared closeout cutoff"
+      site_scope: "Actual agency and institutional client and relevant party boundaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Independently matched receipt and commercial records, with terminal status, compensation scope and deduplication evidenced"
+    - protocol_id: cp_workspace_energy
+      process_id: "accept_agency_order"
+      flow_role: "Brokerage workplace electricity"
+      record_type: "Meter and office work records"
+      raw_fields: "Region, supply type, scope, time interval, kWh, operation of relevant equipment and eligible work pool"
+      collection_method: "Match actual office energy to broker activities using direct metering or an apportioned measured pool with cp_service_activity. Reconcile to the site total."
+      unit: "kWh"
+      frequency: "Each observed meter interval"
+      temporal_coverage: "Attributable order intake through close and corrections"
+      site_scope: "Actual agency workplace and physical electricity supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Defined meter boundary, observed driver, reproducible reconciliation"
+    - protocol_id: cp_execution_compute
+      process_id: "provide_order_execution"
+      flow_role: "Actual purchased hosted computing"
+      record_type: "Supplier consumption statement and service definition"
+      raw_fields: "Masked supported function group, actual use, activity basis, interval, region and resource coverage"
+      collection_method: "Use provider-measured virtual processor hours for eligible broker activity. Confirm a matching technology and activity basis and screen for duplicated hosting electricity and storage within bundled resources."
+      unit: "vCPU-h"
+      frequency: "Each applicable supplier interval"
+      temporal_coverage: "Attributable execution and associated corrections"
+      site_scope: "Actual procured computing service and reporting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered supplier resource and matching service definition"
+    - protocol_id: cp_confirmation_storage
+      process_id: "confirm_execution_close"
+      flow_role: "Purchased confirmation and reconciliation storage"
+      record_type: "Supplier measured storage statement"
+      raw_fields: "Region, covered period, occupied GB, GB convention, duration and storage in other supplier packages"
+      collection_method: "Match supplier-evidenced capacity occupation over time to attributable retained records. Check for overlaps with purchased computing and confirmation support."
+      unit: "GB-month"
+      frequency: "Each applicable usage and retention interval"
+      temporal_coverage: "Actual attributable record use and declared retention"
+      site_scope: "Actual digital storage supplier and service region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier reconciled occupancy and coverage report"
+    - protocol_id: cp_confirmation_support
+      process_id: "confirm_execution_close"
+      flow_role: "External broker confirmation support"
+      record_type: "Supplier service scope and activity records"
+      raw_fields: "Masked service evidence, responsibility, delivered task scope, period, relevant operator hours and included digital resources"
+      collection_method: "Use actual supplier operating hours for separately evidenced execution confirmation and reconciliation. Verify that the same task was not included as a distinct paid clearing or client administrative service."
+      unit: "h"
+      frequency: "Each actual purchased support period"
+      temporal_coverage: "Confirmation and supported closeout and corrections"
+      site_scope: "Actual purchased service and relevant operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Documented same-order support and separately verified scope and hours"
+    - protocol_id: cp_service_activity
+      process_id: "accept_agency_order"
+      flow_role: "Causal resource attribution"
+      record_type: "Actual work records, equipment duty and supplier statements"
+      raw_fields: "Masked cohort, scope and stage, time coverage, activity driver, inventory pool and allocation evidence"
+      collection_method: "Split actual agency intake, execution and confirmation work from related functions. Record observed work driving shared use, including attributable exceptions, and reconcile each pool."
+      unit: "h"
+      frequency: "Each activity record or evidenced representative observation"
+      temporal_coverage: "Actual work through the cutoff, with across-period reconciliation"
+      site_scope: "Agency workplace and actual procured service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual task or duty records, documented driver and reconciled totals"
+  calculation_rules:
+    - id: calc_order_count
+      applies_to: "confirmed_crude_futures_order"
+      rule: "Count each eligible and reconciled original order once, respecting the terminal partial rule and adjustments. Require a positive N."
+      inputs:
+        - cp_execution_close
+      output: "Eligible count N in Item(s)"
+      source_ids:
+        - cpc-3-notes
+        - farmland-court-1989
+        - usl-annual-2025
+    - id: calc_workspace_power
+      applies_to: "brokerage_workspace_electricity"
+      rule: "Sum metered or causally apportioned brokerage workplace electricity and divide by N."
+      inputs:
+        - cp_workspace_energy
+        - cp_service_activity
+        - N
+      output: "kWh per completed order"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_execution_compute
+      applies_to: "purchased_execution_compute"
+      rule: "Sum attributable supplier-measured compatible virtual processor hours and divide by N."
+      inputs:
+        - cp_execution_compute
+        - cp_service_activity
+        - N
+      output: "vCPU-h per completed order"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_record_storage
+      applies_to: "purchased_confirmation_storage"
+      rule: "Sum attributable purchased storage occupancy over time in a consistent GB-month basis and divide by N."
+      inputs:
+        - cp_confirmation_storage
+        - cp_service_activity
+        - N
+      output: "GB-month per completed order"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_confirmation_support
+      applies_to: "purchased_confirmation_support"
+      rule: "Sum verified, non-overlapping purchased confirmation support hours and divide by N."
+      inputs:
+        - cp_confirmation_support
+        - cp_execution_close
+        - N
+      output: "h per completed order"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_separate_role
+      applies_to: "Agency and institutional client"
+      requirement: "Identify the actual performing entity and client using contemporaneous records. Establish the eligible agency component independently of a combined invoice or a provider group label."
+      evidence: "Masked mandate, original order, performing broker confirmation and distinct roles"
+    - id: quality_close_and_fee
+      applies_to: "Actual execution, customer receipt and compensation"
+      requirement: "Verify client receipt and acceptance, terminal status, attributable net payment received and corrections. Preserve private evidence in controlled records. A publicly reported annual aggregate cannot substitute for those records."
+      evidence: "Matched time coverage, client and agency statements, confirmation, fee reconciliation and correction log"
+    - id: quality_physical_scope
+      applies_to: "Environmental resource data"
+      requirement: "Match unit, place, period, provider role and coverage for actual resource consumption. Reconcile shared and bundled supplier scope and disclose material gaps, estimates and evidence-backed allocation sensitivity."
+      evidence: "Site measurement, supplier activity and functional scope, verification notes and pool reconciliation"
+validation_rules:
+  - rule_id: validate_execution_scope
+    applies_to: "Actual agency work"
+    rule: "Confirm eligible listed crude oil futures, original mandate and distinct external agency and institutional client roles. Verify scope separation from exchange operation, clearing, custody and client decision-making."
+    source_ids:
+      - cpc-3-notes
+      - usl-annual-2025
+      - farmland-court-1989
+      - marex-annual-2024
+  - rule_id: validate_paid_confirmation
+    applies_to: "Counted original order"
+    rule: "Require actual execution, matching client receipt and final accepted outcome, net execution compensation received and one original order link. Apply the terminal partial and reversal rules. Hold inseparable orders or fees outside the quantified cohort."
+    source_ids:
+      - usl-annual-2025
+      - farmland-court-1989
+      - marex-annual-2024
+  - rule_id: validate_resources
+    applies_to: "Resource measurement and attribution"
+    rule: "Require N greater than zero and source-supported resource quantities and allocation. Check numerator units, site and supplier boundaries and overlapping activities. Hold quantitative use for material unresolved identities, quantities or scopes."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and study verification, apply per completed order for comparable institutional agency execution of listed crude oil futures, matched service and regional scope, accepted order status and resource coverage."
+  excluded_use: "Commodity or fuel life cycle, exchange operator, clearing or custody footprints, options brokerage, other financial services, asset or payment estimates and trading advice"
+  required_metadata: "Masked mandate and parties, eligible instrument category, original order and terminal accepted status, actual execution and received broker compensation scope, resource period and sites, allocation and supplier scope"
+  required_quality_disclosure: "Matched confirmation and compensation completeness, partial and reversed order treatment, amounts and uncertainties, exclusions, supplier overlaps and candidate review status"
+  update_trigger: "Change in agency mandate or instrument scope, execution or confirmation function, fee boundary or reconciliation, resource suppliers, allocation, geography or material corrections"
+data_sources:
+  - id: "cpc-3-notes"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 389–391](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=389)"
+    used_for: "Commodity and non-option derivatives brokerage and distinct options, clearing, custody and exchange operation scopes"
+  - id: "usl-annual-2025"
+    type: "literature"
+    reference: "[United States 12 Month Oil Fund, 2025 Form 10-K, Item 1 (Futures Commission Merchants), Item 7 (Portfolio Expenses) and Note 4, pp. 85–86](https://www.sec.gov/Archives/edgar/data/1405528/000110465926021509/usl-20251231x10k.htm)"
+    used_for: "Actual institutional crude oil futures and accrued bundled commissions, varied intermediary roles and separate custody and venue licensing. No specific execution attribution, fee component or order closeout."
+  - id: "farmland-court-1989"
+    type: "literature"
+    reference: "[United States Court of Appeals for the Eighth Circuit, No. 87-2653, 871 F.2d 1402 (1989), paragraphs 1–4](https://law.resource.org/pub/us/case/reporter/F2/871/871.F2d.1402.87-2653.html)"
+    used_for: "Separate institutional client, actually performed petroleum futures execution, agreed commission and a distinct clearing provider in a contested historical program. No single qualifying order closure or separate received net fee verified."
+  - id: "marex-annual-2024"
+    type: "literature"
+    reference: "[Marex Group, 2024 annual report filed with the SEC, Business Review and Note 5, pp. 178–179](https://www.sec.gov/Archives/edgar/data/1997464/000199746425000022/marexgroupplc2024groupan.htm)"
+    used_for: "Actual separate agency and execution segment commission reporting and clearing division. Group reporting does not identify the study order or its fees."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Inventory boundaries, attributable activity data and allocations"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ec8e1c879ef63c9af4e04fd9dca6944ce13e569c087844be853bb5bf818c8b58"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7460"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7460
+          line: 59
+          column: 1
+        end:
+          offset: 10209
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | External broker accepts an authorized institutional order in eligible crude oil futures for agency execution |\n| starting_condition_role | Start of traceable brokerage work. Include demonstrably attributable shared preparation or capacity in the service cohort. |\n| product_classification_scope | CPC 3.0 71522 limited to external agency execution of one reconciled and paid listed crude oil futures order |\n| recursive_input_rule | Include applicable upstream coverage of actual brokerage workspace energy, procured computing and records and separately procured in-scope confirmation support |\n| upstream_dataset_requirement | Verify resource amount and unit, role, technology, place, period and the boundary of bundled supplier services |\n| disclosure | Declare execution mandate and institutional role, accepted order definition and corrected state, fee reconciliation boundary, excluded functions, observation window and resource gaps |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| capture_exec_work | Broker's service scope | Include actual order intake, execution work for the client, and preparation, receipt verification and reconciliation of the execution confirmation, including attributable corrections. Include only supplier activity that the broker acquired to perform this scope. | cpc-3-notes, farmland-court-1989, ghg-product-standard |\n| split_neighboring_services | Execution versus market infrastructure | Separate client investment decisions and actual exchange operation, clearing, custody, funds and collateral handling, and physical delivery and logistics. Exclude same-provider activities that belong to those functions. Use confirmation data from other functions only as evidence where relevant. | cpc-3-notes, usl-annual-2025, farmland-court-1989, marex-annual-2024 |\n| identify_net_execution | Execution fee and provider | Trace the execution charge and its actual receipt to the specific service. When payment is collected through another party, check the documented beneficiary and received amount net of applicable reversals and identifiable pass-through charges. Record clearance of the service fee separately from clearing the financial contract. | usl-annual-2025, marex-annual-2024 |\n| screen_material_inputs | Agency operation and suppliers | Review material electricity and other facility resources, allocation of equipment use and lifetime, digital inputs, purchased support and waste. Disclose gaps where actual quantities or supplier scope are unresolved. Confirm overlap between supplier service footprints and separately counted resources. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 259
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 68
+          text: "# Institutional agency execution of listed crude oil futures orders"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7460
+              line: 59
+              column: 1
+            end:
+              offset: 7481
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16108"
+      family: "allocation"
+      span:
+        start:
+          offset: 16108
+          line: 188
+          column: 1
+        end:
+          offset: 18142
+          line: 197
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_broker_resources | Direct and shared brokerage resources | First trace metered or logged activity to the execution service and subdivide distinct desks and supplier services. Allocate common workplace loads with observed equipment duty or causally related broker staff use, computing with attributable provider-measured use, and storage with attributable occupation over time. Reconcile directly traced, allocated and remaining activity to the same metered or supplier total. | ghg-product-standard |\n| reconcile_parent_and_exceptions | Fills, partial completion and corrections | Count only original orders with a confirmed and paid final outcome. Distinguish full completion from terminal accepted partials. Relate retries, unfilled orders, cancelled work and disputes to the relevant service pool when actual work and attribution are evidenced and record no additional output. Update the original count and cohort for reversals and corrections. | ghg-product-standard |\n| align_period_and_outsourcing | Cross-period work and subcontracted service | Declare the resource and closeout periods and reconcile prior and subsequent in-scope work to the original cohort once. If a subcontractor supports the broker's deliverable, include its measured service once at the attributable share. An execution record passed to another firm for clearing does not justify adding the latter's function or counting the broker's output twice. | farmland-court-1989, ghg-product-standard |\n| require_causal_drivers | Monetary and activity records | Establish paid status with commercial records. Amounts paid, transaction values, underlying commodity amounts and asset holdings provide no physical allocation basis. Use a supported measured driver for material shared inputs and hold an unresolved material share out of quantitative use. Require N greater than zero. | usl-annual-2025, marex-annual-2024, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 259
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 68
+          text: "# Institutional agency execution of listed crude oil futures orders"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16108
+              line: 188
+              column: 1
+            end:
+              offset: 16148
+              line: 188
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25562"
+      family: "validation"
+      span:
+        start:
+          offset: 25562
+          line: 228
+          column: 1
+        end:
+          offset: 26698
+          line: 236
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_execution_scope | Actual agency work | Confirm eligible listed crude oil futures, original mandate and distinct external agency and institutional client roles. Verify scope separation from exchange operation, clearing, custody and client decision-making. | cpc-3-notes, usl-annual-2025, farmland-court-1989, marex-annual-2024 |\n| validate_paid_confirmation | Counted original order | Require actual execution, matching client receipt and final accepted outcome, net execution compensation received and one original order link. Apply the terminal partial and reversal rules. Hold inseparable orders or fees outside the quantified cohort. | usl-annual-2025, farmland-court-1989, marex-annual-2024 |\n| validate_resources | Resource measurement and attribution | Require N greater than zero and source-supported resource quantities and allocation. Check numerator units, site and supplier boundaries and overlapping activities. Hold quantitative use for material unresolved identities, quantities or scopes. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 259
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 68
+          text: "# Institutional agency execution of listed crude oil futures orders"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25562
+              line: 228
+              column: 1
+            end:
+              offset: 25584
+              line: 228
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "capture_exec_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7460"
+      source_span:
+        start:
+          offset: 8586
+          line: 74
+          column: 1
+        end:
+          offset: 8954
+          line: 74
+          column: 369
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "split_neighboring_services"
+      identity_kind: "explicit"
+      unit_id: "normative_7460"
+      source_span:
+        start:
+          offset: 8955
+          line: 75
+          column: 1
+        end:
+          offset: 9395
+          line: 75
+          column: 441
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "identify_net_execution"
+      identity_kind: "explicit"
+      unit_id: "normative_7460"
+      source_span:
+        start:
+          offset: 9396
+          line: 76
+          column: 1
+        end:
+          offset: 9819
+          line: 76
+          column: 424
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "screen_material_inputs"
+      identity_kind: "explicit"
+      unit_id: "normative_7460"
+      source_span:
+        start:
+          offset: 9820
+          line: 77
+          column: 1
+        end:
+          offset: 10207
+          line: 77
+          column: 388
+    - pointer: "/allocation_rules/0"
+      rule_id: "trace_broker_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_16108"
+      source_span:
+        start:
+          offset: 16221
+          line: 192
+          column: 1
+        end:
+          offset: 16729
+          line: 192
+          column: 509
+    - pointer: "/allocation_rules/1"
+      rule_id: "reconcile_parent_and_exceptions"
+      identity_kind: "explicit"
+      unit_id: "normative_16108"
+      source_span:
+        start:
+          offset: 16730
+          line: 193
+          column: 1
+        end:
+          offset: 17201
+          line: 193
+          column: 472
+    - pointer: "/allocation_rules/2"
+      rule_id: "align_period_and_outsourcing"
+      identity_kind: "explicit"
+      unit_id: "normative_16108"
+      source_span:
+        start:
+          offset: 17202
+          line: 194
+          column: 1
+        end:
+          offset: 17702
+          line: 194
+          column: 501
+    - pointer: "/allocation_rules/3"
+      rule_id: "require_causal_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_16108"
+      source_span:
+        start:
+          offset: 17703
+          line: 195
+          column: 1
+        end:
+          offset: 18140
+          line: 195
+          column: 438
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_execution_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_25562"
+      source_span:
+        start:
+          offset: 25657
+          line: 232
+          column: 1
+        end:
+          offset: 25995
+          line: 232
+          column: 339
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_paid_confirmation"
+      identity_kind: "explicit"
+      unit_id: "normative_25562"
+      source_span:
+        start:
+          offset: 25996
+          line: 233
+          column: 1
+        end:
+          offset: 26364
+          line: 233
+          column: 369
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_25562"
+      source_span:
+        start:
+          offset: 26365
+          line: 234
+          column: 1
+        end:
+          offset: 26696
+          line: 234
+          column: 332
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7460"
+      source_span:
+        start:
+          offset: 7460
+          line: 59
+          column: 1
+        end:
+          offset: 7481
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7460"
+      source_span:
+        start:
+          offset: 7509
+          line: 63
+          column: 1
+        end:
+          offset: 8513
+          line: 70
+          column: 200
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16108"
+      source_span:
+        start:
+          offset: 16108
+          line: 188
+          column: 1
+        end:
+          offset: 16148
+          line: 188
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25562"
+      source_span:
+        start:
+          offset: 25562
+          line: 228
+          column: 1
+        end:
+          offset: 25584
+          line: 228
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ec8e1c879ef63c9af4e04fd9dca6944ce13e569c087844be853bb5bf818c8b58"
+  generated_content_sha256: "sha256:0c938d9f48e0c7cb62c498b5885b01ad6b0283d186513e70429d33845e69b9b6"

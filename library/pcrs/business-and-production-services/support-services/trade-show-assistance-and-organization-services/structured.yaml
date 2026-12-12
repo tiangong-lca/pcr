@@ -1,10 +1,1221 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85942"
-  title: "Trade show assistance and organization services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.trade-show-assistance-and-organization-services"
+  classification_refs: "CPC 3.0 85942, narrower scope covering full in-person B2B exhibit-floor organizer service"
+  covered_products: "Contracted floor planning, stand assignment and standard floor provisions, access administration, show-floor delivery and closeout for one professional trade show edition"
+  excluded_products: "Separately identifiable convention, education and networking, independent booth design and construction, exhibitor products and sales, stand-alone assistance, independently purchased freight or accommodation, attendee travel, separately delivered virtual events, and canceled or partially delivered editions"
+  representative_product: "Completed in-person B2B trade-show exhibit-floor organization service"
+  production_route: "Edition authorization and floor planning → venue setup and exhibitor move-in → live exhibit-floor operations → teardown, venue handback and service closeout"
+  market_state: "Delivered organizer service for a named edition contracted with exhibitors or a commissioning client"
+functional_unit:
+  what: "Deliver the contracted physical exhibit-floor organizer service that connects exhibitors with qualified trade visitors"
+  how_much: "One complete trade show edition's exhibit-floor organizer service"
+  how_well: "Provide agreed locations and opening windows, authorized access, standard floor provisions and exhibitor support, then reconcile handback and disposition with documented exceptions"
+  how_long_or_cycle: "Edition-specific planning and contracting through last contracted exhibit-floor closure, venue handback and documented service closeout"
+  reference_flow_link: "completed_show"
+system_boundary:
+  rules:
+    - rule_id: boundary_delivered_cycle
+      applies_to: "all show processes"
+      rule: "Include edition work for bookings, floor design, contracted access and directory administration, setup, exhibitor assistance, daily operation, teardown, handback and documentation. Include work on failed setup or opening steps that contributed to the completed edition. Include edition-specific off-site office and registration-system support, plus physical inputs at the venue."
+      source_ids:
+        - un-cpc3-trade-show
+        - expo-west-2025-contract
+        - expo-west-2025-ges
+        - expo-west-2025-standards
+        - ghgp-product-standard
+    - rule_id: boundary_client_purchases
+      applies_to: "venue, organizer, exhibitors and their agents"
+      rule: "Identify the buyer and controller of each service element from executed orders. Include organizer-contracted common floor infrastructure, standard drapery, included material handling and organizer-supplied services when applicable. Exclude separately bought custom booth design, construction and removal, exhibitor product and sample production, separately commissioned decoration and freight, buyer product purchases, and independent exhibitor or visitor lodging and travel. Capture organizer-controlled logistics, attributable deliveries and waste routes as distinct exchanges."
+      source_ids:
+        - expo-west-2025-contract
+        - expo-west-2025-ges
+        - expo-west-2025-stand
+        - ghgp-product-standard
+    - rule_id: boundary_other_outputs
+      applies_to: "shared site and mixed programs"
+      rule: "Identify own deliverables and resource boundaries for separately commissioned education, convention, networking, marketplace, virtual content, sponsorship media and travel services. Isolate their attributable inventory and disclose it. Allocate causally shared resources only once. Include in-floor buyer interaction and support integral to the contracted physical show."
+      source_ids:
+        - un-cpc3-trade-show
+        - expo-west-2025-program
+        - expo-west-2025-outcome
+        - ghgp-product-standard
+    - rule_id: boundary_handback
+      applies_to: "setup, live operation and teardown"
+      rule: "Follow reusable organizer assets through return, repair, reuse or disposal. Use rental returns to close the asset custody record and represent return transport as its own exchange. Record waste that the organizer or its in-scope providers actually manage, including any separately collected exhibitor discard transferred to an in-scope waste service. Keep the item's upstream manufacture outside the organizer inventory when independently supplied. Follow each waste stream to documented treatment. Track donations or reusable handovers separately from waste and isolate later recipient use."
+      source_ids:
+        - expo-west-2025-ges
+        - expo-west-2025-stand
+        - anaheim-venue
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Authorized edition with named organizer, exhibitor or commissioning relationship, planned exhibit space, physical floor deliverables and contracted supplier responsibilities"
+  starting_condition_role: "Start of edition-specific foreground activity, with upstream inventories for attributable supply, transport, reusable equipment and treatment"
+  product_classification_scope: "CPC 3.0 85942 limited to a complete contracted organizer service for the physical B2B exhibit floor"
+  recursive_input_rule: "Link a purchased in-scope organization or support package once using its documented activity boundary, or expand supplier records into the stage inventory. Map overlapping service, meter and route coverage before adding residual quantities."
+  upstream_dataset_requirement: "Match place, period and technology for utilities, actual materials, reusable assets or rental, hosted services, organizer freight and waste treatment. Declare the cut points of purchased bundles."
+  disclosure: "Report sites, floor and access scope, allocation drivers, provider responsibilities, included return and waste routes, separately modelled or excluded activities, limitations and final evidence cutoff."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed in-person B2B trade-show exhibit-floor organization service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Named edition and unique edition ID"
+    - "legal organizer and recipient roles"
+    - "venue and occupied halls with floor area"
+    - "dates and hours by phase"
+    - "agreed floor and access deliverables"
+    - "opened floor and actual attendance or badge count definition"
+    - "included suppliers and separate programs"
+    - "venue and contractor closeout records with exceptions and inventory cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_delivery to verify one complete edition. Consolidate the halls, days and orders registered to its edition ID."
+  - id: edition_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared reference flow"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use amounts per declared reference flow. Keep actual measured numerator units and retain the physical drivers used to attribute shared quantities."
+  - id: freight_basis
+    applies_to: "organizer_freight and return_freight"
+    required_property_ref:
+      name: "Mass × distance"
+      uuid: ""
+    required_unit: "t·km"
+    rule: "For each applicable road leg, multiply the attributable carried mass in tonnes by actual kilometers. Document how shared payload and applicable empty return movement are represented in the transport model."
+  - id: area_basis
+    applies_to: "shared metered hall loads"
+    required_property_ref:
+      name: "Area × time"
+      uuid: ""
+    required_unit: "m²·h"
+    rule: "Use affected zone area and actual service hours for area-driven loads only after checking differences in service intensity. Use the same area and time definition for numerator and denominator."
+process_map:
+  - id: planning
+    name: "Edition planning and exhibitor and visitor administration"
+    inclusion: "required"
+    inclusion_condition: "All eligible editions"
+    role: "Scope freeze, floor schedule, supplier commissioning, contracted stand and access administration"
+    quantitative_reference: "per declared reference flow"
+  - id: setup
+    name: "Venue setup and exhibitor move-in coordination"
+    inclusion: "required"
+    inclusion_condition: "All eligible editions"
+    role: "Prepare contracted floor, install common infrastructure and coordinate incoming materials"
+    quantitative_reference: "per declared reference flow"
+  - id: live
+    name: "Exhibit-floor operation"
+    inclusion: "required"
+    inclusion_condition: "All eligible editions"
+    role: "Admit authorized visitors, operate the trade floor and provide contracted exhibitor support"
+    quantitative_reference: "per declared reference flow"
+  - id: closeout
+    name: "Show move-out, venue handback and closeout"
+    inclusion: "required"
+    inclusion_condition: "All eligible editions"
+    role: "Dismantle common infrastructure, reconcile return and waste routes and record completed delivery"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: planning
+    label: "Edition planning and exhibitor and visitor administration"
+    inputs:
+      product:
+        - row_id: planning_electricity
+          role: "Office electricity"
+          name: "Electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Organizer-office electricity supports edition planning and access administration."
+          amount:
+            expression: "Attribute edition planning and access administration electricity by matched meter intervals and workstation log. Exclude separate hosting electricity already upstream."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_planning_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: registration_hosting
+          role: "Registration hosting"
+          name: "Hosted event registration processing service"
+          flow_type: "product"
+          property_unit: "Service use / platform-hour"
+          description: "A supplier may operate the registration and access platform used by the organizer."
+          amount:
+            expression: "Use the contracted and documented in-scope platform hours for registration and access. Separate shared modules by actual usage and record the supplier's inventory coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_registration
+              source_ids:
+                - expo-west-2025-contract
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: setup
+    label: "Venue setup and exhibitor move-in coordination"
+    inputs:
+      product:
+        - row_id: setup_electricity
+          role: "Move-in electricity"
+          name: "Electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "The venue or a temporary electrical feed supplies move-in work before the show opens."
+          amount:
+            expression: "Attribute measured hall and temporary supply electricity to the move-in phase using meter intervals. Reconcile temporary supply against the venue meter."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_setup_power
+              source_ids:
+                - expo-west-2025-ges
+                - ghgp-product-standard
+            ranges: []
+        - row_id: exhibit_drape
+          role: "Common stand drapery"
+          name: "Reusable exhibit booth drape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The standard stand provision draws on a reusable drape stock where that service is contracted."
+          amount:
+            expression: "Record actual installed drape mass, material and asset ID. If shared across editions, apply the documented lifetime service share to upstream embodied burden while retaining installed mass and handling the actual return separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drape
+              source_ids:
+                - expo-west-2025-contract
+                - ghgp-product-standard
+            ranges: []
+        - row_id: organizer_freight
+          role: "Inbound road freight for common floor equipment"
+          name: "Road freight transport service"
+          flow_type: "product"
+          property_unit: "Mass × distance / t·km"
+          description: "The organizer may procure a carrier to deliver its common equipment to the venue receiving point."
+          amount:
+            expression: "Calculate load-attributed tonne-kilometres by carrier and leg. Count only organizer-scope inbound movements not already captured by a supplier inventory. Separate warehouse, road and hall-floor handling by their actual interfaces."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_inbound_freight
+              source_ids:
+                - expo-west-2025-ges
+                - ghgp-product-standard
+            ranges: []
+        - row_id: setup_diesel
+          role: "Diesel for floor handling"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Organizer-controlled handling equipment may consume diesel during make-ready."
+          amount:
+            expression: "If organizer-scope diesel equipment is modelled with its constituent flows, record measured fuel delivered to that equipment during setup. Link corresponding combustion once using actual equipment and emissions coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handling_fuel
+              source_ids:
+                - expo-west-2025-ges
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: live
+    label: "Exhibit-floor operation"
+    inputs:
+      product:
+        - row_id: hall_electricity
+          role: "Live show electricity"
+          name: "Electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Live floor electricity serves lighting, ventilation, access and other in-scope loads."
+          amount:
+            expression: "Attribute grid delivery and any separately metered exhibit-floor sockets to the live floor by interval and zone. Reconcile landlord and tenant readings and keep separately bought booth loads out of the organizer service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_live_utilities
+              source_ids:
+                - anaheim-venue
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hall_water
+          role: "Live hall potable water"
+          name: "Delivered potable water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "The venue supplies potable water to fixtures supporting the in-scope floor service."
+          amount:
+            expression: "Use water submeter or a documented fixture-based share for the exhibit-floor service. Reconcile water for independently operated food service and other venue tenants."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_live_utilities
+              source_ids:
+                - anaheim-venue
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hall_heating_gas
+          role: "Natural gas for hall heating"
+          name: "Natural gas"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Where a fuel-fired venue system is included, the fuel crosses the foreground as a utility input."
+          amount:
+            expression: "If the organizer inventory directly represents venue gas-fired heating, use metered fuel for matched hall zones and hours and document the volume reference conditions. Use the heat service instead where that is the purchased interface."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_live_utilities
+              source_ids:
+                - anaheim-venue
+                - ghgp-product-standard
+            ranges: []
+        - row_id: badge_stock
+          role: "Paper credential stock"
+          name: "Paper badge stock"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Paper substrate consumed in the organizer's access control is an edition input where used."
+          amount:
+            expression: "When actual badges use this substrate, weigh issued and spoiled organizer stock, accounting for unopened stock returned. Log other substrates and separately supplied components separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_badges
+              source_ids:
+                - expo-west-2025-contract
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: hall_wastewater
+          role: "Sanitary wastewater"
+          name: "Sanitary wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Discharge from in-scope sanitary use leaves the venue through the documented collection interface."
+          amount:
+            expression: "Use metered discharge or a supported water balance for the same hall period. Account for water retained, otherwise discharged or separately operated before attributing sewer flow. Link treatment once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_live_utilities
+              source_ids:
+                - anaheim-venue
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+  - id: closeout
+    label: "Show move-out, venue handback and closeout"
+    inputs:
+      product:
+        - row_id: teardown_electricity
+          role: "Move-out electricity"
+          name: "Electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Dismantling and inspection continue to draw electricity after the exhibit floor closes."
+          amount:
+            expression: "Assign metered intervals for dismantling and venue handback. Reconcile against live operation and other uses of the same meter."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closeout_power
+              source_ids:
+                - expo-west-2025-ges
+                - ghgp-product-standard
+            ranges: []
+        - row_id: return_freight
+          role: "Return road freight for common equipment"
+          name: "Road freight transport service"
+          flow_type: "product"
+          property_unit: "Mass × distance / t·km"
+          description: "Organizer-controlled return of common equipment can require an outbound road carrier."
+          amount:
+            expression: "Use actual return weight, destination and route for organizer-scope equipment. Reconcile return transport already included in rental and supplier inventories and identify disposal haulage separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_return_freight
+              source_ids:
+                - expo-west-2025-stand
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_show
+          role: "Delivered exhibit floor"
+          name: "Completed in-person B2B trade-show exhibit-floor organization service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "This is the sole quantitative reference output after edition closure."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - expo-west-2025-outcome
+                - expo-west-2025-exhibitor
+            ranges: []
+      waste:
+        - row_id: cardboard_recycling
+          role: "Corrugated cardboard to recycling"
+          name: "Discarded corrugated cardboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separately collected organizer-scope corrugated board crosses into a verified recycling route."
+          amount:
+            expression: "Use net weight of the separated corrugated cardboard lot transferred to recycling under organizer responsibility. Include live collections recorded at final pickup only once. Track recipient and reject fractions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - anaheim-venue
+                - ghgp-product-standard
+            ranges: []
+        - row_id: residual_waste
+          role: "Non-recyclable residual show waste"
+          name: "Non-recyclable residual show waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Remaining non-recyclable waste crosses to the contracted receiving treatment process."
+          amount:
+            expression: "Use the net weight on organizer-scope residual-waste tickets and link the documented treatment route. Resolve contamination and transfers without counting the same lot twice."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - anaheim-venue
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "venue, organizer and supplier records"
+    rule: "Assign dedicated meters, room records, work orders and material issues directly by edition, zone and phase. Subdivide independently sold convention, accommodation, marketing, freight and exhibitor services before assigning shared loads. Reconcile summed shares against the original meter or supplier total."
+    source_ids:
+      - ghgp-product-standard
+      - expo-west-2025-contract
+      - expo-west-2025-ges
+  - rule_id: allocation_physical
+    applies_to: "genuinely shared service inputs"
+    rule: "Use a causal driver matched to each load and the measured interval. Use zone area-hours for comparable conditioned or lit areas, equipment load-hours or submetering where service intensity differs, dedicated work hours or metered IT use for administration, attributable payload-distance for shared haulage and measured stream mass for shared waste. Validate driver coverage against the entire shared activity, including excluded programs using the same resource. If no defensible physical basis exists, document the data gap and test a justified alternative against plausible attribution."
+    source_ids:
+      - ghgp-product-standard
+      - expo-west-2025-program
+      - anaheim-venue
+  - rule_id: allocation_reuse
+    applies_to: "reusable floor infrastructure"
+    rule: "Allocate manufacture and attributable repairs over documented comparable lifetime uses or use-duration across editions. If use intensity differs, justify the driver and disclose expected remaining uses and sensitivity. Use the actual use, cleaning, transport and discard for this edition. For a rental inventory already amortized to use, include its matched quantity once and reconcile the covered operations."
+    source_ids:
+      - ghgp-product-standard
+      - expo-west-2025-contract
+  - rule_id: allocation_receipts
+    applies_to: "fees, transfers and product transactions"
+    rule: "Exhibit fees, badge fees, promotional fees, sponsorship, surcharges, deposits and refunds are monetary records. Use them to corroborate contract scope and separately reconcile any justified financial allocation. Keep the organizer service count tied to physical delivery. Record a separately marketed material co-product or reuse transfer explicitly if one exists. Disclose recycling and donation treatment and avoid unsupported substitution credits."
+    source_ids:
+      - expo-west-2025-contract
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_planning_power
+      process_id: "planning"
+      flow_role: "planning_electricity"
+      record_type: "Office meter and work log"
+      raw_fields: "Edition ID, meter, timestamp, workstation or office allocation, reconciled period total"
+      collection_method: "Read actual meters and match edition work logs or measured IT time to eligible office intervals. Sum attributable office intervals per declared reference flow."
+      unit: "kWh"
+      frequency: "Each meter interval or documented billing interval"
+      temporal_coverage: "Edition preparation through access mobilization"
+      site_scope: "Organizer offices and in-scope support sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter export, time log, and shared-load reconciliation"
+    - protocol_id: cp_registration
+      process_id: "planning"
+      flow_role: "registration_hosting"
+      record_type: "Hosting contract and usage export"
+      raw_fields: "Supplier, platform module, tenant, actual module-hours, covered workloads, facility scope"
+      collection_method: "Match signed service specification and metered usage to organizer floor registration and access modules. Sum in-scope module hours per declared reference flow, with shared usage allocated once."
+      unit: "platform-hour"
+      frequency: "Each billing period and service change"
+      temporal_coverage: "Registration launch to closure of in-scope access processing"
+      site_scope: "Supplier hosting and contracted platform region"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Contract, usage export and supplier inventory boundary"
+    - protocol_id: cp_setup_power
+      process_id: "setup"
+      flow_role: "setup_electricity"
+      record_type: "Venue interval meter and work order"
+      raw_fields: "Meter, served zone, interval, kWh, phase, temporary supply ID"
+      collection_method: "Match readings to actual move-in work and reconcile meter hierarchy and temporary supplies. Sum non-overlapping setup intervals and allocated loads per declared reference flow."
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "From access for setup to live-open cutoff"
+      site_scope: "In-scope halls, docks and temporary supply circuits"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter log, wiring or meter map, dated work orders"
+    - protocol_id: cp_drape
+      process_id: "setup"
+      flow_role: "exhibit_drape"
+      record_type: "Asset register and issue slip"
+      raw_fields: "Asset ID, textile specification, issued mass, installed mass, return, repair and evidenced uses"
+      collection_method: "Use material records and verified weight or rental specification, then match issue and return. Reconcile installed mass per declared reference flow and apply reuse allocation to embodied burden once."
+      unit: "kg"
+      frequency: "Each issue, repair or return"
+      temporal_coverage: "Setup issuance through teardown and return"
+      site_scope: "Contractor stock and in-scope stands"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Asset register, rental specification, issue and return slips"
+    - protocol_id: cp_inbound_freight
+      process_id: "setup"
+      flow_role: "organizer_freight"
+      record_type: "Carrier manifest and trip record"
+      raw_fields: "Leg ID, buyer, carrier, vehicle, weight, origin, destination, distance, return or bundled coverage"
+      collection_method: "Match organizer purchase and dispatch records to carrier legs and delivered masses. Sum actual attributable inbound legs per declared reference flow."
+      unit: "t·km"
+      frequency: "Each inbound leg"
+      temporal_coverage: "First organizer-controlled delivery through completed load-in"
+      site_scope: "Actual organizer delivery routes and venue receiving point"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Manifest, weigh record, waybill and carrier coverage explanation"
+    - protocol_id: cp_handling_fuel
+      process_id: "setup"
+      flow_role: "setup_diesel"
+      record_type: "Fuel issue or metered fuel log"
+      raw_fields: "Equipment ID, fuel, volume, run hours, work order, owner, coverage"
+      collection_method: "Match fuel issues or consumption readings to actual in-scope equipment and task. Sum attributable diesel per declared reference flow after provider overlap check."
+      unit: "L"
+      frequency: "Each fuel issue or metered task"
+      temporal_coverage: "Actual installation and material handling phases"
+      site_scope: "Organizer-scope venue handling equipment"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Fuel and work log plus equipment and combustion boundary"
+    - protocol_id: cp_live_utilities
+      process_id: "live"
+      flow_role: "hall_electricity, hall_water, hall_heating_gas, hall_wastewater"
+      record_type: "Venue meter and treatment records"
+      raw_fields: "Utility kind, meter, dates, readings, served zones, occupancy, discharge, supply and treatment boundaries"
+      collection_method: "Collect interval data and service boundaries from venue and suppliers. Measure discharge or document a matched water balance. Attribute each utility and discharge separately per declared reference flow."
+      unit: "kWh, m³, and declared gas reference conditions, recorded separately"
+      frequency: "Each interval and utility"
+      temporal_coverage: "Actual live operation including applicable start-up and shutdown"
+      site_scope: "In-scope exhibit halls and connected facility interfaces"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Interval exports, floor plan and services schedule, water balance and sewer arrangement"
+    - protocol_id: cp_badges
+      process_id: "live"
+      flow_role: "badge_stock"
+      record_type: "Badge issue and stock records"
+      raw_fields: "Substrate, lot, issued counts, spoiled count, returned stock, measured unit or lot mass"
+      collection_method: "Check material specification and weigh batches or reconcile measured mass to issues and returns. Sum attributable consumed and spoiled stock per declared reference flow once."
+      unit: "kg"
+      frequency: "Each lot or issue batch"
+      temporal_coverage: "Manufacture receipt, issue and reconciled stock at closeout"
+      site_scope: "Organizer badge counters and stockroom"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Procurement, stock logs and weight evidence"
+    - protocol_id: cp_closeout_power
+      process_id: "closeout"
+      flow_role: "teardown_electricity"
+      record_type: "Venue interval meter and strike log"
+      raw_fields: "Meter, interval, phase, shared use, served zone, kWh"
+      collection_method: "Match teardown and venue handback times to interval data and compare live and venue totals. Sum distinct teardown intervals per declared reference flow."
+      unit: "kWh"
+      frequency: "Each interval"
+      temporal_coverage: "Final exhibit-floor closure to handback"
+      site_scope: "In-scope halls, docks and circuits"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter export, teardown tickets and handback time"
+    - protocol_id: cp_return_freight
+      process_id: "closeout"
+      flow_role: "return_freight"
+      record_type: "Return manifest and supplier dispatch"
+      raw_fields: "Leg ID, carrier, vehicle, mass, actual distance, destination, reuse or waste status, rental scope"
+      collection_method: "Match asset dispatch to carrier and receiving records and isolate independently supplied moves. Sum actual attributable return legs per declared reference flow."
+      unit: "t·km"
+      frequency: "Each return leg"
+      temporal_coverage: "Move-out through confirmed organizer equipment delivery"
+      site_scope: "In-scope venue departures, routes and return destinations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Return waybill, asset receipt and bundle reconciliation"
+    - protocol_id: cp_waste
+      process_id: "closeout"
+      flow_role: "cardboard_recycling, residual_waste"
+      record_type: "Hauler weigh ticket and treatment record"
+      raw_fields: "Lot, type, gross and tare weight, collection phase, contractor, recipient and treatment route"
+      collection_method: "Link container or collection lot to transfer, net mass and actual receiving treatment. Aggregate each waste stream per declared reference flow by lot, stream and destination."
+      unit: "kg"
+      frequency: "Each pickup or processor receipt"
+      temporal_coverage: "Setup through final pickup and confirmed treatment route"
+      site_scope: "In-scope collection points and downstream receiving facilities"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Ticket, transfer note and documented treatment or rejection"
+    - protocol_id: cp_delivery
+      process_id: "closeout"
+      flow_role: "completed_show"
+      record_type: "Executed contract and edition closeout"
+      raw_fields: "Edition ID, organizer, recipients, venue, halls, opening dates, delivered scope, exceptions, handback and closeout date"
+      collection_method: "Verify actual opening and contract delivery against customer or show-management evidence and venue handback. Verify and record one complete edition per declared reference flow."
+      unit: "Item(s)"
+      frequency: "Once per completed edition"
+      temporal_coverage: "Authorization through delivery evidence and closeout"
+      site_scope: "Contracted exhibit-floor scope and accountable organizer"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Executed agreement, actual floor log, acceptance or organizer closeout, and venue handback"
+  calculation_rules:
+    - id: calc_edition_count
+      applies_to: "completed_show"
+      rule: "Record 1 for the unique edition ID when all agreed exhibit-floor requirements are reconciled and closeout is documented. Otherwise withhold the reference output."
+      inputs:
+        - cp_delivery
+        - "signed agreement"
+        - "completed scope"
+      output: "Completed edition in Item(s)"
+      source_ids:
+        - expo-west-2025-contract
+        - expo-west-2025-outcome
+        - expo-west-2025-exhibitor
+    - id: calc_shared_load
+      applies_to: "shared facility, office or supplier resources"
+      rule: "Add direct edition readings to the uncovered shared amount times the edition's applicable driver divided by the sum of matching drivers for all activities served. Check shares against the common measured amount and leave unresolved shares visible."
+      inputs:
+        - "direct records"
+        - "shared meter or provider total"
+        - "excluded program use"
+        - "stage and zone driver records"
+      output: "Attributed physical quantity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+        - anaheim-venue
+        - expo-west-2025-program
+    - id: calc_freight
+      applies_to: "organizer_freight and return_freight"
+      rule: "Sum actual attributable tonnes multiplied by actual kilometers for identified road legs. Record the applicable empty-distance modelling and provider overlap separately."
+      inputs:
+        - cp_inbound_freight
+        - cp_return_freight
+        - "carrier and vehicle"
+        - "leg mass and distance"
+      output: "Attributed road freight in t·km per declared reference flow"
+      source_ids:
+        - expo-west-2025-ges
+        - expo-west-2025-stand
+        - ghgp-product-standard
+    - id: calc_reuse
+      applies_to: "exhibit_drape and other reusable organizer assets"
+      rule: "Multiply the upstream embodied and shared repair inventory by this edition's share of documented comparable lifetime use. Add distinct edition operations once after reconciling rental coverage."
+      inputs:
+        - cp_drape
+        - "measured installation"
+        - "lifetime-use records"
+        - "rental inventory coverage"
+      output: "Allocated upstream asset inventory per declared reference flow"
+      source_ids:
+        - expo-west-2025-contract
+        - ghgp-product-standard
+    - id: calc_discharge
+      applies_to: "hall_wastewater"
+      rule: "Prefer metered discharge. If a matched balance is used, deduct supported retained water and other identified outlets and correct for separate users before deriving untreated sanitary discharge."
+      inputs:
+        - cp_live_utilities
+        - inflow
+        - "retained water"
+        - "other outlets"
+        - "user schedules"
+      output: "Attributed wastewater in m³ per declared reference flow"
+      source_ids:
+        - anaheim-venue
+        - ghgp-product-standard
+    - id: calc_waste_net
+      applies_to: "cardboard_recycling and residual_waste"
+      rule: "Subtract matched tare from gross weight and aggregate distinct lots by stream and confirmed receiver. Represent rejects and subsequent transfers without repeating their original mass."
+      inputs:
+        - cp_waste
+        - "gross and tare"
+        - "lot identifier"
+        - "transfer and treatment receipt"
+      output: "Net mass by waste stream in kg per declared reference flow"
+      source_ids:
+        - anaheim-venue
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: dq_delivery
+      applies_to: "completed_show"
+      requirement: "Verify that contract and delivery refer to the same named entity, place, edition and scope. Identify any material difference from the scheduled floor or opening hours and retain how the contract was resolved."
+      evidence: "Executed agreements, actual hall and access records, exceptions, acceptance or dated closeout and venue handback"
+    - id: dq_supplier_matrix
+      applies_to: "all purchases and bundled services"
+      requirement: "Trace each work order to a buyer, provider, site and phase. Check venue and supplier process boundaries, and separate independently procured exhibitor work and adjacent programs."
+      evidence: "Scope matrix, order and meter IDs, rental and carrier records, independent programs and purchasing exclusions"
+    - id: dq_shared_resources
+      applies_to: "utilities, common infrastructure and support"
+      requirement: "Document actual numerator readings, sources, drivers, completeness and uncertainty. Compare allocations against physical totals and test sensitivity if shared venue activities differ materially."
+      evidence: "Meter coverage and calibration or billing, area-hours or equipment logs, shared calculations and sensitivity"
+    - id: dq_disposition
+      applies_to: "in-scope returned assets and waste"
+      requirement: "Reconcile events, assets and waste lots, including subcontracted routes. Verify returns, treatment and rejected loads. Record unresolved handovers and quantify metering or route gaps when evidence permits."
+      evidence: "Dated asset ledger, receiving records, contractor pickup tickets and treatment evidence"
+    - id: dq_evidence_grades
+      applies_to: "all rows"
+      requirement: "Declare whether site-specific data were observed, physically derived, or replaced by a geographically and technologically justified proxy. Treat missing material data as unresolved. Contextual show totals, offered fees and public marketing statements do not establish actual physical quantities."
+      evidence: "Record provenance, period and site, actual-unit conversions, proxy rationale, evidence gaps and uncertainty"
+validation_rules:
+  - rule_id: validate_output
+    applies_to: "reference output"
+    rule: "Require one unique edition ID, verified completed floor scope and documented closeout for one reference output. Reject an edition count created by summing halls, days, tickets, booths or invoices. Withhold completion for canceled, partially delivered or unverified services."
+    source_ids:
+      - expo-west-2025-contract
+      - expo-west-2025-outcome
+      - ghgp-product-standard
+  - rule_id: validate_subdivision
+    applies_to: "stages and provider ledger"
+    rule: "Confirm that the same scope is used for contracts, time records, metering, supplier ledgers and disposition. Verify that convention, separately purchased exhibitor services and other excluded services are traced separately, and that every material purchased bundle is reconciled once."
+    source_ids:
+      - expo-west-2025-program
+      - expo-west-2025-ges
+      - expo-west-2025-stand
+      - ghgp-product-standard
+  - rule_id: validate_amounts
+    applies_to: "all exchanges"
+    rule: "Require one exchange identity, unit and applicable protocol for every material input and output. Reconcile direct and allocated amounts to the common record on the same interval, preserve separate units for each numerator and disclose all unsupported assumptions or missing records."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: validate_handback
+    applies_to: "reusable assets and managed discards"
+    rule: "Check return, repair, reuse, transfer and waste destinations against material or asset records. Mark a service inventory incomplete if a material treatment route or handback record is unresolved."
+    source_ids:
+      - expo-west-2025-stand
+      - anaheim-venue
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset for a specifically documented edition of a completed in-person B2B exhibit-floor organizer service"
+  downstream_use: "Link one matched edition to an organizer, exhibitor or buyer life cycle model for a declared organizational or service study, reconciling duties and boundaries before attribution"
+  allowed_use: "Use for measured edition-level study or a justified matched comparison with equivalent function, scale, geography, operating phase coverage, service mix and allocation"
+  excluded_use: "Product factors for exhibiting goods, transportation or tourism factors, per-visitor average without separate modelling, general trade show or convention average, and generic Expo West 2025 footprint"
+  required_metadata: "PCR ID and version, named edition, sites and dates, associated delivery and acceptance, contract scope, exhibit floor and attendance definitions, allocated service coverage and dataset source versions"
+  required_quality_disclosure: "Per-process records and uncertainty, supplier overlaps and exclusions, deployment and technology, utilities and waste routes, allocation and sensitivity, missing observations and coverage limits"
+  update_trigger: "New edition or significant change in the scope, venue, supplier bundle, floor operations, shared-load driver, energy supply or waste treatment"
+data_sources:
+  - id: "un-cpc3-trade-show"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Ver. 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=459), p. 459, subclasses 85941 and 85942, consulted 2026-12-03."
+    used_for: "Trade-show organization and support boundary and adjacent convention scope."
+  - id: "expo-west-2025-contract"
+    type: "handbook"
+    reference: "[New Hope Network / Informa Media, Inc., Exhibit Space Contract 2025](https://www.expowest.com/media/expowest.com/EW25-24606-Booth-Contract-1--983e71970e6a840ba21fba1311e92164.pdf#page=1), p. 1 organizer and dates, Exhibit Space and agreement terms, consulted 2026-12-03."
+    used_for: "Date-matched evidence for offered March 5–7 floor scope, standard drapery, kit, listing, badges and distinct sponsorship terms. A blank form with no executed price or payment evidence."
+  - id: "expo-west-2025-outcome"
+    type: "literature"
+    reference: "[Natural Products Expo West, organizer post-show release, 19 March 2025](https://www.accessnewswire.com/newsroom/en/consumer-and-retail-products/record-breaking-natural-products-expo-west-2025-showcases-significant-1002084), opening and attendance paragraphs, linked from the [Expo West press hub](https://www.expowest.com/press/presshub/), consulted 2026-12-03."
+    used_for: "Confirms that the 44th edition was held. More than 3,000 exhibiting brands and more than 64,000 attendees refer to the reported event overall. These figures do not establish scoped inventory or invoices."
+  - id: "expo-west-2025-exhibitor"
+    type: "literature"
+    reference: "[Peruvian Nature, Expo West 2025 recap, 2 April 2025](https://peruviannature.com/en/peruvian-nature-en-expo-west-2025-innovacion-peruana-en-ingredientes-naturales-y-superalimentos/), opening and booth sections, consulted 2026-12-03."
+    used_for: "First-party actual exhibitor use of the physical show on March 5–7 to present products and meet trade participants."
+  - id: "expo-west-2025-program"
+    type: "literature"
+    reference: "[New Hope Network, Expo West takeaways from Wednesday, March 5, 2025](https://www.newhope.com/natural-products-expos/natural-products-expo-west-takeaways-from-wednesday-march-5-2025), opening program and floor recap, consulted 2026-12-03."
+    used_for: "Direct distinction between a keynote in a Marriott ballroom and trade-show opening in the convention center halls."
+  - id: "expo-west-2025-ges"
+    type: "handbook"
+    reference: "[GES Expresso, Expo West 2025 Move-In Notice](https://ordering.ges.com/022601849/movein_notice), target floorplan, key dates and times, advance and direct shipping and exhibitor checklists, consulted 2026-12-03."
+    used_for: "Scheduled staging from March 1–5 and separately ordered options for shipment and handling. Shows why warehouse, carrier, venue handling and buyer boundaries must be evidenced."
+  - id: "expo-west-2025-stand"
+    type: "literature"
+    reference: "[Purple Exhibits, Machu Picchu Foods Booth at Expo West 2025](https://purpleexhibits.com/machu-picchu/), Hall B booth 2147 gallery and What Purple Exhibits delivered, consulted 2026-12-03."
+    used_for: "First-party evidence of a separately delivered custom stand design, fabrication, freight, installation and dismantling for an exhibitor."
+  - id: "expo-west-2025-standards"
+    type: "literature"
+    reference: "[New Hope Network, Three decades of natural gatekeepers](https://www.newhope.com/business-management/three-decades-of-natural-gatekeepers), Natural Products Expo West 2025 subsection, consulted 2026-12-03."
+    used_for: "Organizer's first-party evidence of pre-show screening, actual show-floor checks and post-show follow-up. Reported audit count is descriptive activity evidence."
+  - id: "anaheim-venue"
+    type: "official_guidance"
+    reference: "[City of Anaheim, Convention, Sports & Entertainment](https://www.anaheim.net/2595/Convention-Sports-Entertainment), convention center ownership and operator section, and [Meet in Anaheim, Green Initiatives](https://www.visitanaheim.org/meetings/anaheim-convention-center/sustainability/), venue operating and waste services, consulted 2026-12-03."
+    used_for: "Distinct venue operator and utility and collection practices. These pages do not supply 2025 edition readings or treatment tonnage."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–10, consulted 2026-12-03."
+    used_for: "Completeness, data quality, subdivision, physical allocation, waste treatment and uncertainty guidance for product GHG studies."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:06ce7a3f0d1ab73f0be7496b2c174089a6682f99098d9695468a0c560ca0e8f8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7401"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7401
+          line: 61
+          column: 1
+        end:
+          offset: 11344
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized edition with named organizer, exhibitor or commissioning relationship, planned exhibit space, physical floor deliverables and contracted supplier responsibilities |\n| starting_condition_role | Start of edition-specific foreground activity, with upstream inventories for attributable supply, transport, reusable equipment and treatment |\n| product_classification_scope | CPC 3.0 85942 limited to a complete contracted organizer service for the physical B2B exhibit floor |\n| recursive_input_rule | Link a purchased in-scope organization or support package once using its documented activity boundary, or expand supplier records into the stage inventory. Map overlapping service, meter and route coverage before adding residual quantities. |\n| upstream_dataset_requirement | Match place, period and technology for utilities, actual materials, reusable assets or rental, hosted services, organizer freight and waste treatment. Declare the cut points of purchased bundles. |\n| disclosure | Report sites, floor and access scope, allocation drivers, provider responsibilities, included return and waste routes, separately modelled or excluded activities, limitations and final evidence cutoff. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_delivered_cycle | all show processes | Include edition work for bookings, floor design, contracted access and directory administration, setup, exhibitor assistance, daily operation, teardown, handback and documentation. Include work on failed setup or opening steps that contributed to the completed edition. Include edition-specific off-site office and registration-system support, plus physical inputs at the venue. | un-cpc3-trade-show; expo-west-2025-contract; expo-west-2025-ges; expo-west-2025-standards; ghgp-product-standard |\n| boundary_client_purchases | venue, organizer, exhibitors and their agents | Identify the buyer and controller of each service element from executed orders. Include organizer-contracted common floor infrastructure, standard drapery, included material handling and organizer-supplied services when applicable. Exclude separately bought custom booth design, construction and removal, exhibitor product and sample production, separately commissioned decoration and freight, buyer product purchases, and independent exhibitor or visitor lodging and travel. Capture organizer-controlled logistics, attributable deliveries and waste routes as distinct exchanges. | expo-west-2025-contract; expo-west-2025-ges; expo-west-2025-stand; ghgp-product-standard |\n| boundary_other_outputs | shared site and mixed programs | Identify own deliverables and resource boundaries for separately commissioned education, convention, networking, marketplace, virtual content, sponsorship media and travel services. Isolate their attributable inventory and disclose it. Allocate causally shared resources only once. Include in-floor buyer interaction and support integral to the contracted physical show. | un-cpc3-trade-show; expo-west-2025-program; expo-west-2025-outcome; ghgp-product-standard |\n| boundary_handback | setup, live operation and teardown | Follow reusable organizer assets through return, repair, reuse or disposal. Use rental returns to close the asset custody record and represent return transport as its own exchange. Record waste that the organizer or its in-scope providers actually manage, including any separately collected exhibitor discard transferred to an in-scope waste service. Keep the item's upstream manufacture outside the organizer inventory when independently supplied. Follow each waste stream to documented treatment. Track donations or reusable handovers separately from waste and isolate later recipient use. | expo-west-2025-ges; expo-west-2025-stand; anaheim-venue; ghgp-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 9
+              column: 1
+            end:
+              offset: 265
+              line: 9
+              column: 50
+          text: "# Trade show assistance and organization services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7401
+              line: 61
+              column: 1
+            end:
+              offset: 7422
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26434"
+      family: "allocation"
+      span:
+        start:
+          offset: 26434
+          line: 368
+          column: 1
+        end:
+          offset: 28783
+          line: 377
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | venue, organizer and supplier records | Assign dedicated meters, room records, work orders and material issues directly by edition, zone and phase. Subdivide independently sold convention, accommodation, marketing, freight and exhibitor services before assigning shared loads. Reconcile summed shares against the original meter or supplier total. | ghgp-product-standard; expo-west-2025-contract; expo-west-2025-ges |\n| allocation_physical | genuinely shared service inputs | Use a causal driver matched to each load and the measured interval. Use zone area-hours for comparable conditioned or lit areas, equipment load-hours or submetering where service intensity differs, dedicated work hours or metered IT use for administration, attributable payload-distance for shared haulage and measured stream mass for shared waste. Validate driver coverage against the entire shared activity, including excluded programs using the same resource. If no defensible physical basis exists, document the data gap and test a justified alternative against plausible attribution. | ghgp-product-standard; expo-west-2025-program; anaheim-venue |\n| allocation_reuse | reusable floor infrastructure | Allocate manufacture and attributable repairs over documented comparable lifetime uses or use-duration across editions. If use intensity differs, justify the driver and disclose expected remaining uses and sensitivity. Use the actual use, cleaning, transport and discard for this edition. For a rental inventory already amortized to use, include its matched quantity once and reconcile the covered operations. | ghgp-product-standard; expo-west-2025-contract |\n| allocation_receipts | fees, transfers and product transactions | Exhibit fees, badge fees, promotional fees, sponsorship, surcharges, deposits and refunds are monetary records. Use them to corroborate contract scope and separately reconcile any justified financial allocation. Keep the organizer service count tied to physical delivery. Record a separately marketed material co-product or reuse transfer explicitly if one exists. Disclose recycling and donation treatment and avoid unsupported substitution credits. | expo-west-2025-contract; ghgp-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 9
+              column: 1
+            end:
+              offset: 265
+              line: 9
+              column: 50
+          text: "# Trade show assistance and organization services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26434
+              line: 368
+              column: 1
+            end:
+              offset: 26474
+              line: 368
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41051"
+      family: "validation"
+      span:
+        start:
+          offset: 41051
+          line: 417
+          column: 1
+        end:
+          offset: 42633
+          line: 426
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_output | reference output | Require one unique edition ID, verified completed floor scope and documented closeout for one reference output. Reject an edition count created by summing halls, days, tickets, booths or invoices. Withhold completion for canceled, partially delivered or unverified services. | expo-west-2025-contract; expo-west-2025-outcome; ghgp-product-standard |\n| validate_subdivision | stages and provider ledger | Confirm that the same scope is used for contracts, time records, metering, supplier ledgers and disposition. Verify that convention, separately purchased exhibitor services and other excluded services are traced separately, and that every material purchased bundle is reconciled once. | expo-west-2025-program; expo-west-2025-ges; expo-west-2025-stand; ghgp-product-standard |\n| validate_amounts | all exchanges | Require one exchange identity, unit and applicable protocol for every material input and output. Reconcile direct and allocated amounts to the common record on the same interval, preserve separate units for each numerator and disclose all unsupported assumptions or missing records. | ghgp-product-standard |\n| validate_handback | reusable assets and managed discards | Check return, repair, reuse, transfer and waste destinations against material or asset records. Mark a service inventory incomplete if a material treatment route or handback record is unresolved. | expo-west-2025-stand; anaheim-venue; ghgp-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 9
+              column: 1
+            end:
+              offset: 265
+              line: 9
+              column: 50
+          text: "# Trade show assistance and organization services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41051
+              line: 417
+              column: 1
+            end:
+              offset: 41073
+              line: 417
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_delivered_cycle"
+      identity_kind: "explicit"
+      unit_id: "normative_7401"
+      source_span:
+        start:
+          offset: 8787
+          line: 76
+          column: 1
+        end:
+          offset: 9332
+          line: 76
+          column: 546
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_client_purchases"
+      identity_kind: "explicit"
+      unit_id: "normative_7401"
+      source_span:
+        start:
+          offset: 9333
+          line: 77
+          column: 1
+        end:
+          offset: 10083
+          line: 77
+          column: 751
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_other_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_7401"
+      source_span:
+        start:
+          offset: 10084
+          line: 78
+          column: 1
+        end:
+          offset: 10608
+          line: 78
+          column: 525
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_handback"
+      identity_kind: "explicit"
+      unit_id: "normative_7401"
+      source_span:
+        start:
+          offset: 10609
+          line: 79
+          column: 1
+        end:
+          offset: 11342
+          line: 79
+          column: 734
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_26434"
+      source_span:
+        start:
+          offset: 26547
+          line: 372
+          column: 1
+        end:
+          offset: 26986
+          line: 372
+          column: 440
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_26434"
+      source_span:
+        start:
+          offset: 26987
+          line: 373
+          column: 1
+        end:
+          offset: 27698
+          line: 373
+          column: 712
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_reuse"
+      identity_kind: "explicit"
+      unit_id: "normative_26434"
+      source_span:
+        start:
+          offset: 27699
+          line: 374
+          column: 1
+        end:
+          offset: 28212
+          line: 374
+          column: 514
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_receipts"
+      identity_kind: "explicit"
+      unit_id: "normative_26434"
+      source_span:
+        start:
+          offset: 28213
+          line: 375
+          column: 1
+        end:
+          offset: 28781
+          line: 375
+          column: 569
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_41051"
+      source_span:
+        start:
+          offset: 41146
+          line: 421
+          column: 1
+        end:
+          offset: 41534
+          line: 421
+          column: 389
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_subdivision"
+      identity_kind: "explicit"
+      unit_id: "normative_41051"
+      source_span:
+        start:
+          offset: 41535
+          line: 422
+          column: 1
+        end:
+          offset: 41965
+          line: 422
+          column: 431
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_amounts"
+      identity_kind: "explicit"
+      unit_id: "normative_41051"
+      source_span:
+        start:
+          offset: 41966
+          line: 423
+          column: 1
+        end:
+          offset: 42311
+          line: 423
+          column: 346
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_handback"
+      identity_kind: "explicit"
+      unit_id: "normative_41051"
+      source_span:
+        start:
+          offset: 42312
+          line: 424
+          column: 1
+        end:
+          offset: 42631
+          line: 424
+          column: 320
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7401"
+      source_span:
+        start:
+          offset: 7401
+          line: 61
+          column: 1
+        end:
+          offset: 7422
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7401"
+      source_span:
+        start:
+          offset: 7450
+          line: 65
+          column: 1
+        end:
+          offset: 8714
+          line: 72
+          column: 219
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26434"
+      source_span:
+        start:
+          offset: 26434
+          line: 368
+          column: 1
+        end:
+          offset: 26474
+          line: 368
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41051"
+      source_span:
+        start:
+          offset: 41051
+          line: 417
+          column: 1
+        end:
+          offset: 41073
+          line: 417
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:06ce7a3f0d1ab73f0be7496b2c174089a6682f99098d9695468a0c560ca0e8f8"
+  generated_content_sha256: "sha256:67e5233c3efa4e148c447deba79fca6e724ffb5b931d04a56c87c9967ec16cd2"

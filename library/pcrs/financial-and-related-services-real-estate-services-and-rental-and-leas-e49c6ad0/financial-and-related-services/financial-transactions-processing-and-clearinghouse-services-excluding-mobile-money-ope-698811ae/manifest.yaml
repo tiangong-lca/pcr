@@ -1,37 +1,99 @@
 schema_version: 1
-id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.financial-transactions-processing-and-clearinghouse-services-excluding-mobile-money-ope-698811ae
+id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.financial-transactions-processing-and-clearinghouse-services-excluding-mobile-money-ope-698811ae"
 title:
-  en-US: "Financial transactions processing and clearinghouse services, excluding mobile money operators and digital wallets"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Domestic batch clearing of customer credit transfers"
+  zh-CN: "国内客户贷记转账批量清算"
+version: "0.1.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "71593"
     title: "Financial transactions processing and clearinghouse services, excluding mobile money operators and digital wallets"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scientific_review: "pending"
+  translation_review: "pending_independent_review"
+  semantic_boundary:
+    classification_scope: "CPC 3.0 subclass 71593 includes clearing payment orders, plus other transaction services. This PCR covers its domestic single-currency batch credit-transfer clearing subset only. Securities transaction processing (71523), mobile money and digital wallets using financial information (71594), and settlement outside the operator handoff are excluded. Classifier acceptance remains a separate decision."
+  unresolved_flow_identities:
+    - row_id: "cleared_credit_output"
+      selected_flow: "Domestic batch-cleared customer credit-transfer instruction"
+      reason: "No public flow with the exact accepted-handoff count basis could be directly verified."
+    - row_id: "intake_electricity"
+      selected_flow: "Alternating current"
+      reason: "Location, voltage and grid mix will be specified from the actual supply."
+    - row_id: "batch_electricity"
+      selected_flow: "Alternating current"
+      reason: "Location, voltage and grid mix will be specified from the actual supply."
+    - row_id: "handoff_electricity"
+      selected_flow: "Alternating current"
+      reason: "Location, voltage and grid mix will be specified from the actual supply."
+    - row_id: "shared_facility_electricity"
+      selected_flow: "Alternating current"
+      reason: "Location, voltage and grid mix will be specified from the actual facility supply."
+    - row_id: "hosted_compute"
+      selected_flow: "Reserved virtual server hosting"
+      reason: "Provider configuration, time-based delivery unit and inventory boundary require verification."
+    - row_id: "server_manufacture"
+      selected_flow: "Rack-mounted clearing server"
+      reason: "The actual equipment configuration and compatible upstream manufacture flow require verification."
+    - row_id: "cooling_tap_water"
+      selected_flow: "Tap water"
+      reason: "The actual municipal supply quality, location and matching identity require verification."
+    - row_id: "spent_ups_battery"
+      selected_flow: "Spent lead-acid battery"
+      reason: "The actual battery specification, waste class and treatment route require verification."
+  unresolved_evidence:
+    - "Clearing acceptance logs, workload and meter reconciliation, installed lifetimes, reserve allocation and supplier inventories are required to build a specific dataset."
+    - "No compatible quantitative ranges were established for the exact clearing reference and boundary. Require foreground records for actual site electricity and other applicable exchanges."
+  range_evidence_needs:
+    - row_ids:
+        - "intake_electricity"
+        - "batch_electricity"
+        - "handoff_electricity"
+        - "shared_facility_electricity"
+        - "hosted_compute"
+        - "server_manufacture"
+        - "cooling_tap_water"
+        - "spent_ups_battery"
+      reason: "Workload, regional supply, reserve architecture and supplier coverage vary; observed quantities and allocation evidence are required for the declared site and operating period."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T09:05:59Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-001.md#cpc-71593
+    code: "71593"
+    mapping_type: narrower
+    scope: 境内单币种 ACH 定时批量清算，处理银行间客户贷记指令，至收款参与方分发有凭据且可归属的净额交接获接收为止。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-001.json
+updated_at_utc: "2026-12-02T09:00:19.132Z"

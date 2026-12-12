@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.convention-assistance-and-organization-services
 title:
-  en-US: "Convention assistance and organization services"
-  zh-CN: null
-status: scaffold
+  en-US: "Organization of an in-person professional association convention edition"
+  zh-CN: "专业协会实体会议的单届组织服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: "0.1.0"
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,55 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85941"
     title: "Convention assistance and organization services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "Organization and delivery by a professional association of one completed and closed venue-based convention edition with an evidenced professional program, controlled delegate access and reconciled supplier delivery. Independent digitally programmed, travel, accommodation and trade show services are separate."
+  classification_review:
+    status: accepted
+    scope: "The subclass covers general convention and congress organization and separate assistance. This PCR covers completed and closed in-person professional association convention editions only."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: completed_edition
+      reason: "No scoped product-flow UUID is confirmed. The native count property and unit group establish the measurement only."
+    - row_id: office_electricity
+      reason: "Confirm actual association work site, electrical supply and voltage before selecting a matching exchange."
+    - row_id: registration_hosting
+      reason: "Confirm whether external compute was purchased and determine region, instance and covered services before identifying the exchange."
+    - row_id: meeting_room_service
+      reason: "Verify room category, time unit and actual bundled or residual service before selecting an exchange and corresponding upstream dataset."
+    - row_id: venue_electricity
+      reason: "Verify metered site, actual electrical supply and voltage and eliminate supplier inventory overlap before selecting the exchange."
+    - row_id: projector_rental
+      reason: "Verify actual use, asset type, supplier scope and any equipment lifecycle coverage before selecting an exchange."
+    - row_id: catered_lunch
+      reason: "Verify occurrence, actual purchased service and menu type before selecting an exchange."
+    - row_id: residual_waste
+      reason: "Verify separately measured waste composition and treatment route before selecting a matching exchange."
+  unresolved_evidence:
+    - "PCMA, Visit Austin and the city programme substantiate a delivered professional convention, commercial access offering, mixed delegate routes and distinct host and online roles. They do not provide a matched edition-specific organizer sign-off, supplier closeout and settlement or delegate-level payment evidence."
+    - "No measured site or supplier inventory quantities, evidence-backed ranges, material overlap fractions or matched background inventories were verified for this route. Obtain edition logs, supplier coverage, actual quantities and upstream matches before quantitative use."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T17:16:17Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-019.md#cpc-85941
+    code: "85941"
+    mapping_type: narrower
+    scope: 协会组织并完成一届在实体会场举行、受控注册、以专业教育与交流为主的会议，观察实际日程、会务供应商交接及收口。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-019.json

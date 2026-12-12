@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-service-for-residential-care-activities
 title:
-  en-US: "Intermediation service for residential care activities"
-  zh-CN: null
-status: scaffold
+  en-US: Facility-paid intermediation for admission to assisted living
+  zh-CN: 机构付费的辅助生活入住转介服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,40 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85730"
-    title: "Intermediation service for residential care activities"
-    mapping_type: exact
+    title: Intermediation service for residential care activities
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: One family-initiated referral by an independent intermediary for actual accepted admission and move-in to an independent US assisted living residence, where the facility pays the evidenced net referral fee and settlement is closed.
+  classification_review:
+    status: accepted
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: coordination_electricity
+      reason: Confirm actual direct electricity supply and workload boundary for referral coordination.
+    - row_id: referral_compute
+      reason: Confirm separately supplied compute and capacity-specific instance-hours and upstream coverage.
+    - row_id: closeout_electricity
+      reason: Confirm separately attributable resource scope for evidence handling and actual administrative settlement or correction work.
+    - row_id: closed_admission_referral
+      reason: A scoped service flow UUID is unverified. Native Item(s) establishes the count basis.
+  unresolved_evidence:
+    - The original facility-specific verified review reports actual family interaction with the referral intermediary and subsequent actual move-in. It does not verify the historic referral assignment, contract attribution, facility payment, settlement, amendments or contemporaneous facility status.
+    - The current state facility record, dated operator terms, methodology, 2017 federal market analysis and separate Nevada hearing support category and role boundaries in their own settings. They do not establish the review case's private terms, actual fees, timing or historical licensing.
+    - Actual intermediary physical quantities, upstream supplier boundaries and material shared operations require measured or documented evidence. No quantities, ranges or clinical or care details are inferred.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:21:55Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-039.md#cpc-85730
+    code: "85730"
+    mapping_type: narrower
+    scope: 受家庭委托，转介至独立辅助起居住宿机构，经独立确认完成实际入住、同一转介的机构付费已结清且净值为正的一次服务。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-039.json

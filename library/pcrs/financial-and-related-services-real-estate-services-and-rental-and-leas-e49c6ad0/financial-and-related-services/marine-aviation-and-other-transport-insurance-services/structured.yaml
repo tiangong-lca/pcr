@@ -1,10 +1,798 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71332"
-  title: "Marine, aviation, and other transport insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.marine-aviation-and-other-transport-insurance-services"
+  classification_refs: "CPC 3.0 71332, narrower direct hull insurance for commercial freight vessels"
+  covered_products: "One actual effective interval of separately attributable hull coverage provided by a direct insurer for one commercial freight vessel"
+  excluded_products: "P&I and other liability cover, freight cargo insurance, stand-alone insurance brokerage and reinsurance, passenger-only or non-commercial vessel insurance, other transport modes, vessel ownership and operation, freight carriage, repairs and salvage"
+  representative_product: "One contractually evidenced in-force hull coverage interval for one commercially deployed cargo barge"
+  production_route: "Assess submitted hull exposure and accept terms → bind and issue hull cover → administer the effective cover → perform any attributable hull claim work"
+  market_state: "Accepted hull coverage carried through its documented effective interval with any subsequent work linked to that interval"
+functional_unit:
+  what: "Assume and administer the defined risk of physical loss of or damage to the hull of an identified commercial freight vessel under a direct policy"
+  how_much: "One documented continuous effective hull coverage interval for one vessel in one direct insurer's policy component"
+  how_well: "Verify the bound hull terms, vessel's commercial freight use, insurer and covered parties, insured interest, scope of covered hull risk, limits, deductibles, exclusions and any hull claim or unresolved follow-up"
+  how_long_or_cycle: "Use the actual interval from attachment for that vessel and component until expiry or earlier cessation. Include attributable work before attachment and hull claim work arising from the interval through documented close-out or the stated observation cutoff."
+  reference_flow_link: "hull_cover_interval"
+system_boundary:
+  rules:
+    - rule_id: boundary_direct_hull
+      applies_to: "covered hull service"
+      rule: "Include risk review and binding work attributable to the effective hull component, policy issuance, in-force administration, endorsements and actual hull claim work. Verify commercial freight use and distinguish the hull interest and covered parties from separate P&I, freight cargo insurance and other coverage. Screen bundled policies only where the hull service can be separated by evidence."
+      source_ids:
+        - unsd-cpc3-transport-insurance-2025
+        - us-ca5-5801-continental-1993
+    - rule_id: boundary_claim_work
+      applies_to: "hull claim activity"
+      rule: "Include actual insurer review, adjustment and disposition work linked to the hull interval, including a commissioned hull damage assessment if the insurer received it. Include attributable work on denied or reopened claims where performed. Keep vessel manufacture and operation, freight carriage, towing, physical repairs, salvage, replacement and cargo or other liability activities outside this product. Payment or reimbursement alone establishes a financial transfer. Require evidence of an insurer-commissioned assessment and the provider's delivery before including it."
+      source_ids:
+        - us-ca5-5801-continental-1993
+        - jrc-ilcd-detailed-guidance-2010
+    - rule_id: boundary_operations
+      applies_to: "operating resources and purchased services"
+      rule: "Screen actual office energy, hosting, equipment use, communications, supplies, travel, waste and releases from insurer activities and purchased inputs. Include attributable upstream production, maintenance and end-of-life shares for material resources. Link supplier inventory once and reconcile its electricity, equipment, travel and waste against any separately recorded exchanges."
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+boundary_abstraction:
+  declared_starting_condition: "An identified commercial freight vessel and its insurable interest are submitted for direct hull coverage that subsequently becomes effective"
+  starting_condition_role: "Submitted risk and coverage records establish which insurer, parties, vessel and hull component the underwriting service concerns"
+  product_classification_scope: "Direct hull insurance for commercial freight vessels within the narrower scope of CPC 3.0 subclass 71332"
+  recursive_input_rule: "The vessel and its commercial use establish the insured risk. When a purchased operating input is attributable, link its matching upstream inventory or build its evidenced constituent inventory once."
+  upstream_dataset_requirement: "Match material electricity, office and IT equipment, hosting, communications, transportation, supplies, purchased claim work and waste treatment to observed exchanges and supplier boundaries"
+  disclosure: "State coverage dates and component, services and facilities used, linked provider and allocation boundaries, exclusions and the extent of hull claim follow-up"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Effective direct hull coverage interval for a commercial freight vessel"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "direct insurer key"
+    - "policy component key"
+    - "protected vessel key"
+    - "policyholder and insured-interest details with additional assured roles where applicable"
+    - "commercial freight use and vessel type"
+    - "actual attachment and end dates with time basis and amendments"
+    - "hull scope including covered risks and exclusions"
+    - "limit and deductible with currency"
+    - "separability from other cover components"
+    - "service geography and delivery arrangement"
+    - "claim status and observation cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: verified_hull_cover_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Reconcile one insurer, vessel, policy component and effective interval key under cp_hull_term. Count it once across assureds, continuing endorsements, cargo movements and claims."
+  - id: comparable_hull_intervals
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use the actual duration and match hull cover, vessel use and risk, service delivery and claim observation before pooling or comparing intervals. Report materially different intervals separately."
+process_map:
+  - id: bind
+    name: "Commercial freight vessel hull underwriting and binding"
+    inclusion: "required"
+    inclusion_condition: "Assess hull risk and bind the hull cover that becomes effective for the qualifying vessel"
+    role: "foreground preparation"
+    quantitative_reference: "per reference flow"
+  - id: administer
+    name: "In-force hull coverage administration"
+    inclusion: "required"
+    inclusion_condition: "Verify effective cover and administer the hull component, including applicable endorsements and cover termination"
+    role: "foreground delivery"
+    quantitative_reference: "per reference flow"
+  - id: claims
+    name: "Hull claim handling and follow-up"
+    inclusion: "conditional"
+    inclusion_condition: "Include documented hull-related work for occurrences linked to the effective interval, including work after the term"
+    role: "foreground support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: bind
+    label: "Commercial freight vessel hull underwriting and binding"
+    inputs:
+      product:
+        - row_id: bind_power
+          role: "Electricity for underwriting and binding"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record measured electricity attributable to eligibility review, hull terms and binding at the actual underwriting sites."
+          amount:
+            expression: "Attributable measured electricity per reference flow under cp_bind_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bind_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: administer
+    label: "In-force hull coverage administration"
+    inputs:
+      product:
+        - row_id: admin_power
+          role: "Electricity for in-force administration"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record measured electricity attributable to in-force policy administration. Reconcile shared site totals against binding, claim work and unrelated activity."
+          amount:
+            expression: "Attributable measured electricity per reference flow under cp_admin_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_admin_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: policy_paper
+          role: "Office paper used in hull policy administration"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include uncoated copy paper actually used for attributable documentation if physical copies are used. Reconcile drawn stock and returns."
+          amount:
+            expression: "Attributable paper mass per reference flow under cp_policy_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_policy_paper
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: hull_cover_interval
+          role: "Effective commercial freight vessel hull cover"
+          name: "Effective direct hull coverage interval for a commercial freight vessel"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the documented hull service for the qualifying vessel and effective interval. Record the component, dates and follow-up status."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hull_term
+              source_ids:
+                - unsd-cpc3-transport-insurance-2025
+                - us-ca5-5801-continental-1993
+            ranges: []
+      waste:
+        - row_id: waste_policy_paper
+          role: "Discarded office copy paper"
+          name: "Waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include attributable copy paper leaving the service boundary for waste treatment. Record retained files as retained stock until a discard is observed."
+          amount:
+            expression: "Attributable measured discarded mass per reference flow under cp_policy_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_policy_paper
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      elementary:
+        []
+  - id: claims
+    label: "Hull claim handling and follow-up"
+    inputs:
+      product:
+        - row_id: claims_power
+          role: "Electricity for hull claim handling"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity attributable to actual hull claim tasks, including investigation, communication and disposition, through the stated observation cutoff."
+          amount:
+            expression: "Attributable measured electricity per reference flow under cp_claims_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_claims_power
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+        - row_id: hull_damage_survey
+          role: "Commissioned hull damage assessment"
+          name: "Hull damage survey service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include an independent hull damage assessment only if commissioned and received by the insurer for its hull claim work. Require the scope and delivery record. Reconcile provider travel and equipment within the linked assessment inventory."
+          amount:
+            expression: "Attributable verified survey deliveries per reference flow under cp_hull_survey."
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hull_survey
+              source_ids:
+                - jrc-ilcd-detailed-guidance-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_combined_cover
+    applies_to: "hull and other service components"
+    rule: "Assign hull-only work directly. For a shared measured pool, use the attributable share of a measured driver shown to cause that resource use, such as operating time for equivalent workstation electrical loads. Include the full pool driver and all beneficiary components, including P&I where shared. Separate materially different work or use a workload-specific measured driver. Flag a material gap where the study cannot separate hull and other work."
+    source_ids:
+      - us-ca5-5801-continental-1993
+      - jrc-ilcd-detailed-guidance-2010
+  - rule_id: allocate_occurrence_work
+    applies_to: "hull claims and follow-up"
+    rule: "Assign attributable case workload to the coverage interval in force for the relevant occurrence. Use insurer, vessel, coverage component and occurrence keys to reconcile repeated notices and reopened work. For work serving multiple components, record each supported workload share and reconcile the provider records."
+    source_ids:
+      - us-ca5-5801-continental-1993
+      - jrc-ilcd-detailed-guidance-2010
+  - rule_id: allocate_contract_ledger
+    applies_to: "contract and payment records"
+    rule: "Retain the premium, limit, deductible, recorded loss valuations, reserves, indemnity and recoveries in the contractual ledger. Exclude these amounts as inventory exchanges or workload drivers. A hull entitlement, a settlement and a payment are separate statuses."
+    source_ids:
+      - us-ca5-5801-continental-1993
+      - jrc-ilcd-detailed-guidance-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_hull_term
+      process_id: "administer"
+      flow_role: "hull_cover_interval"
+      record_type: "coverage_record"
+      raw_fields: "Pseudonymized insurer, policy, vessel and insured party keys, insured interests and roles, commercial freight use, bound hull scope and conditions, dates, endorsements, limit, deductible, currency and follow-up cutoff"
+      collection_method: "Match bind or issue proof and the hull schedule to the in-force register, applicable endorsements and reliable commercial-use evidence. Reconcile the actual attachment and end, hull versus P&I and any other component."
+      unit: "Item(s)"
+      frequency: "each term and applicable change"
+      temporal_coverage: "attachment to effective end and linked work through cutoff"
+      site_scope: "direct insurer and insured interest record"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "issued policy or equivalent binding record, in-force register, hull endorsement and commercial-use evidence"
+    - protocol_id: cp_bind_power
+      process_id: "bind"
+      flow_role: "bind_power"
+      record_type: "meter_record"
+      raw_fields: "Meter and supply, kWh, interval, site, attributable activity, measured driver and whole pool"
+      collection_method: "Reconcile direct readings or office metering to binding tasks. Check each shared resource driver against the full population served."
+      unit: "kWh"
+      frequency: "each reporting interval or attributable reading"
+      temporal_coverage: "attributable risk review, terms and binding"
+      site_scope: "actual underwriting sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings or utility records, task records and reconciled shares"
+    - protocol_id: cp_admin_power
+      process_id: "administer"
+      flow_role: "admin_power"
+      record_type: "meter_record"
+      raw_fields: "Meter and supply, kWh, interval, site, attributable activity, measured driver and whole pool"
+      collection_method: "Reconcile direct readings or office metering to the in-force hull administration activities and reconcile their share with other functions."
+      unit: "kWh"
+      frequency: "each reporting interval or attributable reading"
+      temporal_coverage: "hull administration and administrative closure"
+      site_scope: "actual administration sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings or utility records, task records and reconciled shares"
+    - protocol_id: cp_claims_power
+      process_id: "claims"
+      flow_role: "claims_power"
+      record_type: "meter_record"
+      raw_fields: "Meter and supply, kWh, interval, site, original term key, measured driver and whole pool"
+      collection_method: "Reconcile direct readings or office metering to observed hull tasks and linked coverage intervals, including attributable work after expiry."
+      unit: "kWh"
+      frequency: "each reporting interval or attributable reading"
+      temporal_coverage: "actual hull claim work through close-out or cutoff"
+      site_scope: "actual servicing sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings or utility records, linked case tasks and reconciled shares"
+    - protocol_id: cp_policy_paper
+      process_id: "administer"
+      flow_role: "policy_paper, waste_policy_paper"
+      record_type: "material_and_waste_record"
+      raw_fields: "Paper grade, mass or count with supplier sheet mass, attributable draw, returns, retained and discarded mass, date and treatment"
+      collection_method: "Reconcile attributable use from weighed or stock records. Verify waste transfer and treatment from separate discard records. Convert piece counts to mass only with a supported mass per sheet."
+      unit: "kg"
+      frequency: "each documented use period and discard event"
+      temporal_coverage: "attributable use and actual waste transfer in the study"
+      site_scope: "insurer or records processing site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "stock and weight reconciliation, paper specification and waste transfer records"
+    - protocol_id: cp_claim_work
+      process_id: "claims"
+      flow_role: "hull occurrence and workload"
+      record_type: "claim_activity_record"
+      raw_fields: "Pseudonymized original term, component and occurrence keys, dates, actual tasks, activity units, providers, disposition, evidence for hull payment if reported, unresolved follow-up and cutoff"
+      collection_method: "Link work orders, service records and claim disposition to the original hull interval. Keep P&I and hull statuses distinct and substantiate any reported hull payment with a reconciled transaction."
+      unit: "actual activity unit by task, currency in separate contractual ledger"
+      frequency: "each occurrence and work record"
+      temporal_coverage: "occurrence through documented close-out or observation cutoff"
+      site_scope: "insurer and commissioned providers"
+      aggregation_rule: "assign one reconciled workload record or share to the originating hull interval"
+      quality_evidence: "dated claim and task records, provider delivery evidence, documented status and cutoff"
+    - protocol_id: cp_hull_survey
+      process_id: "claims"
+      flow_role: "hull_damage_survey"
+      record_type: "supplier_delivery_record"
+      raw_fields: "Commission, hull occurrence and interval keys, survey scope and delivery, provider inventory and included travel"
+      collection_method: "Match verified delivery to the insurer commission and hull case. Reconcile provided scope, resource records and any linked upstream inventory."
+      unit: "Item(s)"
+      frequency: "each verified delivery"
+      temporal_coverage: "attributable work through close-out or cutoff"
+      site_scope: "actual supplier and work locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "commission, delivered assessment and provider boundary evidence"
+    - protocol_id: cp_other_resources
+      process_id: "administer"
+      flow_role: "other atomic service exchanges"
+      record_type: "direct_or_supplier_record"
+      raw_fields: "Contributing phase, site, resource identity, amount, unit, driver and pool where shared, supplier boundary, waste treatment or release compartment where relevant"
+      collection_method: "Screen hosting, communication, office and IT assets, other energy, supplies, staff travel, wastes and releases across all service phases. Quantify each material exchange from activity logs, measurements or supplier records and assign it to the contributing process."
+      unit: "actual exchange unit"
+      frequency: "each attributable delivery, activity or measurement period"
+      temporal_coverage: "linked work from underwriting through claim observation cutoff"
+      site_scope: "actual contributing sites and providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "use logs, supplier inventory, emission and treatment records, transport record or underlying measurements"
+  calculation_rules:
+    - id: normalize_hull_interval
+      applies_to: "all inventory rows"
+      rule: "For each exchange, divide the reconciled attributable totals by the verified count of distinct qualifying effective intervals. Use one verified interval for an individual case. Pool only comparable intervals under comparable_hull_intervals. A zero or unverified count yields no normalized result."
+      inputs:
+        - cp_hull_term
+        - cp_bind_power
+        - cp_admin_power
+        - cp_claims_power
+        - cp_policy_paper
+        - cp_claim_work
+        - cp_hull_survey
+        - cp_other_resources
+      output: "each exchange quantity per reference flow"
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+    - id: share_operating_resources
+      applies_to: "shared resource pools"
+      rule: "For a homogeneous measured pool, multiply the observed resource total by the eligible hull workload driver divided by the positive whole-pool driver measured for the same period. Verify assigned shares and explained residuals sum to the recorded total."
+      inputs:
+        - "measured resource total"
+        - "eligible driver"
+        - "whole-pool driver and reconciliation"
+      output: "attributable exchange quantity in the measured unit"
+      source_ids:
+        - jrc-ilcd-detailed-guidance-2010
+  data_quality_requirements:
+    - id: quality_hull_term
+      applies_to: "hull_cover_interval"
+      requirement: "Verify in-force hull coverage for the named commercial freight vessel and its recorded insured interests. Retain evidence of the qualifying term and separate hull terms, with protected join keys for the study."
+      evidence: "cp_hull_term, hull schedule, in-force register and commercial freight evidence"
+    - id: quality_claim_observation
+      applies_to: "claim status and actual work"
+      requirement: "Verify documented activities and their case links. Record hull entitlement, disposition and payments separately from P&I. Record the observation cutoff and flag unobserved material follow-up work. Verify absence of claim work from the relevant register and period."
+      evidence: "cp_claim_work, task records, dispositions, payment evidence if reported and coverage of the observation window"
+    - id: quality_operating_inventory
+      applies_to: "material service exchanges"
+      requirement: "Quantify every material exchange from attributable study records and verify flow identity, unit and supplier boundary. Document unresolved identities and unmeasured resources without supplying default values or ranges from the public case."
+      evidence: "site and supplier records, measured pool reconciliation, matched flow identity and completeness log"
+validation_rules:
+  - rule_id: validate_qualifying_hull_cover
+    applies_to: "hull_cover_interval"
+    rule: "Require evidence of actual hull attachment, term, separately attributable coverage, direct insurer and commercial freight use. Check reference qualifiers and count the coverage once per insurer, vessel, hull component and effective term."
+    source_ids:
+      - unsd-cpc3-transport-insurance-2025
+      - us-ca5-5801-continental-1993
+  - rule_id: validate_claim_and_payment
+    applies_to: "claims and transfers"
+    rule: "Link observed hull work to the original term. Verify any asserted hull payment with matched accounting evidence. Reject P&I or cargo payments, owner operation, marine repairs or salvage as hull underwriting inputs. Mark material unresolved follow-up as incomplete at the stated cutoff."
+    source_ids:
+      - us-ca5-5801-continental-1993
+  - rule_id: validate_physical_data
+    applies_to: "contributing operations"
+    rule: "Require traceable exchange units and resources, reconcile shared workloads and supplier boundaries, and flag incomplete material exchanges. Require evidence of comparable duration, coverage, delivery and claim observation before reusing a per-interval inventory."
+    source_ids:
+      - jrc-ilcd-detailed-guidance-2010
+published_dataset_profile:
+  dataset_role: "Foreground process inventory of one separately attributable effective direct hull insurance interval for a commercial freight vessel"
+  downstream_use: "secondary_dataset or background_dataset for the verified purchased insurance service in an eligible organization or value-chain study"
+  allowed_use: "Apply only with matched commercial vessel use, hull scope, term, service route, geography and claim observation"
+  excluded_use: "Estimating vessel operations, cargo supply or carriage, covered-asset or insurance-associated emissions, repair, salvage, premiums or claim entitlement"
+  required_metadata: "All reference qualifiers, verified term, attribution and collection methods, material suppliers, sites and claim follow-up status"
+  required_quality_disclosure: "Evidence gaps and omitted flows, unresolved identity or quantity, pool and provider boundaries, observation cutoff, outstanding material tasks and transferability limits"
+  update_trigger: "Material change to hull scope, actual term, processing resources or service delivery, new claim work within the studied boundary or improved foreground evidence"
+data_sources:
+  - id: "unsd-cpc3-transport-insurance-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 explanatory notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=386), PDF p. 386, subclasses 71332–71334"
+    used_for: "Commercial vessel hull risk within transport insurance, distinction from additional first-party freight cover and non-commercial vessel coverage."
+  - id: "us-ca5-5801-continental-1993"
+    type: "dataset"
+    reference: "[Fifth Circuit, 5801 Associates, Ltd. v. Continental Insurance Company, No. 91-3419, 18 February 1993](https://www.ca5.uscourts.gov/opinions/pub/91/91-3419.0.wpd.pdf#page=2), PDF pp. 1–3, facts, n. 3 and partial judgment; pp. 6–7, coverage findings and disposition"
+    used_for: "Direct hull and P&I on a commercially deployed barge, charterer and additional-assured owner, initial hull denial, actual P&I payment and affirmed owner hull coverage. The decision does not establish hull settlement or payment, full policy dates or environmental quantities."
+  - id: "jrc-ilcd-detailed-guidance-2010"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook Detailed Guidance, JRC48157](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157), 2010, §§7.9.2 and 7.9.3.2, printed pp. 255–257"
+    used_for: "Direct subdivision and physical causality for measured shared resources. The PCR's operational driver and comparability choices require study evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:744ecc864f900098830dcd69fc41a3e9ee95f5118190ed4c81027d6fdb4b7ec6"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6186"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6186
+          line: 56
+          column: 1
+        end:
+          offset: 9149
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified commercial freight vessel and its insurable interest are submitted for direct hull coverage that subsequently becomes effective |\n| starting_condition_role | Submitted risk and coverage records establish which insurer, parties, vessel and hull component the underwriting service concerns |\n| product_classification_scope | Direct hull insurance for commercial freight vessels within the narrower scope of CPC 3.0 subclass 71332 |\n| recursive_input_rule | The vessel and its commercial use establish the insured risk. When a purchased operating input is attributable, link its matching upstream inventory or build its evidenced constituent inventory once. |\n| upstream_dataset_requirement | Match material electricity, office and IT equipment, hosting, communications, transportation, supplies, purchased claim work and waste treatment to observed exchanges and supplier boundaries |\n| disclosure | State coverage dates and component, services and facilities used, linked provider and allocation boundaries, exclusions and the extent of hull claim follow-up |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_direct_hull` | covered hull service | Include risk review and binding work attributable to the effective hull component, policy issuance, in-force administration, endorsements and actual hull claim work. Verify commercial freight use and distinguish the hull interest and covered parties from separate P&I, freight cargo insurance and other coverage. Screen bundled policies only where the hull service can be separated by evidence. | `unsd-cpc3-transport-insurance-2025`, `us-ca5-5801-continental-1993` |\n| `boundary_claim_work` | hull claim activity | Include actual insurer review, adjustment and disposition work linked to the hull interval, including a commissioned hull damage assessment if the insurer received it. Include attributable work on denied or reopened claims where performed. Keep vessel manufacture and operation, freight carriage, towing, physical repairs, salvage, replacement and cargo or other liability activities outside this product. Payment or reimbursement alone establishes a financial transfer. Require evidence of an insurer-commissioned assessment and the provider's delivery before including it. | `us-ca5-5801-continental-1993`, `jrc-ilcd-detailed-guidance-2010` |\n| `boundary_operations` | operating resources and purchased services | Screen actual office energy, hosting, equipment use, communications, supplies, travel, waste and releases from insurer activities and purchased inputs. Include attributable upstream production, maintenance and end-of-life shares for material resources. Link supplier inventory once and reconcile its electricity, equipment, travel and waste against any separately recorded exchanges. | `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 55
+          text: "# Direct hull insurance for commercial freight vessels"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6186
+              line: 56
+              column: 1
+            end:
+              offset: 6207
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15455"
+      family: "allocation"
+      span:
+        start:
+          offset: 15455
+          line: 216
+          column: 1
+        end:
+          offset: 16997
+          line: 224
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_combined_cover` | hull and other service components | Assign hull-only work directly. For a shared measured pool, use the attributable share of a measured driver shown to cause that resource use, such as operating time for equivalent workstation electrical loads. Include the full pool driver and all beneficiary components, including P&I where shared. Separate materially different work or use a workload-specific measured driver. Flag a material gap where the study cannot separate hull and other work. | `us-ca5-5801-continental-1993`, `jrc-ilcd-detailed-guidance-2010` |\n| `allocate_occurrence_work` | hull claims and follow-up | Assign attributable case workload to the coverage interval in force for the relevant occurrence. Use insurer, vessel, coverage component and occurrence keys to reconcile repeated notices and reopened work. For work serving multiple components, record each supported workload share and reconcile the provider records. | `us-ca5-5801-continental-1993`, `jrc-ilcd-detailed-guidance-2010` |\n| `allocate_contract_ledger` | contract and payment records | Retain the premium, limit, deductible, recorded loss valuations, reserves, indemnity and recoveries in the contractual ledger. Exclude these amounts as inventory exchanges or workload drivers. A hull entitlement, a settlement and a payment are separate statuses. | `us-ca5-5801-continental-1993`, `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 55
+          text: "# Direct hull insurance for commercial freight vessels"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15455
+              line: 216
+              column: 1
+            end:
+              offset: 15495
+              line: 216
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25094"
+      family: "validation"
+      span:
+        start:
+          offset: 25094
+          line: 254
+          column: 1
+        end:
+          offset: 26293
+          line: 262
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_qualifying_hull_cover` | hull_cover_interval | Require evidence of actual hull attachment, term, separately attributable coverage, direct insurer and commercial freight use. Check reference qualifiers and count the coverage once per insurer, vessel, hull component and effective term. | `unsd-cpc3-transport-insurance-2025`, `us-ca5-5801-continental-1993` |\n| `validate_claim_and_payment` | claims and transfers | Link observed hull work to the original term. Verify any asserted hull payment with matched accounting evidence. Reject P&I or cargo payments, owner operation, marine repairs or salvage as hull underwriting inputs. Mark material unresolved follow-up as incomplete at the stated cutoff. | `us-ca5-5801-continental-1993` |\n| `validate_physical_data` | contributing operations | Require traceable exchange units and resources, reconcile shared workloads and supplier boundaries, and flag incomplete material exchanges. Require evidence of comparable duration, coverage, delivery and claim observation before reusing a per-interval inventory. | `jrc-ilcd-detailed-guidance-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 55
+          text: "# Direct hull insurance for commercial freight vessels"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25094
+              line: 254
+              column: 1
+            end:
+              offset: 25116
+              line: 254
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_direct_hull"
+      identity_kind: "explicit"
+      unit_id: "normative_6186"
+      source_span:
+        start:
+          offset: 7444
+          line: 71
+          column: 1
+        end:
+          offset: 7961
+          line: 71
+          column: 518
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_claim_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6186"
+      source_span:
+        start:
+          offset: 7962
+          line: 72
+          column: 1
+        end:
+          offset: 8654
+          line: 72
+          column: 693
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6186"
+      source_span:
+        start:
+          offset: 8655
+          line: 73
+          column: 1
+        end:
+          offset: 9147
+          line: 73
+          column: 493
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_combined_cover"
+      identity_kind: "explicit"
+      unit_id: "normative_15455"
+      source_span:
+        start:
+          offset: 15568
+          line: 220
+          column: 1
+        end:
+          offset: 16154
+          line: 220
+          column: 587
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_occurrence_work"
+      identity_kind: "explicit"
+      unit_id: "normative_15455"
+      source_span:
+        start:
+          offset: 16155
+          line: 221
+          column: 1
+        end:
+          offset: 16600
+          line: 221
+          column: 446
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_contract_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_15455"
+      source_span:
+        start:
+          offset: 16601
+          line: 222
+          column: 1
+        end:
+          offset: 16995
+          line: 222
+          column: 395
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_qualifying_hull_cover"
+      identity_kind: "explicit"
+      unit_id: "normative_25094"
+      source_span:
+        start:
+          offset: 25189
+          line: 258
+          column: 1
+        end:
+          offset: 25558
+          line: 258
+          column: 370
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_claim_and_payment"
+      identity_kind: "explicit"
+      unit_id: "normative_25094"
+      source_span:
+        start:
+          offset: 25559
+          line: 259
+          column: 1
+        end:
+          offset: 25935
+          line: 259
+          column: 377
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical_data"
+      identity_kind: "explicit"
+      unit_id: "normative_25094"
+      source_span:
+        start:
+          offset: 25936
+          line: 260
+          column: 1
+        end:
+          offset: 26291
+          line: 260
+          column: 356
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6186"
+      source_span:
+        start:
+          offset: 6186
+          line: 56
+          column: 1
+        end:
+          offset: 6207
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6186"
+      source_span:
+        start:
+          offset: 6235
+          line: 60
+          column: 1
+        end:
+          offset: 7371
+          line: 67
+          column: 176
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15455"
+      source_span:
+        start:
+          offset: 15455
+          line: 216
+          column: 1
+        end:
+          offset: 15495
+          line: 216
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25094"
+      source_span:
+        start:
+          offset: 25094
+          line: 254
+          column: 1
+        end:
+          offset: 25116
+          line: 254
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:744ecc864f900098830dcd69fc41a3e9ee95f5118190ed4c81027d6fdb4b7ec6"
+  generated_content_sha256: "sha256:fbbcb9b6d05c091c5bc338120a8faf654ec6b23948c2a7c9721dae70453a9338"

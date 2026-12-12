@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.services-of-holding-securities-and-other-assets-of-trusts-and-funds-and-similar-financi-950c31ca
 title:
-  en-US: "Services of holding securities and other assets of trusts and funds and similar financial entities"
-  zh-CN: null
-status: scaffold
+  en-US: Annual securities holding and reporting by a passive index-replicating unit investment trust
+  zh-CN: 被动复制指数的单位投资信托年度证券持有与报告服务
+version: 0.1.0
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,42 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71702"
-    title: "Services of holding securities and other assets of trusts and funds and similar financial entities"
-    mapping_type: exact
+    title: Services of holding securities and other assets of trusts and funds and similar financial entities
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  translation_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  classification_review:
+    status: accepted
+    reason: The audited FY2026 SPDR trust filing and the 26 January 2026 US prospectus demonstrate actual pooled securities holding for beneficial unitholders and limit portfolio adjustments to the trust mandate. The proposed scope covers one independently audited annual cycle of a passive equity index-replicating unit investment trust.
+  unresolved_flow_identities:
+    - row_id: trust_annual_holding
+      reason: Verify a native product flow for one audited annual passive unit investment trust holding and reporting cycle. The verified item property and unit group specify only the measurement basis.
+    - row_id: trustee_electricity
+      reason: Verify the applicable electricity flow for each actual geography, voltage and supply boundary.
+    - row_id: securities_custody
+      reason: Verify a separately attributable supplier delivery and match the provider inventory boundary and native unit to the custody exchange.
+    - row_id: trust_recordkeeping
+      reason: Verify a separately attributable supplier delivery and match the provider inventory boundary and native unit to the accounting exchange.
+    - row_id: financial_statement_audit
+      reason: Match the supplier inventory and native flow to the completed annual trust financial statement audit.
+  unresolved_evidence:
+    - The audited public case identifies one completed financial reporting cycle and relevant service functions. It establishes neither an environmental inventory nor the task-level or provider data needed to split delegated work and determine resource use.
+    - Collect actual electricity, workload, supplier inventories and other material physical amounts from the trust's delivery chain. Record unavailable identities, amounts and ranges as gaps. No physical default follows from the financial statements, expense ratios, holdings or recorded transactions.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T18:11:07Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-023.md#cpc-71702
+    code: "71702"
+    mapping_type: narrower
+    scope: One complete fiscal year of a distinct passive equity unit investment trust holding pooled securities for beneficial unitholders, through signed independent financial audit and issue of the corresponding report. Qualify automatic index-mandated adjustments and segregate outside discretionary management.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-023.json

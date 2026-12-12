@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.packaging-services
 title:
-  en-US: "Packaging services"
-  zh-CN: null
-status: scaffold
+  en-US: Contract corrugated case packing of finished retail units
+  zh-CN: 成品零售单元瓦楞纸箱装箱服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
-domains:
-  - "business-and-production-services"
+content_maturity: authored_methodology
+version: 0.1.0
+domains: [ business-and-production-services ]
 modules:
   core:
     - pcr-minimum-content
@@ -18,20 +18,45 @@ modules:
     - allocation
     - data-quality
     - validation-rules
-target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+target_entities: [ flow, process, lifecyclemodel, dataset ]
 languages:
   canonical: en-US
-  available:
-    - en-US
-    - zh-CN
+  available: [ en-US, zh-CN ]
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85400"
-    title: "Packaging services"
-    mapping_type: exact
+    title: Packaging services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: Contract packing of client-owned, finished and individually sealed retail units in a polypropylene-tape-sealed corrugated case to an agreed specification, ending at acceptance at the packing station.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: accepted_case_packing
+      reason: No verified Tiangong service identity and count support for one accepted case-packing operation.
+    - row_id: corrugated_case
+      reason: No verified Tiangong product flow for a supplied formed-ready corrugated fibreboard case on a mass basis.
+    - row_id: polypropylene_sealing_tape
+      reason: No verified Tiangong product flow for polypropylene-backed pressure-sensitive carton-sealing tape as supplied.
+    - row_id: low_voltage_electricity
+      reason: No verified Tiangong electricity identity and supported unit for the actual supply at the line.
+    - row_id: clean_corrugated_case_scrap
+      reason: No verified Tiangong waste flow for separately collected clean corrugated case scrap.
+    - row_id: discarded_polypropylene_tape
+      reason: No verified Tiangong waste flow for separately collected discarded polypropylene-backed carton-sealing tape.
+  unresolved_evidence:
+    - Actual job inventories, meter records, custody losses, treatment routes, and matching background data require site evidence. No default intensity, yield, scrap rate or recycling credit is prescribed.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T09:04:59Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-001.md#cpc-85400
+    code: "85400"
+    mapping_type: narrower
+    scope: 按约定规格接收客户已独立密封的零售单元，装入瓦楞外箱、用聚丙烯基压敏胶带封箱，并在包装工位验收交接。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-001.json

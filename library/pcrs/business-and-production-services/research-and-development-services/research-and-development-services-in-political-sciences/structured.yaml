@@ -1,10 +1,883 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81215"
-  title: "Research and development services in political sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-political-sciences"
+  classification_refs: "CPC 3.0 81215 Research and development services in political sciences, narrower scope"
+  covered_products: "Independent commissioned empirical evaluation comparing the observed administration of a completed election or referendum, with one final report delivered to the commissioning body"
+  excluded_products: "Election operations, campaigns, public-opinion or market polling as a separate supply, compliance or observation alone, theoretical or other political-science R&D outside the declared route, commissioning-body oversight and reuse"
+  representative_product: "One independently produced and delivered study evaluating the administration of one completed election or referendum"
+  production_route: "Document commission and protocol → obtain original research evidence → compare and substantiate findings → quality check and deliver the final report"
+  market_state: "Research service completed at documented delivery of the final report to the commissioning body"
+functional_unit:
+  what: "Supply one independent commissioned empirical evaluation of electoral administration and deliver its final analytical report"
+  how_much: "1 completed and delivered study"
+  how_well: "Records establish a defined commission and independent supplier, an original empirical comparison of administration across bodies or levels, stated evidence coverage and limitations, and documented delivery of the final report"
+  how_long_or_cycle: "From documented authorization of study work through delivery of its final report. Record the observed event period separately from the study work period."
+  reference_flow_link: "completed_evaluation"
+system_boundary:
+  rules:
+    - rule_id: sb_commission
+      applies_to: "study_setup"
+      rule: "Include the supplier's authorized work on the independent study protocol, comparative scope, institutional coverage and preparation of research instruments. Separate the commissioning body's policy, procurement and general oversight functions."
+      source_ids:
+        - electoral-commission-2016
+        - clark-james-2016
+        - ec-pef-2021
+    - rule_id: sb_evidence
+      applies_to: "research_evidence"
+      rule: "Include supplier and subcontractor work on original survey, interview or historical administrative evidence, and research-only observations where used. Include evidence processing, platform use, printing and allocable field travel where documented. Exclude production of pre-existing administrative records and resource use for running the event. For personnel performing both functions, attribute only evidenced extra research activity and document the split."
+      source_ids:
+        - clark-james-2016
+        - ec-pef-2021
+    - rule_id: sb_completion
+      applies_to: "analyze_deliver"
+      rule: "Include research-side comparison, synthesis, validation, drafting, revisions and delivery. Use a delivery record or commissioning-body publication of the identifiable report as evidence of completion. Record formal contractual acceptance separately when known. Keep downstream publication operations, oversight reuse and subsequent public debate outside this research supply boundary."
+      source_ids:
+        - electoral-commission-2016
+        - clark-james-2016
+        - uea-evaluation-2016
+    - rule_id: sb_excluded
+      applies_to: "all stages"
+      rule: "Exclude election operations, campaigning and other activities excluded in section 1. Treat fees, grants and reimbursements as administrative or corroborating records. Collect physical exchanges from meters, measured quantities and supplier activity evidence. Use only aggregated, retrospective methodological descriptors in the inventory and published qualifiers."
+      source_ids:
+        - unsd-cpc3-81215
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Documented authorization of an independent commissioned evaluation of electoral administration, with the research questions, intended output and event scope recorded"
+  starting_condition_role: "The electoral event and administrative records are the subject and evidence of research. The study's documented protocol design and independent observation may start before event completion."
+  product_classification_scope: "The independent research supplier's design, research-only collection, comparative analysis, review and delivery of the final evaluation report for one completed election or referendum"
+  recursive_input_rule: "Reconcile study stages and research subcontractors under one study key. Represent bounded purchased research components and digital services once. Avoid including a whole evaluation dataset again for a component already counted."
+  upstream_dataset_requirement: "Match electricity to actual supplies and periods, transport to actual mode and service, digital inputs to measured or supplier-documented activity and scope, and materials and wastes to actual supply and treatment records."
+  disclosure: "Declare actual work dates, event period and aggregate jurisdiction, location and temporal coverage of research and supplier activity, delivery proof, treatment of equipment manufacture and shared premises, major gaps and allocation."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed independent commissioned electoral administration evaluation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Commissioning body"
+    - "supplier and independence arrangements"
+    - "completed event and aggregate jurisdiction"
+    - "periods for commissioning / research / delivery"
+    - "evaluated administrative levels"
+    - "methods with evidence coverage and comparison limitations"
+    - "final report identifier and evidence of delivery"
+    - "provider and supplier boundary"
+    - "actual activity coverage and material gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_study
+    applies_to: "completed_evaluation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one eligible study when delivery of its final report to the commissioning body is evidenced. Count each commission and linked report once. Drafts, translations, briefings, distribution copies and delivery retries do not add reference outputs."
+  - id: measure_electricity
+    applies_to: "setup_electricity, field_electricity, report_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered electricity or integrate measured power over logged operating time and reconcile the relevant supply boundary. Convert using 1 kWh = 3.6 MJ only when a linked dataset requires MJ."
+  - id: measure_travel
+    applies_to: "passenger_rail"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Sum the documented actual rail segment distances for each research traveller and link to the appropriate rail service. Record only travel attributable to covered research activity."
+process_map:
+  - id: study_setup
+    name: "Study scope and protocol"
+    inclusion: "required"
+    inclusion_condition: "From documented commissioning through setup for the independent evaluation"
+    role: "Scope research question, criteria and evidence collection"
+    quantitative_reference: "Work attributable to the commissioned study"
+  - id: research_evidence
+    name: "Original research evidence"
+    inclusion: "required"
+    inclusion_condition: "Comparative empirical evidence gathered for the study, with in-person activities conditional on actual records"
+    role: "Survey, interviews, review of evidence and independent research observation as applicable"
+    quantitative_reference: "Original evidence work linked to the same study"
+  - id: analyze_deliver
+    name: "Comparison, synthesis and delivery"
+    inclusion: "required"
+    inclusion_condition: "Through final report delivery or closure of a qualifying attempt"
+    role: "Compare evidence, document limits, check and deliver final report"
+    quantitative_reference: "completed_evaluation"
+process_inventory:
+  - id: study_setup
+    label: "Study scope and protocol"
+    inputs:
+      product:
+        - row_id: setup_electricity
+          role: "Study setup electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include metered or physically attributed electricity for protocol development, research design and related provider work."
+          amount:
+            expression: "Attributed setup electricity over the covered study or cohort divided by its matching positive delivery count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_setup_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: research_evidence
+    label: "Original research evidence"
+    inputs:
+      product:
+        - row_id: field_electricity
+          role: "Evidence collection electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include research-side electricity for collection and processing at research operating locations. Reconcile supply with any university, subcontractor or platform inventory."
+          amount:
+            expression: "Attributed evidence-stage electricity over the covered study or cohort divided by its matching positive delivery count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_survey_service
+          role: "External hosted survey service"
+          name: "Hosted questionnaire collection service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include externally hosted research survey processing when used. Use processed questionnaires as a service unit only if the supplier tally and upstream dataset match the service and tally boundary. Respondent counts cited in research reports describe sample coverage."
+          amount:
+            expression: "Supplier-documented processed questionnaire count attributed to research activity divided by the matching positive delivery count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_survey
+              source_ids:
+                - clark-james-2016
+                - ec-pef-2021
+            ranges: []
+        - row_id: voice_call_service
+          role: "Interview voice-call service"
+          name: "Telephone voice-call service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "Include documented telephone interview service when separately supportable. A provider inventory that already covers the relevant calls takes precedence over overlapping separately modelled service."
+          amount:
+            expression: "Recorded attributable call minutes divided by the matching positive delivery count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_calls
+              source_ids:
+                - clark-james-2016
+                - ec-pef-2021
+            ranges: []
+        - row_id: passenger_rail
+          role: "Research passenger rail"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include rail only where evidenced for a research-only interview or observation journey or the physically attributable share of a mixed-purpose leg. Where another mode is evidenced, model its actual service as a distinct exchange with its compatible activity unit."
+          amount:
+            expression: "Documented research rail passenger-distance divided by the matching positive delivery count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_rail
+              source_ids:
+                - clark-james-2016
+                - ec-pef-2021
+            ranges: []
+        - row_id: office_paper
+          role: "Office paper consumed in research"
+          name: "Uncoated office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include uncoated office paper used and supplied by the research team for its original evidence work when evidenced. Separate paper already supplied in an external printing service."
+          amount:
+            expression: "Recorded attributable mass of consumed office paper divided by the matching positive delivery count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: office_paper_waste
+          role: "Separately collected office paper waste"
+          name: "Separately collected waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include the mass of office paper waste actually sent for separate collection and link its observed treatment route. Keep paper still retained as study material outside discarded mass."
+          amount:
+            expression: "Recorded attributable waste paper mass divided by the matching positive delivery count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: analyze_deliver
+    label: "Comparison, synthesis and delivery"
+    inputs:
+      product:
+        - row_id: report_electricity
+          role: "Analysis and delivery electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include electricity attributable to comparative analysis, quality checks, preparation and delivery of the evaluation. Reconcile shared supplier and study resources."
+          amount:
+            expression: "Attributed report-stage electricity over the covered study or cohort divided by its matching positive delivery count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_report_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_evaluation
+          role: "Completed commissioned evaluation"
+          name: "Completed independent commissioned electoral administration evaluation service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one independently supplied and delivered evaluation of one completed event. Record each additional material exchange by its actual physical identity, study stage and protocol. Examples include separate external printing, digital hosting and storage, direct fuel consumption and different transport modes. Track direct emissions only where they occur within the research activity and have attributable evidence. Electricity generation, transport-operator fuel and externally supplied digital infrastructure belong to their respective upstream inventories. No default resource quantity or range is supported for this service."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_study
+              source_ids:
+                - unsd-cpc3-81215
+                - electoral-commission-2016
+                - clark-james-2016
+                - uea-evaluation-2016
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_subdivide
+    applies_to: "shared premises, devices, digital and field resources"
+    rule: "Separate and attribute measured project resources first. For an unavoidable shared resource, use a verified physically related driver, such as measured device load over logged operating time or actual dedicated route segments. Declare the driver, jointly served uses, total and assigned shares, and sensitivity. Staff hours alone are usable only where measured resource use supports that relation."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_study
+    applies_to: "research intermediates and mixed commissions"
+    rule: "Count the single delivered study as sole reference output. Keep the study's interim briefings, research data assembly and review within its inventory. Physically separate a separately contracted service or deliverable where possible. Keep shared amounts with unresolved attribution visible. Neither fees, grants, the number of researchers or survey responses, nor election turnout is a physical allocation basis."
+    source_ids:
+      - clark-james-2016
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_study
+      process_id: "analyze_deliver"
+      flow_role: "reference output and disposition"
+      record_type: "commission, scope, issued report and delivery register"
+      raw_fields: "study key, commissioning and delivery evidence, provider roles and independence, event and broad jurisdiction, methods and scope, report identifier, dates and outcome"
+      collection_method: "Reconcile authorization, final identifiable report and recipient delivery proof or commissioner publication, and deduplicate study and report versions."
+      unit: "item"
+      frequency: "each commission, disposition and delivery"
+      temporal_coverage: "from documented authorization through terminal event"
+      site_scope: "independent supplier and commissioning recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "verified commission, final report and completion linkage, cohort reconciliation"
+    - protocol_id: cp_setup_power
+      process_id: "study_setup"
+      flow_role: "setup electricity"
+      record_type: "meter and research activity records"
+      raw_fields: "supply site, measured kWh or measured device power and logged time, study share and shared meter coverage"
+      collection_method: "Meter attributable electricity directly or integrate measured power by recorded state and time. Reconcile with total covered electricity."
+      unit: "kWh"
+      frequency: "each covered metering period"
+      temporal_coverage: "documented setup period"
+      site_scope: "research-side work locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "site and meter records, time evidence and allocation reconciliation"
+    - protocol_id: cp_field_power
+      process_id: "research_evidence"
+      flow_role: "collection electricity"
+      record_type: "work logs and meter evidence"
+      raw_fields: "study key, method, location, attributable kWh or measured load and time, supplier scope"
+      collection_method: "Reconcile measured or attributed electricity to evidence collection and processing activities. Remove electricity already included in purchased services."
+      unit: "kWh"
+      frequency: "each covered metering period"
+      temporal_coverage: "covered original research activity"
+      site_scope: "research-side collection and processing sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured load and duration, site and supplier boundaries"
+    - protocol_id: cp_survey
+      process_id: "research_evidence"
+      flow_role: "hosted questionnaire processing"
+      record_type: "supplier activity statement"
+      raw_fields: "study service key, provider region and scope, tally and usage definition, covered period, hosting and computing included"
+      collection_method: "Reconcile the documented supplier tally to the research activity and compatible supplier inventory. Keep duplicate and collaborative survey responses separate from interpretation of evidential coverage."
+      unit: "item"
+      frequency: "each supplier usage period"
+      temporal_coverage: "actual hosted research collection"
+      site_scope: "actual provider and study tenancy"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider usage summary with known coverage, supply linkage and duplicate checks"
+    - protocol_id: cp_calls
+      process_id: "research_evidence"
+      flow_role: "telephone voice-call service"
+      record_type: "aggregated activity and service records"
+      raw_fields: "service, recorded call duration, research allocation and supplier boundary"
+      collection_method: "Sum actual covered interview call minutes from aggregate research and provider records and reconcile platform bundles."
+      unit: "min"
+      frequency: "each covered call period"
+      temporal_coverage: "recorded interviews"
+      site_scope: "attributable research voice-call service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "aggregate call activity evidence and provider scope"
+    - protocol_id: cp_rail
+      process_id: "research_evidence"
+      flow_role: "rail passenger service"
+      record_type: "aggregated study travel logs, ticket or operator evidence"
+      raw_fields: "study purpose, mode, segment distance, eligible traveller count and assignment basis"
+      collection_method: "Reconcile journeys to research activity and operator distance records. Separate non-research travel and overlapping bundled service. Store or disclose only aggregate journey activity for the inventory."
+      unit: "pkm"
+      frequency: "each attributable journey"
+      temporal_coverage: "recorded interviews and observations"
+      site_scope: "actual rail supply geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "corroborated journeys with mode and distance evidence"
+    - protocol_id: cp_paper
+      process_id: "research_evidence"
+      flow_role: "supplied research office paper"
+      record_type: "supply, issue and mass records"
+      raw_fields: "paper specification, study key, issued and remaining quantity and measured mass or verified grammage and area"
+      collection_method: "Weigh consumed paper or use study issue records and verified unit mass, reconciling reusable or unused stock."
+      unit: "kg"
+      frequency: "each issuing period"
+      temporal_coverage: "covered research evidence work"
+      site_scope: "actual research paper use sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "weighed sample or supplier specification and issue reconciliation"
+    - protocol_id: cp_waste_paper
+      process_id: "research_evidence"
+      flow_role: "collected office paper waste"
+      record_type: "separately collected waste and routing records"
+      raw_fields: "measured mass, study share, collection site and treatment destination"
+      collection_method: "Record weighed separately collected office paper and link actual treatment. Reconcile shared waste and stock held."
+      unit: "kg"
+      frequency: "each applicable collection period"
+      temporal_coverage: "waste generated by covered work through delivery or closure"
+      site_scope: "research collection and treatment locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "weight, attribution and treatment evidence"
+    - protocol_id: cp_report_power
+      process_id: "analyze_deliver"
+      flow_role: "analysis and delivery electricity"
+      record_type: "meter and research activity records"
+      raw_fields: "supply site, measured kWh or measured device load and duration, report activity and allocation driver"
+      collection_method: "Attribute electricity to recorded analysis, drafting, quality control and delivery. Reconcile against site and subcontractor electricity totals."
+      unit: "kWh"
+      frequency: "each covered metering period"
+      temporal_coverage: "preparation through report delivery or closure"
+      site_scope: "research and delivery work locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter readings or device measurements and scope reconciliation"
+  calculation_rules:
+    - id: normalize_studies
+      applies_to: "all inventory rows"
+      rule: "For each distinct non-reference exchange, sum the evidenced quantity across the scoped study or reconciled cohort and divide once by the number of distinct qualifying delivered studies in that same scope. Require a positive denominator. A normalized reference output is one item."
+      inputs:
+        - cp_study
+        - "supported exchange records"
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - electoral-commission-2016
+        - ec-pef-2021
+    - id: sum_passenger_distance
+      applies_to: "passenger_rail"
+      rule: "Sum the recorded research-attributable rail distance in kilometres for each researcher who used the service. When a leg is shared with other purposes, include only the physically justified research share."
+      inputs:
+        - cp_rail
+      output: "passenger-kilometres"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_originality
+      applies_to: "research evidence"
+      requirement: "Describe the original evidence, criteria applied consistently across administering bodies or levels, and material differences or conflicting evidence. Disclose coverage, selection and non-response limitations, overlap in responses and the limits of comparability. Use aggregated retrospective descriptions, without personal records or current operational details."
+      evidence: "final methods section, study protocol summary, aggregate coverage review"
+    - id: dq_delivered
+      applies_to: "reference output and cohort"
+      requirement: "Reconcile study identity, commissioning, observed event, independence and final report delivery with the actual activity window. Distinguish client formal acceptance, where documented, from delivery or public release."
+      evidence: "commissioning and delivery evidence, report metadata, cohort disposition register"
+    - id: dq_exchanges
+      applies_to: "research and suppliers"
+      requirement: "Disclose which physical exchanges are measured, attributed, absent on evidence or unresolved. State site, supplier, period, cut-offs and the effect of allocation, omitted activity and background mismatches."
+      evidence: "meter, activity, supplier and waste records, cross-boundary reconciliation"
+validation_rules:
+  - rule_id: vr_scope
+    applies_to: "completed_evaluation"
+    rule: "Verify an identifiable commission, independent research supplier, completed event, original empirical research and comparison across administrators. Confirm that the documented final analytical report was delivered to the commissioning body and that the inventory covers only the eligible research."
+    source_ids:
+      - unsd-cpc3-81215
+      - electoral-commission-2016
+      - clark-james-2016
+      - uea-evaluation-2016
+  - rule_id: vr_count
+    applies_to: "reference output and normalization"
+    rule: "Verify the unique study key and positive delivery count under cp_study, no extra output for reports or draft versions, and matching numerator and denominator scope. Reject a normalized result without a qualifying delivery."
+    source_ids:
+      - electoral-commission-2016
+      - ec-pef-2021
+  - rule_id: vr_resources
+    applies_to: "all inventory rows"
+    rule: "Verify actual exchange evidence, applicable units, compatible upstream coverage and treatment, and documented handling of failed attempts, exclusions and shared resources. Check for duplicate accounting of devices, hosting, telephone service or travel. Flag unresolved material evidence and unsupported zero or default quantities."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: vr_disclosure
+    applies_to: "published service data"
+    rule: "Verify neutral aggregate descriptions and explicit limitations. Check that inventory records and metadata omit protected individual records, current operational details and campaign or targeting information."
+    source_ids:
+      - clark-james-2016
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory of a completed independent commissioned electoral administration evaluation service"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Use a geographically and temporally matched study inventory for the same commissioned research route, comparable empirical coverage, delivery boundary and disclosed collection modes"
+  excluded_use: "Election operation or oversight inventory, campaign analysis or targeting, generic political-science services, or environmental comparisons based on vote outcomes or participants"
+  required_metadata: "Reference qualifiers, study delivery evidence, route and positive reported count, aggregate event and administration coverage, provider and supply geography, method mix, group and observation periods, data sources and gaps"
+  required_quality_disclosure: "Identify case observation or reconciled cohort, representativeness, coverage limitations and cut-offs, shared-resource drivers, supplier boundaries and unresolved identities"
+  update_trigger: "Material change of research route, evidence collection method, administrative coverage or delivery obligation, or materially changed fieldwork, digital or electricity supply"
+data_sources:
+  - id: "unsd-cpc3-81215"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 409, subclass 81215. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=409"
+    used_for: "Scope of political-science R&D and the narrower empirical research route"
+  - id: "electoral-commission-2016"
+    type: "official_guidance"
+    reference: "Electoral Commission, The 2016 EU Referendum, September 2016, printed p. 84 (PDF p. 86), §4.156. https://www.electoralcommission.org.uk/sites/default/files/pdf_file/2016-EU-referendum-report.pdf#page=86"
+    used_for: "Recipient's confirmation of commission, independent supplier, original empirical methods and report publication"
+  - id: "clark-james-2016"
+    type: "literature"
+    reference: "Alistair Clark and Toby S. James, An Evaluation of Electoral Administration at the EU Referendum, 22 August 2016, p. 1 n. 1, p. 4 §§6–7 and p. 5 §§8–10 and nn. 5–6. https://ueaeprints.uea.ac.uk/id/eprint/60455/1/Clark_Jame_EUREF_Final_Report.pdf"
+    used_for: "Final deliverable, comparative research scope, original evidence and response limitations, in-person observations and interview modes. No travel or resource amounts."
+  - id: "uea-evaluation-2016"
+    type: "literature"
+    reference: "University of East Anglia Research Portal, An Evaluation of Electoral Administration at the EU Referendum, commissioned report entry, commissioning body, publisher and publication status fields, 13 September 2016. https://research-portal.uea.ac.uk/en/publications/an-evaluation-of-electoral-administration-at-the-eu-referendum/"
+    used_for: "Corroboration of the final research output and its publication date"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I §§3.2, 3.3, 4.5 and 4.6.1. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Reference unit and system boundary, physical attribution and collection of primary inventory data"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:dddb4320a2c26c164a8f55d5a743b3c25094ace08cbedc22c83f37118f1cab30"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6204"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6204
+          line: 60
+          column: 1
+        end:
+          offset: 9574
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented authorization of an independent commissioned evaluation of electoral administration, with the research questions, intended output and event scope recorded |\n| starting_condition_role | The electoral event and administrative records are the subject and evidence of research. The study's documented protocol design and independent observation may start before event completion. |\n| product_classification_scope | The independent research supplier's design, research-only collection, comparative analysis, review and delivery of the final evaluation report for one completed election or referendum |\n| recursive_input_rule | Reconcile study stages and research subcontractors under one study key. Represent bounded purchased research components and digital services once. Avoid including a whole evaluation dataset again for a component already counted. |\n| upstream_dataset_requirement | Match electricity to actual supplies and periods, transport to actual mode and service, digital inputs to measured or supplier-documented activity and scope, and materials and wastes to actual supply and treatment records. |\n| disclosure | Declare actual work dates, event period and aggregate jurisdiction, location and temporal coverage of research and supplier activity, delivery proof, treatment of equipment manufacture and shared premises, major gaps and allocation. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_commission` | study_setup | Include the supplier's authorized work on the independent study protocol, comparative scope, institutional coverage and preparation of research instruments. Separate the commissioning body's policy, procurement and general oversight functions. | `electoral-commission-2016`, `clark-james-2016`, `ec-pef-2021` |\n| `sb_evidence` | research_evidence | Include supplier and subcontractor work on original survey, interview or historical administrative evidence, and research-only observations where used. Include evidence processing, platform use, printing and allocable field travel where documented. Exclude production of pre-existing administrative records and resource use for running the event. For personnel performing both functions, attribute only evidenced extra research activity and document the split. | `clark-james-2016`, `ec-pef-2021` |\n| `sb_completion` | analyze_deliver | Include research-side comparison, synthesis, validation, drafting, revisions and delivery. Use a delivery record or commissioning-body publication of the identifiable report as evidence of completion. Record formal contractual acceptance separately when known. Keep downstream publication operations, oversight reuse and subsequent public debate outside this research supply boundary. | `electoral-commission-2016`, `clark-james-2016`, `uea-evaluation-2016` |\n| `sb_excluded` | all stages | Exclude election operations, campaigning and other activities excluded in section 1. Treat fees, grants and reimbursements as administrative or corroborating records. Collect physical exchanges from meters, measured quantities and supplier activity evidence. Use only aggregated, retrospective methodological descriptors in the inventory and published qualifiers. | `unsd-cpc3-81215`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 241
+              line: 9
+              column: 1
+            end:
+              offset: 316
+              line: 9
+              column: 76
+          text: "# Independent commissioned evaluation of completed electoral administration"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6204
+              line: 60
+              column: 1
+            end:
+              offset: 6225
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18534"
+      family: "allocation"
+      span:
+        start:
+          offset: 18534
+          line: 253
+          column: 1
+        end:
+          offset: 19658
+          line: 260
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_subdivide` | shared premises, devices, digital and field resources | Separate and attribute measured project resources first. For an unavoidable shared resource, use a verified physically related driver, such as measured device load over logged operating time or actual dedicated route segments. Declare the driver, jointly served uses, total and assigned shares, and sensitivity. Staff hours alone are usable only where measured resource use supports that relation. | `ec-pef-2021` |\n| `alloc_study` | research intermediates and mixed commissions | Count the single delivered study as sole reference output. Keep the study's interim briefings, research data assembly and review within its inventory. Physically separate a separately contracted service or deliverable where possible. Keep shared amounts with unresolved attribution visible. Neither fees, grants, the number of researchers or survey responses, nor election turnout is a physical allocation basis. | `clark-james-2016`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 241
+              line: 9
+              column: 1
+            end:
+              offset: 316
+              line: 9
+              column: 76
+          text: "# Independent commissioned evaluation of completed electoral administration"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18534
+              line: 253
+              column: 1
+            end:
+              offset: 18574
+              line: 253
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27939"
+      family: "validation"
+      span:
+        start:
+          offset: 27939
+          line: 293
+          column: 1
+        end:
+          offset: 29468
+          line: 302
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_scope` | completed_evaluation | Verify an identifiable commission, independent research supplier, completed event, original empirical research and comparison across administrators. Confirm that the documented final analytical report was delivered to the commissioning body and that the inventory covers only the eligible research. | `unsd-cpc3-81215`, `electoral-commission-2016`, `clark-james-2016`, `uea-evaluation-2016` |\n| `vr_count` | reference output and normalization | Verify the unique study key and positive delivery count under cp_study, no extra output for reports or draft versions, and matching numerator and denominator scope. Reject a normalized result without a qualifying delivery. | `electoral-commission-2016`, `ec-pef-2021` |\n| `vr_resources` | all inventory rows | Verify actual exchange evidence, applicable units, compatible upstream coverage and treatment, and documented handling of failed attempts, exclusions and shared resources. Check for duplicate accounting of devices, hosting, telephone service or travel. Flag unresolved material evidence and unsupported zero or default quantities. | `ec-pef-2021` |\n| `vr_disclosure` | published service data | Verify neutral aggregate descriptions and explicit limitations. Check that inventory records and metadata omit protected individual records, current operational details and campaign or targeting information. | `clark-james-2016`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 241
+              line: 9
+              column: 1
+            end:
+              offset: 316
+              line: 9
+              column: 76
+          text: "# Independent commissioned evaluation of completed electoral administration"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27939
+              line: 293
+              column: 1
+            end:
+              offset: 27961
+              line: 293
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_commission"
+      identity_kind: "explicit"
+      unit_id: "normative_6204"
+      source_span:
+        start:
+          offset: 7761
+          line: 75
+          column: 1
+        end:
+          offset: 8105
+          line: 75
+          column: 345
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_6204"
+      source_span:
+        start:
+          offset: 8106
+          line: 76
+          column: 1
+        end:
+          offset: 8642
+          line: 76
+          column: 537
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_6204"
+      source_span:
+        start:
+          offset: 8643
+          line: 77
+          column: 1
+        end:
+          offset: 9140
+          line: 77
+          column: 498
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_excluded"
+      identity_kind: "explicit"
+      unit_id: "normative_6204"
+      source_span:
+        start:
+          offset: 9141
+          line: 78
+          column: 1
+        end:
+          offset: 9572
+          line: 78
+          column: 432
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_18534"
+      source_span:
+        start:
+          offset: 18647
+          line: 257
+          column: 1
+        end:
+          offset: 19140
+          line: 257
+          column: 494
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_study"
+      identity_kind: "explicit"
+      unit_id: "normative_18534"
+      source_span:
+        start:
+          offset: 19141
+          line: 258
+          column: 1
+        end:
+          offset: 19656
+          line: 258
+          column: 516
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_27939"
+      source_span:
+        start:
+          offset: 28034
+          line: 297
+          column: 1
+        end:
+          offset: 28464
+          line: 297
+          column: 431
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_count"
+      identity_kind: "explicit"
+      unit_id: "normative_27939"
+      source_span:
+        start:
+          offset: 28465
+          line: 298
+          column: 1
+        end:
+          offset: 28786
+          line: 298
+          column: 322
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_27939"
+      source_span:
+        start:
+          offset: 28787
+          line: 299
+          column: 1
+        end:
+          offset: 29175
+          line: 299
+          column: 389
+    - pointer: "/validation_rules/3"
+      rule_id: "vr_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_27939"
+      source_span:
+        start:
+          offset: 29176
+          line: 300
+          column: 1
+        end:
+          offset: 29466
+          line: 300
+          column: 291
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6204"
+      source_span:
+        start:
+          offset: 6204
+          line: 60
+          column: 1
+        end:
+          offset: 6225
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6204"
+      source_span:
+        start:
+          offset: 6253
+          line: 64
+          column: 1
+        end:
+          offset: 7688
+          line: 71
+          column: 250
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18534"
+      source_span:
+        start:
+          offset: 18534
+          line: 253
+          column: 1
+        end:
+          offset: 18574
+          line: 253
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27939"
+      source_span:
+        start:
+          offset: 27939
+          line: 293
+          column: 1
+        end:
+          offset: 27961
+          line: 293
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:dddb4320a2c26c164a8f55d5a743b3c25094ace08cbedc22c83f37118f1cab30"
+  generated_content_sha256: "sha256:7c473af538e744e65de1f7546f35988b8bce9e4de03b0d8dd5e1d8b798ebf13f"

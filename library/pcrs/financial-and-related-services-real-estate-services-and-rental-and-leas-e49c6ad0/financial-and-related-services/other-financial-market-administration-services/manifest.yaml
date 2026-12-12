@@ -1,11 +1,12 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-financial-market-administration-services
 title:
-  en-US: "Other financial market administration services"
-  zh-CN: null
-status: scaffold
+  en-US: New US municipal bond maturity identifier assignment
+  zh-CN: 美国新发行市政债券到期批次识别码分配
+status: candidate
+version: 0.1.0
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +29,41 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71559"
     title: "Other financial market administration services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: intake_power
+      reason: Verify the actual operator location, electricity supply and exchange for the matched intake work.
+    - row_id: assignment_power
+      reason: Match measured assignment and verification power and the actual supply to the verified electricity exchange.
+    - row_id: assignment_hosting
+      reason: Verify separately procured service and actual compute capacity hours before selecting the matching upstream exchange.
+    - row_id: assignment_workstation
+      reason: Verify the workstation type used in the actual operator resource scope and the matching manufacture inventory.
+    - row_id: handoff_power
+      reason: Verify actual power scope, supply and exchange for the operator's handoff and correction work.
+    - row_id: adopted_identifier
+      reason: The native property and unit group support the item quantity. The exact maturity identifier assignment product exchange UUID is unresolved.
+  evidence_limitations:
+    - Wisconsin's final statement names the assigner and reports actual receipt and adoption by maturity. The matched issuance log shows actual delivery. Private confirmation and corrections, item-level service timing or payment, supplier coverage and attributable resource values or ranges are unavailable.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:30:43Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.md#cpc-71559
+    code: "71559"
+    mapping_type: narrower
+    scope: 独立指定运营方实际向一项已发行美国市政债券的独立到期批次分配、发行人或代理确实收讫、与权威发行凭证同一并采纳的一个新识别码服务。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.json

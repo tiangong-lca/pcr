@@ -1,10 +1,1035 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85682"
-  title: "Intermediation services for electricity distribution"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-electricity-distribution"
+  classification_refs: "CPC 3.0 85682, Intermediation services for electricity distribution (narrower scope)"
+  covered_products: "Authorized and paid brokerage of one electricity supply contract or renewal that has commenced for one non-domestic metered import supply point in Great Britain"
+  excluded_products: "Domestic or unverified multi-point service, physical electricity generation, transmission or distribution, direct electricity resale, transmission capacity exchanges, gas, quote-only advice, free referrals and failed leads as finished output"
+  representative_product: "One activated and fee-reconciled single-point electricity brokerage placement"
+  production_route: "Confirm authority and supply point → obtain and communicate offer → secure documented acceptance → verify start of supply term → reconcile the attributable brokerage fee"
+  market_state: "Independent supplier's term started at the matched import point and the intermediary's placement fee is documented, paid or retained, and reconciled through the declared cutoff"
+functional_unit:
+  what: "Arrange and close an authorized electricity sale by a separate supplier for a business customer at one metered distribution-connected import supply point in Great Britain"
+  how_much: "One qualifying contract placement for one supply point and one effective term"
+  how_well: "Match actual authority, customer acceptance or an authorized signature, independent supplier activation for that point, distributor identity and the positive paid or retained fee attributable to the same placement. Record fee and disclosure evidence separately from signing authority."
+  how_long_or_cycle: "From attributable intake and placement work to supplier activation and fee reconciliation through the declared cutoff. Attach later corrections to the originating placement. Include attributable shared work and unsuccessful eligible attempts in a defined cohort."
+  reference_flow_link: "activated_placement"
+system_boundary:
+  rules:
+    - rule_id: b_roles
+      applies_to: "eligibility and physical boundary"
+      rule: "The customer buys electricity under its contract with the licensed supplier. The serving distribution network operator (DNO or IDNO) transports the electricity on its network. The broker arranges the sale without taking title, delivering power, taking volume or tariff risk as a reseller, or operating the distribution network. Establish each function from actual agreements, supply point and network records. The host region or a supplier invoice by itself does not resolve the actual network connection. Exclude customer consumption and generation, transmission, wires, metering assets and losses for the arranged supply."
+      source_ids:
+        - unsd-85682
+        - uk-electricity-act
+        - ofgem-tpi
+        - ofgem-distribution
+        - elexon-mpan
+    - rule_id: b_closure
+      applies_to: "authority, offer and activation"
+      rule: "Scope the customer's dated authority by site, commodity and powers. Require the customer to accept when the mandate only permits gathering data or negotiating. For a switch verify the effective supplier appointment and metered import activity for the contracted term. For a same-supplier renewal use supplier confirmation of the new effective term and first in-term metered billing or settlement at the same point, since an appointment change may be absent. A proposed start or signature alone does not close a placement."
+      source_ids:
+        - weardale-engie
+        - expert-appeal
+        - elexon-mpan
+        - elexon-metering
+    - rule_id: b_fee
+      applies_to: "consideration and separately supplied services"
+      rule: "Trace the distinct brokerage fee under terms and disclosure applicable to the transaction. Match direct fee or supplier commission evidence to actual payment or retention, net of relevant credits recorded at cutoff. Preserve advances, later reconciliations, repayments and disputes as linked events. Quote rates, client metered electricity, tariffs, taxes, standing charges and distribution use-of-system charges only support account reconciliation. Isolate ancillary energy management, gas, stand-alone consulting and post-placement account services beyond closeout. A bundle without an evidenced service and resource split is outside this method."
+      source_ids:
+        - weardale-engie
+        - expert-appeal
+        - expert-supreme
+        - ofgem-tpi
+        - ofgem-licence
+        - ofgem-distribution
+    - rule_id: b_resources
+      applies_to: "broker resources and purchased technical operations"
+      rule: "Include attributable on-site and remote workplace activity and equipment, actual hosting, data retention, communications and vendor resources used for placement. Allocate intermediary office electricity separately from the customer's arranged supply. Screen separately for space heat, cooling water, backup-generator fuel, refrigerant leakage, telecommunications, printing, travel, electronic waste and other material resources. Represent each applicable exchange separately. A vendor fee or billing event alone establishes neither physical usage nor embedded lifecycle coverage."
+      source_ids:
+        - ghg-product
+        - gsf-sci
+boundary_abstraction:
+  declared_starting_condition: "A Great Britain non-domestic customer requests an electricity procurement placement for a defined metered import point and authorizes a separate broker to act within an evidenced scope."
+  starting_condition_role: "Include the intermediary's attributable intake, authorization and point checks, quote comparison, communications, submission, activation follow-up and fee closure. Include measured enabling resources and attributable unsuccessful pursuit work."
+  product_classification_scope: "Fee-paid authorized brokerage of an activated electricity sale for one non-domestic import point on another operator's local distribution system in Great Britain, a subset of CPC 3.0 85682"
+  recursive_input_rule: "Include each purchased technical service once at its matched coverage, or replace it with a disaggregated physical inventory. Identify and document overlaps and uncovered layers."
+  upstream_dataset_requirement: "Match actual operating site, electricity market, voltage, time, hardware and vendor service configuration, geographic region and unit. Record a gap where a material service boundary or identity cannot be verified."
+  disclosure: "Identify evidence for customer eligibility, actor roles and point routing, authority, start and fee records, plus matched resource dates, direct and shared attribution, implementation scope and omissions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Activated and fee-reconciled single-point electricity brokerage placement"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Business customer and eligibility class"
+    - "intermediary and authority scope and dates"
+    - "licensed supplier as seller and risk holder"
+    - "serving distributor and distribution route"
+    - "coded non-domestic site and MPAN or controlled linkage"
+    - "switch or renewal with agreement version and effective term"
+    - "supplier activation date and evidence"
+    - "fee payer and form with disclosure and payment and adjustment references"
+    - "service locations and digital delivery mode"
+    - "cohort window and cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: placement_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one unique qualifying placement key after the criteria in cp_placement are satisfied. Keep a supplier-confirmed renewal as a distinct term only when separate brokerage and a matched fee are evidenced."
+  - id: broker_electricity_mj
+    applies_to: "office_power; owned_host_power"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert measured intermediary electricity using 1 kWh = 3.6 MJ. Preserve actual resource site, electricity supply and voltage. Client billed kWh are fee evidence only."
+  - id: equipment_mass
+    applies_to: "workstation; retired_workstation"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use configuration-specific equipment mass or receiving waste weight. Multiply by the evidenced fraction of lifetime use attributable to the service cohort."
+  - id: compute_time
+    applies_to: "purchased_compute"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use actual attributed instance-hours by configuration and region. Divide instrumented instance-minutes by 60 when needed. Match the vendor service inventory and avoid extra electricity for its included layers."
+  - id: storage_time
+    applies_to: "purchased_storage"
+    required_property_ref:
+      name: "Storage capacity-time"
+      uuid: ""
+    required_unit: "GB h"
+    rule: "Integrate attributed storage capacity over time by tier and location. Record reported units and convert using bytes and decimal GB consistently."
+  - id: transfer_volume
+    applies_to: "purchased_transfer"
+    required_property_ref:
+      name: "Transferred data volume"
+      uuid: ""
+    required_unit: "GB"
+    rule: "Convert evidenced transferred bytes to decimal GB by dividing by one billion. Preserve direction, path and coverage."
+process_map:
+  - id: qualify
+    name: "Qualify the customer mandate and distribution point"
+    inclusion: "required"
+    inclusion_condition: "Establish actual point and role evidence before placing the contract"
+    role: "intake and eligibility"
+    quantitative_reference: "per reference flow"
+  - id: arrange
+    name: "Obtain and route the offer"
+    inclusion: "required"
+    inclusion_condition: "Attribute the relevant search, quotation, negotiation and submission tasks"
+    role: "intermediation activity"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Confirm effective supply and reconcile the brokerage fee"
+    inclusion: "required"
+    inclusion_condition: "Join the authorization, concluded contract, effective supply and paid fee"
+    role: "final placement output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Provide broker workplace and digital resources"
+    inclusion: "required"
+    inclusion_condition: "Include disjoint resource boundaries of the actual broker and its technical suppliers"
+    role: "dedicated and shared resources"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: qualify
+    label: "Qualify the customer mandate and distribution point"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: arrange
+    label: "Obtain and route the offer"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Confirm effective supply and reconcile the brokerage fee"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: activated_placement
+          role: "Activated brokerage placement"
+          name: "Activated and fee-reconciled single-point electricity brokerage placement"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count once when the authorized arrangement has commenced, the point and supplier have been reconciled, and the actual net broker fee earned through the cutoff is positive, paid or retained and evidenced. A fully reversed, ineffective, unpaid, unverified or unresolved placement contributes no count at the cutoff."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_placement
+              source_ids:
+                - unsd-85682
+                - weardale-engie
+                - expert-appeal
+                - ofgem-tpi
+                - elexon-metering
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - unsd-85682
+                  - elexon-metering
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Provide broker workplace and digital resources"
+    inputs:
+      product:
+        - row_id: office_power
+          role: "Broker workplace electricity"
+          name: "Broker workplace electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Collect attributable electricity for the actual brokerage workplace, including remote work where material. Include measured office overhead distinct from vendor and customer electricity."
+          amount:
+            expression: "Attributed workplace electricity in MJ per reference flow from cp_office."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ghg-product
+                - gsf-sci
+            ranges: []
+        - row_id: owned_host_power
+          role: "Intermediary-controlled hosting electricity"
+          name: "Intermediary-controlled hosting electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use where the intermediary operates hosting and electricity sits outside the workplace measurement. Quantify facility overhead once and add material hardware and other layers separately if outside its energy boundary."
+          amount:
+            expression: "Attributed facility electricity in MJ per reference flow from cp_host."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - gsf-sci
+            ranges: []
+        - row_id: workstation
+          role: "Portable computer manufacture share"
+          name: "Portable computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Represent the broker's actual portable workstation configuration. Split other attributable device types into their own exchanges. Omit duplicative device manufacture where already covered by a matched purchased service."
+          amount:
+            expression: "Attributed net equipment mass in kg per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - gsf-sci
+                - ghg-product
+            ranges: []
+        - row_id: purchased_compute
+          role: "Purchased virtual compute service"
+          name: "Purchased virtual compute instance service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use for attributable configured virtual instance runtime actually purchased for the brokerage workflow. Match the cloud inventory's service boundary. An indivisible software service requires a separately evidenced unit and exchange rather than reusing this instance row."
+          amount:
+            expression: "Attributed configured instance-hours per reference flow from cp_compute."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - gsf-sci
+                - ghg-product
+            ranges: []
+        - row_id: purchased_storage
+          role: "Purchased hosted object storage"
+          name: "Purchased hosted object storage service"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB h"
+          description: "Use for separately evidenced object storage supporting the brokerage workflow. Reconcile backups and replicas with the specific provider tier and allocations."
+          amount:
+            expression: "Attributed decimal GB h per reference flow from cp_storage."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - gsf-sci
+                - ghg-product
+            ranges: []
+        - row_id: purchased_transfer
+          role: "Purchased outbound data transfer"
+          name: "Purchased outbound data transfer service"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Use for an evidenced separate outbound delivery of brokerage files and records or equivalent data. Split uncovered material communications into distinct exchanges and preserve non-overlapping network boundaries."
+          amount:
+            expression: "Attributed decimal GB per reference flow from cp_transfer."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transfer
+              source_ids:
+                - gsf-sci
+                - ghg-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_workstation
+          role: "Retired portable computer"
+          name: "Discarded portable computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Attribute actual traceable retirement events where relevant. Check whether the matched equipment inventory already includes treatment."
+          amount:
+            expression: "Attributed retirement mass in kg per reference flow from cp_retirement."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retirement
+              source_ids:
+                - ghg-product
+                - gsf-sci
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "brokerage, other activities and vendor inputs"
+    rule: "Subdivide dedicated workload and meter data first. Use task logs and supplier scopes to set apart gas, consulting, separate ongoing services and any supplier or network work. Where services share resources, use an evidenced resource driver with the same period and beneficiaries as the resource pool. An inseparable or unexplained material layer remains unresolved. Broker fee, customer kWh, electricity spend and number of bills establish neither a resource share nor the reference output."
+    source_ids:
+      - ghg-product
+      - ofgem-tpi
+      - ofgem-distribution
+  - rule_id: a_driver
+    applies_to: "shared workplace, equipment and digital resources"
+    rule: "Use matched measured draw and runtime for office devices and hosting electricity, evidenced facility-use shares for shared office overhead, and attributed equipment use over supported lifetime. For comparable pools use configuration and load-adjusted instance time, storage capacity-time and data volume on the matched path. Calibrate task and event proxies by actual effort or load and test material allocations against another plausible driver. Reconcile eligible, other-service, idle and unknown shares to each source pool."
+    source_ids:
+      - ghg-product
+      - gsf-sci
+  - rule_id: a_attempts
+    applies_to: "eligible requests and exceptions"
+    rule: "Assign repeat quotes, objections, corrections and supplier submission retries to the original request. Keep the attributable load of failed, cancelled, rejected and unverified cases intended to deliver the scoped service in the matched cohort, with zero outputs. Where an adopted cohort still contains work without a case key, include its evidenced share as pooled enabling activity and disclose unclassified residuals."
+    source_ids:
+      - ghg-product
+      - weardale-engie
+      - expert-appeal
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_placement
+      process_id: "close"
+      flow_role: "activated_placement"
+      record_type: "mandate, supplier registration or billing and paid fee ledger"
+      raw_fields: "coded party, case and site keys; MPAN and distributor; authority scope and dates; executed offer and term; effective supply and meter evidence; fee basis, disclosure, receipt, retention, credits, disputes and cutoff"
+      collection_method: "Join the signed authority, accepted contract, supplier confirmation plus point-linked consumption or settlement showing start, and case-linked payment or retention. Check supplier and distribution register against the same point and distinguish switch from renewal. Record actual adjustments and substantiated links to any batch commission."
+      unit: "Item(s)"
+      frequency: "each request, activation and attributable fee event"
+      temporal_coverage: "eligible intake window and follow-up through cutoff"
+      site_scope: "actual Great Britain business site, import MPAN and actors"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "redacted case, registration, seller and fee records with reproducible joins"
+    - protocol_id: cp_work
+      process_id: "arrange"
+      flow_role: "placement workload"
+      record_type: "time, communication and task logs"
+      raw_fields: "case, service tag, site, duration, measured load, comparable event count, eligibility, retry and disposition"
+      collection_method: "Tag qualifying work and associated attempts in parallel with observations of other services and overhead. Reconcile a representative sample to the full pool and preserve the method for estimates or unclassified events."
+      unit: "min"
+      frequency: "each task or representative sampled interval"
+      temporal_coverage: "observation window and matched closeout follow-up"
+      site_scope: "all contributing offices, remote teams and vendors"
+      aggregation_rule: "reconcile disjoint task shares by pool"
+      quality_evidence: "workload and meter alignment and sample coverage"
+    - protocol_id: cp_office
+      process_id: "support"
+      flow_role: "office_power"
+      record_type: "calibrated meters and workplace logs"
+      raw_fields: "site, voltage, supply market, metered boundary, kWh, period, dedicated use, device or facility driver and beneficiaries"
+      collection_method: "Use direct submeter evidence where available. Reconcile attributable shared workplace draw to its parent meter, covering remote work where material with separate defensible records."
+      unit: "kWh"
+      frequency: "each meter and observation period"
+      temporal_coverage: "matched observation and follow-up"
+      site_scope: "actual broker workplaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter, facility and use reconciliation"
+    - protocol_id: cp_host
+      process_id: "support"
+      flow_role: "owned_host_power"
+      record_type: "hosting and facility meters"
+      raw_fields: "site, supply and voltage; facility and IT electricity; shared load; included layers and power usage effectiveness"
+      collection_method: "Prefer measured facility load. Use verified same-site and same-period power usage effectiveness only when IT-only metering omits facility overhead. Reconcile separate meters to avoid counting workplace or purchased vendor energy twice."
+      unit: "kWh"
+      frequency: "each metered period"
+      temporal_coverage: "matched operations, provisioning and follow-up"
+      site_scope: "intermediary-controlled hosting locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "site and meter boundary, overhead evidence, measured and estimated layers"
+    - protocol_id: cp_assets
+      process_id: "support"
+      flow_role: "workstation"
+      record_type: "equipment and use records"
+      raw_fields: "configuration, net mass, own or vendor scope, service life, use per activity and all lifetime beneficiaries"
+      collection_method: "Use measured mass or configuration-specific verified mass. Trace use shares to task or capacity records and document useful life and any modelled residual."
+      unit: "kg"
+      frequency: "each asset configuration and use period"
+      temporal_coverage: "supported asset service life and cohort use"
+      site_scope: "brokerage equipment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "mass, use reconciliation and lifetime evidence"
+    - protocol_id: cp_compute
+      process_id: "support"
+      flow_role: "purchased_compute"
+      record_type: "supplier configured instance logs"
+      raw_fields: "workload tag, configuration and reserved and active times, region, associated hardware, operating electricity and overhead coverage"
+      collection_method: "Reconcile recorded use and relevant reserved capacity to the vendor pool; use a matching vendor dataset or underlying resource inventory, with excluded layers documented."
+      unit: "h"
+      frequency: "each usage and vendor reporting interval"
+      temporal_coverage: "comparable work, support and follow-up"
+      site_scope: "actual vendor regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "usage exports and vendor boundary match"
+    - protocol_id: cp_storage
+      process_id: "support"
+      flow_role: "purchased_storage"
+      record_type: "supplier capacity and retention logs"
+      raw_fields: "object or account tag, bytes, time, tier, region, copies, backups, shared tenants and coverage"
+      collection_method: "Integrate tagged and allocated same-tier bytes over hours. Verify that replicas and retention are accounted for once across provider and separate service layers."
+      unit: "GB h"
+      frequency: "each usage and vendor reporting interval"
+      temporal_coverage: "attributable retention through cutoff"
+      site_scope: "actual storage regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "capacity-time export and coverage reconciliation"
+    - protocol_id: cp_transfer
+      process_id: "support"
+      flow_role: "purchased_transfer"
+      record_type: "supplier network logs"
+      raw_fields: "path, direction, region, timestamp, bytes, case or service tag and segment coverage"
+      collection_method: "Sum matched outbound bytes including relevant retries, and check overlapping storage and compute service paths. Document additional separately purchased material paths."
+      unit: "GB"
+      frequency: "each usage and vendor reporting interval"
+      temporal_coverage: "matched observation and follow-up"
+      site_scope: "actual network and vendor regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier usage, distinct segment and unit"
+    - protocol_id: cp_retirement
+      process_id: "support"
+      flow_role: "retired_workstation"
+      record_type: "equipment retirement records"
+      raw_fields: "device and treatment scope, net waste kg, transfer date, receiving party and lifetime use"
+      collection_method: "Match actual handover and treatment with the equipment use ledger. Split removed components where material and avoid duplicate charges to embedded treatment."
+      unit: "kg"
+      frequency: "each retirement"
+      temporal_coverage: "actual retirement reconciled with attributable service-life use"
+      site_scope: "equipment and treatment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset-linked waste receipt and weight or supported waste mass"
+  calculation_rules:
+    - id: close_placement
+      applies_to: "activated_placement"
+      rule: "Deduplicate across case identifiers for the same executed electricity agreement, contracted supplier, coded MPAN and effective term. Link successive offers, replacement case records and adjustments to that placement. Match mandate, acceptance and supplier evidence of commenced sales at that point. Reconcile pure brokerage consideration and payment or retention net of identified credits and chargebacks. For a usage-linked fee, check documented rate against the billed consumption interval and adjustments solely for fee reconciliation."
+      inputs:
+        - cp_placement
+      output: "Item(s) per reference flow"
+      source_ids:
+        - elexon-metering
+        - weardale-engie
+        - expert-appeal
+        - ofgem-tpi
+    - id: allocate_resources
+      applies_to: "shared pools"
+      rule: "Directly assign measured quantities first. Multiply each remaining shared pool by the qualifying driver divided by the compatible driver for all beneficiaries in that pool. Add dedicated quantities and record residuals. Apply 3.6 MJ/kWh to attributable electricity. Apply evidenced lifetime-use fractions to matching manufacture and end-of-life mass."
+      inputs:
+        - cp_work
+        - cp_office
+        - cp_host
+        - cp_assets
+        - cp_retirement
+      output: "attributed resources in physical units"
+      source_ids:
+        - ghg-product
+        - gsf-sci
+    - id: digital_usage
+      applies_to: "purchased_compute; purchased_storage; purchased_transfer"
+      rule: "Sum attributable instance-hours by configuration and region, integrate compatible storage in decimal GB h, and sum decimal GB by outbound path. Reconcile vendor layers, reservation, retention, copies and transfer coverage across exchanges."
+      inputs:
+        - cp_work
+        - cp_compute
+        - cp_storage
+        - cp_transfer
+      output: "h, GB h or GB for the corresponding exchange"
+      source_ids:
+        - gsf-sci
+        - ghg-product
+    - id: cohort_mean
+      applies_to: "repeated placement inventory"
+      rule: "Choose comparable eligible requests by intake date and follow the same cohort to the declared cutoff. Divide each attributed resource total, including intended but unsuccessful work, by the verified positive count N of eligible completed placements in that cohort. A zero denominator cannot yield an intensity. Report unsettled and delayed cases and their follow-up effect separately. Where there is direct single-case data, additionally apply the evidenced share of relevant shared and unsuccessful service activity from the matched cohort."
+      inputs:
+        - cp_placement
+        - cp_work
+        - cp_office
+        - cp_host
+        - cp_assets
+        - cp_compute
+        - cp_storage
+        - cp_transfer
+        - cp_retirement
+      output: "resource quantities per reference flow"
+      source_ids:
+        - ghg-product
+        - gsf-sci
+  data_quality_requirements:
+    - id: dq_trace
+      applies_to: "activated_placement"
+      requirement: "Retain reproducible joins under controlled records and use redacted or pseudonymous references in shared datasets. A judgment, tariff sheet, regional network map, signed offer or fee schedule alone cannot establish closure for a specific point. Record gaps in current evidence and defer unsupported outputs."
+      evidence: "cp_placement"
+    - id: dq_resources
+      applies_to: "workplace and vendor inventory"
+      requirement: "Report reference period, measured versus estimated quantities, driver coverage and sensitivity, allocated and missing supplier layers, site and geographic differences, cutoffs and any unresolved identity. Exclude unsupported default quantities and preserve irreducible material gaps."
+      evidence: "cp_work; cp_office; cp_host; cp_assets; cp_compute; cp_storage; cp_transfer; cp_retirement"
+    - id: dq_compare
+      applies_to: "cohort and workload"
+      requirement: "Report switch versus renewal, manual versus self-service workload, required disclosure, completion and failure counts, and separately purchased boundaries. Stratify materially different placements before taking the ratio."
+      evidence: "cp_placement; cp_work"
+validation_rules:
+  - rule_id: v_roles
+    applies_to: "applicability and actor evidence"
+    rule: "Verify the distinct intermediary, customer, licensed seller and serving distributor for the actual import MPAN. Verify a real distribution connection and reject title-taking or risk-bearing electricity resale, direct transmission offtake and other excluded services. Check that gas and other bundled work have been subdivided."
+    source_ids:
+      - unsd-85682
+      - uk-electricity-act
+      - ofgem-distribution
+      - elexon-mpan
+  - rule_id: v_close
+    applies_to: "authorized placement and consideration"
+    rule: "Verify that the mandate scope and date cover the broker's acts, that the correct party accepted, and that the applicable disclosure evidence and any required qualification records match the transaction. Verify the supplier started the agreed term for the same point, metered activity under that term, and a matched positive payment or retention net of adjustments at cutoff. Reject unresolved proof of authority, active supply, required disclosure or fee. Never use litigation summaries to assert a case met the model's closure requirements."
+    source_ids:
+      - ofgem-tpi
+      - ofgem-licence
+      - elexon-metering
+      - weardale-engie
+      - expert-appeal
+      - expert-supreme
+  - rule_id: v_count
+    applies_to: "reference flow and cohort"
+    rule: "Confirm positive completed counts and matched observation and follow-up. Confirm that repeated bids, replacement documents and fee events create no duplicate output, and that effort for intended but unsuccessful work remains in the numerator. Demand a distinct brokered term and fee before counting a renewal."
+    source_ids:
+      - ghg-product
+      - weardale-engie
+      - expert-appeal
+  - rule_id: v_resources
+    applies_to: "inventory, upstream links and allocation"
+    rule: "Reconcile direct and shared amounts with observed pools and supplier coverage. Check convertible physical units and each operating site, object or network path. Verify no customer electricity or physical distribution flows entered the broker inventory, no vendor layer is counted twice, and missing quantities and identities remain explicit."
+    source_ids:
+      - ghg-product
+      - gsf-sci
+      - ofgem-distribution
+published_dataset_profile:
+  dataset_role: "Foreground inventory of one activated and fee-reconciled placement of Great Britain non-domestic electricity supply at one distribution-connected import point, with matched upstream links"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Represent a comparable paid brokerage service with matched actors, mandate, point closure, workload, geography and included resource boundaries"
+  excluded_use: "Physical electricity supply or grid inventory, carbon intensity of customer electricity, alternative procurement rates, carbon savings, client spend proxy, unrelated energy management or broad utility brokerage"
+  required_metadata: "Reference qualifiers, point and case evidence references, comparison cohort and disposition, date and cutoff, observed service modes, supplier boundary, allocations and missing scope"
+  required_quality_disclosure: "Measured and estimated quantities, relevant unverified private joins, unresolved exchange and supplier layers, accounting coverage and sensitivity"
+  update_trigger: "Changes in brokerage, disclosure, registration, fee or closure practice, equipment or vendor route, allocation drivers, service workload or material inventory evidence"
+data_sources:
+  - id: "unsd-85682"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, p. 454, class 8568 and subclasses 85681–85683; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=454"
+    used_for: "Arranging electricity sales via distribution systems operated by others and separation from transmission and gas intermediation"
+  - id: "weardale-engie"
+    type: "official_guidance"
+    reference: "County Court in Leeds, Weardale Entertainments Ltd and Andrew Smith t/a Q Tan v Engie Power Ltd, J80LS108, 5 March 2024, pp. 2–6, paras. 4–19, especially para. 11 nn. 4–5 and para. 12; pp. 16–17, paras. 49–51; https://www.judiciary.uk/wp-content/uploads/2024/04/Weardale-v-Engie.pdf#page=2"
+    used_for: "Crook business site, actual sales, two meters, named brokers and supplier, scoped authority and actual commission method; no private point-level join or modelled inventory"
+  - id: "expert-hearing"
+    type: "official_guidance"
+    reference: "Courts and Tribunals Judiciary, Expert Tooling and Automation Ltd v Engie Power Ltd, 31 January 2025, hearing summary; https://www.judiciary.uk/live-hearings/expert-tooling-and-automation-ltd-claimant-appellant-v-engie-power-ltd-defendant-respondent/"
+    used_for: "Identifies actual electricity procurement through Utilitywise and commission paid by Engie"
+  - id: "expert-appeal"
+    type: "official_guidance"
+    reference: "Court of Appeal, Expert Tooling and Automation Ltd v Engie Power Ltd [2025] EWCA Civ 292, 21 March 2025, paras. 10–26 and 69–71; https://www.wilberforce.co.uk/wp-content/uploads/2025/03/Expert-Tooling_ewca_civ_2025_292.pdf#page=3"
+    used_for: "Contracting authority, the electricity contracts for North East England premises, actual paid advance commission and its consumption-linked reconciliation and disputed disclosure; no broker input quantities"
+  - id: "expert-supreme"
+    type: "official_guidance"
+    reference: "UK Supreme Court, UKSC/2025/0055, Decision on allowing the appeal against the Court of Appeal; https://www.supremecourt.uk/news/decision-on-allowing-an-appeal-against-court-of-appeal"
+    used_for: "Subsequent consent order allowing the appeal and giving judgment for Expert Tooling"
+  - id: "uk-electricity-act"
+    type: "official_guidance"
+    reference: "Electricity Act 1989, s. 6(1)(c)–(d) and (2), licensing of distribution and supply; https://www.legislation.gov.uk/ukpga/1989/29/section/6"
+    used_for: "Distinct licensed roles of network distribution and supply"
+  - id: "ofgem-tpi"
+    type: "official_guidance"
+    reference: "Ofgem, Third Party Intermediaries, sections on paying for a TPI's services, consumer protection and advice and support; https://www.ofgem.gov.uk/guidance/third-party-intermediaries-what-your-microbusiness-needs-know"
+    used_for: "Energy supply contract with seller, broker role, direct and supplier-paid fees, fee information and dispute-scheme context"
+  - id: "ofgem-licence"
+    type: "official_guidance"
+    reference: "Ofgem, Non-domestic market review decision, 2024, electricity licence modification notice and small business commencement notice, SLC 7A and SLC 20; https://www.ofgem.gov.uk/decision/non-domestic-market-review-decision"
+    used_for: "Supplier obligations and effective dates for extending third-party fee disclosure to non-domestic customers and dispute-scheme protections to small businesses; apply the terms governing the specific transaction date and customer class"
+  - id: "ofgem-distribution"
+    type: "official_guidance"
+    reference: "Ofgem, DCP328 decision, 12 July 2023, pp. 1–2, background and distribution use-of-system charges; https://www.ofgem.gov.uk/sites/default/files/2023-07/DCP328%20Decision%20Letter.pdf#page=1"
+    used_for: "Regional DNOs, additional network and private network arrangements, distribution role and separate supplier charging"
+  - id: "ofgem-engie-supply"
+    type: "official_guidance"
+    reference: "Ofgem, Notice of grant of an extension of an electricity supply licence to Engie Power Limited, 9 September 2016; https://www.ofgem.gov.uk/publications/engie-power-limited-notice-grant-extension-electricity-supply-licence"
+    used_for: "Engie Power Limited's documented authorization to supply electricity to Great Britain premises"
+  - id: "npg-northeast"
+    type: "handbook"
+    reference: "Northern Electric Distribution Ltd, Connection Charging Methodology and Statement, April 2008, distribution area map including Bishop Auckland; https://www.ofgem.gov.uk/sites/default/files/docs/2008/06/nedl-statement-11-april-2008---track-changed-for-0010_0.pdf#page=8 ; Northern Powergrid, Open Data tutorial, North East licence area; https://northernpowergrid.opendatasoft.com/pages/tutorial_page/overview"
+    used_for: "Operator's documented North East licence area around the Crook site; regional evidence requires the MPAN-level distributor record for a particular point"
+  - id: "elexon-mpan"
+    type: "official_guidance"
+    reference: "Elexon, MSID and MPAN Guidance V4.0, MPAN and MSID definitions and composition; https://bscdocs.elexon.co.uk/bsc-module/guidance-notes/msid-mpan-guidance"
+    used_for: "Import point identity and linkage to distributor data; validate with the actual point-level record"
+  - id: "elexon-metering"
+    type: "official_guidance"
+    reference: "Elexon, Balancing and Settlement Code section L v24.0, metering and connection-date definitions; https://bscdocs.elexon.co.uk/bsc-module/bsc/bsc-section-l-metering/v-24-0/id-636a2a04398f0b000807cf0d"
+    used_for: "Effective supply and metering context; obtain supplier point evidence under the arrangements in effect on the transaction date"
+  - id: "ghg-product"
+    type: "standard"
+    reference: "GHG Protocol, Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9 and 11; https://ghgprotocol.org/product-standard"
+    used_for: "Unit of analysis, attributable resources, boundary, data quality, allocation and uncertainty disclosure"
+  - id: "gsf-sci"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity v1.1.0, sections on software boundary, energy and embodied emissions; https://sci.greensoftware.foundation/"
+    used_for: "Technical accounting coverage for actual digital equipment, provisioned capacity, use and allocation; supplies no foreground amounts"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:a18c8e1985d185d5ea45a90b1bcede6eb04aaaf132f7dd3a3a15aad4c0da4433"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8187"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8187
+          line: 63
+          column: 1
+        end:
+          offset: 12600
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A Great Britain non-domestic customer requests an electricity procurement placement for a defined metered import point and authorizes a separate broker to act within an evidenced scope. |\n| starting_condition_role | Include the intermediary's attributable intake, authorization and point checks, quote comparison, communications, submission, activation follow-up and fee closure. Include measured enabling resources and attributable unsuccessful pursuit work. |\n| product_classification_scope | Fee-paid authorized brokerage of an activated electricity sale for one non-domestic import point on another operator's local distribution system in Great Britain, a subset of CPC 3.0 85682 |\n| recursive_input_rule | Include each purchased technical service once at its matched coverage, or replace it with a disaggregated physical inventory. Identify and document overlaps and uncovered layers. |\n| upstream_dataset_requirement | Match actual operating site, electricity market, voltage, time, hardware and vendor service configuration, geographic region and unit. Record a gap where a material service boundary or identity cannot be verified. |\n| disclosure | Identify evidence for customer eligibility, actor roles and point routing, authority, start and fee records, plus matched resource dates, direct and shared attribution, implementation scope and omissions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_roles | eligibility and physical boundary | The customer buys electricity under its contract with the licensed supplier. The serving distribution network operator (DNO or IDNO) transports the electricity on its network. The broker arranges the sale without taking title, delivering power, taking volume or tariff risk as a reseller, or operating the distribution network. Establish each function from actual agreements, supply point and network records. The host region or a supplier invoice by itself does not resolve the actual network connection. Exclude customer consumption and generation, transmission, wires, metering assets and losses for the arranged supply. | unsd-85682; uk-electricity-act; ofgem-tpi; ofgem-distribution; elexon-mpan |\n| b_closure | authority, offer and activation | Scope the customer's dated authority by site, commodity and powers. Require the customer to accept when the mandate only permits gathering data or negotiating. For a switch verify the effective supplier appointment and metered import activity for the contracted term. For a same-supplier renewal use supplier confirmation of the new effective term and first in-term metered billing or settlement at the same point, since an appointment change may be absent. A proposed start or signature alone does not close a placement. | weardale-engie; expert-appeal; elexon-mpan; elexon-metering |\n| b_fee | consideration and separately supplied services | Trace the distinct brokerage fee under terms and disclosure applicable to the transaction. Match direct fee or supplier commission evidence to actual payment or retention, net of relevant credits recorded at cutoff. Preserve advances, later reconciliations, repayments and disputes as linked events. Quote rates, client metered electricity, tariffs, taxes, standing charges and distribution use-of-system charges only support account reconciliation. Isolate ancillary energy management, gas, stand-alone consulting and post-placement account services beyond closeout. A bundle without an evidenced service and resource split is outside this method. | weardale-engie; expert-appeal; expert-supreme; ofgem-tpi; ofgem-licence; ofgem-distribution |\n| b_resources | broker resources and purchased technical operations | Include attributable on-site and remote workplace activity and equipment, actual hosting, data retention, communications and vendor resources used for placement. Allocate intermediary office electricity separately from the customer's arranged supply. Screen separately for space heat, cooling water, backup-generator fuel, refrigerant leakage, telecommunications, printing, travel, electronic waste and other material resources. Represent each applicable exchange separately. A vendor fee or billing event alone establishes neither physical usage nor embedded lifecycle coverage. | ghg-product; gsf-sci |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 9
+              column: 1
+            end:
+              offset: 308
+              line: 9
+              column: 88
+          text: "# Brokerage of non-domestic electricity supply on Great Britain's distribution networks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8187
+              line: 63
+              column: 1
+            end:
+              offset: 8208
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21068"
+      family: "allocation"
+      span:
+        start:
+          offset: 21068
+          line: 247
+          column: 1
+        end:
+          offset: 22918
+          line: 255
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | brokerage, other activities and vendor inputs | Subdivide dedicated workload and meter data first. Use task logs and supplier scopes to set apart gas, consulting, separate ongoing services and any supplier or network work. Where services share resources, use an evidenced resource driver with the same period and beneficiaries as the resource pool. An inseparable or unexplained material layer remains unresolved. Broker fee, customer kWh, electricity spend and number of bills establish neither a resource share nor the reference output. | ghg-product; ofgem-tpi; ofgem-distribution |\n| a_driver | shared workplace, equipment and digital resources | Use matched measured draw and runtime for office devices and hosting electricity, evidenced facility-use shares for shared office overhead, and attributed equipment use over supported lifetime. For comparable pools use configuration and load-adjusted instance time, storage capacity-time and data volume on the matched path. Calibrate task and event proxies by actual effort or load and test material allocations against another plausible driver. Reconcile eligible, other-service, idle and unknown shares to each source pool. | ghg-product; gsf-sci |\n| a_attempts | eligible requests and exceptions | Assign repeat quotes, objections, corrections and supplier submission retries to the original request. Keep the attributable load of failed, cancelled, rejected and unverified cases intended to deliver the scoped service in the matched cohort, with zero outputs. Where an adopted cohort still contains work without a case key, include its evidenced share as pooled enabling activity and disclose unclassified residuals. | ghg-product; weardale-engie; expert-appeal |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 9
+              column: 1
+            end:
+              offset: 308
+              line: 9
+              column: 88
+          text: "# Brokerage of non-domestic electricity supply on Great Britain's distribution networks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21068
+              line: 247
+              column: 1
+            end:
+              offset: 21108
+              line: 247
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32466"
+      family: "validation"
+      span:
+        start:
+          offset: 32466
+          line: 288
+          column: 1
+        end:
+          offset: 34535
+          line: 297
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_roles | applicability and actor evidence | Verify the distinct intermediary, customer, licensed seller and serving distributor for the actual import MPAN. Verify a real distribution connection and reject title-taking or risk-bearing electricity resale, direct transmission offtake and other excluded services. Check that gas and other bundled work have been subdivided. | unsd-85682; uk-electricity-act; ofgem-distribution; elexon-mpan |\n| v_close | authorized placement and consideration | Verify that the mandate scope and date cover the broker's acts, that the correct party accepted, and that the applicable disclosure evidence and any required qualification records match the transaction. Verify the supplier started the agreed term for the same point, metered activity under that term, and a matched positive payment or retention net of adjustments at cutoff. Reject unresolved proof of authority, active supply, required disclosure or fee. Never use litigation summaries to assert a case met the model's closure requirements. | ofgem-tpi; ofgem-licence; elexon-metering; weardale-engie; expert-appeal; expert-supreme |\n| v_count | reference flow and cohort | Confirm positive completed counts and matched observation and follow-up. Confirm that repeated bids, replacement documents and fee events create no duplicate output, and that effort for intended but unsuccessful work remains in the numerator. Demand a distinct brokered term and fee before counting a renewal. | ghg-product; weardale-engie; expert-appeal |\n| v_resources | inventory, upstream links and allocation | Reconcile direct and shared amounts with observed pools and supplier coverage. Check convertible physical units and each operating site, object or network path. Verify no customer electricity or physical distribution flows entered the broker inventory, no vendor layer is counted twice, and missing quantities and identities remain explicit. | ghg-product; gsf-sci; ofgem-distribution |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 9
+              column: 1
+            end:
+              offset: 308
+              line: 9
+              column: 88
+          text: "# Brokerage of non-domestic electricity supply on Great Britain's distribution networks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32466
+              line: 288
+              column: 1
+            end:
+              offset: 32488
+              line: 288
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_8187"
+      source_span:
+        start:
+          offset: 9735
+          line: 78
+          column: 1
+        end:
+          offset: 10485
+          line: 78
+          column: 751
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_8187"
+      source_span:
+        start:
+          offset: 10486
+          line: 79
+          column: 1
+        end:
+          offset: 11119
+          line: 79
+          column: 634
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_8187"
+      source_span:
+        start:
+          offset: 11120
+          line: 80
+          column: 1
+        end:
+          offset: 11923
+          line: 80
+          column: 804
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_8187"
+      source_span:
+        start:
+          offset: 11924
+          line: 81
+          column: 1
+        end:
+          offset: 12598
+          line: 81
+          column: 675
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_21068"
+      source_span:
+        start:
+          offset: 21181
+          line: 251
+          column: 1
+        end:
+          offset: 21782
+          line: 251
+          column: 602
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_driver"
+      identity_kind: "explicit"
+      unit_id: "normative_21068"
+      source_span:
+        start:
+          offset: 21783
+          line: 252
+          column: 1
+        end:
+          offset: 22399
+          line: 252
+          column: 617
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_21068"
+      source_span:
+        start:
+          offset: 22400
+          line: 253
+          column: 1
+        end:
+          offset: 22916
+          line: 253
+          column: 517
+    - pointer: "/validation_rules/0"
+      rule_id: "v_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_32466"
+      source_span:
+        start:
+          offset: 32561
+          line: 292
+          column: 1
+        end:
+          offset: 33002
+          line: 292
+          column: 442
+    - pointer: "/validation_rules/1"
+      rule_id: "v_close"
+      identity_kind: "explicit"
+      unit_id: "normative_32466"
+      source_span:
+        start:
+          offset: 33003
+          line: 293
+          column: 1
+        end:
+          offset: 33690
+          line: 293
+          column: 688
+    - pointer: "/validation_rules/2"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_32466"
+      source_span:
+        start:
+          offset: 33691
+          line: 294
+          column: 1
+        end:
+          offset: 34087
+          line: 294
+          column: 397
+    - pointer: "/validation_rules/3"
+      rule_id: "v_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_32466"
+      source_span:
+        start:
+          offset: 34088
+          line: 295
+          column: 1
+        end:
+          offset: 34533
+          line: 295
+          column: 446
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8187"
+      source_span:
+        start:
+          offset: 8187
+          line: 63
+          column: 1
+        end:
+          offset: 8208
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8187"
+      source_span:
+        start:
+          offset: 8236
+          line: 67
+          column: 1
+        end:
+          offset: 9662
+          line: 74
+          column: 222
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21068"
+      source_span:
+        start:
+          offset: 21068
+          line: 247
+          column: 1
+        end:
+          offset: 21108
+          line: 247
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32466"
+      source_span:
+        start:
+          offset: 32466
+          line: 288
+          column: 1
+        end:
+          offset: 32488
+          line: 288
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:a18c8e1985d185d5ea45a90b1bcede6eb04aaaf132f7dd3a3a15aad4c0da4433"
+  generated_content_sha256: "sha256:f94933aa4dce92d8cab831f57819c8932b973c704a22380ba2662e0a52c07c15"

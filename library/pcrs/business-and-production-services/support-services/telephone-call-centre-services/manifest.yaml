@@ -1,11 +1,12 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.telephone-call-centre-services
 title:
-  en-US: "Telephone call centre services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contracted inbound telephone information service"
+  zh-CN: "外包人工呼入电话信息咨询服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+version: "0.1.0"
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +29,42 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85921"
     title: "Telephone call centre services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: answered_inquiry
+      reason: "Verify a public Tiangong product-flow identity for the eligible answered inquiry on the stated count basis. A generic telephone contact or staffing-hour does not match this service gate."
+    - row_id: office_electricity
+      reason: "Verify the actual grid supply and electricity flow identity for the office and remote-work settings."
+    - row_id: platform_electricity
+      reason: "Verify the actual grid supply and electricity flow identity for each operated platform site."
+    - row_id: carrier_voice
+      reason: "Verify the actual supplied voice transport segment and a matching minute-based service identity."
+    - row_id: hosted_routing
+      reason: "Verify the actual purchased routing service, its delivered unit and matching identity."
+    - row_id: laptop_share
+      reason: "Verify the matching manufactured-device flow and inventory unit for the actual provisioned laptop configuration."
+  evidence_limitations:
+    - "The UNSD notes support only a narrower information-service proposal. The contract and procurement exemplars cover wider services and do not establish a common client quality threshold or a universal disposition taxonomy."
+    - "No inquiry-level operational extract or aligned carrier, hosting, office, remote-work or equipment inventory was available. Validate the linkage and closure rules and collect supplier and site evidence before a completeness or comparative claim."
+  unresolved_range_evidence:
+    - "No representative intensity range was verified. Collect a reconciled service-period numerator and qualifying outcome count across comparable profiles before deriving rates for electricity, carrier or hosted capacity and equipment."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T11:29:04Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-003.md#cpc-85921
+    code: "85921"
+    mapping_type: narrower
+    scope: 受托方为指定对象提供入站、非紧急、人工应答的信息查询服务，以得到符合所约信息内容且已记录完成的唯一查询计量。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-003.json

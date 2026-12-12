@@ -1,10 +1,856 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85519"
-  title: "Intermediation services for wholesale trade of other products"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-other-products"
+  classification_refs: "CPC 3.0 85519 residual wholesale trade intermediation narrowed to buying agency for recovered paper intended as papermaking feedstock"
+  covered_products: "One separately compensated wholesale procurement agency service for an authorized, received, accepted and reconciled recovered paper or paperboard lot with a separate supplier and professional buyer"
+  excluded_products: "Principal buy-and-sell, direct procurement, separately supplied commodity brokerage, auctioning, consumer goods intermediation, waste management, physical carriage and pulp or paper production"
+  representative_product: "Paid agency procurement of one ordinary recovered paper lot accepted by a papermaking buyer or its designated receiving facility with supplier payment and separately earned agency commission reconciled"
+  production_route: "Confirm buyer mandate and authorized lot scope → conclude the approved supplier order → check receipt and authorized acceptance → reconcile funds and agency compensation with final adjustments"
+  market_state: "The lot is received and accepted for industrial use, benefit and risk remain with the trading parties, and supplier payment and agency commission are reconciled"
+functional_unit:
+  what: "Provide buying agency for one authorized and accepted wholesale lot of recovered paper or paperboard sourced from a third-party supplier for a professional buyer's papermaking supply"
+  how_much: "1 received and reconciled recovered-paper procurement agency lot"
+  how_well: "Match the original authorized order, separate commercial parties, absence of agent beneficial title and inventory risk, lot identity, receipt and acceptance, supplier settlement and earned agency commission"
+  how_long_or_cycle: "From attributable buyer-approved sourcing and arrangement through receipt, acceptance and financial reconciliation with applicable corrections through the declared observation cutoff"
+  reference_flow_link: "accepted_procurement_lot"
+system_boundary:
+  rules:
+    - rule_id: scope_agent_work
+      applies_to: "Actual procurement and settlement"
+      rule: "Include attributable approved sourcing and correspondence, order arrangement, delivery-status coordination and receipt and settlement reconciliation. Include documented actual procurement-related site verification by the agent when required for the eligible lot. Record agent's own tasks independently from third-party transport and handling."
+      source_ids:
+        - lee-man-2018-agency
+        - lee-man-2021-history
+        - ghg-product-standard
+    - rule_id: split_physical_work
+      applies_to: "Freight, handling and inspection"
+      rule: "Separate actual carrier service, warehousing, packing and loading, material sorting or recovery and papermaking. A quote, instruction or freight-inclusive charge does not prove that the agent performed physical work. Include the attributable journey or separately purchased narrow acceptance check only where the agent actually undertook or procured it within the authorized lot scope and its resources and supplier coverage are verified. Account for attributable unsuccessful visits under Section 7. Model independent material testing or wider inspection delivered as its own service separately."
+      source_ids:
+        - lee-man-2018-agency
+        - unsd-cpc-3
+        - ghg-product-standard
+    - rule_id: require_title_and_receipt
+      applies_to: "Agency and financial roles"
+      rule: "Verify who held beneficial title and bore inventory risk during the transaction from applicable agreements and actual order, delivery and accounting records. Match supplier settlement to the original lot and distinguish buyer funds routed through an agent from agency compensation and separately supplied transport."
+      source_ids:
+        - lee-man-2018-agency
+        - lee-man-2021-adviser
+    - rule_id: verify_boundary_and_cutoff
+      applies_to: "Activity and observation limits"
+      rule: "Declare approval and material receipt dates and the cutoff for reconciliation and corrections. Screen office utilities, equipment and device lifetime, digital services, consumables, travel and waste for material use. Attribute actual amounts and check supplier bundling before adding separate flows."
+      source_ids:
+        - lee-man-2021-history
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "An authorized purchase mandate, scoped recovered-paper lot and attributable supplier sourcing activity"
+  starting_condition_role: "Start of buying agent foreground work, with earlier shared supplier-sourcing work by the agent included only where causally attributable to the scoped procurement"
+  product_classification_scope: "CPC 3.0 85519 narrowed to performed remunerated wholesale procurement agency for an accepted recovered-paper lot"
+  recursive_input_rule: "Use independent upstream coverage for actual agency electricity, digital support, and applicable procured acceptance support, travel and payment activity"
+  upstream_dataset_requirement: "Verify actual unit, supplier work, technology, region, time and double-count boundaries for each material exchange"
+  disclosure: "Declare commercial roles and benefit and risk, the material and actual recipient, order and acceptance scope, separate freight and physical work, corrections and resource gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted and reconciled buying agency service for one recovered-paper wholesale lot"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Agent and professional buyer and supplier roles with connected-party disclosures"
+    - "Mandate version and original masked order and lot identifiers"
+    - "Material category and intended papermaking use"
+    - "Beneficial title and inventory risk evidence"
+    - "Receipt and authorized acceptance and cutoff"
+    - "Supplier settlement and earned agency commission with linked revisions"
+    - "Agent and carrier and inspection task responsibility"
+    - "Site and supplier activity coverage and causal allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_lot
+    applies_to: "accepted_procurement_lot"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_lot_close to reconcile original approved, accepted and fee-closed procurement lots. Use the eligible count N as the reference denominator."
+  - id: preserve_numerators
+    applies_to: "Inventory rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Retain each verified exchange's activity unit and divide the attributable total by N. Recovered-paper mass documents lot identity or acceptance and does not normalize or allocate agency operations. Funds, commission and freight charges are reconciliation evidence."
+process_map:
+  - id: arrange_recovered_paper
+    name: "Match supplier and approved purchase order"
+    inclusion: "required"
+    inclusion_condition: "Authorized buying agency and identifiable industrial paper lot"
+    role: "Record supplier sourcing and approved trade"
+    quantitative_reference: "Resources per accepted procurement lot"
+  - id: verify_lot_receipt
+    name: "Verify the lot for buyer acceptance"
+    inclusion: "required"
+    inclusion_condition: "Buyer and supplier records identify lot delivery and acceptance"
+    role: "Reconcile receiving evidence and actual required verification work"
+    quantitative_reference: "Resources per accepted procurement lot"
+  - id: reconcile_procurement
+    name: "Close procurement and payment records"
+    inclusion: "required"
+    inclusion_condition: "Buyer accepted the lot and commercial closure is documented"
+    role: "Reconcile supplier payment and agency fee and count reference output"
+    quantitative_reference: "1 accepted and reconciled lot"
+process_inventory:
+  - id: arrange_recovered_paper
+    label: "Match supplier and approved purchase order"
+    inputs:
+      product:
+        - row_id: brokerage_office_power
+          role: "Buying agency office electricity"
+          name: "Purchased grid electricity at the buying agency workspace"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use scoped office and equipment metering for supplier sourcing, trade coordination and closeout. Keep manufacturing sites, merchants and transport operations outside this office electricity pool."
+          amount:
+            expression: "Attributable buying agency office electricity in kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: order_record_storage
+          role: "Purchased agency order records storage"
+          name: "Managed storage service for buying agency order records"
+          flow_type: "product"
+          property_unit: "Stored volume over time / GB-month"
+          description: "Use supplier-verified occupied storage and duration attributable to order and receipt records where separately purchased. Reconcile shared archives and bundled platform services before modeling a second input."
+          amount:
+            expression: "Attributable occupied order storage GB-month divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: verify_lot_receipt
+    label: "Verify the lot for buyer acceptance"
+    inputs:
+      product:
+        - row_id: agent_site_travel
+          role: "Agent procurement verification travel"
+          name: "Purchased passenger car transport for the buying agent's lot verification"
+          flow_type: "product"
+          property_unit: "Vehicle travel activity / vehicle-km"
+          description: "Include actual purchased road passenger travel for a documented agency visit and assign the lot's share. Verify the carrier activity unit and exclude all freight distance and supplier visits outside this mandate."
+          amount:
+            expression: "Attributable procured vehicle-km of verification trips divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_visit
+              source_ids:
+                - lee-man-2018-agency
+                - ghg-product-standard
+            ranges: []
+        - row_id: purchased_acceptance_check
+          role: "Purchased acceptance evidence check"
+          name: "Purchased lot-specific receipt evidence verification service"
+          flow_type: "product"
+          property_unit: "Verifier time / h"
+          description: "Use separately purchased and verified operator time for the specific lot receipt check where the agent acquired that support under the mandate. Confirm the supplier scope and remove duplicated travel or work delivered as an independent inspection product."
+          amount:
+            expression: "Attributable separately procured verification hours divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_check
+              source_ids:
+                - lee-man-2018-agency
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_procurement
+    label: "Close procurement and payment records"
+    inputs:
+      product:
+        - row_id: supplier_payment_processing
+          role: "Purchased supplier disbursement processing"
+          name: "Purchased supplier settlement transfer processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use actual purchased transfer-processing events tied to supplier settlement where separately covered. Joint batches can settle several distinct lots. Verify the event and allocate its processing activity once across the lots served."
+          amount:
+            expression: "Attributable settled supplier transfer events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_payment
+              source_ids:
+                - lee-man-2018-agency
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_procurement_lot
+          role: "Accepted wholesale agency procurement"
+          name: "Accepted and reconciled buying agency service for one recovered-paper wholesale lot"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one original approved lot after verifying the agency mandate, buyer receipt and acceptance, and cleared supplier payment and separately earned agency commission."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lot_close
+              source_ids:
+                - lee-man-2018-agency
+                - lee-man-2021-history
+                - lee-man-2021-adviser
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: trace_agency_effort
+    applies_to: "Dedicated and shared agency work"
+    rule: "Subdivide directly metered or recorded activities by mandate, lot, supplier and period. Use device state and logged duty for shared electricity, actual storage and occupation time for shared records, and observed work where it causes use. Reconcile dedicated, apportioned and residual quantities to the supplier or site total."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: split_shared_visits_and_batches
+    applies_to: "Verification trips and payments"
+    rule: "Assign actual agency-purpose passenger trip segments and shares from documented itinerary and visit activity. Keep other clients, goods freight and third-party field operations separate. Allocate a shared supplier transfer using a verified workload driver for the service, and count each processing event once. Include attributable failed in-scope sourcing or verification work where the link is evidenced, with zero output."
+    source_ids:
+      - lee-man-2018-agency
+      - ghg-product-standard
+  - rule_id: reconcile_adjustments
+    applies_to: "Lot, rejection and replacement"
+    rule: "Count one accepted original lot after eligible receipt and financial close. Link partial shipments to the authorized lot. Exclude cancelled, unaccepted, unresolved shortage or rejection, non-reconciled outlays and fully reversed agency fees. Keep an adjusted lot only if its changed scope and final receipt are explicitly accepted and its payable commission and supplier settlement are reconciled. Match corrections or replacements to the original lot and revise the affected cohort once where needed."
+    source_ids:
+      - lee-man-2018-agency
+      - lee-man-2021-adviser
+  - rule_id: separate_finance
+    applies_to: "Material and monetary evidence"
+    rule: "Use commission, pass-through merchandise or freight, supplier receipts and other settlement amounts to substantiate scope and financial closure. Physical resource allocation requires observed or metered activity. Exclude material tonnage, price and fee ratios as allocation drivers for agency work. Require N greater than zero and report unresolved material pools."
+    source_ids:
+      - lee-man-2018-agency
+      - lee-man-2021-adviser
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_lot_close
+      process_id: "reconcile_procurement"
+      flow_role: "Accepted procurement agency lot"
+      record_type: "Mandate, approved order, supplier invoice and remittance, receiving and commission records"
+      raw_fields: "Masked buyer, agent, supplier and original lot keys, date and approved scope, recovered-paper grade and intended use, title and risk records, shipment and receipt linkage, approval, earned agency fee, supplier settlement and adjustments"
+      collection_method: "Match authorization and approved supplier order to independent physical receipt and acceptance and trace cleared cash to the supplier, commission and distinct physical freight or third-party charges. Verify the agent has no beneficial title or principal stock risk for the lot."
+      unit: "Item(s)"
+      frequency: "Each scoped lot and later correction"
+      temporal_coverage: "Approval through authorized receipt, settlement and declared observation cutoff"
+      site_scope: "Actual agency legal entity, supply and receiving entities and sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Masked original records, matched commercial and acceptance evidence and traceable final adjustment status"
+    - protocol_id: cp_power
+      process_id: "arrange_recovered_paper"
+      flow_role: "Agency office electricity"
+      record_type: "Site meter, equipment records and duty logs"
+      raw_fields: "Site, region, voltage, metering period, kWh, device power, recorded task and allocation pool"
+      collection_method: "Allocate directly metered or physically apportioned consumption using cp_work and reconcile to the relevant meter or supplier bill."
+      unit: "kWh"
+      frequency: "Each metering interval"
+      temporal_coverage: "Sourcing, lot verification and attributable closeout"
+      site_scope: "Actual agency office and specified service equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter boundary, operating activity and reconciled site total"
+    - protocol_id: cp_storage
+      process_id: "arrange_recovered_paper"
+      flow_role: "Order and receipt record storage"
+      record_type: "Supplier capacity and duration report"
+      raw_fields: "Site/region, service, usage scope, masked record group, occupied GB and time, GB convention, provider interval"
+      collection_method: "Match actual supplier storage use with the accepted lot and attributable shared records. Preserve one compatible metering basis and verify that included digital services do not overlap."
+      unit: "GB-month"
+      frequency: "Each relevant supplier interval"
+      temporal_coverage: "Attributable record work, use and retention through closeout"
+      site_scope: "Actual supporting storage supplier and account"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider export on actual usage basis and assigned storage reconciliation"
+    - protocol_id: cp_visit
+      process_id: "verify_lot_receipt"
+      flow_role: "Purchased agency passenger travel"
+      record_type: "Transport supplier and visit records"
+      raw_fields: "Travel service, mode, actual segment distance, mandate and visit key, period, shared visit purposes and coverage"
+      collection_method: "Match actual passenger car journeys and vehicle-km to on-site work performed under the procurement mandate. Allocate jointly used segments using recorded visit scope and journey evidence."
+      unit: "vehicle-km"
+      frequency: "Each eligible actual segment"
+      temporal_coverage: "Scoped agency verification and acceptance window"
+      site_scope: "Actual carrier region and procurement sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Journey evidence with physical distance, purpose and overlaps checked"
+    - protocol_id: cp_check
+      process_id: "verify_lot_receipt"
+      flow_role: "Purchased lot evidence verification"
+      record_type: "Supplier activity report and authorized acceptance request"
+      raw_fields: "Masked lot and request key, supplier, date, purchased task scope, verified hours, covered travel and relation to actual acceptance"
+      collection_method: "Match actual separately supplied verification hours to the authorized lot and verified acceptance activity. Confirm which travel or other steps the purchased exchange already covers."
+      unit: "h"
+      frequency: "Each supplier activity interval"
+      temporal_coverage: "Actual attribution to lot delivery and acceptance"
+      site_scope: "Actual agent-procured supplier and site scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier scope and consumption logs, verified lot link and non-overlap"
+    - protocol_id: cp_payment
+      process_id: "reconcile_procurement"
+      flow_role: "Supplier transfer processing"
+      record_type: "Actual transfer records and supplier settlement ledger"
+      raw_fields: "Masked transfer and lot keys, batch membership, event class, date, cleared state and scope"
+      collection_method: "Join actual purchased transfer event to the supplier remittance and lot. Deduplicate and distribute the applicable activity in shared batches over the documented covered lots."
+      unit: "Item(s)"
+      frequency: "Each actual processing event"
+      temporal_coverage: "Lot settlement and attributable adjustments through cutoff"
+      site_scope: "Actual processor and applicable supplier payees"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Processed event definition, settled transfer and purchase scope"
+    - protocol_id: cp_work
+      process_id: "arrange_recovered_paper"
+      flow_role: "Agency activity and resource attribution"
+      record_type: "Task, visit and device records"
+      raw_fields: "Mandate and date, masked task or lot keys, role, planned or performed state, recorded hours or observed duty, site, shared resource or exception group"
+      collection_method: "Separate actual attributable agency work and documented failed attempts from carrier, seller and production activity. Reconcile direct, shared and residual use to the relevant resource pool."
+      unit: "h"
+      frequency: "Each task or evidenced representative observation"
+      temporal_coverage: "Sourcing through observed closure and attributable corrections"
+      site_scope: "Agent and evidenced purchased support"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed time and scope, party role and reconciliation or disclosed gaps"
+  calculation_rules:
+    - id: count_lots
+      applies_to: "accepted_procurement_lot"
+      rule: "Count unique authorized, accepted and financially closed original recovered-paper lots, reconciling shipments according to reconcile_adjustments. Require a positive N."
+      inputs:
+        - cp_lot_close
+      output: "Eligible count N"
+      source_ids:
+        - lee-man-2018-agency
+        - lee-man-2021-adviser
+    - id: calc_power
+      applies_to: "brokerage_office_power"
+      rule: "Sum assessed electricity kWh directly traced or causally allocated to the procurement agent's scope and divide by N."
+      inputs:
+        - cp_power
+        - cp_work
+        - N
+      output: "kWh per accepted procurement lot"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_storage
+      applies_to: "order_record_storage"
+      rule: "Sum purchased attributable storage occupancy and duration in consistent GB-month and divide by N."
+      inputs:
+        - cp_storage
+        - cp_work
+        - N
+      output: "GB-month per accepted procurement lot"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_visits
+      applies_to: "agent_site_travel"
+      rule: "Sum the assigned purchased passenger vehicle-km for actual agency visits and divide by N."
+      inputs:
+        - cp_visit
+        - cp_work
+        - N
+      output: "Passenger vehicle-km per accepted procurement lot"
+      source_ids:
+        - lee-man-2018-agency
+        - ghg-product-standard
+    - id: calc_check
+      applies_to: "purchased_acceptance_check"
+      rule: "Sum verified, non-overlapping purchased lot acceptance verification hours and divide by N."
+      inputs:
+        - cp_check
+        - cp_lot_close
+        - N
+      output: "Verification hours per accepted procurement lot"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_transfer
+      applies_to: "supplier_payment_processing"
+      rule: "Sum deduplicated and attributable purchased supplier transfer events or apportioned events and divide by N."
+      inputs:
+        - cp_payment
+        - cp_lot_close
+        - N
+      output: "Supplier transfer events per accepted procurement lot"
+      source_ids:
+        - lee-man-2018-agency
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_roles
+      applies_to: "Buyer, supplier and agent"
+      requirement: "Verify job ownership and distinct roles and disclose connected parties. Verify actual records for agency remuneration, title and risk, receipt and acceptance, and supplier remittance. Preserve private party and financial details in protected records."
+      evidence: "Masked match of mandate, order and settlement records with title and receiving evidence"
+    - id: quality_physical_split
+      applies_to: "Site verification and supplier coverage"
+      requirement: "Require measured or supplier-evidenced quantities and role boundaries for material activities. Match activity unit, place, period and scope, including the distinction between agent site work, supplier verification and actual goods transport."
+      evidence: "Activity logs, trip and meter records, supplier service scope and overlap reconciliation"
+    - id: quality_closeout
+      applies_to: "Accepted cohort and adjustment history"
+      requirement: "Use consistent observations for payment, acceptance, exceptions and corrections, and retain any residual effects or data gaps. Keep the original lot key on later corrections."
+      evidence: "Matched signed or electronic accepting records, settlement statement and dated correction log"
+validation_rules:
+  - rule_id: validate_procurement
+    applies_to: "Authorized and delivered physical purchase"
+    rule: "Confirm specific mandate and approved order for a professional papermaking buyer, third-party supplier, agent's documented non-principal status and actual delivery and acceptance. Exclude speculative or standalone brokerage and direct or own-account trading."
+    source_ids:
+      - unsd-cpc-3
+      - lee-man-2018-agency
+      - lee-man-2021-history
+  - rule_id: validate_closeout
+    applies_to: "Receipt and financial reconciliation"
+    rule: "Require original unique lot key and matched buyer acceptance, supplier receipt of funds, earned agent fee and closure. Use the actual scope accepted after applicable adjustments, with no extra count for separate shipments or replacements."
+    source_ids:
+      - lee-man-2018-agency
+      - lee-man-2021-adviser
+  - rule_id: validate_inventory
+    applies_to: "Actual agency resources"
+    rule: "Require N greater than zero, measured or otherwise traceable activity amounts and separate exchange numerator units. Verify physical boundaries and causal allocation. Hold quantitative use for unresolved material quantities, scopes or exchange identities."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and foreground verification, use per accepted agency procurement lot for comparable materials, order and receiving arrangements, regional and period coverage and matched party roles."
+  excluded_use: "Merchandise or merchant footprint, material mass-based recycling performance, waste collection, hauling or destruction, physical freight service, speculation, or financial or industrial production estimates"
+  required_metadata: "Title and risk evidence, agent and supplier and buyer roles, approved lot and receipt records, settlement proof, observation periods, actual resource scope and allocation"
+  required_quality_disclosure: "Lot acceptance and financial completeness, related parties, outsourced and physical scope, excluded flows, supplier coverage and unresolved evidence"
+  update_trigger: "Change in mandate or title and risk terms, accepted material scope, supplier or sites, receipt process, commission or payment terms or material resource corrections"
+data_sources:
+  - id: "unsd-cpc-3"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 451](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451), class 3924 p. 201, 61095 p. 309, 71522 p. 389, and auctioning under 85999 p. 461"
+    used_for: "Wholesale intermediation, traded recovered material scope, and adjacent activities"
+  - id: "lee-man-2018-agency"
+    type: "literature"
+    reference: "[Lee & Man Paper, HKEX announcement of 8 November 2018, Buying Agent Agreement, pp. 2–4 and Definitions p. 11](https://www1.hkexnews.hk/listedco/listconews/sehk/2018/1108/ltn20181108221.pdf#page=3)"
+    used_for: "Historical authorized buying roles, written approval, distinct commission, supplier payment records and possible verification and coordination scope"
+  - id: "lee-man-2021-history"
+    type: "literature"
+    reference: "[Lee & Man Paper, HKEX circular of 2 December 2021, Board letter, PDF pp. 9, 12 and 18 (printed pp. 7, 10 and 16)](https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1201/2021120102326.pdf#page=18)"
+    used_for: "Prior agreement chronology, actual recovered-paper procurement and manufacturing supply versus direct procurement and later renewal"
+  - id: "lee-man-2021-adviser"
+    type: "literature"
+    reference: "[Lee & Man Paper, HKEX circular of 2 December 2021, Letter from Somerley, PDF pp. 28–30 (printed pp. 26–28)](https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1201/2021120102326.pdf#page=28)"
+    used_for: "Historical agent remuneration, related procurement records and matched sample orders, with no individual lot closure or title inference"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable process boundary, primary activity evidence and causal allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c6ffd156707879698472c58b2d3c1f49ab2ab2d6f07c479980ca432e1c721fbb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7037"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7037
+          line: 59
+          column: 1
+        end:
+          offset: 10209
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An authorized purchase mandate, scoped recovered-paper lot and attributable supplier sourcing activity |\n| starting_condition_role | Start of buying agent foreground work, with earlier shared supplier-sourcing work by the agent included only where causally attributable to the scoped procurement |\n| product_classification_scope | CPC 3.0 85519 narrowed to performed remunerated wholesale procurement agency for an accepted recovered-paper lot |\n| recursive_input_rule | Use independent upstream coverage for actual agency electricity, digital support, and applicable procured acceptance support, travel and payment activity |\n| upstream_dataset_requirement | Verify actual unit, supplier work, technology, region, time and double-count boundaries for each material exchange |\n| disclosure | Declare commercial roles and benefit and risk, the material and actual recipient, order and acceptance scope, separate freight and physical work, corrections and resource gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| scope_agent_work | Actual procurement and settlement | Include attributable approved sourcing and correspondence, order arrangement, delivery-status coordination and receipt and settlement reconciliation. Include documented actual procurement-related site verification by the agent when required for the eligible lot. Record agent's own tasks independently from third-party transport and handling. | lee-man-2018-agency, lee-man-2021-history, ghg-product-standard |\n| split_physical_work | Freight, handling and inspection | Separate actual carrier service, warehousing, packing and loading, material sorting or recovery and papermaking. A quote, instruction or freight-inclusive charge does not prove that the agent performed physical work. Include the attributable journey or separately purchased narrow acceptance check only where the agent actually undertook or procured it within the authorized lot scope and its resources and supplier coverage are verified. Account for attributable unsuccessful visits under Section 7. Model independent material testing or wider inspection delivered as its own service separately. | lee-man-2018-agency, unsd-cpc-3, ghg-product-standard |\n| require_title_and_receipt | Agency and financial roles | Verify who held beneficial title and bore inventory risk during the transaction from applicable agreements and actual order, delivery and accounting records. Match supplier settlement to the original lot and distinguish buyer funds routed through an agent from agency compensation and separately supplied transport. | lee-man-2018-agency, lee-man-2021-adviser |\n| verify_boundary_and_cutoff | Activity and observation limits | Declare approval and material receipt dates and the cutoff for reconciliation and corrections. Screen office utilities, equipment and device lifetime, digital services, consumables, travel and waste for material use. Attribute actual amounts and check supplier bundling before adding separate flows. | lee-man-2021-history, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 9
+              column: 1
+            end:
+              offset: 290
+              line: 9
+              column: 61
+          text: "# Fee-based wholesale procurement agency for recovered paper"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7037
+              line: 59
+              column: 1
+            end:
+              offset: 7058
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16832"
+      family: "allocation"
+      span:
+        start:
+          offset: 16832
+          line: 203
+          column: 1
+        end:
+          offset: 18992
+          line: 212
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_agency_effort | Dedicated and shared agency work | Subdivide directly metered or recorded activities by mandate, lot, supplier and period. Use device state and logged duty for shared electricity, actual storage and occupation time for shared records, and observed work where it causes use. Reconcile dedicated, apportioned and residual quantities to the supplier or site total. | ghg-product-standard |\n| split_shared_visits_and_batches | Verification trips and payments | Assign actual agency-purpose passenger trip segments and shares from documented itinerary and visit activity. Keep other clients, goods freight and third-party field operations separate. Allocate a shared supplier transfer using a verified workload driver for the service, and count each processing event once. Include attributable failed in-scope sourcing or verification work where the link is evidenced, with zero output. | lee-man-2018-agency, ghg-product-standard |\n| reconcile_adjustments | Lot, rejection and replacement | Count one accepted original lot after eligible receipt and financial close. Link partial shipments to the authorized lot. Exclude cancelled, unaccepted, unresolved shortage or rejection, non-reconciled outlays and fully reversed agency fees. Keep an adjusted lot only if its changed scope and final receipt are explicitly accepted and its payable commission and supplier settlement are reconciled. Match corrections or replacements to the original lot and revise the affected cohort once where needed. | lee-man-2018-agency, lee-man-2021-adviser |\n| separate_finance | Material and monetary evidence | Use commission, pass-through merchandise or freight, supplier receipts and other settlement amounts to substantiate scope and financial closure. Physical resource allocation requires observed or metered activity. Exclude material tonnage, price and fee ratios as allocation drivers for agency work. Require N greater than zero and report unresolved material pools. | lee-man-2018-agency, lee-man-2021-adviser, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 9
+              column: 1
+            end:
+              offset: 290
+              line: 9
+              column: 61
+          text: "# Fee-based wholesale procurement agency for recovered paper"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16832
+              line: 203
+              column: 1
+            end:
+              offset: 16872
+              line: 203
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27192"
+      family: "validation"
+      span:
+        start:
+          offset: 27192
+          line: 245
+          column: 1
+        end:
+          offset: 28351
+          line: 253
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_procurement | Authorized and delivered physical purchase | Confirm specific mandate and approved order for a professional papermaking buyer, third-party supplier, agent's documented non-principal status and actual delivery and acceptance. Exclude speculative or standalone brokerage and direct or own-account trading. | unsd-cpc-3, lee-man-2018-agency, lee-man-2021-history |\n| validate_closeout | Receipt and financial reconciliation | Require original unique lot key and matched buyer acceptance, supplier receipt of funds, earned agent fee and closure. Use the actual scope accepted after applicable adjustments, with no extra count for separate shipments or replacements. | lee-man-2018-agency, lee-man-2021-adviser |\n| validate_inventory | Actual agency resources | Require N greater than zero, measured or otherwise traceable activity amounts and separate exchange numerator units. Verify physical boundaries and causal allocation. Hold quantitative use for unresolved material quantities, scopes or exchange identities. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 9
+              column: 1
+            end:
+              offset: 290
+              line: 9
+              column: 61
+          text: "# Fee-based wholesale procurement agency for recovered paper"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27192
+              line: 245
+              column: 1
+            end:
+              offset: 27214
+              line: 245
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_agent_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7037"
+      source_span:
+        start:
+          offset: 8193
+          line: 74
+          column: 1
+        end:
+          offset: 8660
+          line: 74
+          column: 468
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "split_physical_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7037"
+      source_span:
+        start:
+          offset: 8661
+          line: 75
+          column: 1
+        end:
+          offset: 9374
+          line: 75
+          column: 714
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "require_title_and_receipt"
+      identity_kind: "explicit"
+      unit_id: "normative_7037"
+      source_span:
+        start:
+          offset: 9375
+          line: 76
+          column: 1
+        end:
+          offset: 9795
+          line: 76
+          column: 421
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "verify_boundary_and_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7037"
+      source_span:
+        start:
+          offset: 9796
+          line: 77
+          column: 1
+        end:
+          offset: 10207
+          line: 77
+          column: 412
+    - pointer: "/allocation_rules/0"
+      rule_id: "trace_agency_effort"
+      identity_kind: "explicit"
+      unit_id: "normative_16832"
+      source_span:
+        start:
+          offset: 16945
+          line: 207
+          column: 1
+        end:
+          offset: 17355
+          line: 207
+          column: 411
+    - pointer: "/allocation_rules/1"
+      rule_id: "split_shared_visits_and_batches"
+      identity_kind: "explicit"
+      unit_id: "normative_16832"
+      source_span:
+        start:
+          offset: 17356
+          line: 208
+          column: 1
+        end:
+          offset: 17896
+          line: 208
+          column: 541
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_adjustments"
+      identity_kind: "explicit"
+      unit_id: "normative_16832"
+      source_span:
+        start:
+          offset: 17897
+          line: 209
+          column: 1
+        end:
+          offset: 18503
+          line: 209
+          column: 607
+    - pointer: "/allocation_rules/3"
+      rule_id: "separate_finance"
+      identity_kind: "explicit"
+      unit_id: "normative_16832"
+      source_span:
+        start:
+          offset: 18504
+          line: 210
+          column: 1
+        end:
+          offset: 18990
+          line: 210
+          column: 487
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_procurement"
+      identity_kind: "explicit"
+      unit_id: "normative_27192"
+      source_span:
+        start:
+          offset: 27287
+          line: 249
+          column: 1
+        end:
+          offset: 27673
+          line: 249
+          column: 387
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_27192"
+      source_span:
+        start:
+          offset: 27674
+          line: 250
+          column: 1
+        end:
+          offset: 28019
+          line: 250
+          column: 346
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_27192"
+      source_span:
+        start:
+          offset: 28020
+          line: 251
+          column: 1
+        end:
+          offset: 28349
+          line: 251
+          column: 330
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7037"
+      source_span:
+        start:
+          offset: 7037
+          line: 59
+          column: 1
+        end:
+          offset: 7058
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7037"
+      source_span:
+        start:
+          offset: 7086
+          line: 63
+          column: 1
+        end:
+          offset: 8120
+          line: 70
+          column: 194
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16832"
+      source_span:
+        start:
+          offset: 16832
+          line: 203
+          column: 1
+        end:
+          offset: 16872
+          line: 203
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27192"
+      source_span:
+        start:
+          offset: 27192
+          line: 245
+          column: 1
+        end:
+          offset: 27214
+          line: 245
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c6ffd156707879698472c58b2d3c1f49ab2ab2d6f07c479980ca432e1c721fbb"
+  generated_content_sha256: "sha256:7a85d39ce3748ac5dc5b1be316cd4ba436ed9c45e0fca534f809c862107d7173"

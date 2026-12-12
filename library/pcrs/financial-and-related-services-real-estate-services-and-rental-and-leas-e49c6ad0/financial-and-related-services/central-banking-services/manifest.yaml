@@ -1,11 +1,12 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.central-banking-services
 title:
-  en-US: "Central banking services"
-  zh-CN: null
-status: scaffold
+  en-US: "Central bank recirculation of fit banknotes for depository institutions"
+  zh-CN: "中央银行向存款机构提供的适流通纸币再投放服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+version: "0.1.0"
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +29,50 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71110"
     title: "Central banking services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_review:
+    status: accepted
+    mapping_type: narrower
+    scope: "One accepted and reconciled fit-recirculated Federal Reserve note batch within a completed direct Reserve Bank order for an eligible depository institution."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: returned_notes
+      reason: "Verify an exchange UUID scoped to returned physical Federal Reserve banknotes entering the assessed cohort."
+    - row_id: fit_stock_output
+      reason: "Verify a material exchange UUID for assessed, circulating fit Federal Reserve banknotes."
+    - row_id: retired_banknote_paper
+      reason: "Where applicable, verify the actual retired paper waste exchange and its treatment scope before choosing a UUID."
+    - row_id: fit_stock_input
+      reason: "Verify the assessed fit-stock exchange UUID in conjunction with the supplying stock output."
+    - row_id: completed_fit_batch
+      reason: "Verify a product exchange UUID for the documented service batch. The evidenced count property and group identify a unit only."
+    - row_id: delivered_fit_notes
+      reason: "Verify an exchange UUID scoped to delivered fit-recirculated Federal Reserve banknotes."
+    - row_id: operating_electricity
+      reason: "Verify operator or supplier power scope, supply geography and voltage, then match the actual electricity exchange."
+    - row_id: paper_band
+      reason: "Where used, verify the consumable's material grade and the corresponding exchange UUID."
+  evidence_limitations:
+    - "Federal Reserve 2025 and 2024 national paid and received note totals show actual circulation operations. The official sources establish fit-first fulfillment and central-bank responsibilities but supply no single order's fit/new split, receipt or acceptance, linked fitness or closing ledger, or batch-level material or energy records."
+    - "The ECB study supports physical inventory screening and life-cycle stage separation. Its euro-area payment function cannot establish US order-level quantities, representative intervals, or resource shares."
+  unresolved_range_evidence:
+    - "No public period- and scope-matched measured physical resource amounts or ranges for a qualifying fit batch were confirmed. Establish these from reconciled stock, service and physical operating records. The reference amount of one describes the unit of analysis."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T18:01:37Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-023.md#cpc-71110
+    code: "71110"
+    mapping_type: narrower
+    scope: One eligible depository institution accepted and reconciled fit-recirculated note batch within one completed direct US Reserve Bank order. Exclude separately assigned new notes, retail transactions, issuance manufacturing, custody and haulage; distinguish service output from physical movement of fit notes.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-023.json

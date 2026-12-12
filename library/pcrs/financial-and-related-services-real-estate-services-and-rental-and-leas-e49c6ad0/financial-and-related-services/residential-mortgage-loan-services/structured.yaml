@@ -1,10 +1,821 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71131"
-  title: "Residential mortgage loan services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.residential-mortgage-loan-services"
+  classification_refs: "CPC 3.0 71131, Residential mortgage loan services, narrower"
+  covered_products: "Lender origination of U.S. closed-end first-lien purchase mortgages secured by the existing dwelling purchased for owner occupancy as the borrower's principal residence"
+  excluded_products: "Other mortgage and lending products, independent brokerage, stand-alone real estate appraisal, ongoing servicing, loan trading and securitization"
+  representative_product: "Origination of one closed and funded eligible home-purchase mortgage by the lender granting the credit"
+  production_route: "Lender receives the application, verifies the file, makes the underwriting decision, prepares its closing work, and confirms closing and funding"
+  market_state: "Borrower accepted, legally closed and actually funded, as evidenced by linked lender records"
+functional_unit:
+  what: "Deliver the lender's origination of an eligible residential purchase mortgage"
+  how_much: "One distinct eligible loan for which the lender documents both closing and actual funding"
+  how_well: "Borrower acceptance evidenced by executed closing documents, with documented purchase purpose, principal-residence occupancy intent, first-lien security and lender funding"
+  how_long_or_cycle: "From receipt of a case-level loan application by the lender through both closing and funding, using the later recorded event as the completion gate"
+  reference_flow_link: "funded_mortgage_output"
+system_boundary:
+  rules:
+    - rule_id: boundary_lender
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable lender application intake, file processing, verification, underwriting, lender-side closing preparation, funding confirmation and in-process rework. Group these as stages of one origination output. Completion needs executed closing evidence and a reconciled disbursement."
+      source_ids:
+        - cfpb-reg-x-origination
+        - cfpb-purchase-closing-2024
+    - rule_id: boundary_unfunded
+      applies_to: "foreground_system_boundary"
+      rule: "Include resources already used by the lender on eligible applications that ultimately were denied, withdrawn, approved without completion or closed as incomplete. Use the recorded application program and intended purchase, occupancy and lien for classifying unfunded cases. Disclose cases with unresolved program eligibility and assess their workload separately. Preserve each disposition and its work by stage. A pending case contributes through its eventual final disposition cohort. Exclude general inquiries before an identifiable application enters the declared program."
+      source_ids:
+        - cfpb-hmda-dispositions
+        - ghg-product-standard-2011
+    - rule_id: boundary_provider
+      applies_to: "foreground_system_boundary"
+      rule: "Exclude independent brokerage, buyer-procured services, and the appraisal or settlement engagement as a reference output. Include the lender's own review and handling of results. If the lender commissions a service consumed by its origination, link that supplier's actual attributable service once as a separate purchased input. Separate any borrower-procured service and supplier activities already covered by another input."
+      source_ids:
+        - unsd-cpc3-71131-2025
+        - cfpb-reg-x-origination
+        - cfpb-purchase-closing-2024
+        - ghg-product-standard-2011
+    - rule_id: boundary_downstream
+      applies_to: "foreground_system_boundary"
+      rule: "End the selected service at the closing and funding gate. Exclude ongoing statements, repayment administration, escrow management, collections, default, loan sales, securitization and other portfolio activity. Exclude dwelling acquisition as an asset exchange, property construction, maintenance, occupancy, energy use and separately reported financed emissions."
+      source_ids:
+        - cfpb-mortgage-servicing
+        - pcaf-financed-emissions-2025
+        - ghg-product-standard-2011
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Trace the attributable sites, workstations, origination systems, actual paper use, waste and purchased services up to the gate. Screen other material supplies, equipment, facility burdens, direct releases and supplier activities. Add each applicable exchange separately with its own unit and source. Apply the study's disclosed significance criteria and document omissions and missing data."
+      source_ids:
+        - ghg-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "The lender receives an identifiable application for the declared eligible purchase program. Processing ends at lender-confirmed closing and funding for completed loans, or recorded final disposition for unsuccessful cases."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "U.S. lender origination of first-lien closed-end mortgages for purchase of existing principal residences, within CPC 3.0 71131"
+  recursive_input_rule: "Include identifiable lender-procured origination support once within the purchased service's actual scope. Link a matching supplier inventory and remove overlapping owned or purchased coverage. A loan purchased from another originator is outside this product boundary."
+  upstream_dataset_requirement: "Link representative supplies for attributable electricity, consumables, equipment, waste treatment and material lender-procured services using consistent geography, period, units and supplier boundary."
+  disclosure: "Declare application and completion gates, sites and channels, dispositions, supplier and lender division of work, allocation drivers, open-case adjustments, omitted scopes and unresolved data."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed origination of a funded first-lien residential purchase mortgage"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "lender role and funding responsibility"
+    - "U.S. property jurisdiction and origination site or service region"
+    - "purchase product program and channel"
+    - "closed-end terms and first-lien evidence"
+    - "existing dwelling and principal-residence occupancy intent"
+    - "application and completion event definitions"
+    - "closing and funding evidence"
+    - "lender and vendor responsibilities"
+    - "reporting period and final dispositions"
+    - "stage workload and resource attribution scope"
+reference_flows:
+  []
+measurement_rules:
+  - id: funded_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count each eligible loan once after both closing and actual funding, using cp_cases. Deduplicate copies, rework and multiple funding postings. Unfunded applications contribute workload only."
+  - id: physical_inventory
+    applies_to: "inventory exchanges"
+    required_property_ref:
+      name: "Exchange-specific"
+      uuid: ""
+    required_unit: "Exchange-specific"
+    rule: "Preserve each energy, material, waste and purchased service in its own unit. Exclude principal, interest, fees, transfer amounts, escrow balances, appraised value and loan-to-value ratios from physical exchange quantities and allocation drivers."
+process_map:
+  - id: mortgage_origination
+    name: "Lender origination of an eligible residential purchase mortgage"
+    inclusion: "required"
+    inclusion_condition: "Declared eligible purchase program and recorded closing and funding"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: mortgage_origination
+    label: "Lender origination of an eligible residential purchase mortgage"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office electricity"
+          name: "Grid electricity supplied to lender offices"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Collect purchased grid electricity at the lender's relevant sites. Use dedicated metering where available. Split electricity by supply geography and account for eligible work done at other sites with separately documented coverage."
+          amount:
+            expression: "Attributable electricity delivered per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: vm_compute
+          role: "Cloud virtual machine computing"
+          name: "Cloud virtual machine computing service"
+          flow_type: "product"
+          property_unit: "Allocated virtual processor time / vCPU-h"
+          description: "Conditional on lender-purchased virtual machine computing for the origination application. Require recorded workload by resource type and a supplier inventory matching service region, compute unit and workload. Screen storage, network and other distinct services separately when material and outside the compute inventory. Exclude supplier-site consumption from the lender-office electricity subtotal."
+          amount:
+            expression: "Attributable virtual processor use per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: office_paper
+          role: "Office printing paper"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional on uncoated office printing paper consumed by lender origination. Track the actual grade and purchase or issue records. Record other paper grades separately if used. For sheet counts, use documented sheet area and grammage or a measured mass per sheet."
+          amount:
+            expression: "Attributable paper consumed per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: purchased_appraisal
+          role: "Lender-purchased appraisal"
+          name: "Independent residential real estate appraisal service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional on a real estate appraisal ordered and consumed by the lender in its origination. Record actual assessment type, supplier and accepted deliverable. The purchased appraisal remains a separately identified input. Lender review of the appraisal remains internal work. Model other commissioned services separately if attributable."
+          amount:
+            expression: "Attributable completed contracted appraisals per reference flow."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_appraisal
+              source_ids:
+                - unsd-cpc3-71131-2025
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: funded_mortgage_output
+          role: "Completed lender origination"
+          name: "Completed origination of a funded first-lien residential purchase mortgage"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Identify the unique eligible loan in the case records. Require closing and funding confirmation before counting the service."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cases
+              source_ids:
+                - cfpb-purchase-closing-2024
+                - cfpb-hmda-dispositions
+            ranges: []
+      waste:
+        - row_id: waste_paper
+          role: "Waste office paper"
+          name: "Waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional on discarded office paper from the lender process. Measure paper sent to the actual waste handler. Account for paper still held on file or transferred to a recipient separately from generated waste. Record the actual treatment route."
+          amount:
+            expression: "Attributable waste paper sent to treatment per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_paper
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct_first
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide sites, systems and stages where records permit and assign dedicated resource quantities directly to the attributable work. Keep unsuccessful case work as part of delivering the program's funded output. Application dispositions and administrative records establish no co-product credit."
+    source_ids:
+      - ghg-product-standard-2011
+      - cfpb-hmda-dispositions
+  - rule_id: allocation_shared_work
+    applies_to: "foreground_burden_allocation"
+    rule: "For each shared resource pool and measurement interval use a causal activity measure of compatible scope and unit across every function drawing on the pool. Prefer resource metering or tagged system consumption. Use logged workstation or on-site process time for a residual office pool only if its measured load varies with that activity or the chosen occupancy measure represents its standing demand. Document the driver, coverage, pool location, reconciled shares and sensitivity when a proxy matters. Segregate functions such as servicing and other lending from the numerator and retain them in the measured pool's driver total when they draw on it."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: allocation_period
+    applies_to: "foreground_burden_allocation"
+    rule: "Form one cohort of eligible cases with a final disposition in the declared period. Assign attributable resource use over the processing stages of those cases, including supported prior-period work on cases finalized in the period. Carry work on unresolved cases to the period in which those cases are finalized. Use shared-pool quantities and driver records from the same site, resource and measurement interval, and reconcile carry-in and carry-out quantities. If case linkage or period reconciliation is insufficient for a material resource, treat the result as incomplete."
+    source_ids:
+      - ghg-product-standard-2011
+      - cfpb-hmda-dispositions
+  - rule_id: allocation_capital
+    applies_to: "foreground_burden_allocation"
+    rule: "When material, allocate office and IT equipment through documented lifetime delivered workload and the eligible use share. Retain the assets and their linked lifecycle inventories only once when a supplier service already includes the applicable equipment."
+    source_ids:
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_cases
+      process_id: "mortgage_origination"
+      flow_role: "funded output and cohort"
+      record_type: "Loan origination system and closing/funding registers"
+      raw_fields: "pseudonymized case and loan IDs; program; purchase and occupancy intent; property state and lien evidence; channel; receipt, decision, executed closing and funding timestamps; final disposition; reversals"
+      collection_method: "Join case, executed closing and verified lender disbursement records. Assign funded completion at the later of valid closing and funding. Resolve duplicates, reversals and conflicting records before count. Assign non-funded cases by their final recorded disposition date."
+      unit: "Item(s)"
+      frequency: "Per event; reconcile at period close"
+      temporal_coverage: "Reporting period with prior work, carry-in and carry-out accounted for"
+      site_scope: "Declared lender, product and operating scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted matching and exception logs, authorized reconciliation and aggregate disposition totals"
+    - protocol_id: cp_work
+      process_id: "mortgage_origination"
+      flow_role: "resource attribution"
+      record_type: "Stage and resource workload logs"
+      raw_fields: "pseudonymized case ID; date and site; stage; activity or measured driver; resource or provider; program and final status; pool users"
+      collection_method: "Trace own and supplier work to cases. Stratify by resource, site and interval. Reconcile eligible cohort, open cases and other pool users before allocation."
+      unit: "Resource-specific driver unit"
+      frequency: "At work event with per-interval reconciliation"
+      temporal_coverage: "Active service intervals for final dispositions in the reporting period, including linked earlier work"
+      site_scope: "All supplying sites and providers used by the declared cases"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Driver measurements, case links, coverage and pool reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "mortgage_origination"
+      flow_role: "grid electricity"
+      record_type: "Meters and power billing"
+      raw_fields: "supply site and region; meter ID; interval; kWh; dedicated or shared scope; covered users and driver"
+      collection_method: "Trace dedicated meter use. Partition only the shared quantity using same-scope workload or occupancy records from cp_work."
+      unit: "kWh"
+      frequency: "Each meter or billing interval"
+      temporal_coverage: "Active service intervals corresponding to cp_work"
+      site_scope: "Declared origination offices with identifiable electricity supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter records, supply region and coverage match"
+    - protocol_id: cp_compute
+      process_id: "mortgage_origination"
+      flow_role: "cloud compute"
+      record_type: "Supplier metering and tagged workload exports"
+      raw_fields: "tenant and workload IDs; region; resource configuration; active vCPU-h; interval; supplier inventory boundary"
+      collection_method: "Extract tagged origination computing by configuration and region. Reconcile shared service with workload records and supplier scope."
+      unit: "vCPU-h"
+      frequency: "Each usage window and billing interval"
+      temporal_coverage: "Active service intervals corresponding to cp_work"
+      site_scope: "Lender-contracted cloud sites for declared cases"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered usage, workload tags and matching supplier geography and boundary"
+    - protocol_id: cp_paper
+      process_id: "mortgage_origination"
+      flow_role: "printing paper"
+      record_type: "Stock issues and print records"
+      raw_fields: "site and interval; paper grade; issued or consumed mass; sheet count, sheet area and grammage if converted; stage ID"
+      collection_method: "Prefer measured consumed mass. Reconcile stock changes and material usage using issue or print records."
+      unit: "kg"
+      frequency: "Each stock issue or printing interval"
+      temporal_coverage: "Active service intervals corresponding to cp_work"
+      site_scope: "Declared lender sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock reconciliation, paper specification or weighing records"
+    - protocol_id: cp_appraisal
+      process_id: "mortgage_origination"
+      flow_role: "purchased appraisal"
+      record_type: "Service orders and accepted reports"
+      raw_fields: "pseudonymized case ID; vendor; appraisal type; commissioned and completed dates; acceptance and supplier boundary"
+      collection_method: "Join specifically ordered and used lender appraisals to cohort cases. Count deliveries and reconcile cancellations and duplicates."
+      unit: "Item(s)"
+      frequency: "Per accepted report"
+      temporal_coverage: "Active service intervals corresponding to cp_work"
+      site_scope: "Lender-commissioned providers only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Service-order trace, report acceptance and supplier inventory scope"
+    - protocol_id: cp_waste_paper
+      process_id: "mortgage_origination"
+      flow_role: "office paper waste"
+      record_type: "Waste transfer and weighing records"
+      raw_fields: "site and interval; material and collected mass; handling scope; receiver and treatment; associated work"
+      collection_method: "Match documented paper waste to the lender's origination activities. Reconcile shared collection with paper-specific evidence and identify carryover of stored paper if material."
+      unit: "kg"
+      frequency: "Each collection or transfer"
+      temporal_coverage: "Active service intervals with treatment timing and inventory carryover disclosed"
+      site_scope: "Declared sites and actual receivers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Waste mass records, coverage and treatment evidence"
+  calculation_rules:
+    - id: count_funded
+      applies_to: "funded_mortgage_output"
+      rule: "Count distinct eligible loans in the declared cohort with valid closing and confirmed funding. The later valid event determines reporting-period inclusion, after reconciliation of voided or duplicate entries. Use a positive count N for normalization. For a period with zero funded loans, retain its work records and report no per-loan result. A documented contiguous period may include these cases when the product and operating scope are comparable."
+      inputs:
+        - cp_cases
+      output: "N, count of funded eligible loans"
+      source_ids:
+        - cfpb-purchase-closing-2024
+        - cfpb-hmda-dispositions
+    - id: attributable_resource
+      applies_to: "all inventory rows except the reference output"
+      rule: "For each exchange X, sum directly traced quantities from cohort cases and the shared resource amounts attributable to them. For each matched site, resource and interval, multiply the shared quantity by the cohort workload driver divided by the workload driver of all users of that same pool. Sum those allocated quantities without adding directly traced amounts again. Verify a positive pool driver and conserved shares. Divide the sum for X by N to obtain the quantity per reference flow."
+      inputs:
+        - cp_work
+        - cp_electricity
+        - cp_compute
+        - cp_paper
+        - cp_appraisal
+        - cp_waste_paper
+        - N
+        - "applicable supplier or asset records"
+      output: "Attributable quantity of each exchange in its native unit per completed origination"
+      source_ids:
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: quality_case_cohort
+      applies_to: "output and work records"
+      requirement: "Reconcile program eligibility, lender role, final dispositions, deduplication and period cut-off. Track case-stage work including unsuccessful and carried cases, with aggregated reporting that keeps borrower identifiers private."
+      evidence: "cp_cases; cp_work"
+    - id: quality_allocation
+      applies_to: "shared pools"
+      requirement: "Verify the scope match, causal driver, positive denominator and reconciliation for each material pool. Retain actual quantified records and assess sensitivity to material proxy choices."
+      evidence: "cp_work; meter, supplier and workload evidence"
+    - id: quality_inventory
+      applies_to: "physical and service exchanges"
+      requirement: "Distinguish documented absence from missing data. Confirm supplier and waste receiver coverage, resolution of each used flow identity, geographic and temporal match and native measurement units. No default consumption, emission factor or financed-emissions multiplier is supplied."
+      evidence: "Resource-specific protocols, accepted upstream dataset and disclosed gaps"
+validation_rules:
+  - rule_id: validate_completion
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require one reference product output, 1 Item(s), representing an eligible first-lien closed-end existing principal-residence purchase loan. Verify the lender made and funded the loan, both closing and funding evidence, a unique counted loan, and a positive funded count for the declared period."
+    source_ids:
+      - cfpb-reg-x-origination
+      - cfpb-purchase-closing-2024
+      - cfpb-hmda-dispositions
+  - rule_id: validate_dispositions
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile funded and non-funded dispositions to their dated case and work records. Include attributable work on denied, withdrawn, approved without completion and incomplete closed cases. Confirm the accounting of prior work and still-open cases across periods."
+    source_ids:
+      - cfpb-hmda-dispositions
+      - ghg-product-standard-2011
+  - rule_id: validate_attribution
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check cohort alignment, direct/shared separation, driver and resource period match, conserved allocation, defined supplier scope and native units. A missing material resource or unresolvable attribution is an incomplete inventory."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: validate_exclusions
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check the separation of brokerage, stand-alone appraisal, post-funding servicing, loan trading and securitization. Verify lender-procured attributable supplier inputs are counted once. Confirm that currency, property use and portfolio financed emissions stay outside the physical origination inventory."
+    source_ids:
+      - unsd-cpc3-71131-2025
+      - cfpb-reg-x-origination
+      - cfpb-mortgage-servicing
+      - pcaf-financed-emissions-2025
+published_dataset_profile:
+  dataset_role: "lender_residential_purchase_mortgage_origination"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "One compatible lender origination component with matched purchase program, applicable channel, cohort, operating geography and verified scope"
+  excluded_use: "Universal mortgage benchmark, lender portfolio footprint, credit decision or lending-compliance claim, property footprint, mortgage servicing or securities lifecycle"
+  required_metadata: "Reference-flow qualifiers, period and sites, dispositions and funded count, supplier responsibilities, resource coverage and allocation"
+  required_quality_disclosure: "Eligibility and funding evidence, open-case reconciliation, scope and quality of supplier inventories, material gaps and drivers, and the exclusions"
+  update_trigger: "Changed credit product, lender or vendor responsibilities, origination channel, site or service region, completion evidence, data coverage, or shared-resource driver"
+data_sources:
+  - id: "unsd-cpc3-71131-2025"
+    type: "official_guidance"
+    reference: "UNSD Central Product Classification Ver. 3.0 explanatory notes, 30 June 2025, p. 382, class 7113 and subclass 71131. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Residential secured acquisition loans and home equity under 71131; stand-alone appraisal expressly excluded and classified separately."
+  - id: "cfpb-reg-x-origination"
+    type: "official_guidance"
+    reference: "CFPB Regulation X, § 1024.2 Definitions, accessed 2026-12-02. https://www.consumerfinance.gov/rules-policy/regulations/1024/2/"
+    used_for: "Application, loan processing, underwriting and funding as origination activities; lender and intermediary roles. Used as U.S. workflow evidence."
+  - id: "cfpb-purchase-closing-2024"
+    type: "official_guidance"
+    reference: "CFPB, real estate purchase mortgage closing process, updated 2024-05-22, accessed 2026-12-02. https://www.consumerfinance.gov/ask-cfpb/im-about-to-close-on-a-real-estate-purchase-transaction-with-a-mortgage-what-can-expect-in-the-mortgage-closing-process-en-1905/"
+    used_for: "Executed note and security instrument, settlement-agent interface and lender funding at purchase closing."
+  - id: "cfpb-hmda-dispositions"
+    type: "official_guidance"
+    reference: "CFPB Official Interpretations, Regulation C § 1003.4, paragraphs 4(a) and 4(a)(8)(i), accessed 2026-12-02. https://www.consumerfinance.gov/rules-policy/regulations/1003/interp-4/"
+    used_for: "Distinct origination, purchase and unsuccessful application dispositions. The resource cohort and funding gate are PCR modelling rules."
+  - id: "cfpb-mortgage-servicing"
+    type: "official_guidance"
+    reference: "CFPB, What's the difference between a mortgage lender and a mortgage servicer?, accessed 2026-12-02. https://www.consumerfinance.gov/ask-cfpb/whats-the-difference-between-a-mortgage-lender-and-a-mortgage-servicer-en-198/"
+    used_for: "Provider and lifecycle roles for repayment administration, escrow handling and ongoing servicing."
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9, accessed 2026-12-02. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Attributable process boundaries, representative data, subdivision and allocation by causal relationships. The loan-specific period method and drivers require foreground evidence."
+  - id: "pcaf-financed-emissions-2025"
+    type: "standard"
+    reference: "PCAF, Global GHG Accounting and Reporting Standard Part A: Financed Emissions, third edition, 2025, section 5.5, accessed 2026-12-02. https://carbonaccountingfinancials.com/files/standard-launch-2025/PCAF-PartA-2025-V3.pdf"
+    used_for: "Separate portfolio-level accounting for emissions of financed residential property."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:13c2d491643c0e21305c5eb7095063d8e09a6b45ddaa4c8c77123881af08c5ab"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5127"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5127
+          line: 56
+          column: 1
+        end:
+          offset: 8959
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The lender receives an identifiable application for the declared eligible purchase program. Processing ends at lender-confirmed closing and funding for completed loans, or recorded final disposition for unsuccessful cases. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | U.S. lender origination of first-lien closed-end mortgages for purchase of existing principal residences, within CPC 3.0 71131 |\n| recursive_input_rule | Include identifiable lender-procured origination support once within the purchased service's actual scope. Link a matching supplier inventory and remove overlapping owned or purchased coverage. A loan purchased from another originator is outside this product boundary. |\n| upstream_dataset_requirement | Link representative supplies for attributable electricity, consumables, equipment, waste treatment and material lender-procured services using consistent geography, period, units and supplier boundary. |\n| disclosure | Declare application and completion gates, sites and channels, dispositions, supplier and lender division of work, allocation drivers, open-case adjustments, omitted scopes and unresolved data. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_lender | Include attributable lender application intake, file processing, verification, underwriting, lender-side closing preparation, funding confirmation and in-process rework. Group these as stages of one origination output. Completion needs executed closing evidence and a reconciled disbursement. | cfpb-reg-x-origination; cfpb-purchase-closing-2024 |\n| boundary_unfunded | Include resources already used by the lender on eligible applications that ultimately were denied, withdrawn, approved without completion or closed as incomplete. Use the recorded application program and intended purchase, occupancy and lien for classifying unfunded cases. Disclose cases with unresolved program eligibility and assess their workload separately. Preserve each disposition and its work by stage. A pending case contributes through its eventual final disposition cohort. Exclude general inquiries before an identifiable application enters the declared program. | cfpb-hmda-dispositions; ghg-product-standard-2011 |\n| boundary_provider | Exclude independent brokerage, buyer-procured services, and the appraisal or settlement engagement as a reference output. Include the lender's own review and handling of results. If the lender commissions a service consumed by its origination, link that supplier's actual attributable service once as a separate purchased input. Separate any borrower-procured service and supplier activities already covered by another input. | unsd-cpc3-71131-2025; cfpb-reg-x-origination; cfpb-purchase-closing-2024; ghg-product-standard-2011 |\n| boundary_downstream | End the selected service at the closing and funding gate. Exclude ongoing statements, repayment administration, escrow management, collections, default, loan sales, securitization and other portfolio activity. Exclude dwelling acquisition as an asset exchange, property construction, maintenance, occupancy, energy use and separately reported financed emissions. | cfpb-mortgage-servicing; pcaf-financed-emissions-2025; ghg-product-standard-2011 |\n| boundary_resources | Trace the attributable sites, workstations, origination systems, actual paper use, waste and purchased services up to the gate. Screen other material supplies, equipment, facility burdens, direct releases and supplier activities. Add each applicable exchange separately with its own unit and source. Apply the study's disclosed significance criteria and document omissions and missing data. | ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 37
+          text: "# Residential mortgage loan services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5127
+              line: 56
+              column: 1
+            end:
+              offset: 5148
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14480"
+      family: "allocation"
+      span:
+        start:
+          offset: 14480
+          line: 189
+          column: 1
+        end:
+          offset: 16625
+          line: 198
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_direct_first | Subdivide sites, systems and stages where records permit and assign dedicated resource quantities directly to the attributable work. Keep unsuccessful case work as part of delivering the program's funded output. Application dispositions and administrative records establish no co-product credit. | ghg-product-standard-2011; cfpb-hmda-dispositions |\n| allocation_shared_work | For each shared resource pool and measurement interval use a causal activity measure of compatible scope and unit across every function drawing on the pool. Prefer resource metering or tagged system consumption. Use logged workstation or on-site process time for a residual office pool only if its measured load varies with that activity or the chosen occupancy measure represents its standing demand. Document the driver, coverage, pool location, reconciled shares and sensitivity when a proxy matters. Segregate functions such as servicing and other lending from the numerator and retain them in the measured pool's driver total when they draw on it. | ghg-product-standard-2011 |\n| allocation_period | Form one cohort of eligible cases with a final disposition in the declared period. Assign attributable resource use over the processing stages of those cases, including supported prior-period work on cases finalized in the period. Carry work on unresolved cases to the period in which those cases are finalized. Use shared-pool quantities and driver records from the same site, resource and measurement interval, and reconcile carry-in and carry-out quantities. If case linkage or period reconciliation is insufficient for a material resource, treat the result as incomplete. | ghg-product-standard-2011; cfpb-hmda-dispositions |\n| allocation_capital | When material, allocate office and IT equipment through documented lifetime delivered workload and the eligible use share. Retain the assets and their linked lifecycle inventories only once when a supplier service already includes the applicable equipment. | ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 37
+          text: "# Residential mortgage loan services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14480
+              line: 189
+              column: 1
+            end:
+              offset: 14520
+              line: 189
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24076"
+      family: "validation"
+      span:
+        start:
+          offset: 24076
+          line: 227
+          column: 1
+        end:
+          offset: 25610
+          line: 236
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_completion | Require one reference product output, 1 Item(s), representing an eligible first-lien closed-end existing principal-residence purchase loan. Verify the lender made and funded the loan, both closing and funding evidence, a unique counted loan, and a positive funded count for the declared period. | cfpb-reg-x-origination; cfpb-purchase-closing-2024; cfpb-hmda-dispositions |\n| validate_dispositions | Reconcile funded and non-funded dispositions to their dated case and work records. Include attributable work on denied, withdrawn, approved without completion and incomplete closed cases. Confirm the accounting of prior work and still-open cases across periods. | cfpb-hmda-dispositions; ghg-product-standard-2011 |\n| validate_attribution | Check cohort alignment, direct/shared separation, driver and resource period match, conserved allocation, defined supplier scope and native units. A missing material resource or unresolvable attribution is an incomplete inventory. | ghg-product-standard-2011 |\n| validate_exclusions | Check the separation of brokerage, stand-alone appraisal, post-funding servicing, loan trading and securitization. Verify lender-procured attributable supplier inputs are counted once. Confirm that currency, property use and portfolio financed emissions stay outside the physical origination inventory. | unsd-cpc3-71131-2025; cfpb-reg-x-origination; cfpb-mortgage-servicing; pcaf-financed-emissions-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 37
+          text: "# Residential mortgage loan services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24076
+              line: 227
+              column: 1
+            end:
+              offset: 24098
+              line: 227
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_lender"
+      identity_kind: "explicit"
+      unit_id: "normative_5127"
+      source_span:
+        start:
+          offset: 6470
+          line: 71
+          column: 1
+        end:
+          offset: 6837
+          line: 71
+          column: 368
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_unfunded"
+      identity_kind: "explicit"
+      unit_id: "normative_5127"
+      source_span:
+        start:
+          offset: 6838
+          line: 72
+          column: 1
+        end:
+          offset: 7489
+          line: 72
+          column: 652
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_5127"
+      source_span:
+        start:
+          offset: 7490
+          line: 73
+          column: 1
+        end:
+          offset: 8041
+          line: 73
+          column: 552
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_downstream"
+      identity_kind: "explicit"
+      unit_id: "normative_5127"
+      source_span:
+        start:
+          offset: 8042
+          line: 74
+          column: 1
+        end:
+          offset: 8513
+          line: 74
+          column: 472
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_5127"
+      source_span:
+        start:
+          offset: 8514
+          line: 75
+          column: 1
+        end:
+          offset: 8957
+          line: 75
+          column: 444
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_14480"
+      source_span:
+        start:
+          offset: 14574
+          line: 193
+          column: 1
+        end:
+          offset: 14951
+          line: 193
+          column: 378
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared_work"
+      identity_kind: "explicit"
+      unit_id: "normative_14480"
+      source_span:
+        start:
+          offset: 14952
+          line: 194
+          column: 1
+        end:
+          offset: 15661
+          line: 194
+          column: 710
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_period"
+      identity_kind: "explicit"
+      unit_id: "normative_14480"
+      source_span:
+        start:
+          offset: 15662
+          line: 195
+          column: 1
+        end:
+          offset: 16313
+          line: 195
+          column: 652
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_14480"
+      source_span:
+        start:
+          offset: 16314
+          line: 196
+          column: 1
+        end:
+          offset: 16623
+          line: 196
+          column: 310
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_24076"
+      source_span:
+        start:
+          offset: 24152
+          line: 231
+          column: 1
+        end:
+          offset: 24549
+          line: 231
+          column: 398
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_dispositions"
+      identity_kind: "explicit"
+      unit_id: "normative_24076"
+      source_span:
+        start:
+          offset: 24550
+          line: 232
+          column: 1
+        end:
+          offset: 24891
+          line: 232
+          column: 342
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_24076"
+      source_span:
+        start:
+          offset: 24892
+          line: 233
+          column: 1
+        end:
+          offset: 25177
+          line: 233
+          column: 286
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_24076"
+      source_span:
+        start:
+          offset: 25178
+          line: 234
+          column: 1
+        end:
+          offset: 25608
+          line: 234
+          column: 431
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5127"
+      source_span:
+        start:
+          offset: 5127
+          line: 56
+          column: 1
+        end:
+          offset: 5148
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5127"
+      source_span:
+        start:
+          offset: 5176
+          line: 60
+          column: 1
+        end:
+          offset: 6416
+          line: 67
+          column: 210
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14480"
+      source_span:
+        start:
+          offset: 14480
+          line: 189
+          column: 1
+        end:
+          offset: 14520
+          line: 189
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24076"
+      source_span:
+        start:
+          offset: 24076
+          line: 227
+          column: 1
+        end:
+          offset: 24098
+          line: 227
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:13c2d491643c0e21305c5eb7095063d8e09a6b45ddaa4c8c77123881af08c5ab"
+  generated_content_sha256: "sha256:38ce37b3f715a6fa6ce1edcb4980bc5bc4441aadb5bf0bd47ad2f2f89b264acf"

@@ -1,10 +1,737 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71159"
-  title: "Other business credit services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-business-credit-services"
+  classification_refs: "CPC 3.0 71159, narrower"
+  covered_products: "Initial and reconciled release of a cash bridge advance by one non-deposit-taking principal lender to one corporate borrower for a specified pending business combination"
+  excluded_products: "Bank business lending, undrawn and guaranteed amounts, syndicated or arranger-only services, later loan draws and payoff, separate instruments and secondary trading, sponsor and PIPE equity, merger advice, pledged assets and recipient operations"
+  representative_product: "Confirmed first draw received and reconciled by the original lender and borrower under a single-lender nonbank bridge facility for a pending transaction"
+  production_route: "Open deal-specific credit file → document credit review and approvals → execute first-draw documentation → authorize and release funds → verify borrower receipt and initial reconciliation"
+  market_state: "First draw actually available to the borrower with the initial release and receipt reconciled"
+functional_unit:
+  what: "Deliver one initial nonbank cash bridge advance for a specified pending corporate business combination"
+  how_much: "One received and reconciled first draw per eligible borrower, original lender, facility and pending combination key"
+  how_well: "Record separate legal party roles, non-deposit-taking lending route, purpose, actual release, borrower receipt and reconcile both sides of the same first draw. Document any correction affecting delivery."
+  how_long_or_cycle: "From the documented start of deal-specific bridge credit origination to initial confirmation and reconciliation of borrower receipt. Declare the dates, time zone and cutoff at or after initial reconciliation. Report the bridge's term or subsequent combination outcome as context."
+  reference_flow_link: "initial_bridge_advance"
+system_boundary:
+  rules:
+    - rule_id: boundary_credit_file
+      applies_to: "bridge_origination"
+      rule: "Include only activities attributable to this first draw or its share of common facility work. Cover deal-specific credit review, the credit agreement, first-draw authorization and documentation, and the incremental acts performed by the borrower and external providers to enable the release. Exclude general merger due diligence, negotiation, issuer administration and the pledged or financed assets themselves."
+      source_ids:
+        - faze-bridge-agreement-2022
+        - faze-first-bridge-note-2022
+        - brpm-faze-merger-june-2022
+        - ghgp-product-standard
+    - rule_id: boundary_advance
+      applies_to: "bridge_origination"
+      rule: "Include obtaining actual clear funds for the borrower and reconciling the original lending record with the borrower's receipt. Account for attributable correction and rework through initial reconciliation. Hold unresolved disbursements and reversed releases out of the count. Exclude later draws, refinancing, conversions, servicing, repayments, collateral operations, use of cash and closing or operating the combined entity."
+      source_ids:
+        - faze-bridge-agreement-2022
+        - faze-fy2022-form10k
+        - rily-fy2022-form10k
+    - rule_id: boundary_resources
+      applies_to: "bridge_origination"
+      rule: "Screen actual sites, endpoint equipment, outsourced processing and storage, energy, paper, travel, wastes and direct releases across the lender and attributable participants. Add separate atomic exchanges when material and supported, consistent with the supplier system boundaries. Cash advanced, interest, fees, amounts used as security and equity subscriptions are financial records, without physical exchange quantities."
+      source_ids:
+        - ghgp-product-standard
+        - itu-ict-lca-2024
+        - brpm-faze-merger-june-2022
+        - rily-fy2022-form10k
+boundary_abstraction:
+  declared_starting_condition: "An identified pending business combination and a recorded request or mandate initiating the specifically linked bridge facility"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Initial credit origination, actual first cash advance and initial reconciliation for one specific pending business combination funded by an original non-deposit-taking lender"
+  recursive_input_rule: "Assign attributable lender work and link materially distinct delegated services once. The lender's and borrower's views of one advance and a settlement agent's transmission of it describe one output. Avoid recursive inclusion of the financing itself as an input."
+  upstream_dataset_requirement: "Match actual electricity, equipment production, hosted workspace and any material supplier process or physical exchange by unit, technology, time, location and coverage. Reconcile nested inventories before combining them."
+  disclosure: "Identify the roles, affiliation and source of legal capacity, credit and settlement boundaries, origination dates, release and receipt value dates, cutoff, rework, and supplier coverage and exclusions. Declare the inventory boundary as ending at initial advance delivery."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Initial nonbank bridge advance received and reconciled"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "pseudonymous facility and first-draw key"
+    - "identified pending combination and bridge purpose"
+    - "borrower and original lender roles and legal identities"
+    - "evidence of route outside monetary intermediation"
+    - "directly supporting parties and settlement agent"
+    - "contract and first-draw approval identifiers"
+    - "advance release and borrower receipt dates"
+    - "initial reconciliation status and cutoff"
+    - "operating locations and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_initial_advance
+    applies_to: "initial_bridge_advance"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one first draw with verified borrower receipt and initial bilateral reconciliation using cp_advance. Several ledger postings, payment messages, revised documents or corrected transfers for one economic draw create one counted output. Count no undrawn, unreconciled, fully reversed or later draw."
+process_map:
+  - id: bridge_origination
+    name: "Originate and reconcile the initial bridge advance"
+    inclusion: "required"
+    inclusion_condition: "One direct nonbank first draw reaches the borrower and initial release and receipt reconcile against the same facility and pending combination"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: bridge_origination
+    label: "Originate and reconcile the initial bridge advance"
+    inputs:
+      product:
+        - row_id: bridge_office_electricity
+          role: "Operating electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for electricity attributable to covered staff work and self-operated systems where supply is outside a linked supplier inventory. Keep separately metered or supplied electricity separate when geography or technology differs."
+          amount:
+            expression: "Attributable meter-based or calculated electricity from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: bridge_laptop
+          role: "Laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use for laptops actually used for the covered work. Use a manufacture-only inventory and count electricity supply separately unless included in a different documented supplier inventory."
+          amount:
+            expression: "Attributable manufacturing share from cp_laptop."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - ghgp-product-standard
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: bridge_hosting
+          role: "Hosted credit-document workspace"
+          name: "Hosted credit-document workspace service"
+          flow_type: "product"
+          property_unit: "Workspace service time / workspace-month"
+          description: "Use when an outside supplier hosts the credit-document workspace and has a documented service inventory per workspace-month. Match and separately record other measured components and vendor units when applicable. Exclude other deal rooms unless their recorded usage has a separable share for this facility."
+          amount:
+            expression: "Attributable workspace service time from cp_hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghgp-product-standard
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: bridge_copy_paper
+          role: "Office copy paper"
+          name: "Office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the covered work consumes the identified grade of copy paper. Separate paper of different grades when the supplies require distinct inventory records and reconcile overlapping procurement and direct consumption."
+          amount:
+            expression: "Attributable paper mass from cp_paper."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: initial_bridge_advance
+          role: "Initial received and reconciled bridge advance"
+          name: "Initial nonbank bridge advance received and reconciled"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Verify the facility and first draw, the lender-funded release, the borrower's receipt of available funds and initial completed reconciliation. Use contemporaneous matched records for studied advances."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_advance
+              source_ids:
+                - faze-bridge-agreement-2022
+                - faze-first-bridge-note-2022
+                - faze-fy2022-form10k
+                - rily-fy2022-form10k
+            ranges: []
+      waste:
+        - row_id: bridge_waste_paper
+          role: "Discarded office copy paper"
+          name: "Waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for collected office copy paper discarded during covered activities. Match the actual destruction, sorting or treatment route. Documents retained in the initial loan file do not belong in this measured waste stream."
+          amount:
+            expression: "Attributable collected waste paper mass from cp_waste_paper."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_paper
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_parties_and_draws
+    applies_to: "bridge_origination"
+    rule: "Assign direct resource use by facility, draw, participant and stage. Subdivide common bridge origination work between the first draw and other served work only using records that identify work and beneficiaries. Separate credit work from sponsor, advisor, merger, transfer agent and subsequent servicing roles even where the entities are affiliated. One accepted first advance is the only counted product."
+    source_ids:
+      - brpm-faze-merger-june-2022
+      - rily-fy2022-form10k
+      - ghgp-product-standard
+  - rule_id: allocate_shared_resources
+    applies_to: "bridge_origination"
+    rule: "Use a documented driver that reflects the measured resource in the same site or system and interval. Use staff or workstation time only when occupancy or device use gives a valid basis for that resource. Use measured provider workload for shared hosting. Require reconciliation with the corresponding total and prior checks for overlap from subcontractors or nested meters. Do not use principal, fees, interest, deal size or days outstanding as physical drivers."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_advance
+      process_id: "bridge_origination"
+      flow_role: "initial_bridge_advance"
+      record_type: "Restricted executed facility and first-draw records, released transfer evidence, receipt and ledger reconciliation"
+      raw_fields: "unique facility and initial-draw key, identified combination, principal lender and borrower roles, corporate status evidence, signed instrument, approval and effective dates, fund release and availability dates, currency and amounts, transfer status, ledger postings, corrections and cutoff"
+      collection_method: "Verify lender capacity and link signed documents and actual first-draw authorization to lender disbursement, borrower's receipt of available cash and initial reconciliation. Match gross and net timing and amounts where deductions or clearing differences occur. Use separate status dates and a common cutoff."
+      unit: "Item(s)"
+      frequency: "each first draw and linked correction"
+      temporal_coverage: "facility-specific start through initial reconciliation and cutoff"
+      site_scope: "lender, borrower and in-scope transfer service"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "restricted matched release and receipt records, role and purpose records, documented reconciliation and distinct treatment of later draws"
+    - protocol_id: cp_electricity
+      process_id: "bridge_origination"
+      flow_role: "bridge_office_electricity"
+      record_type: "Site or endpoint meter, activity trace and supplier inventory"
+      raw_fields: "location, interval, delivered supply, direct or shared meter kWh, measured power and operating times as applicable, site and activity boundary, matched driver and total, supplier overlap"
+      collection_method: "Trace kWh to actual facilities and endpoints. Where only power and operating time are measured, multiply each matching power state by recorded time and sum. Separate nested meters and use time records only for demonstrably associated shared energy."
+      unit: "kWh"
+      frequency: "each meter and activity interval"
+      temporal_coverage: "covered initial origination and reconciliation"
+      site_scope: "sites of lender and incremental supporting work"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "metered or measured-state source, recorded time and reconciled coverage"
+    - protocol_id: cp_laptop
+      process_id: "bridge_origination"
+      flow_role: "bridge_laptop"
+      record_type: "Device register, stage-specific logs and manufacturing inventory"
+      raw_fields: "model, work location, attributable and total work time, documented lifetime-use basis, component scope and supplier overlap"
+      collection_method: "Match actual devices to the manufacture-only inventory and attribute by equivalent device lifetime use. Track other devices separately."
+      unit: "Item(s)"
+      frequency: "each device and use interval"
+      temporal_coverage: "covered device use through initial reconciliation"
+      site_scope: "participating workplaces"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "documented device, actual use, lifetime basis and matched manufacture inventory"
+    - protocol_id: cp_hosting
+      process_id: "bridge_origination"
+      flow_role: "bridge_hosting"
+      record_type: "Provider service inventory and workspace activity records"
+      raw_fields: "workspace, region, provider period and unit, measured covered and total component load, included processing, storage, energy and network coverage"
+      collection_method: "Match the supplied workspace inventory and activity to the actual delivered system and interval, then allocate only the documented covered activity. Cross-check overlapping hosting, professional and network inventories."
+      unit: "workspace-month"
+      frequency: "each provider interval"
+      temporal_coverage: "attributable provider use through initial reconciliation"
+      site_scope: "provider location and hosted environment"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "measurable covered workload, reconciled totals and provider scope"
+    - protocol_id: cp_paper
+      process_id: "bridge_origination"
+      flow_role: "bridge_copy_paper"
+      record_type: "Paper stock or usage, work records and supplier specification"
+      raw_fields: "basis weight, sheet count and area or measured mass, grade, stage, issue interval and reconciliation to other uses"
+      collection_method: "Weigh paper attributable to the work in kg. Alternatively multiply evidenced count by area and basis weight and convert to kg. Attribute shared issues from reconciled usage."
+      unit: "kg"
+      frequency: "per issue or measured quantity"
+      temporal_coverage: "covered paper consumption through initial reconciliation"
+      site_scope: "work sites using paper"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "mass record or verified sheet count and specification, with proof of assignment"
+    - protocol_id: cp_waste_paper
+      process_id: "bridge_origination"
+      flow_role: "bridge_waste_paper"
+      record_type: "Waste weighing or disposal manifest and activity records"
+      raw_fields: "waste grade, actual mass, origin, collection interval, destination, shared batch and attribution"
+      collection_method: "Weigh the attributable discarded paper separately or reconcile measured shares of a shared paper waste batch. Trace actual handling coverage."
+      unit: "kg"
+      frequency: "each disposal batch"
+      temporal_coverage: "waste generated during covered work"
+      site_scope: "collection place and treatment route"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "measured waste mass, provenance and treatment evidence"
+  calculation_rules:
+    - id: verify_received_draw
+      applies_to: "initial_bridge_advance"
+      rule: "Count one unique initial-draw key only after verifying original funding, borrower receipt and the reconciliation of the retained draw. Match effective, value, booking and reconciliation dates without requiring that they be identical. Treat failed or corrected transfers as separate events for effort and reconcile them to one eligible draw only when delivery is verified."
+      inputs:
+        - cp_advance
+      output: "positive count of eligible advances in Item(s)"
+      source_ids:
+        - faze-bridge-agreement-2022
+        - faze-fy2022-form10k
+        - rily-fy2022-form10k
+    - id: attribute_quantities
+      applies_to: "bridge_office_electricity, bridge_laptop, bridge_hosting, bridge_copy_paper, bridge_waste_paper"
+      rule: "For each resource and interval add the direct recorded quantity and the nonoverlapping shared resource total multiplied by the covered and reconciled driver share. Require a positive denominator for shared activity. Use the documented lifetime fraction for equipment and the supplier-specific workload for hosting."
+      inputs:
+        - cp_electricity
+        - cp_laptop
+        - cp_hosting
+        - cp_paper
+        - cp_waste_paper
+        - "covered driver and total driver"
+      output: "attributed amount per distinct exchange"
+      source_ids:
+        - ghgp-product-standard
+        - itu-ict-lca-2024
+    - id: normalize_advances
+      applies_to: "all inventory rows"
+      rule: "For an individual advance use the attributable quantity for the verified draw. For a declared comparable cohort sum the attributable quantities by exchange and divide by the positive count of eligible unique first draws. Include documented failed in-scope attempts or related rework once where they serve that cohort and disclose their treatment."
+      inputs:
+        - cp_advance
+        - "attributable quantities and comparable cohort coverage"
+      output: "amount per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_parties
+      applies_to: "initial_bridge_advance"
+      requirement: "Correlate the borrower, original non-deposit-taking lender, combination and facility from source records. Preserve both party spellings and date roles when sources differ and resolve conflicts against the original documentation before counting. Keep sensitive account or transaction details access-controlled."
+      evidence: "cp_advance, legal documents and restricted ledger and receipt references"
+    - id: quality_activity
+      applies_to: "all inventory rows"
+      requirement: "Match significant activities, system boundaries, interval and region to primary records and supplier inventories. Verify denominators and deduplicate shared activity. Distinguish verified non-occurrence from missing evidence and justified exclusion."
+      evidence: "site, device, supplier, stage and disposal records and reconciled activity shares"
+    - id: quality_comparability
+      applies_to: "bridge_origination"
+      requirement: "Compare only equivalent first-advance boundaries, credit-review and settlement workloads, locus of delivery, covered actors, correction treatment and supplier scope. Cohort results must disclose differences or limits in shared activity and data coverage."
+      evidence: "activity and role records, scope, dates and declared exclusions"
+validation_rules:
+  - rule_id: validate_route
+    applies_to: "bridge_origination"
+    rule: "Require a documented pending business combination, a corporate borrower and one original non-deposit-taking lender acting as principal for the initial advance. Reject conventional bank origination, receivables trading and separate equity, advice, guarantee or arranging work when treated as the loan output."
+    source_ids:
+      - unsd-cpc3-nonbank-credit
+      - faze-bridge-agreement-2022
+      - brpm-faze-merger-june-2022
+  - rule_id: validate_completion
+    applies_to: "initial_bridge_advance"
+    rule: "Require exactly 1 Item(s) on the accepted first-draw output and corroborated authorization, actual lender release, available cash received by the borrower and matched initial reconciliation. Reject financing evidenced only by announcement or commitment and any unresolved or voided disbursement, duplicate entry, later draw or repayment as the first-advance output."
+    source_ids:
+      - faze-first-bridge-note-2022
+      - faze-fy2022-form10k
+      - rily-fy2022-form10k
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Require consistent physical units and documented activity across actors and supplier systems, with no repeated inclusion of meters, billed work or supplied infrastructure. Report omissions, unverified quantities and allocation limitations. Reject an incomplete material inventory as complete."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+published_dataset_profile:
+  dataset_role: "Partial life cycle inventory for first nonbank business combination bridge advance"
+  downstream_use: "background_dataset"
+  allowed_use: "Model the initial delivered bridge financing service for a comparable pending combination, with matched role, origination and clearance scope"
+  excluded_use: "Bank or syndicated debt, other advances and loan servicing, merger or sponsor services, securities transactions, portfolio and financed emissions, recipient operations, or financial product advice"
+  required_metadata: "Reference qualifiers, draw and role evidence, disclosed start, release and receipt dates and cutoff, work and supplier coverage, allocation and uncertainties"
+  required_quality_disclosure: "Limits in attributable activity, party and supplier boundaries, correction and cohort coverage, physical gaps, and assumptions affecting comparison"
+  update_trigger: "Change in original lender role, financing or transfer workflow, assistance by other parties, allocation or material energy and supplier coverage"
+data_sources:
+  - id: "unsd-cpc3-nonbank-credit"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 383–384, subclasses 71151 and 71159. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=384"
+    used_for: "Business purpose loan services and business credit outside monetary intermediation, including short-term corporate merger financing."
+  - id: "faze-bridge-agreement-2022"
+    type: "literature"
+    reference: "Executed Bridge Loan Agreement dated March 10, 2022, Exhibit 10.1, preamble, sections 1.1–1.2, 2.1, and signature page. https://www.sec.gov/Archives/edgar/data/1839360/000121390022011636/ea156685ex10-1_briley150.htm"
+    used_for: "Exact initial principal and borrower roles, separate first advance versus conditional later draw, and original funding conditions."
+  - id: "faze-first-bridge-note-2022"
+    type: "literature"
+    reference: "Filed initial Term Promissory Note dated March 10, 2022, Exhibit 10.2, opening paragraphs and signature blocks. https://www.sec.gov/Archives/edgar/data/1839360/000121390022011636/ea156685ex10-2_briley150.htm"
+    used_for: "Dated initial instrument naming the maker and holder and referencing the executed agreement. Signature entries are blank in the public copy."
+  - id: "brpm-initial-bridge-form8k"
+    type: "literature"
+    reference: "B. Riley Principal 150 Merger Corp., March 10, 2022 Form 8-K, Item 8.01, Bridge Loan Agreement. https://www.sec.gov/Archives/edgar/data/1839360/000121390022011636/ea156685-8k425_briley150.htm"
+    used_for: "Reports the agreement and that the first advance is evidenced by the note in Exhibit 10.2."
+  - id: "brpm-faze-merger-april-2022"
+    type: "literature"
+    reference: "B. Riley Principal 150 Merger Corp., Form S-4/A, Amendment No. 2, accession 0001213900-22-022103, Business Combination Proposal, Background of the Business Combination. https://www.sec.gov/Archives/edgar/data/1839360/000121390022022103/fs42022a2_brileyprinc.htm"
+    used_for: "Purpose linked to delayed combination and liquidity, first amount outstanding as of March 10, and separate April notice."
+  - id: "brpm-faze-merger-june-2022"
+    type: "literature"
+    reference: "B. Riley Principal 150 Merger Corp., Form S-4/A, Amendment No. 6, accession 0001213900-22-033697, Business Combination Proposal and Interests of BRPM's Directors and Officers in the Business Combination. https://www.sec.gov/Archives/edgar/data/1839360/000121390022033697/fs42022a6_briley150.htm"
+    used_for: "Named lending affiliate and distinct sponsor and B. Riley Securities roles, the related bridge and separate investment activities."
+  - id: "faze-fy2022-form10k"
+    type: "literature"
+    reference: "FaZe Holdings FY2022 Form 10-K, Item 7, Debt, 2022 B. Riley Term Loan, and notes 1 and 8, including the term loan on p. F-22. https://www.sec.gov/Archives/edgar/data/1839360/000121390023027160/f10k2022_fazeholdingsinc.htm"
+    used_for: "Borrower's actual receipt of the initial March draw, separate April draw and repayment at July 19 closing. Preserves the filing's lender-name wording."
+  - id: "rily-fy2022-form10k"
+    type: "literature"
+    reference: "B. Riley Financial FY2022 Form 10-K, Item 1, Capital Markets, and note 23, FaZe Clan, p. 154. https://www.sec.gov/Archives/edgar/data/1464790/000162828023008179/rily-20221231.htm"
+    used_for: "Consolidated direct lending context and actual March 9 and April 25 loan disclosures, July payoff, and distinct securities, underwriting and advisory activity. No bilateral transfer records."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional unit, boundary and data collection, allocation by subdivision and physical relationships. Contains no bridge financing factor or quantity."
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), Part I, section 7 and Annex E. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Boundaries and inventory for ICT equipment, operational electricity, shared infrastructure and service inputs. Contains no case-specific factor or quantity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:1e456e62dc745eea15d6d9c9bd71b8cf5d87d16fd4659126482bee3280a8bf3b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6792"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6792
+          line: 55
+          column: 1
+        end:
+          offset: 9893
+          line: 74
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified pending business combination and a recorded request or mandate initiating the specifically linked bridge facility |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Initial credit origination, actual first cash advance and initial reconciliation for one specific pending business combination funded by an original non-deposit-taking lender |\n| recursive_input_rule | Assign attributable lender work and link materially distinct delegated services once. The lender's and borrower's views of one advance and a settlement agent's transmission of it describe one output. Avoid recursive inclusion of the financing itself as an input. |\n| upstream_dataset_requirement | Match actual electricity, equipment production, hosted workspace and any material supplier process or physical exchange by unit, technology, time, location and coverage. Reconcile nested inventories before combining them. |\n| disclosure | Identify the roles, affiliation and source of legal capacity, credit and settlement boundaries, origination dates, release and receipt value dates, cutoff, rework, and supplier coverage and exclusions. Declare the inventory boundary as ending at initial advance delivery. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_credit_file` | bridge_origination | Include only activities attributable to this first draw or its share of common facility work. Cover deal-specific credit review, the credit agreement, first-draw authorization and documentation, and the incremental acts performed by the borrower and external providers to enable the release. Exclude general merger due diligence, negotiation, issuer administration and the pledged or financed assets themselves. | `faze-bridge-agreement-2022` `faze-first-bridge-note-2022` `brpm-faze-merger-june-2022` `ghgp-product-standard` |\n| `boundary_advance` | bridge_origination | Include obtaining actual clear funds for the borrower and reconciling the original lending record with the borrower's receipt. Account for attributable correction and rework through initial reconciliation. Hold unresolved disbursements and reversed releases out of the count. Exclude later draws, refinancing, conversions, servicing, repayments, collateral operations, use of cash and closing or operating the combined entity. | `faze-bridge-agreement-2022` `faze-fy2022-form10k` `rily-fy2022-form10k` |\n| `boundary_resources` | bridge_origination | Screen actual sites, endpoint equipment, outsourced processing and storage, energy, paper, travel, wastes and direct releases across the lender and attributable participants. Add separate atomic exchanges when material and supported, consistent with the supplier system boundaries. Cash advanced, interest, fees, amounts used as security and equity subscriptions are financial records, without physical exchange quantities. | `ghgp-product-standard` `itu-ict-lca-2024` `brpm-faze-merger-june-2022` `rily-fy2022-form10k` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 289
+              line: 8
+              column: 68
+          text: "# Initial nonbank bridge advance for a pending business combination"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6792
+              line: 55
+              column: 1
+            end:
+              offset: 6813
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15641"
+      family: "allocation"
+      span:
+        start:
+          offset: 15641
+          line: 192
+          column: 1
+        end:
+          offset: 16857
+          line: 199
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_parties_and_draws` | bridge_origination | Assign direct resource use by facility, draw, participant and stage. Subdivide common bridge origination work between the first draw and other served work only using records that identify work and beneficiaries. Separate credit work from sponsor, advisor, merger, transfer agent and subsequent servicing roles even where the entities are affiliated. One accepted first advance is the only counted product. | `brpm-faze-merger-june-2022` `rily-fy2022-form10k` `ghgp-product-standard` |\n| `allocate_shared_resources` | bridge_origination | Use a documented driver that reflects the measured resource in the same site or system and interval. Use staff or workstation time only when occupancy or device use gives a valid basis for that resource. Use measured provider workload for shared hosting. Require reconciliation with the corresponding total and prior checks for overlap from subcontractors or nested meters. Do not use principal, fees, interest, deal size or days outstanding as physical drivers. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 289
+              line: 8
+              column: 68
+          text: "# Initial nonbank bridge advance for a pending business combination"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15641
+              line: 192
+              column: 1
+            end:
+              offset: 15681
+              line: 192
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24835"
+      family: "validation"
+      span:
+        start:
+          offset: 24835
+          line: 228
+          column: 1
+        end:
+          offset: 26251
+          line: 236
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | bridge_origination | Require a documented pending business combination, a corporate borrower and one original non-deposit-taking lender acting as principal for the initial advance. Reject conventional bank origination, receivables trading and separate equity, advice, guarantee or arranging work when treated as the loan output. | `unsd-cpc3-nonbank-credit` `faze-bridge-agreement-2022` `brpm-faze-merger-june-2022` |\n| `validate_completion` | initial_bridge_advance | Require exactly 1 Item(s) on the accepted first-draw output and corroborated authorization, actual lender release, available cash received by the borrower and matched initial reconciliation. Reject financing evidenced only by announcement or commitment and any unresolved or voided disbursement, duplicate entry, later draw or repayment as the first-advance output. | `faze-first-bridge-note-2022` `faze-fy2022-form10k` `rily-fy2022-form10k` |\n| `validate_inventory` | all inventory rows | Require consistent physical units and documented activity across actors and supplier systems, with no repeated inclusion of meters, billed work or supplied infrastructure. Report omissions, unverified quantities and allocation limitations. Reject an incomplete material inventory as complete. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 289
+              line: 8
+              column: 68
+          text: "# Initial nonbank bridge advance for a pending business combination"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24835
+              line: 228
+              column: 1
+            end:
+              offset: 24857
+              line: 228
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_credit_file"
+      identity_kind: "explicit"
+      unit_id: "normative_6792"
+      source_span:
+        start:
+          offset: 8200
+          line: 70
+          column: 1
+        end:
+          offset: 8775
+          line: 70
+          column: 576
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_advance"
+      identity_kind: "explicit"
+      unit_id: "normative_6792"
+      source_span:
+        start:
+          offset: 8776
+          line: 71
+          column: 1
+        end:
+          offset: 9323
+          line: 71
+          column: 548
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6792"
+      source_span:
+        start:
+          offset: 9324
+          line: 72
+          column: 1
+        end:
+          offset: 9891
+          line: 72
+          column: 568
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_parties_and_draws"
+      identity_kind: "explicit"
+      unit_id: "normative_15641"
+      source_span:
+        start:
+          offset: 15754
+          line: 196
+          column: 1
+        end:
+          offset: 16292
+          line: 196
+          column: 539
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_15641"
+      source_span:
+        start:
+          offset: 16293
+          line: 197
+          column: 1
+        end:
+          offset: 16855
+          line: 197
+          column: 563
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route"
+      identity_kind: "explicit"
+      unit_id: "normative_24835"
+      source_span:
+        start:
+          offset: 24930
+          line: 232
+          column: 1
+        end:
+          offset: 25368
+          line: 232
+          column: 439
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_24835"
+      source_span:
+        start:
+          offset: 25369
+          line: 233
+          column: 1
+        end:
+          offset: 25863
+          line: 233
+          column: 495
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_24835"
+      source_span:
+        start:
+          offset: 25864
+          line: 234
+          column: 1
+        end:
+          offset: 26249
+          line: 234
+          column: 386
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6792"
+      source_span:
+        start:
+          offset: 6792
+          line: 55
+          column: 1
+        end:
+          offset: 6813
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6792"
+      source_span:
+        start:
+          offset: 6841
+          line: 59
+          column: 1
+        end:
+          offset: 8127
+          line: 66
+          column: 289
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15641"
+      source_span:
+        start:
+          offset: 15641
+          line: 192
+          column: 1
+        end:
+          offset: 15681
+          line: 192
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24835"
+      source_span:
+        start:
+          offset: 24835
+          line: 228
+          column: 1
+        end:
+          offset: 24857
+          line: 228
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:1e456e62dc745eea15d6d9c9bd71b8cf5d87d16fd4659126482bee3280a8bf3b"
+  generated_content_sha256: "sha256:0a4a75a8ab179805acd8eeb6b2ea33348ced9c21d086cb937cfeddfa4ee6568e"

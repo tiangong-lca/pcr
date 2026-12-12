@@ -1,10 +1,901 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71551"
-  title: "Financial market operational services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.financial-market-operational-services"
+  classification_refs: "CPC 3.0 71551 Financial market operational services, narrower scope"
+  covered_products: "One completed and reconciled reporting month of actual venue operation for an independently identifiable listed commodity futures scope"
+  excluded_products: "Brokerage, client trading, options and inseparable mixed scopes, clearing and settlement, financial market regulation, data and benchmark products, custody and underlying commodity activity"
+  representative_product: "One recognized exchange operator's live provision of a listed commodity futures venue for a matched market scope and calendar reporting month"
+  production_route: "Establish attributable venue readiness → provide and maintain the facility for the active scoped period → reconcile the operator's completed monthly service record"
+  market_state: "Actual operation for an elapsed calendar reporting month, with documented product scope and completion evidence"
+functional_unit:
+  what: "Provide listed commodity futures venue operations and close the matched monthly operating record"
+  how_much: "One elapsed calendar reporting month for a single recognized operator, venue and declared, independently identifiable futures scope"
+  how_well: "Match operator and venue authority, observed provision and activity, product-specific reported scope, known service interruptions and actual approved reconciliation."
+  how_long_or_cycle: "Declare calendar month, reporting time zone, actual service coverage and close date. Include attributable readiness, available service and close work."
+  reference_flow_link: "reconciled_venue_operating_month"
+system_boundary:
+  rules:
+    - rule_id: sb_readiness
+      applies_to: "venue_readiness"
+      rule: "Include actual attributable work to maintain the facility and operational access for the declared service. Separate general market surveillance, member client service and adjacent business setup. Share readiness work that serves multiple periods when supported."
+      source_ids:
+        - unsd-cpc3-71551
+        - ife-2024-operator
+        - hmrc-rie-2024
+        - ec-pef-2021
+    - rule_id: sb_venue
+      applies_to: "live_venue_operations"
+      rule: "Include making the scoped facility available to members, attributable continued service and producing operator-side operational records. Include attributable readiness loads while the service is furnished, including periods with no observed transactions when evidenced. Exclude brokerage, separately supplied market data, and post-trade processing and clearing."
+      source_ids:
+        - ife-2024-operator
+        - ife-2024-monthly
+        - ice-clear-europe-2024
+        - ec-pef-2021
+    - rule_id: sb_close
+      applies_to: "venue_period_reconciliation"
+      rule: "Include operator work necessary to reconcile observed service and close the versioned report. Separate downstream clearing records and resources. Keep corrections linked to the original month."
+      source_ids:
+        - ife-2024-monthly
+        - ice-clear-europe-2024
+        - ec-pef-2021
+    - rule_id: sb_nonphysical
+      applies_to: "all processes"
+      rule: "Use operator activity statistics solely to establish occurrence, scope and comparability. Use distinct evidenced resource quantities and keep monetary records, transaction volumes and commodity quantities outside the physical inventory."
+      source_ids:
+        - ife-2024-operator
+        - ife-2024-monthly
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The operator has verified authority and a listed, independently identifiable commodity futures product scope, with evidence of live service in the declared month."
+  starting_condition_role: "Operator authority and scope define eligibility. Include operator work attributable to preparing and maintaining the facility for the measured scope."
+  product_classification_scope: "Actual operator-side listed commodity futures venue operation for one recognized venue, product scope and reconciled month"
+  recursive_input_rule: "Assign only the physical resources and procured services used for the scoped venue. Match operator and supplier activities and remove overlaps with distinct roles and products."
+  upstream_dataset_requirement: "Verify supplied function, region, period, units and physical coverage. Establish included equipment, power, cooling, storage and connectivity before adding linked flows."
+  disclosure: "Declare operator, venue and product scope, month and report version, actual service coverage, exclusions, close and correction dates, site coverage and resource gaps. Protect participant, infrastructure and supplier identifiers where required."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled monthly listed commodity futures venue operation"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Recognized operator and venue boundary"
+    - "scoped listed futures product series and coverage"
+    - "authorized participant service role"
+    - "calendar boundaries and time zone"
+    - "actual activity evidence and report lineage"
+    - "provision and interruption coverage"
+    - "dated reporting close and reconciliation"
+    - "operating sites and workload periods"
+    - "separated adjacent services"
+    - "actual resource and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_month
+    applies_to: "reconciled_venue_operating_month"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count a matched completed and reconciled month once using cp_reconciled_month. A published statistic establishes activity only at its stated resolution."
+  - id: measure_electricity
+    applies_to: "readiness_power, venue_operations_power, period_close_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Sum metered or physically attributed electricity by actual sites, regions and periods. Convert 1 kWh to 3.6 MJ when linked data require it. Match included facility and supplier boundaries."
+  - id: measure_compute
+    applies_to: "hosted_venue_compute"
+    required_property_ref:
+      name: "Allocated virtual processor capacity over time"
+      uuid: ""
+    required_unit: "vCPU·h"
+    rule: "Sum documented, compatible allocated vCPU multiplied by elapsed hours by actual delivered resource class. Verify the provider's measured unit and scope. Do not convert compute-hours to electricity without matched physical evidence."
+  - id: measure_storage
+    applies_to: "venue_reporting_storage"
+    required_property_ref:
+      name: "Occupied data volume over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Sum occupied decimal GB multiplied by hours for compatible storage segments. Confirm actual replication and distinguish occupied volume-time from capacity or transfer."
+process_map:
+  - id: venue_readiness
+    name: "Venue operational readiness and scope maintenance"
+    inclusion: "required"
+    inclusion_condition: "Include actually performed work to keep the designated service ready for this month and only its attributable share"
+    role: "Confirm active venue scope and prepare service facilities"
+    quantitative_reference: "Actual readiness records and matched service scope"
+  - id: live_venue_operations
+    name: "Live facility provision and operational records"
+    inclusion: "required"
+    inclusion_condition: "Include the actual covered month of availability and eligible operator work"
+    role: "Provide a facility for the declared futures market and record actual scoped operation"
+    quantitative_reference: "Matched monthly period, availability and activity evidence"
+  - id: venue_period_reconciliation
+    name: "Operator month reconciliation and reporting close"
+    inclusion: "required"
+    inclusion_condition: "Include operator verification and close of the elapsed month's applicable records"
+    role: "Reconcile the market scope and confirm the completed output"
+    quantitative_reference: "reconciled_venue_operating_month"
+process_inventory:
+  - id: venue_readiness
+    label: "Venue operational readiness and scope maintenance"
+    inputs:
+      product:
+        - row_id: readiness_power
+          role: "Venue readiness electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual operator-site electricity attributable to preparing and maintaining the scoped facility."
+          amount:
+            expression: "Sum metered or physically attributed electricity for verified readiness work supporting the month."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_readiness_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: live_venue_operations
+    label: "Live facility provision and operational records"
+    inputs:
+      product:
+        - row_id: venue_operations_power
+          role: "Actual venue operations electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed operator-side delivery to equipment and operations supporting the observed service. Check the meter boundary against bundled facility and hosting inputs."
+          amount:
+            expression: "Sum verified in-scope electricity including evidenced attributable baseline load. Remove duplicate site, equipment and linked supplier coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue_operations_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_venue_compute
+          role: "Hosted venue computing service"
+          name: "Hosted virtual processor allocation service"
+          flow_type: "product"
+          property_unit: "Allocated virtual processor capacity over time / vCPU·h"
+          description: "Include separately supplied virtual computing resources for the scoped operator service only when the provider unit and boundary match."
+          amount:
+            expression: "Sum verified vCPU allocation multiplied by the corresponding elapsed hours for each compatible delivered class. Separate provider services already included."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted_venue_compute
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: venue_server_manufacture
+          role: "Attributed venue server manufacture"
+          name: "Server"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include attributable manufacture of actual operator-controlled servers when hardware manufacture is outside included supplier coverage."
+          amount:
+            expression: "Multiply each applicable device count by its eligible evidenced capacity-time divided by compatible positive lifetime capacity-time. Record separate operating power once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue_server_manufacture
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: venue_reporting_storage
+          role: "Hosted venue operation record storage"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Occupied data volume over time / GB·h"
+          description: "Include storage actually attributable to operator service records outside included computing or facility service boundaries."
+          amount:
+            expression: "Sum verified occupied volume-time by actual storage tier and region. Count the supplier's included replicated storage once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue_reporting_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: venue_period_reconciliation
+    label: "Operator month reconciliation and reporting close"
+    inputs:
+      product:
+        - row_id: period_close_power
+          role: "Venue month reconciliation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include verified electricity for actual operator-side period reconciliation and close."
+          amount:
+            expression: "Sum metered or physically attributed electricity and check earlier work and supplied service coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_period_close_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: period_close_workstation
+          role: "Attributed venue reconciliation workstation"
+          name: "Desktop workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the manufacturing share of an actual workstation used in the period close when outside linked supplier coverage."
+          amount:
+            expression: "Multiply device count by observed eligible active hours divided by documented positive lifetime active hours. Record electricity separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_period_close_workstation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reconciled_venue_operating_month
+          role: "Reconciled listed commodity futures venue month"
+          name: "Reconciled monthly listed commodity futures venue operation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one month when actual operator service, the supported product scope and the approved period close agree."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_reconciled_month
+              source_ids:
+                - ife-2024-operator
+                - ife-2024-monthly
+                - hmrc-rie-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_service_task
+    applies_to: "Shared venue, adjacent services and periods"
+    rule: "Subdivide actual work by venue, function and report period before sharing resources. Separate operations, market oversight, data distribution and clearing even where these activities use a common facility or group supplier. Attribute common readiness work only for the scope and periods it supported."
+    source_ids:
+      - ife-2024-operator
+      - ice-clear-europe-2024
+      - ec-pef-2021
+  - rule_id: alloc_physical_use
+    applies_to: "Shared digital and facility resources"
+    rule: "Use measured electricity or verified causal capacity-time, active device time or other compatible physical demand. Reconcile covered and other uses to the total. Allocate genuinely shared standby load by evidenced allocated capacity or metered activity-plus-baseline, including reserved capacity only when its role in providing the service is documented. Contract or order volume, financial value and simple asset counts cannot establish the physical share."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_supplier_coverage
+    applies_to: "Hosted services and owned inputs"
+    rule: "Count linked supplier resources once. Where the supplier includes power, hardware, cooling or storage, model a separate flow only for a verified distinct physical exchange. If futures cannot be separated from other product resource use on this basis, retain the unresolved scope instead of apportioning by financial activity."
+    source_ids:
+      - ife-2024-operator
+      - ife-2024-monthly
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_readiness_power
+      process_id: "venue_readiness"
+      flow_role: "readiness_power"
+      record_type: "Meter and readiness records"
+      raw_fields: "Site, supply, period, kWh, meter scope and covered function"
+      collection_method: "Match actual readings or compatible physical shares to eligible work. Check shared scope and earlier accounting."
+      unit: "kWh"
+      frequency: "Each covered meter segment"
+      temporal_coverage: "Actual attributable readiness work"
+      site_scope: "Actual operator readiness sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated metering and matched work"
+    - protocol_id: cp_venue_operations_power
+      process_id: "live_venue_operations"
+      flow_role: "venue_operations_power"
+      record_type: "Meter and venue work records"
+      raw_fields: "Supplier, country or region, period, kWh, meter coverage and allocated operating use"
+      collection_method: "Use compartmented readings or a measured causal share. Verify concurrent roles and reconcile supplier coverage before summing."
+      unit: "kWh"
+      frequency: "Each matched metered interval"
+      temporal_coverage: "Actual observed service provision and attributable standby"
+      site_scope: "Actual venue operating and equipment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter readings and documented physical allocation"
+    - protocol_id: cp_hosted_venue_compute
+      process_id: "live_venue_operations"
+      flow_role: "hosted_venue_compute"
+      record_type: "Supplier metered resource records"
+      raw_fields: "Provider service class, region, documented allocated vCPU, elapsed hours and included physical exchanges"
+      collection_method: "Match actual covered allocation segments to verified supply. Check included items and remove any separately recorded overlap."
+      unit: "vCPU·h"
+      frequency: "Each compatible metering segment"
+      temporal_coverage: "Actual scope-matched service use"
+      site_scope: "Actual supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier resource telemetry and scope evidence"
+    - protocol_id: cp_venue_server_manufacture
+      process_id: "live_venue_operations"
+      flow_role: "venue_server_manufacture"
+      record_type: "Asset and hardware service records"
+      raw_fields: "Asset reference, configuration, service boundary, scoped capacity-time and compatible lifetime use"
+      collection_method: "Verify actual equipment and check manufacturing coverage. Match the eligible and lifetime measures and record the assumptions and excluded roles."
+      unit: "Item(s)"
+      frequency: "Each eligible active asset"
+      temporal_coverage: "Actual assigned use and evidenced lifetime boundary"
+      site_scope: "Actual deployment region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset inventory, manufacturer scope and documented lifetime use"
+    - protocol_id: cp_venue_reporting_storage
+      process_id: "live_venue_operations"
+      flow_role: "venue_reporting_storage"
+      record_type: "Supplier occupied volume records"
+      raw_fields: "Scoped volume, storage tier, region, occupied decimal GB, duration and replication scope"
+      collection_method: "Link eligible venue records to occupied volume-time. Reconcile supplier and bundled compute records."
+      unit: "GB·h"
+      frequency: "Each measured occupancy segment"
+      temporal_coverage: "Actual service accounting storage through declared cut-off"
+      site_scope: "Actual hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Storage telemetry and verified replication boundary"
+    - protocol_id: cp_period_close_power
+      process_id: "venue_period_reconciliation"
+      flow_role: "period_close_power"
+      record_type: "Meter and reconciliation work records"
+      raw_fields: "Site, meter scope, period, kWh, matched work and supplier limits"
+      collection_method: "Link readings or use shares to eligible reconciliation work and remove duplicate coverage."
+      unit: "kWh"
+      frequency: "Each eligible metered segment"
+      temporal_coverage: "Actual reconciliation and close"
+      site_scope: "Actual operator close sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated readings and reconciled work records"
+    - protocol_id: cp_period_close_workstation
+      process_id: "venue_period_reconciliation"
+      flow_role: "period_close_workstation"
+      record_type: "Asset and device use records"
+      raw_fields: "Device reference, configuration, eligible hours, lifetime active hours and included manufacture"
+      collection_method: "Verify actual charged scope and use. Compare device and supply coverage before allocation."
+      unit: "Item(s)"
+      frequency: "Each actual eligible workstation"
+      temporal_coverage: "Observed period-end work"
+      site_scope: "Actual device site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset, active use and lifetime evidence"
+    - protocol_id: cp_reconciled_month
+      process_id: "venue_period_reconciliation"
+      flow_role: "reconciled_venue_operating_month"
+      record_type: "Venue authority, service evidence, monthly report and approved close"
+      raw_fields: "Operator, venue, product scope, dates and time zone, activity, availability, version, approved close and known gaps"
+      collection_method: "Match the operator's monthly report and actual operation to the dated reconciled scope. Retain authorized references and aggregate service evidence without transaction details."
+      unit: "Item(s)"
+      frequency: "Once per qualifying month"
+      temporal_coverage: "Elapsed reported month through reconciled close"
+      site_scope: "Actual operator service regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified role and scope, scoped active provision and matching reconciled report"
+  calculation_rules:
+    - id: calc_venue_month_count
+      applies_to: "reconciled_venue_operating_month"
+      rule: "Count the unique completed month if the operator, venue, futures scope, actual delivered operation and validated period close match. Revisions, private accounts, market reports and transactions do not add outputs."
+      inputs:
+        - cp_reconciled_month
+        - "matched scoped activity"
+        - "scope and close records"
+      output: "Number of reconciled venue months in Item(s)"
+      source_ids:
+        - ife-2024-operator
+        - ife-2024-monthly
+    - id: calc_resource_share
+      applies_to: "Shared physical exchanges"
+      rule: "Multiply the eligible shared measured total by recorded attributable use divided by the compatible positive total driver. For attributable hardware manufacturing apply compatible scoped use over evidenced lifetime service. Reconcile the allocated portions to the source total."
+      inputs:
+        - "Measured or supplier-confirmed physical totals"
+        - "compatible driver and documented life where used"
+      output: "Attributed quantity in exchange unit"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_reference_inventory
+      applies_to: "Inventory quantities"
+      rule: "Sum compatible nonduplicated attributed amounts and divide by the verified positive count of reconciled months. For one qualifying month the denominator is 1 Item(s). Keep each inventory exchange unit as the numerator."
+      inputs:
+        - "Reconciled amounts and verified completed month count"
+      output: "Physical quantities and linked service amounts per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_role_scope
+      applies_to: "Operator and covered futures product"
+      requirement: "Verify the legal operating role and actually provided facility for the named venue and futures scope. Cross-check recognition against applicable historical records. Identify separate clearing, customer service, oversight and data functions."
+      evidence: "Dated authority, scoped operator evidence and activity boundaries"
+    - id: dq_complete_period
+      applies_to: "Completion, corrections and actual activity"
+      requirement: "Match the month, declared time zone, scoped actual activity and final reconciled report by the same scope. Record interruptions and disclosure gaps using independent owned or supplier records where applicable."
+      evidence: "Versioned activity report, operator close reference and availability evidence"
+    - id: dq_resources
+      applies_to: "Physical inventory"
+      requirement: "Match location, date, compatible physical units, attributed workload and included supplier components. Compare reconciled metering and supplier records for duplication or uncovered work."
+      evidence: "Site or supplier records, covered equipment and reconciled evidence"
+    - id: dq_confidentiality
+      applies_to: "Reporting"
+      requirement: "Collect authorized references, aggregate physical data and scope evidence. Keep participant records, internal facility design and transaction specifics out of the study outputs."
+      evidence: "Access-controlled references and eligible aggregate disclosures"
+validation_rules:
+  - rule_id: val_venue_boundary
+    applies_to: "Product scope"
+    rule: "Require actual venue service under a verified operator and product scope. Distinguish listed futures from options and other products and keep brokerage, clearing, surveillance and data services separate."
+    source_ids:
+      - unsd-cpc3-71551
+      - ife-2024-operator
+      - ife-2024-monthly
+      - ice-clear-europe-2024
+  - rule_id: val_month_close
+    applies_to: "Reference quantity"
+    rule: "Require matched operating scope, actual completed month, observed activity and dated reconciliation. Neither an annual group statistic nor a downstream clearing aggregate can substitute for the monthly evidence."
+    source_ids:
+      - ife-2024-operator
+      - ife-2024-monthly
+      - ice-clear-europe-2024
+  - rule_id: val_role_period
+    applies_to: "Service reporting"
+    rule: "Distinguish actual availability, documented interruptions and unverified coverage. Check nonoverlap within the venue, scope and month and keep corrections in the original report lineage."
+    source_ids:
+      - ife-2024-monthly
+      - ec-pef-2021
+  - rule_id: val_physical
+    applies_to: "Units and inventory"
+    rule: "Require finite nonnegative quantities, compatible physical units, a verified positive month count and no duplicated resource coverage. Disclose material unresolved UUIDs, quantities and supplier limitations."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory of one reconciled monthly listed commodity futures venue operation"
+  downstream_use: "Model the physical footprint of the verified operator service for the scoped month"
+  allowed_use: "Compare equivalent operator service scopes after matching duration, readiness and actual availability, functions, and inventory coverage"
+  excluded_use: "Trading or financial advice, order or operational implementation, resource estimates from market statistics, clearing, benchmark, custody and data products, and physical commodity delivery"
+  required_metadata: "Operator, venue and futures scope, dates and time zone, actual activity evidence, reconciliation and version, availability coverage, operating sites and supplier boundaries"
+  required_quality_disclosure: "Attribution drivers, shared loads, provider inclusion, corrected or incomplete reporting, actual availability and unresolved physical quantities or identities"
+  update_trigger: "Change in operator authority, venue scope, futures coverage, service period, availability, report revision, supplier or material resource coverage"
+data_sources:
+  - id: "unsd-cpc3-71551"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 explanatory notes, 30 June 2025, PDF p. 391 and subclasses 71522 and 71523](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=391)"
+    used_for: "Locates operating services and distinguishes regulation, brokerage and clearing."
+  - id: "ife-2024-operator"
+    type: "literature"
+    reference: "[ICE Futures Europe statutory FY2024 report, Strategic Report, printed pp. 1–2, PDF pp. 4–5, and Directors' Report, printed p. 13, PDF p. 16](https://www.ice.com/publicdocs/Annual_Report_and_Financial_Statements_for_the_Year_Ended_31_December_2024.pdf#page=4)"
+    used_for: "Identifies the actual operator, member users, futures operation, annual combined futures and options evidence and separate downstream and data roles, and the stated UK group energy reporting boundary."
+  - id: "ife-2024-monthly"
+    type: "literature"
+    reference: "[ICE Futures Europe historical volumes, 2024 section, September row, Futures → Brent](https://www.ice.com/historical-volumes-ifeu)"
+    used_for: "Confirms actual activity in the completed month in the published futures scope, distinguishing the separate options column."
+  - id: "hmrc-rie-2024"
+    type: "official_guidance"
+    reference: "[HMRC STSM123030, UK recognised investment exchanges as of 10 May 2024](https://www.gov.uk/hmrc-internal-manuals/stamp-taxes-shares-manual/stsm123030)"
+    used_for: "Independently corroborates historical recognition and identifies who recognizes investment exchanges."
+  - id: "ice-clear-europe-2024"
+    type: "literature"
+    reference: "[ICE Clear Europe Limited FY2024 statutory accounts, Strategic Report, printed pp. 1–2, PDF pp. 4–5](https://www.ice.com/publicdocs/clear_europe/ICE_Clear_Europe_Limited_Statutory_Accounts_2024_UK_GAAP.pdf#page=4)"
+    used_for: "Separately documents the clearing entity's role for several exchanges and combined annual cleared activity."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, sections 3–4](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Supports a defined functional unit, lifecycle boundary, inventory completeness and allocation based on physical relationships."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ebbb19ca9ba231322a7e68be678c9dae16f54d8cc1bc227f6eff5b9c0ad69564"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8221"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8221
+          line: 63
+          column: 1
+        end:
+          offset: 11073
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The operator has verified authority and a listed, independently identifiable commodity futures product scope, with evidence of live service in the declared month. |\n| starting_condition_role | Operator authority and scope define eligibility. Include operator work attributable to preparing and maintaining the facility for the measured scope. |\n| product_classification_scope | Actual operator-side listed commodity futures venue operation for one recognized venue, product scope and reconciled month |\n| recursive_input_rule | Assign only the physical resources and procured services used for the scoped venue. Match operator and supplier activities and remove overlaps with distinct roles and products. |\n| upstream_dataset_requirement | Verify supplied function, region, period, units and physical coverage. Establish included equipment, power, cooling, storage and connectivity before adding linked flows. |\n| disclosure | Declare operator, venue and product scope, month and report version, actual service coverage, exclusions, close and correction dates, site coverage and resource gaps. Protect participant, infrastructure and supplier identifiers where required. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_readiness` | venue_readiness | Include actual attributable work to maintain the facility and operational access for the declared service. Separate general market surveillance, member client service and adjacent business setup. Share readiness work that serves multiple periods when supported. | `unsd-cpc3-71551`, `ife-2024-operator`, `hmrc-rie-2024`, `ec-pef-2021` |\n| `sb_venue` | live_venue_operations | Include making the scoped facility available to members, attributable continued service and producing operator-side operational records. Include attributable readiness loads while the service is furnished, including periods with no observed transactions when evidenced. Exclude brokerage, separately supplied market data, and post-trade processing and clearing. | `ife-2024-operator`, `ife-2024-monthly`, `ice-clear-europe-2024`, `ec-pef-2021` |\n| `sb_close` | venue_period_reconciliation | Include operator work necessary to reconcile observed service and close the versioned report. Separate downstream clearing records and resources. Keep corrections linked to the original month. | `ife-2024-monthly`, `ice-clear-europe-2024`, `ec-pef-2021` |\n| `sb_nonphysical` | all processes | Use operator activity statistics solely to establish occurrence, scope and comparability. Use distinct evidenced resource quantities and keep monetary records, transaction volumes and commodity quantities outside the physical inventory. | `ife-2024-operator`, `ife-2024-monthly`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 268
+              line: 9
+              column: 1
+            end:
+              offset: 307
+              line: 9
+              column: 40
+          text: "# Financial market operational services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8221
+              line: 63
+              column: 1
+            end:
+              offset: 8242
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19225"
+      family: "allocation"
+      span:
+        start:
+          offset: 19225
+          line: 237
+          column: 1
+        end:
+          offset: 20766
+          line: 245
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_service_task` | Shared venue, adjacent services and periods | Subdivide actual work by venue, function and report period before sharing resources. Separate operations, market oversight, data distribution and clearing even where these activities use a common facility or group supplier. Attribute common readiness work only for the scope and periods it supported. | `ife-2024-operator`, `ice-clear-europe-2024`, `ec-pef-2021` |\n| `alloc_physical_use` | Shared digital and facility resources | Use measured electricity or verified causal capacity-time, active device time or other compatible physical demand. Reconcile covered and other uses to the total. Allocate genuinely shared standby load by evidenced allocated capacity or metered activity-plus-baseline, including reserved capacity only when its role in providing the service is documented. Contract or order volume, financial value and simple asset counts cannot establish the physical share. | `ec-pef-2021` |\n| `alloc_supplier_coverage` | Hosted services and owned inputs | Count linked supplier resources once. Where the supplier includes power, hardware, cooling or storage, model a separate flow only for a verified distinct physical exchange. If futures cannot be separated from other product resource use on this basis, retain the unresolved scope instead of apportioning by financial activity. | `ife-2024-operator`, `ife-2024-monthly`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 268
+              line: 9
+              column: 1
+            end:
+              offset: 307
+              line: 9
+              column: 40
+          text: "# Financial market operational services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19225
+              line: 237
+              column: 1
+            end:
+              offset: 19265
+              line: 237
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28186"
+      family: "validation"
+      span:
+        start:
+          offset: 28186
+          line: 277
+          column: 1
+        end:
+          offset: 29473
+          line: 286
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_venue_boundary` | Product scope | Require actual venue service under a verified operator and product scope. Distinguish listed futures from options and other products and keep brokerage, clearing, surveillance and data services separate. | `unsd-cpc3-71551`, `ife-2024-operator`, `ife-2024-monthly`, `ice-clear-europe-2024` |\n| `val_month_close` | Reference quantity | Require matched operating scope, actual completed month, observed activity and dated reconciliation. Neither an annual group statistic nor a downstream clearing aggregate can substitute for the monthly evidence. | `ife-2024-operator`, `ife-2024-monthly`, `ice-clear-europe-2024` |\n| `val_role_period` | Service reporting | Distinguish actual availability, documented interruptions and unverified coverage. Check nonoverlap within the venue, scope and month and keep corrections in the original report lineage. | `ife-2024-monthly`, `ec-pef-2021` |\n| `val_physical` | Units and inventory | Require finite nonnegative quantities, compatible physical units, a verified positive month count and no duplicated resource coverage. Disclose material unresolved UUIDs, quantities and supplier limitations. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 268
+              line: 9
+              column: 1
+            end:
+              offset: 307
+              line: 9
+              column: 40
+          text: "# Financial market operational services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28186
+              line: 277
+              column: 1
+            end:
+              offset: 28208
+              line: 277
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_8221"
+      source_span:
+        start:
+          offset: 9579
+          line: 78
+          column: 1
+        end:
+          offset: 9952
+          line: 78
+          column: 374
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_venue"
+      identity_kind: "explicit"
+      unit_id: "normative_8221"
+      source_span:
+        start:
+          offset: 9953
+          line: 79
+          column: 1
+        end:
+          offset: 10437
+          line: 79
+          column: 485
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_close"
+      identity_kind: "explicit"
+      unit_id: "normative_8221"
+      source_span:
+        start:
+          offset: 10438
+          line: 80
+          column: 1
+        end:
+          offset: 10738
+          line: 80
+          column: 301
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_nonphysical"
+      identity_kind: "explicit"
+      unit_id: "normative_8221"
+      source_span:
+        start:
+          offset: 10739
+          line: 81
+          column: 1
+        end:
+          offset: 11071
+          line: 81
+          column: 333
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_service_task"
+      identity_kind: "explicit"
+      unit_id: "normative_19225"
+      source_span:
+        start:
+          offset: 19338
+          line: 241
+          column: 1
+        end:
+          offset: 19773
+          line: 241
+          column: 436
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_physical_use"
+      identity_kind: "explicit"
+      unit_id: "normative_19225"
+      source_span:
+        start:
+          offset: 19774
+          line: 242
+          column: 1
+        end:
+          offset: 20314
+          line: 242
+          column: 541
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_supplier_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_19225"
+      source_span:
+        start:
+          offset: 20315
+          line: 243
+          column: 1
+        end:
+          offset: 20764
+          line: 243
+          column: 450
+    - pointer: "/validation_rules/0"
+      rule_id: "val_venue_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_28186"
+      source_span:
+        start:
+          offset: 28281
+          line: 281
+          column: 1
+        end:
+          offset: 28613
+          line: 281
+          column: 333
+    - pointer: "/validation_rules/1"
+      rule_id: "val_month_close"
+      identity_kind: "explicit"
+      unit_id: "normative_28186"
+      source_span:
+        start:
+          offset: 28614
+          line: 282
+          column: 1
+        end:
+          offset: 28937
+          line: 282
+          column: 324
+    - pointer: "/validation_rules/2"
+      rule_id: "val_role_period"
+      identity_kind: "explicit"
+      unit_id: "normative_28186"
+      source_span:
+        start:
+          offset: 28938
+          line: 283
+          column: 1
+        end:
+          offset: 29204
+          line: 283
+          column: 267
+    - pointer: "/validation_rules/3"
+      rule_id: "val_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_28186"
+      source_span:
+        start:
+          offset: 29205
+          line: 284
+          column: 1
+        end:
+          offset: 29471
+          line: 284
+          column: 267
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8221"
+      source_span:
+        start:
+          offset: 8221
+          line: 63
+          column: 1
+        end:
+          offset: 8242
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8221"
+      source_span:
+        start:
+          offset: 8270
+          line: 67
+          column: 1
+        end:
+          offset: 9506
+          line: 74
+          column: 261
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19225"
+      source_span:
+        start:
+          offset: 19225
+          line: 237
+          column: 1
+        end:
+          offset: 19265
+          line: 237
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28186"
+      source_span:
+        start:
+          offset: 28186
+          line: 277
+          column: 1
+        end:
+          offset: 28208
+          line: 277
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ebbb19ca9ba231322a7e68be678c9dae16f54d8cc1bc227f6eff5b9c0ad69564"
+  generated_content_sha256: "sha256:72198833a8ea184e749a81ae4de8fb5722dae28c8fe1e40ed304ff0fc27a5a47"

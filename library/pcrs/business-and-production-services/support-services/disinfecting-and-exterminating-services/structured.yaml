@@ -1,10 +1,842 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85310"
-  title: "Disinfecting and exterminating services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.disinfecting-and-exterminating-services"
+  classification_refs: "CPC 3.0 85310 Disinfecting and exterminating services, narrower scope"
+  covered_products: "One actually completed and accepted nonchemical heat service episode for ordinary indoor insect pest control in one declared residential dwelling"
+  excluded_products: "Agricultural work, cleaning, fumigation and chemical work, other pest control services, standalone inspections, remediation, household activity, vehicle work and inseparable mixed services"
+  representative_product: "A specialist contractor's commissioned and completed ordinary residential heat service episode with housing customer acknowledgment"
+  production_route: "Verify housing customer scope and attributable mobilization → record actual contracted service and associated resources → reconcile equipment return, completion and customer acknowledgment"
+  market_state: "Actual commissioned work delivered and accepted, with dated evidence and an attributable resource boundary"
+functional_unit:
+  what: "Deliver and obtain housing customer acknowledgment for one scoped residential nonchemical heat service episode"
+  how_much: "One completed commission and verified dwelling scope, including its linked visits and agreed completion work"
+  how_well: "Match distinct housing customer and direct supplier, authorized scope, dated records of completed work and housing customer acknowledgment. Distinguish incomplete, cancelled or newly commissioned work."
+  how_long_or_cycle: "Declare commission and completion dates, the accounting interval for attributable work, return and handoff. Include linked follow-up only within the documented scope and cut-off."
+  reference_flow_link: "accepted_residential_heat_episode"
+system_boundary:
+  rules:
+    - rule_id: sb_mobilization
+      applies_to: "residential_mobilization"
+      rule: "Include actual contractor dispatch, collection and return travel and attributable nonfield staging. Verify links to the commissioned episode and separate household activity, independently contracted inspection or repair."
+      source_ids:
+        - unsd-cpc3-85310
+        - ho-greatwell-2023
+        - ec-pef-2021
+    - rule_id: sb_field_resources
+      applies_to: "scoped_service_resources"
+      rule: "Include actual attributable equipment and energy supplying the agreed service. When the customer provides an energy input, include its measured incremental share if verified. Exclude routine household consumption and any paired work lacking separable physical evidence."
+      source_ids:
+        - ho-greatwell-2023
+        - ho-sanctuary-2024
+        - ec-pef-2021
+    - rule_id: sb_acceptance
+      applies_to: "completion_reconciliation"
+      rule: "Include attributable reconciliation of the completed commission, equipment accounting records and customer handoff. Keep later separately authorized work and broader property management outside the measured episode."
+      source_ids:
+        - ho-greatwell-2023
+        - ho-sanctuary-2024
+        - ec-pef-2021
+    - rule_id: sb_inventory_coverage
+      applies_to: "all processes"
+      rule: "Quantify physical inputs from site or supplier evidence and separate any expenditure or complaint findings as contextual evidence. Report actual supplier obligations, material gaps and identified overlap without personal information or operational conditions."
+      source_ids:
+        - ho-greatwell-2023
+        - ho-sanctuary-2024
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A housing organization has commissioned a separately identifiable nonchemical heat service from a distinct contractor for one defined ordinary dwelling."
+  starting_condition_role: "Include the contractor's attributable mobilization and resource provision for the accepted service. Prior conditions, general property and resident activity establish context without entering the foreground."
+  product_classification_scope: "One actual received and accepted episode of direct residential nonchemical heat service, with agreed scope and declared resource accounting cut-off"
+  recursive_input_rule: "Verify operator, housing customer and procured supplier roles. Link separately supplied equipment, travel and energy only for the physically attributable scope and reconcile overlap."
+  upstream_dataset_requirement: "Match verified electricity or other actual energy carrier, equipment manufacture or rental, ordinary travel mode and compatible life-cycle coverage. Identify components already included in supplier inputs before adding them."
+  disclosure: "Declare coarse dwelling and climate categories, actual service and acceptance dates, boundary of included visits and follow-up, sites or supply regions at safe aggregate level, coverage and missing physical evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed and accepted residential nonchemical heat service episode"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Housing customer and direct specialist roles"
+    - "pseudonymous commission and revision"
+    - "ordinary dwelling scope and coarse indoor category"
+    - "broad climate category if relevant"
+    - "separately verified nonchemical service scope"
+    - "closed episode dates and accounting cut-off"
+    - "link to performed work and eligible visits"
+    - "dated customer acknowledgment"
+    - "transport and equipment responsibility"
+    - "energy source and physical inventory coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_episode
+    applies_to: "accepted_residential_heat_episode"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one completed and accepted matching scope using cp_episode_completion. Individual visits and later recurrence do not determine the count."
+  - id: measure_electricity
+    applies_to: "staging_electricity, field_electricity, close_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Include only actual measured or physically attributed electricity. Match supplier and meter coverage and identified phase. Convert 1 kWh to 3.6 MJ when required by a linked dataset. Establish the actual energy carrier before choosing the flow."
+  - id: measure_travel
+    applies_to: "service_road_travel"
+    required_property_ref:
+      name: "Vehicle travel distance"
+      uuid: ""
+    required_unit: "vehicle-km"
+    rule: "Sum actual attributable vehicle distance with a verified shared journey share where required. Distinguish the vehicle-based service unit from customer travel and any supplier transport already included."
+  - id: measure_equipment
+    applies_to: "contractor_equipment_manufacture, rented_equipment_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count actually supplied equipment rental deployments only on a matching unit. Use compatible lifetime service evidence for equipment manufacture. These physical inputs do not set the episode count."
+process_map:
+  - id: residential_mobilization
+    name: "Commissioned episode logistics and equipment handling"
+    inclusion: "required"
+    inclusion_condition: "Include actual preparation, mobilization and linked return logistics"
+    role: "Assign transport and handling to the defined residence scope"
+    quantitative_reference: "Actual commission and attributable travel and handling records"
+  - id: scoped_service_resources
+    name: "Actual residential service resource use"
+    inclusion: "required"
+    inclusion_condition: "Include actually used equipment and identified energy with separable coverage"
+    role: "Supply the commissioned episode and record attributable physical exchanges"
+    quantitative_reference: "Verified delivered service and actual field resources"
+  - id: completion_reconciliation
+    name: "Completion records and housing customer handoff"
+    inclusion: "required"
+    inclusion_condition: "Include matched completed scope, customer confirmation and attributable close work"
+    role: "Verify one completed and accepted episode"
+    quantitative_reference: "accepted_residential_heat_episode"
+process_inventory:
+  - id: residential_mobilization
+    label: "Commissioned episode logistics and equipment handling"
+    inputs:
+      product:
+        - row_id: service_road_travel
+          role: "Attributable contractor road travel"
+          name: "Road vehicle operation for service travel"
+          flow_type: "product"
+          property_unit: "Vehicle travel distance / vehicle-km"
+          description: "Include recorded and attributable road travel for the contractor's eligible visits and equipment journeys when the trip is outside another linked supply."
+          amount:
+            expression: "Use actual road vehicle distance assigned to the episode. Include applicable return distances once and separate wholly unrelated stops."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service_road_travel
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: staging_electricity
+          role: "Equipment logistics electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include verified operator-site electricity for eligible nonfield preparation and return handling."
+          amount:
+            expression: "Sum measured or physically attributed kWh actually used for the covered handling work."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_staging_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: scoped_service_resources
+    label: "Actual residential service resource use"
+    inputs:
+      product:
+        - row_id: field_electricity
+          role: "Attributable field electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include only actual separately evidenced electricity associated with the scoped service. Verify delivery by the site or a distinct supplier."
+          amount:
+            expression: "Sum verified attributable kWh for the episode. Exclude routine household demand and separately supplied electricity already covered by another input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: contractor_equipment_manufacture
+          role: "Attributed manufacture of reusable service equipment"
+          name: "Reusable portable service equipment"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include manufacture of actually used contractor-controlled reusable equipment when outside another supplier's inventory coverage."
+          amount:
+            expression: "Use the attributable share of each asset count. Divide verified comparable episode deployments by compatible positive lifetime deployments. Treat distinct energy separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_equipment_manufacture
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: rented_equipment_service
+          role: "Separately supplied equipment rental"
+          name: "Portable service equipment rental"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include actually supplied equipment rental when its scope is eligible and the supplier separately documents the delivered deployment unit."
+          amount:
+            expression: "Count verified delivered rental deployments on the matching unit. Exclude duplicated manufacture, supplies or travel already included in this service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rented_equipment_service
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: completion_reconciliation
+    label: "Completion records and housing customer handoff"
+    inputs:
+      product:
+        - row_id: close_electricity
+          role: "Completion reconciliation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include verified supply attributable to the contractor's reconciliation of deliverables and customer handoff."
+          amount:
+            expression: "Sum metered or physically attributed electricity for the actual eligible work and remove overlap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_close_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_residential_heat_episode
+          role: "Accepted residential nonchemical heat service episode"
+          name: "Completed and accepted residential nonchemical heat service episode"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count when a nonchemical episode is actually completed for the defined dwelling, independently commissioned and acknowledged by the housing customer."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_episode_completion
+              source_ids:
+                - ho-greatwell-2023
+                - ho-sanctuary-2024
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ec-pef-2021
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_episode_scope
+    applies_to: "Work across visits, dwellings and separate service scopes"
+    rule: "Assign actual directly linked activities to the episode first. Divide documented shared resources that cover multiple commissions by the relevant physical evidence. Reconcile portions and leave other restoration, pest services or household activities outside the episode."
+    source_ids:
+      - ho-greatwell-2023
+      - ho-sanctuary-2024
+      - ec-pef-2021
+  - rule_id: alloc_transport
+    applies_to: "Shared actual contractor trips"
+    rule: "Match travel stops to actual service episodes and isolate direct shares. Allocate residual common travel on an evidenced causal distance or documented load-distance basis. Reconcile all portions to the total observed trip once. Exclude travel already embedded in a supplied service."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_equipment_energy
+    applies_to: "Equipment manufacture, rental and organizational energy"
+    rule: "Allocate actual manufacture on compatible evidenced equipment service cycles across its lifetime. Use directly attributed or physically isolated electricity or other documented carrier where used. Check whether the rental or other supplier includes manufacture, transport or energy before adding those resources."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_service_road_travel
+      process_id: "residential_mobilization"
+      flow_role: "service_road_travel"
+      record_type: "Trip and dispatch records"
+      raw_fields: "Coarse region, vehicle service class, aggregate distance, linked episode, shared use and embedded transport"
+      collection_method: "Match recorded journey and responsibility to the episode without collecting route or residential details. Allocate only the supported share."
+      unit: "vehicle-km"
+      frequency: "Each actual trip or documented consolidated trip record"
+      temporal_coverage: "Actual mobilization and return logistics"
+      site_scope: "Coarse supplier and work region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified distance and matched travel responsibility"
+    - protocol_id: cp_staging_electricity
+      process_id: "residential_mobilization"
+      flow_role: "staging_electricity"
+      record_type: "Meter and handling records"
+      raw_fields: "Supply region, metering scope, kWh, attribution and supplier coverage"
+      collection_method: "Match measured electricity or compatible use shares to attributable dispatch and return handling. Check prior vendor coverage."
+      unit: "kWh"
+      frequency: "Each covered metering segment"
+      temporal_coverage: "Actual covered dispatch and return handling"
+      site_scope: "Actual provider logistics region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter readings and linked handling evidence"
+    - protocol_id: cp_field_electricity
+      process_id: "scoped_service_resources"
+      flow_role: "field_electricity"
+      record_type: "Meter or supplier energy records"
+      raw_fields: "Coarse region, confirmed electricity, incremental kWh, coverage and linked episode status"
+      collection_method: "Match attributed meter or supplier totals to the accepted scope without retaining settings or intervention conditions."
+      unit: "kWh"
+      frequency: "Each verified in-scope meter or supplier record"
+      temporal_coverage: "Actual covered episode resources"
+      site_scope: "Coarse region of verified supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Evidence of electricity carrier, attributable measured quantity and supply coverage"
+    - protocol_id: cp_equipment_manufacture
+      process_id: "scoped_service_resources"
+      flow_role: "contractor_equipment_manufacture"
+      record_type: "Asset and service deployment records"
+      raw_fields: "Controlled asset reference, documented custody cycles, lifetime denominator and included lifecycle boundary"
+      collection_method: "Match the used asset and verified comparable deployment records to the episode. Confirm manufacturing coverage and reconcile shares."
+      unit: "Item(s)"
+      frequency: "Each eligible used asset"
+      temporal_coverage: "Covered use within a documented service life"
+      site_scope: "Coarse deployment or supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset, deployment use and lifetime evidence"
+    - protocol_id: cp_rented_equipment_service
+      process_id: "scoped_service_resources"
+      flow_role: "rented_equipment_service"
+      record_type: "Rental delivery, boundary and return records"
+      raw_fields: "Supplier role, region, rental deployment count and unit, dates of handoff, included transport and resources"
+      collection_method: "Match actual rental handoff and return to the episode. Compare supplier coverage against individually recorded equipment and other inputs."
+      unit: "Item(s)"
+      frequency: "Each verified delivered deployment"
+      temporal_coverage: "Actual equipment custody and return within the batch boundary"
+      site_scope: "Coarse supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verifiable delivery and supplier coverage"
+    - protocol_id: cp_close_electricity
+      process_id: "completion_reconciliation"
+      flow_role: "close_electricity"
+      record_type: "Meter and completion work records"
+      raw_fields: "Supply region, metering boundary, measured kWh, attributed work and coverage"
+      collection_method: "Match verified readings and actual workload evidence to the reconciled and accepted episode."
+      unit: "kWh"
+      frequency: "Each matched meter segment"
+      temporal_coverage: "Actual closure and handoff"
+      site_scope: "Actual contractor work region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified readings and matched close evidence"
+    - protocol_id: cp_episode_completion
+      process_id: "completion_reconciliation"
+      flow_role: "accepted_residential_heat_episode"
+      record_type: "Authorized commission, performed service and matched completion"
+      raw_fields: "Pseudonymous commission, scope and revisions, parties, covered dates, documented visits and dated customer acknowledgment"
+      collection_method: "Match issued scope, verified performed activities and dated client acknowledgment. Retain only authorized references and coarse service information."
+      unit: "Item(s)"
+      frequency: "Once per accepted episode"
+      temporal_coverage: "Actual commission to completion and resource accounting cut-off"
+      site_scope: "Coarse study region and housing customer handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched authorization, delivery and documented acknowledgment"
+  calculation_rules:
+    - id: calc_episode_count
+      applies_to: "accepted_residential_heat_episode"
+      rule: "Count one verified, completed episode when the commission, delivered dwelling scope and dated acknowledgment match. Linked visits, corrections and repeat contact remain under that episode. Count separately authorized later work only as its own qualifying episode."
+      inputs:
+        - "cp_episode_completion and matching authorization and completion records"
+      output: "Number of closed and accepted episodes in Item(s)"
+      source_ids:
+        - ho-greatwell-2023
+        - ho-sanctuary-2024
+    - id: calc_physical_share
+      applies_to: "Shared physical exchanges"
+      rule: "Multiply verified shared quantity by directly evidenced relevant physical use divided by the compatible positive total driver. When based on equipment deployment, require comparable verified cycles and positive lifetime cycles. Reconcile shares to the recorded total and disclose gaps."
+      inputs:
+        - "Compatible measured totals and causal use evidence"
+      output: "Attributed amount in the exchange unit"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_reference_amounts
+      applies_to: "All inventory rows"
+      rule: "Sum compatible attributable quantities without double counting and divide by the verified positive accepted episode count. One accepted episode has a denominator of 1 Item(s). Keep each exchange's own numerator unit."
+      inputs:
+        - "Reconciled exchange amounts and verified episode count"
+      output: "Quantities per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "Scoped commission and separate service"
+      requirement: "Verify distinct housing customer and specialist contractor and the commissioned nonchemical service range. Separate mixed work at the point of measurement or disclose an unresolved boundary."
+      evidence: "Authorized order and scoped delivery record"
+    - id: dq_completion
+      applies_to: "Actual performance and housing customer acknowledgment"
+      requirement: "Match performed visit references to the accepted episode and use a dated close. Distinguish documented completion, an attempt, cancellation, later recurrence and a separate new commission."
+      evidence: "Matched versioned order, actual service records and dated customer evidence"
+    - id: dq_inventory
+      applies_to: "Resource coverage and traceability"
+      requirement: "Verify actual sites at coarse geographical resolution, carrier and delivered unit, custody, accountable supplier boundaries and positive denominators. Disclose all unsupported amounts and verified nonuse."
+      evidence: "Provider, meter, asset, trip and supplier records"
+    - id: dq_confidential_scope
+      applies_to: "Confidentiality and comparability"
+      requirement: "Disclose only aggregate environmental quantities, coarse setting and authorized evidence references. Remove residential addresses, personal details, organism characteristics, device and intervention parameters and individual complaint details."
+      evidence: "Aggregate and controlled-access study evidence"
+validation_rules:
+  - rule_id: val_commission_boundary
+    applies_to: "Applicability"
+    rule: "Require a separately commissioned residential nonchemical heat service, a distinct contractor and verified delivered and accepted scope. Exclude agricultural, disinfection, unrelated maintenance and chemical services."
+    source_ids:
+      - unsd-cpc3-85310
+      - ho-greatwell-2023
+      - ho-sanctuary-2024
+  - rule_id: val_completed_episode
+    applies_to: "Reference quantity"
+    rule: "Match the authorized scope, completed work and customer acknowledgment. Count multiple accepted visits in one commissioned episode once. Unperformed work, a later recurrence report or an isolated booking cannot verify the reference flow."
+    source_ids:
+      - ho-greatwell-2023
+      - ho-sanctuary-2024
+  - rule_id: val_physical_inputs
+    applies_to: "Inventory"
+    rule: "Require nonnegative finite physical amounts, compatible units, verified positive reference count and documented distinct supplier boundaries. Retain missing material evidence and do not replace it with unverified defaults."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory for one completed and accepted ordinary residential nonchemical heat service episode"
+  downstream_use: "Model the actual direct specialist service footprint within documented commission, travel, equipment and energy boundaries"
+  allowed_use: "Compare matching episode scopes with reported indoor and climate categories, visit coverage, resource use and supplier boundaries"
+  excluded_use: "Pest treatment instructions, operating or safety parameters, personal data, evaluation of effectiveness, disinfection, other methods or property restoration"
+  required_metadata: "Reference qualifiers, acceptance evidence, pseudonymous scope, episode and accounting dates, coarse setting, travel, equipment allocation, carrier and supplier coverage"
+  required_quality_disclosure: "Evidence of physical quantities, unmeasured work, actual coverage and allocation, unresolved exchange identity and site or supplier gaps"
+  update_trigger: "Change to commissioned scope, evidence of completion, included visits, energy supply, equipment boundary, travel, suppliers or material physical data"
+data_sources:
+  - id: "unsd-cpc3-85310"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 explanatory notes, 30 June 2025, PDF pp. 448–449](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=448)"
+    used_for: "Locates ordinary nonagricultural pest control and distinguishes general cleaning and agricultural pest control."
+  - id: "ho-greatwell-2023"
+    type: "official_guidance"
+    reference: "[UK Housing Ombudsman, Greatwell Homes No. 202107843, 12 May 2023, paragraphs 19–21 and 44(2)](https://www.housing-ombudsman.org.uk/decisions/greatwell-homes-limited-202107843/)"
+    used_for: "Documents separate commissioning, actual specialist work and the customer confirming completion of the agreed nonchemical series."
+  - id: "ho-sanctuary-2024"
+    type: "official_guidance"
+    reference: "[UK Housing Ombudsman, Sanctuary Housing Association No. 202233982, 28 March 2024, paragraphs 17–20, 57–59 and 62](https://www.housing-ombudsman.org.uk/decisions/sanctuary-housing-association-202233982/)"
+    used_for: "Independently distinguishes work delayed or cancelled from actual recorded specialist completion, separate from recurrence and the wider programme."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, sections 3–4](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Supports functional unit, life-cycle boundary, inventory coverage and physical allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ae3dee1df229d6a3799d46088c87aaac042573fdf85d1d8312e8757a615271fa"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7678"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7678
+          line: 63
+          column: 1
+        end:
+          offset: 10542
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A housing organization has commissioned a separately identifiable nonchemical heat service from a distinct contractor for one defined ordinary dwelling. |\n| starting_condition_role | Include the contractor's attributable mobilization and resource provision for the accepted service. Prior conditions, general property and resident activity establish context without entering the foreground. |\n| product_classification_scope | One actual received and accepted episode of direct residential nonchemical heat service, with agreed scope and declared resource accounting cut-off |\n| recursive_input_rule | Verify operator, housing customer and procured supplier roles. Link separately supplied equipment, travel and energy only for the physically attributable scope and reconcile overlap. |\n| upstream_dataset_requirement | Match verified electricity or other actual energy carrier, equipment manufacture or rental, ordinary travel mode and compatible life-cycle coverage. Identify components already included in supplier inputs before adding them. |\n| disclosure | Declare coarse dwelling and climate categories, actual service and acceptance dates, boundary of included visits and follow-up, sites or supply regions at safe aggregate level, coverage and missing physical evidence. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_mobilization` | residential_mobilization | Include actual contractor dispatch, collection and return travel and attributable nonfield staging. Verify links to the commissioned episode and separate household activity, independently contracted inspection or repair. | `unsd-cpc3-85310`, `ho-greatwell-2023`, `ec-pef-2021` |\n| `sb_field_resources` | scoped_service_resources | Include actual attributable equipment and energy supplying the agreed service. When the customer provides an energy input, include its measured incremental share if verified. Exclude routine household consumption and any paired work lacking separable physical evidence. | `ho-greatwell-2023`, `ho-sanctuary-2024`, `ec-pef-2021` |\n| `sb_acceptance` | completion_reconciliation | Include attributable reconciliation of the completed commission, equipment accounting records and customer handoff. Keep later separately authorized work and broader property management outside the measured episode. | `ho-greatwell-2023`, `ho-sanctuary-2024`, `ec-pef-2021` |\n| `sb_inventory_coverage` | all processes | Quantify physical inputs from site or supplier evidence and separate any expenditure or complaint findings as contextual evidence. Report actual supplier obligations, material gaps and identified overlap without personal information or operational conditions. | `ho-greatwell-2023`, `ho-sanctuary-2024`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 9
+              column: 1
+            end:
+              offset: 249
+              line: 9
+              column: 42
+          text: "# Disinfecting and exterminating services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7678
+              line: 63
+              column: 1
+            end:
+              offset: 7699
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18373"
+      family: "allocation"
+      span:
+        start:
+          offset: 18373
+          line: 231
+          column: 1
+        end:
+          offset: 19679
+          line: 239
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_episode_scope` | Work across visits, dwellings and separate service scopes | Assign actual directly linked activities to the episode first. Divide documented shared resources that cover multiple commissions by the relevant physical evidence. Reconcile portions and leave other restoration, pest services or household activities outside the episode. | `ho-greatwell-2023`, `ho-sanctuary-2024`, `ec-pef-2021` |\n| `alloc_transport` | Shared actual contractor trips | Match travel stops to actual service episodes and isolate direct shares. Allocate residual common travel on an evidenced causal distance or documented load-distance basis. Reconcile all portions to the total observed trip once. Exclude travel already embedded in a supplied service. | `ec-pef-2021` |\n| `alloc_equipment_energy` | Equipment manufacture, rental and organizational energy | Allocate actual manufacture on compatible evidenced equipment service cycles across its lifetime. Use directly attributed or physically isolated electricity or other documented carrier where used. Check whether the rental or other supplier includes manufacture, transport or energy before adding those resources. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 9
+              column: 1
+            end:
+              offset: 249
+              line: 9
+              column: 42
+          text: "# Disinfecting and exterminating services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18373
+              line: 231
+              column: 1
+            end:
+              offset: 18413
+              line: 231
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26798"
+      family: "validation"
+      span:
+        start:
+          offset: 26798
+          line: 270
+          column: 1
+        end:
+          offset: 27833
+          line: 278
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_commission_boundary` | Applicability | Require a separately commissioned residential nonchemical heat service, a distinct contractor and verified delivered and accepted scope. Exclude agricultural, disinfection, unrelated maintenance and chemical services. | `unsd-cpc3-85310`, `ho-greatwell-2023`, `ho-sanctuary-2024` |\n| `val_completed_episode` | Reference quantity | Match the authorized scope, completed work and customer acknowledgment. Count multiple accepted visits in one commissioned episode once. Unperformed work, a later recurrence report or an isolated booking cannot verify the reference flow. | `ho-greatwell-2023`, `ho-sanctuary-2024` |\n| `val_physical_inputs` | Inventory | Require nonnegative finite physical amounts, compatible units, verified positive reference count and documented distinct supplier boundaries. Retain missing material evidence and do not replace it with unverified defaults. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 9
+              column: 1
+            end:
+              offset: 249
+              line: 9
+              column: 42
+          text: "# Disinfecting and exterminating services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26798
+              line: 270
+              column: 1
+            end:
+              offset: 26820
+              line: 270
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_mobilization"
+      identity_kind: "explicit"
+      unit_id: "normative_7678"
+      source_span:
+        start:
+          offset: 9143
+          line: 78
+          column: 1
+        end:
+          offset: 9470
+          line: 78
+          column: 328
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_field_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7678"
+      source_span:
+        start:
+          offset: 9471
+          line: 79
+          column: 1
+        end:
+          offset: 9852
+          line: 79
+          column: 382
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_7678"
+      source_span:
+        start:
+          offset: 9853
+          line: 80
+          column: 1
+        end:
+          offset: 10176
+          line: 80
+          column: 324
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_inventory_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_7678"
+      source_span:
+        start:
+          offset: 10177
+          line: 81
+          column: 1
+        end:
+          offset: 10540
+          line: 81
+          column: 364
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_episode_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_18373"
+      source_span:
+        start:
+          offset: 18486
+          line: 235
+          column: 1
+        end:
+          offset: 18903
+          line: 235
+          column: 418
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_transport"
+      identity_kind: "explicit"
+      unit_id: "normative_18373"
+      source_span:
+        start:
+          offset: 18904
+          line: 236
+          column: 1
+        end:
+          offset: 19259
+          line: 236
+          column: 356
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_equipment_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_18373"
+      source_span:
+        start:
+          offset: 19260
+          line: 237
+          column: 1
+        end:
+          offset: 19677
+          line: 237
+          column: 418
+    - pointer: "/validation_rules/0"
+      rule_id: "val_commission_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_26798"
+      source_span:
+        start:
+          offset: 26893
+          line: 274
+          column: 1
+        end:
+          offset: 27220
+          line: 274
+          column: 328
+    - pointer: "/validation_rules/1"
+      rule_id: "val_completed_episode"
+      identity_kind: "explicit"
+      unit_id: "normative_26798"
+      source_span:
+        start:
+          offset: 27221
+          line: 275
+          column: 1
+        end:
+          offset: 27552
+          line: 275
+          column: 332
+    - pointer: "/validation_rules/2"
+      rule_id: "val_physical_inputs"
+      identity_kind: "explicit"
+      unit_id: "normative_26798"
+      source_span:
+        start:
+          offset: 27553
+          line: 276
+          column: 1
+        end:
+          offset: 27831
+          line: 276
+          column: 279
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7678"
+      source_span:
+        start:
+          offset: 7678
+          line: 63
+          column: 1
+        end:
+          offset: 7699
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7678"
+      source_span:
+        start:
+          offset: 7727
+          line: 67
+          column: 1
+        end:
+          offset: 9070
+          line: 74
+          column: 234
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18373"
+      source_span:
+        start:
+          offset: 18373
+          line: 231
+          column: 1
+        end:
+          offset: 18413
+          line: 231
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26798"
+      source_span:
+        start:
+          offset: 26798
+          line: 270
+          column: 1
+        end:
+          offset: 26820
+          line: 270
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ae3dee1df229d6a3799d46088c87aaac042573fdf85d1d8312e8757a615271fa"
+  generated_content_sha256: "sha256:676e0fa4968646532dd8f01af665a074947807c511051cccc882805af6e3aa7e"

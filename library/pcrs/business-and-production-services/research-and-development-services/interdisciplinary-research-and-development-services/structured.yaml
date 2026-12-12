@@ -1,10 +1,986 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81300"
-  title: "Interdisciplinary research and development services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.interdisciplinary-research-and-development-services"
+  classification_refs: "CPC 3.0 81300, narrower scope within interdisciplinary R&D services."
+  covered_products: "Commissioned pre-intervention outdoor public-space campaigns integrating physical environmental research, microclimate simulation and structured research on older adults' experiences and use."
+  excluded_products: "Single-field R&D, routine tests or surveys, parallel discipline services, standalone design consulting, construction, own-account R&D originals and licensing."
+  representative_product: "One accepted integrated result package from a baseline microclimate and older-user field campaign."
+  production_route: "Commission and common protocol → linked environmental and survey fieldwork → simulation and joint analysis → verified delivery and client acceptance."
+  market_state: "Research service completed on documented acceptance of the commissioned package."
+functional_unit:
+  what: "Complete the commissioned interdisciplinary baseline field research and deliver its integrated result."
+  how_much: "1 item, one accepted campaign result package."
+  how_well: "The accepted version contains the environmental and survey methods, site and time linkage, an integrated analysis with known limitations, and the deliverable manifest. Verify the client's agreed quality and completeness criteria."
+  how_long_or_cycle: "One commissioned baseline campaign from approval of the common scope through client acceptance, including attributable rework. Record the actual dates and field windows."
+  reference_flow_link: "accepted_campaign"
+system_boundary:
+  rules:
+    - rule_id: boundary_research
+      applies_to: "whole campaign"
+      rule: "Include protocol design, field visits and recruitment activity, acquisition of environmental evidence, survey preparation and collection, linked analysis, simulations, verification, package assembly and delivery through documented acceptance. Include attributable unsuccessful visits and reruns."
+      source_ids:
+        - oecd-frascati-2015
+        - serra-barrendain-2026
+        - ghgp-product-standard-2011
+    - rule_id: boundary_existing_site
+      applies_to: "existing site and observations"
+      rule: "Treat existing structures, vegetation, users' routine presence and background weather as baseline conditions. Include project activity at the site and project-induced participant travel when within the service scope and evidenced. Include dismantling and resulting waste from project-only temporary equipment when applicable."
+      source_ids:
+        - serra-barrendain-2026
+        - ghgp-product-standard-2011
+    - rule_id: boundary_gate
+      applies_to: "accepted_campaign"
+      rule: "End attribution at the accepted baseline package. Exclude later deployment and construction, subsequent independent research and client use, and projected environmental and social benefits or avoided burdens."
+      source_ids:
+        - ehu-kalelagun-guide
+        - beasain-barrendain-pilot-2025
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Commissioned baseline campaign with agreed scope, joint research question, existing public site, archived site configuration, field access conditions and client acceptance criteria."
+  starting_condition_role: "Starting record for attribution of planning, field work, analysis and delivery. Existing public space is the subject of research."
+  product_classification_scope: "Narrower commissioned integrated research service within CPC 3.0 81300."
+  recursive_input_rule: "Represent an externally procured R&D contribution at its supplier delivery interface with one explicit upstream link. Where supplier activity is directly inventoried, reconcile scope and suppress overlapping aggregated inputs."
+  upstream_dataset_requirement: "Record separately linked supply burdens for electricity, purchased transport, consumed materials, waste treatment, attributable equipment and applicable supplier services with compatible scope and units. Disclose any unavailable significant link."
+  disclosure: "Name commissioning and acceptance evidence, provider scope, research sites and baseline dates, upstream coverage, observed judgements versus measured and simulated fields, and the end of attribution at acceptance."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted interdisciplinary public-space baseline campaign result package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Commission and campaign identifiers"
+    - "research question and uncertainty"
+    - "site and condition before intervention"
+    - "population and survey method"
+    - "observation periods and spatial units"
+    - "station and any on-site instrument provenance"
+    - "model version and validation level"
+    - "linkage method and paired-data coverage"
+    - "report version and component manifest"
+    - "quality criteria and client acceptance date"
+    - "service start and resource-accounting end dates"
+    - "provider and upstream scope."
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "accepted_campaign"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "1 item = one complete accepted campaign result package. The display alias item equals the public reference unit Item(s) at factor 1. Verify commission, package and acceptance in cp_acceptance."
+  - id: energy_conversion
+    applies_to: "field_electricity; analysis_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered energy intervals. Integrate logged power over time only for the evidenced load and interval. Keep the original units and use 1 kWh = 3.6 MJ where conversion is required."
+  - id: travel_basis
+    applies_to: "field_car; field_rail"
+    required_property_ref:
+      name: "Transport activity"
+      uuid: ""
+    required_unit: "vehicle-km or passenger-km as declared on the row"
+    rule: "For car use actual attributable vehicle distance once per vehicle leg. For rail use actual passenger distance. Use matching upstream datasets and occupancy treatment."
+process_map:
+  - id: field
+    name: "Commission, common protocol and field evidence"
+    inclusion: "required"
+    inclusion_condition: "Every in-scope campaign"
+    role: "Plan and acquire temporally and spatially linkable environmental and structured social evidence."
+    quantitative_reference: "Per reference flow"
+  - id: analysis
+    name: "Engineering simulation and integrated analysis"
+    inclusion: "required"
+    inclusion_condition: "Every in-scope campaign"
+    role: "Process evidence, compare model and survey findings and explain discrepancies and uncertainty."
+    quantitative_reference: "Per reference flow"
+  - id: acceptance
+    name: "Package and client acceptance"
+    inclusion: "required"
+    inclusion_condition: "Every in-scope campaign"
+    role: "Verify joint findings, retain evidence and obtain acceptance of one complete package."
+    quantitative_reference: "Per reference flow"
+process_inventory:
+  - id: field
+    label: "Commission, common protocol and field evidence"
+    inputs:
+      product:
+        - row_id: field_electricity
+          role: "Field electricity"
+          name: "Electricity at the field equipment supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include measured electricity for project-controlled logging, instrument charging or other field operations where present. Public station readings are provenance evidence; they do not charge all station electricity to the campaign."
+          amount:
+            expression: "Attribute and sum disjoint field meter or charging intervals tagged to the campaign."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field_power
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_car
+          role: "Field passenger-car transport"
+          name: "Passenger-car transport service"
+          flow_type: "product"
+          property_unit: "Transport activity / vehicle-km"
+          description: "Include passenger-car legs caused by field operations or commissioned visits where purchased or represented by a compatible transport dataset."
+          amount:
+            expression: "Reconcile route and distance by unique vehicle leg, including campaign returns where applicable. Apply the attributed share for shared legs."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_rail
+          role: "Field passenger rail transport"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Transport activity / passenger-km"
+          description: "Include attributable rail legs for research personnel or additional participant attendance required by the campaign when this mode is used."
+          amount:
+            expression: "Sum actual distance per passenger for recorded rail legs using the attributed share."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_paper
+          role: "Survey form paper"
+          name: "Uncoated printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include paper consumed by printed survey forms where used, including test forms and attributable spoilage."
+          amount:
+            expression: "Reconcile issues and usable returns by paper specification. Weigh or convert sheet count using recorded sheet area and grammage."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_consumables
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_alkaline_cell
+          role: "Field primary battery"
+          name: "AA alkaline primary battery"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Record this supply only when the project consumes this battery type. Maintain separate rows for other chemistries and form factors actually used."
+          amount:
+            expression: "Count consumed AA alkaline cells from the issue and return record, including attributable invalid field visits."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_consumables
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_logger
+          role: "Attributable field logger"
+          name: "Portable temperature data logger"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include the upstream equipment share where a project-controlled logger is deployed. Keep electricity apart from equipment manufacture."
+          amount:
+            expression: "Apply documented campaign logger-hours divided by evidenced serviceable logger-hours for the stated device scope."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field_equipment
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: field_paper_waste
+          role: "Discarded survey form paper"
+          name: "Waste uncoated printing paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record discarded survey form paper sent to the documented treatment from the campaign. Records kept for evidence are not discard events."
+          amount:
+            expression: "Sum measured net mass from the field sorting and handover records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: field_alkaline_waste
+          role: "Spent field primary battery"
+          name: "Spent AA alkaline primary battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separate spent AA alkaline cells, using the actual transfer or storage status and treatment route."
+          amount:
+            expression: "Reconcile returned spent cells with measured net mass or measured batch mass per cell and segregated waste records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+  - id: analysis
+    label: "Engineering simulation and integrated analysis"
+    inputs:
+      product:
+        - row_id: analysis_electricity
+          role: "On-premises analysis electricity"
+          name: "Electricity at the analysis equipment supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include computing and directly attributable support electricity for modelling, survey data processing, joint analysis and delivery preparation. Record electricity for final package handling here where it shares the same meter."
+          amount:
+            expression: "Sum measured dedicated energy and physically attributed shared energy for completed, failed and repeat jobs. Apply the declared meter boundary."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: analysis_cloud_cpu
+          role: "Purchased cloud compute"
+          name: "Virtual CPU computing service"
+          flow_type: "product"
+          property_unit: "Computing activity / vCPU-hour"
+          description: "Include outsourced CPU instance time when used. Record the actual instance class and provider region and carry provider-covered electricity and hardware in the upstream service scope."
+          amount:
+            expression: "Sum dedicated or attributable provider vCPU-hours from the actual campaign job and billing records. Do not convert vCPU-hours directly to electricity without measured supplier evidence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cloud
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: analysis_workstation
+          role: "Attributable analysis workstation"
+          name: "Desktop computer workstation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include the upstream manufacturing share when a project-controlled desktop workstation supplies the analysis. Add other actually used equipment by specific device where material."
+          amount:
+            expression: "Apply the documented campaign workload time share across evidenced workstation serviceable hours using compatible device scopes."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis_equipment
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: acceptance
+    label: "Package and client acceptance"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_campaign
+          role: "Accepted interdisciplinary public-space baseline campaign result package"
+          name: "Accepted interdisciplinary public-space baseline campaign result package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count the integrated package only when client acceptance links the field evidence, simulation, structured survey analysis and joint interpretation to the same commissioned scope and version. Keep one atomic exchange per row. Field electricity, travel modes, supplies, waste and compute equipment in the inventory cards are conditional on actual activity. Add separate specific rows for other material exchanges actually present, including other transport modes, cloud accelerator time or a supplier service. Deduplicate resources across participants, field and analysis teams, subcontractors and client-facing publication. Record substantiated absences and disclose unresolved coverage."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - unsd-cpc3-rd-2025
+                - serra-barrendain-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_joint_service
+    applies_to: "all inventory rows"
+    rule: "Charge dedicated work and attributable rework to the integrated campaign. The environmental dataset, survey evidence, simulations and report components are part of the single delivery. If another independent contracted output shares resources, subdivide work and meter scopes first."
+    source_ids:
+      - ghgp-product-standard-2011
+      - serra-barrendain-2026
+  - rule_id: allocate_shared
+    applies_to: "field and analysis inventories"
+    rule: "For resources shared with another campaign or activity use measured subdivision or a demonstrated physical driver from the same geography, accounting period and resource pool. For field power and compute use energy by task first, then physically supported workload and duration; for journeys use campaign-specific legs or documented shared-distance attribution; for consumables use issue-and-return quantities by job; for equipment use serviceable capacity-time. Reconcile project, other-use and unallocated shares to the same total, including metered idle or shared support load where included. Document material remainder and applicable limits."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocate_supplier
+    applies_to: "field and analysis inventories"
+    rule: "Use compatible transport and supplier service datasets with declared scope. Where the provider representation includes fuel, electricity, cooling or hardware, omit duplicate associated quantities from the foreground model. Use evidence of actual project consumption or a justified applicable proxy; a price share, respondent count or presumed future benefit alone does not establish a physical driver."
+    source_ids:
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_field_evidence
+      process_id: "field"
+      flow_role: "paired environmental and social evidence"
+      record_type: "field records"
+      raw_fields: "site and location key, timestamp and time zone, station source and instrument ID where used, measured variables, survey protocol version, anonymised respondent or session key, exposure and missing data flags"
+      collection_method: "Link environmental and survey records using documented site and time rules; retain instrument QA, station spatial limits and control of protected participant data."
+      unit: "observation and response"
+      frequency: "Each field session"
+      temporal_coverage: "All declared windows including gaps"
+      site_scope: "Defined public-space zones and matched stations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Field notes, station extract dates, sampling and consent records, protected linkage log"
+    - protocol_id: cp_field_power
+      process_id: "field"
+      flow_role: "field electricity"
+      record_type: "meter record"
+      raw_fields: "meter ID, circuit scope, start and end readings, time interval, device inventory, campaign job tag, other loads"
+      collection_method: "Submeter project-controlled devices or reconcile logged charging energy to the supplying meter with the same interval."
+      unit: "kWh"
+      frequency: "Each meter interval or charge session"
+      temporal_coverage: "Entire campaign including setup, return and rework"
+      site_scope: "Project-controlled field locations and charging sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter checks, readings, nested-meter reconciliation and uncertainty"
+    - protocol_id: cp_travel
+      process_id: "field"
+      flow_role: "attributable field travel"
+      record_type: "route record"
+      raw_fields: "journey ID, date, purpose, transport mode and vehicle configuration, origin and destination, distance and evidence, person count, benefiting job IDs, return leg"
+      collection_method: "Reconcile journey records to tickets, trip logs or odometer. Document additional journeys caused by research and deduplicate shared vehicle legs."
+      unit: "vehicle-km or passenger-km by mode"
+      frequency: "Each journey leg"
+      temporal_coverage: "All attributable journeys, including failed visits"
+      site_scope: "Field, collection, participant and provider routes where applicable"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Route receipts, log cross-checks, attribution record and return-leg coverage"
+    - protocol_id: cp_consumables
+      process_id: "field"
+      flow_role: "consumed supplies"
+      record_type: "stock issue record"
+      raw_fields: "material specification, issue and return counts, campaign tag, measured mass or sheet size and grammage, spoiled amount"
+      collection_method: "Reconcile issues less usable returns for each item against stock and site logs, including trials and discarded units."
+      unit: "kg or item by row"
+      frequency: "Each issue, return and count"
+      temporal_coverage: "Planning and all field work"
+      site_scope: "Field and supply issue sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh records, store ledger, product specification and stock reconciliation"
+    - protocol_id: cp_waste
+      process_id: "field"
+      flow_role: "actual field waste"
+      record_type: "waste record"
+      raw_fields: "waste type, measured net mass or batch weight and count, storage or transfer record, treatment route, job identifier"
+      collection_method: "Weigh segregated streams, cross-check transfer entries and record quantities held at gate."
+      unit: "kg"
+      frequency: "Each stocktake or transfer"
+      temporal_coverage: "Setup through closeout of the accepted campaign"
+      site_scope: "Field stores and waste contractor interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scale or waste record, custody record, unresolved route disclosure"
+    - protocol_id: cp_compute
+      process_id: "analysis"
+      flow_role: "on-premises computing and packaging electricity"
+      record_type: "metering and job record"
+      raw_fields: "meter and host IDs, grid region, job ID, interval, kWh or timestamped power, job class and uptime, idle and ancillary load coverage, retries"
+      collection_method: "Match campaign job windows to meter readings. Use measured energy first. Reconcile measured shared loads on the same interval before applying workload drivers."
+      unit: "kWh"
+      frequency: "Each job and meter interval"
+      temporal_coverage: "Preparation, simulations, survey processing, integrated analysis, output packaging, verification and repeats"
+      site_scope: "Project-controlled compute and review locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Job log, interval meter records, ancillary-load reconciliation and sensitivity evidence"
+    - protocol_id: cp_cloud
+      process_id: "analysis"
+      flow_role: "outsourced CPU computing"
+      record_type: "supplier usage record"
+      raw_fields: "provider site or region, instance class, charge interval, vCPU count and duration, job ID, billed versus reserved time, scope of supplied inventory"
+      collection_method: "Match attributable jobs to actual provider usage and invoices and preserve the stated upstream scope."
+      unit: "vCPU-hour"
+      frequency: "Each job or usage period"
+      temporal_coverage: "All outsourced campaign runs, retries and idle where assigned"
+      site_scope: "Identified provider region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage log, service scope, meter boundaries where available"
+    - protocol_id: cp_field_equipment
+      process_id: "field"
+      flow_role: "equipment manufacture share"
+      record_type: "asset and job record"
+      raw_fields: "asset model and tag, supply scope, campaign active hours, serviceable hours, other use or idle, supplier inventory"
+      collection_method: "Match campaign deployment or compute job logs to the asset register and document the evidence for serviceable capacity."
+      unit: "item"
+      frequency: "Each deployment or device-specific workload interval"
+      temporal_coverage: "Campaign use and documented serviceable-life basis"
+      site_scope: "Declared project devices and locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Deployment record, asset register, scenario limits for lifetime"
+    - protocol_id: cp_analysis_equipment
+      process_id: "analysis"
+      flow_role: "equipment manufacture share"
+      record_type: "asset and job record"
+      raw_fields: "asset model and tag, supply scope, campaign active hours, serviceable hours, other use or idle, supplier inventory"
+      collection_method: "Match campaign deployment or compute job logs to the asset register and document the evidence for serviceable capacity."
+      unit: "item"
+      frequency: "Each deployment or device-specific workload interval"
+      temporal_coverage: "Campaign use and documented serviceable-life basis"
+      site_scope: "Declared project devices and locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Deployment record, asset register, scenario limits for lifetime"
+    - protocol_id: cp_joint_analysis
+      process_id: "analysis"
+      flow_role: "integration evidence"
+      record_type: "versioned analysis record"
+      raw_fields: "model version and forcing, locations and times, associated survey keys, comparison design, coverage and missingness, validation level, uncertainty"
+      collection_method: "Retain how both disciplines informed the common analysis, including differences between station observations, model estimates and participant responses."
+      unit: "analysis record"
+      frequency: "Each evidence join, model version and sign-off"
+      temporal_coverage: "Baseline through final revision"
+      site_scope: "Study area, observations and compute records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reproducible comparison, de-identified join audit and model QA"
+    - protocol_id: cp_acceptance
+      process_id: "acceptance"
+      flow_role: "accepted campaign package"
+      record_type: "acceptance record"
+      raw_fields: "commission ID, campaign ID, agreed acceptance criteria, report version, component inventory, delivery date, client approval ID and date"
+      collection_method: "Compare the accepted record with the joint result, confirm completeness and deduplicate interim reports, repairs and retransmissions."
+      unit: "item"
+      frequency: "Each delivery and acceptance event"
+      temporal_coverage: "Complete campaign through contractual acceptance"
+      site_scope: "Client handover endpoint and performing organisations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Agreement, acceptance confirmation and versioned package manifest"
+  calculation_rules:
+    - id: calculate_inventory
+      applies_to: "all inventory rows"
+      rule: "For each physical quantity multiply every disjoint resource record by its evidenced campaign share and sum the contributions over the accepted campaign. Preserve unrounded numerator totals and include attributable failed attempts and retries. The denominator for this unit process is the one accepted campaign package established by the client record."
+      inputs:
+        - cp_acceptance
+        - cp_field_power
+        - cp_travel
+        - cp_consumables
+        - cp_waste
+        - cp_compute
+        - cp_cloud
+        - cp_field_equipment
+        - cp_analysis_equipment
+      output: "Attributable exchange per reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calculate_shared
+      applies_to: "field and analysis shared resources"
+      rule: "A campaign share equals the campaign physical driver divided by the total driver for the same resource pool, period and device or location. For dedicated resources use the directly measured quantities. For each shared quantity reconcile all project, other-use and unallocated fractions to one with no share below zero or above one. Subtract an overlapping child meter from its parent only once."
+      inputs:
+        - cp_field_power
+        - cp_travel
+        - cp_consumables
+        - cp_compute
+        - cp_cloud
+        - cp_field_equipment
+        - cp_analysis_equipment
+      output: "Conserved quantities by campaign and resource pool"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calculate_paper
+      applies_to: "field_paper"
+      rule: "For counted sheets, multiply net issued sheets of one size by recorded sheet area in square metres and grammage in grams per square metre, then divide grams by 1,000. Use measured net mass if available."
+      inputs:
+        - cp_consumables
+      output: "Kilograms of consumed paper per reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: quality_coverage
+      applies_to: "field and analysis evidence"
+      requirement: "Report windows, site coverage, achieved sample and missingness, time-zone and matching rules, station offset, model assumptions, observed versus simulated data, and limitations of the sampled population. Record any pairing exclusions and retain anonymised verification evidence."
+      evidence: "Field and analysis records, consent procedure and model QA"
+    - id: quality_inventory
+      applies_to: "field and analysis inventories"
+      requirement: "Prefer primary quantities and dates from direct measurement, activity logs and supplier records. For material shared resources and substituted data, report central and evidence-bounded low and high activity or allocation scenarios with their assumptions. Use evidenced lower activity and an upper bound from the same meter total, journey scope, supplier usage interval or issued stock as applicable. Report when the bound includes all shared activity rather than only the campaign. Check every scenario against those totals and the matched system scope. If a material missing quantity or share cannot be bounded, flag inventory completeness as unresolved. Use no universal campaign quantity range or unmeasured literal zero."
+      evidence: "Raw records, observed interval, meter and route resolution, provider scope, evidenced scenario bounds and reconciled residuals"
+    - id: quality_configuration
+      applies_to: "accepted_campaign"
+      requirement: "Retain commissioning and acceptance evidence, version stability and privacy controls. Describe the service's declared performance without treating exploratory associations as causal effects."
+      evidence: "Commission, version manifest, acceptance and analysis evidence"
+validation_rules:
+  - rule_id: validate_integration
+    applies_to: "field; analysis; acceptance"
+    rule: "Verify an uncertain and novel common research question, a declared protocol, actual shared site-and-time linkage, and one result using both physical evidence and structured social research. Verify the available evidence distinguishes measured, modelled and reported data. Block applicability when an input discipline is merely appended or the service is routine."
+    source_ids:
+      - unsd-cpc3-rd-2025
+      - oecd-frascati-2015
+      - serra-barrendain-2026
+  - rule_id: validate_acceptance
+    applies_to: "accepted_campaign"
+    rule: "Require one traceable client acceptance for the declared result package and verify every required qualifier. Reject individual workstreams, amendments of the same accepted delivery, visits, respondents, simulated hours and file copies as substitute reference units."
+    source_ids:
+      - serra-barrendain-2026
+      - ehu-kalelagun-guide
+  - rule_id: validate_ledger
+    applies_to: "all inventory rows"
+    rule: "Check the one-package denominator, finite nonnegative quantities, disjoint job and meter assignments, resource reconciliation, and matching transport and supplier models. Include only actual project-induced resource and waste exchanges. Disclose missing links, residuals and supported sensitivity bounds; block completeness where a material gap is unresolved."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: validate_gate
+    applies_to: "whole campaign"
+    rule: "Exclude later site works and future emissions reductions or social outcomes from the service inventory. Verify that comparison, consulting, construction or intellectual-property components with a separate economic output have distinct records."
+    source_ids:
+      - unsd-cpc3-rd-2025
+      - beasain-barrendain-pilot-2025
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Foreground unit-process dataset for a commissioned interdisciplinary research service."
+  downstream_use: "Inventory linkage for procurement of a matching research service with separately traceable upstream datasets."
+  allowed_use: "Attribution to the defined accepted baseline configuration and documented service boundary."
+  excluded_use: "Comparisons by item count alone, evidence of intervention effectiveness, scientific approval, avoided impacts, standalone engineering or survey services, and valuation of intellectual property."
+  required_metadata: "All reference qualifiers, protection of participant data, field and model evidence, attribution period, actual upstream coverage and acceptance record."
+  required_quality_disclosure: "Data gaps, mode and energy source, evidence-link limits, shared-resource assumptions, residuals, bounds and consequences for completeness."
+  update_trigger: "Update when commission, study configuration, evidence coverage, model, provider, allocation driver, acceptance definition or boundary changes materially."
+data_sources:
+  - id: "unsd-cpc3-rd-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=410), pp. 404, 408–410"
+    used_for: "Section 8 and Division 81 context; Group 813, Class 8130 and Subclass 81300 integration criterion; distinct adjacent groups for specialised services and originals."
+  - id: "oecd-frascati-2015"
+    type: "official_guidance"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), Chapter 2 §§2.2–2.4, 2.7–2.8"
+    used_for: "R&D criteria, documented and transferable results, and boundary with routine related work."
+  - id: "serra-barrendain-2026"
+    type: "literature"
+    reference: "[Serra et al., Outdoor Environmental Comfort, Public-Space Use and Perceived Sociability Among Ageing Populations](https://doi.org/10.3390/urbansci10090513), §§2–4, Supplement S1, Funding"
+    used_for: "Primary campaign methods and integration evidence, model limits and provincial sponsor reference. Does not establish service inventory coefficients."
+  - id: "ehu-kalelagun-guide"
+    type: "literature"
+    reference: "[UPV/EHU, KALELAGUN Design Guide](https://web-argitalpena.adm.ehu.es/pdf/UAQPD256619.pdf#page=3), front matter, CM03"
+    used_for: "Sponsor-backed joint research output and example of reported design implications."
+  - id: "beasain-barrendain-pilot-2025"
+    type: "official_guidance"
+    reference: "[Beasain municipal decision of 26 September 2025](https://www.beasain.eus/es/noticias-es/180-gobierno-municipal/7136-las-obras-de-reforma-de-barrendain-plaza-se-preve-que-comiencen-en-enero)"
+    used_for: "Reports pilot use of the guide and the later separate procurement of the works."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[WRI/WBCSD Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard-EReader_041613_0.pdf), Chapters 7–10"
+    used_for: "Boundary, primary activity records, physical attribution, avoidance of double counting and uncertainty."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e0dae2fbdcce27e544293710c10248fcfa287861c66e027b14ffa3ab6c529cc9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6296"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6296
+          line: 61
+          column: 1
+        end:
+          offset: 8879
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Commissioned baseline campaign with agreed scope, joint research question, existing public site, archived site configuration, field access conditions and client acceptance criteria. |\n| starting_condition_role | Starting record for attribution of planning, field work, analysis and delivery. Existing public space is the subject of research. |\n| product_classification_scope | Narrower commissioned integrated research service within CPC 3.0 81300. |\n| recursive_input_rule | Represent an externally procured R&D contribution at its supplier delivery interface with one explicit upstream link. Where supplier activity is directly inventoried, reconcile scope and suppress overlapping aggregated inputs. |\n| upstream_dataset_requirement | Record separately linked supply burdens for electricity, purchased transport, consumed materials, waste treatment, attributable equipment and applicable supplier services with compatible scope and units. Disclose any unavailable significant link. |\n| disclosure | Name commissioning and acceptance evidence, provider scope, research sites and baseline dates, upstream coverage, observed judgements versus measured and simulated fields, and the end of attribution at acceptance. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_research | whole campaign | Include protocol design, field visits and recruitment activity, acquisition of environmental evidence, survey preparation and collection, linked analysis, simulations, verification, package assembly and delivery through documented acceptance. Include attributable unsuccessful visits and reruns. | oecd-frascati-2015; serra-barrendain-2026; ghgp-product-standard-2011 |\n| boundary_existing_site | existing site and observations | Treat existing structures, vegetation, users' routine presence and background weather as baseline conditions. Include project activity at the site and project-induced participant travel when within the service scope and evidenced. Include dismantling and resulting waste from project-only temporary equipment when applicable. | serra-barrendain-2026; ghgp-product-standard-2011 |\n| boundary_gate | accepted_campaign | End attribution at the accepted baseline package. Exclude later deployment and construction, subsequent independent research and client use, and projected environmental and social benefits or avoided burdens. | ehu-kalelagun-guide; beasain-barrendain-pilot-2025; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 10
+              column: 1
+            end:
+              offset: 320
+              line: 10
+              column: 54
+          text: "# Interdisciplinary research and development services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6296
+              line: 61
+              column: 1
+            end:
+              offset: 6317
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20097"
+      family: "allocation"
+      span:
+        start:
+          offset: 20097
+          line: 294
+          column: 1
+        end:
+          offset: 21815
+          line: 302
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_joint_service | all inventory rows | Charge dedicated work and attributable rework to the integrated campaign. The environmental dataset, survey evidence, simulations and report components are part of the single delivery. If another independent contracted output shares resources, subdivide work and meter scopes first. | ghgp-product-standard-2011; serra-barrendain-2026 |\n| allocate_shared | field and analysis inventories | For resources shared with another campaign or activity use measured subdivision or a demonstrated physical driver from the same geography, accounting period and resource pool. For field power and compute use energy by task first, then physically supported workload and duration; for journeys use campaign-specific legs or documented shared-distance attribution; for consumables use issue-and-return quantities by job; for equipment use serviceable capacity-time. Reconcile project, other-use and unallocated shares to the same total, including metered idle or shared support load where included. Document material remainder and applicable limits. | ghgp-product-standard-2011 |\n| allocate_supplier | field and analysis inventories | Use compatible transport and supplier service datasets with declared scope. Where the provider representation includes fuel, electricity, cooling or hardware, omit duplicate associated quantities from the foreground model. Use evidence of actual project consumption or a justified applicable proxy; a price share, respondent count or presumed future benefit alone does not establish a physical driver. | ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 10
+              column: 1
+            end:
+              offset: 320
+              line: 10
+              column: 54
+          text: "# Interdisciplinary research and development services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20097
+              line: 294
+              column: 1
+            end:
+              offset: 20137
+              line: 294
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32151"
+      family: "validation"
+      span:
+        start:
+          offset: 32151
+          line: 336
+          column: 1
+        end:
+          offset: 33879
+          line: 345
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_integration | field; analysis; acceptance | Verify an uncertain and novel common research question, a declared protocol, actual shared site-and-time linkage, and one result using both physical evidence and structured social research. Verify the available evidence distinguishes measured, modelled and reported data. Block applicability when an input discipline is merely appended or the service is routine. | unsd-cpc3-rd-2025; oecd-frascati-2015; serra-barrendain-2026 |\n| validate_acceptance | accepted_campaign | Require one traceable client acceptance for the declared result package and verify every required qualifier. Reject individual workstreams, amendments of the same accepted delivery, visits, respondents, simulated hours and file copies as substitute reference units. | serra-barrendain-2026; ehu-kalelagun-guide |\n| validate_ledger | all inventory rows | Check the one-package denominator, finite nonnegative quantities, disjoint job and meter assignments, resource reconciliation, and matching transport and supplier models. Include only actual project-induced resource and waste exchanges. Disclose missing links, residuals and supported sensitivity bounds; block completeness where a material gap is unresolved. | ghgp-product-standard-2011 |\n| validate_gate | whole campaign | Exclude later site works and future emissions reductions or social outcomes from the service inventory. Verify that comparison, consulting, construction or intellectual-property components with a separate economic output have distinct records. | unsd-cpc3-rd-2025; beasain-barrendain-pilot-2025; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 10
+              column: 1
+            end:
+              offset: 320
+              line: 10
+              column: 54
+          text: "# Interdisciplinary research and development services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32151
+              line: 336
+              column: 1
+            end:
+              offset: 32173
+              line: 336
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_research"
+      identity_kind: "explicit"
+      unit_id: "normative_6296"
+      source_span:
+        start:
+          offset: 7699
+          line: 76
+          column: 1
+        end:
+          offset: 8107
+          line: 76
+          column: 409
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_existing_site"
+      identity_kind: "explicit"
+      unit_id: "normative_6296"
+      source_span:
+        start:
+          offset: 8108
+          line: 77
+          column: 1
+        end:
+          offset: 8547
+          line: 77
+          column: 440
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6296"
+      source_span:
+        start:
+          offset: 8548
+          line: 78
+          column: 1
+        end:
+          offset: 8877
+          line: 78
+          column: 330
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_joint_service"
+      identity_kind: "explicit"
+      unit_id: "normative_20097"
+      source_span:
+        start:
+          offset: 20210
+          line: 298
+          column: 1
+        end:
+          offset: 20594
+          line: 298
+          column: 385
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_20097"
+      source_span:
+        start:
+          offset: 20595
+          line: 299
+          column: 1
+        end:
+          offset: 21325
+          line: 299
+          column: 731
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_20097"
+      source_span:
+        start:
+          offset: 21326
+          line: 300
+          column: 1
+        end:
+          offset: 21813
+          line: 300
+          column: 488
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_integration"
+      identity_kind: "explicit"
+      unit_id: "normative_32151"
+      source_span:
+        start:
+          offset: 32246
+          line: 340
+          column: 1
+        end:
+          offset: 32728
+          line: 340
+          column: 483
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_32151"
+      source_span:
+        start:
+          offset: 32729
+          line: 341
+          column: 1
+        end:
+          offset: 33085
+          line: 341
+          column: 357
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_32151"
+      source_span:
+        start:
+          offset: 33086
+          line: 342
+          column: 1
+        end:
+          offset: 33517
+          line: 342
+          column: 432
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_32151"
+      source_span:
+        start:
+          offset: 33518
+          line: 343
+          column: 1
+        end:
+          offset: 33877
+          line: 343
+          column: 360
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6296"
+      source_span:
+        start:
+          offset: 6296
+          line: 61
+          column: 1
+        end:
+          offset: 6317
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6296"
+      source_span:
+        start:
+          offset: 6345
+          line: 65
+          column: 1
+        end:
+          offset: 7626
+          line: 72
+          column: 231
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20097"
+      source_span:
+        start:
+          offset: 20097
+          line: 294
+          column: 1
+        end:
+          offset: 20137
+          line: 294
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32151"
+      source_span:
+        start:
+          offset: 32151
+          line: 336
+          column: 1
+        end:
+          offset: 32173
+          line: 336
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e0dae2fbdcce27e544293710c10248fcfa287861c66e027b14ffa3ab6c529cc9"
+  generated_content_sha256: "sha256:e503baf94527298740b43b290d92fad36e32930ba4a99422251b5e2c586d61eb"

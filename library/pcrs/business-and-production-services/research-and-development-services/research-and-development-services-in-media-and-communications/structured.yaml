@@ -1,10 +1,864 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81214"
-  title: "Research and development services in media and communications"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-media-and-communications"
+  classification_refs: "CPC 3.0 81214, Research and development services in media and communications. The commissioned local online news study is narrower than the subclass."
+  covered_products: "An external commission for one original study comparing online local news availability, usage and traditional-media affiliation across defined markets, supported by systematic media coding and documented evidence"
+  excluded_products: "Economics or business research on revenue, pricing or commercial strategy, political-science research or public opinion polling, advertising or campaign evaluation, routine ratings and tagging, standard data resale, publisher content production and ongoing panel or website operations outside the commissioned delivery"
+  representative_product: "Completed commissioned comparative research study on online local news and media affiliation"
+  production_route: "Accept named research commission → specify sample and codebook → acquire eligible observations and code sites → compare results and assess limitations → address review and hand off verified final deliverable"
+  market_state: "Completed external research service with documented delivery and recipient verification of the final version and scope"
+functional_unit:
+  what: "One completed commissioned comparative study of online local news availability, usage and affiliation with traditional media across defined markets"
+  how_much: "One verified final research deliverable under one commission"
+  how_well: "Link the original question, protocol and codebook, observations and analytical results, limitations, review responses and final version to the commission. Verify receipt of the final deliverable and coverage of the required scope separately from contractual acceptance and scientific or policy approval."
+  how_long_or_cycle: "From effective commission, including attributable study design, through the verified handoff of the in-scope final version. Record the observation window separately from the supplier production period."
+  reference_flow_link: "completed_media_study"
+system_boundary:
+  rules:
+    - rule_id: b_work
+      applies_to: "Commissioned research production"
+      rule: "Include study design, data access and preparation, screening and human coding, analysis and sensitivity checks, review and in-scope corrections, and preparation and verified delivery of the final version. Include research-specific test runs and retained project work through the delivery cut-off. Declare the observation window independently of this production period."
+      source_ids:
+        - fcc-study6-commission-2010
+        - hindman-study6-final-2011
+        - chyi-study6-review-2011
+    - rule_id: b_external
+      applies_to: "External data and review"
+      rule: "Include attributable access, extraction and delivery for client-furnished or separately acquired panel measurements, and any external review commissioned as part of producing the final study. Link a supplier inventory or trace the allocated operations. Exclude unrelated panel operations, general browsing activity and ordinary production of sampled news sites. Publicly accessible material may still have attributable access or processing."
+      source_ids:
+        - hindman-study6-final-2011
+        - fcc-study6-release-2011
+        - ghg-product-standard
+    - rule_id: b_other
+      applies_to: "Adjacent activities and recipient use"
+      rule: "Exclude detailed media economics, opinion polling, political knowledge studies, advertising, routine ratings or tagging sold as the final product, data resale and ongoing media or website production. Exclude subsequent rulemaking, respondent analysis and public redistribution after verified handoff. When a project bundles separately delivered services, identify and attribute their work independently."
+      source_ids:
+        - unsd-cpc3-media-rd
+        - hindman-study6-final-2011
+        - fcc-study6-release-2011
+        - fcc-media-nprm-2011
+    - rule_id: b_resources
+      applies_to: "Resource inventory"
+      rule: "Screen office and remote electricity, heat, equipment, purchased computing, storage and network activity, attributable data provision and review, and any print, travel, waste treatment or direct emissions from actual work. Represent each material applicable exchange separately. Cover metered local operation and supplier layers once. Declare measured zero, justified inapplicability and unresolved amounts separately."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Effective commission for original comparative research on online local news in defined markets, with an identifiable supplier and external recipient"
+  starting_condition_role: "The agreed research question and deliverable scope set eligibility. Include attributable design and pilot work after that point."
+  product_classification_scope: "Empirical local online news and media-affiliation research, a narrower scope within CPC 3.0 subclass 81214"
+  recursive_input_rule: "Treat purchased data provision and subcontracted work as supplier inputs when attributable to the study. Use applicable upstream inventories or disaggregate supported supplier operations. Reconcile overlapping resource layers."
+  upstream_dataset_requirement: "Match inventory to actual supplier scope, service unit, technology, location and period. Include attributable client-furnished data services. Record access and supplier disclosure limits and unresolved material activity."
+  disclosure: "Declare commission and verification, market and time scope, sampling and coding, panel provenance, exclusions, supplier responsibility, work locations, resource attribution and the closing cut-off."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed commissioned comparative research study on online local news and media affiliation"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Commission key and roles of research supplier and recipient"
+    - "original research question and agreed final scope"
+    - "market definitions and observation window"
+    - "codebook and affiliation classes"
+    - "data provenance and access restrictions"
+    - "coverage and uncertainty"
+    - "final version and verified delivery status"
+    - "separate approval status"
+    - "production sites and periods plus supplier and inventory boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_completed_study
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one completed commission once using cp_delivery. Use per reference flow for inventory. Markets, websites, panelists, visits, files and revisions carry no separate research-service count."
+  - id: measure_study_power
+    applies_to: "worksite_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve original meter readings and their periods and sites. Convert attributed electricity from kWh to MJ using 1 kWh = 3.6 MJ."
+process_map:
+  - id: media_research
+    name: "Deliver the commissioned comparative media study"
+    inclusion: "required"
+    inclusion_condition: "Agreed eligible commission and verified final delivery"
+    role: "Design, acquire observations, code sites, analyze, review and deliver"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: media_research
+    label: "Deliver the commissioned comparative media study"
+    inputs:
+      product:
+        - row_id: worksite_electricity
+          role: "Electricity at the research worksite"
+          name: "Low-voltage alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use metered worksite electricity for equipment and other attributable premises use during in-scope work. Resolve voltage and supply location before linking an upstream dataset."
+          amount:
+            expression: "Convert attributable kWh to MJ using 1 kWh = 3.6 MJ."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: research_laptop
+          role: "Manufacture of the research laptop"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Allocate manufacture of the configured laptop used in the study separately from its operating electricity. Identify other material equipment separately."
+          amount:
+            expression: "Multiply configured device mass by attributable operating hours divided by total expected lifetime operating hours."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_device
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: panel_extract_delivery
+          role: "Supply of the commissioned panel extract"
+          name: "Licensed market-level website traffic measurement extract delivery service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include the attributable provision of the extract used for the research when delivered by a panel supplier, including provision paid by the commissioning recipient. Check extraction, allocation of the underlying survey operations and delivery coverage."
+          amount:
+            expression: "Count distinct in-scope extract deliveries on the verified supplier unit basis. Count repeated internal access to the same release as part of research work."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_extract
+              source_ids:
+                - hindman-study6-final-2011
+                - fcc-study6-release-2011
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted computing for research analysis"
+          name: "Hosted virtual CPU compute service"
+          flow_type: "product"
+          property_unit: "Virtual CPU time / vCPU h"
+          description: "Record where the provider uses separately metered external computing for screening, analysis or reruns. Check region, instance boundaries and included services."
+          amount:
+            expression: "Sum the attributable vendor-metered vCPU hours."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_storage
+          role: "Hosted storage for project evidence"
+          name: "Hosted research file storage service"
+          flow_type: "product"
+          property_unit: "Data storage over time / GB h"
+          description: "Record separately attributable supplier storage for project inputs and research outputs through verified handoff. Identify whether replication, backup or transfer is included."
+          amount:
+            expression: "Sum attributable stored GB multiplied by the corresponding metered interval hours."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: study_transfer
+          role: "Separately attributable internet data transmission"
+          name: "Internet data transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Include material network delivery used to access evidence and hand off the study where it lies outside an already linked supplier inventory. Follow the actual region and direction convention in the upstream activity unit."
+          amount:
+            expression: "Sum measured allocated GB on the supplier basis and reconcile each transfer against the included service layers."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transfer
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: external_review
+          role: "Separately commissioned pre-delivery peer review"
+          name: "Peer review service for one commissioned media research report"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use this upstream row when a distinct supplier produces a review that informs the final research output. Track in-house review or supplier-side responses by the relevant activity and resource measurements."
+          amount:
+            expression: "Count distinct completed reviews meeting the verified supplier unit. Attribute only the review service undertaken for the selected commission."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_review
+              source_ids:
+                - chyi-study6-review-2011
+                - hindman-study6-final-2011
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_media_study
+          role: "Completed external research delivery"
+          name: "Completed commissioned comparative research study on online local news and media affiliation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The output passes the scoped final-version and recipient-verification requirements. The report, protocol and study annexes belong to the same verified output."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - hindman-study6-final-2011
+                - fcc-study6-release-2011
+                - fcc-media-nprm-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "Study work and purchased services"
+    rule: "Directly assign distinct design, coding, licensing or extraction, analysis, review and delivery activity when recorded to the commission. The analytical tables, codebook, annexes and revision of the final report constitute the single contracted deliverable. Identify separately commissioned work or independently usable outputs supplied under a distinct scope before attributing burdens."
+    source_ids:
+      - hindman-study6-final-2011
+      - fcc-study6-release-2011
+      - ghg-product-standard
+  - rule_id: a_shared
+    applies_to: "Shared premises, assets and supplier operations"
+    rule: "Subdivide disjoint activities first. For the remaining shared total use a documented causal driver, such as active workstation hours for a comparable group of workstations, metered job use for computing, or actual storage capacity-time. Align the driver and the total across all users in the same period and supplier boundary. Document any unsupported supplier layer and the effect of an alternative driver."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: a_average
+    applies_to: "Comparable service averages"
+    rule: "Match market and observation scope, research and review design, deliverable gate and resource coverage before pooling. Select a documented commission cohort, reconcile direct resources, shared totals and open or canceled work, and count only distinct verified final outputs. For an operating average retain attributable routine effort on failed commissions from the same cohort if the estimate represents ordinary supply. Disclose that choice and do not silently transfer unresolved work or exceptional activity."
+    source_ids:
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_delivery
+      process_id: "media_research"
+      flow_role: "Completed external research delivery"
+      record_type: "Commission and delivery record"
+      raw_fields: "Commission key, supplier and recipient, terms and scope, report version and date, receipt or official use, scope verification, contractual acceptance and scientific approval status"
+      collection_method: "Match the final report and documented handoff to the commission. Verify scope against deliverable requirements. Record receipt, acceptance and approval status independently."
+      unit: "Item(s)"
+      frequency: "Each delivery and verification"
+      temporal_coverage: "Commission through verified delivery"
+      site_scope: "Supplier and recipient record owners"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Effective commission, versioned artifact, receipt or institutional record of use, documented scope verification"
+    - protocol_id: cp_study
+      process_id: "media_research"
+      flow_role: "Research scope, coverage and work attribution"
+      record_type: "Protocol and project activity record"
+      raw_fields: "Market frame, observation period, source edition and permission, criteria, coded variables, codebook version, coding decisions and checks, analytic jobs, limitations, corrections, task hours, sites and suppliers"
+      collection_method: "Link versioned methods, protected records or controlled identifiers, submissions, code, quality checks and stage logs to the same commission. Use traceable access controls and assignment records."
+      unit: "h for task effort"
+      frequency: "Each stage and approved change"
+      temporal_coverage: "Observation window separate from research production period"
+      site_scope: "Actual sites and supplier coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source and scope record, bounded sample and exclusion record, reproducible procedure, coding check and version trace"
+    - protocol_id: cp_power
+      process_id: "media_research"
+      flow_role: "Worksite electricity"
+      record_type: "Meter and activity records"
+      raw_fields: "Site, meter, supply and voltage, kWh interval, equipment and space coverage, direct use, shared and total driver"
+      collection_method: "Collect submeters or premises meters and relevant activity logs at each applicable site, with overlap checks against equipment and supplier records."
+      unit: "kWh"
+      frequency: "Each meter interval"
+      temporal_coverage: "Eligible production and delivery period"
+      site_scope: "Actual provider sites including remote sites where material"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter export, supply record, operating logs, shared use reconciliation"
+    - protocol_id: cp_device
+      process_id: "media_research"
+      flow_role: "Laptop manufacture"
+      record_type: "Equipment and allocation records"
+      raw_fields: "Configuration, mass, inventory coverage, attributable and expected lifetime operating hours, lifetime evidence"
+      collection_method: "Match equipment or vendor mass records to asset logs and documented lifetime assumptions. Check comparable driver and time units."
+      unit: "kg and h"
+      frequency: "Each material asset and allocation update"
+      temporal_coverage: "Service activity within asset lifetime"
+      site_scope: "Actual asset locations and supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset record, configured mass evidence, usage and lifetime record"
+    - protocol_id: cp_extract
+      process_id: "media_research"
+      flow_role: "Licensed panel extract"
+      record_type: "Data license and fulfillment record"
+      raw_fields: "Extract version, reporting level, coverage, supplier, furnishing party, region, delivery unit, allowed use and upstream coverage"
+      collection_method: "Reconcile licensed scope, client-furnished data records and fulfillment with the supplier unit and available inventory. Use redacted or controlled identifiers."
+      unit: "Item(s) where the supplier unit is one delivered extract"
+      frequency: "Each qualified delivery"
+      temporal_coverage: "Actual extraction and delivery coverage for the defined study"
+      site_scope: "Actual supplier and furnishing party"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "License or furnishing record, version manifest, shipment or electronic receipt and supplier scope evidence"
+    - protocol_id: cp_compute
+      process_id: "media_research"
+      flow_role: "Hosted computing"
+      record_type: "Supplier metering and job record"
+      raw_fields: "Job, region, instance type, tagged vCPU hours, period, retries and coverage"
+      collection_method: "Match scoped job labels to measured usage for pilot, analysis and reruns. Check the host's coverage of local work and network or storage services."
+      unit: "vCPU h"
+      frequency: "Each measured job or invoice interval"
+      temporal_coverage: "Commission through verified final delivery"
+      site_scope: "Actual hosting regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered export, job log and supplier service boundary"
+    - protocol_id: cp_storage
+      process_id: "media_research"
+      flow_role: "Hosted storage"
+      record_type: "Supplier capacity-time record"
+      raw_fields: "Region, tagged GB, storage tier, metered hours, replication and backup coverage"
+      collection_method: "Join measured storage intervals to study records and reconcile retention and supplier service scope."
+      unit: "GB h"
+      frequency: "Each measured interval"
+      temporal_coverage: "Attributable storage through verified delivery"
+      site_scope: "Actual hosting regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Storage usage export, tier and coverage documentation"
+    - protocol_id: cp_transfer
+      process_id: "media_research"
+      flow_role: "Internet data transmission"
+      record_type: "Transfer or supplier metering record"
+      raw_fields: "Site or region, service and direction, tagged GB, transfer event and covered layers"
+      collection_method: "Match metered transfers to study events. Resolve supplier unit and coverage before counting any separate material service."
+      unit: "GB"
+      frequency: "Each tracked transfer or measured interval"
+      temporal_coverage: "Data access through verified handoff"
+      site_scope: "Actual endpoints and supplied network geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered usage, tagged records, scope reconciliation"
+    - protocol_id: cp_review
+      process_id: "media_research"
+      flow_role: "External review"
+      record_type: "Review mandate and completion record"
+      raw_fields: "Reviewer role, commissioning party, service unit and scope, version, review date, response and supplier coverage"
+      collection_method: "Match commissioned external review and response to the study and assess which work contributed to the final delivery."
+      unit: "Item(s) where the supplier unit is one completed review"
+      frequency: "Each separate review"
+      temporal_coverage: "In-scope review period before verified delivery"
+      site_scope: "Actual supplier sites or disclosed scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Review instruction, submitted review, revision link and supplier coverage"
+  calculation_rules:
+    - id: calc_count
+      applies_to: "completed_media_study"
+      rule: "Select the distinct eligible commission key. Count its verified final delivery once. Reissues and corrections before the delivery gate retain that key. Incomplete or unverified work yields no reference count."
+      inputs:
+        - cp_delivery
+        - cp_study
+      output: "Verified output count"
+      source_ids:
+        - hindman-study6-final-2011
+        - fcc-study6-release-2011
+        - fcc-media-nprm-2011
+    - id: calc_attribution
+      applies_to: "all inventory rows"
+      rule: "Use direct quantities and multiply each remaining shared total by the study driver divided by the corresponding total driver. For electricity convert attributable kWh using 3.6 MJ per kWh. For an allocated laptop multiply the actual configured mass by its attributable operating hours divided by expected total lifetime operating hours. Sum measured computing hours and independently supplied transfer volumes and integrate attributable storage GB over the metering intervals. Reject a zero or missing driver denominator. Reconcile overlap and units by supplier and interval."
+      inputs:
+        - cp_study
+        - cp_power
+        - cp_device
+        - cp_extract
+        - cp_compute
+        - cp_storage
+        - cp_transfer
+        - cp_review
+      output: "Attributable quantities per reference flow"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_average
+      applies_to: "all inventory rows"
+      rule: "For an eligible cohort, sum reconciled attributable activity for each exchange and divide by the positive count of distinct verified final deliveries. Retain the prescribed routine unsuccessful effort for an operating average and disclose the disposition of open, failed and exceptional work. Withhold the final average while material overlap, disposition or attribution remains unresolved."
+      inputs:
+        - cp_delivery
+        - cp_study
+        - "attributable quantities"
+      output: "Amount per reference flow for the declared cohort"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_study
+      applies_to: "Research design and comparability"
+      requirement: "Preserve market frame, coverage and evidence window, codebook and version, exclusion and handling rules, quality checks and review disposition. Disclose effects of sampling thresholds, panel selection and uncertain affiliation categories on claims. Distinguish reach or use from the amount or quality of content."
+      evidence: "Design and codebook, documented coding and sensitivity checks, review response or limitations record"
+    - id: dq_delivery
+      applies_to: "Completion and approval status"
+      requirement: "Tie the final version and required scope to one commission and verified external delivery. Record contractual acceptance, scientific or policy approval and access authorization separately. Protect proprietary panel records and minimize identifying information in the foreground package."
+      evidence: "Versioned deliverable, commission terms, receipt or documented use and scope check, disclosure-safe trace"
+    - id: dq_resources
+      applies_to: "Attributable inventory"
+      requirement: "Document meter periods, source of units, supplier boundaries and coverage, driver totals and omissions. Identify measured zero, justified inapplicability and unknown activity separately. Disclose uncertainty in electricity and equipment attribution and any vendor inventory gap."
+      evidence: "Site and job records, supplier inventories or activity evidence, allocation and reconciliation logs"
+validation_rules:
+  - rule_id: v_eligibility
+    applies_to: "Product identity"
+    rule: "Require an external commission with an original comparative research question on local online news and media affiliation across declared markets, systematic media coding and original analysis. Reject a sole output for routine classification, audience rating, resale, advertising or public opinion research."
+    source_ids:
+      - unsd-cpc3-media-rd
+      - fcc-study6-commission-2010
+      - hindman-study6-final-2011
+  - rule_id: v_output
+    applies_to: "Research delivery and claims"
+    rule: "Verify recipient evidence and final version against the agreed scope and count one eligible delivery. Treat reviewed work, public release, contractual acceptance and scientific or policy approval as independently evidenced statuses. Require the study's uncertainty and limits on inference to accompany final comparisons."
+    source_ids:
+      - hindman-study6-final-2011
+      - chyi-study6-review-2011
+      - fcc-study6-release-2011
+      - fcc-media-nprm-2011
+  - rule_id: v_resources
+    applies_to: "Resource evidence and privacy"
+    rule: "Verify traceability to actual foreground physical activity or supplier service units. Reject quantities inferred solely from audience, sample or file counts, study fees or license prices. Resolve material supplier and local overlaps before claiming completeness. Keep participant records and restricted data out of the distributable package."
+    source_ids:
+      - hindman-study6-final-2011
+      - fcc-study6-release-2011
+      - ghg-product-standard
+  - rule_id: v_pool
+    applies_to: "Cohort comparison"
+    rule: "Verify equivalent scope, sites and time coverage, a positive verified denominator and reconciled resource and case dispositions before using or comparing averages."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "Attributional cradle-to-delivery unit process for one verified commissioned online local news and affiliation study, or a documented scope-matched average"
+  downstream_use: "Procured media research input in a study or service inventory with matching question, delivery gate and resource and supplier coverage"
+  allowed_use: "Quantify attributable resources for the defined commissioned service and compare models on aligned coverage and completion"
+  excluded_use: "Routine audience measurement, an advertising, economic or policy evaluation, the operational footprint of the studied media, generalized audience or content claims and reuse of restricted panel records"
+  required_metadata: "Commission and parties, report version and verified handoff scope, research qualifiers, separate approvals, market and production periods, locations, supplier and inventory coverage, allocation method and cut-off"
+  required_quality_disclosure: "Panel, coding and coverage limitations, access status, primary and estimated activity, missing material layers, overlap reconciliation, attribution uncertainty and any cohort provenance"
+  update_trigger: "Material change to the research route, data scope, observation and coding design, delivery gate, work location, or resource and supplier boundary"
+data_sources:
+  - id: "unsd-cpc3-media-rd"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=408), June 30, 2025, p. 408, subclass 81214"
+    used_for: "Media and communications R&D classification including journalism and digital media studies"
+  - id: "fcc-study6-commission-2010"
+    type: "official_guidance"
+    reference: "[FCC Media Bureau DA 10-1084](https://docs.fcc.gov/public/attachments/DA-10-1084A1.pdf#page=2), June 16, 2010, pp. 1–2, Study 6"
+    used_for: "Commissioning objective, local Internet content use and affiliation to traditional media"
+  - id: "hindman-study6-final-2011"
+    type: "literature"
+    reference: "[Matthew Hindman, Less of the Same: The Lack of Local News on the Internet](https://docs.fcc.gov/public/attachments/DOC-307524A1.pdf), FCC PUR11000027, submitted June 10, 2011, title page and pp. 2–10, 30"
+    used_for: "Delivered research, client-furnished panel, comparative screen and human coding criteria, sample limits and exclusion of detailed economics"
+  - id: "chyi-study6-review-2011"
+    type: "literature"
+    reference: "[H. Iris Chyi, Review of Less of the Same](https://docs.fcc.gov/public/attachments/DOC-307472A1.pdf), pp. 1–3"
+    used_for: "Independent peer review of panel representation, choice of thresholds and limits on claims"
+  - id: "fcc-study6-release-2011"
+    type: "official_guidance"
+    reference: "[FCC Media Bureau DA 11-1055](https://docs.fcc.gov/public/attachments/DA-11-1055A1.pdf), June 15, 2011, pp. 1–2"
+    used_for: "Recipient release of externally conducted studies and peer reviews, listing of Study 6 and controlled access provisions"
+  - id: "fcc-media-nprm-2011"
+    type: "official_guidance"
+    reference: "[FCC 11-186, Notice of Proposed Rulemaking](https://docs.fcc.gov/public/attachments/FCC-11-186A1.pdf#page=72), p. 72, paragraph 182"
+    used_for: "Recipient use and solicitation of comments on a tentative interpretation of the study"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–9"
+    used_for: "Attributable resource boundary, data quality and subdivision or allocation of shared burdens"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:283e2eef0b4e87f00a8c72e0fcf48aaeb1e7d1c717c6a2725f2ac07f08569940"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6458"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6458
+          line: 55
+          column: 1
+        end:
+          offset: 9912
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Effective commission for original comparative research on online local news in defined markets, with an identifiable supplier and external recipient |\n| starting_condition_role | The agreed research question and deliverable scope set eligibility. Include attributable design and pilot work after that point. |\n| product_classification_scope | Empirical local online news and media-affiliation research, a narrower scope within CPC 3.0 subclass 81214 |\n| recursive_input_rule | Treat purchased data provision and subcontracted work as supplier inputs when attributable to the study. Use applicable upstream inventories or disaggregate supported supplier operations. Reconcile overlapping resource layers. |\n| upstream_dataset_requirement | Match inventory to actual supplier scope, service unit, technology, location and period. Include attributable client-furnished data services. Record access and supplier disclosure limits and unresolved material activity. |\n| disclosure | Declare commission and verification, market and time scope, sampling and coding, panel provenance, exclusions, supplier responsibility, work locations, resource attribution and the closing cut-off. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_work | Commissioned research production | Include study design, data access and preparation, screening and human coding, analysis and sensitivity checks, review and in-scope corrections, and preparation and verified delivery of the final version. Include research-specific test runs and retained project work through the delivery cut-off. Declare the observation window independently of this production period. | fcc-study6-commission-2010; hindman-study6-final-2011; chyi-study6-review-2011 |\n| b_external | External data and review | Include attributable access, extraction and delivery for client-furnished or separately acquired panel measurements, and any external review commissioned as part of producing the final study. Link a supplier inventory or trace the allocated operations. Exclude unrelated panel operations, general browsing activity and ordinary production of sampled news sites. Publicly accessible material may still have attributable access or processing. | hindman-study6-final-2011; fcc-study6-release-2011; ghg-product-standard |\n| b_other | Adjacent activities and recipient use | Exclude detailed media economics, opinion polling, political knowledge studies, advertising, routine ratings or tagging sold as the final product, data resale and ongoing media or website production. Exclude subsequent rulemaking, respondent analysis and public redistribution after verified handoff. When a project bundles separately delivered services, identify and attribute their work independently. | unsd-cpc3-media-rd; hindman-study6-final-2011; fcc-study6-release-2011; fcc-media-nprm-2011 |\n| b_resources | Resource inventory | Screen office and remote electricity, heat, equipment, purchased computing, storage and network activity, attributable data provision and review, and any print, travel, waste treatment or direct emissions from actual work. Represent each material applicable exchange separately. Cover metered local operation and supplier layers once. Declare measured zero, justified inapplicability and unresolved amounts separately. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 9
+              column: 1
+            end:
+              offset: 310
+              line: 9
+              column: 64
+          text: "# Research and development services in media and communications"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6458
+              line: 55
+              column: 1
+            end:
+              offset: 6479
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17498"
+      family: "allocation"
+      span:
+        start:
+          offset: 17498
+          line: 215
+          column: 1
+        end:
+          offset: 19204
+          line: 223
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Study work and purchased services | Directly assign distinct design, coding, licensing or extraction, analysis, review and delivery activity when recorded to the commission. The analytical tables, codebook, annexes and revision of the final report constitute the single contracted deliverable. Identify separately commissioned work or independently usable outputs supplied under a distinct scope before attributing burdens. | hindman-study6-final-2011; fcc-study6-release-2011; ghg-product-standard |\n| a_shared | Shared premises, assets and supplier operations | Subdivide disjoint activities first. For the remaining shared total use a documented causal driver, such as active workstation hours for a comparable group of workstations, metered job use for computing, or actual storage capacity-time. Align the driver and the total across all users in the same period and supplier boundary. Document any unsupported supplier layer and the effect of an alternative driver. | ghg-product-standard |\n| a_average | Comparable service averages | Match market and observation scope, research and review design, deliverable gate and resource coverage before pooling. Select a documented commission cohort, reconcile direct resources, shared totals and open or canceled work, and count only distinct verified final outputs. For an operating average retain attributable routine effort on failed commissions from the same cohort if the estimate represents ordinary supply. Disclose that choice and do not silently transfer unresolved work or exceptional activity. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 9
+              column: 1
+            end:
+              offset: 310
+              line: 9
+              column: 64
+          text: "# Research and development services in media and communications"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17498
+              line: 215
+              column: 1
+            end:
+              offset: 17538
+              line: 215
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28302"
+      family: "validation"
+      span:
+        start:
+          offset: 28302
+          line: 255
+          column: 1
+        end:
+          offset: 29973
+          line: 264
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligibility | Product identity | Require an external commission with an original comparative research question on local online news and media affiliation across declared markets, systematic media coding and original analysis. Reject a sole output for routine classification, audience rating, resale, advertising or public opinion research. | unsd-cpc3-media-rd; fcc-study6-commission-2010; hindman-study6-final-2011 |\n| v_output | Research delivery and claims | Verify recipient evidence and final version against the agreed scope and count one eligible delivery. Treat reviewed work, public release, contractual acceptance and scientific or policy approval as independently evidenced statuses. Require the study's uncertainty and limits on inference to accompany final comparisons. | hindman-study6-final-2011; chyi-study6-review-2011; fcc-study6-release-2011; fcc-media-nprm-2011 |\n| v_resources | Resource evidence and privacy | Verify traceability to actual foreground physical activity or supplier service units. Reject quantities inferred solely from audience, sample or file counts, study fees or license prices. Resolve material supplier and local overlaps before claiming completeness. Keep participant records and restricted data out of the distributable package. | hindman-study6-final-2011; fcc-study6-release-2011; ghg-product-standard |\n| v_pool | Cohort comparison | Verify equivalent scope, sites and time coverage, a positive verified denominator and reconciled resource and case dispositions before using or comparing averages. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 9
+              column: 1
+            end:
+              offset: 310
+              line: 9
+              column: 64
+          text: "# Research and development services in media and communications"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28302
+              line: 255
+              column: 1
+            end:
+              offset: 28324
+              line: 255
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6458"
+      source_span:
+        start:
+          offset: 7820
+          line: 70
+          column: 1
+        end:
+          offset: 8317
+          line: 70
+          column: 498
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_external"
+      identity_kind: "explicit"
+      unit_id: "normative_6458"
+      source_span:
+        start:
+          offset: 8318
+          line: 71
+          column: 1
+        end:
+          offset: 8877
+          line: 71
+          column: 560
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_other"
+      identity_kind: "explicit"
+      unit_id: "normative_6458"
+      source_span:
+        start:
+          offset: 8878
+          line: 72
+          column: 1
+        end:
+          offset: 9429
+          line: 72
+          column: 552
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6458"
+      source_span:
+        start:
+          offset: 9430
+          line: 73
+          column: 1
+        end:
+          offset: 9910
+          line: 73
+          column: 481
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17498"
+      source_span:
+        start:
+          offset: 17611
+          line: 219
+          column: 1
+        end:
+          offset: 18124
+          line: 219
+          column: 514
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17498"
+      source_span:
+        start:
+          offset: 18125
+          line: 220
+          column: 1
+        end:
+          offset: 18620
+          line: 220
+          column: 496
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_average"
+      identity_kind: "explicit"
+      unit_id: "normative_17498"
+      source_span:
+        start:
+          offset: 18621
+          line: 221
+          column: 1
+        end:
+          offset: 19202
+          line: 221
+          column: 582
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_28302"
+      source_span:
+        start:
+          offset: 28397
+          line: 259
+          column: 1
+        end:
+          offset: 28818
+          line: 259
+          column: 422
+    - pointer: "/validation_rules/1"
+      rule_id: "v_output"
+      identity_kind: "explicit"
+      unit_id: "normative_28302"
+      source_span:
+        start:
+          offset: 28819
+          line: 260
+          column: 1
+        end:
+          offset: 29284
+          line: 260
+          column: 466
+    - pointer: "/validation_rules/2"
+      rule_id: "v_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_28302"
+      source_span:
+        start:
+          offset: 29285
+          line: 261
+          column: 1
+        end:
+          offset: 29751
+          line: 261
+          column: 467
+    - pointer: "/validation_rules/3"
+      rule_id: "v_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_28302"
+      source_span:
+        start:
+          offset: 29752
+          line: 262
+          column: 1
+        end:
+          offset: 29971
+          line: 262
+          column: 220
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6458"
+      source_span:
+        start:
+          offset: 6458
+          line: 55
+          column: 1
+        end:
+          offset: 6479
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6458"
+      source_span:
+        start:
+          offset: 6507
+          line: 59
+          column: 1
+        end:
+          offset: 7747
+          line: 66
+          column: 215
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17498"
+      source_span:
+        start:
+          offset: 17498
+          line: 215
+          column: 1
+        end:
+          offset: 17538
+          line: 215
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28302"
+      source_span:
+        start:
+          offset: 28302
+          line: 255
+          column: 1
+        end:
+          offset: 28324
+          line: 255
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:283e2eef0b4e87f00a8c72e0fcf48aaeb1e7d1c717c6a2725f2ac07f08569940"
+  generated_content_sha256: "sha256:4bb7af61211648ade280e9d47acfd9fe8e88b260643c8f2bd449f4884c32dabe"

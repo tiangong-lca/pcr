@@ -1,10 +1,885 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82199"
-  title: "Other legal services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.other-legal-services-n-e-c"
+  classification_refs: "CPC 3.0 82199, Other legal services n.e.c.; this cash closing escrow is narrower than the subclass"
+  covered_products: "A law practice's separately identifiable escrow for settled cash closing funds in one Florida LLC membership-interest sale, ending in joint-instruction release and reconciled closeout"
+  excluded_products: "Standalone legal advice, negotiation and transaction-document drafting, title or conveyancing work, ongoing securities custody, investment management, trusteeship under a separate mandate, general payment processing, financing and acquisition or operation of the underlying business, and cases closed by a court deposit"
+  representative_product: "Completed legal escrow for the sale of LLC membership interests"
+  production_route: "Accept mandate → receive and match settled funds → check and resolve release instructions → release funds → reconcile ledger and issue closure evidence"
+  market_state: "Delivered service with authorized, evidenced disbursement and reconciled file closure"
+functional_unit:
+  what: "Complete one mandate to receive and hold cash closing funds, release them under matched joint written instructions and reconcile the escrow file for the purchaser and sellers"
+  how_much: "One completed escrow engagement"
+  how_well: "Match the accepted mandate, finally settled incoming funds, effective joint release instructions, executed disbursements, final account reconciliation and closure evidence to one file. Require all balances attributable to the selected mandate to be explained and cleared."
+  how_long_or_cycle: "From the service provider's acceptance of the escrow mandate, including in-scope setup, through documented release and verified reconciliation at closeout. Include routine instruction rework and case activity during any hold."
+  reference_flow_link: "completed_escrow"
+system_boundary:
+  rules:
+    - rule_id: b_intake_hold
+      applies_to: "Intake and conditional hold"
+      rule: "Include mandate acceptance, file setup, recording receipts and verifying available settled funds against matched bank and matter records. Include case-specific communication, records maintenance and review during the hold. Trace pass-through amounts and account balances in the evidence ledger."
+      source_ids:
+        - unsd-cpc3-other-legal
+        - kjm-escrow-agreement
+        - florida-bar-trust-records
+    - rule_id: b_release_close
+      applies_to: "Release and closeout"
+      rule: "Include checking the authority, payee and amount in the operative instructions, handling mismatches or missing instructions within the mandate, rechecking revised instructions, authorizing and verifying release, giving the parties any required settlement record and reconciling the escrow file. Track rejected or reversed transactions, pending items and amendments under the same mandate. Court deposit and formal interpleader lie outside this completion route. Include retention activity through reconciled closeout and disclose later retention or work at the cut-off."
+      source_ids:
+        - kjm-escrow-agreement
+        - kjm-settlement-statement
+        - florida-bar-trust-records
+    - rule_id: b_other_services
+      applies_to: "Adjacent activities"
+      rule: "Exclude separately identifiable advice, negotiation, drafting of deal or conveyancing documents, brokerage, securities custody, separate trusteeship, general bank and payment products, purchase financing, and the acquisition and operations of the target business. Include coordination by the escrow agent and the actual upstream services it uses for this escrow. Where one firm performs several roles, use activity records and supplier scope to identify the escrow layer."
+      source_ids:
+        - unsd-cpc3-other-legal
+        - kjm-escrow-agreement
+        - kjm-settlement-statement
+        - zenatech-2024-form-20f
+    - rule_id: b_resource_screen
+      applies_to: "Attributable inventory"
+      rule: "Screen office and remote activity, electricity, premises heat and on-site assets, hardware manufacture, hosted signature, storage, backup, compute and network services, bank services, paper, mail, travel and waste. Record actual use and separate conditional material exchanges by type, supplier coverage, transport mode, waste treatment or emission where applicable."
+      source_ids:
+        - kjm-escrow-agreement
+        - kjm-settlement-statement
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Effective acceptance of a limited written escrow mandate for cash closing funds in one Florida LLC membership-interest sale"
+  starting_condition_role: "The executed sale agreement, mandate and closing instructions define the service conditions. Include the agent's intake and review of these documents for escrow performance."
+  product_classification_scope: "Legal escrow in CPC 3.0 subclass 82199, confined to the eligible LLC sale and release route"
+  recursive_input_rule: "Link actual accountable purchased operations such as bank wire processing, hosting, or paper destruction, or inventory measured attributable supplier resources. Reconcile overlapping provider, component and bundled inventories."
+  upstream_dataset_requirement: "Match each material supply with its actual region, period, technology, measured unit and responsibility. Disclose missing coverage and uncertainty about supplier boundaries."
+  disclosure: "Describe case stage and outcome, custody and release conditions, account reconciliation, boundary with legal and banking services, exceptions, work locations, supplier coverage and post-close records retention cut-off."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed legal escrow for the sale of LLC membership interests"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Florida LLC sale route and jurisdiction"
+    - "pseudonymous mandate key and provider and party roles"
+    - "funds and asset scope"
+    - "effective release conditions and instruction version"
+    - "receipt and settlement status"
+    - "release and ledger reconciliation evidence"
+    - "exception and closeout status"
+    - "service dates and modes"
+    - "work sites"
+    - "supplier coverage and allocation basis"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_reconciled_escrow
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count each eligible mandate once using cp_case. Use per reference flow for inventory amounts. Deposits, payees, wires, amendments and closing documents carry no additional escrow count."
+  - id: measure_electricity
+    applies_to: "office_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve meter kWh and its supply location and period. Convert attributable consumption using 1 kWh = 3.6 MJ."
+process_map:
+  - id: legal_escrow
+    name: "Administer and close the legal escrow"
+    inclusion: "required"
+    inclusion_condition: "Eligible mandate, verified release and reconciled file closure"
+    role: "One integrated service process with intake and hold, instruction and release, and reconciliation and closeout stages"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: legal_escrow
+    label: "Administer and close the legal escrow"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Premises electricity"
+          name: "Low-voltage alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Attribute office and remote-site electricity from interval records. Identify the computers, printers and on-site servers already covered by each meter."
+          amount:
+            expression: "Convert the attributable metered kWh to MJ."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: laptop
+          role: "Manufacture of the casework laptop"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Separate the allocated manufacture of the device used from its operating electricity. Screen materially different equipment individually."
+          amount:
+            expression: "Multiply the configured unit mass by attributable use divided by total expected lifetime use on the same driver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_device
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_storage
+          role: "Purchased electronic case storage"
+          name: "Hosted electronic case-file storage service"
+          flow_type: "product"
+          property_unit: "Data storage over time / GB h"
+          description: "Use where a supplier delivers metered storage. Identify whether backups, computation or data transfer are already covered by the supplier inventory."
+          amount:
+            expression: "Sum attributable stored GB multiplied by the hours in each covered metering interval."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: bank_wire
+          role: "Procured domestic bank wire processing"
+          name: "Domestic bank wire transfer processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use this upstream input where the escrow provider procures domestic wire processing. Match the bank's actual service unit. Screen for coverage in the trust-account service and for failed or returned attempts the bank actually processed."
+          amount:
+            expression: "Count distinct service events processed under the matching inventory unit, reconciling returns, retries and bundled coverage."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_wire
+              source_ids:
+                - kjm-escrow-agreement
+                - florida-bar-trust-records
+            ranges: []
+        - row_id: print_paper
+          role: "Case-file printing paper"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include stock issued for in-scope instructions, correspondence and closeout documents, including misprints and superseded copies."
+          amount:
+            expression: "Use net paper mass or multiply issued sheet count by sheet area and evidenced grammage and convert to kg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: letter_post
+          role: "Postal carriage of case correspondence"
+          name: "Domestic letter postal delivery service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Where used, match actual dispatches to the purchased carrier product, mail class and weight band."
+          amount:
+            expression: "Count evidenced eligible dispatches and redispatches by carrier service."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_post
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: taxi_travel
+          role: "Procured case-related taxi travel"
+          name: "Taxi passenger transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Where used, assign the attributable share of completed trips to the file. Screen any other actual transport mode separately. A settlement address alone establishes no trip."
+          amount:
+            expression: "Multiply actual passenger leg distance by the number of in-scope passengers and apply the documented case share."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_escrow
+          role: "Completed legal escrow for the sale of LLC membership interests"
+          name: "Completed legal escrow for the sale of LLC membership interests"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The output is the provider's evidenced conditional hold and authorized release under one reconciled mandate. Link receipts, instructions and settlements or release confirmations to that engagement."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_case
+              source_ids:
+                - kjm-escrow-agreement
+                - florida-bar-trust-records
+            ranges: []
+      waste:
+        - row_id: confidential_paper_waste
+          role: "Confidential waste office paper"
+          name: "Confidential waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record pre-close discarded paper attributable to the case, including that sent for secure destruction. Distinguish supplier treatment and its transport coverage from on-site activity."
+          amount:
+            expression: "Weigh the separate stream or attribute measured batch mass using documented case-specific paper disposal records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "Resources and co-products"
+    rule: "Assign dedicated exchanges directly to the responsible service and case. One eligible escrow release and reconciled closure has one output. Treat principal, fees, interest, disbursements, financing, conveyed membership interests and settlement statements as financial or service evidence. When the same practice delivers separate legal work, assign its recorded resources to that service, including its share of common resources."
+    source_ids:
+      - kjm-escrow-agreement
+      - kjm-settlement-statement
+      - ghg-product-standard
+  - rule_id: a_shared
+    applies_to: "Shared overhead"
+    rule: "Subdivide by stage and site where records permit. Allocate each remaining resource pool by documented use in the same period and site. Use equipment operating time for equipment and staffed workstation time for premises electricity only where supported. Reconcile the numerator, denominator and residual with all other services and case outcomes sharing that pool. Use bank supplier activity measures for its purchased exchanges when separately quantified."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: a_exception
+    applies_to: "Rework and incomplete matters"
+    rule: "Include routine conflicting instructions, corrections and failed attempts in the case activity that caused them. Tag formal interpleader, court deposits and separately commissioned dispute representation to the exceptional route, and assign its actual resources and shared use to that route. Record spent routine resources of canceled or abandoned mandates in the same documented opening cohort when producing a representative ordinary-service average. Track open mandates and their resource use as work in progress until disposition, with a documented carry and no repeated attribution. An individual completed case uses its own attributable resources."
+    source_ids:
+      - kjm-escrow-agreement
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "legal_escrow"
+      flow_role: "Completed engagement"
+      record_type: "Mandate and reconciled closure record"
+      raw_fields: "Pseudonymous case key, provider and party roles, mandate, receipt and settled-credit references, instruction versions and authority, payout and return trail, case ledger balance, reconciliation and closure status"
+      collection_method: "Match mandate and effective instructions to actual clearing and disbursement records, the matter ledger and the parties' closure evidence. Preserve access-controlled records and publish anonymized qualifiers."
+      unit: "Item(s)"
+      frequency: "At each case event"
+      temporal_coverage: "Acceptance through disposition"
+      site_scope: "Agent, parties and trust-bank interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed mandate, instructions, bank confirmations, matter ledger, reconciliation and evidenced closure"
+    - protocol_id: cp_activity
+      process_id: "legal_escrow"
+      flow_role: "Work and exception attribution"
+      record_type: "Stage, time and responsibility records"
+      raw_fields: "Case key, date, stage, site, actor, duration, service owner, supplier overlap, error or dispute status, route and final outcome"
+      collection_method: "Reconcile contemporaneous case and supplier logs, tagging separately commissioned work and any formal proceeding or court deposit. Cover unbilled work."
+      unit: "h"
+      frequency: "At each task or exception"
+      temporal_coverage: "Acceptance through disposition"
+      site_scope: "Office, remote and purchased work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated task records and interval or cohort reconciliation"
+    - protocol_id: cp_power
+      process_id: "legal_escrow"
+      flow_role: "Premises electricity"
+      record_type: "Meter and usage records"
+      raw_fields: "Site, voltage and location, period kWh, equipment coverage, case use and total usage driver"
+      collection_method: "Match readings and usage logs, preferring separately metered use and reconciling any remaining allocation."
+      unit: "kWh"
+      frequency: "Each meter interval"
+      temporal_coverage: "Acceptance through disposition"
+      site_scope: "Actual work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or utility record and reconciled driver"
+    - protocol_id: cp_device
+      process_id: "legal_escrow"
+      flow_role: "Laptop manufacture"
+      record_type: "Asset and duty records"
+      raw_fields: "Device model, configured mass, service life, use by case, total expected lifetime use and evidence"
+      collection_method: "Match actual assets to evidenced mass and estimated or recorded lifetime use. Disclose service-life assumptions."
+      unit: "kg"
+      frequency: "Each asset used"
+      temporal_coverage: "Case activity and equipment lifetime"
+      site_scope: "Actual device work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset and device-use records"
+    - protocol_id: cp_storage
+      process_id: "legal_escrow"
+      flow_role: "Hosted case storage"
+      record_type: "Supplier usage and scope"
+      raw_fields: "Supplier region, attributable GB, interval hours, backups, compute and transfer coverage"
+      collection_method: "Join scoped vendor usage and metered intervals to the case. Disclose estimates and overlapping service layers."
+      unit: "GB h"
+      frequency: "Each metered interval"
+      temporal_coverage: "Acceptance through disposition"
+      site_scope: "Actual supplier regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage export and declared scope"
+    - protocol_id: cp_wire
+      process_id: "legal_escrow"
+      flow_role: "Domestic bank wire processing"
+      record_type: "Service and trust account records"
+      raw_fields: "Case key, provider and bank role, service event ID, direction, service unit, location, status and bundle scope"
+      collection_method: "Match executed, rejected or returned events to the actual bank service. Identify retries and which party procured the service."
+      unit: "Item(s)"
+      frequency: "At each processed event"
+      temporal_coverage: "Acceptance through disposition"
+      site_scope: "Actual bank service area"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Bank event confirmation, subscription or invoice and matching service description"
+    - protocol_id: cp_paper
+      process_id: "legal_escrow"
+      flow_role: "Printing paper"
+      record_type: "Supply and printing records"
+      raw_fields: "Paper grade, weight or sheet count, area, grammage, reprints and misprints"
+      collection_method: "Weigh issued paper or reconcile paper specifications and print logs with stock records."
+      unit: "kg"
+      frequency: "Each issue or print job"
+      temporal_coverage: "Acceptance through disposition"
+      site_scope: "Actual print sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock issue and print records or weighed amount"
+    - protocol_id: cp_post
+      process_id: "legal_escrow"
+      flow_role: "Letter carriage"
+      record_type: "Dispatch and carrier records"
+      raw_fields: "Dispatch and case key, carrier, date, destination region, mail class, weight band and quantity"
+      collection_method: "Match each dispatch and redispatch to a carrier manifest or mailroom record."
+      unit: "Item(s)"
+      frequency: "Each dispatch"
+      temporal_coverage: "Acceptance through disposition"
+      site_scope: "Actual origin and destination"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dispatch manifest and carrier service details"
+    - protocol_id: cp_travel
+      process_id: "legal_escrow"
+      flow_role: "Taxi passenger travel"
+      record_type: "Trip and case activity records"
+      raw_fields: "Case key, route, mode, completed distance, passengers and shared-purpose split"
+      collection_method: "Match booked and completed travel to the case and verify the actual mode, passenger count and travel distance."
+      unit: "passenger-km"
+      frequency: "Each completed leg"
+      temporal_coverage: "Acceptance through disposition"
+      site_scope: "Actual journey regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Journey log, carrier record and attribution"
+    - protocol_id: cp_waste
+      process_id: "legal_escrow"
+      flow_role: "Confidential paper waste"
+      record_type: "Waste stream and supplier records"
+      raw_fields: "Site, stream, weighed batch mass, case attribution, secure destruction route and supplier transport scope"
+      collection_method: "Weigh distinct waste streams or reconcile a measured batch to attributable matter records and documented treatment."
+      unit: "kg"
+      frequency: "Each batch or dispatch"
+      temporal_coverage: "Acceptance through disposition"
+      site_scope: "Work site and actual treatment region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weighing, waste transfer or destruction record and supplier coverage"
+  calculation_rules:
+    - id: count_mandates
+      applies_to: "completed_escrow"
+      rule: "Count distinct case keys with finally settled receipts, applicable authorized release, verified disbursement and a reconciled case ledger and closure record. An eligible engagement contributes one."
+      inputs:
+        - cp_case
+      output: "Count of eligible completed mandates"
+      source_ids:
+        - kjm-escrow-agreement
+        - florida-bar-trust-records
+    - id: allocate_resources
+      applies_to: "office_electricity, laptop, hosted_storage, confidential_paper_waste"
+      rule: "Assign demonstrably dedicated resources first. Subtract direct assignments and their drivers from any overlapping pool. Multiply the remaining total by the case driver divided by the remaining total driver. Reconcile all allocations and residuals. Convert attributed electricity in kWh to MJ with factor 3.6."
+      inputs:
+        - cp_activity
+        - cp_power
+        - cp_device
+        - cp_storage
+        - cp_waste
+      output: "Attributable exchange quantity"
+      source_ids:
+        - ghg-product-standard
+    - id: per_mandate
+      applies_to: "all inventory rows"
+      rule: "Sum attributable resource quantities for one eligible completed mandate. For a provider average, select a comparable opening cohort, follow it through closure or documented disposition, reconcile open cases and prior-period carry, and divide its ordinary-service resource totals by the count of eligible completed mandates. Include spent ordinary resources of failed mandates in that cohort. Report unresolved carry separately and withhold the final average while material case disposition or resource attribution is unresolved. A zero count yields no average."
+      inputs:
+        - cp_case
+        - cp_activity
+        - "attributable exchange quantities"
+      output: "Amount per reference flow"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_completion
+      applies_to: "Case and output"
+      requirement: "Preserve linkage across mandate, settlement evidence, actual receipt and release events, reconciled ledger and closure. Record scope when documents also cover the sale or other roles."
+      evidence: "Controlled case file, bank and ledger records, releasable anonymized evidence"
+    - id: dq_allocation
+      applies_to: "Shared and exceptional activity"
+      requirement: "Document scope, use driver, numerator, denominator, residual, stage, time period, responsibility and any unlinked work. Reconcile canceled and open cases and exceptional proceedings."
+      evidence: "Time and stage logs, meter and supplier data, case status roll-forward"
+    - id: dq_resources
+      applies_to: "Physical exchanges"
+      requirement: "Verify material inventory layers and supplier overlap. Distinguish measured zero, justified inapplicability and unknown quantity. Record gaps, estimation method and effect on downstream use."
+      evidence: "Screened activities, quantities, measured intervals, matched suppliers and gap record"
+validation_rules:
+  - rule_id: v_eligibility
+    applies_to: "Scope"
+    rule: "Require a Florida LLC interest sale, a separate law-practice escrow mandate for cash closing funds and attribution to the escrow role. Reject joint counting of the business purchase, party-side activity or distinct legal, trustee or bank services as escrow outputs."
+    source_ids:
+      - unsd-cpc3-other-legal
+      - kjm-escrow-agreement
+      - kjm-settlement-statement
+  - rule_id: v_count
+    applies_to: "Reference output"
+    rule: "Count only verified joint-instruction release and reconciled closure for the same mandate. Check the final settlement and credit of incoming funds, actual disbursement evidence, documented handling of mismatches and the final file balance. A signed receipt or closing statement alone is incomplete evidence. Exclude open, canceled, interpleaded and unreconciled matters from the count."
+    source_ids:
+      - kjm-escrow-agreement
+      - kjm-settlement-statement
+      - florida-bar-trust-records
+  - rule_id: v_pool
+    applies_to: "Attribution"
+    rule: "Require cohort comparability, full disposition accounting, evidence for retained routine work from failures and separate attribution for exceptional proceedings. Resolve denominator and resource overlap before comparing averages."
+    source_ids:
+      - kjm-escrow-agreement
+      - ghg-product-standard
+  - rule_id: v_quantity
+    applies_to: "Inventory and evidence"
+    rule: "Reject resource amounts or allocation drivers inferred only from principal, asset value, fees or elapsed holding time. Require dimensionally consistent units, applicable region and time, recorded activity or justified estimation and a single counted layer per supplier exchange. Flag unknown material activity."
+    source_ids:
+      - kjm-settlement-statement
+      - zenatech-2024-form-20f
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "Attributional cradle-to-gate unit process for one completed legal cash escrow in the defined membership sale, or a documented average for the same route"
+  downstream_use: "Procured legal escrow input to a study with an identified matching LLC sale transaction or service supply chain"
+  allowed_use: "Evaluate attributable escrow resources and compare scopes with aligned completion and data coverage"
+  excluded_use: "Value or footprint of the transferred interests or operating business, generic custody or investment management, legal compliance determination, fee benchmarking or an interpleader proceeding"
+  required_metadata: "Reference qualifiers, case and service boundary, sites and periods, account closure evidence, supplier scope, included resources, exception routing and allocation and cohort basis"
+  required_quality_disclosure: "Primary versus estimated quantities, material inventory gaps, provider and background overlap checks, uncertainty, open-case resource carry and retention cut-off"
+  update_trigger: "Changes in the escrow route, release or reconciliation conditions, supplier model or material resource coverage"
+data_sources:
+  - id: "unsd-cpc3-other-legal"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=411), printed and PDF p. 411, subclass 82199"
+    used_for: "Explicit inclusion of escrow services within the broader legal subclass"
+  - id: "kjm-escrow-agreement"
+    type: "dataset"
+    reference: "[ZenaTech SEC Form 6-K, Exhibit 99.4](https://www.sec.gov/Archives/edgar/data/1997403/000137647425000458/zt_ex99z4.pdf#page=25), acquisition agreement §§1.2, 1.3 and 1.6, signed Exhibit D PDF pp. 25–27, §§1–2, 4, 6–7 and receipt signature"
+    used_for: "Separate escrow role, funds receipt, settled-credit and joint-instruction release conditions, conflict and formal interpleader route"
+  - id: "kjm-settlement-statement"
+    type: "dataset"
+    reference: "[ZenaTech SEC Form 6-K, Exhibit 99.2](https://www.sec.gov/Archives/edgar/data/1997403/000137647425000458/zt_ex99z2.pdf#page=59), signed HUD-1, PDF pp. 59–60, sections G–I and L and settlement agent's signature"
+    used_for: "Match to the escrow file and dated settlement and disbursement entries, named provider, signed settlement record and charges for distinct activities"
+  - id: "zenatech-2024-form-20f"
+    type: "dataset"
+    reference: "[ZenaTech Form 20-F/A for 2024](https://www.sec.gov/Archives/edgar/data/1997403/000137647426000218/zena-20241231_20fz.htm), Item 4.B, p. 36, and financial statements Note 21.A, p. 171"
+    used_for: "Reported January 22, 2025 acquisition and separate cash and note consideration"
+  - id: "florida-bar-trust-records"
+    type: "official_guidance"
+    reference: "[The Florida Bar, Trust accounting – basic records and procedures](https://www.floridabar.org/the-florida-bar-news/trust-accounting-basic-records-and-procedures/), bank records, journal, matter ledgers, reconciliation and comparison"
+    used_for: "Accounting evidence chain and links for matter-level cash reconciliation"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–9"
+    used_for: "Activity boundary, primary data quality, allocation of shared resources and evidence requirements"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2228f1a211f8f9bb240408ae4bd27892e71ae568ceadc39488c37c17d3fa3b26"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5873"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5873
+          line: 55
+          column: 1
+        end:
+          offset: 9425
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Effective acceptance of a limited written escrow mandate for cash closing funds in one Florida LLC membership-interest sale |\n| starting_condition_role | The executed sale agreement, mandate and closing instructions define the service conditions. Include the agent's intake and review of these documents for escrow performance. |\n| product_classification_scope | Legal escrow in CPC 3.0 subclass 82199, confined to the eligible LLC sale and release route |\n| recursive_input_rule | Link actual accountable purchased operations such as bank wire processing, hosting, or paper destruction, or inventory measured attributable supplier resources. Reconcile overlapping provider, component and bundled inventories. |\n| upstream_dataset_requirement | Match each material supply with its actual region, period, technology, measured unit and responsibility. Disclose missing coverage and uncertainty about supplier boundaries. |\n| disclosure | Describe case stage and outcome, custody and release conditions, account reconciliation, boundary with legal and banking services, exceptions, work locations, supplier coverage and post-close records retention cut-off. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake_hold | Intake and conditional hold | Include mandate acceptance, file setup, recording receipts and verifying available settled funds against matched bank and matter records. Include case-specific communication, records maintenance and review during the hold. Trace pass-through amounts and account balances in the evidence ledger. | unsd-cpc3-other-legal; kjm-escrow-agreement; florida-bar-trust-records |\n| b_release_close | Release and closeout | Include checking the authority, payee and amount in the operative instructions, handling mismatches or missing instructions within the mandate, rechecking revised instructions, authorizing and verifying release, giving the parties any required settlement record and reconciling the escrow file. Track rejected or reversed transactions, pending items and amendments under the same mandate. Court deposit and formal interpleader lie outside this completion route. Include retention activity through reconciled closeout and disclose later retention or work at the cut-off. | kjm-escrow-agreement; kjm-settlement-statement; florida-bar-trust-records |\n| b_other_services | Adjacent activities | Exclude separately identifiable advice, negotiation, drafting of deal or conveyancing documents, brokerage, securities custody, separate trusteeship, general bank and payment products, purchase financing, and the acquisition and operations of the target business. Include coordination by the escrow agent and the actual upstream services it uses for this escrow. Where one firm performs several roles, use activity records and supplier scope to identify the escrow layer. | unsd-cpc3-other-legal; kjm-escrow-agreement; kjm-settlement-statement; zenatech-2024-form-20f |\n| b_resource_screen | Attributable inventory | Screen office and remote activity, electricity, premises heat and on-site assets, hardware manufacture, hosted signature, storage, backup, compute and network services, bank services, paper, mail, travel and waste. Record actual use and separate conditional material exchanges by type, supplier coverage, transport mode, waste treatment or emission where applicable. | kjm-escrow-agreement; kjm-settlement-statement; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 9
+              column: 1
+            end:
+              offset: 263
+              line: 9
+              column: 56
+          text: "# Legal escrow for the sale of LLC membership interests"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5873
+              line: 55
+              column: 1
+            end:
+              offset: 5894
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17307"
+      family: "allocation"
+      span:
+        start:
+          offset: 17307
+          line: 232
+          column: 1
+        end:
+          offset: 19227
+          line: 240
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Resources and co-products | Assign dedicated exchanges directly to the responsible service and case. One eligible escrow release and reconciled closure has one output. Treat principal, fees, interest, disbursements, financing, conveyed membership interests and settlement statements as financial or service evidence. When the same practice delivers separate legal work, assign its recorded resources to that service, including its share of common resources. | kjm-escrow-agreement; kjm-settlement-statement; ghg-product-standard |\n| a_shared | Shared overhead | Subdivide by stage and site where records permit. Allocate each remaining resource pool by documented use in the same period and site. Use equipment operating time for equipment and staffed workstation time for premises electricity only where supported. Reconcile the numerator, denominator and residual with all other services and case outcomes sharing that pool. Use bank supplier activity measures for its purchased exchanges when separately quantified. | ghg-product-standard |\n| a_exception | Rework and incomplete matters | Include routine conflicting instructions, corrections and failed attempts in the case activity that caused them. Tag formal interpleader, court deposits and separately commissioned dispute representation to the exceptional route, and assign its actual resources and shared use to that route. Record spent routine resources of canceled or abandoned mandates in the same documented opening cohort when producing a representative ordinary-service average. Track open mandates and their resource use as work in progress until disposition, with a documented carry and no repeated attribution. An individual completed case uses its own attributable resources. | kjm-escrow-agreement; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 9
+              column: 1
+            end:
+              offset: 263
+              line: 9
+              column: 56
+          text: "# Legal escrow for the sale of LLC membership interests"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17307
+              line: 232
+              column: 1
+            end:
+              offset: 17347
+              line: 232
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27245"
+      family: "validation"
+      span:
+        start:
+          offset: 27245
+          line: 273
+          column: 1
+        end:
+          offset: 28930
+          line: 282
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligibility | Scope | Require a Florida LLC interest sale, a separate law-practice escrow mandate for cash closing funds and attribution to the escrow role. Reject joint counting of the business purchase, party-side activity or distinct legal, trustee or bank services as escrow outputs. | unsd-cpc3-other-legal; kjm-escrow-agreement; kjm-settlement-statement |\n| v_count | Reference output | Count only verified joint-instruction release and reconciled closure for the same mandate. Check the final settlement and credit of incoming funds, actual disbursement evidence, documented handling of mismatches and the final file balance. A signed receipt or closing statement alone is incomplete evidence. Exclude open, canceled, interpleaded and unreconciled matters from the count. | kjm-escrow-agreement; kjm-settlement-statement; florida-bar-trust-records |\n| v_pool | Attribution | Require cohort comparability, full disposition accounting, evidence for retained routine work from failures and separate attribution for exceptional proceedings. Resolve denominator and resource overlap before comparing averages. | kjm-escrow-agreement; ghg-product-standard |\n| v_quantity | Inventory and evidence | Reject resource amounts or allocation drivers inferred only from principal, asset value, fees or elapsed holding time. Require dimensionally consistent units, applicable region and time, recorded activity or justified estimation and a single counted layer per supplier exchange. Flag unknown material activity. | kjm-settlement-statement; zenatech-2024-form-20f; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 9
+              column: 1
+            end:
+              offset: 263
+              line: 9
+              column: 56
+          text: "# Legal escrow for the sale of LLC membership interests"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27245
+              line: 273
+              column: 1
+            end:
+              offset: 27267
+              line: 273
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_intake_hold"
+      identity_kind: "explicit"
+      unit_id: "normative_5873"
+      source_span:
+        start:
+          offset: 7215
+          line: 70
+          column: 1
+        end:
+          offset: 7632
+          line: 70
+          column: 418
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_release_close"
+      identity_kind: "explicit"
+      unit_id: "normative_5873"
+      source_span:
+        start:
+          offset: 7633
+          line: 71
+          column: 1
+        end:
+          offset: 8323
+          line: 71
+          column: 691
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_other_services"
+      identity_kind: "explicit"
+      unit_id: "normative_5873"
+      source_span:
+        start:
+          offset: 8324
+          line: 72
+          column: 1
+        end:
+          offset: 8936
+          line: 72
+          column: 613
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_resource_screen"
+      identity_kind: "explicit"
+      unit_id: "normative_5873"
+      source_span:
+        start:
+          offset: 8937
+          line: 73
+          column: 1
+        end:
+          offset: 9423
+          line: 73
+          column: 487
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17307"
+      source_span:
+        start:
+          offset: 17420
+          line: 236
+          column: 1
+        end:
+          offset: 17963
+          line: 236
+          column: 544
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17307"
+      source_span:
+        start:
+          offset: 17964
+          line: 237
+          column: 1
+        end:
+          offset: 18476
+          line: 237
+          column: 513
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_exception"
+      identity_kind: "explicit"
+      unit_id: "normative_17307"
+      source_span:
+        start:
+          offset: 18477
+          line: 238
+          column: 1
+        end:
+          offset: 19225
+          line: 238
+          column: 749
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_27245"
+      source_span:
+        start:
+          offset: 27340
+          line: 277
+          column: 1
+        end:
+          offset: 27705
+          line: 277
+          column: 366
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_27245"
+      source_span:
+        start:
+          offset: 27706
+          line: 278
+          column: 1
+        end:
+          offset: 28200
+          line: 278
+          column: 495
+    - pointer: "/validation_rules/2"
+      rule_id: "v_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_27245"
+      source_span:
+        start:
+          offset: 28201
+          line: 279
+          column: 1
+        end:
+          offset: 28502
+          line: 279
+          column: 302
+    - pointer: "/validation_rules/3"
+      rule_id: "v_quantity"
+      identity_kind: "explicit"
+      unit_id: "normative_27245"
+      source_span:
+        start:
+          offset: 28503
+          line: 280
+          column: 1
+        end:
+          offset: 28928
+          line: 280
+          column: 426
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5873"
+      source_span:
+        start:
+          offset: 5873
+          line: 55
+          column: 1
+        end:
+          offset: 5894
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5873"
+      source_span:
+        start:
+          offset: 5922
+          line: 59
+          column: 1
+        end:
+          offset: 7142
+          line: 66
+          column: 236
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17307"
+      source_span:
+        start:
+          offset: 17307
+          line: 232
+          column: 1
+        end:
+          offset: 17347
+          line: 232
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27245"
+      source_span:
+        start:
+          offset: 27245
+          line: 273
+          column: 1
+        end:
+          offset: 27267
+          line: 273
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2228f1a211f8f9bb240408ae4bd27892e71ae568ceadc39488c37c17d3fa3b26"
+  generated_content_sha256: "sha256:484410a891973a6a7747605c899bceca87f27b0249922c5a45fc0f874fac7b8e"

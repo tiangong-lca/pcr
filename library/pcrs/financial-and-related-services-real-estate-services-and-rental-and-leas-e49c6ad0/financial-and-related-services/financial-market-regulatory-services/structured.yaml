@@ -1,10 +1,773 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71552"
-  title: "Financial market regulatory services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.financial-market-regulatory-services"
+  classification_refs: "CPC 3.0 71552, narrower"
+  covered_products: "One routine member examination delegated by an authorized U.S. securities exchange to a separate provider and completed with exchange acceptance of the result"
+  excluded_products: "Market operations, trade execution, clearing, settlement, standalone data supply, regulator audit, discrete investigations, enforcement, sanctions, remediation and legal or financial advice"
+  representative_product: "One completed delegated routine member examination with its accepted result for the same examination, delegation and exchange"
+  production_route: "Confirm delegated remit → perform the examination → prepare and transfer the completed result → reconcile exchange acceptance"
+  market_state: "Outsourced routine examination delivered and accepted under a specific delegation with exchange accountability retained"
+functional_unit:
+  what: "Supply a completed routine regulatory examination result to the delegating securities exchange"
+  how_much: "One completed examination for a distinct delegated remit and one accepted final result version"
+  how_well: "Match the authorization, separate provider and exchange, eligible work, result and evidence of exchange receipt and acceptance. Acceptance is the exchange's recognition of service completion for the documented remit."
+  how_long_or_cycle: "From the provider's authorized start through documented transfer and acceptance, including in-scope corrections and administrative closeout needed for acceptance"
+  reference_flow_link: "accepted_examination"
+system_boundary:
+  rules:
+    - rule_id: bound_delegated_work
+      applies_to: "foreground_system_boundary"
+      rule: "Include assignment administration, the provider's completed work, preparation and delivery of the result, and the exchange's directly attributable acceptance work. Include measured supplier or member support only when required for the same remit and separable from ordinary operations. Exclude ordinary market or member activity and unrelated oversight."
+      source_ids:
+        - unsd-cpc3-market-regulation
+        - finra-routine-exam-sd2440
+        - nyse-regulatory-responsibility-2026
+        - ghgp-product-standard
+    - rule_id: bound_result_and_followthrough
+      applies_to: "foreground_system_boundary"
+      rule: "Verify result handover and acceptance against the same exam and delegation. Include necessary corrections and delivery closeout, and link derivative versions to the same output. Track further activity after acceptance separately. Exclude subsequent investigations, substantive remediation, disciplinary action and separate oversight from this completed examination."
+      source_ids:
+        - finra-routine-exam-sd2440
+        - nyse-regulatory-responsibility-2026
+    - rule_id: retain_unaccepted_work
+      applies_to: "foreground_system_boundary"
+      rule: "Keep unaccepted, incomplete and withdrawn examinations separately identifiable with zero accepted outputs. For a representative cohort, include comparable closed unsuccessful work in the matching pool once. Keep unrelated assignments outside the cohort, with their share of shared resources reconciled."
+      source_ids:
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Verified regulatory services delegation and the authorized remit of a specific routine member examination"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Outsourced routine examination of a securities exchange member under an authorized U.S. exchange's stated delegation"
+  recursive_input_rule: "Existing market and member records are starting information. Include only current attributable provider, exchange and required support work. Account for actual subcontracted resources with a matched supplier inventory or its covered components once."
+  upstream_dataset_requirement: "Match energy, hardware, hosted services, purchased support, supplies, transport and treatment to evidenced resource units, coverage, period, geography and technology."
+  disclosure: "Declare mandate and accepted result trace, roles, work mode, aggregate activity and resource coverage, omitted flows, allocations, bundled components and separately scoped follow-through."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed delegated routine exchange member examination with an accepted result"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "coded exchange and provider references"
+    - "authority and delegated remit"
+    - "coded examination identity"
+    - "study interval and coarse work mode"
+    - "documented result version and lineage"
+    - "receipt and acceptance evidence"
+    - "attributable participant and supplier coverage"
+    - "separately scoped follow-through"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_exam_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count 1 Item(s) per distinct routine examination whose completed result the commissioning exchange accepted under the documented delegation, using cp_completion. Account for amendments or copies within the same examination."
+  - id: measure_passenger_distance
+    applies_to: "passenger_car, passenger_rail"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Sum the documented completed mode-specific distance for each included traveler. Use verified occupancy when a vehicle-distance exchange needs conversion."
+process_map:
+  - id: delegated_member_exam
+    name: "Perform and deliver the delegated member examination"
+    inclusion: "required"
+    inclusion_condition: "Routine eligible scope with distinct provider and accepted exchange result"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: delegated_member_exam
+    label: "Perform and deliver the delegated member examination"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Purchased office electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Reconcile dedicated meter readings, relevant office or remote work, and any shared meter or supplier coverage before allocating attributable use."
+          amount:
+            expression: "Attributed measured electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_production
+          role: "Laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "If material, attribute production of the verified device over evidenced use and keep operating power with the matching electricity or supplier boundary."
+          amount:
+            expression: "Attributed device production fraction per reference flow from cp_devices."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_devices
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_computing
+          role: "Hosted computing service"
+          name: "Hosted computing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include the actual hosted computing service when material and a verified supplier inventory defines a matching computing service-hour. Document included infrastructure and power and separately record any other purchased support in its corresponding unit."
+          amount:
+            expression: "Attributed verified computing service-hours per reference flow from cp_suppliers."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_paper
+          role: "Office paper used"
+          name: "Office printer paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual office paper consumed for the in-scope examination where measured."
+          amount:
+            expression: "Attributed consumed paper per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: passenger_car
+          role: "Passenger travel by car"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include only material completed journeys attributable to the verified remit, with appropriate vehicle and occupancy evidence."
+          amount:
+            expression: "Attributed car passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: passenger_rail
+          role: "Passenger travel by rail"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include only material completed journeys attributable to the verified remit, with appropriate rail service and traction evidence."
+          amount:
+            expression: "Attributed rail passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_examination
+          role: "Accepted delegated examination"
+          name: "Completed delegated routine exchange member examination with an accepted result"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Reconcile the completed scope and result version to its examination and commissioning exchange. Count the accepted result once."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - unsd-cpc3-market-regulation
+                - finra-routine-exam-sd2440
+                - nyse-regulatory-responsibility-2026
+            ranges: []
+      waste:
+        - row_id: office_paper_waste
+          role: "Separately collected waste office paper"
+          name: "Separately collected waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record when the office paper is attributable to the remit and is separately transferred to documented treatment. Account separately for other actual waste streams."
+          amount:
+            expression: "Attributed waste office paper per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_shared_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Attribute direct purchases and measured work first. Subdivide examination, market operations and separate regulatory assignments. Allocate residual pools by measured device use, occupied office hours or workload matched to the resource. Maintain same-period complete pool totals and test material allocation choices."
+    source_ids:
+      - nyse-euronext-fy2010
+      - ghgp-product-standard
+  - rule_id: reconcile_supplier_boundaries
+    applies_to: "foreground_burden_allocation"
+    rule: "Trace exchange, provider and supplier coverage to the same examination and activity. Count matched physical flows once across supplier service inventories, internal measurement, invoices and reimbursements. Record monetary flows separately."
+    source_ids:
+      - nyse-regulatory-responsibility-2026
+      - ghgp-product-standard
+  - rule_id: deduplicate_examination_outputs
+    applies_to: "foreground_burden_allocation"
+    rule: "Link drafts, revised or derivative result versions, repeat delivery and receipt to the same exam and remit. Those records add no co-products. A separately commissioned and accepted eligible examination needs separate mandate and resource evidence."
+    source_ids:
+      - finra-routine-exam-sd2440
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_completion
+      process_id: "delegated_member_exam"
+      flow_role: "accepted_examination"
+      record_type: "Delegation, delivery and acceptance records"
+      raw_fields: "coded party and exam identifiers, authorization and remit reference, completion status, result version and lineage, transfer and exchange acceptance evidence, coarse study interval"
+      collection_method: "Reconcile the provider's completed result with the exchange's remit and acceptance of that same version. Keep different remits and unaccepted work separately traceable."
+      unit: "Item(s)"
+      frequency: "per examination and version update"
+      temporal_coverage: "authorized service through accepted closeout"
+      site_scope: "delegating exchange and provider interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "authority record, provider completion, transferred version and exchange confirmation"
+    - protocol_id: cp_electricity
+      process_id: "delegated_member_exam"
+      flow_role: "office_electricity"
+      record_type: "Meter and usage logs"
+      raw_fields: "supply region, voltage, kWh, hierarchy, metered period, covered work use, matching pool and driver"
+      collection_method: "Attribute dedicated loads, remove nested and vendor overlap, allocate remaining measured electricity by the matched resource driver."
+      unit: "kWh"
+      frequency: "each covered meter period"
+      temporal_coverage: "included office or remote work intervals"
+      site_scope: "covered provider and exchange work regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated readings, driver and supplier evidence, reconciled energy totals"
+    - protocol_id: cp_devices
+      process_id: "delegated_member_exam"
+      flow_role: "laptop_production"
+      record_type: "Device and use register"
+      raw_fields: "device type, matched production boundary, case usage and lifetime or interval total, life basis, vendor coverage"
+      collection_method: "Match device production to actual equipment. Allocate the device over supported use and reconcile previous and supplier shares."
+      unit: "Item(s)"
+      frequency: "per device and documented interval"
+      temporal_coverage: "included use and supported lifecycle basis"
+      site_scope: "attributable work regions and device supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset record, usage, lifetime or interval basis and component coverage"
+    - protocol_id: cp_suppliers
+      process_id: "delegated_member_exam"
+      flow_role: "hosted_computing"
+      record_type: "Purchased support and usage records"
+      raw_fields: "service type, unit and scope, verified attributable and total hours, infrastructure, power, network and geographic coverage"
+      collection_method: "Verify supplier service-hour definition and measured use for hosted computing. Record other applicable support in its own unit. Reconcile covered resources against onsite and other supplier inventories."
+      unit: "h"
+      frequency: "each supplier period"
+      temporal_coverage: "performance of included supplier service"
+      site_scope: "relevant supplier operating regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier unit and system boundary, documented resource use and overlap check"
+    - protocol_id: cp_materials
+      process_id: "delegated_member_exam"
+      flow_role: "office_paper, office_paper_waste"
+      record_type: "Consumable and waste transfer records"
+      raw_fields: "paper grade and mass, issue quantity, attributable share, separately collected paper and receiving route"
+      collection_method: "Match use and issue to the remit. Use measured mass or verified mass per purchased unit and match waste to treatment."
+      unit: "kg"
+      frequency: "each issue or waste transfer"
+      temporal_coverage: "actual use and attributed treatment"
+      site_scope: "attributable work and treatment regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "paper records, weight evidence, transfer and treatment records"
+    - protocol_id: cp_travel
+      process_id: "delegated_member_exam"
+      flow_role: "passenger_car, passenger_rail"
+      record_type: "Travel and reimbursement records"
+      raw_fields: "coded trip key, activity tag, completion, mode, distance, occupancy and coarse region as applicable"
+      collection_method: "Match completed trips to the examination and remove duplicates in provider, exchange and billing records. Exclude routine commuting and unrelated trips."
+      unit: "pkm"
+      frequency: "each completed eligible journey"
+      temporal_coverage: "included work travel periods"
+      site_scope: "travel regions and matched modal inventory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured or referenced distance, mode, completion and occupancy where needed"
+  calculation_rules:
+    - id: count_matched_examinations
+      applies_to: "accepted_examination"
+      rule: "Count unique eligible completed examinations for which the exchange accepted the same delivered result under the documented delegation. Reconcile versions and remove overlaps by coded exchange, remit and exam."
+      inputs:
+        - cp_completion
+      output: "accepted examinations in Item(s)"
+      source_ids:
+        - finra-routine-exam-sd2440
+        - nyse-regulatory-responsibility-2026
+    - id: attribute_physical_inputs
+      applies_to: "office_electricity, laptop_production, hosted_computing, office_paper, office_paper_waste"
+      rule: "Add directly measured exchanges and each residual resource pool multiplied by the attributable driver share. Match allocation scope, numerator units and service intervals. Attribute equipment production over documented total usage and match waste to the actual stream and route."
+      inputs:
+        - cp_electricity
+        - cp_devices
+        - cp_suppliers
+        - cp_materials
+      output: "attributed resources and waste in their own units"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_travel
+      applies_to: "passenger_car, passenger_rail"
+      rule: "Sum completed leg distances for the in-scope travelers of each verified mode. Reconcile shared journeys and any matched occupancy conversion."
+      inputs:
+        - cp_travel
+      output: "attributed passenger-kilometres by mode"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_resources
+      applies_to: "all inventory rows"
+      rule: "Divide attributed quantities by the positive accepted examination count for the same remit or documented cohort of comparable scopes and closure states. For a cohort count attributable failed or unaccepted closed work in the numerator once, alongside accepted work."
+      inputs:
+        - cp_completion
+        - "attributed exchange quantities"
+      output: "quantity per reference flow in the exchange's own unit"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_delegation_and_acceptance
+      applies_to: "accepted_examination"
+      requirement: "Verify the retained exchange role, eligible remit, provider performance, matched result and acceptance. Case completion summaries, shared agreements and payment alone provide insufficient evidence of the accepted result."
+      evidence: "cp_completion and traceable exchange acceptance"
+    - id: quality_inventory
+      applies_to: "all inventory rows"
+      requirement: "Require measured or justified allocated physical quantities and supplier scope. Track availability, representative scale and work mode, residual and excluded amounts, material gaps and allocation sensitivities."
+      evidence: "cp_electricity, cp_devices, cp_suppliers, cp_materials, cp_travel, pool reconciliations"
+    - id: quality_aggregation
+      applies_to: "all inventory rows"
+      requirement: "Preserve coded evidence references and aggregated non-identifying inventory. Record historic documents as service-boundary evidence. Use matched study records for activity amounts and quantities."
+      evidence: "Pseudonymous ledger and documented relationship between each measured resource and scope"
+validation_rules:
+  - rule_id: validate_delegated_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify authorized exchange, documented delegation scope and separate provider. Separate the eligible routine examination from operation, trading, audit, standalone data, investigations, sanctions, advice and subsequent external outcomes."
+    source_ids:
+      - unsd-cpc3-market-regulation
+      - nyse-regulatory-responsibility-2026
+      - nyse-euronext-fy2010
+  - rule_id: validate_reference
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify exactly 1 Item(s) for each qualifying examination whose remit, completion, received result version and exchange acceptance reconcile. Exclude duplicate versions and examinations under other or unresolved remits. Keep subsequent activity separately traceable."
+    source_ids:
+      - finra-routine-exam-sd2440
+      - nyse-regulatory-responsibility-2026
+  - rule_id: validate_resource_balance
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check material inputs, wastes and services for evidence and matching units. Verify positive denominators, complete allocation pools and coverage without overlap. Report material missing data and prevent a completeness claim when gaps remain."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Purchased delegated routine regulatory examination supplied to an authorized U.S. securities exchange"
+  downstream_use: "Service input for a comparable remit, work mode, resource boundary, geography and exchange–provider relationship"
+  allowed_use: "One evidenced completed and accepted routine delegated member examination or a comparable closed cohort"
+  excluded_use: "Market operation, trade activity, regulator audit, separate enforcement and follow-through, general regulatory sector averages and price-derived data"
+  required_metadata: "Coded parties and examination, delegation, scope, result lineage and acceptance, aggregated study period and coarse geography, work mode, covered resources and suppliers"
+  required_quality_disclosure: "Scope and acceptance evidence, market service exclusions, omitted and outstanding measurement, shared pools, allocated support and sensitivity to driver choices"
+  update_trigger: "Changes in delegated remit, acceptance, work mode, supplier, geography, resource technology or treatment scope"
+data_sources:
+  - id: "unsd-cpc3-market-regulation"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, printed p. 391, subclasses 71551 and 71552. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=391"
+    used_for: "Regulation and monitoring of financial markets and participants, distinct from financial market operations."
+  - id: "finra-routine-exam-sd2440"
+    type: "literature"
+    reference: "FINRA, notice SD-2440 of March 24, 2025, pp. 3–4, Recent Examinations and A. FINRA Routine Examinations. https://www.finra.org/sites/default/files/2025-04/SD-2440-Intesa-03-24-2025.pdf#page=3"
+    used_for: "Actual completed routine examination on behalf of NYSE and a documented result, with another examination separately described. The public notice supplies no exact exchange acceptance, delivery date or physical quantities."
+  - id: "nyse-regulatory-responsibility-2026"
+    type: "official_guidance"
+    reference: "SEC Release No. 34-104887, File No. SR-NYSE-2026-11, February 25, 2026, p. 5 n. 8, NYSE statement. https://www.sec.gov/files/rules/sro/nyse/2026/34-104887.pdf#page=5"
+    used_for: "Member examinations under a regulatory services agreement and the exchange's retained responsibility. No specific study remit, exact handover or physical quantities."
+  - id: "nyse-euronext-fy2010"
+    type: "literature"
+    reference: "NYSE Euronext, annual Form 10-K for fiscal year ended December 31, 2010, Part I, Item 1, NYSE Regulation, and Part II, Item 7, Professional Services, p. 55. https://www.sec.gov/Archives/edgar/data/1368007/000095012311019827/y86275e10vk.htm"
+    used_for: "Historical outsourced regulatory performance and wider paid service context, separate from the documented 2024 examination. No attributable fee or resource data for that examination."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional unit, boundary, physical evidence, data quality and allocation. No examination-specific amounts."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8961aea947476d353650c4d45a68d60522c3b6f57d2dabce2a318d186e597a29"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5646"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5646
+          line: 56
+          column: 1
+        end:
+          offset: 8142
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Verified regulatory services delegation and the authorized remit of a specific routine member examination |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Outsourced routine examination of a securities exchange member under an authorized U.S. exchange's stated delegation |\n| recursive_input_rule | Existing market and member records are starting information. Include only current attributable provider, exchange and required support work. Account for actual subcontracted resources with a matched supplier inventory or its covered components once. |\n| upstream_dataset_requirement | Match energy, hardware, hosted services, purchased support, supplies, transport and treatment to evidenced resource units, coverage, period, geography and technology. |\n| disclosure | Declare mandate and accepted result trace, roles, work mode, aggregate activity and resource coverage, omitted flows, allocations, bundled components and separately scoped follow-through. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `bound_delegated_work` | Include assignment administration, the provider's completed work, preparation and delivery of the result, and the exchange's directly attributable acceptance work. Include measured supplier or member support only when required for the same remit and separable from ordinary operations. Exclude ordinary market or member activity and unrelated oversight. | `unsd-cpc3-market-regulation` `finra-routine-exam-sd2440` `nyse-regulatory-responsibility-2026` `ghgp-product-standard` |\n| `bound_result_and_followthrough` | Verify result handover and acceptance against the same exam and delegation. Include necessary corrections and delivery closeout, and link derivative versions to the same output. Track further activity after acceptance separately. Exclude subsequent investigations, substantive remediation, disciplinary action and separate oversight from this completed examination. | `finra-routine-exam-sd2440` `nyse-regulatory-responsibility-2026` |\n| `retain_unaccepted_work` | Keep unaccepted, incomplete and withdrawn examinations separately identifiable with zero accepted outputs. For a representative cohort, include comparable closed unsuccessful work in the matching pool once. Keep unrelated assignments outside the cohort, with their share of shared resources reconciled. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 64
+          text: "# Delegated routine examination of a securities exchange member"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5646
+              line: 56
+              column: 1
+            end:
+              offset: 5667
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14646"
+      family: "allocation"
+      span:
+        start:
+          offset: 14646
+          line: 217
+          column: 1
+        end:
+          offset: 15821
+          line: 225
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocate_shared_work` | Attribute direct purchases and measured work first. Subdivide examination, market operations and separate regulatory assignments. Allocate residual pools by measured device use, occupied office hours or workload matched to the resource. Maintain same-period complete pool totals and test material allocation choices. | `nyse-euronext-fy2010` `ghgp-product-standard` |\n| `reconcile_supplier_boundaries` | Trace exchange, provider and supplier coverage to the same examination and activity. Count matched physical flows once across supplier service inventories, internal measurement, invoices and reimbursements. Record monetary flows separately. | `nyse-regulatory-responsibility-2026` `ghgp-product-standard` |\n| `deduplicate_examination_outputs` | Link drafts, revised or derivative result versions, repeat delivery and receipt to the same exam and remit. Those records add no co-products. A separately commissioned and accepted eligible examination needs separate mandate and resource evidence. | `finra-routine-exam-sd2440` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 64
+          text: "# Delegated routine examination of a securities exchange member"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14646
+              line: 217
+              column: 1
+            end:
+              offset: 14686
+              line: 217
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22668"
+      family: "validation"
+      span:
+        start:
+          offset: 22668
+          line: 255
+          column: 1
+        end:
+          offset: 23772
+          line: 263
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_delegated_scope` | Verify authorized exchange, documented delegation scope and separate provider. Separate the eligible routine examination from operation, trading, audit, standalone data, investigations, sanctions, advice and subsequent external outcomes. | `unsd-cpc3-market-regulation` `nyse-regulatory-responsibility-2026` `nyse-euronext-fy2010` |\n| `validate_reference` | Verify exactly 1 Item(s) for each qualifying examination whose remit, completion, received result version and exchange acceptance reconcile. Exclude duplicate versions and examinations under other or unresolved remits. Keep subsequent activity separately traceable. | `finra-routine-exam-sd2440` `nyse-regulatory-responsibility-2026` |\n| `validate_resource_balance` | Check material inputs, wastes and services for evidence and matching units. Verify positive denominators, complete allocation pools and coverage without overlap. Report material missing data and prevent a completeness claim when gaps remain. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 64
+          text: "# Delegated routine examination of a securities exchange member"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22668
+              line: 255
+              column: 1
+            end:
+              offset: 22690
+              line: 255
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_delegated_work"
+      identity_kind: "explicit"
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 6803
+          line: 71
+          column: 1
+        end:
+          offset: 7307
+          line: 71
+          column: 505
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_result_and_followthrough"
+      identity_kind: "explicit"
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 7308
+          line: 72
+          column: 1
+        end:
+          offset: 7780
+          line: 72
+          column: 473
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "retain_unaccepted_work"
+      identity_kind: "explicit"
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 7781
+          line: 73
+          column: 1
+        end:
+          offset: 8140
+          line: 73
+          column: 360
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_shared_work"
+      identity_kind: "explicit"
+      unit_id: "normative_14646"
+      source_span:
+        start:
+          offset: 14740
+          line: 221
+          column: 1
+        end:
+          offset: 15134
+          line: 221
+          column: 395
+    - pointer: "/allocation_rules/1"
+      rule_id: "reconcile_supplier_boundaries"
+      identity_kind: "explicit"
+      unit_id: "normative_14646"
+      source_span:
+        start:
+          offset: 15135
+          line: 222
+          column: 1
+        end:
+          offset: 15477
+          line: 222
+          column: 343
+    - pointer: "/allocation_rules/2"
+      rule_id: "deduplicate_examination_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_14646"
+      source_span:
+        start:
+          offset: 15478
+          line: 223
+          column: 1
+        end:
+          offset: 15819
+          line: 223
+          column: 342
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_delegated_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_22668"
+      source_span:
+        start:
+          offset: 22744
+          line: 259
+          column: 1
+        end:
+          offset: 23107
+          line: 259
+          column: 364
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_22668"
+      source_span:
+        start:
+          offset: 23108
+          line: 260
+          column: 1
+        end:
+          offset: 23468
+          line: 260
+          column: 361
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_22668"
+      source_span:
+        start:
+          offset: 23469
+          line: 261
+          column: 1
+        end:
+          offset: 23770
+          line: 261
+          column: 302
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 5646
+          line: 56
+          column: 1
+        end:
+          offset: 5667
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 5695
+          line: 60
+          column: 1
+        end:
+          offset: 6749
+          line: 67
+          column: 205
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14646"
+      source_span:
+        start:
+          offset: 14646
+          line: 217
+          column: 1
+        end:
+          offset: 14686
+          line: 217
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22668"
+      source_span:
+        start:
+          offset: 22668
+          line: 255
+          column: 1
+        end:
+          offset: 22690
+          line: 255
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8961aea947476d353650c4d45a68d60522c3b6f57d2dabce2a318d186e597a29"
+  generated_content_sha256: "sha256:17cf1c3377ab992e3aca32888eca376040349809aa55e66e36a4f7f62783fe77"

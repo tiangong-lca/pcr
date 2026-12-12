@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-services-auxiliary-to-financial-services-n-e-c
 title:
-  en-US: "Other services auxiliary to financial services n.e.c."
-  zh-CN: null
-status: scaffold
+  en-US: Other services auxiliary to financial services n.e.c.
+  zh-CN: 其他未另分类的金融辅助服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,49 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71599"
-    title: "Other services auxiliary to financial services n.e.c."
-    mapping_type: exact
+    title: Other services auxiliary to financial services n.e.c.
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: intake_electricity
+      reason: Match the actual intake site, electricity supply interface, geography and period.
+    - row_id: brokerage_paper
+      reason: Verify the actual uncoated paper grade and manufacturing boundary if used.
+    - row_id: submission_electricity
+      reason: Match the actual submission site supply and separate lender- or supplier-covered electricity.
+    - row_id: broker_workstation
+      reason: Verify the actual desktop workstation configuration and the production scope before attributing its use share.
+    - row_id: hosted_broker_submission
+      reason: Verify the separately supplied hosted mortgage submission service and its processed submission unit and coverage.
+    - row_id: hosted_case_storage
+      reason: Verify separate object storage scope, actual region, occupied GB-hours and replication.
+    - row_id: handoff_electricity
+      reason: Match actual broker handoff electricity and reconcile use already covered by earlier stages.
+    - row_id: discarded_broker_paper
+      reason: Verify the actual segregated office paper waste and its receiving treatment boundary.
+    - row_id: completed_repayment_arrangement
+      reason: No verified native exchange matches a completed borrower-engaged UK residential repayment mortgage brokerage arrangement.
+  evidence_limitations:
+    - DRN-3029058 records a completed repayment mortgage and quotes the successor lender confirming a separate intermediary payment by the original lender. The Ombudsman lacked an original payment record and exact amount and assessed payment as likely. The four other loans are outside the case scope used here.
+    - DRN-4566029 records a separate completed remortgage and finds that the borrowers paid the distinct broker fee. DRN8591442 records a completed remortgage and already-paid application fee while separately describing expected lender payment and disputed protection-related fees. Neither case establishes the first transaction's payment or terms.
+    - Public decisions establish historical service events and role distinctions. Resource quantities, ranges, location-specific supplier coverage and physical factors require matched foreground evidence.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T20:29:16Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-035.md#cpc-71599
+    code: "71599"
+    mapping_type: narrower
+    scope: 基于独立借款人委托的一项英国住房本息偿还抵押贷款有偿居间服务，资金已实际发放并交接，独立经纪工作和报酬按同一件核实。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-035.json

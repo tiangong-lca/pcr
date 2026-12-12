@@ -1,10 +1,784 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81125"
-  title: "Research and development services in environmental engineering"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-environmental-engineering"
+  classification_refs: "CPC 3.0 81125, narrower coverage"
+  covered_products: "Commissioned original environmental engineering research into regional direct potable reuse as a substitute for other potable supply options, comparing system operating energy and electricity-related greenhouse gases"
+  excluded_products: "Routine assessments, standalone water-process or water-infrastructure R&D, engineering design and permitting, water supply and wastewater treatment, construction, and own-account research originals"
+  representative_product: "Accepted regional potable water supply comparison research package"
+  production_route: "Establish the research baseline and scope → collect and reconcile water-system evidence → compare and test modeled alternatives → reproduce material results and hand over versioned evidence"
+  market_state: "Final research package with documented acceptance by the named recipient"
+functional_unit:
+  what: "Deliver original comparative evidence on the effects of direct potable reuse and alternative supplies on regional operating energy and electricity-related greenhouse gas emissions"
+  how_much: "One accepted research package for one defined regional commission"
+  how_well: "Agreed supply scenarios, equivalent modeled delivery conditions, traceable inputs, reproducible material results, sensitivity and limitations, and documented recipient acceptance"
+  how_long_or_cycle: "One authorized commission through acceptance, with attributable inventory closeout"
+  reference_flow_link: "accepted_water_supply_package"
+system_boundary:
+  rules:
+    - rule_id: boundary_research_work
+      applies_to: "Commissioning to closeout"
+      rule: "Include attributable scoping, data requests and interviews, project travel, data cleaning, model development, runs and reruns, quality review, documented handoff and attributable inventory closeout. Retain effort for failed runs and revised assumptions within the accepted commission."
+      source_ids:
+        - cec-regional-water-2023
+        - ghgp-product-standard-2011
+    - rule_id: boundary_separate_systems
+      applies_to: "Actual research activity and scenario evidence"
+      rule: "Record the energy and material resources of performing the research. Keep historical plant metering and modeled treatment, conveyance, imported water, desalination, construction, residual management and future electricity mixes in the scenario evidence where applicable. Do not enter them as interactions of the research service or deduct projected energy savings, water displacement or emissions effects from its inventory. Screen scope changes involving physical trials or installation separately."
+      source_ids:
+        - cec-regional-water-2023
+        - ghgp-product-standard-2011
+    - rule_id: boundary_supply_and_end
+      applies_to: "Research inputs, outputs and downstream use"
+      rule: "Include attributable upstream provision of electricity, equipment and purchased services and actual campaign-caused waste logistics and treatment. Stop the service at accepted handoff, retaining attributable closeout records. Separate recipient operation of the research model after handoff, infrastructure implementation, facility operation and forecast impacts."
+      source_ids:
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized commission with a named recipient, baseline, unresolved comparative question, study scope and supplier responsibilities"
+  starting_condition_role: "Start of attributable project activity, with linked upstream supply and treatment inventories"
+  product_classification_scope: "CPC 3.0 81125 limited to externally commissioned original regional potable supply comparison research"
+  recursive_input_rule: "For same-category purchased work, link a scope-matched supplier inventory or expand its primary activities. Reconcile supplier and on-site records at the purchasing boundary and use one representation per activity."
+  upstream_dataset_requirement: "Match site electricity interface, transport vehicle and basis, laptop configuration, supplier compute region and capacity, and any actual waste route"
+  disclosure: "Declare technical and inventory boundaries, exclusions and cutoff, supplier and resource coverage, observed and modeled scenario inputs, acceptance and remaining uncertainty"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted regional potable water supply comparison research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - Commission
+    - "supplier and named recipient"
+    - "project ID and accepted version"
+    - "original question and baseline"
+    - region
+    - "systems and data periods"
+    - "modeled water volume"
+    - quality
+    - "service point and time horizon"
+    - "scenarios and indicators"
+    - reproducibility
+    - "uncertainty and deviations"
+    - "actual sites"
+    - "suppliers and inventory cutoff"
+    - "acceptance evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Link the commission ID and accepted package version to cp_acceptance and record 1 item for the covered package."
+  - id: inventory_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Service package count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Record each exchange per reference flow using the physical numerator unit for that exchange."
+  - id: electricity_energy
+    applies_to: "research_grid_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve site, grid interface and interval. Convert each applicable electrical energy amount using 1 kWh = 3.6 MJ."
+  - id: scenario_measure
+    applies_to: "modeled supply alternatives"
+    required_property_ref:
+      name: "Water volume and operating energy intensity"
+      uuid: ""
+    required_unit: "Declared volume and intensity units"
+    rule: "Compare alternatives after harmonizing delivered volume, water quality, service point and period. Disclose losses and distinguish energy or emissions intensity from totals. Keep these indicators in the research record."
+process_map:
+  - id: compare_supply
+    name: "Collect evidence and develop comparative scenarios"
+    inclusion: "required"
+    inclusion_condition: "All qualifying commissions"
+    role: "Establish baseline, provenance, comparable outcomes and technical uncertainty"
+    quantitative_reference: "per reference flow"
+  - id: handoff_closeout
+    name: "Verify results, deliver and close inventory"
+    inclusion: "required"
+    inclusion_condition: "All qualifying commissions, with physical disposition conditional on actual activity"
+    role: "Reproduction and review, acceptance and inventory reconciliation"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: compare_supply
+    label: "Collect evidence and develop comparative scenarios"
+    inputs:
+      product:
+        - row_id: research_grid_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Track attributable grid electricity used in research and handoff, including modelling, rewrites, storage and facility support covered by the site's meters. Assign it once to this inventory row and retain stage records. Exclude electricity already represented by an external computing supplier's boundary. Use calc_site_electricity to aggregate attribution and convert energy."
+          amount:
+            expression: "Attributable delivered electricity from cp_site_electricity, converted from kWh to MJ per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site_electricity
+              source_ids:
+                - ghgp-product-standard-2011
+                - nist-si-energy
+            ranges: []
+        - row_id: research_laptop
+          role: "Laptop computer"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include the attributable upstream provision of laptops used by the research team across the project. Keep actual ownership, configuration and dedication or reuse evidence. Apply the campaign share under calc_laptop to the production inventory and avoid adding components already covered."
+          amount:
+            expression: "Sum attributable laptop equivalents using cp_laptop usage and lifetime records, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: gasoline_car_travel
+          role: "Gasoline passenger car transport"
+          name: "Gasoline passenger car transport"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Use this input only for evidenced gasoline passenger-car trips attributable to research, including site visits or interviews. Use vehicle distance with a vehicle-distance dataset, so multiple researchers sharing the vehicle do not multiply the distance. Use calc_trip to aggregate actual legs. Record other vehicle and transport modes individually when material."
+          amount:
+            expression: "Aggregate unique attributable vehicle legs from cp_trip, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - cec-regional-water-2023
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: supplier_virtual_machine
+          role: "Hosted virtual machine computing"
+          name: "Hosted virtual machine computing"
+          flow_type: "product"
+          property_unit: "Instance runtime / instance-hour"
+          description: "Include separately purchased virtual machine computing when traceable workload hours accrue to the project. Distinguish provider, region and instance configuration. Keep failed and repeated workloads, and use the matching supplier service or its evidenced physical inventory once."
+          amount:
+            expression: "Sum attributable recorded instance-hours by region and instance configuration from cp_supplier_compute, per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier_compute
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handoff_closeout
+    label: "Verify results, deliver and close inventory"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_water_supply_package
+          role: "Accepted regional potable water supply comparison research package"
+          name: "Accepted regional potable water supply comparison research package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Control the handoff by unique project ID, version and an acceptance record linked to the delivered files, with access or rights provisions sufficient to reproduce the material results."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - oecd-frascati-2015
+                - cec-regional-water-2023
+            ranges: []
+      waste:
+        - row_id: end_of_life_laptop
+          role: "Discarded laptop computer"
+          name: "Discarded laptop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record this output only when an actual laptop discard is attributable to the project. Track separate component streams separately. Asset retention, continued use and return to an owner require reconciliation and do not establish waste generation."
+          amount:
+            expression: "Use attributable net mass from cp_discard and match the actual receiving route, per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_discard
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "Project and supplier boundaries"
+    rule: "Subdivide by attribution to project, stage, meter, trip or workload. Reconcile overlapping meter, asset and supplier scopes. Include failed and repeated work where attributable to the accepted research package."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocate_shared
+    applies_to: "Shared sites, computers and commissioned support"
+    rule: "Use a justified causal physical driver with project and total use on the same boundary and interval. Assess sensitivity for material shared loads and residual facility use. Use labor records only as evidenced activity drivers. Contracts, remuneration and processing charges are financial records and do not specify a physical exchange quantity."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocate_package
+    applies_to: "Multiple files, mixed contracts and downstream effects"
+    rule: "Count the accepted deliverable once. Subdivide a mixed commission and document any independently supplied material product under the same allocation priority. Treat papers, tables and model files that support the package as constituent evidence. Retain any consequences of alternative water supply choices in the scenario comparison only."
+    source_ids:
+      - cec-regional-water-2023
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_scenarios
+      process_id: "compare_supply"
+      flow_role: "Research design and technical evidence"
+      record_type: "Commission, source register and execution ledger"
+      raw_fields: "Question and baseline; scenario IDs; sources, dates, geography, quality, volume and delivery point; data vintage and status; versions, parameters, runs, exceptions and limitations"
+      collection_method: "Store traceable source extracts with authorized access. Keep observed facility data, published estimates and projections marked individually. Freeze assumptions and hashes for accepted inputs, data transformations and outputs. Log failed and repeated analyses."
+      unit: "record"
+      frequency: "Each scenario and material change"
+      temporal_coverage: "Authorization through accepted model version"
+      site_scope: "Supplier research sites and modeled geography recorded separately"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Research plan, source lineage, run index, dated assumption and sensitivity registers"
+    - protocol_id: cp_site_electricity
+      process_id: "compare_supply"
+      flow_role: "Actual site electricity attributable to all stages"
+      record_type: "Meter and physical workload records"
+      raw_fields: "Site, grid interface, time window, meter hierarchy, active electricity, dedicated loads, shared interval and denominator, measured device power and duration"
+      collection_method: "Collect attributable meter readings. For shared metering, remove directly assigned loads and split the material residual by documented physical use. Estimate where necessary from measured power and matching use duration. Reconcile site totals and keep supplier workloads distinct."
+      unit: "kWh"
+      frequency: "Each attributable interval"
+      temporal_coverage: "From project setup through handoff and attributable closeout"
+      site_scope: "Each actual occupied site and relevant meter"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter hierarchy and reconciliation, power observations, intervals and allocation basis"
+    - protocol_id: cp_laptop
+      process_id: "compare_supply"
+      flow_role: "Laptop production share"
+      record_type: "Asset and usage register"
+      raw_fields: "Unique asset, model, included parts, ownership, use hours, actual or evidenced lifetime use, disposition"
+      collection_method: "Join project usage to the asset ledger. Separate dedicated and reusable devices. Establish lifetime use on the same usage basis for reusable devices, and reconcile purchased items and equipment already accounted for in supplier coverage."
+      unit: "item"
+      frequency: "Each use period and closeout"
+      temporal_coverage: "Commission period with evidenced useful-life basis"
+      site_scope: "Actual research devices and their owners"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Purchase or loan record, usage log, lifetime assumption and disposition"
+    - protocol_id: cp_trip
+      process_id: "compare_supply"
+      flow_role: "Passenger-car travel"
+      record_type: "Trip records"
+      raw_fields: "Project and trip ID, mode, vehicle fuel, project distance, occupants, purpose and overlap with supplier coverage"
+      collection_method: "Read mileage logs or documented routes for actual attributable vehicle trips. Reconcile shared trips and use a consistent vehicle-km basis."
+      unit: "vehicle-km"
+      frequency: "Each actual trip"
+      temporal_coverage: "Research inception through attributable project closeout"
+      site_scope: "Actual trip legs"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Mileage or routing evidence; reason for attribution"
+    - protocol_id: cp_supplier_compute
+      process_id: "compare_supply"
+      flow_role: "Purchased VM work"
+      record_type: "Provider workload and service-boundary records"
+      raw_fields: "Provider, region, instance type and size, job/tenant ID, interval, duration, retransmissions or repeats, service and supplier-inventory coverage"
+      collection_method: "Export provider runtime records mapped to project workloads. Reconcile virtual machine time and file versions, including failed and repeated runs, and account for supplier resources once."
+      unit: "instance-hour"
+      frequency: "Each project workload"
+      temporal_coverage: "Initiation through project-caused use at closeout"
+      site_scope: "Actual contracted compute regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage export and provider scope, region and configuration"
+    - protocol_id: cp_acceptance
+      process_id: "handoff_closeout"
+      flow_role: "Accepted deliverable"
+      record_type: "Commission, handoff and acceptance evidence"
+      raw_fields: "Commission ID, supplier and recipient, approved scope and changes, release ID, file or hash index, verification result, limitations, delivery and acceptance references and dates"
+      collection_method: "Match the delivered report, inputs or access route, executable model or equivalent calculation record and scenario outputs to the accepted scope. Reproduce material results within declared tolerance and document accepted deviations. Confirm acceptance against a recipient record."
+      unit: "item"
+      frequency: "Once for each accepted package"
+      temporal_coverage: "From authorization through documented acceptance"
+      site_scope: "Service supplier and named recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked release manifest, replay results, and recipient acceptance"
+    - protocol_id: cp_discard
+      process_id: "handoff_closeout"
+      flow_role: "Project-caused laptop waste"
+      record_type: "Asset disposition and treatment records"
+      raw_fields: "Asset ID, condition, net mass, ownership, transfer date, cause, receiving carrier and treatment route"
+      collection_method: "Reconcile asset status against weighing and waste handoff records. Confirm actual discard, separate detached components and distinguish reuse or return."
+      unit: "kg"
+      frequency: "Each actual disposition"
+      temporal_coverage: "Through documented campaign-caused disposition or stated cutoff"
+      site_scope: "Service sites and waste receivers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weighing, custody and treatment records"
+  calculation_rules:
+    - id: calc_site_electricity
+      applies_to: "research_grid_electricity"
+      rule: "Sum directly attributable delivered electricity by site and interval and add non-overlapping shares of residual shared electricity for the same site and interval. For estimates based on workload, use measured average power times logged duration within the allocated boundary. Multiply kWh by 3.6 to report MJ."
+      inputs:
+        - cp_site_electricity
+      output: "MJ of site electricity per reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+        - nist-si-energy
+    - id: calc_laptop
+      applies_to: "research_laptop"
+      rule: "Count evidenced dedicated assets with no further use in full. For reusable assets, divide attributable use time by independently supported lifetime use time on the same basis and apply the share to each corresponding production inventory. Reconcile overlaps before summing asset equivalents."
+      inputs:
+        - cp_laptop
+      output: "Laptop equivalents per reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_trip
+      applies_to: "gasoline_car_travel"
+      rule: "Sum attributable distance for each unique vehicle leg. For mixed-purpose legs, use a supported share of the actual activity and document the driver. Account for each shared vehicle leg once and match a scoped transport dataset."
+      inputs:
+        - cp_trip
+      output: "Vehicle-km per reference flow by matched vehicle scope"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_scenario_comparison
+      applies_to: "Technical results only"
+      rule: "For each scenario, reconcile water losses to a common delivered volume and declared delivery point. Express operating electricity and related emissions as intensities for the same equivalent service, using time- and supplier-matched scenario factors. Report totals on that same volume and period. Test uncertain supply availability, interfacility dependencies, non-treatment energy and electricity trajectories for material shifts or reversals of the comparison."
+      inputs:
+        - cp_scenarios
+      output: "Versioned result and sensitivity tables outside the research service inventory"
+      source_ids:
+        - cec-regional-water-2023
+  data_quality_requirements:
+    - id: dq_scenario_trace
+      applies_to: "Scenario input and output evidence"
+      requirement: "Trace one representative result from each scenario through the declared model version and inputs. Distinguish observed, estimated, extrapolated and prospective values; label assumptions affecting comparability and any site-specific processes handled through break-even analysis."
+      evidence: "Source and version register, verification record and sensitivity analysis"
+    - id: dq_inventory_coverage
+      applies_to: "Actual service resources"
+      requirement: "Test metered and estimated activities for geographic, technical and temporal fit with the commissioned project. Reconcile site meter hierarchies, supplier boundaries and shared-resource allocations. Document material omissions and unresolved values or routes before closing the inventory."
+      evidence: "Resource and supplier records, stated cutoff, documented exclusions and reasoned estimates"
+    - id: dq_acceptance_scope
+      applies_to: "Reference output"
+      requirement: "Tie acceptance to the qualifying research scope, version, material scenarios, committed quality and agreed deviations. Preserve inconclusive research results and version history without inflating output count."
+      evidence: "Signed or traceable recipient signoff matched to scope, version and coverage"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "Commission and package"
+    rule: "Confirm that the commissioned result addresses unresolved environmental system-level comparisons and meets the five R&D criteria. Verify the named recipient and acceptance of the covered package. A public final report is evidence of work and does not replace the acceptance record."
+    source_ids:
+      - unsd-cpc3-81125
+      - oecd-frascati-2015
+      - cec-regional-water-2023
+  - rule_id: validate_comparability
+    applies_to: "Research model"
+    rule: "Check declared equivalent flow, quality, service point and period, evidence provenance, versioned reproduction and uncertain alternatives. Verify that the sensitivity results identify conditions affecting the comparison and disclose unmodeled processes and the limits of extrapolation."
+    source_ids:
+      - cec-regional-water-2023
+  - rule_id: validate_inventory
+    applies_to: "Foreground amounts, allocation and environmental effects"
+    rule: "Verify that actual research resources link to the accepted package, including in-scope failed and repeated work. Check conversion, source and supplier boundaries, shared-asset shares and confirmed waste treatment. Exclude modeled supply-system flows and avoided burdens from the service ledger. Treat material unknown amounts, unmatched flow identities and unverified routes as unresolved for dataset use."
+    source_ids:
+      - cec-regional-water-2023
+      - ghgp-product-standard-2011
+      - nist-si-energy
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory of performing one accepted regional potable water supply comparison research project"
+  downstream_use: "Secondary dataset or background input for a study requiring a comparable commissioned research service"
+  allowed_use: "Reuse where research question, regional and scenario coverage, input and output quality, acceptance, supplier scope and resource attribution are comparable"
+  excluded_use: "Potable water provision, pilot or full-scale treatment, engineering design, environmental benefits of implementation and generic factors for all environmental engineering R&D"
+  required_metadata: "Commission, final version and acceptance; research region, studied time horizons, equivalent delivery assumptions and uncertainty; project sites, activity periods, supply and allocation scope, and inventory cutoff"
+  required_quality_disclosure: "Measured, estimated and missing resource loads; primary coverage, supplier and asset limitations; material scenario assumptions, reproducibility and excluded effects"
+  update_trigger: "Reassess on a material change in research question, region or comparison scope, accepted deliverable, supplier arrangement, execution resources or end boundary"
+data_sources:
+  - id: "unsd-cpc3-81125"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=405), printed p. 405, subclasses 81121, 81122 and 81125; [printed p. 410, subclass 81400](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=410)"
+    used_for: "Classification scope for environmentally sustainable engineering, life cycle assessment, industrial ecology and recycling R&D, distinction from water-treatment process or civil engineering R&D, and own-account originals."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), chapter 2, paragraphs 2.5–2.20"
+    used_for: "Criteria for original qualifying research and transferable or reproducible outcomes."
+  - id: "cec-regional-water-2023"
+    type: "literature"
+    reference: "[Chow, DeShazo and Moghaddam, The Energy Implications of Greater Reliance on Direct Potable Reuse Water Recycling in Import-Reliant Regions, CEC-500-2023-026, May 2023](https://www.energy.ca.gov/sites/default/files/2023-05/CEC-500-2023-026.pdf), cover, title verso and preface, contract 300-15-006-03; §§2.1–2.5, Tables 1–6; §3.4, Table 8; §§3.5.1–3.5.2, Table 9 and Figure 11"
+    used_for: "First-party evidence of the supplier, recipient, delivered comparative method, equivalent modeled volumes and time-varying electricity and emissions assumptions. Table 8 tests wastewater availability and interfacility independence; §2.5.1 uses break-even treatment of variable downstream distribution and residual management. These are engineering analysis records, with no physical inventory for the research service or recipient acceptance record."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), chapters 6–9 and 11"
+    used_for: "Service inventory scope, boundary, data collection, subdivision, allocation and uncertainty."
+  - id: "nist-si-energy"
+    type: "official_guidance"
+    reference: "[NIST Guide for the Use of the International System of Units, SP 811, Appendix B.9](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9), energy section"
+    used_for: "Conversion from kWh to MJ."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:fc324abf475c0c643ef62e36e1021de0fcd6ef7af6e6dac37a9b85a8a1443fa2"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7015"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7015
+          line: 61
+          column: 1
+        end:
+          offset: 9713
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized commission with a named recipient, baseline, unresolved comparative question, study scope and supplier responsibilities |\n| starting_condition_role | Start of attributable project activity, with linked upstream supply and treatment inventories |\n| product_classification_scope | CPC 3.0 81125 limited to externally commissioned original regional potable supply comparison research |\n| recursive_input_rule | For same-category purchased work, link a scope-matched supplier inventory or expand its primary activities. Reconcile supplier and on-site records at the purchasing boundary and use one representation per activity. |\n| upstream_dataset_requirement | Match site electricity interface, transport vehicle and basis, laptop configuration, supplier compute region and capacity, and any actual waste route |\n| disclosure | Declare technical and inventory boundaries, exclusions and cutoff, supplier and resource coverage, observed and modeled scenario inputs, acceptance and remaining uncertainty |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_research_work | Commissioning to closeout | Include attributable scoping, data requests and interviews, project travel, data cleaning, model development, runs and reruns, quality review, documented handoff and attributable inventory closeout. Retain effort for failed runs and revised assumptions within the accepted commission. | cec-regional-water-2023; ghgp-product-standard-2011 |\n| boundary_separate_systems | Actual research activity and scenario evidence | Record the energy and material resources of performing the research. Keep historical plant metering and modeled treatment, conveyance, imported water, desalination, construction, residual management and future electricity mixes in the scenario evidence where applicable. Do not enter them as interactions of the research service or deduct projected energy savings, water displacement or emissions effects from its inventory. Screen scope changes involving physical trials or installation separately. | cec-regional-water-2023; ghgp-product-standard-2011 |\n| boundary_supply_and_end | Research inputs, outputs and downstream use | Include attributable upstream provision of electricity, equipment and purchased services and actual campaign-caused waste logistics and treatment. Stop the service at accepted handoff, retaining attributable closeout records. Separate recipient operation of the research model after handoff, infrastructure implementation, facility operation and forecast impacts. | ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 312
+              line: 9
+              column: 65
+          text: "# Research and development services in environmental engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7015
+              line: 61
+              column: 1
+            end:
+              offset: 7036
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16566"
+      family: "allocation"
+      span:
+        start:
+          offset: 16566
+          line: 195
+          column: 1
+        end:
+          offset: 17896
+          line: 203
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_direct | Project and supplier boundaries | Subdivide by attribution to project, stage, meter, trip or workload. Reconcile overlapping meter, asset and supplier scopes. Include failed and repeated work where attributable to the accepted research package. | ghgp-product-standard-2011 |\n| allocate_shared | Shared sites, computers and commissioned support | Use a justified causal physical driver with project and total use on the same boundary and interval. Assess sensitivity for material shared loads and residual facility use. Use labor records only as evidenced activity drivers. Contracts, remuneration and processing charges are financial records and do not specify a physical exchange quantity. | ghgp-product-standard-2011 |\n| allocate_package | Multiple files, mixed contracts and downstream effects | Count the accepted deliverable once. Subdivide a mixed commission and document any independently supplied material product under the same allocation priority. Treat papers, tables and model files that support the package as constituent evidence. Retain any consequences of alternative water supply choices in the scenario comparison only. | cec-regional-water-2023; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 312
+              line: 9
+              column: 65
+          text: "# Research and development services in environmental engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16566
+              line: 195
+              column: 1
+            end:
+              offset: 16606
+              line: 195
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26414"
+      family: "validation"
+      span:
+        start:
+          offset: 26414
+          line: 234
+          column: 1
+        end:
+          offset: 27819
+          line: 242
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | Commission and package | Confirm that the commissioned result addresses unresolved environmental system-level comparisons and meets the five R&D criteria. Verify the named recipient and acceptance of the covered package. A public final report is evidence of work and does not replace the acceptance record. | unsd-cpc3-81125; oecd-frascati-2015; cec-regional-water-2023 |\n| validate_comparability | Research model | Check declared equivalent flow, quality, service point and period, evidence provenance, versioned reproduction and uncertain alternatives. Verify that the sensitivity results identify conditions affecting the comparison and disclose unmodeled processes and the limits of extrapolation. | cec-regional-water-2023 |\n| validate_inventory | Foreground amounts, allocation and environmental effects | Verify that actual research resources link to the accepted package, including in-scope failed and repeated work. Check conversion, source and supplier boundaries, shared-asset shares and confirmed waste treatment. Exclude modeled supply-system flows and avoided burdens from the service ledger. Treat material unknown amounts, unmatched flow identities and unverified routes as unresolved for dataset use. | cec-regional-water-2023; ghgp-product-standard-2011; nist-si-energy |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 312
+              line: 9
+              column: 65
+          text: "# Research and development services in environmental engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26414
+              line: 234
+              column: 1
+            end:
+              offset: 26436
+              line: 234
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_research_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7015"
+      source_span:
+        start:
+          offset: 8212
+          line: 76
+          column: 1
+        end:
+          offset: 8607
+          line: 76
+          column: 396
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_separate_systems"
+      identity_kind: "explicit"
+      unit_id: "normative_7015"
+      source_span:
+        start:
+          offset: 8608
+          line: 77
+          column: 1
+        end:
+          offset: 9242
+          line: 77
+          column: 635
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_supply_and_end"
+      identity_kind: "explicit"
+      unit_id: "normative_7015"
+      source_span:
+        start:
+          offset: 9243
+          line: 78
+          column: 1
+        end:
+          offset: 9711
+          line: 78
+          column: 469
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_16566"
+      source_span:
+        start:
+          offset: 16679
+          line: 199
+          column: 1
+        end:
+          offset: 16974
+          line: 199
+          column: 296
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_16566"
+      source_span:
+        start:
+          offset: 16975
+          line: 200
+          column: 1
+        end:
+          offset: 17421
+          line: 200
+          column: 447
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_package"
+      identity_kind: "explicit"
+      unit_id: "normative_16566"
+      source_span:
+        start:
+          offset: 17422
+          line: 201
+          column: 1
+        end:
+          offset: 17894
+          line: 201
+          column: 473
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26414"
+      source_span:
+        start:
+          offset: 26509
+          line: 238
+          column: 1
+        end:
+          offset: 26899
+          line: 238
+          column: 391
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_comparability"
+      identity_kind: "explicit"
+      unit_id: "normative_26414"
+      source_span:
+        start:
+          offset: 26900
+          line: 239
+          column: 1
+        end:
+          offset: 27257
+          line: 239
+          column: 358
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_26414"
+      source_span:
+        start:
+          offset: 27258
+          line: 240
+          column: 1
+        end:
+          offset: 27817
+          line: 240
+          column: 560
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7015"
+      source_span:
+        start:
+          offset: 7015
+          line: 61
+          column: 1
+        end:
+          offset: 7036
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7015"
+      source_span:
+        start:
+          offset: 7064
+          line: 65
+          column: 1
+        end:
+          offset: 8139
+          line: 72
+          column: 191
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16566"
+      source_span:
+        start:
+          offset: 16566
+          line: 195
+          column: 1
+        end:
+          offset: 16606
+          line: 195
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26414"
+      source_span:
+        start:
+          offset: 26414
+          line: 234
+          column: 1
+        end:
+          offset: 26436
+          line: 234
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:fc324abf475c0c643ef62e36e1021de0fcd6ef7af6e6dac37a9b85a8a1443fa2"
+  generated_content_sha256: "sha256:6cf641dd414d13137f1737bcfa2987d2d718b4a6349c43a82466eb070c45779e"

@@ -1,10 +1,926 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82400"
-  title: "Insolvency and receivership services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.insolvency-and-receivership-services"
+  classification_refs: "CPC 3.0 82400, Insolvency and receivership services (narrower scope)"
+  covered_products: "Administration following appointment as liquidator for one ceased-trading insolvent private limited company in England or Wales under CVL, with no physical estate asset handling by the practice and no creditor distribution"
+  excluded_products: "Standalone advice and pre-appointment assistance, solvent liquidation and strike-off, compulsory winding up, receivership, bankruptcy trusteeship, restructuring and rescue administration, separately procured legal or accounting work, estate trading and operating activity, physical asset recovery, valuation, sale, transport and treatment, and cases with creditor distributions"
+  representative_product: "Completed administration of a creditor-facing voluntary winding-up case"
+  production_route: "Assumption of appointment → review records and investigate as required → manage creditor communications and claim status → deliver final account and release notice as applicable → resolve pre-filing issues and verify registrar filing"
+  market_state: "Completed practitioner service with a delivered final account and evidenced filing of that account and the release statement"
+functional_unit:
+  what: "Administer one qualifying CVL under one continuous appointment mandate, provide the final account to the required company members and creditors, and file the final account and release statement with the registrar"
+  how_much: "One completed company-case administration"
+  how_well: "Match the effective appointment, recipient delivery evidence, final account and confirmed filing to the same company and proceeding. Record the status of objections and any corrections or resubmissions."
+  how_long_or_cycle: "From effective appointment to verified filing. Include actual case activity during the release-notice interval and any pre-filing rework."
+  reference_flow_link: "completed_cvl"
+system_boundary:
+  rules:
+    - rule_id: b_mandate
+      applies_to: "Intake, investigation and creditor work"
+      rule: "Include appointment intake, case setup, review of accounts and property status, case-specific inquiries, periodic checks, creditor contact and status tracking, claims screening and status reconciliation when claims arrive, and the recorded no-distribution outcome. Distinguish estimated liabilities, received proofs and dispositions in the evidence. Include review and correspondence needed to establish a nil outcome."
+      source_ids:
+        - unsd-cpc3-insolvency
+        - uk-cvl-workflow
+        - badesha-final-account
+        - crown-jules-final-account
+    - rule_id: b_completion
+      applies_to: "Delivery and filing"
+      rule: "Include reports and notices, the final-account review and delivery to eligible recipients, handling requests or objections within the service interval, and filed-version verification. Track rejected filings, resubmissions, superseded drafts and duplicate notices under the same case. Include the practitioner's own notice preparation and any procured publication identifiable to that work. The registrar's receiving, keeping and publishing the register, Gazette publication of the later dissolution, creditor responses on the creditor side and later case work are outside the practitioner service."
+      source_ids:
+        - uk-final-account-act
+        - uk-final-account-rules
+        - badesha-register
+        - badesha-final-account
+    - rule_id: b_separate_work
+      applies_to: "Pre-appointment, estate and other services"
+      rule: "Exclude separately ordered preparation of the statement of affairs and pre-appointment advice or convening work, any independently purchased legal or accounting deliverable, the insolvent company's operating activity, banking and financing of the company, and physical valuation, recovery, sale, transport or disposal of its property. Include the practitioner's administrative review of the estate and coordination within the selected route. Screen for actual physical handling. If the practice handles physical estate assets or administers a distribution, use a different case scope."
+      source_ids:
+        - unsd-cpc3-insolvency
+        - badesha-statement
+        - badesha-final-account
+        - crown-jules-final-account
+        - guest-it-final-account
+    - rule_id: b_resource_screen
+      applies_to: "Attributable resources"
+      rule: "Collect office and remote work energy, equipment use, supplier IT, records storage and transfer, printing, posting, in-scope notice publication, actual case travel and waste where used. Add separate atomic exchanges for material applicable supplies, modes, fuels, waste routes and direct emissions. Include required pre-filing preservation of records. Disclose post-filing storage and any other work cut off at filing."
+      source_ids:
+        - badesha-final-account
+        - crown-jules-final-account
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Effective appointment of the practitioner for one qualifying company and CVL"
+  starting_condition_role: "Appointment, existing estate records and the statement of affairs are information inputs. Include the practitioner's post-appointment intake and reconciliation."
+  product_classification_scope: "Creditor-facing operation of the defined CVL service within CPC 3.0 subclass 82400"
+  recursive_input_rule: "For a delegated part of the same case, link the provider's measured purchased service or inventory its attributable component resources. Reconcile scope and activity identifiers with the practice's records and count shared resources once."
+  upstream_dataset_requirement: "Match each purchased input to the actual supplier process, geography, time, technology, measurement basis and responsibility. Disclose missing quantities, uncertain scope and omitted material layers."
+  disclosure: "Identify the appointment and closure evidence, included office-holder tasks and resource layers, client-ordered work, estate activities, filing and notice responsibilities, and any exclusions with their evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed administration of a creditor-facing voluntary winding-up case"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "jurisdiction and CVL route"
+    - "pseudonymous company and proceeding key"
+    - "ceased trading and estate work scope"
+    - "effective appointment and practitioner role"
+    - "member and creditor reporting scope"
+    - "claim status and property outcome and distribution status"
+    - "final account version and delivery and registered filing evidence"
+    - "release objection and rework status"
+    - "service dates"
+    - "practice and supplier locations"
+    - "excluded work and unresolved data"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_closed_case
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count the matched company and proceeding key once at verified completion using cp_case. Use per reference flow for inventory amounts."
+  - id: electricity_unit
+    applies_to: "office_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Retain meter kWh and the supply location and period. Convert attributable electricity using 1 kWh = 3.6 MJ."
+process_map:
+  - id: cvl_admin
+    name: "Administer and close the CVL case"
+    inclusion: "required"
+    inclusion_condition: "One qualifying appointment, completed eligible member and creditor reporting, and matched final-account filing"
+    role: "Integrated practitioner activity and service output"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: cvl_admin
+    label: "Administer and close the CVL case"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Premises electricity"
+          name: "Low-voltage alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use separately matched supply rows for electricity at the practice and any remote work site used. Define whether the metered total already covers workstations, printers or on-site computing."
+          amount:
+            expression: "Attribute metered electricity to the case and convert to MJ."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: laptop
+          role: "Manufacture of laptop used for casework"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used, record the attributable manufactured laptop share separately from operating electricity. Add separate equipment rows for materially different devices and disclosed infrastructure layers."
+          amount:
+            expression: "Multiply actual configured device mass by the ratio of case use to total lifetime use measured with the same activity driver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_device
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_storage
+          role: "Purchased electronic case-file storage"
+          name: "Hosted electronic record storage service"
+          flow_type: "product"
+          property_unit: "Data storage over time / GB h"
+          description: "If purchased, match the supplier's delivered storage unit, location and inventory. Quantify separate compute and network layers when material and outside the storage dataset. The case duration alone supplies no storage quantity."
+          amount:
+            expression: "Sum measured case storage volume by interval and multiply each volume by its elapsed hours within the case boundary."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: print_paper
+          role: "Paper consumed in printing"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when office printing consumes paper for the case. Include prototypes, misprints and repeat mailings. Use sheets drawn from stock or record printed sheets with a waste reconciliation. Screen separately for envelopes and other print consumables used."
+          amount:
+            expression: "Measure paper mass or multiply the number of sheets drawn by sheet area and evidenced grammage, with conversion to kg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: letter_post
+          role: "Postal carriage of case letters"
+          name: "Domestic letter postal delivery service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "If letters were posted, match each dispatch to its actual carrier, service class, mass band and destination region. Include actual related redispatches and distinguish postal carriage from the practice's own print material."
+          amount:
+            expression: "Count evidenced dispatched letters by the matching actual delivery service, including redispatches."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_post
+              source_ids:
+                - crown-jules-final-account
+                - ghg-product-standard
+            ranges: []
+        - row_id: notice_publication
+          role: "Purchased publication of a statutory notice"
+          name: "Publication service for a statutory insolvency notice"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When the practitioner purchases publication for an in-boundary appointment or case notice, match the instruction to the notice as published. Later dissolution announcements are registry status evidence."
+          amount:
+            expression: "Count the purchased placements evidenced by the publication record, including corrections published as distinct placements."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_notice
+              source_ids:
+                - crown-jules-final-account
+                - ghg-product-standard
+            ranges: []
+        - row_id: rail_travel
+          role: "Case-related passenger rail travel"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Include attributable rail trips where evidenced. Use a separate matching row for each other actual mode and separate fuel and direct emissions when the practice operates a vehicle itself. A registration address or travel charge alone establishes neither a journey nor its mode."
+          amount:
+            expression: "Multiply actual leg distance by the number of case travellers and apportion any multi-purpose journey by an evidenced activity split."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_cvl
+          role: "Completed administration of a creditor-facing voluntary winding-up case"
+          name: "Completed administration of a creditor-facing voluntary winding-up case"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the matched delivery and filing for one company and proceeding. Letters, notices, claims, reports and registry events carry no additional service count."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_case
+              source_ids:
+                - uk-final-account-act
+                - uk-final-account-rules
+                - badesha-final-account
+            ranges: []
+      waste:
+        - row_id: office_paper_waste
+          role: "Paper waste from the practice"
+          name: "Waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record office-generated paper sent for treatment inside the service boundary. Link the evidenced handling and treatment route, including secure destruction where used. Estate property and paper delivered to recipients lie outside this waste row."
+          amount:
+            expression: "Use measured attributable paper waste or a documented share of a measured paper-only waste batch."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "Case and provider layers"
+    rule: "Assign direct meters, activity and suppliers to the case first. For a shared measured pool, match site and time and use a resource-linked driver such as measured device hours under comparable load, occupied workstation time for a supported premises pool, or measured storage over time. Include all users of the pool, reconcile allocated shares and residuals to the measured total and test plausible alternative drivers for material shared layers."
+    source_ids:
+      - ghg-product-standard
+      - crown-jules-final-account
+  - rule_id: a_scope_overlap
+    applies_to: "Shared staff and purchased services"
+    rule: "Split hours and resources by the contracted tasks actually performed and the responsible provider. Keep pre-appointment assistance, distinct estate work and independently bought services separate even when paid from the same estate account. When an in-boundary supplier's inventory already covers postage, electricity, storage or other components, record the overlap once."
+    source_ids:
+      - ghg-product-standard
+      - crown-jules-final-account
+      - guest-it-final-account
+  - rule_id: a_single_output
+    applies_to: "Completed case"
+    rule: "Document counts, creditor claims, dividends, fee approvals, collections, asset values, asset abandonment and avoided loss provide no additional product or environmental credit. Treat money as financial metadata. Retain resources for research with a nil outcome, rejected submissions and unbilled work within the eligible service."
+    source_ids:
+      - badesha-final-account
+      - crown-jules-final-account
+      - ghg-product-standard
+  - rule_id: a_incomplete_cases
+    applies_to: "Failed, transferred and unfinished work"
+    rule: "Assign traceable rework to its own case. Preserve work on incomplete or transferred cases with zero eligible output until reconciled. For a representative provider average use a declared matched cohort, reconcile carry-in and carry-out and include attributable failed-case or overhead work of that cohort. Disclose excluded or unassigned residuals."
+    source_ids:
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "cvl_admin"
+      flow_role: "Completed case"
+      record_type: "Appointment and closure trail"
+      raw_fields: "Pseudonymous company-case key, route and mandate, timeline, statement-of-affairs version, claimant status, delivery or attempt log, notice and release status, signed final version, filed version and receipt"
+      collection_method: "Match controlled records to the appointment, dispatch or portal delivery trail and registered filing"
+      unit: "Item(s)"
+      frequency: "Per event"
+      temporal_coverage: "Effective appointment through verified filing"
+      site_scope: "Practice and recipient interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Appointment, final case ledger, recipient evidence and authoritative registry acknowledgement"
+    - protocol_id: cp_activity
+      process_id: "cvl_admin"
+      flow_role: "Attribution support"
+      record_type: "Work and exception log"
+      raw_fields: "Activity code, case key, actor role, supplier, date, elapsed work time, task stage, outcome, revision and responsibility"
+      collection_method: "Join time or work records and distinct ordered work to the case. Record real time for rework, including unbilled work."
+      unit: "h"
+      frequency: "Per event"
+      temporal_coverage: "Appointment through filing"
+      site_scope: "All recorded work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Case task ledger, staff records and supplier scope"
+    - protocol_id: cp_power
+      process_id: "cvl_admin"
+      flow_role: "Premises electricity"
+      record_type: "Meter and usage logs"
+      raw_fields: "Supply site, voltage and geography, interval kWh, case and total activity driver, devices covered"
+      collection_method: "Reconcile meter and interval-matched usage records, using submetering where available"
+      unit: "kWh"
+      frequency: "Each meter interval"
+      temporal_coverage: "Appointment through filing"
+      site_scope: "In-scope work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter read or utility statement, attribution logs and residual reconciliation"
+    - protocol_id: cp_device
+      process_id: "cvl_admin"
+      flow_role: "Laptop manufacture"
+      record_type: "Asset and use records"
+      raw_fields: "Device configuration, net mass, case use, total lifetime use, replacement and life evidence"
+      collection_method: "Reconcile matched stock or manufacturer data and device duty logs. Document assumed useful life and uncertainty."
+      unit: "kg"
+      frequency: "Each used asset"
+      temporal_coverage: "Case window and device service life"
+      site_scope: "Device use sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset register, matched device data and use records"
+    - protocol_id: cp_storage
+      process_id: "cvl_admin"
+      flow_role: "Hosted record storage"
+      record_type: "Supplier usage and scope"
+      raw_fields: "Region, storage volumes, interval hours, case share, backups, transfer and compute inclusions"
+      collection_method: "Reconcile case volume and intervals with vendor metering and declared supplier coverage"
+      unit: "GB h"
+      frequency: "Each billed or measured interval"
+      temporal_coverage: "Appointment through filing"
+      site_scope: "Hosting region and service boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Vendor usage export, scope and upstream inventory"
+    - protocol_id: cp_paper
+      process_id: "cvl_admin"
+      flow_role: "Office printing paper"
+      record_type: "Supply and print records"
+      raw_fields: "Grade, sheet count, size, grammage, issue or weight record, printed and rejected sheets"
+      collection_method: "Reconcile job and stock issue logs or weigh case supplies"
+      unit: "kg"
+      frequency: "Per issue or print run"
+      temporal_coverage: "Appointment through filing"
+      site_scope: "Printing sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Print log, stock record and paper specification"
+    - protocol_id: cp_post
+      process_id: "cvl_admin"
+      flow_role: "Postal carriage"
+      record_type: "Dispatch and carrier records"
+      raw_fields: "Case key, dispatch and repetition id, destination region, service class, weight band, delivered quantity evidence"
+      collection_method: "Match dispatch batches to actual carrier manifest and retain the records for redispatched items"
+      unit: "Item(s)"
+      frequency: "Per dispatch"
+      temporal_coverage: "Appointment through filing"
+      site_scope: "Dispatch site and delivery region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Manifest or verified mailroom record"
+    - protocol_id: cp_notice
+      process_id: "cvl_admin"
+      flow_role: "Statutory notice publication"
+      record_type: "Publisher records"
+      raw_fields: "Case key, instruction, notice type, publication reference, channel, supplier and correction linkage"
+      collection_method: "Match separately purchased placements to published notices and verify supplier scope"
+      unit: "Item(s)"
+      frequency: "Per published placement"
+      temporal_coverage: "Appointment through filing"
+      site_scope: "Publisher and applicable distribution region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Order and published record with dated identifier"
+    - protocol_id: cp_travel
+      process_id: "cvl_admin"
+      flow_role: "Passenger rail travel"
+      record_type: "Itinerary and work log"
+      raw_fields: "Case activity, actual mode, distance per leg, travellers, shared-purpose split"
+      collection_method: "Match attributable completed journeys to tickets or logs and verifiable route distance"
+      unit: "passenger-km"
+      frequency: "Per completed leg"
+      temporal_coverage: "Appointment through filing"
+      site_scope: "Actual routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Itinerary, carrier or work travel records"
+    - protocol_id: cp_waste
+      process_id: "cvl_admin"
+      flow_role: "Waste office paper"
+      record_type: "Waste dispatch or batch record"
+      raw_fields: "Site, stream, batch mass, case share, handling and treatment destination"
+      collection_method: "Weigh separately or reconcile batch allocation to physical material use and treatment records"
+      unit: "kg"
+      frequency: "Each dispatch or weighed batch"
+      temporal_coverage: "Appointment through filing"
+      site_scope: "Work site and receiving treatment facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weight, stream-specific transfer evidence and treatment identification"
+  calculation_rules:
+    - id: count_unique
+      applies_to: "completed_cvl"
+      rule: "Count distinct matched case keys with both final-account delivery and verified filing. For a single eligible case, the count is one."
+      inputs:
+        - cp_case
+      output: "eligible completed case count"
+      source_ids:
+        - uk-final-account-act
+        - uk-final-account-rules
+    - id: allocate_pool
+      applies_to: "office_electricity, laptop, hosted_storage, office_paper_waste"
+      rule: "Deduct direct assignments from the overlapping measured pool and remove their drivers before allocating the remainder. Multiply the remaining measured quantity by the case driver divided by the total remaining driver for the same resource and interval. Reconcile direct and allocated shares and residuals to the measured total. Convert allocated kWh to MJ with factor 3.6."
+      inputs:
+        - cp_power
+        - cp_device
+        - cp_storage
+        - cp_waste
+        - cp_activity
+      output: "attributable environmental exchange"
+      source_ids:
+        - ghg-product-standard
+    - id: per_completed_case
+      applies_to: "all inventory rows"
+      rule: "For a single case sum actual attributable exchanges. For a defined completed-case average select a route-matched cohort by appointment window. Follow each case to completion or evidenced non-completion, reconcile transfers and unresolved carry-over, and divide the in-scope cohort totals by its unique eligible completed case count. Disclose the cohort and unmatched resources. A zero denominator yields no product average."
+      inputs:
+        - cp_case
+        - cp_activity
+        - "attributable environmental exchanges"
+      output: "amount per reference flow"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_case
+      applies_to: "Completion trail"
+      requirement: "Require the matched appointment, final account and dispatch evidence for required recipients, the release-objection record and verified filing. Public historical files prove the reported scope and recorded registry events with limited delivery and workload detail."
+      evidence: "Controlled company-case records, source versions and receipt"
+    - id: dq_activity
+      applies_to: "Activity and allocation"
+      requirement: "Reconcile staff and provider scopes, sites, time and outcome. Distinguish zero by evidence, inapplicable by scope, and unknown. For shared data document driver, numerator, denominator, period, residual and uncertainty."
+      evidence: "Working papers, time logs, meters and supplier scope"
+    - id: dq_gaps
+      applies_to: "Physical inventory"
+      requirement: "Verify actual travel, print, mail, purchased notice publication, IT hosting, backup, digital transfer, storage, equipment, office heat and waste coverage. Document exclusion basis and quantify each material applicable exchange with matching evidence, or flag the inventory gap."
+      evidence: "Process and supply screening with records or justified gaps"
+validation_rules:
+  - rule_id: v_route
+    applies_to: "Case eligibility"
+    rule: "Require documented insolvency, the practice's office-holder role, ceased trading, the declared England or Wales CVL proceeding, no physical estate asset handling by the practice, and no creditor distribution. Disclose adjacent commissioned work and estate activity."
+    source_ids:
+      - unsd-cpc3-insolvency
+      - uk-cvl-workflow
+      - badesha-final-account
+  - rule_id: v_count
+    applies_to: "Reference output"
+    rule: "Require the same company-case key, effective appointment, matching final account and required recipient delivery trail and verified registrar filing. Retain unresolved objections, failed notices and resubmissions as case evidence. Exclude unfinished cases from the count, link duplicate registry records to the same output, and treat GAZ2 as later status evidence."
+    source_ids:
+      - uk-final-account-act
+      - uk-final-account-rules
+      - badesha-register
+  - rule_id: v_finance
+    applies_to: "Amounts and evidence"
+    rule: "Reject an exchange quantity or allocation derived solely from fees, claim face value, expenses, dividends, estate receipts or case duration. Verify documented activity and preserve separate financial fields for estimated, charged, reimbursed and paid amounts when needed."
+    source_ids:
+      - badesha-final-account
+      - crown-jules-final-account
+      - ghg-product-standard
+  - rule_id: v_coverage
+    applies_to: "Inventory"
+    rule: "Require matching units, time and location, actual vendor coverage and overlap reconciliation. Report unevidenced material quantities as gaps. Review route and supplier comparability before aggregation."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "Attributional unit process for one qualifying completed CVL case or a documented route-matched average"
+  downstream_use: "Inventory of practitioner administration purchased or supplied within an identified company or service value chain"
+  allowed_use: "Compare route-consistent administration records when completion evidence, scope and resource coverage align"
+  excluded_use: "Legal advice or compliance determination, estate footprint, fees or dividend forecasting, recovery or carbon credits, extrapolation to other jurisdictions or insolvency procedures"
+  required_metadata: "Reference qualifiers, role and activity scope, site and period coverage, reconciliation of case records and totals, technology and supplier boundaries, source provenance and overlaps"
+  required_quality_disclosure: "Actual or modelled resource basis, data gaps and cut-offs, shared-resource drivers and residuals, rework, privacy-preserving evidence and any selected cohort design"
+  update_trigger: "Change in service route, mandatory closure records, resource model, supplier coverage or material representativeness"
+data_sources:
+  - id: "unsd-cpc3-insolvency"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=413), PDF p. 413, subclass 82400"
+    used_for: "Operational assistance to insolvent businesses and creditors within the broader subclass"
+  - id: "uk-cvl-workflow"
+    type: "official_guidance"
+    reference: "[GOV.UK, Arrange liquidation with your creditors](https://www.gov.uk/liquidate-your-company/creditors-voluntary-liquidation), arrangement and appointment"
+    used_for: "Insolvent-company CVL route and appointment"
+  - id: "uk-final-account-act"
+    type: "standard"
+    reference: "[Insolvency Act 1986, section 106](https://www.legislation.gov.uk/ukpga/1986/45/section/106), subsections (1)–(4)"
+    used_for: "Delivery to members and non-opted-out creditors, notice and filing"
+  - id: "uk-final-account-rules"
+    type: "standard"
+    reference: "[Insolvency (England and Wales) Rules 2016](https://www.legislation.gov.uk/uksi/2016/1024/contents), rules 6.28 and 18.14"
+    used_for: "Required final-account scope, creditor notices, objection period and release"
+  - id: "badesha-register"
+    type: "dataset"
+    reference: "[Companies House, Badesha 11653461 insolvency case 1](https://find-and-update.company-information.service.gov.uk/company/11653461/insolvency) and [filing history](https://find-and-update.company-information.service.gov.uk/company/11653461/filing-history), 600 and LIQ02 on 7 August 2024, LIQ14 on 12 April 2025, GAZ2 on 12 July 2025"
+    used_for: "Appointment, qualifying proceeding, matching filings and later dissolution"
+  - id: "badesha-statement"
+    type: "dataset"
+    reference: "[Badesha LIQ02 statement of affairs](https://find-and-update.company-information.service.gov.uk/company/11653461/filing-history/MzQzMTAyNzE0M2FkaXF6a2N4/document?download=0&format=pdf#page=5), PDF pp. 5–8"
+    used_for: "Directors' opening evidence, nil estimated value of tools and estimate of liabilities"
+  - id: "badesha-final-account"
+    type: "dataset"
+    reference: "[Badesha LIQ14 and final account](https://find-and-update.company-information.service.gov.uk/company/11653461/filing-history/MzQ2MTQ1MDM3NmFkaXF6a2N4/document?download=0&format=pdf), PDF pp. 1–3, 6–8 and 9–10"
+    used_for: "Named provider, investigation, creditor status, unpaid appointment, receipts and payments, filing and generic expense policy"
+  - id: "crown-jules-final-account"
+    type: "dataset"
+    reference: "[Companies House, Crown Jules Media 09258906 LIQ14 and final account](https://find-and-update.company-information.service.gov.uk/company/09258906/filing-history/MzM2NzU4MzcyNGFkaXF6a2N4/document?download=0&format=pdf), sections 3–5 and Appendices A–C"
+    used_for: "Distinct practitioner work, actual office-holder payment, statement-of-affairs payment lines, time categories and paid statutory advertising and postage"
+  - id: "guest-it-final-account"
+    type: "dataset"
+    reference: "[Companies House, Guest IT 07379800 LIQ14 and final account](https://find-and-update.company-information.service.gov.uk/company/07379800/filing-history/MzQ0NzExNDA2MmFkaXF6a2N4/document?download=0&format=pdf#page=14), PDF p. 14, section 5"
+    used_for: "Direct evidence of separately paid pre-appointment assistance"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–9"
+    used_for: "Activity boundary, data quality and subdivision or physical allocation of shared measured resources"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:551603a4d6ecafd3bbf513afd1e9b1eea52431aa55eecba3de67bb163440e4eb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6668"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6668
+          line: 57
+          column: 1
+        end:
+          offset: 10576
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Effective appointment of the practitioner for one qualifying company and CVL |\n| starting_condition_role | Appointment, existing estate records and the statement of affairs are information inputs. Include the practitioner's post-appointment intake and reconciliation. |\n| product_classification_scope | Creditor-facing operation of the defined CVL service within CPC 3.0 subclass 82400 |\n| recursive_input_rule | For a delegated part of the same case, link the provider's measured purchased service or inventory its attributable component resources. Reconcile scope and activity identifiers with the practice's records and count shared resources once. |\n| upstream_dataset_requirement | Match each purchased input to the actual supplier process, geography, time, technology, measurement basis and responsibility. Disclose missing quantities, uncertain scope and omitted material layers. |\n| disclosure | Identify the appointment and closure evidence, included office-holder tasks and resource layers, client-ordered work, estate activities, filing and notice responsibilities, and any exclusions with their evidence. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_mandate | Intake, investigation and creditor work | Include appointment intake, case setup, review of accounts and property status, case-specific inquiries, periodic checks, creditor contact and status tracking, claims screening and status reconciliation when claims arrive, and the recorded no-distribution outcome. Distinguish estimated liabilities, received proofs and dispositions in the evidence. Include review and correspondence needed to establish a nil outcome. | unsd-cpc3-insolvency; uk-cvl-workflow; badesha-final-account; crown-jules-final-account |\n| b_completion | Delivery and filing | Include reports and notices, the final-account review and delivery to eligible recipients, handling requests or objections within the service interval, and filed-version verification. Track rejected filings, resubmissions, superseded drafts and duplicate notices under the same case. Include the practitioner's own notice preparation and any procured publication identifiable to that work. The registrar's receiving, keeping and publishing the register, Gazette publication of the later dissolution, creditor responses on the creditor side and later case work are outside the practitioner service. | uk-final-account-act; uk-final-account-rules; badesha-register; badesha-final-account |\n| b_separate_work | Pre-appointment, estate and other services | Exclude separately ordered preparation of the statement of affairs and pre-appointment advice or convening work, any independently purchased legal or accounting deliverable, the insolvent company's operating activity, banking and financing of the company, and physical valuation, recovery, sale, transport or disposal of its property. Include the practitioner's administrative review of the estate and coordination within the selected route. Screen for actual physical handling. If the practice handles physical estate assets or administers a distribution, use a different case scope. | unsd-cpc3-insolvency; badesha-statement; badesha-final-account; crown-jules-final-account; guest-it-final-account |\n| b_resource_screen | Attributable resources | Collect office and remote work energy, equipment use, supplier IT, records storage and transfer, printing, posting, in-scope notice publication, actual case travel and waste where used. Add separate atomic exchanges for material applicable supplies, modes, fuels, waste routes and direct emissions. Include required pre-filing preservation of records. Disclose post-filing storage and any other work cut off at filing. | badesha-final-account; crown-jules-final-account; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 218
+              line: 9
+              column: 1
+            end:
+              offset: 292
+              line: 9
+              column: 75
+          text: "# Administration of an insolvent company's creditors' voluntary winding up"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6668
+              line: 57
+              column: 1
+            end:
+              offset: 6689
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19239"
+      family: "allocation"
+      span:
+        start:
+          offset: 19239
+          line: 234
+          column: 1
+        end:
+          offset: 21280
+          line: 243
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Case and provider layers | Assign direct meters, activity and suppliers to the case first. For a shared measured pool, match site and time and use a resource-linked driver such as measured device hours under comparable load, occupied workstation time for a supported premises pool, or measured storage over time. Include all users of the pool, reconcile allocated shares and residuals to the measured total and test plausible alternative drivers for material shared layers. | ghg-product-standard; crown-jules-final-account |\n| a_scope_overlap | Shared staff and purchased services | Split hours and resources by the contracted tasks actually performed and the responsible provider. Keep pre-appointment assistance, distinct estate work and independently bought services separate even when paid from the same estate account. When an in-boundary supplier's inventory already covers postage, electricity, storage or other components, record the overlap once. | ghg-product-standard; crown-jules-final-account; guest-it-final-account |\n| a_single_output | Completed case | Document counts, creditor claims, dividends, fee approvals, collections, asset values, asset abandonment and avoided loss provide no additional product or environmental credit. Treat money as financial metadata. Retain resources for research with a nil outcome, rejected submissions and unbilled work within the eligible service. | badesha-final-account; crown-jules-final-account; ghg-product-standard |\n| a_incomplete_cases | Failed, transferred and unfinished work | Assign traceable rework to its own case. Preserve work on incomplete or transferred cases with zero eligible output until reconciled. For a representative provider average use a declared matched cohort, reconcile carry-in and carry-out and include attributable failed-case or overhead work of that cohort. Disclose excluded or unassigned residuals. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 218
+              line: 9
+              column: 1
+            end:
+              offset: 292
+              line: 9
+              column: 75
+          text: "# Administration of an insolvent company's creditors' voluntary winding up"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19239
+              line: 234
+              column: 1
+            end:
+              offset: 19279
+              line: 234
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28848"
+      family: "validation"
+      span:
+        start:
+          offset: 28848
+          line: 276
+          column: 1
+        end:
+          offset: 30407
+          line: 285
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_route | Case eligibility | Require documented insolvency, the practice's office-holder role, ceased trading, the declared England or Wales CVL proceeding, no physical estate asset handling by the practice, and no creditor distribution. Disclose adjacent commissioned work and estate activity. | unsd-cpc3-insolvency; uk-cvl-workflow; badesha-final-account |\n| v_count | Reference output | Require the same company-case key, effective appointment, matching final account and required recipient delivery trail and verified registrar filing. Retain unresolved objections, failed notices and resubmissions as case evidence. Exclude unfinished cases from the count, link duplicate registry records to the same output, and treat GAZ2 as later status evidence. | uk-final-account-act; uk-final-account-rules; badesha-register |\n| v_finance | Amounts and evidence | Reject an exchange quantity or allocation derived solely from fees, claim face value, expenses, dividends, estate receipts or case duration. Verify documented activity and preserve separate financial fields for estimated, charged, reimbursed and paid amounts when needed. | badesha-final-account; crown-jules-final-account; ghg-product-standard |\n| v_coverage | Inventory | Require matching units, time and location, actual vendor coverage and overlap reconciliation. Report unevidenced material quantities as gaps. Review route and supplier comparability before aggregation. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 218
+              line: 9
+              column: 1
+            end:
+              offset: 292
+              line: 9
+              column: 75
+          text: "# Administration of an insolvent company's creditors' voluntary winding up"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28848
+              line: 276
+              column: 1
+            end:
+              offset: 28870
+              line: 276
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_mandate"
+      identity_kind: "explicit"
+      unit_id: "normative_6668"
+      source_span:
+        start:
+          offset: 7972
+          line: 72
+          column: 1
+        end:
+          offset: 8538
+          line: 72
+          column: 567
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_6668"
+      source_span:
+        start:
+          offset: 8539
+          line: 73
+          column: 1
+        end:
+          offset: 9265
+          line: 73
+          column: 727
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_separate_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6668"
+      source_span:
+        start:
+          offset: 9266
+          line: 74
+          column: 1
+        end:
+          offset: 10033
+          line: 74
+          column: 768
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_resource_screen"
+      identity_kind: "explicit"
+      unit_id: "normative_6668"
+      source_span:
+        start:
+          offset: 10034
+          line: 75
+          column: 1
+        end:
+          offset: 10574
+          line: 75
+          column: 541
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_19239"
+      source_span:
+        start:
+          offset: 19352
+          line: 238
+          column: 1
+        end:
+          offset: 19890
+          line: 238
+          column: 539
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_scope_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_19239"
+      source_span:
+        start:
+          offset: 19891
+          line: 239
+          column: 1
+        end:
+          offset: 20397
+          line: 239
+          column: 507
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_single_output"
+      identity_kind: "explicit"
+      unit_id: "normative_19239"
+      source_span:
+        start:
+          offset: 20398
+          line: 240
+          column: 1
+        end:
+          offset: 20839
+          line: 240
+          column: 442
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_incomplete_cases"
+      identity_kind: "explicit"
+      unit_id: "normative_19239"
+      source_span:
+        start:
+          offset: 20840
+          line: 241
+          column: 1
+        end:
+          offset: 21278
+          line: 241
+          column: 439
+    - pointer: "/validation_rules/0"
+      rule_id: "v_route"
+      identity_kind: "explicit"
+      unit_id: "normative_28848"
+      source_span:
+        start:
+          offset: 28943
+          line: 280
+          column: 1
+        end:
+          offset: 29304
+          line: 280
+          column: 362
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_28848"
+      source_span:
+        start:
+          offset: 29305
+          line: 281
+          column: 1
+        end:
+          offset: 29767
+          line: 281
+          column: 463
+    - pointer: "/validation_rules/2"
+      rule_id: "v_finance"
+      identity_kind: "explicit"
+      unit_id: "normative_28848"
+      source_span:
+        start:
+          offset: 29768
+          line: 282
+          column: 1
+        end:
+          offset: 30151
+          line: 282
+          column: 384
+    - pointer: "/validation_rules/3"
+      rule_id: "v_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_28848"
+      source_span:
+        start:
+          offset: 30152
+          line: 283
+          column: 1
+        end:
+          offset: 30405
+          line: 283
+          column: 254
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6668"
+      source_span:
+        start:
+          offset: 6668
+          line: 57
+          column: 1
+        end:
+          offset: 6689
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6668"
+      source_span:
+        start:
+          offset: 6717
+          line: 61
+          column: 1
+        end:
+          offset: 7899
+          line: 68
+          column: 230
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19239"
+      source_span:
+        start:
+          offset: 19239
+          line: 234
+          column: 1
+        end:
+          offset: 19279
+          line: 234
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28848"
+      source_span:
+        start:
+          offset: 28848
+          line: 276
+          column: 1
+        end:
+          offset: 28870
+          line: 276
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:551603a4d6ecafd3bbf513afd1e9b1eea52431aa55eecba3de67bb163440e4eb"
+  generated_content_sha256: "sha256:c4b5d2006be1050802a61d99e76325fa7cc1e212b9c394c09fe8649f6a4208bc"

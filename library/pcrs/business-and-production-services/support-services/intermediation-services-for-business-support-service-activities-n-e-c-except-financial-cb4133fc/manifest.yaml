@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-services-for-business-support-service-activities-n-e-c-except-financial-cb4133fc
 title:
-  en-US: "Intermediation services for business support service activities n.e.c., except financial intermediation"
-  zh-CN: null
-status: scaffold
+  en-US: Fee-bearing primary mobile ticket intermediation for third-party live events
+  zh-CN: 第三方现场活动的收费一级市场移动电子票中介服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,38 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85890"
-    title: "Intermediation services for business support service activities n.e.c., except financial intermediation"
-    mapping_type: exact
+    title: Intermediation services for business support service activities n.e.c., except financial intermediation
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  semantic_boundary: A separate ticketing agent supplies primary mobile ticket intermediation under an independent organizer's authority for a single U.S. live entertainment event, through availability of one operative admission ticket and documented collection of the agent's service fee.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: completed_ticket_intermediation
+      reason: No verified Tiangong product flow UUID for the defined agent service output. Native evidence supports the count property and unit group only.
+    - row_id: ticketing_site_electricity
+      reason: The applicable low-voltage supply market and compatible Tiangong flow require the actual operating and supply records.
+    - row_id: ticketing_platform_hosting
+      reason: No verified Tiangong flow UUID or native usage basis for the actual managed application hosting service.
+    - row_id: payment_processing
+      reason: No verified Tiangong flow UUID for the bounded outsourced card processing operation.
+  unresolved_evidence:
+    - Actual matched order, issue and fee records, metering and supplier activity, additional atomic exchanges, amounts and ranges, and compatible upstream data are required for a foreground study. The public evidence supports the supplied service, not a physical inventory or route-average denominator.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T18:58:42Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-027.md#cpc-85890
+    code: "85890"
+    mapping_type: narrower
+    scope: One first-issue mobile admission made available to its original purchaser by a distinct ticket sales agent with a reconciled collected fee, for a single independent U.S. live-event organizer. Count issued admissions and deduplicate reissues from the same admission.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-027.json

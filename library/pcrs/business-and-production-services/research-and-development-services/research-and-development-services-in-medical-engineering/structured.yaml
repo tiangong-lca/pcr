@@ -1,10 +1,1151 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81128"
-  title: "Research and development services in medical engineering"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-medical-engineering"
+  classification_refs: "CPC 3.0 81128, narrower scope of externally commissioned or authorized physical slope-adaptive prosthetic ankle-foot experimental development"
+  covered_products: "Commissioned or authorized experimental development of a physical slope-adaptive prosthetic ankle-foot prototype with traceable bench and authorized usability evidence delivered in an accepted research package"
+  excluded_products: "Generic hydraulic and mechanical component R&D, routine fitting and rehabilitation, clinical treatment, routine certification, recurring manufacture, retail and ordinary device use"
+  representative_product: "Accepted slope-adaptive prosthetic ankle-foot research package"
+  production_route: "Authorized question and baseline → physical build or adaptation → bench and authorized usability investigation → evidence handoff and attributable disposition"
+  market_state: "Versioned research package accepted by the named authorized recipient"
+functional_unit:
+  what: "Deliver the engineering and usability evidence package of a slope-adaptive prosthetic ankle-foot prototype"
+  how_much: "One accepted research package"
+  how_well: "Agreed research question and test coverage, identified as-built and as-tested configurations, traceable bench records, privacy-safe usability evidence, documented deviations and results, and acceptance of the identified version"
+  how_long_or_cycle: "One authorized campaign through recipient acceptance, with campaign-caused disposition followed through the declared inventory cutoff"
+  reference_flow_link: "accepted_package"
+system_boundary:
+  rules:
+    - rule_id: boundary_build
+      applies_to: "prototype engineering"
+      rule: "Include attributable design, machining, assembly and changes to all builds that contributed to the authorized evidence, including failed or scrapped iterations. Separate dedicated purchases, carry-in assets, recipient-supplied parts and transfers between sites."
+      source_ids:
+        - sbir-saf-phase-ii-award
+        - oecd-frascati-2015
+        - ghgp-product-standard-2011
+    - rule_id: boundary_bench
+      applies_to: "physical bench campaign"
+      rule: "Include setup, instrumentation, calibration attributable to the project, performed runs, investigations of failures and retests. Link bench records to the same tested configuration or a documented lineage. Retain the directly measured functional or structural end point, the actual apparatus and the conditions represented by each run. Keep award work plans and earlier clutch runs distinct from executed hydraulic-prototype bench tests."
+      source_ids:
+        - sbir-saf-phase-ii-award
+        - nickel-clutch-2014
+        - ghgp-product-standard-2011
+    - rule_id: boundary_usability
+      applies_to: "authorized prototype usability campaign"
+      rule: "Include only incremental research-specific setup, device provisioning, visits or remote sessions, transport and follow-up linked to executed usability work and to the tested version. Exclude usual care and ordinary participant activities. Preserve aggregated activity evidence and protect the original records."
+      source_ids:
+        - lloyd-saf-pilot-2024
+        - dyreson-saf-pilot-2025
+    - rule_id: boundary_closeout
+      applies_to: "handoff, disposition and downstream stages"
+      rule: "Include attributable record analysis, reproducible evidence handoff and campaign-caused return, transfer, reuse or treatment through the cutoff. Exclude license payments, clinical follow-on usage, predicted performance benefits and commercial production. Record later research separately unless the same accepted scope explicitly includes it."
+      source_ids:
+        - va-prosthetic-foot-transfer-2026
+        - fillauer-traverse-av
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized device-in-use research question with a known baseline, defined recipient, participating sites and initial prototype and test-asset stock"
+  starting_condition_role: "Attributable research and upstream supply through accepted handoff, including campaign-caused disposition through the declared cutoff"
+  product_classification_scope: "CPC 3.0 81128 limited to authorized experimental development of a physical slope-adaptive prosthetic ankle-foot prototype and accepted research evidence"
+  recursive_input_rule: "Link a verified supplier inventory or capture its physical foreground activities once. Do not duplicate a parent assembly and its contents or an outsourced test and the underlying inventory."
+  upstream_dataset_requirement: "Match each activity to its actual material grade or device configuration, test asset, electricity interface and geography, transport mode and waste receiving route."
+  disclosure: "Report study identifiers and time windows, actual bench and usability coverage, earlier and later phase boundaries, supplier and site roles, resource gaps, physical dispositions and the cutoff."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted slope-adaptive prosthetic ankle-foot research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Authorization and recipient"
+    - "package ID and accepted version"
+    - "principal engineering question and baseline"
+    - "build and tested configuration"
+    - "engineering and usability campaign identifiers and sites"
+    - "agreed and actual evidence coverage with deviations"
+    - "outcome and applicability limits"
+    - "dated acceptance"
+    - "supplier scope"
+    - "disposition and allocation with inventory cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Record one Item(s) for the package and version with dated acceptance under cp_delivery."
+  - id: package_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Express every exchange per declared reference flow and preserve each numerator unit."
+  - id: electrical_energy
+    applies_to: "electricity inputs"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve the metered supply boundary and convert electricity at 3.6 MJ per kWh. Exclude estimated changes in human effort and mechanical energy returned by the device from electrical readings."
+  - id: material_basis
+    applies_to: "weighed component, fluid and waste inputs or outputs"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "State dry, filled or net material condition for each record and convert to a common condition only with documented mass evidence. Reconcile distinct inputs, transferred stock, retained stock and waste."
+process_map:
+  - id: prototype_build
+    name: "Design and build or adapt the prosthetic prototype"
+    inclusion: "required"
+    inclusion_condition: "Each eligible package including failed iterations attributable to the research"
+    role: "Design records, physical prototypes and build inputs"
+    quantitative_reference: "per declared reference flow"
+  - id: bench_testing
+    name: "Set up and run engineering bench investigation"
+    inclusion: "required"
+    inclusion_condition: "Each eligible package with actual bench evidence"
+    role: "Setup, instrumentation, test activity and resource records"
+    quantitative_reference: "per declared reference flow"
+  - id: usability
+    name: "Collect authorized prototype usability evidence"
+    inclusion: "required"
+    inclusion_condition: "Each eligible package with executed prototype-specific research"
+    role: "Incremental research activity and privacy-safe evidence"
+    quantitative_reference: "per declared reference flow"
+  - id: delivery_closeout
+    name: "Deliver research evidence and close material custody"
+    inclusion: "required"
+    inclusion_condition: "Each eligible package, with conditional physical disposition flows"
+    role: "Reference output, evidence handoff and end-of-campaign disposition"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: prototype_build
+    label: "Design and build or adapt the prosthetic prototype"
+    inputs:
+      product:
+        - row_id: build_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Metered workshop electricity attributable to design, machining and assembly, including rework."
+          amount:
+            expression: "Use verified non-overlapping workshop intervals and cp_build_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_build_energy
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: hydraulic_ankle
+          role: "Prototype hydraulic ankle assembly"
+          name: "Prototype hydraulic ankle assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include a hydraulic ankle assembly when received as an external product or transferred from existing stock. Reconcile its revision and filling state to the tested build."
+          amount:
+            expression: "Collect actual net input mass by build revision and apply its evidenced share under cp_component_mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_component_mass
+              source_ids:
+                - sbir-saf-phase-ii-award
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: carbon_footplate
+          role: "Carbon-composite prototype footplate"
+          name: "Carbon-composite prototype footplate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when a separately supplied carbon-composite footplate is evidenced in the material ledger for the prototype. A whole-foot supplier inventory may already cover it."
+          amount:
+            expression: "Collect actual net inputs by revision, including replacements consumed, under cp_component_mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_component_mass
+              source_ids:
+                - va-prosthetic-foot-transfer-2026
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: hydraulic_fluid
+          role: "Hydraulic fluid"
+          name: "Hydraulic fluid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include separately received or dispensed hydraulic fluid where the build records show it, including campaign rework. Keep supplier-filled fluid with the assembly inventory where already covered."
+          amount:
+            expression: "Use recorded quantity and fill state under cp_fluid_input, with product-specific density if conversion is needed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fluid_input
+              source_ids:
+                - sbir-saf-phase-ii-award
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: bench_testing
+    label: "Set up and run engineering bench investigation"
+    inputs:
+      product:
+        - row_id: bench_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Include measured attributable bench energy for setup, conditioning, completed runs, failures and reruns at each actual supply interface."
+          amount:
+            expression: "Use non-overlapping bench intervals under cp_bench_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bench_energy
+              source_ids:
+                - sbir-saf-phase-ii-award
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_load_frame
+          role: "Mechanical cyclic load test frame"
+          name: "Mechanical cyclic load test frame"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the campaign share of an actual shared cyclic load frame only when asset records link it to performed tests and the study boundary includes the asset inventory."
+          amount:
+            expression: "Apply the asset share from cp_bench_asset once to its verified production inventory."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bench_asset
+              source_ids:
+                - sbir-saf-phase-ii-award
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: usability
+    label: "Collect authorized prototype usability evidence"
+    inputs:
+      product:
+        - row_id: usability_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Include measured or supported electricity for additional research sessions and data collection or remote follow-up attributable to the package."
+          amount:
+            expression: "Use disjoint attributed intervals under cp_usability_energy and preserve the site supply interface."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_usability_energy
+              source_ids:
+                - lloyd-saf-pilot-2024
+                - dyreson-saf-pilot-2025
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: participant_car_transport
+          role: "Passenger car transport service"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Transport work / passenger-km"
+          description: "Include only actual incremental passenger-car journeys attributable to authorized study activity. Treat other actual transport modes as separate exchanges and avoid representing the same trip both as a purchased service and as operated fuel."
+          amount:
+            expression: "Use privacy-safe totals for attributable passenger-distance under cp_study_travel."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_study_travel
+              source_ids:
+                - lloyd-saf-pilot-2024
+                - dyreson-saf-pilot-2025
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: delivery_closeout
+    label: "Deliver research evidence and close material custody"
+    inputs:
+      product:
+        - row_id: closeout_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Include electricity attributable to interpreting results, preparing the evidence version and completing campaign closeout."
+          amount:
+            expression: "Use disjoint attributed intervals under cp_delivery_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_energy
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_package
+          role: "Accepted slope-adaptive prosthetic ankle-foot research package"
+          name: "Accepted slope-adaptive prosthetic ankle-foot research package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The recipient accepts the documented evidence version under the research authorization."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - sbir-saf-phase-ii-award
+                - oecd-frascati-2015
+            ranges: []
+        - row_id: prototype_transfer
+          role: "Transferred experimental prosthetic ankle-foot assembly"
+          name: "Transferred experimental prosthetic ankle-foot assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report a usable experimental assembly when custody actually passes outside the modeled service. Keep it separate from the evidence package and from internal test loans."
+          amount:
+            expression: "Use actual net mass from chain-of-custody records under cp_prototype_disposition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prototype_disposition
+              source_ids:
+                - va-prosthetic-foot-transfer-2026
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        - row_id: prototype_disposal
+          role: "Discarded experimental prosthetic ankle-foot assembly"
+          name: "Discarded experimental prosthetic ankle-foot assembly"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this exchange only for an intact assembly actually routed to waste management. Account separately for documented component or fluid streams removed before that handoff."
+          amount:
+            expression: "Use the actual as-delivered mass and receiving route in cp_prototype_disposition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prototype_disposition
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: carbon_footplate_scrap
+          role: "Discarded carbon-composite footplate"
+          name: "Discarded carbon-composite footplate"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record a failed or retired footplate separately when it is actually removed and routed to waste management. Reconcile it against the original build and exclude assembly-contained material already recorded with the intact waste device."
+          amount:
+            expression: "Use measured net waste mass and receiving route in cp_prototype_disposition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prototype_disposition
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: spent_hydraulic_fluid
+          role: "Spent hydraulic fluid"
+          name: "Spent hydraulic fluid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include separately drained fluid actually handled as waste. Leave fluid in the assembly mass when waste custody receives it intact."
+          amount:
+            expression: "Use documented mass and receiving route in cp_prototype_disposition and reconcile with the fluid input and remaining stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prototype_disposition
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "dedicated builds, supplier work, tests and sessions"
+    rule: "Assign directly by package and activity record. Reconcile the physical records for subcontracted builds and tests with the purchased supply scope. Keep the attributed activities once. Assign failed builds and reruns when they informed the commissioned evidence."
+    source_ids:
+      - sbir-saf-phase-ii-award
+      - ghgp-product-standard-2011
+  - rule_id: allocate_shared
+    applies_to: "bench assets, electrical loads and common study activity"
+    rule: "Subdivide or meter directly where possible. For a shared bench asset use attributable setup and operating time against supported lifetime use on the same basis. Separate shared electricity by measured equipment runtime and load or by contemporaneous submeter. Use privacy-safe counts or minutes of actual like-for-like research actions only for a resource they demonstrably drive and keep baseline and comparator sessions distinct. Document a like-for-like denominator covering all uses."
+    source_ids:
+      - ghgp-product-standard-2011
+      - lloyd-saf-pilot-2024
+      - dyreson-saf-pilot-2025
+  - rule_id: allocate_custody
+    applies_to: "prototype retention, transfer and treatment"
+    rule: "Track actual custody and mass by device and revision. Cancel internal loans and returns in the physical balance. Retain research-attributed use and handling even when a prototype leaves with the package. Assess independently valuable transfers as potential co-products and disclose their evidenced shares. Carry forward only documented remaining use or production burden and prevent the same production inventory being charged twice."
+    source_ids:
+      - va-prosthetic-foot-transfer-2026
+      - ghgp-product-standard-2011
+  - rule_id: exclude_scores
+    applies_to: "licensing and clinical findings"
+    rule: "Use measured activity, materials and energy as inventory drivers. Keep trial scores, participant preference, torque-angle response, patent royalties and funding amounts in the explanatory record. Claim no environmental credit from predicted health or mobility benefits."
+    source_ids:
+      - lloyd-saf-pilot-2024
+      - dyreson-saf-pilot-2025
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_build_energy
+      process_id: "prototype_build"
+      flow_role: "fabrication electricity"
+      record_type: "meter and work log"
+      raw_fields: "site and supply interface; interval; kWh; job identifier; common load scope"
+      collection_method: "Match submetering and work orders for dedicated and shared workshop activity. Retain observed load evidence with any runtime estimate."
+      unit: "kWh"
+      frequency: "Each meter interval"
+      temporal_coverage: "Design and build through completed rework"
+      site_scope: "Each actual workshop and supplier included in the foreground"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Register readings or logged power and runtime with non-overlap checks"
+    - protocol_id: cp_component_mass
+      process_id: "prototype_build"
+      flow_role: "components and tested configuration"
+      record_type: "bill of materials and stock ledger"
+      raw_fields: "build and component IDs; revision; supply source; material; mass and fill state; prior use; failed builds; replacement status"
+      collection_method: "Use weighing or traceable supplier and fabrication records. Link consumed parts and replacements to as-built and as-tested versions. Reconcile transfers and failed build disposition."
+      unit: "kg"
+      frequency: "Each lot, build, replacement and transfer"
+      temporal_coverage: "Authorization and carry-in stock through final research build"
+      site_scope: "Actual fabrication, supplier and receiving sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Scale checks, compatible mass state, delivery plus build or transfer records"
+    - protocol_id: cp_fluid_input
+      process_id: "prototype_build"
+      flow_role: "hydraulic fluid"
+      record_type: "issue or fill ledger"
+      raw_fields: "fluid identity; issued quantity and unit; density and conditions when used; revision; opening stock and returns"
+      collection_method: "Verify actual dispensed fluid and whether a supplier-filled assembly already includes the amount. Reconcile separately recorded rework, recovery and waste."
+      unit: "kg"
+      frequency: "Each verified issue, fill or return"
+      temporal_coverage: "Build and later approved rework within the campaign"
+      site_scope: "Actual assembly and rework sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Issue records, product density evidence if needed and remaining stock"
+    - protocol_id: cp_bench_record
+      process_id: "bench_testing"
+      flow_role: "engineering test activity"
+      record_type: "bench configuration and run register"
+      raw_fields: "as-tested revision; protocol/version; bench and instrument IDs; setup conditions; timestamp and status; output trace; failed runs and retests"
+      collection_method: "Bind each performed run to documented configuration, environmental or loading conditions, calibrated instruments where relevant and preserved test evidence."
+      unit: "run; h"
+      frequency: "Each setup, run and retest"
+      temporal_coverage: "Full bench campaign with setup"
+      site_scope: "Actual in-house and outsourced bench locations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Dated records with instrument calibration, scope exceptions and run outcomes"
+    - protocol_id: cp_bench_energy
+      process_id: "bench_testing"
+      flow_role: "test electricity"
+      record_type: "submeter and state log"
+      raw_fields: "site and supply interface; interval; kWh; equipment operating state; bench run ID; overlap with room loads"
+      collection_method: "Reconcile meter intervals to setup, run and idle states. Derive a documented estimate from observed power and verified duration when direct metering is unavailable."
+      unit: "kWh"
+      frequency: "Each setup, run and meter interval"
+      temporal_coverage: "Full bench campaign and included preparation"
+      site_scope: "Each bench and supply interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter or observed-load logs, time alignment and common-load exclusions"
+    - protocol_id: cp_bench_asset
+      process_id: "bench_testing"
+      flow_role: "shared load frame production share"
+      record_type: "equipment record"
+      raw_fields: "frame identity and configuration; attributed hours; same-basis evidenced lifetime hours; refurbishment and other users"
+      collection_method: "Use maintenance and booking logs to link actual equipment time to cp_bench_record. Support lifetime hours with asset evidence and state uncertainty."
+      unit: "h"
+      frequency: "Each qualifying setup and run"
+      temporal_coverage: "Campaign use with shared asset lifetime basis"
+      site_scope: "Each actual asset location"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Asset inventory, supported total hours, validated campaign hours and sensitivity"
+    - protocol_id: cp_usability_record
+      process_id: "usability"
+      flow_role: "research-only activity"
+      record_type: "privacy-safe study activity extract"
+      raw_fields: "authorization and study ID; prototype revision; activity class; completed, early ended or canceled status; aggregate visits or minutes; incremental resources"
+      collection_method: "Map executed device provisioning and follow-up to the protocol scope. Retain only non-identifying activity totals and evidence references in the inventory."
+      unit: "visit; min"
+      frequency: "Each performed activity or evidenced cancellation resource"
+      temporal_coverage: "Each distinct authorized initial and follow-up study window"
+      site_scope: "Actual research sites and authorized remote activity"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Study linkage, documented separation from routine care and controlled evidence provenance"
+    - protocol_id: cp_usability_energy
+      process_id: "usability"
+      flow_role: "research session electricity"
+      record_type: "meter or device log"
+      raw_fields: "supply interface; kWh or observed equipment power and duration; attribution to study activity; shared workspace overlap"
+      collection_method: "Reconcile device or room records with cp_usability_record and separate research consumption from ordinary clinic, office or home use."
+      unit: "kWh"
+      frequency: "Each recorded interval or evidenced session"
+      temporal_coverage: "Actually performed research-only preparation and follow-up"
+      site_scope: "Actual clinic, lab and research-specific remote supply where justified"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter or observed load trace, interval, allocation denominator and attribution evidence"
+    - protocol_id: cp_study_travel
+      process_id: "usability"
+      flow_role: "additional travel"
+      record_type: "aggregated travel logs"
+      raw_fields: "study activity category; mode; return legs; distance; occupancy or covered passenger count; documented incremental share"
+      collection_method: "Use documented research-caused travel and delete identifying or location-level participant information from inventory exports. Reconcile shared travel and parallel transport claims."
+      unit: "passenger-km"
+      frequency: "Each eligible trip, aggregated before export"
+      temporal_coverage: "Authorized study visits, retrieval and follow-up only"
+      site_scope: "Each actual transport route and mode, with privacy-safe geography"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "De-identified totals, method of distance and modes or occupancy with evidence"
+    - protocol_id: cp_delivery_energy
+      process_id: "delivery_closeout"
+      flow_role: "analysis and handoff electricity"
+      record_type: "meter or work log"
+      raw_fields: "site and supply interface; interval; kWh; project task; shared power scope"
+      collection_method: "Use readings or observed equipment power and logged activity time for analysis and closeout. Eliminate shared intervals counted in earlier stages."
+      unit: "kWh"
+      frequency: "Each included task or meter interval"
+      temporal_coverage: "Analysis through completed closeout work in scope"
+      site_scope: "Actual review and reporting sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Attribution trace, meter or observed load record and interval non-overlap"
+    - protocol_id: cp_delivery
+      process_id: "delivery_closeout"
+      flow_role: "accepted research package"
+      record_type: "delivery and acceptance record"
+      raw_fields: "authorization; provider and named recipient; package ID and version; dated delivery and acceptance; scope and deviations; engineering and usability evidence index"
+      collection_method: "Match the authoritative acceptance record to the delivered version and its relevant engineering and study evidence. Count the accepted package once."
+      unit: "Item(s)"
+      frequency: "Each acceptance event"
+      temporal_coverage: "Authorization through accepted delivery"
+      site_scope: "Provider, commissioning authority and named recipient"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Dated recipient acceptance, immutable package ID/version and evidence index"
+    - protocol_id: cp_prototype_disposition
+      process_id: "delivery_closeout"
+      flow_role: "component, fluid and prototype exits"
+      record_type: "custody and treatment records"
+      raw_fields: "prototype and part IDs; configuration and fluid state; internal and external transfers; mass; date; receiving route; retained stock"
+      collection_method: "Reconcile transfers, returns, retained devices, externally received waste and actual destination. Use delivery or treatment documentation and reconcile against build and fluid ledgers."
+      unit: "kg"
+      frequency: "Each movement and at the cutoff"
+      temporal_coverage: "First build through cutoff, including campaign-related earlier scrap"
+      site_scope: "Each actual site, custodian and receiving waste handler"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Custody and waste receipts, mass state, opening and closing balances"
+  calculation_rules:
+    - id: sum_site_electricity
+      applies_to: "build_electricity, bench_electricity, usability_electricity, closeout_electricity"
+      rule: "Sum directly assigned and supported shared kWh over disjoint intervals within each site, interface and stage. Multiply by 3.6 MJ/kWh. For estimated intervals, multiply observed power in kW by corresponding verified hours and document uncertainty."
+      inputs:
+        - cp_build_energy
+        - cp_bench_energy
+        - cp_usability_energy
+        - cp_delivery_energy
+      output: "MJ by site supply interface and stage per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: reconcile_custody_mass
+      applies_to: "hydraulic_ankle, carbon_footplate, hydraulic_fluid, prototype_transfer, prototype_disposal, carbon_footplate_scrap, spent_hydraulic_fluid"
+      rule: "For each controlled item or substance, reconcile opening stock plus external receipts and actual generation or consumption where applicable against closing stock and verified external transfers or treatment. Cancel internal movements. Count whole assemblies or their constituent flows at each boundary once. Keep unexplained differences visible."
+      inputs:
+        - cp_component_mass
+        - cp_fluid_input
+        - cp_prototype_disposition
+      output: "kg by material and boundary route per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: frame_use_share
+      applies_to: "bench_load_frame"
+      rule: "Divide attributable shared-frame setup and operating hours by supported lifetime hours defined on that same use basis. Multiply the share by the verified production inventory once."
+      inputs:
+        - cp_bench_record
+        - cp_bench_asset
+      output: "Shared asset contribution per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: sum_incremental_travel
+      applies_to: "participant_car_transport"
+      rule: "Sum each actual incremental leg's distance multiplied by the attributable passenger count. Apply a supported incremental share to dual-purpose journeys and preserve distinct modes and boundaries."
+      inputs:
+        - cp_usability_record
+        - cp_study_travel
+      output: "passenger-km per declared reference flow by mode"
+      source_ids:
+        - lloyd-saf-pilot-2024
+        - dyreson-saf-pilot-2025
+        - ghgp-product-standard-2011
+    - id: count_delivery
+      applies_to: "accepted_package"
+      rule: "Reconcile one unique accepted package ID and version with the dated acceptance record. Count once across organizations and evidence copies."
+      inputs:
+        - cp_delivery
+      output: "One accepted package per declared reference flow"
+      source_ids:
+        - sbir-saf-phase-ii-award
+        - oecd-frascati-2015
+  data_quality_requirements:
+    - id: prototype_traceability
+      applies_to: "prototype and bench evidence"
+      requirement: "Link tested variants and failed iterations to revision-level build records and dated, traceable bench logs. Flag open configuration joins and missing bench evidence."
+      evidence: "As-built snapshot, bench equipment and run record, calibration evidence where applicable, and revision lineage"
+    - id: research_followup
+      applies_to: "usability evidence"
+      requirement: "Separate campaigns and ordinary care. Record performed study activities and aggregate amounts with approved data access and no personal identifiers, health records, raw photographs or participant addresses in the inventory."
+      evidence: "Approved study scope reference, de-identified activity totals, evidence access controls and independent scope check"
+    - id: verified_handoff
+      applies_to: "reference flow"
+      requirement: "Require named recipient acceptance with verifiable date, version, scope and valid evidence index. Separate acceptance from regulatory or ethics review and manufacturing license."
+      evidence: "Delivery and acceptance records linked to an identified version"
+    - id: resource_closure
+      applies_to: "inventory"
+      requirement: "Disclose material gaps and actual allocation denominators. Check energy overlap, supplier scope, physical balance and custody cutoff. No generic quantities or default zero for unmeasured exchanges."
+      evidence: "Meter, runtime, mass, supplier and custody ledger with basis, cutoffs and missing-data record"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "service eligibility"
+    rule: "Confirm authorized uncertainty in slope-adaptive prosthetic ankle-foot engineering, actual physical development, as-tested bench records and authorized prototype-specific usability work. If either evidence campaign cannot be demonstrated, withhold qualification under this PCR."
+    source_ids:
+      - un-cpc3-medical-engineering
+      - sbir-saf-phase-ii-award
+      - oecd-frascati-2015
+  - rule_id: validate_acceptance
+    applies_to: "reference flow"
+    rule: "Require dated acceptance of one unique evidence version from the named authorized recipient. Award, study authorization, published findings, transfer of a prototype and patent licensing alone leave acceptance unverified."
+    source_ids:
+      - sbir-saf-phase-ii-award
+      - va-prosthetic-foot-transfer-2026
+  - rule_id: validate_resource_trace
+    applies_to: "research inventory"
+    rule: "Reconcile accepted scope, tested build, resource intervals, actual incremental activities, transfer and waste. Flag reuse of earlier mechanical test data or commercial device specification as hydraulic-prototype inventory evidence."
+    source_ids:
+      - nickel-clutch-2014
+      - fillauer-traverse-av
+      - ghgp-product-standard-2011
+  - rule_id: validate_privacy
+    applies_to: "study inventory"
+    rule: "Require separated study evidence and privacy-safe aggregation. Reject personal identifiers, raw participant photographs, or clinical outcome values as physical exchange quantities in the inventory."
+    source_ids:
+      - lloyd-saf-pilot-2024
+      - dyreson-saf-pilot-2025
+published_dataset_profile:
+  dataset_role: "Foreground research-service inventory for one accepted slope-adaptive prosthetic ankle-foot research package"
+  downstream_use: "Attribute eligible research work to a downstream service or innovation system that calls for this package and uses compatible boundaries"
+  allowed_use: "Model build, bench and prototype-usability research with matched accepted scope, tested configurations, actual activity records and disposition boundaries"
+  excluded_use: "Clinical advice, treatment and rehabilitation inventories, product certification, series manufacture, retail, lifetime device use and comparative clinical claims"
+  required_metadata: "Authorization and recipient, package version, accepted scope, sites and dates, as-tested configuration and lineage, bench and authorized study evidence, acceptance and disposition cutoff"
+  required_quality_disclosure: "Supplier and predecessor scope, incomplete or restricted data, calibration and measurement limitations, allocation denominators, deferred disposition, sensitivity and unapplied clinical findings"
+  update_trigger: "Changed package scope, tested design, pilot or bench campaign, supplier boundary, allocation basis, accepted version or physical disposition cutoff"
+data_sources:
+  - id: "un-cpc3-medical-engineering"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 406, subclasses 81127 and 81128. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=406"
+    used_for: "Medical-engineering scope and adjacent mechanical engineering scope."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "OECD, Frascati Manual 2015, chapter 2, §§2.5–2.9 and experimental development. https://doi.org/10.1787/9789264239012-en"
+    used_for: "Research characterization and the distinction between experimental development and routine work."
+  - id: "va-prosthetic-foot-transfer-2026"
+    type: "official_guidance"
+    reference: "U.S. Department of Veterans Affairs, The Ground Is Almost Never Flat, 23 November 2026, sections “A foot that finds the floor,” “Twenty-three years from sketch to shelf,” and “What Veterans noticed.” https://www.research.va.gov/currents/1126-VA-invented-prosthetic-foot-designed-for-uneven-terrain.cfm"
+    used_for: "Prior phase, VA–Motion Control agreement and hydraulic development, license date and separate user pilots."
+  - id: "sbir-saf-phase-ii-award"
+    type: "official_guidance"
+    reference: "U.S. SBIR/STTR Award Portfolio, Biomimetic Slope Adaptive Foot-Ankle Prosthesis, Phase II entry 171893, Awardee, Contract Number, Abstract and Research Institution. https://www.sbir.gov/awards/171893"
+    used_for: "Sponsor, awardee, research partner and bench/field objectives, without proof of recipient package acceptance or performed bench coverage."
+  - id: "nickel-clutch-2014"
+    type: "literature"
+    reference: "Nickel, Sensinger and Hansen, Passive prosthetic ankle-foot mechanism for automatic adaptation to sloped surfaces, J Rehabil Res Dev. 2014;51(5), pp. 803–814, abstract, methods and results. https://pubmed.ncbi.nlm.nih.gov/25333672/"
+    used_for: "Earlier cam-clutch prototype and instrumented laboratory evaluation, with the boundary between measured antecedent and later hydraulic work."
+  - id: "lloyd-saf-pilot-2024"
+    type: "literature"
+    reference: "Lloyd et al., User Experience with a Passive Slope Adaptive Foot-Ankle Prosthesis, J Prosthet Orthot. 2024;36(2 Suppl 1), p. 34 (PDF p. 40), methods, results and funding. https://assets.noviams.com/novi-file-uploads/aaop/JOP/2024_AAOP_JOP_FINAL.pdf#page=40"
+    used_for: "Actual short prototype pilot, research activity and DoD award linkage."
+  - id: "dyreson-saf-pilot-2025"
+    type: "literature"
+    reference: "Dyreson et al., Mixed Methods Pilot Study of a Slope Adaptive Foot, J Prosthet Orthot. 2025;37(2 Suppl 1), p. 44 (PDF p. 50), methods, results and funding. https://assets.noviams.com/novi-file-uploads/aaop/JOP/2025_AAOP_Journal_of_Proceedings_FINAL.pdf#page=50"
+    used_for: "Distinct four-week prototype pilot, follow-up activity and same DoD award linkage."
+  - id: "hale-fillauer-development-2026"
+    type: "literature"
+    reference: "Sam Hale, Fillauer R&D and Education VP, Mitigating the Slope Effect, The O&P EDGE, 2026, “Building a Passive Slope-Adaptive Foot” and “Early Results.” https://opedge.com/mitigating-the-slope-effect/"
+    used_for: "Supplier account of development and prototype delivery to the Minneapolis VA research team."
+  - id: "minneapolis-va-annual-2021"
+    type: "official_guidance"
+    reference: "Minneapolis VA Health Care System, Annual Report 2021, printed p. 11 (PDF p. 7), Adaptive Design & Engineering. https://www.va.gov/files/2022-05/MVAHCS_AR_2021.pdf#page=7"
+    used_for: "Contemporaneous institutional evidence of six-person testing and industry licensing in FY2021."
+  - id: "fillauer-traverse-av"
+    type: "handbook"
+    reference: "Fillauer, Traverse AV product listing, PIC10041, ordering and product specifications. https://fillauer.com/product/traverse-av/"
+    used_for: "Downstream commercial boundary and separation of later product specifications from research-build data."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–10. https://ghgprotocol.org/product-standard"
+    used_for: "Boundary definition, quality, activity collection, subdivision, physical allocation and uncertainty disclosure."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:660ce4356b5fa9190edbcb67eac26ace7555cc667f39647cad3b38830fbb7bf6"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8195"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8195
+          line: 63
+          column: 1
+        end:
+          offset: 11374
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized device-in-use research question with a known baseline, defined recipient, participating sites and initial prototype and test-asset stock |\n| starting_condition_role | Attributable research and upstream supply through accepted handoff, including campaign-caused disposition through the declared cutoff |\n| product_classification_scope | CPC 3.0 81128 limited to authorized experimental development of a physical slope-adaptive prosthetic ankle-foot prototype and accepted research evidence |\n| recursive_input_rule | Link a verified supplier inventory or capture its physical foreground activities once. Do not duplicate a parent assembly and its contents or an outsourced test and the underlying inventory. |\n| upstream_dataset_requirement | Match each activity to its actual material grade or device configuration, test asset, electricity interface and geography, transport mode and waste receiving route. |\n| disclosure | Report study identifiers and time windows, actual bench and usability coverage, earlier and later phase boundaries, supplier and site roles, resource gaps, physical dispositions and the cutoff. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_build | prototype engineering | Include attributable design, machining, assembly and changes to all builds that contributed to the authorized evidence, including failed or scrapped iterations. Separate dedicated purchases, carry-in assets, recipient-supplied parts and transfers between sites. | sbir-saf-phase-ii-award; oecd-frascati-2015; ghgp-product-standard-2011 |\n| boundary_bench | physical bench campaign | Include setup, instrumentation, calibration attributable to the project, performed runs, investigations of failures and retests. Link bench records to the same tested configuration or a documented lineage. Retain the directly measured functional or structural end point, the actual apparatus and the conditions represented by each run. Keep award work plans and earlier clutch runs distinct from executed hydraulic-prototype bench tests. | sbir-saf-phase-ii-award; nickel-clutch-2014; ghgp-product-standard-2011 |\n| boundary_usability | authorized prototype usability campaign | Include only incremental research-specific setup, device provisioning, visits or remote sessions, transport and follow-up linked to executed usability work and to the tested version. Exclude usual care and ordinary participant activities. Preserve aggregated activity evidence and protect the original records. | lloyd-saf-pilot-2024; dyreson-saf-pilot-2025 |\n| boundary_closeout | handoff, disposition and downstream stages | Include attributable record analysis, reproducible evidence handoff and campaign-caused return, transfer, reuse or treatment through the cutoff. Exclude license payments, clinical follow-on usage, predicted performance benefits and commercial production. Record later research separately unless the same accepted scope explicitly includes it. | va-prosthetic-foot-transfer-2026; fillauer-traverse-av; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 300
+              line: 9
+              column: 59
+          text: "# Research and development services in medical engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8195
+              line: 63
+              column: 1
+            end:
+              offset: 8216
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24907"
+      family: "allocation"
+      span:
+        start:
+          offset: 24907
+          line: 378
+          column: 1
+        end:
+          offset: 27023
+          line: 387
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_direct | dedicated builds, supplier work, tests and sessions | Assign directly by package and activity record. Reconcile the physical records for subcontracted builds and tests with the purchased supply scope. Keep the attributed activities once. Assign failed builds and reruns when they informed the commissioned evidence. | sbir-saf-phase-ii-award; ghgp-product-standard-2011 |\n| allocate_shared | bench assets, electrical loads and common study activity | Subdivide or meter directly where possible. For a shared bench asset use attributable setup and operating time against supported lifetime use on the same basis. Separate shared electricity by measured equipment runtime and load or by contemporaneous submeter. Use privacy-safe counts or minutes of actual like-for-like research actions only for a resource they demonstrably drive and keep baseline and comparator sessions distinct. Document a like-for-like denominator covering all uses. | ghgp-product-standard-2011; lloyd-saf-pilot-2024; dyreson-saf-pilot-2025 |\n| allocate_custody | prototype retention, transfer and treatment | Track actual custody and mass by device and revision. Cancel internal loans and returns in the physical balance. Retain research-attributed use and handling even when a prototype leaves with the package. Assess independently valuable transfers as potential co-products and disclose their evidenced shares. Carry forward only documented remaining use or production burden and prevent the same production inventory being charged twice. | va-prosthetic-foot-transfer-2026; ghgp-product-standard-2011 |\n| exclude_scores | licensing and clinical findings | Use measured activity, materials and energy as inventory drivers. Keep trial scores, participant preference, torque-angle response, patent royalties and funding amounts in the explanatory record. Claim no environmental credit from predicted health or mobility benefits. | lloyd-saf-pilot-2024; dyreson-saf-pilot-2025; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 300
+              line: 9
+              column: 59
+          text: "# Research and development services in medical engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24907
+              line: 378
+              column: 1
+            end:
+              offset: 24947
+              line: 378
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39437"
+      family: "validation"
+      span:
+        start:
+          offset: 39437
+          line: 427
+          column: 1
+        end:
+          offset: 40893
+          line: 436
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | service eligibility | Confirm authorized uncertainty in slope-adaptive prosthetic ankle-foot engineering, actual physical development, as-tested bench records and authorized prototype-specific usability work. If either evidence campaign cannot be demonstrated, withhold qualification under this PCR. | un-cpc3-medical-engineering; sbir-saf-phase-ii-award; oecd-frascati-2015 |\n| validate_acceptance | reference flow | Require dated acceptance of one unique evidence version from the named authorized recipient. Award, study authorization, published findings, transfer of a prototype and patent licensing alone leave acceptance unverified. | sbir-saf-phase-ii-award; va-prosthetic-foot-transfer-2026 |\n| validate_resource_trace | research inventory | Reconcile accepted scope, tested build, resource intervals, actual incremental activities, transfer and waste. Flag reuse of earlier mechanical test data or commercial device specification as hydraulic-prototype inventory evidence. | nickel-clutch-2014; fillauer-traverse-av; ghgp-product-standard-2011 |\n| validate_privacy | study inventory | Require separated study evidence and privacy-safe aggregation. Reject personal identifiers, raw participant photographs, or clinical outcome values as physical exchange quantities in the inventory. | lloyd-saf-pilot-2024; dyreson-saf-pilot-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 300
+              line: 9
+              column: 59
+          text: "# Research and development services in medical engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39437
+              line: 427
+              column: 1
+            end:
+              offset: 39459
+              line: 427
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_build"
+      identity_kind: "explicit"
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 9511
+          line: 78
+          column: 1
+        end:
+          offset: 9891
+          line: 78
+          column: 381
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_bench"
+      identity_kind: "explicit"
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 9892
+          line: 79
+          column: 1
+        end:
+          offset: 10450
+          line: 79
+          column: 559
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_usability"
+      identity_kind: "explicit"
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 10451
+          line: 80
+          column: 1
+        end:
+          offset: 10875
+          line: 80
+          column: 425
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 10876
+          line: 81
+          column: 1
+        end:
+          offset: 11372
+          line: 81
+          column: 497
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_24907"
+      source_span:
+        start:
+          offset: 25020
+          line: 382
+          column: 1
+        end:
+          offset: 25411
+          line: 382
+          column: 392
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_24907"
+      source_span:
+        start:
+          offset: 25412
+          line: 383
+          column: 1
+        end:
+          offset: 26055
+          line: 383
+          column: 644
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_24907"
+      source_span:
+        start:
+          offset: 26056
+          line: 384
+          column: 1
+        end:
+          offset: 26621
+          line: 384
+          column: 566
+    - pointer: "/allocation_rules/3"
+      rule_id: "exclude_scores"
+      identity_kind: "explicit"
+      unit_id: "normative_24907"
+      source_span:
+        start:
+          offset: 26622
+          line: 385
+          column: 1
+        end:
+          offset: 27021
+          line: 385
+          column: 400
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_39437"
+      source_span:
+        start:
+          offset: 39532
+          line: 431
+          column: 1
+        end:
+          offset: 39927
+          line: 431
+          column: 396
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_39437"
+      source_span:
+        start:
+          offset: 39928
+          line: 432
+          column: 1
+        end:
+          offset: 40251
+          line: 432
+          column: 324
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_trace"
+      identity_kind: "explicit"
+      unit_id: "normative_39437"
+      source_span:
+        start:
+          offset: 40252
+          line: 433
+          column: 1
+        end:
+          offset: 40605
+          line: 433
+          column: 354
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_privacy"
+      identity_kind: "explicit"
+      unit_id: "normative_39437"
+      source_span:
+        start:
+          offset: 40606
+          line: 434
+          column: 1
+        end:
+          offset: 40891
+          line: 434
+          column: 286
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 8195
+          line: 63
+          column: 1
+        end:
+          offset: 8216
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 8244
+          line: 67
+          column: 1
+        end:
+          offset: 9438
+          line: 74
+          column: 211
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24907"
+      source_span:
+        start:
+          offset: 24907
+          line: 378
+          column: 1
+        end:
+          offset: 24947
+          line: 378
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39437"
+      source_span:
+        start:
+          offset: 39437
+          line: 427
+          column: 1
+        end:
+          offset: 39459
+          line: 427
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:660ce4356b5fa9190edbcb67eac26ace7555cc667f39647cad3b38830fbb7bf6"
+  generated_content_sha256: "sha256:6b1f649b37493c2b2d5417dd5bea26e41700df2fafcb7ebbb145b209f8815f32"

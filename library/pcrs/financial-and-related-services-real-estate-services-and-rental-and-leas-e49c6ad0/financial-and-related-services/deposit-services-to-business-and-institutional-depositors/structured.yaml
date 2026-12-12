@@ -1,10 +1,799 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71121"
-  title: "Deposit services to business and institutional depositors"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.deposit-services-to-business-and-institutional-depositors"
+  classification_refs: "CPC 3.0 71121, Deposit services to business and institutional depositors (narrower scope)"
+  covered_products: "Commercial depository maintenance of a demand-deposit checking account for a state or local public institution with balance-based earnings credit and closed monthly account analysis"
+  excluded_products: "Household and other deposit products, central banking, credit, investment and custody, separately supplied payments and treasury services, specialist cash handling and collection, and depositor operations"
+  representative_product: "One reconciled monthly cycle of analyzed local-government demand-deposit account service"
+  production_route: "Begin with one operating account → maintain balance and account access → deliver basic statements → close and reconcile monthly account analysis"
+  market_state: "Demand-deposit account maintained through the complete declared period with an issued and reconcilable account analysis"
+functional_unit:
+  what: "Hold the public institution's funds on demand, maintain its active checking account and deliver the monthly analysis of charges, earnings allowance and settlement position"
+  how_much: "One account over one complete consecutive monthly statement cycle"
+  how_well: "Match the account, period and applicable terms. Check availability and ordinary statement access, ledger and collected-balance bases, service lines, eligible credit and the correct closing amount due or surplus. Record exceptions and corrected statement versions."
+  how_long_or_cycle: "From the documented opening cutoff through closing ledger cutoff, with attributable statement preparation, delivery and correction for that cycle. Separately record the planned invoice, observed delivery and any settlement dates."
+  reference_flow_link: "closed_account_month"
+system_boundary:
+  rules:
+    - rule_id: b_account_operation
+      applies_to: "account_maintenance"
+      rule: "Include core posting, balance computation, access control, routine availability and essential account records. Include the deposit ledger entry for an externally processed transaction while assigning the separable initiating, clearing or collection operation to its own service."
+      source_ids:
+        - unsd-cpc3-71121
+        - orange-wf-jul2024-analysis
+        - orange-fy2024-depository
+        - texas-clear-creek-deposits-2003
+    - rule_id: b_close
+      applies_to: "monthly_analysis"
+      rule: "Include the routine statement and analyzed billing close, reconciled credit and applicable corrections. Attribute later printing, dispatch or correction to the cycle served. Include default verification attributable to maintaining the account. Treat enhanced reconciliation and extra reports as distinct when independently supplied."
+      source_ids:
+        - orange-wf-jul2024-analysis
+        - orange-rfp-y24-1111
+        - texas-clear-creek-deposits-2003
+    - rule_id: b_separable
+      applies_to: "adjacent financial services"
+      rule: "Separate the loan book, liquidity placements, investment custody, overdraft credit, clearing, unrelated compliance or client spending using activity evidence. Examine overlapping use of treasury platforms and provider or customer records so the same physical work is counted once. Treat deposit principal, interest, earnings credits, compensation and settlement amounts as audit fields."
+      source_ids:
+        - unsd-cpc3-71121
+        - orange-wf-jul2024-analysis
+        - orange-fy2024-depository
+        - texas-clear-creek-deposits-2003
+    - rule_id: b_resources
+      applies_to: "operating_support"
+      rule: "Include attributable provider and supplier computing, network, storage, facilities and equipment over their applicable life cycles and physical dispatch if used. Screen actual sites for cooling water, refrigerant emissions, backup fuel, hardware retirement and route-specific transport, and document each material exchange separately."
+      source_ids:
+        - itu-l1410
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "A commercial depository holds one demand-deposit account for an eligible state or local public institution at the opening cutoff of a full statement cycle under stated terms"
+  starting_condition_role: "Capture standing access, ledger and account control, essential deposit-account records, earnings analysis, completion delivery and corrections for the declared cycle"
+  product_classification_scope: "Analyzed government-institution demand-deposit account service within CPC 3.0 subclass 71121"
+  recursive_input_rule: "Treat contracted completion of the same account service as one provider output. Identify the subcontractor portion by the same account and cycle key and use either a matched upstream service dataset or its disaggregated resources."
+  upstream_dataset_requirement: "Match actual ledger and statement computing services, storage and networks, printing, dispatch, facilities, equipment manufacture and end-of-life to region, time, technology, operation and ownership boundaries. Reconcile any embodied and operating layers already included by suppliers."
+  disclosure: "Document channel, obligation and cutoffs, shared account and supplier resources, excluded functions, unassigned amounts and basis, and resource coverage for required capacity, access control and failed or corrected work"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Closed analyzed local-government demand-deposit account-month"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Bank and authorized public depositor roles"
+    - "restricted audit account key"
+    - "account type and interest-bearing status"
+    - "exact period with local time zone and posting cutoffs"
+    - "availability and statement delivery scope"
+    - "ledger and collected-balance bases"
+    - "earnings-credit eligibility with effective rate and day count"
+    - "minimum or carryover terms"
+    - "included and excluded services"
+    - "charge and credit and settlement evidence"
+    - "correction and dispute status"
+    - "operator and supplier and site coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_account_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count unique qualifying account and cycle pairs. Match every inventory row and its underlying resource observation to the same reference basis."
+  - id: m_electricity
+    applies_to: "operating_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Keep the meter boundary, supply and time interval. Divide measured MJ by 3.6 to obtain kWh. Reconcile shared resources before normalization."
+process_map:
+  - id: account_maintenance
+    name: "Hold and maintain the institutional demand deposit"
+    inclusion: "required"
+    inclusion_condition: "Declared and operating account through a complete monthly cycle"
+    role: "Obligations, ledger posting, daily balances, account controls and routine access"
+    quantitative_reference: "per reference flow"
+  - id: monthly_analysis
+    name: "Reconcile and issue the monthly account analysis"
+    inclusion: "required"
+    inclusion_condition: "Issued analysis with an evidenced statement-period closure and applicable earnings-credit reconciliation"
+    role: "Reference output and correction or exception disposition"
+    quantitative_reference: "per reference flow"
+  - id: operating_support
+    name: "Provide and inventory the attributable operating resources"
+    inclusion: "required"
+    inclusion_condition: "Bank and supplier operations required by the two service processes"
+    role: "Direct and shared physical exchanges booked once by resource boundary"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: account_maintenance
+    label: "Hold and maintain the institutional demand deposit"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: monthly_analysis
+    label: "Reconcile and issue the monthly account analysis"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: closed_account_month
+          role: "Closed analyzed local-government demand-deposit account-month"
+          name: "Closed analyzed local-government demand-deposit account-month"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The provider issues the account analysis for the completed period. Match the analysis to the ledger statement, permitted credit and applicable terms, and retain the record of delivery and exceptions. A positive billed amount is not required. Where payment forms part of the study claim, trace it as a distinct event using the invoice or debit record and the depositor's payment or ledger record."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_monthly_close
+              source_ids:
+                - orange-wf-jul2024-analysis
+                - texas-clear-creek-deposits-2003
+                - unsd-cpc3-71121
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: operating_support
+    label: "Provide and inventory the attributable operating resources"
+    inputs:
+      product:
+        - row_id: operating_electricity
+          role: "Purchased electricity supplied to the operating sites"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Collect electricity for the bank ledger, statements, access and relevant facility support, including each host layer whose power is absent from upstream service inventories. Match each exchange to the actual supply site and equipment. Keep any overlapping meter or supplier coverage explicit."
+          amount:
+            expression: "Attributable metered electricity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - itu-l1410
+                - ghg-product-standard
+            ranges: []
+        - row_id: statement_paper
+          role: "Bank statement printing paper"
+          name: "Uncoated printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply where the provider or its contractor uses paper for routine statements or corrections. Collect the actual consumed paper by grade and period and attribute its mass to the delivered accounts. Verify absence for an electronic-only delivery route before marking paper inapplicable."
+          amount:
+            expression: "Attributable consumed mass per reference flow when this grade is used."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_statement_paper
+          role: "Discarded uncoated statement paper at the provider"
+          name: "Discarded uncoated printing paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use measured outbound waste or a supported print-room mass balance for the provider's rejects and discarded reprints. Trace the actual receiving treatment route. The statement reaching the client marks the delivery boundary. Screen attributable hardware and hosting/network supply, heating, additional cooling, standby fuel, refrigerant leakage, water, envelopes, toner, collection, transport and end-of-life. Create individual measured and identified flows when material and inside the boundary. Unresolved material quantities or exchange identities remain coverage gaps until the underlying records and matching flows are available."
+          amount:
+            expression: "Attributable discarded mass per reference flow when this waste arises."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_print_waste
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "shared account and transaction operations"
+    rule: "Assign dedicated resources directly to the operation served. Subdivide separately supplied payment and treasury workloads and core deposit account posting before assigning shared platform energy and assets. Reconcile the separated totals to measured evidence and retain unassigned material amounts explicitly."
+    source_ids:
+      - ghg-product-standard
+      - orange-wf-jul2024-analysis
+  - rule_id: a_causal
+    applies_to: "shared physical resources"
+    rule: "For unavoidable shared processes use a measured cause of each resource. Use instrumented processing time or storage occupancy for the corresponding compute or storage pool, reserved attributable load for idle capacity, and measured occupied time or area where it explains facility use. Document numerator and complete driver population for the pool and interval, and test sensitivity to plausible changes. Use equal shares per eligible account-month only for materially homogeneous dedicated baseline work evidenced by the operator."
+    source_ids:
+      - ghg-product-standard
+      - itu-l1410
+  - rule_id: a_no_finance
+    applies_to: "balances and charges"
+    rule: "Use financial records only to reconcile custody, scope, service delivery and settlement. Deposit principal, earnings credit, interest, waived fees, billed revenue and payment volume in currency provide no physical allocation basis. Track operational transaction counts only within an evidenced matching activity driver."
+    source_ids:
+      - orange-wf-jul2024-analysis
+      - texas-clear-creek-deposits-2003
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_account_ledger
+      process_id: "account_maintenance"
+      flow_role: "ledger evidence"
+      record_type: "Deposit agreement, ledger and ordinary bank statement"
+      raw_fields: "Restricted account key, depositor class, institution and terms, dates and time zone, opening and closing ledger balances, daily posted credits and debits, reversals, float, available and collected balances, allocation of transaction roles"
+      collection_method: "Link authenticated bank and depositor records through an audit key and reconcile opening balance, movements and closing balance at the agreed cutoff. Cross-check the eligible credit base against the analysis."
+      unit: "USD"
+      frequency: "daily and at close"
+      temporal_coverage: "Entire statement cycle, with correction links"
+      site_scope: "Depository and institutional account"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed terms or approved equivalent and access-controlled reconciled ledger extract"
+    - protocol_id: cp_monthly_close
+      process_id: "monthly_analysis"
+      flow_role: "closed_account_month"
+      record_type: "Issued statement, charge detail and delivery record"
+      raw_fields: "Pseudonymous account and cycle key, service and issue dates, service prices and quantities, credit base and rate, earned and applied credit, fee categories, payable or surplus, planned invoice, delivery and disputes"
+      collection_method: "Join the posted account activity, ordinary bank statement and issued analysis. Reconcile line items, classify separable work, record any invoice or receipt when required, and count the final eligible version once."
+      unit: "Item(s)"
+      frequency: "monthly and on correction"
+      temporal_coverage: "Complete cycle plus attributable closing work and corrections"
+      site_scope: "Depository bank and its closing supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted analysis, statement version and recipient evidence or bank delivery log, fee reconciliation, exception dispositions"
+    - protocol_id: cp_electricity
+      process_id: "operating_support"
+      flow_role: "operating_electricity"
+      record_type: "Meter, hosting telemetry and site energy ledger"
+      raw_fields: "Site and supply identity, interval readings, grid conditions, scope, measured workload share, equipment or host assignments, included overhead, uncovered intervals"
+      collection_method: "Prefer direct measurement. Reconcile operator and supplier readings and document processing, access, standby and report resources using task records and attributable load with the complete meter-coverage population."
+      unit: "kWh"
+      frequency: "metering interval and at service closure"
+      temporal_coverage: "Matching operating and closure intervals plus disclosed shared asset observation period"
+      site_scope: "All actual bank and supplier locations supporting the service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter evidence, energy reconciliation, workload coverage and supplier boundary"
+    - protocol_id: cp_paper
+      process_id: "operating_support"
+      flow_role: "statement_paper"
+      record_type: "Print-system evidence and material record"
+      raw_fields: "Consumption by grade, weighed mass or sheet stock mass, jobs and pages, reprints, stand-alone premium reports and cutoff"
+      collection_method: "Reconcile consumed paper to print jobs and verified grades. Attribute only routine statement and correction work and separate downstream disposal."
+      unit: "kg"
+      frequency: "print job and monthly stock reconciliation"
+      temporal_coverage: "Matched service-period print activity including later issues and reprints"
+      site_scope: "Actual bank or printing supplier site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Paper grade, issue logs, purchase or stock evidence and documented mass conversion"
+    - protocol_id: cp_print_waste
+      process_id: "operating_support"
+      flow_role: "discarded_statement_paper"
+      record_type: "Disposal weight, print reject log and treatment record"
+      raw_fields: "Waste grade, weight, collection or treatment route, rejects and reprints, source job link"
+      collection_method: "Use direct disposal weights or allocate verified waste by measured reject mass to the eligible statements and reconcile to the site outlet."
+      unit: "kg"
+      frequency: "disposal collection and monthly reconciliation"
+      temporal_coverage: "Attributable cycle and waste pickup, with lag disclosed"
+      site_scope: "Bank or contracted print room and its waste handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Waste transfer and treatment records, weight or reconciled paper mass balance"
+    - protocol_id: cp_asset_capacity
+      process_id: "operating_support"
+      flow_role: "ICT and facilities workload evidence"
+      record_type: "Asset register, provisioning records and telemetry"
+      raw_fields: "Asset and site, service period, run time, storage occupancy, reserved capacity and standby, equipment use share, service life and retirement route, supplier operating and embodied coverage"
+      collection_method: "Link the account-service jobs to the same interval and asset or supplier boundary. Match life-cycle data to each physical asset, prorate manufacture and retirement to evidenced use, and separate distinct host and network layers."
+      unit: "h and GB·h as separate activity measures"
+      frequency: "activity interval and asset change"
+      temporal_coverage: "Matching production, account closing and documented asset-life periods"
+      site_scope: "Bank sites, hosting and network providers supporting the service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned register, service logs, measured usage shares, supplier scope and asset-life support"
+  calculation_rules:
+    - id: c_balance_rollforward
+      applies_to: "account_maintenance"
+      rule: "Closing ledger balance equals opening ledger balance plus posted credits less posted debits, including signed reversals and adjustments exactly once. Reconcile the collected and eligible bases separately using the actual account terms and recorded availability."
+      inputs:
+        - cp_account_ledger
+      output: "Reconciled balance basis and explained exceptions"
+      source_ids:
+        - orange-wf-jul2024-analysis
+        - orange-rfp-y24-1111
+    - id: c_billing_close
+      applies_to: "monthly_analysis"
+      rule: "Reconcile the billed amount from eligible analyzed charges, earned and applied allowance, non-offsettable fees and documented adjustments. Use actual cycle day count, rate segments, eligible balance, rounding and any carryover in the study agreement. Keep monetary interest and scheduled invoice separate from recognized and paid amounts."
+      inputs:
+        - cp_account_ledger
+        - cp_monthly_close
+      output: "Reconciled monthly analysis with distinct financial statuses"
+      source_ids:
+        - orange-wf-jul2024-analysis
+        - texas-clear-creek-deposits-2003
+        - orange-rfp-y24-1111
+    - id: c_physical_intensity
+      applies_to: "operating_support"
+      rule: "Assign direct resources and the evidenced share of each shared resource pool to this service, then divide attributable quantities by the count of qualifying account-months for the matching profile and period. Reconcile the whole pool and disclose unassigned resources. With no qualified output, retain burdens and report the period as unable to yield a service intensity."
+      inputs:
+        - cp_monthly_close
+        - cp_electricity
+        - cp_paper
+        - cp_print_waste
+        - cp_asset_capacity
+      output: "Attributable physical inventory per reference flow"
+      source_ids:
+        - ghg-product-standard
+        - itu-l1410
+  data_quality_requirements:
+    - id: dq_delivery
+      applies_to: "reference product"
+      requirement: "Demonstrate an account actually held during a full cycle, statement issuance, consistent ledger and credit evidence and the applicable service scope. Record adjustments against the original cycle and document the outcome of any material exceptions."
+      evidence: "Approved account terms, ledger statement, actual issued analysis, source versions and exception evidence"
+    - id: dq_account_privacy
+      applies_to: "financial and customer evidence"
+      requirement: "Use a pseudonymous audit key with a restricted source crosswalk. Remove live account numbers, routing details, individual payer data and credentials from shared outputs."
+      evidence: "Redacted evidence and controlled linkage for independent review"
+    - id: dq_resources
+      applies_to: "material resource layers"
+      requirement: "Evidence representative actual physical quantities and activity data by site and supplier, and reconcile charging periods to the physical workload. Disclose unsupported exchanges, missing coverage and uncertainty."
+      evidence: "Meter/workload/capacity reconciliation, asset life and retirement records, supplier and physical delivery evidence as applicable"
+    - id: dq_comparability
+      applies_to: "comparative use"
+      requirement: "Match cycle duration, account and statement obligations, service channel, workload, service availability, retained records and modeled layers. Document exclusions and changes affecting the comparison."
+      evidence: "Defined service profile and sensitivity and completeness evidence"
+validation_rules:
+  - rule_id: v_count
+    applies_to: "closed_account_month"
+    rule: "Require one complete active-account cycle with a bank-side statement, auditable eligible balance and fee analysis. Reject duplicates, composite-only records, partial cycles and mere account offers as countable outputs."
+    source_ids:
+      - orange-wf-jul2024-analysis
+      - unsd-cpc3-71121
+  - rule_id: v_billing
+    applies_to: "monthly_analysis"
+    rule: "Reconcile charges, applied allowance, payable amount and their supporting dates within the documented rounding convention. Record a separate invoice, debit or payment only where actually evidenced. Investigate unexplained differences."
+    source_ids:
+      - orange-wf-jul2024-analysis
+      - orange-rfp-y24-1111
+      - texas-clear-creek-deposits-2003
+  - rule_id: v_scope
+    applies_to: "all inventory rows"
+    rule: "Trace supplier and operation responsibility at account and billing cutoffs. Verify ancillary work is excluded from the core account footprint and embedded resources are counted once. Keep balances, deposits, credit, interest and fees outside physical exchanges."
+    source_ids:
+      - unsd-cpc3-71121
+      - orange-wf-jul2024-analysis
+      - ghg-product-standard
+  - rule_id: v_coverage
+    applies_to: "operating_support"
+    rule: "Reconcile the time and site coverage, counted units and actual resource evidence for each material layer. Unresolved material flow identity, quantity or boundary prevents a complete inventory claim. Record evidence for any not-applicable determination."
+    source_ids:
+      - ghg-product-standard
+      - itu-l1410
+published_dataset_profile:
+  dataset_role: "Provider-gate life-cycle inventory of one closed analyzed state or local institution demand-deposit account-month, with upstream resource coverage"
+  downstream_use: "Account-maintenance service input to a matching public procurement or service study"
+  allowed_use: "Matching analyzed-account service profile with documented completeness, allocation and comparable calendar, service and delivery coverage"
+  excluded_use: "Valuation of money, portfolio or financed emissions, full treasury or clearing services, electronic payment or transaction footprints, retail deposits, and comparisons using monetary volume alone"
+  required_metadata: "Pseudonymous account scope, terms and qualifiers, dates and cutoffs, core and separately supplied services, site and supplier scope, allocation evidence, observed output count and inventory coverage"
+  required_quality_disclosure: "Distinguish actual delivery, planned invoice and verified payment, report uncaptured physical burdens and unknowns, justify any allocation and disclose uncertainty"
+  update_trigger: "Change to deposit product, recipient, service delivery and separation, banking/hosting route, ledger or billing cutoff, resource coverage or allocation"
+data_sources:
+  - id: "unsd-cpc3-71121"
+    type: "official_guidance"
+    reference: "[UNSD Central Product Classification Version 3.0 explanatory notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=382), class 7112 and subclass 71121, PDF pages 381–382"
+    used_for: "Institutional deposit service scope, inclusion of governments and separation of household deposits and specialized collections"
+  - id: "texas-clear-creek-deposits-2003"
+    type: "official_guidance"
+    reference: "[Texas Comptroller, Clear Creek ISD School Performance Review, May 2003](https://lbb.texas.gov/Documents/Publications/School_Performance_Review/SPR/clearcreek/ClearCreek.pdf#page=266), Chapter 6, PDF pages 264–268, Exhibits 6-5 to 6-7 and 6-7 footnotes"
+    used_for: "Actual contract dates, depository and recurring account analysis, earnings-credit and fee relationship, optional services and modeled comparison limitation"
+  - id: "orange-wf-jul2024-analysis"
+    type: "dataset"
+    reference: "[Wells Fargo July 2024 client analysis statements, Orange County RFP Y24-1111 Attachment A, reproduced text of the bank records](https://govtribe.com/file/government-file/attachment-a-wells-fargo-aa-statements-july-2024-dot-pdf-1#text-version), Office of the Comptroller relationship summary and service detail, printed folios 23–24 of 89"
+    used_for: "Actual single-account service month, rate, allowance, fees, due amount, invoicing schedule and separately billed services"
+  - id: "orange-fy2024-depository"
+    type: "official_guidance"
+    reference: "[Orange County Comptroller FY2024 Annual Investment Report](https://www.occompt.com/ArchiveCenter/ViewFile/Item/1874#page=28), Section X, printed pages 24–26"
+    used_for: "Actual Wells Fargo agreement term and renewal, transaction and checking accounts, statements and account analysis, and separation of sweeps, lockbox and electronic funds transfer"
+  - id: "orange-rfp-y24-1111"
+    type: "official_guidance"
+    reference: "[Orange County procurement RFP Y24-1111-MM](https://media.governmentnavigator.com/media/bid/1742418553_2025-03-19_Y24-1111_%28Bid_Document%29.pdf#page=32), Section 3, Account Analysis and Earnings Credit, and [Orange County legislative file 25-1429](https://occompt.legistar.com/LegislationDetail.aspx?GUID=06DB03D6-5B28-46F1-8437-82882DDFA8C6&ID=7723204&Options=&Search=)"
+    used_for: "Provenance of the attachment and requirements for a later procurement, independent of the July 2024 contract terms"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), chapters 7–9"
+    used_for: "Resource boundary, data quality, subdivision and physical allocation"
+  - id: "itu-l1410"
+    type: "standard"
+    reference: "[ITU-T L.1410, Environmental life-cycle assessment of ICT goods, networks and services](https://www.itu.int/rec/T-REC-L.1410/en)"
+    used_for: "Coverage of operating and embodied ICT layers and allocation of shared service resources"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3c89008c55eea19e9b6fd273d87d9a3cee76880fa45804913aedf38510d67173"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8480"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8480
+          line: 63
+          column: 1
+        end:
+          offset: 11810
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A commercial depository holds one demand-deposit account for an eligible state or local public institution at the opening cutoff of a full statement cycle under stated terms |\n| starting_condition_role | Capture standing access, ledger and account control, essential deposit-account records, earnings analysis, completion delivery and corrections for the declared cycle |\n| product_classification_scope | Analyzed government-institution demand-deposit account service within CPC 3.0 subclass 71121 |\n| recursive_input_rule | Treat contracted completion of the same account service as one provider output. Identify the subcontractor portion by the same account and cycle key and use either a matched upstream service dataset or its disaggregated resources. |\n| upstream_dataset_requirement | Match actual ledger and statement computing services, storage and networks, printing, dispatch, facilities, equipment manufacture and end-of-life to region, time, technology, operation and ownership boundaries. Reconcile any embodied and operating layers already included by suppliers. |\n| disclosure | Document channel, obligation and cutoffs, shared account and supplier resources, excluded functions, unassigned amounts and basis, and resource coverage for required capacity, access control and failed or corrected work |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_account_operation | account_maintenance | Include core posting, balance computation, access control, routine availability and essential account records. Include the deposit ledger entry for an externally processed transaction while assigning the separable initiating, clearing or collection operation to its own service. | unsd-cpc3-71121; orange-wf-jul2024-analysis; orange-fy2024-depository; texas-clear-creek-deposits-2003 |\n| b_close | monthly_analysis | Include the routine statement and analyzed billing close, reconciled credit and applicable corrections. Attribute later printing, dispatch or correction to the cycle served. Include default verification attributable to maintaining the account. Treat enhanced reconciliation and extra reports as distinct when independently supplied. | orange-wf-jul2024-analysis; orange-rfp-y24-1111; texas-clear-creek-deposits-2003 |\n| b_separable | adjacent financial services | Separate the loan book, liquidity placements, investment custody, overdraft credit, clearing, unrelated compliance or client spending using activity evidence. Examine overlapping use of treasury platforms and provider or customer records so the same physical work is counted once. Treat deposit principal, interest, earnings credits, compensation and settlement amounts as audit fields. | unsd-cpc3-71121; orange-wf-jul2024-analysis; orange-fy2024-depository; texas-clear-creek-deposits-2003 |\n| b_resources | operating_support | Include attributable provider and supplier computing, network, storage, facilities and equipment over their applicable life cycles and physical dispatch if used. Screen actual sites for cooling water, refrigerant emissions, backup fuel, hardware retirement and route-specific transport, and document each material exchange separately. | itu-l1410; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 288
+              line: 9
+              column: 1
+            end:
+              offset: 363
+              line: 9
+              column: 76
+          text: "# Analyzed demand-deposit account service for local government institutions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8480
+              line: 63
+              column: 1
+            end:
+              offset: 8501
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17481"
+      family: "allocation"
+      span:
+        start:
+          offset: 17481
+          line: 175
+          column: 1
+        end:
+          offset: 19074
+          line: 183
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | shared account and transaction operations | Assign dedicated resources directly to the operation served. Subdivide separately supplied payment and treasury workloads and core deposit account posting before assigning shared platform energy and assets. Reconcile the separated totals to measured evidence and retain unassigned material amounts explicitly. | ghg-product-standard; orange-wf-jul2024-analysis |\n| a_causal | shared physical resources | For unavoidable shared processes use a measured cause of each resource. Use instrumented processing time or storage occupancy for the corresponding compute or storage pool, reserved attributable load for idle capacity, and measured occupied time or area where it explains facility use. Document numerator and complete driver population for the pool and interval, and test sensitivity to plausible changes. Use equal shares per eligible account-month only for materially homogeneous dedicated baseline work evidenced by the operator. | ghg-product-standard; itu-l1410 |\n| a_no_finance | balances and charges | Use financial records only to reconcile custody, scope, service delivery and settlement. Deposit principal, earnings credit, interest, waived fees, billed revenue and payment volume in currency provide no physical allocation basis. Track operational transaction counts only within an evidenced matching activity driver. | orange-wf-jul2024-analysis; texas-clear-creek-deposits-2003; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 288
+              line: 9
+              column: 1
+            end:
+              offset: 363
+              line: 9
+              column: 76
+          text: "# Analyzed demand-deposit account service for local government institutions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17481
+              line: 175
+              column: 1
+            end:
+              offset: 17521
+              line: 175
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27244"
+      family: "validation"
+      span:
+        start:
+          offset: 27244
+          line: 213
+          column: 1
+        end:
+          offset: 28684
+          line: 222
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_count | closed_account_month | Require one complete active-account cycle with a bank-side statement, auditable eligible balance and fee analysis. Reject duplicates, composite-only records, partial cycles and mere account offers as countable outputs. | orange-wf-jul2024-analysis; unsd-cpc3-71121 |\n| v_billing | monthly_analysis | Reconcile charges, applied allowance, payable amount and their supporting dates within the documented rounding convention. Record a separate invoice, debit or payment only where actually evidenced. Investigate unexplained differences. | orange-wf-jul2024-analysis; orange-rfp-y24-1111; texas-clear-creek-deposits-2003 |\n| v_scope | all inventory rows | Trace supplier and operation responsibility at account and billing cutoffs. Verify ancillary work is excluded from the core account footprint and embedded resources are counted once. Keep balances, deposits, credit, interest and fees outside physical exchanges. | unsd-cpc3-71121; orange-wf-jul2024-analysis; ghg-product-standard |\n| v_coverage | operating_support | Reconcile the time and site coverage, counted units and actual resource evidence for each material layer. Unresolved material flow identity, quantity or boundary prevents a complete inventory claim. Record evidence for any not-applicable determination. | ghg-product-standard; itu-l1410 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 288
+              line: 9
+              column: 1
+            end:
+              offset: 363
+              line: 9
+              column: 76
+          text: "# Analyzed demand-deposit account service for local government institutions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27244
+              line: 213
+              column: 1
+            end:
+              offset: 27266
+              line: 213
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_account_operation"
+      identity_kind: "explicit"
+      unit_id: "normative_8480"
+      source_span:
+        start:
+          offset: 9981
+          line: 78
+          column: 1
+        end:
+          offset: 10412
+          line: 78
+          column: 432
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_close"
+      identity_kind: "explicit"
+      unit_id: "normative_8480"
+      source_span:
+        start:
+          offset: 10413
+          line: 79
+          column: 1
+        end:
+          offset: 10861
+          line: 79
+          column: 449
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_separable"
+      identity_kind: "explicit"
+      unit_id: "normative_8480"
+      source_span:
+        start:
+          offset: 10862
+          line: 80
+          column: 1
+        end:
+          offset: 11401
+          line: 80
+          column: 540
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_8480"
+      source_span:
+        start:
+          offset: 11402
+          line: 81
+          column: 1
+        end:
+          offset: 11808
+          line: 81
+          column: 407
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_17481"
+      source_span:
+        start:
+          offset: 17594
+          line: 179
+          column: 1
+        end:
+          offset: 18016
+          line: 179
+          column: 423
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_causal"
+      identity_kind: "explicit"
+      unit_id: "normative_17481"
+      source_span:
+        start:
+          offset: 18017
+          line: 180
+          column: 1
+        end:
+          offset: 18626
+          line: 180
+          column: 610
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_no_finance"
+      identity_kind: "explicit"
+      unit_id: "normative_17481"
+      source_span:
+        start:
+          offset: 18627
+          line: 181
+          column: 1
+        end:
+          offset: 19072
+          line: 181
+          column: 446
+    - pointer: "/validation_rules/0"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_27244"
+      source_span:
+        start:
+          offset: 27339
+          line: 217
+          column: 1
+        end:
+          offset: 27640
+          line: 217
+          column: 302
+    - pointer: "/validation_rules/1"
+      rule_id: "v_billing"
+      identity_kind: "explicit"
+      unit_id: "normative_27244"
+      source_span:
+        start:
+          offset: 27641
+          line: 218
+          column: 1
+        end:
+          offset: 27993
+          line: 218
+          column: 353
+    - pointer: "/validation_rules/2"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_27244"
+      source_span:
+        start:
+          offset: 27994
+          line: 219
+          column: 1
+        end:
+          offset: 28358
+          line: 219
+          column: 365
+    - pointer: "/validation_rules/3"
+      rule_id: "v_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_27244"
+      source_span:
+        start:
+          offset: 28359
+          line: 220
+          column: 1
+        end:
+          offset: 28682
+          line: 220
+          column: 324
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8480"
+      source_span:
+        start:
+          offset: 8480
+          line: 63
+          column: 1
+        end:
+          offset: 8501
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8480"
+      source_span:
+        start:
+          offset: 8529
+          line: 67
+          column: 1
+        end:
+          offset: 9908
+          line: 74
+          column: 237
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17481"
+      source_span:
+        start:
+          offset: 17481
+          line: 175
+          column: 1
+        end:
+          offset: 17521
+          line: 175
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27244"
+      source_span:
+        start:
+          offset: 27244
+          line: 213
+          column: 1
+        end:
+          offset: 27266
+          line: 213
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3c89008c55eea19e9b6fd273d87d9a3cee76880fa45804913aedf38510d67173"
+  generated_content_sha256: "sha256:c517db8da862fba653ec444eaf13cfd9c21226fb8409cd0e4b57ed321127ee6a"

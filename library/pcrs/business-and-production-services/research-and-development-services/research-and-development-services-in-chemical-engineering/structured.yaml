@@ -1,10 +1,1222 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81122"
-  title: "Research and development services in chemical engineering"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-chemical-engineering"
+  classification_refs: "CPC 3.0 81122 covers chemical engineering R&D including carbon capture engineering. This method covers the narrower commissioned bench-tested solvent capture and paired process-model R&D service."
+  covered_products: "Commissioned dynamic liquid-solvent CO₂ capture bench and process-model research with one recipient-accepted evidence package"
+  excluded_products: "Software-only investigation, standalone environmental research, routine qualification, solvent manufacture or licensing, commercial plant engineering or deployment, and operational capture, transport and storage"
+  representative_product: "Accepted commissioned dynamic solvent CO₂ capture research package"
+  production_route: "Defined research question and baseline → solvent characterization and bench trials → model comparison and limitations → package handover and acceptance"
+  market_state: "One versioned chemical-process R&D package accepted by the named external recipient under a research agreement"
+functional_unit:
+  what: "Deliver chemical-process evidence on dynamic CO₂ absorption and solvent regeneration using physical bench trials and an experimentally checked process model"
+  how_much: "One accepted research package"
+  how_well: "Agreed test coverage and comparator, traceable bench data, matched model cases, comparative findings and uncertainty, and recipient acceptance of the versioned result"
+  how_long_or_cycle: "Actual commissioned research from authorization through acceptance, including later treatment attributable to the research"
+  reference_flow_link: "accepted_package"
+system_boundary:
+  rules:
+    - rule_id: actual_work
+      applies_to: "study activities"
+      rule: "Include campaign design, rig setup, solvent characterization, all attributable conventional and intensified trials, startup, shutdown, representative upset or failed runs, sampling, paired model execution, documented rework and activities required for acceptance. Include material campaign-caused treatment even if executed after acceptance."
+      source_ids:
+        - rti-dynamic-solvent-2022
+        - oecd-frascati-2015
+        - ghgp-product-standard-2011
+    - rule_id: model_limits
+      applies_to: "modeled work"
+      rule: "Tag each run as measured, experimentally reconciled, or scenario-only. Include the actual computing work attributable to the accepted package. Separate simulated full-plant resources and modeled avoided CO₂ from laboratory inventory. Actual later pilot or full-plant operations require their own scope and primary records and are outside this bench method."
+      source_ids:
+        - rti-dynamic-solvent-2022
+        - ghgp-product-standard-2011
+    - rule_id: physical_support
+      applies_to: "rig and facilities"
+      rule: "Include actual supplies, delivered utilities and metered or causally allocated support such as extraction, pumps, bed drives, instrumentation and cooling. Cover attributable capital goods or document materiality and omissions. Inventory dedicated equipment production and shared assets separately from their operating electricity."
+      source_ids:
+        - rti-dynamic-solvent-2022
+        - ghgp-product-standard-2011
+    - rule_id: gas_and_residue_fate
+      applies_to: "bench and waste handling"
+      rule: "Track feed, depleted exhaust, regenerated gas, stored inventory, samples and leakage separately in the operating balance. Classify actual boundary outputs by receiving system, with separately tracked treatment handoffs and species-specific direct releases. Link actual handling and treatment of campaign residues and check treatment coverage overlaps."
+      source_ids:
+        - rti-dynamic-solvent-2022
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized scope naming the sites, providers, supplied materials, existing rigs and models, and comparator conditions"
+  starting_condition_role: "Start of actual attributable research operations"
+  product_classification_scope: "CPC 3.0 81122, limited to commissioned bench and model R&D on dynamic liquid-solvent capture"
+  recursive_input_rule: "Use one scope-matched inventory for subcontracted R&D or expand its records in the foreground and remove overlapping purchases or exchanges."
+  upstream_dataset_requirement: "Actual solvent formulation and supply, laboratory consumables, test gas origin, site electricity, delivered steam where used, attributable equipment use and actual waste treatment"
+  disclosure: "Dates and sites, trials including unsuccessful runs, measured versus modeled evidence, relevant supplier coverage, load allocation and actual gas and residue destinations"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted commissioned dynamic solvent CO₂ capture research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Agreement and package ID/version"
+    - "provider and project partners plus recipient"
+    - "starting baseline and unresolved research question"
+    - "tested configurations and solvent formulations"
+    - "feed and transient test conditions"
+    - "sites and campaign dates"
+    - "paired datasets with model version and validation domain and residuals"
+    - "acceptance record and date"
+    - "boundary and shared loads and disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Record 1 item per accepted package using cp_acceptance."
+  - id: package_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Normalize to the declared reference flow for this package and preserve each exchange's measured numerator unit."
+  - id: delivered_energy_units
+    applies_to: "electricity and steam"
+    required_property_ref:
+      name: "Energy; mass"
+      uuid: ""
+    required_unit: "MJ; kg"
+    rule: "Convert metered electricity at 3.6 MJ per kWh. Keep delivered steam mass distinct and document any enthalpy calculation with measured delivery and return conditions."
+  - id: gas_state_basis
+    applies_to: "bench gas flows"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "For amounts derived from volumetric records, document temperature, absolute pressure, wet or dry basis and measured composition at the same interval."
+process_map:
+  - id: bench
+    name: "Solvent characterization and dynamic bench experiments"
+    inclusion: "required"
+    inclusion_condition: "All packages, retaining separate configurations and run IDs"
+    role: "Physical research and sample handling"
+    quantitative_reference: "per declared reference flow"
+  - id: modeling
+    name: "Process modeling and comparison with bench data"
+    inclusion: "required"
+    inclusion_condition: "All packages with paired experimental work"
+    role: "Actual computing and model reconciliation"
+    quantitative_reference: "per declared reference flow"
+  - id: delivery
+    name: "Evidence package delivery and disposition verification"
+    inclusion: "required"
+    inclusion_condition: "All accepted packages"
+    role: "Handover, acceptance and disposition reconciliation"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: bench
+    label: "Solvent characterization and dynamic bench experiments"
+    inputs:
+      product:
+        - row_id: bench_nas
+          role: "RTI non-aqueous CO₂ capture solvent"
+          name: "RTI non-aqueous CO₂ capture solvent"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies when a defined NAS formulation is received across the boundary, including client-supplied quantities. Record formulation and actual charge and top-up mass by batch. For solvent prepared inside the boundary, inventory its actual ingredients and preparation instead of a purchased solvent."
+          amount:
+            expression: "Attributable quantity from cp_solvent, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_eempa
+          role: "EEMPA CO₂ capture solvent"
+          name: "EEMPA CO₂ capture solvent"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies when the EEMPA formulation is received for physical tests. Identify the actual supplied formulation and charge separately. An EEMPA scenario in a model does not establish physical use."
+          amount:
+            expression: "Attributable quantity from cp_solvent, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_solvent
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_premix
+          role: "Premixed carbon dioxide in nitrogen test gas"
+          name: "Premixed carbon dioxide in nitrogen test gas"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies to a certified premix supplied as one product. Keep the supplier and composition for the batch. Record mass actually withdrawn and separately track the CO₂ fraction in the bench balance."
+          amount:
+            expression: "Attributable quantity from cp_feed_gas, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed_gas
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_feed_co2
+          role: "Cylinder carbon dioxide"
+          name: "Cylinder carbon dioxide"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies to separately supplied CO₂ used for blending or testing inside the boundary. Assign upstream supply and origin by the actual gas documentation."
+          amount:
+            expression: "Attributable quantity from cp_feed_gas, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed_gas
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_feed_n2
+          role: "Cylinder nitrogen"
+          name: "Cylinder nitrogen"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies to separately supplied nitrogen for blending or purge. Include attributable purge during setup and shutdown. Components of a purchased premix stay in its upstream inventory."
+          amount:
+            expression: "Attributable quantity from cp_feed_gas, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed_gas
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_water
+          role: "Deionized water"
+          name: "Deionized water"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies to separately supplied deionized water used for solution preparation, makeup or rinsing. Measure withdrawal and identify water already included in a supplied formulation."
+          amount:
+            expression: "Attributable quantity from cp_consumables, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_consumables
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_sample_vial
+          role: "Glass laboratory sampling vial"
+          name: "Glass laboratory sampling vial"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When glass vials are separately supplied, record attributable consumption by type and lot. For reused vials, record the evidenced use share and separately record cleaning supplies."
+          amount:
+            expression: "Attributable quantity from cp_vials, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_vials
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_power
+          role: "Grid-supplied alternating current"
+          name: "Grid-supplied alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record the attributable delivered electricity for electric process heat and auxiliary loads. Meter heater duty and non-heating loads such as circulation pumps, drives, chillers, instruments and extraction separately where practical. Reconcile submeters to the shared meter without adding the total again."
+          amount:
+            expression: "Attributable quantity from cp_bench_power, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bench_power
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_steam
+          role: "Delivered process steam"
+          name: "Delivered process steam"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies when a separate steam supply crosses the bench process boundary. Identify supply conditions, measured mass and actual condensate return. For an electrically heated rig retain its electricity. For onsite steam include the attributable generation inputs or a scope-matched internal provider inventory once."
+          amount:
+            expression: "Attributable quantity from cp_steam, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_steam
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: bench_condensate_return
+          role: "Process steam condensate returned to utility provider"
+          name: "Returned process steam condensate"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies when condensate from separately delivered steam actually crosses the bench boundary back to the utility provider. Record the mass and return conditions. Preserve the provider's supply and return boundary and avoid a second credit for a return already reflected in that inventory."
+          amount:
+            expression: "Attributable return from cp_steam, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_steam
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_recovered_co2
+          role: "Separately delivered carbon dioxide recovered in the bench trial"
+          name: "Recovered gaseous carbon dioxide"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies only when a distinct usable CO₂ output crosses to an identified receiver as a product. Measure its composition and mass at handover. Gas held on site, sampled only to support the research package, vented or sent for treatment is recorded under its verified fate."
+          amount:
+            expression: "Attributable delivered mass from cp_gas_fate, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas_fate
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        - row_id: bench_depleted_gas
+          role: "CO₂-depleted bench exhaust sent for treatment"
+          name: "CO₂-depleted bench exhaust sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies if the depleted exhaust goes to a separately modeled treatment process. Record the gas composition and destination at transfer. Assign only verified atmospheric releases to elementary flows."
+          amount:
+            expression: "Attributable quantity from cp_gas_fate, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas_fate
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_regenerator_gas
+          role: "CO₂-rich regeneration gas sent for treatment"
+          name: "CO₂-rich regeneration gas sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies when the separated gas is transferred for controlled treatment. Track sample draw, on-site hold and any other transfer by actual fate. A gas delivered as a distinct usable product requires separate scope and allocation review."
+          amount:
+            expression: "Attributable quantity from cp_gas_fate, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas_fate
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_waste_nas
+          role: "Spent RTI non-aqueous CO₂ capture solvent"
+          name: "Spent RTI non-aqueous CO₂ capture solvent"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies to NAS discarded in a separately identified waste lot. Identify composition, absorbed CO₂, classification and actual treatment. Stock held for reuse or returned solvent is reconciled by its recorded disposition."
+          amount:
+            expression: "Attributable quantity from cp_residues, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_waste_eempa
+          role: "Spent EEMPA CO₂ capture solvent"
+          name: "Spent EEMPA CO₂ capture solvent"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies to EEMPA discarded in a separately identified waste lot. Record the actual formulation, absorbed CO₂ and treatment. If it joins a verified mixed waste lot, record that lot once at the treatment boundary."
+          amount:
+            expression: "Attributable quantity from cp_residues, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_rinse_waste
+          role: "Solvent-contaminated aqueous rinse effluent"
+          name: "Solvent-contaminated aqueous rinse effluent"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Applies to a separately collected aqueous rinse with process-solvent contamination. Measure its mass and record composition, storage and actual wastewater treatment route."
+          amount:
+            expression: "Attributable quantity from cp_residues, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        - row_id: bench_co2_fossil
+          role: "carbon dioxide (fossil)"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use the unspecified-air identity when it matches the declared compartment and fossil origin is verified. Quantify the attributable CO₂ in actual vents and confirmed leaks, including both depleted exhaust and regeneration gas when vented, from measured stream data or a reviewed balance."
+          amount:
+            expression: "Attributable quantity from cp_gas_fate, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas_fate
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_co2_biogenic
+          role: "carbon dioxide (biogenic)"
+          name: "carbon dioxide (biogenic)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9c15-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use the unspecified-air identity when it matches the declared compartment and biogenic origin is verified. Keep this fraction distinct from fossil CO₂. If origin or compartment is unresolved, carry the affected amount as an explicit gap pending identification."
+          amount:
+            expression: "Attributable quantity from cp_gas_fate, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas_fate
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+  - id: modeling
+    label: "Process modeling and comparison with bench data"
+    inputs:
+      product:
+        - row_id: model_power
+          role: "Grid-supplied alternating current"
+          name: "Grid-supplied alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record attributable electricity for actual workstation or compute jobs, including work required to reconcile the process model to experiments. Include a provider electricity estimate only if its boundary is documented and it is not already included in a purchased compute inventory."
+          amount:
+            expression: "Attributable quantity from cp_compute, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: model_hosting
+          role: "Hosted CPU-node computing service"
+          name: "Hosted CPU-node computing service"
+          flow_type: "product"
+          property_unit: "Computing node time / node-hour"
+          description: "Applies to purchased CPU-node computing when modeled as a provider service with a verified node-hour basis and attributable inventory. Track other actual provider offerings under their own identifiers and billing units."
+          amount:
+            expression: "Attributable quantity from cp_compute, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: delivery
+    label: "Evidence package delivery and disposition verification"
+    inputs:
+      product:
+        - row_id: delivery_power
+          role: "Grid-supplied alternating current"
+          name: "Grid-supplied alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record attributable electricity for evidence compilation, transfer and required review or rework at delivery. Use time windows and load attribution to separate this draw from bench and process-model metering."
+          amount:
+            expression: "Attributable quantity from cp_delivery_power, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_power
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_package
+          role: "Accepted commissioned dynamic solvent CO₂ capture research package"
+          name: "Accepted commissioned dynamic solvent CO₂ capture research package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The output is the identified version of the paired bench and model package accepted under the agreement. The package links evidence, model applicability, residuals, unresolved deviations and the recipient-side acceptance record."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - rti-dynamic-solvent-2022
+                - oecd-frascati-2015
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_before_shared
+    applies_to: "lab, equipment and computing"
+    rule: "Assign direct measurements first. Subdivide shared loads by metered circuit or time window where possible. For a residual shared load, assign only the unapportioned remainder using a verified causal share over the same time and equipment population, such as occupied bench-hours at comparable load or metered node-hours weighted by measured energy per node-hour. Declare unassigned balances and test material alternative drivers."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: supplier_overlap
+    applies_to: "partner, purchased test and computing services"
+    rule: "Use a scope-matched service inventory or its disaggregated activities. Reconcile supplied materials, common trials, transfer records, and billed or included electricity once across parties. Grants, royalties and price scenarios are financial records and cannot allocate physical use on their own."
+    source_ids:
+      - ghgp-product-standard-2011
+      - rti-dynamic-solvent-2022
+  - rule_id: one_package
+    applies_to: "research outputs"
+    rule: "Attribute the report, conventional and intensified datasets, and checked model to the single accepted package. Treat gases, test samples and spent solvents according to measured fate. If a usable output is actually and separately delivered, subdivide where possible. If unavoidable, justify a causal physical relationship, document the treatment of both outputs, and quantify sensitivity. Keep modeled avoided emissions and projected revenue outside allocation and credit."
+    source_ids:
+      - ghgp-product-standard-2011
+      - rti-dynamic-solvent-2022
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_solvent
+      process_id: "bench"
+      flow_role: "externally supplied solvent"
+      record_type: "inventory issue and analytical records"
+      raw_fields: "formulation and lot; delivered mass; weighed fresh charge and top-ups; uncharged returns; opening and closing charge; sample, waste and physical loss"
+      collection_method: "Match issue slips, balance readings and solvent log to unique lots and runs. Reconcile stock changes and internal transfers separately. Sum attributable external fresh charges and makeup by formulation once. Record uncharged returns separately and do not subtract discarded or emitted solvent from amounts used."
+      unit: "kg"
+      frequency: "each charge, refill and removal"
+      temporal_coverage: "campaign and closeout"
+      site_scope: "each bench and characterization site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier composition and batch; calibrated scale; stock and disposition reconciliation"
+    - protocol_id: cp_consumables
+      process_id: "bench"
+      flow_role: "water and other material supplies"
+      record_type: "meter, issue and return records"
+      raw_fields: "exact product, lot and grade; issued or delivered quantity; unused returns; method and destination"
+      collection_method: "Reconcile receiving and material issue to run logs. Measure water at actual draw or weigh by batch. Sum attributable consumption net of unused returns per material. Account for materials already included in a purchased preparation once."
+      unit: "kg"
+      frequency: "each issue or meter interval"
+      temporal_coverage: "setup through decommission and cleanup"
+      site_scope: "each physical bench site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "purchase and issue records; calibration; scope proof"
+    - protocol_id: cp_vials
+      process_id: "bench"
+      flow_role: "sampling vials"
+      record_type: "vial issue and use logs"
+      raw_fields: "construction, lot or asset ID; issue and return count; campaign use count and evidenced lifetime use for reusable vials"
+      collection_method: "Count used single-use vials and reconcile leftovers. Establish a documented physical use share for reused vials. Sum exclusive single-use issues and verified shares for reusable units separately by vial type."
+      unit: "Item(s)"
+      frequency: "each issue and use"
+      temporal_coverage: "collection and sample handling"
+      site_scope: "each bench and assay site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "issue and return count; reuse log"
+    - protocol_id: cp_feed_gas
+      process_id: "bench"
+      flow_role: "feed and purge supply"
+      record_type: "cylinder, certificate and flow records"
+      raw_fields: "supplier; cylinder or batch; composition and carbon provenance; net withdrawal or volume, temperature, absolute pressure, humidity, duration; line and run ID"
+      collection_method: "Reconcile cylinder change and calibrated flow logs, trace premix composition and separately supplied gas, and tag purge and test streams. Sum net external mass by supplied gas. Retain component masses for the balance without duplicating purchased input."
+      unit: "kg"
+      frequency: "each run, phase or withdrawal interval"
+      temporal_coverage: "all runs including setup, purges and shutdown"
+      site_scope: "each feed manifold and bench site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "certificate of analysis; calibrated scales or meters; run timestamps; balance"
+    - protocol_id: cp_bench_power
+      process_id: "bench"
+      flow_role: "process heat and auxiliary power"
+      record_type: "meter and load logs"
+      raw_fields: "meter boundary; interval; kWh; heater circuit and duty; auxiliary submeter and peak load; shared-support drivers; site supply"
+      collection_method: "Match dedicated or submeters to rig event logs. For an unmetered device use measured load and operating time with the metered balance. Sum dedicated electricity and causally assigned residual shared amounts. Preserve the split between electric heat and auxiliaries."
+      unit: "kWh"
+      frequency: "by run and meter interval"
+      temporal_coverage: "setup through decommission and cleanup"
+      site_scope: "each bench and support area"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "calibration, equipment load profiles, meter hierarchy and residual reconciliation"
+    - protocol_id: cp_steam
+      process_id: "bench"
+      flow_role: "externally delivered steam"
+      record_type: "utility meter and return log"
+      raw_fields: "supply mass, pressure and temperature; return mass and temperature; interval and equipment"
+      collection_method: "Match supply and return measurements to each heating interval. Use documented steam properties if calculating useful heat. Sum attributable delivered steam mass, retain condensate separately and reconcile electric heating over the same intervals."
+      unit: "kg"
+      frequency: "each heating interval"
+      temporal_coverage: "all actual steam use"
+      site_scope: "each steam delivery and return point"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "metering evidence; utility invoice or provider records; return reconciliation"
+    - protocol_id: cp_gas_fate
+      process_id: "bench"
+      flow_role: "gas transfers and direct releases"
+      record_type: "outlet meter, analysis and incident logs"
+      raw_fields: "feed and outlet IDs; timing; gas composition, origin, kg or volume with state conditions; leaked or vented species; sampling; stock change; receiving system"
+      collection_method: "Pair inlet and outlet sampling through the transient cycle, with startup, shutdown and incident records. Reconcile a measured or independently reviewed mass balance with storage, dissolved CO₂ and samples. Assign direct emissions only at verified environmental release. Sum masses per stream, species, origin and destination. Disclose unclosed balance and uncertainty. Do not assign unexplained loss to air without evidence."
+      unit: "kg"
+      frequency: "by stream and run interval or incident"
+      temporal_coverage: "all trials and attributable cleanout"
+      site_scope: "each apparatus and release or transfer point"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "calibration files, detection limits, outlet and incident records, receiver documents and audited balance"
+    - protocol_id: cp_residues
+      process_id: "bench"
+      flow_role: "waste and condition of remaining materials"
+      record_type: "weighing, manifest and inventory closeout"
+      raw_fields: "stream, composition and mass; absorbed CO₂ where relevant; classification; storage; manifest and process route; treatment confirmation"
+      collection_method: "Weigh each distinct waste at collection or handover and reconcile stock, reuse, return and any mixed lots to actual treatment records. Sum each unique lot by composition and fate. Include actual treatment once and carry unknown disposition as a gap."
+      unit: "kg"
+      frequency: "each collection, transfer and closeout"
+      temporal_coverage: "experiment through eventual treatment of campaign waste"
+      site_scope: "each bench and treatment receiver"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "tare and scale records, chain of custody, treatment receipt"
+    - protocol_id: cp_compute
+      process_id: "modeling"
+      flow_role: "process modeling on local or hosted resources"
+      record_type: "job, electrical and supplier logs"
+      raw_fields: "actual run ID, model and input version, paired experimental run or scenario tag, equipment, jobs and node-hours, kWh, facility boundary, purchased service coverage"
+      collection_method: "Link actual executions to the package. Use job-level measurement or causally partition a real meter or provider inventory with documented intensity and coverage. Sum local electricity, then include a verified provider service or disaggregate its actual resources without overlap."
+      unit: "kWh; node-hour"
+      frequency: "each job or meter interval"
+      temporal_coverage: "all in-scope runs and rework"
+      site_scope: "each workstation, cluster or provider location"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "job trace; meter or supplier records; compute and facility scope"
+    - protocol_id: cp_delivery_power
+      process_id: "delivery"
+      flow_role: "evidence handover energy"
+      record_type: "office meter and activity records"
+      raw_fields: "electricity; attributable equipment and activity times; site; shared-load numerator and denominator"
+      collection_method: "Match measured consumption or validated device loads to actual compilation, transfers and acceptance review. Sum attributable delivered electricity, removing any main meter totals already used for bench or model work."
+      unit: "kWh"
+      frequency: "by work session and meter interval"
+      temporal_coverage: "final work and acceptance"
+      site_scope: "each reporting or review site inside boundary"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter or power readings; activity and allocation reconciliation"
+    - protocol_id: cp_acceptance
+      process_id: "delivery"
+      flow_role: "reference package"
+      record_type: "agreement, version and recipient acceptance record"
+      raw_fields: "research scope; provider and recipient; identifier and version; acceptance authority, date and evidence; linked data, model and limitations"
+      collection_method: "Match recipient-side sign-off or contract-defined equivalent to the exact version and required deliverables. Link physical and model ledgers and associated disposition evidence. Count one accepted package once. Keep components and revisions linked to the same record."
+      unit: "Item(s)"
+      frequency: "once per package"
+      temporal_coverage: "authorization through acceptance and linked disposition"
+      site_scope: "provider and recipient of record"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "acceptance record or reference, authorized version manifest and scope ledger"
+  calculation_rules:
+    - id: normalize_per_package
+      applies_to: "all exchanges"
+      rule: "Sum attributable amounts collected for the accepted version, then divide by the count of accepted packages represented by that ledger. For the selected single-package ledger the denominator is 1. Subdivide batch records or allocate common activities before normalization."
+      inputs:
+        - "accepted reference count and attributable records"
+      output: "exchange quantities per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: charge_and_stock
+      applies_to: "solvent and consumables"
+      rule: "Sum new charges and makeup by supplied formulation and actual previously uncounted stock assigned to the package. Reconcile opening and closing charge, uncharged returns, samples, transfers, waste and losses in the physical balance. Exclude internal circulation from new supply."
+      inputs:
+        - "lot ledger"
+        - "calibrated masses"
+        - "transfers and fate"
+      output: "campaign inputs and separate stock and fate ledger"
+      source_ids:
+        - rti-dynamic-solvent-2022
+        - ghgp-product-standard-2011
+    - id: energy_once
+      applies_to: "bench, modeling and delivery"
+      rule: "Convert electricity using 3.6 MJ per kWh. For each utility pool add direct quantities and the verified fraction of the residual not already assigned. If useful steam heat is reported, compute delivered steam enthalpy less actual returned condensate enthalpy on the same measured reference basis and retain the steam mass. Do not enter useful heat again as a supplied energy item."
+      inputs:
+        - meters
+        - "energy drivers and steam state and return records"
+      output: "allocated input electricity and steam and optional process duty"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: species_balance
+      applies_to: "bench gas and residue streams"
+      rule: "Calculate CO₂ mass as measured stream mass times its CO₂ mass fraction, maintained separately by run and fate. For measured volumes convert using documented state and composition. For each balance period reconcile the CO₂ in feed with CO₂ in depleted gas, recovered gas, samples, dissolved or retained CO₂ and verified leaks, accounting for changes in inventory and any evidenced reaction generation or consumption. Use a compatible wet or dry basis and report unexplained remainder and uncertainty."
+      inputs:
+        - "matched inlet and outlet observations"
+        - fate
+        - origin
+        - "stock and composition"
+      output: "separate transfers, releases and unclosed balance per reference flow"
+      source_ids:
+        - rti-dynamic-solvent-2022
+        - ghgp-product-standard-2011
+    - id: reconcile_variants
+      applies_to: "measured and modeled claims"
+      rule: "Pair configuration, solvent, feed and duration for measured and calculated cases. Report model-minus-measurement residuals, uncertainty and the tested domain. Label extrapolations separately and link actual compute consumption by job."
+      inputs:
+        - "configuration-controlled bench and model run records"
+      output: "a checkable comparison with causal resource trace"
+      source_ids:
+        - rti-dynamic-solvent-2022
+  data_quality_requirements:
+    - id: accepted_scope
+      applies_to: "product and campaign boundary"
+      requirement: "Document the research question and agreed coverage, evidence version and acceptance by the named recipient. Submission, award selection and agency custody alone leave acceptance unresolved."
+      evidence: "recipient sign-off or contract-defined equivalent with version trace"
+    - id: paired_run_quality
+      applies_to: "experimental and modeled results"
+      requirement: "Show comparator and intensified run lineage, consistent conditions or reported differences, uncertainty and validation domain. Preserve adverse results, including overprediction or failed calibration."
+      evidence: "instrument and run versions, independent verification or comparison residuals"
+    - id: physical_coverage
+      applies_to: "supplies, utilities, gas and residues"
+      requirement: "Record measured amount, defensible estimate with method and uncertainty, demonstrated absence, or unresolved gap separately. Include relevant outsourced data, treatment and physical releases. Unknown amounts cannot be assigned zero."
+      evidence: "linked records, allocation bases, calibration, detection limits and disposition evidence"
+validation_rules:
+  - rule_id: qualified_single_output
+    applies_to: "reference product"
+    rule: "Require one actual package with matching scope, version, provider, named recipient and verifiable acceptance. A delivery note or archive entry establishes transfer or custody only. Verify inclusion of paired experimental and modeling results, including the model's demonstrated limits."
+    source_ids:
+      - oecd-frascati-2015
+      - rti-dynamic-solvent-2022
+  - rule_id: resource_evidence
+    applies_to: "foreground exchanges"
+    rule: "For each material exchange require unit, source, scope, time and package basis. Reconcile actual external solvent makeup, independent utilities and support loads, gas streams, residues, treatment and allocated supplier activities. Investigate duplicates or missing material records and withhold a completeness claim until resolved."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: exclusions_and_comparison
+    applies_to: "interpretation"
+    rule: "Preserve the distinction between measured bench results, experimentally checked models and forecasts. Compare services only within equivalent research function, agreed test and evidence coverage, configuration and acceptance state. Exclude hypothetical plant electricity, capture percentages, avoided CO₂ and projected commercial benefits from the study inventory."
+    source_ids:
+      - rti-dynamic-solvent-2022
+      - ghgp-product-standard-2011
+  - rule_id: fate_balance
+    applies_to: "material closure"
+    rule: "Match each transfer to receiving route and each atmospheric release to species and origin evidence. Keep modeled abatement outside the physical balance, review uncertainty and unclosed mass, and prohibit double-counted vent or treatment loads."
+    source_ids:
+      - rti-dynamic-solvent-2022
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Attributional inventory for one commission-specific accepted dynamic solvent capture bench and modeling research package"
+  downstream_use: "Represent purchase or provision of a documented comparable commissioned research service"
+  allowed_use: "Study-specific service inventory with matching commissioning terms, bench evidence, model scope, operating boundary and acceptance"
+  excluded_use: "Per-tonne CO₂ capture footprint, a commercial capture system, carbon removal or avoided-emissions accounting, and a generic all-chemical-engineering R&D factor"
+  required_metadata: "Agreement, parties, package and model versions, sites, period, case configurations and baseline, test and model pairing, acceptance evidence, measured versus modeled labels and resource boundaries"
+  required_quality_disclosure: "Missing quantities, actual gas and residue destinations, attribution assumptions, measured domain, model residuals and extrapolation uncertainty"
+  update_trigger: "A materially changed research function or run coverage, a newly accepted package, revised resource and treatment records, or changed model, scope or allocation decisions"
+data_sources:
+  - id: "un-cpc3-chemical-engineering"
+    type: "official_guidance"
+    reference: "[UN Statistics Division CPC Version 3.0 Explanatory Notes, June 30, 2025, PDF p. 405, 81122](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=405)"
+    used_for: "Chemical engineering scope, including carbon capture"
+  - id: "rti-dynamic-solvent-2022"
+    type: "literature"
+    reference: "[RTI International, final technical report DOE-RTI-AR0001307, DE-AR0001307, December 30, 2022](https://www.osti.gov/servlets/purl/2283073), cover and printed pp. 3–8, 9–13, 15 (PDF pp. 4–9, 10–14, 16)"
+    used_for: "Award roles and submission, Phase 1 bench work, model limits and shared results, distinct scenarios and later award"
+  - id: "arpa-e-fleccs-selection-2020"
+    type: "official_guidance"
+    reference: "[DOE/ARPA-E FLECCS project descriptions, PDF p. 1, RTI International entry](https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_FLECCS.pdf#page=1)"
+    used_for: "Planned solvent and intensified equipment work under the selected project"
+  - id: "arpa-e-fy2020-report"
+    type: "official_guidance"
+    reference: "[DOE/ARPA-E FY 2020 Annual Report to Congress, November 2022, printed p. 27, RTI International FLECCS entry](https://arpa-e.energy.gov/sites/default/files/migrated/ARPA-E%20FY%202020%20Annual%20Report%20to%20Congress.pdf#page=35)"
+    used_for: "Corroborates the project selection and named recipient of the award"
+  - id: "oecd-frascati-2015"
+    type: "official_guidance"
+    reference: "[OECD Frascati Manual 2015, chapter 2, sections 2.2 and 2.7](https://doi.org/10.1787/9789264239012-en)"
+    used_for: "Research identification and boundaries with routine or commercial operations"
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–11](https://ghgprotocol.org/product-standard)"
+    used_for: "Boundary, primary data, allocation, inventory accounting and reporting"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:371f049617ea921a0101969e7b03ffad14f12bd7d93e073c1acdf07d0d6415da"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7081"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7081
+          line: 61
+          column: 1
+        end:
+          offset: 9956
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized scope naming the sites, providers, supplied materials, existing rigs and models, and comparator conditions |\n| starting_condition_role | Start of actual attributable research operations |\n| product_classification_scope | CPC 3.0 81122, limited to commissioned bench and model R&D on dynamic liquid-solvent capture |\n| recursive_input_rule | Use one scope-matched inventory for subcontracted R&D or expand its records in the foreground and remove overlapping purchases or exchanges. |\n| upstream_dataset_requirement | Actual solvent formulation and supply, laboratory consumables, test gas origin, site electricity, delivered steam where used, attributable equipment use and actual waste treatment |\n| disclosure | Dates and sites, trials including unsuccessful runs, measured versus modeled evidence, relevant supplier coverage, load allocation and actual gas and residue destinations |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| actual_work | study activities | Include campaign design, rig setup, solvent characterization, all attributable conventional and intensified trials, startup, shutdown, representative upset or failed runs, sampling, paired model execution, documented rework and activities required for acceptance. Include material campaign-caused treatment even if executed after acceptance. | rti-dynamic-solvent-2022; oecd-frascati-2015; ghgp-product-standard-2011 |\n| model_limits | modeled work | Tag each run as measured, experimentally reconciled, or scenario-only. Include the actual computing work attributable to the accepted package. Separate simulated full-plant resources and modeled avoided CO₂ from laboratory inventory. Actual later pilot or full-plant operations require their own scope and primary records and are outside this bench method. | rti-dynamic-solvent-2022; ghgp-product-standard-2011 |\n| physical_support | rig and facilities | Include actual supplies, delivered utilities and metered or causally allocated support such as extraction, pumps, bed drives, instrumentation and cooling. Cover attributable capital goods or document materiality and omissions. Inventory dedicated equipment production and shared assets separately from their operating electricity. | rti-dynamic-solvent-2022; ghgp-product-standard-2011 |\n| gas_and_residue_fate | bench and waste handling | Track feed, depleted exhaust, regenerated gas, stored inventory, samples and leakage separately in the operating balance. Classify actual boundary outputs by receiving system, with separately tracked treatment handoffs and species-specific direct releases. Link actual handling and treatment of campaign residues and check treatment coverage overlaps. | rti-dynamic-solvent-2022; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 9
+              column: 1
+            end:
+              offset: 302
+              line: 9
+              column: 60
+          text: "# Research and development services in chemical engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7081
+              line: 61
+              column: 1
+            end:
+              offset: 7102
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30984"
+      family: "allocation"
+      span:
+        start:
+          offset: 30984
+          line: 457
+          column: 1
+        end:
+          offset: 32604
+          line: 465
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_before_shared | lab, equipment and computing | Assign direct measurements first. Subdivide shared loads by metered circuit or time window where possible. For a residual shared load, assign only the unapportioned remainder using a verified causal share over the same time and equipment population, such as occupied bench-hours at comparable load or metered node-hours weighted by measured energy per node-hour. Declare unassigned balances and test material alternative drivers. | ghgp-product-standard-2011 |\n| supplier_overlap | partner, purchased test and computing services | Use a scope-matched service inventory or its disaggregated activities. Reconcile supplied materials, common trials, transfer records, and billed or included electricity once across parties. Grants, royalties and price scenarios are financial records and cannot allocate physical use on their own. | ghgp-product-standard-2011; rti-dynamic-solvent-2022 |\n| one_package | research outputs | Attribute the report, conventional and intensified datasets, and checked model to the single accepted package. Treat gases, test samples and spent solvents according to measured fate. If a usable output is actually and separately delivered, subdivide where possible. If unavoidable, justify a causal physical relationship, document the treatment of both outputs, and quantify sensitivity. Keep modeled avoided emissions and projected revenue outside allocation and credit. | ghgp-product-standard-2011; rti-dynamic-solvent-2022 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 9
+              column: 1
+            end:
+              offset: 302
+              line: 9
+              column: 60
+          text: "# Research and development services in chemical engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30984
+              line: 457
+              column: 1
+            end:
+              offset: 31024
+              line: 457
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_44829"
+      family: "validation"
+      span:
+        start:
+          offset: 44829
+          line: 501
+          column: 1
+        end:
+          offset: 46522
+          line: 510
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| qualified_single_output | reference product | Require one actual package with matching scope, version, provider, named recipient and verifiable acceptance. A delivery note or archive entry establishes transfer or custody only. Verify inclusion of paired experimental and modeling results, including the model's demonstrated limits. | oecd-frascati-2015; rti-dynamic-solvent-2022 |\n| resource_evidence | foreground exchanges | For each material exchange require unit, source, scope, time and package basis. Reconcile actual external solvent makeup, independent utilities and support loads, gas streams, residues, treatment and allocated supplier activities. Investigate duplicates or missing material records and withhold a completeness claim until resolved. | ghgp-product-standard-2011 |\n| exclusions_and_comparison | interpretation | Preserve the distinction between measured bench results, experimentally checked models and forecasts. Compare services only within equivalent research function, agreed test and evidence coverage, configuration and acceptance state. Exclude hypothetical plant electricity, capture percentages, avoided CO₂ and projected commercial benefits from the study inventory. | rti-dynamic-solvent-2022; ghgp-product-standard-2011 |\n| fate_balance | material closure | Match each transfer to receiving route and each atmospheric release to species and origin evidence. Keep modeled abatement outside the physical balance, review uncertainty and unclosed mass, and prohibit double-counted vent or treatment loads. | rti-dynamic-solvent-2022; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 9
+              column: 1
+            end:
+              offset: 302
+              line: 9
+              column: 60
+          text: "# Research and development services in chemical engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 44829
+              line: 501
+              column: 1
+            end:
+              offset: 44851
+              line: 501
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "actual_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 8164
+          line: 76
+          column: 1
+        end:
+          offset: 8617
+          line: 76
+          column: 454
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "model_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 8618
+          line: 77
+          column: 1
+        end:
+          offset: 9063
+          line: 77
+          column: 446
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "physical_support"
+      identity_kind: "explicit"
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 9064
+          line: 78
+          column: 1
+        end:
+          offset: 9493
+          line: 78
+          column: 430
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "gas_and_residue_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 9494
+          line: 79
+          column: 1
+        end:
+          offset: 9954
+          line: 79
+          column: 461
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_before_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_30984"
+      source_span:
+        start:
+          offset: 31097
+          line: 461
+          column: 1
+        end:
+          offset: 31613
+          line: 461
+          column: 517
+    - pointer: "/allocation_rules/1"
+      rule_id: "supplier_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_30984"
+      source_span:
+        start:
+          offset: 31614
+          line: 462
+          column: 1
+        end:
+          offset: 32037
+          line: 462
+          column: 424
+    - pointer: "/allocation_rules/2"
+      rule_id: "one_package"
+      identity_kind: "explicit"
+      unit_id: "normative_30984"
+      source_span:
+        start:
+          offset: 32038
+          line: 463
+          column: 1
+        end:
+          offset: 32602
+          line: 463
+          column: 565
+    - pointer: "/validation_rules/0"
+      rule_id: "qualified_single_output"
+      identity_kind: "explicit"
+      unit_id: "normative_44829"
+      source_span:
+        start:
+          offset: 44924
+          line: 505
+          column: 1
+        end:
+          offset: 45306
+          line: 505
+          column: 383
+    - pointer: "/validation_rules/1"
+      rule_id: "resource_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_44829"
+      source_span:
+        start:
+          offset: 45307
+          line: 506
+          column: 1
+        end:
+          offset: 45714
+          line: 506
+          column: 408
+    - pointer: "/validation_rules/2"
+      rule_id: "exclusions_and_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_44829"
+      source_span:
+        start:
+          offset: 45715
+          line: 507
+          column: 1
+        end:
+          offset: 46183
+          line: 507
+          column: 469
+    - pointer: "/validation_rules/3"
+      rule_id: "fate_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_44829"
+      source_span:
+        start:
+          offset: 46184
+          line: 508
+          column: 1
+        end:
+          offset: 46520
+          line: 508
+          column: 337
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 7081
+          line: 61
+          column: 1
+        end:
+          offset: 7102
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 7130
+          line: 65
+          column: 1
+        end:
+          offset: 8091
+          line: 72
+          column: 188
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30984"
+      source_span:
+        start:
+          offset: 30984
+          line: 457
+          column: 1
+        end:
+          offset: 31024
+          line: 457
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_44829"
+      source_span:
+        start:
+          offset: 44829
+          line: 501
+          column: 1
+        end:
+          offset: 44851
+          line: 501
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:371f049617ea921a0101969e7b03ffad14f12bd7d93e073c1acdf07d0d6415da"
+  generated_content_sha256: "sha256:e30a1f424add81b9aba489d9dcc2cbea322d80c0d3776d8ea7d0d9255f6301a9"

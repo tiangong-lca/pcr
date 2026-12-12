@@ -1,10 +1,732 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85400"
-  title: "Packaging services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.packaging-services"
+  classification_refs: "CPC 3.0 85400 Packaging services, narrower scope"
+  covered_products: "Contract corrugated case packing of finished, individually sealed retail units to a declared configuration"
+  excluded_products: "Primary filling or wrapping, processing client material into another product, corrugated case manufacture, design or printing alone, packing incidental to transport, fulfilment and warehousing, parcel or gift wrapping, coin or currency packing, other closure or outer-pack formats"
+  representative_product: "Contract service of preparing one accepted tape-sealed corrugated case to the agreed retailer or customer configuration"
+  production_route: "Receive finished units and ready-to-erect cases → set up → erect, load and tape-seal cases → check, rework as needed, and release accepted cases at the station"
+  market_state: "Accepted packing service with a recorded packing specification and release status for each job"
+functional_unit:
+  what: "Prepare and release one accepted corrugated case containing the client's specified finished retail units, with their primary packs intact"
+  how_much: "1 accepted case-packing operation"
+  how_well: "Case grade and size, unit quantities and arrangement, closure integrity, and any required identification meet the documented contract specification"
+  how_long_or_cycle: "One case from the packing station's intake to documented release. Collect flows across a matched job period that captures setup, checks and rework."
+  reference_flow_link: "accepted_case_packing"
+system_boundary:
+  rules:
+    - rule_id: sb_pack_operation
+      applies_to: "case_pack"
+      rule: "Include job setup, point-of-use movement, case erection, loading, taping, required marking, inspection, start-up losses, rework, and waste segregation up to accepted station release. Meter or attribute the energy necessary for these operations."
+      source_ids:
+        - rely-variety-pack-2026
+        - 3m-case-sealing-tape-373
+        - ec-pef-2021
+    - rule_id: sb_distinct_services
+      applies_to: "mixed contracts"
+      rule: "Separate the qualified packing operation using its job and handoff records. Long-term storage, order fulfilment, dispatch palletizing and freight past the release point are separate. Inbound freight to supply outer packaging may be linked as an upstream packaging input if not included in its dataset."
+      source_ids:
+        - unsd-cpc3-85400
+        - rely-variety-pack-2026
+        - ec-pef-2021
+    - rule_id: sb_goods_custody
+      applies_to: "client goods"
+      rule: "Reconcile incoming, accepted, returned, lost and outstanding units by stockkeeping unit. The service inventory assigns no manufacture of units passing through intact. For packing-caused losses, record the actual waste by item and link replacement production once in the combined packed-product model. If loss attribution is unresolved, disclose it and withhold a complete packed-product result."
+      source_ids:
+        - rely-variety-pack-2026
+        - ec-pef-2021
+    - rule_id: sb_waste_routes
+      applies_to: "operational waste"
+      rule: "Record actual discarded case material, tape, and any damaged contents by observed composition and treatment. Weigh mixed streams once and record their composition and uncertainty. Keep in-process rejects separate from downstream end-of-life of accepted cases."
+      source_ids:
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Finished individually sealed retail units and ready-to-erect corrugated cases available to the packer at the packing station"
+  starting_condition_role: "Finished client-owned goods accompany the service as a custody transfer. Single-use outer cases and tape consumed by the job are attributed material inputs, whoever bought them."
+  product_classification_scope: "Contract corrugated case packing to a specified case configuration, ending at accepted release"
+  recursive_input_rule: "Account once for each case, closure material and attributable resource. Re-packing increments actual inputs and time without recreating the unchanged product or treating every attempt as another service."
+  upstream_dataset_requirement: "Use matching upstream case, tape, attributable electricity and any other consumed input datasets. Link operation waste to its actual treatment. Link the client's goods manufacture separately when modelling the packed product, including any additional units lost because of packing, exactly once."
+  disclosure: "Declare station intake through accepted release as the foreground, actual supply and waste links, and exclusions for pre-intake and post-release logistics, ordinary inventory storage and downstream end-of-life of accepted packaging. Explain any capital equipment or premises exclusions and resulting study limits."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted corrugated case-packing service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Contract/job and site"
+    - "reporting period and acceptance point"
+    - "configuration and revision"
+    - "quantities by retail stockkeeping unit and intact primary-pack requirement"
+    - "outer-case size and board grade"
+    - "tape construction and closure specification"
+    - "identification requirements when applicable"
+    - "manual or electric-assisted route"
+    - "rework and rejection treatment"
+    - "electricity supply and attribution"
+    - "packaging supply ownership and inventory scope"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_accepted_case
+    applies_to: "accepted_case_packing"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Reconcile unique accepted cases with the job release record in cp_acceptance. Denominate every exchange by accepted cases from the same job stratum. Case or content mass, attempted cases and labels printed do not establish accepted output."
+  - id: measure_package_mass
+    applies_to: "corrugated_case, polypropylene_sealing_tape"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh the same case specification on a tared scale or use a verified supplier mass for that exact specification. For tape, reconcile net tape mass across opening and closing job stock, issues and usable returns, or multiply consumed length by the verified mass per metre for the exact construction and width, excluding cores."
+  - id: measure_electricity
+    applies_to: "low_voltage_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record measured kWh and supply location and voltage. If the selected dataset requires MJ, multiply kWh by 3.6. Equipment nameplate power alone does not establish energy used."
+process_map:
+  - id: case_pack
+    name: "Contract case packing and acceptance"
+    inclusion: "required"
+    inclusion_condition: "All qualified jobs, from point-of-use preparation through acceptance"
+    role: "foreground service"
+    quantitative_reference: "1 item accepted case-packing service"
+process_inventory:
+  - id: case_pack
+    label: "Contract case packing and acceptance"
+    inputs:
+      product:
+        - row_id: corrugated_case
+          role: "Ready-to-erect corrugated fibreboard case"
+          name: "Ready-to-erect corrugated fibreboard case"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual size and grade issued to this job, including cases consumed in rejects and rework. Reconcile unused stock and separate any supplier shipping packaging where material."
+          amount:
+            expression: "Net corrugated case mass consumed, including rejects. Divide the job amount by the matching accepted output count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cases
+              source_ids:
+                - rely-variety-pack-2026
+                - ec-pef-2021
+            ranges: []
+        - row_id: polypropylene_sealing_tape
+          role: "Polypropylene-backed pressure-sensitive carton-sealing tape"
+          name: "Polypropylene-backed pressure-sensitive carton-sealing tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the tape as supplied, including backing and adhesive. Account for failed seals and changeover waste and keep unused tape and core mass separate."
+          amount:
+            expression: "Net tape mass consumed. Divide the job amount by the matching accepted output count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tape
+              source_ids:
+                - 3m-case-sealing-tape-373
+                - ec-pef-2021
+            ranges: []
+        - row_id: low_voltage_electricity
+          role: "Low-voltage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable electrical operation, support, changeover and idle load. Document a verified absence of attributable electricity for a manual route where applicable."
+          amount:
+            expression: "Meter or attribute qualifying electricity and divide by the matching accepted output count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_case_packing
+          role: "Accepted case-packing service"
+          name: "Accepted corrugated case-packing service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count only the contract-qualified packing performed for an accepted individual case. The client goods themselves remain physically identified in the custody register."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - rely-variety-pack-2026
+                - unsd-cpc3-85400
+            ranges: []
+      waste:
+        - row_id: clean_corrugated_case_scrap
+          role: "Clean corrugated case scrap"
+          name: "Clean corrugated case scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include this row when clean case scrap is segregated and sent to treatment. A discarded taped case recorded as a mixed stream belongs in its own waste row."
+          amount:
+            expression: "Attributed net clean scrap mass divided by the matching accepted output count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_case_scrap
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: discarded_polypropylene_tape
+          role: "Discarded polypropylene-backed sealing tape"
+          name: "Discarded polypropylene-backed carton-sealing tape"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include this row when used tape scraps are collected separately. Tape attached to a discarded case weighed as mixed waste belongs only to that mixed stream. Additional flows are conditional on observed operations. Record each actual supplementary component, spent core, combined case scrap, discarded retail item, separately purchased utility, or direct elementary emission as a distinct exchange with its own identity, source and collection protocol. Document absence when supported and identify a gap when evidence is missing. Electricity generation emissions belong to the supply dataset."
+          amount:
+            expression: "Attributed net segregated tape waste mass divided by the matching accepted output count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tape_scrap
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_job
+    applies_to: "shared line and facility burdens"
+    rule: "Subdivide by direct job issues, waste and meters where possible. Allocate genuinely shared electricity with measured equipment and operating-state duty or another demonstrated physical driver. Reconcile allocations against the meter, including attributable standby and changeover, and disclose the driver and sensitivity. A count share is suitable only if measured resource demand per case is comparable."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_rework
+    applies_to: "failed attempts and process waste"
+    rule: "Charge actual rework and scrap to the job that incurred them, including completed zero-acceptance runs attributable to that job. Publish no normalized result for a group with zero accepted cases. The accepted service is the sole reference output. Apply the study's documented treatment and recycling method to waste without inferring an avoided burden from a recycling label or from scrap revenue."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "case_pack"
+      flow_role: "reference product and custody ledger"
+      record_type: "job, stock and acceptance records"
+      raw_fields: "job, configuration version, run dates, case acceptance IDs or reconciled counts, per-stockkeeping-unit receipts, accepted contents, returns, packing-caused loss, closing and opening stock, rework and release status"
+      collection_method: "Reconcile line checks, counted accepted cases, client handoff and stock changes by job. Deduplicate rechecked cases."
+      unit: "item"
+      frequency: "each job and release"
+      temporal_coverage: "whole matched reporting period"
+      site_scope: "point of use to station release"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "approved configuration and job sign-off, stock reconciliation"
+    - protocol_id: cp_cases
+      process_id: "case_pack"
+      flow_role: "corrugated case input"
+      record_type: "issue, return and weighing records"
+      raw_fields: "case specification, issued/returned counts, opening and closing job-stock counts, actual unit mass, weigh dates and tare"
+      collection_method: "Match stock and measured or verified supplier mass for each size and grade, including packaging consumed in rejected attempts."
+      unit: "kg"
+      frequency: "each issue/return and grade or size change"
+      temporal_coverage: "same period as acceptance"
+      site_scope: "assigned packing inventory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "scale checks or exact supplier specification, issue/return logs"
+    - protocol_id: cp_tape
+      process_id: "case_pack"
+      flow_role: "carton-sealing tape input"
+      record_type: "issue, return and consumption records"
+      raw_fields: "tape identity and width, net issued and returned mass, opening and closing usable stock, or consumed length and verified mass per metre"
+      collection_method: "Tare cores and weigh matching stock movements or use actual length times verified linear mass for the specific tape."
+      unit: "kg"
+      frequency: "each job and tape change"
+      temporal_coverage: "same period as acceptance"
+      site_scope: "tape used by the job"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "weigh records or checked length counter and supplier data"
+    - protocol_id: cp_power
+      process_id: "case_pack"
+      flow_role: "electricity input"
+      record_type: "metering and line time records"
+      raw_fields: "initial/final readings, meter boundary, voltage, supply location, run/setup/idle intervals, measured draw by operating state and attribution share"
+      collection_method: "Prefer job submetering. Reconcile the share of any larger meter with measured demand and activity by job and operating state."
+      unit: "kWh"
+      frequency: "each shift or run and changeover"
+      temporal_coverage: "same period as acceptance"
+      site_scope: "all electricity attributed to the job"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter records, scope diagram and reconciled driver data"
+    - protocol_id: cp_case_scrap
+      process_id: "case_pack"
+      flow_role: "corrugated scrap output"
+      record_type: "waste log and treatment records"
+      raw_fields: "case material, net mass, job, contamination, handler and route"
+      collection_method: "Weigh clean stream once before collection and link to the handler and observed route."
+      unit: "kg"
+      frequency: "each job or segregated collection"
+      temporal_coverage: "same period as acceptance"
+      site_scope: "case scrap from the job"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "scale check, transfer records and stock cross-check"
+    - protocol_id: cp_tape_scrap
+      process_id: "case_pack"
+      flow_role: "tape waste output"
+      record_type: "waste log and treatment records"
+      raw_fields: "tape specification, net separate tape mass, job, contamination, handler and route"
+      collection_method: "Weigh the segregated tape waste without cores and cross-check it against other waste streams and consignment records."
+      unit: "kg"
+      frequency: "each job or segregated collection"
+      temporal_coverage: "same period as acceptance"
+      site_scope: "separately collected tape waste from the job"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "scale check and waste consignment"
+  calculation_rules:
+    - id: normalize_by_acceptance
+      applies_to: "all inventory rows"
+      rule: "Within a comparable job stratum, sum job-attributed exchange quantities across the reporting period and divide by the total unique accepted cases N for those jobs. Require N > 0. Do not average job-level ratios without output weighting."
+      inputs:
+        - "job amounts"
+        - N
+        - cp_acceptance
+      output: "exchange amount per reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: packaging_net_used
+      applies_to: "corrugated_case, polypropylene_sealing_tape"
+      rule: "For material made available to a job, consumed mass equals opening job stock plus issues less usable returns and closing job stock. Reconcile to applied material and packing losses within the declared uncertainty."
+      inputs:
+        - cp_cases
+        - cp_tape
+        - cp_case_scrap
+        - cp_tape_scrap
+      output: "kg consumed by material and job"
+      source_ids:
+        - ec-pef-2021
+    - id: reconcile_custody
+      applies_to: "client goods"
+      rule: "For each stockkeeping unit, opening units plus received units equal units in accepted cases plus returned units, actual discarded units and closing units. Rework transfers within the job cancel. Log and investigate unaccounted units separately."
+      inputs:
+        - "cp_acceptance and loss records"
+      output: "stockkeeping-unit balance and observed discard"
+      source_ids:
+        - rely-variety-pack-2026
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_matched_period
+      applies_to: "all inventory rows"
+      requirement: "Match time windows, configuration and boundary for inputs, waste and unique output. For representative datasets document job mix, coverage, route and variation including rework and setup."
+      evidence: "job register, configuration history, acceptance and metering logs"
+    - id: dq_traceable_materials
+      applies_to: "case, tape and operational waste"
+      requirement: "Keep identification, own/client supply records, material weight evidence, waste composition and actual treatment. Track relevant mixed waste with one mass and a disclosed composition estimate."
+      evidence: "specifications, tared weights, material reconciliation and treatment records"
+    - id: dq_disclose_gaps
+      applies_to: "all inventory rows"
+      requirement: "Report estimates, metering and allocation uncertainty, missing inputs, absent treatment links and background representativeness. Missing evidence cannot establish zero."
+      evidence: "meter verification, stock discrepancy log, dataset provenance and uncertainty analysis"
+validation_rules:
+  - rule_id: vr_scope_and_output
+    applies_to: "accepted_case_packing"
+    rule: "Require the contract and positive matched acceptance count. Verify declared cases, contents and closure, intact primary packs, deduplication and the separation point from logistics."
+    source_ids:
+      - unsd-cpc3-85400
+      - rely-variety-pack-2026
+  - rule_id: vr_inputs_and_custody
+    applies_to: "job balances"
+    rule: "Verify that attributable inputs, including client-purchased cases and tape, rework and site power, use the same positive denominator. Check case and tape use against issued/returned stock and verify the unit-level custody balance."
+    source_ids:
+      - ec-pef-2021
+      - rely-variety-pack-2026
+  - rule_id: vr_waste_and_links
+    applies_to: "wastes and background"
+    rule: "Verify net waste masses, observed treatment, distinct mixed or segregated streams and losses by actual stockkeeping unit. Verify upstream and downstream ownership of each material and recorded loss to avoid omission and duplicate accounting. Flag unknown treatment or attribution as incomplete."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "foreground inventory for a defined contracted case-packing service"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Use for a matching specification and comparable job route. Combine with separately modelled client-product and logistics modules where required."
+  excluded_use: "Proxy for filled retail goods, manufacture of cases, primary filling, generic third-party logistics, other outer-pack or closure formats, or a whole-life packed-product footprint"
+  required_metadata: "All reference qualifiers, job scope and period, accepted counts, package specifications, ownership and included background links, energy attribution, loss records, waste treatment and handoff boundary"
+  required_quality_disclosure: "Job and sampling coverage, original measurements, unresolved identities and evidence, allocation sensitivity, losses and exclusions from the service profile"
+  update_trigger: "Change in unit configuration, case or tape specification, closure, electricity supply, job route, acceptance criteria, allocation conditions, packing loss or treatment route"
+data_sources:
+  - id: "unsd-cpc3-85400"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 explanatory note for subclass 85400. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/85400"
+    used_for: "Scope of separately provided packing of others' goods and exclusions for incidental transport packing, design, standalone printing and manufacturing transformation"
+  - id: "rely-variety-pack-2026"
+    type: "literature"
+    reference: "RELY Contract Manufacturing, Case Study No. 10, Variety-pack co-packing, 2026, program scope and steps A–D. https://relycm.com/white-papers-case-studies/case-study-10-variety-pack-launch/"
+    used_for: "Primary example of specified carton packing and separation from manufacture of sealed retail units. Its capacity, lead time and output apply to that individual job."
+  - id: "3m-case-sealing-tape-373"
+    type: "handbook"
+    reference: "3M, Scotch High Tack Box Sealing Tape 373+, 3M ID 7100292002, Details and Typical Properties. https://www.3m.com/3M/en_US/p/dc/v101517045/"
+    used_for: "Technical evidence for polypropylene-backed pressure-sensitive tape applied by hand or machines to seal corrugated cases"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279, Annex I §§3.2–3.3, 4.4.8, 4.5 and 4.6.1. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021H2279"
+    used_for: "Functional unit and transparent boundary, foreground waste and treatment, physical allocation hierarchy, company-specific consumption, stock and material evidence"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:20b7bf8a504411300d12dedd9056c23db1097cfb10df0a5ddfcc764325bea44f"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5646"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5646
+          line: 58
+          column: 1
+        end:
+          offset: 8750
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Finished individually sealed retail units and ready-to-erect corrugated cases available to the packer at the packing station |\n| starting_condition_role | Finished client-owned goods accompany the service as a custody transfer. Single-use outer cases and tape consumed by the job are attributed material inputs, whoever bought them. |\n| product_classification_scope | Contract corrugated case packing to a specified case configuration, ending at accepted release |\n| recursive_input_rule | Account once for each case, closure material and attributable resource. Re-packing increments actual inputs and time without recreating the unchanged product or treating every attempt as another service. |\n| upstream_dataset_requirement | Use matching upstream case, tape, attributable electricity and any other consumed input datasets. Link operation waste to its actual treatment. Link the client's goods manufacture separately when modelling the packed product, including any additional units lost because of packing, exactly once. |\n| disclosure | Declare station intake through accepted release as the foreground, actual supply and waste links, and exclusions for pre-intake and post-release logistics, ordinary inventory storage and downstream end-of-life of accepted packaging. Explain any capital equipment or premises exclusions and resulting study limits. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_pack_operation` | case_pack | Include job setup, point-of-use movement, case erection, loading, taping, required marking, inspection, start-up losses, rework, and waste segregation up to accepted station release. Meter or attribute the energy necessary for these operations. | `rely-variety-pack-2026`, `3m-case-sealing-tape-373`, `ec-pef-2021` |\n| `sb_distinct_services` | mixed contracts | Separate the qualified packing operation using its job and handoff records. Long-term storage, order fulfilment, dispatch palletizing and freight past the release point are separate. Inbound freight to supply outer packaging may be linked as an upstream packaging input if not included in its dataset. | `unsd-cpc3-85400`, `rely-variety-pack-2026`, `ec-pef-2021` |\n| `sb_goods_custody` | client goods | Reconcile incoming, accepted, returned, lost and outstanding units by stockkeeping unit. The service inventory assigns no manufacture of units passing through intact. For packing-caused losses, record the actual waste by item and link replacement production once in the combined packed-product model. If loss attribution is unresolved, disclose it and withhold a complete packed-product result. | `rely-variety-pack-2026`, `ec-pef-2021` |\n| `sb_waste_routes` | operational waste | Record actual discarded case material, tape, and any damaged contents by observed composition and treatment. Weigh mixed streams once and record their composition and uncertainty. Keep in-process rejects separate from downstream end-of-life of accepted cases. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 187
+              line: 9
+              column: 1
+            end:
+              offset: 246
+              line: 9
+              column: 60
+          text: "# Contract corrugated case packing of finished retail units"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5646
+              line: 58
+              column: 1
+            end:
+              offset: 5667
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14319"
+      family: "allocation"
+      span:
+        start:
+          offset: 14319
+          line: 190
+          column: 1
+        end:
+          offset: 15378
+          line: 197
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_job` | shared line and facility burdens | Subdivide by direct job issues, waste and meters where possible. Allocate genuinely shared electricity with measured equipment and operating-state duty or another demonstrated physical driver. Reconcile allocations against the meter, including attributable standby and changeover, and disclose the driver and sensitivity. A count share is suitable only if measured resource demand per case is comparable. | `ec-pef-2021` |\n| `alloc_rework` | failed attempts and process waste | Charge actual rework and scrap to the job that incurred them, including completed zero-acceptance runs attributable to that job. Publish no normalized result for a group with zero accepted cases. The accepted service is the sole reference output. Apply the study's documented treatment and recycling method to waste without inferring an avoided burden from a recycling label or from scrap revenue. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 187
+              line: 9
+              column: 1
+            end:
+              offset: 246
+              line: 9
+              column: 60
+          text: "# Contract corrugated case packing of finished retail units"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14319
+              line: 190
+              column: 1
+            end:
+              offset: 14359
+              line: 190
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21169"
+      family: "validation"
+      span:
+        start:
+          offset: 21169
+          line: 226
+          column: 1
+        end:
+          offset: 22225
+          line: 234
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_scope_and_output` | accepted_case_packing | Require the contract and positive matched acceptance count. Verify declared cases, contents and closure, intact primary packs, deduplication and the separation point from logistics. | `unsd-cpc3-85400`, `rely-variety-pack-2026` |\n| `vr_inputs_and_custody` | job balances | Verify that attributable inputs, including client-purchased cases and tape, rework and site power, use the same positive denominator. Check case and tape use against issued/returned stock and verify the unit-level custody balance. | `ec-pef-2021`, `rely-variety-pack-2026` |\n| `vr_waste_and_links` | wastes and background | Verify net waste masses, observed treatment, distinct mixed or segregated streams and losses by actual stockkeeping unit. Verify upstream and downstream ownership of each material and recorded loss to avoid omission and duplicate accounting. Flag unknown treatment or attribution as incomplete. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 187
+              line: 9
+              column: 1
+            end:
+              offset: 246
+              line: 9
+              column: 60
+          text: "# Contract corrugated case packing of finished retail units"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21169
+              line: 226
+              column: 1
+            end:
+              offset: 21191
+              line: 226
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_pack_operation"
+      identity_kind: "explicit"
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 7189
+          line: 73
+          column: 1
+        end:
+          offset: 7541
+          line: 73
+          column: 353
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_distinct_services"
+      identity_kind: "explicit"
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 7542
+          line: 74
+          column: 1
+        end:
+          offset: 7951
+          line: 74
+          column: 410
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_goods_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 7952
+          line: 75
+          column: 1
+        end:
+          offset: 8428
+          line: 75
+          column: 477
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_waste_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 8429
+          line: 76
+          column: 1
+        end:
+          offset: 8748
+          line: 76
+          column: 320
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_job"
+      identity_kind: "explicit"
+      unit_id: "normative_14319"
+      source_span:
+        start:
+          offset: 14432
+          line: 194
+          column: 1
+        end:
+          offset: 14905
+          line: 194
+          column: 474
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_14319"
+      source_span:
+        start:
+          offset: 14906
+          line: 195
+          column: 1
+        end:
+          offset: 15376
+          line: 195
+          column: 471
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_scope_and_output"
+      identity_kind: "explicit"
+      unit_id: "normative_21169"
+      source_span:
+        start:
+          offset: 21264
+          line: 230
+          column: 1
+        end:
+          offset: 21543
+          line: 230
+          column: 280
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_inputs_and_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_21169"
+      source_span:
+        start:
+          offset: 21544
+          line: 231
+          column: 1
+        end:
+          offset: 21861
+          line: 231
+          column: 318
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_waste_and_links"
+      identity_kind: "explicit"
+      unit_id: "normative_21169"
+      source_span:
+        start:
+          offset: 21862
+          line: 232
+          column: 1
+        end:
+          offset: 22223
+          line: 232
+          column: 362
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 5646
+          line: 58
+          column: 1
+        end:
+          offset: 5667
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5646"
+      source_span:
+        start:
+          offset: 5695
+          line: 62
+          column: 1
+        end:
+          offset: 7116
+          line: 69
+          column: 331
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14319"
+      source_span:
+        start:
+          offset: 14319
+          line: 190
+          column: 1
+        end:
+          offset: 14359
+          line: 190
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21169"
+      source_span:
+        start:
+          offset: 21169
+          line: 226
+          column: 1
+        end:
+          offset: 21191
+          line: 226
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:20b7bf8a504411300d12dedd9056c23db1097cfb10df0a5ddfcc764325bea44f"
+  generated_content_sha256: "sha256:f956bf34944bed0cf852fb125c99610d67a96ed1d31410d27d02d65b4aa537c4"

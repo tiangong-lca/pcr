@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-machinery-equipment-and-supplies
 title:
-  en-US: "Intermediation services for wholesale trade of machinery, equipment and supplies"
-  zh-CN: null
-status: scaffold
+  en-US: Straight-commission auction intermediation for used tracked construction excavators
+  zh-CN: 按成交价比例收取佣金的二手履带式工程挖掘机拍卖中介服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,45 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85518"
-    title: "Intermediation services for wholesale trade of machinery, equipment and supplies"
-    mapping_type: exact
+    title: Intermediation services for wholesale trade of machinery, equipment and supplies
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_review:
+    status: accepted
+  semantic_boundary: Live auction intermediation for one complete used non-road tracked construction excavator sold from the principal to an independent business buyer through a no-title straight-commission auctioneer, with reconciled transfer, settlement and physical handoff at the auctioneer's yard.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: completed_excavator_auction
+      reason: No verified Tiangong product flow for the completed service. Retained records establish only its generic count property and unit group.
+    - row_id: yard_electricity
+      reason: Match yard voltage, supply location and period before confirming a Tiangong electricity product flow.
+    - row_id: yard_handling_diesel
+      reason: Match the actual grade, geography and diesel supply boundary before confirming a Tiangong fuel product flow.
+    - row_id: excavator_check_diesel
+      reason: Match the grade, geography and supply of actual diesel consumed by the consigned machine during the service.
+    - row_id: yard_fossil_carbon_dioxide
+      reason: Confirm the direct fossil carbon dioxide identity and air compartment for the actual site inventory.
+    - row_id: auction_electricity
+      reason: Match auction premises voltage, supply location and period before confirming a Tiangong electricity product flow.
+    - row_id: auction_hosting_compute
+      reason: Confirm the scope, compatible virtual compute-time property and UUID of a product flow for the supplied hosting service.
+  unresolved_evidence:
+    - Public Orlando evidence establishes the sale of lot 2175 and an actual straight-commission agency route at issuer portfolio level. Confirm lot-level contract and incorporated terms, buyer status, seller-to-buyer title transfer, earned commission, settlement and physical handoff from primary operating records before using a specific lot as a foreground observation.
+    - Actual operation, emissions, waste, capital and supplier activities and amounts or ranges require measured or supplier records, complete cohort reconciliation, physical attribution and compatible background links.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T17:01:26Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-018.md#cpc-85518
+    code: "85518"
+    mapping_type: narrower
+    scope: 在拍卖商场地以直播拍卖、收取卖方比例佣金、仅代理且不取得所有权的方式，促成独立企业买受一台既有非公路履带挖掘机，按成交、直接转移、结算和交接证据均齐备的服务计量。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-018.json

@@ -1,10 +1,829 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71313"
-  title: "Group pension services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.group-pension-services"
+  classification_refs: "Narrower than CPC 3.0 71313 Group pension services, which covers underwriting of plans providing regular income to group members. This method covers the operational phase of trustee-held UK group defined benefit buy-ins placed for pensioner and deferred obligations. The classification excludes standalone portfolio management 71530, trust services 71541, pension fund management 71640 and pension fund administration 71690 [unsd-cpc3-2025]."
+  covered_products: "Continued direct insurer coverage of a separately evidenced mixed-at-placement buy-in tranche and reconciliation of contractual payments and benefit obligations with scheme trustees."
+  excluded_products: "Initial negotiation, pricing and origination, separate pensioner-only placements, personal pensions and direct individual annuities, buy-out, longevity-only swaps, reinsurance, brokerage alone, standalone trusteeship and member administration, investment management and financed impacts."
+  representative_product: "One reconciled full calendar month for one trustee-held group buy-in tranche."
+  production_route: "Maintain contract coverage and dated obligation states, process insurer-to-scheme amounts due and reconcile coverage, exception disposition and payment status."
+  market_state: "Effective trustee-held buy-in in force throughout a closed and reconciled service month."
+functional_unit:
+  what: "Operational coverage and contractual payment service by the direct insurer to scheme trustees for one UK group defined benefit buy-in tranche."
+  how_much: "One reconciled full calendar month of one separately identifiable trustee-held tranche. Count the insurer, scheme, tranche and service-month combination once across benefit states, corrections, benefit components and payment batches."
+  how_well: "Evidence an effective insurer-to-trustees policy and continuous coverage of the defined tranche. Reconcile opening and closing covered obligations by benefit state and insurer payments due against recorded settlement status, including a verified zero-due case when applicable. Count an item only after applicable due records and discrepancies are reconciled and both sides' evidence supports the closure."
+  how_long_or_cycle: "Full calendar month in the contract reporting time zone. Include identifiable late reconciliation or correction through the declared data cut-off for the original service month. Keep the contractual effective date, operating month, settlement, reconciliation and data cut-off dates distinct."
+  reference_flow_link: "reconciled_buy_in_month"
+system_boundary:
+  rules:
+    - rule_id: phase_cutoff
+      applies_to: "operating service"
+      rule: "Start at the first included full month after coverage takes effect, including the effective month only if coverage is continuous for that entire month. End before a lapse, termination or conversion to direct member coverage interrupts full-month applicability. Maintain separate phase records for placement, partial months, transfer to buy-out and any post-termination run-off work. Attribute corrections for already counted coverage to the original month once."
+      source_ids:
+        - lg-3i-buy-in-2020
+        - three-i-annual-2021
+        - tpr-db-options-2025
+    - rule_id: insurer_delivery
+      applies_to: "insurer and trustees"
+      rule: "Include insurer activities required to maintain covered obligations, apply dated in-scope changes, make contracted payments to the scheme and reconcile scope and settlement against trustee evidence. A deferred obligation can remain covered with no payment due. Use trustee evidence for the interface and exclude trustee member payroll and other independently supplied scheme operations."
+      source_ids:
+        - lg-3i-buy-in-2020
+        - three-i-annual-2021
+        - tpr-db-options-2025
+    - rule_id: financial_boundary
+      applies_to: "assets, risk and payments"
+      rule: "Keep benefit schedules, cash settlements and timing, sponsor or trustee contributions, asset transfers, premiums, reserves and funding information as financial or control metadata. Exclude the underlying investment portfolio, ownership-related impacts, financed emissions, and separately provided asset management. Insurance cover cannot create a physical exchange, credit or allocation weight from monetary amounts."
+      source_ids:
+        - three-i-annual-2021
+        - tpr-db-options-2025
+        - ec-pef-2021
+    - rule_id: physical_support
+      applies_to: "insurer and supplier operations"
+      rule: "Include attributable site energy, production and use of ICT, hosting, storage, communications, backup, security, required record retention and equipment retirement. Check site-specific cooling, fuel, heat, refrigerants, paper, transport and waste where actually present and material, with one row per observed exchange. Record owner, scope and time coverage of each source and prevent duplication of provider-included facility energy, equipment, standby or waste treatment."
+      source_ids:
+        - itu-l1410-2024
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "An executed and effective direct buy-in and verified opening schedule of insured obligations for one identifiable trustee-held tranche, at the start of a full operating calendar month."
+  starting_condition_role: "The policy, opening schedule and predecessor-tranche reconciliation establish existing coverage and the period boundary. Origination and asset transfer belong to the preceding phase."
+  product_classification_scope: "Insurer delivery of continuous UK group defined benefit buy-in coverage and related insurer-to-trustee payment and reconciliation for the defined tranche."
+  recursive_input_rule: "Include a purchase only to the extent its measured or transparently attributed operation supports the insurer's coverage, payment controls or required records. Link a compatible supplier inventory for that component and exclude separately identifiable fund management, standalone trustee administration and reinsurance contracts."
+  upstream_dataset_requirement: "Match each material electricity, hardware, hosting, storage, network, consumable, transport or treatment exchange to its measured technology, region, time and scope where it occurs. Review omitted exchanges and overlaps against supplier boundaries."
+  disclosure: "State the phase, insured groups and role split, contract and reporting cut-offs, which obligations and processes are represented, closure and late correction treatment, and the attribution and evidence basis for data quality and any missing inventory."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled group defined benefit pension buy-in tranche-month"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Insurer and scheme jurisdiction"
+    - "trustee-held policy and pseudonymous tranche key"
+    - "separately identified predecessor or overlapping tranches"
+    - "effective and end or conversion boundaries"
+    - "reporting month and time zone"
+    - "due schedule and reconciliation evidence"
+    - "opening and closing in-payment and deferred obligation counts"
+    - "applicable dependant or survivor terms"
+    - "permitted status changes and date evidence"
+    - "covered cohort size and mix"
+    - "work sites"
+    - "technology and supplier coverage"
+    - "data cut-off and late-work convention."
+reference_flows:
+  []
+measurement_rules:
+  - id: count_closed_month
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one item per unique qualifying insurer, scheme, tranche and month key in cp_tranche_ledger. Keep partial coverage separate without converting it to a fraction of an item."
+  - id: reconcile_states
+    applies_to: "coverage qualifiers"
+    required_property_ref:
+      name: "Obligation count by benefit state"
+      uuid: ""
+    required_unit: "count"
+    rule: "Use the contract's stable covered obligation key. At each specified date record one state per obligation, distinguish deferred and in-payment, and reconcile dated additions, cessations, transitions and corrections. Where a person has multiple distinct covered obligations, explain the contract basis and prevent duplicates for any one obligation. A due-payment event and a state transition are independent records and neither adds an item."
+  - id: preserve_resource_units
+    applies_to: "direct energy, compute and storage"
+    required_property_ref:
+      name: "Metered energy or workload activity"
+      uuid: ""
+    required_unit: "kWh, vCPU-hour or GiB-hour by exchange"
+    rule: "Retain supplier definitions, period and measurement boundary. Multiply kWh by 3.6 only for conversion to MJ. Calculate binary capacity-time from occupied or reserved GiB and matched hours using the supplier's actual billing or metering basis, and document any decimal-to-binary conversion."
+process_map:
+  - id: maintain_coverage
+    name: "Maintain insured tranche coverage"
+    inclusion: "required"
+    inclusion_condition: "Effective group buy-in in the declared phase"
+    role: "Reconcile covered obligations and states, trace effective changes and maintain evidence"
+    quantitative_reference: "Same scheme, tranche and operating month"
+  - id: reconcile_delivery
+    name: "Reconcile insurer-to-scheme delivery"
+    inclusion: "required"
+    inclusion_condition: "In-force month, including a verified zero-due interval"
+    role: "Check contracted amounts due and insurer-to-scheme status, close the evidence trail and count the eligible item"
+    quantitative_reference: "One reconciled tranche-month"
+  - id: operate_support
+    name: "Operate and attribute physical support"
+    inclusion: "required"
+    inclusion_condition: "Include observed direct and attributable shared insurer operations and covered purchases"
+    role: "Supply measured or evidenced numerator quantities and reconcile coverage across processes"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: maintain_coverage
+    label: "Maintain insured tranche coverage"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_delivery
+    label: "Reconcile insurer-to-scheme delivery"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reconciled_buy_in_month
+          role: "Reconciled buy-in tranche-month"
+          name: "Reconciled group defined benefit pension buy-in tranche-month"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count one full and continuously covered tranche-month after coverage and due or zero-due evidence are reconciled in cp_tranche_ledger."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lg-3i-buy-in-2020
+                - three-i-annual-2021
+                - tpr-db-options-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: operate_support
+    label: "Operate and attribute physical support"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office electricity"
+          name: "Office electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include metered workplace electricity attributable to covered office activity."
+          amount:
+            expression: "Attributed office electricity divided by the qualifying tranche-month count, if used."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: data_centre_electricity
+          role: "Operated data centre electricity"
+          name: "Data centre electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable metered facility electricity for operated ICT where separate from workplace electricity and purchased hosting."
+          amount:
+            expression: "Attributed facility electricity divided by the qualifying tranche-month count, if used."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: rented_compute
+          role: "Rented virtual compute"
+          name: "Rented virtual compute service"
+          flow_type: "product"
+          property_unit: "Compute capacity-time / vCPU-hour"
+          description: "Use provider activity for an attributable virtual machine configuration where this is the separately linkable purchased service."
+          amount:
+            expression: "Verified attributable compute capacity-time divided by the qualifying tranche-month count, if used."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: rented_storage
+          role: "Rented block storage"
+          name: "Rented block storage service"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GiB-hour"
+          description: "Use attributable purchased block storage for in-scope computing or retention where evidenced separately from bundled compute."
+          amount:
+            expression: "Verified attributable block storage capacity-time divided by the qualifying tranche-month count, if used."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: server_hardware
+          role: "Operated server hardware"
+          name: "Server hardware"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include the share of operated server manufacture attributable to the service when the share is distinct from supplier inventory."
+          amount:
+            expression: "Attributed manufacture share based on device service hours divided by the qualifying tranche-month count, if applicable."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_server
+          role: "Discarded operated server"
+          name: "Discarded server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply the corresponding hardware share to verified waste mass when the treatment route is documented and separately linked."
+          amount:
+            expression: "Attributed discarded server mass based on device service hours divided by the qualifying tranche-month count, if applicable."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: split_direct_work
+    applies_to: "insurer activities and purchases"
+    rule: "Subdivide traced work by operating month, tranche, coverage task and owner before allocating. Separately identify costs and resources of initial origination, own investment operations, reinsurance, direct annuities and unrelated pension administration. Record any indistinguishable material resources as an incomplete boundary."
+    source_ids:
+      - ec-pef-2021
+      - tpr-db-options-2025
+  - rule_id: causal_resources
+    applies_to: "shared resources"
+    rule: "Use a driver verified for the specific resource and interval. For example, use work or occupied area-time for appropriate shared office loads, matched hardware workload or power-weighted run time for compute, and reserved or occupied capacity-time for storage, backup and standby according to the relevant load. Include all service lines drawing on the pool in the driver total. Test a justified physical proxy when a direct driver is unavailable. Never apportion by premium, policy value, assets, benefits paid or participant headcount without measured causal workload evidence."
+    source_ids:
+      - ec-pef-2021
+      - itu-l1410-2024
+  - rule_id: stratify_cohorts
+    applies_to: "operating service denominator"
+    rule: "Group comparable tranche-months by phase, coverage arrangements, obligation mix and scale, control and payment cadence, operational locations and technology. Disclose differences that materially change resource intensity. Keep attributable work for closed unsuccessful full candidate months in the matched operating cohort with zero output. Keep open months and work attached to their original months and account separately for partial and out-of-scope months. Suspend per-item results when the qualifying output count is zero or material unresolved evidence prevents cohort reconciliation."
+    source_ids:
+      - ec-pef-2021
+      - tpr-db-options-2025
+  - rule_id: avoid_duplicate_output
+    applies_to: "benefit state, reports and late work"
+    rule: "Deferred and in-payment states and recorded pension events describe the same coverage output. Count no additional output for separate payment postings, reports, reissued documents or trustee-side administration. Trace late corrections and required retention to the origin or to defined shared pools. Disclose and reconcile measured, projected and revised retention to avoid overlapping quantities."
+    source_ids:
+      - three-i-annual-2021
+      - ec-pef-2021
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_tranche_ledger
+      process_id: "reconcile_delivery"
+      flow_role: "Coverage and output control"
+      record_type: "Executed contract, insurer obligation ledger, trustee confirmation and due and settlement controls"
+      raw_fields: "Pseudonymous insurer, scheme, tranche, obligation and event keys; affiliation to tranche; effective and cessation dates; month and time zone; state at opening and closing; dated transitions, additions and cessations; payment due dates and status; evidence references; exception and closure status; record and revision dates"
+      collection_method: "Reconcile opening and closing insured obligations by state and date. Match contractually due insurer-to-scheme batches to insurer and trustee evidence. Identify exclusions, earlier tranches, coverage gaps and corrections, and deduplicate output keys."
+      unit: "item for output, counts of obligations and dates for evidence"
+      frequency: "Each full service month and linked change or closure"
+      temporal_coverage: "Full month and attributable follow-up through the declared data cut-off"
+      site_scope: "Insurer coverage and payment systems and trustee reconciliation interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Effective policy evidence, state and tranche roll-forward, reconciled due or zero-due status, evidence of trustee receipt or equivalent reconciliation and closed month register"
+    - protocol_id: cp_resource_pools
+      process_id: "operate_support"
+      flow_role: "Direct and shared operational activity"
+      record_type: "Meter and usage records, equipment and supplier logs, tagged workload, occupancy and resource pool records"
+      raw_fields: "Owner, site, region, carrier, voltage, period, technology, meter, tagged workload, physical amounts and units, covered services, all-users driver quantities, dedicated activity, residuals and existing supplier coverage"
+      collection_method: "Match each site, supplier and interval to its drivers and separately measured use. Reconcile attributable, excluded and residual quantities. Identify dedicated and shared records, late work, overhead, backup and required retention. Identify any provider inventory coverage before linking an additional upstream source."
+      unit: "Resource-specific metered units and verified driver units"
+      frequency: "Each measurement, usage or supplier reporting interval"
+      temporal_coverage: "Operating intervals, attributable late work and evidence-defined retention"
+      site_scope: "Actual operated and supplier workplaces, hosting and recovery regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or primary supplier evidence, driver and denominator assessment, reconciliation totals and coverage checks"
+    - protocol_id: cp_equipment_register
+      process_id: "operate_support"
+      flow_role: "Equipment activity and end-of-life evidence"
+      record_type: "Asset, use, maintenance and retirement registers"
+      raw_fields: "Model, device inventory identifier, service lifetime hours, attributable device hours, mass record, treatment route, site, provider coverage and retirement status"
+      collection_method: "Reconcile owned or operated equipment use, documented lifetime hours, representative mass and treatment destination. Retain equipment class and avoid overlap with supplied inventories."
+      unit: "Device-hour and kg as applicable"
+      frequency: "Each usage interval, inventory review or retirement event"
+      temporal_coverage: "Actual relevant use plus evidenced lifetime and tracked retirement"
+      site_scope: "Identified operating sites and treatment facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Model-linked asset and treatment records, equipment share reconciliation and lifetime sensitivity basis"
+  calculation_rules:
+    - id: reconcile_states_by_date
+      applies_to: "tranche ledger"
+      rule: "For each benefit state and tranche, add dated entries and transfers in to opening obligations, then subtract dated exits and transfers out. Reconcile to closing balances and represent corrections as separately evidenced changes. Each transfer out of deferred has a matched transfer into in-payment when it is one continuing insured obligation. Account for applicable cessations and newly covered survivor obligations under the actual contract. Reconcile amount due and settlement timing separately."
+      inputs:
+        - cp_tranche_ledger
+        - "executed contract and dated control records"
+      output: "Reconciled coverage and month closure status"
+      source_ids:
+        - lg-3i-buy-in-2020
+        - three-i-annual-2021
+        - tpr-db-options-2025
+    - id: attribute_resources
+      applies_to: "operational activity"
+      rule: "Subtract dedicated uses included in each matched source pool before allocating the remainder. Multiply that remainder by the tranche's verified driver quantity divided by the same driver for all beneficiaries. Add the separately measured dedicated quantity once. Resolve missing or non-positive driver totals unless evidence establishes no use."
+      inputs:
+        - cp_resource_pools
+        - "matched resource totals and causal drivers"
+      output: "Attributed numerator quantities for each exchange by origin month"
+      source_ids:
+        - ec-pef-2021
+        - itu-l1410-2024
+    - id: hardware_share
+      applies_to: "server_hardware, discarded_server"
+      rule: "Divide attributable service hours by the evidenced lifetime service hours for each device. Sum shares only for compatible manufacturing profiles. For separately linked treatment, multiply the same device share by its verified mass and use the documented route once."
+      inputs:
+        - cp_equipment_register
+        - "attributed hours"
+        - "hardware identity"
+        - "lifetime and retirement evidence"
+      output: "Server manufacture share and linked waste mass before normalization"
+      source_ids:
+        - itu-l1410-2024
+        - ec-pef-2021
+    - id: normalize_month
+      applies_to: "all inventory rows"
+      rule: "For each non-reference exchange, sum attributable amounts for comparable eligible full candidate months, including closed unsuccessful months in the same stratum. Divide by the strictly positive count of distinct reconciled qualifying tranche-months from that stratum. Report one reference item. Separate work for open, partial and out-of-scope months and reconcile later changes to the origin period."
+      inputs:
+        - cp_tranche_ledger
+        - cp_resource_pools
+        - "cp_equipment_register and attributed quantities by cohort and period"
+      output: "Exchange-specific amount per reference flow"
+      source_ids:
+        - ec-pef-2021
+        - lg-3i-buy-in-2020
+        - tpr-db-options-2025
+  data_quality_requirements:
+    - id: verified_scope
+      applies_to: "contract and month"
+      requirement: "Demonstrate the trustee-held group buy-in, the in-payment and deferred obligations at placement, the effective interval, responsibility split, and separate prior or adjacent tranches. Historical announcement or annual statements alone do not establish full-month eligibility or control evidence for a foreground result."
+      evidence: "Contract extract or verified contract reference, authorized opening and closing controls, and dates"
+    - id: balanced_coverage
+      applies_to: "changes, settlement and closure"
+      requirement: "Verify the full month, obligation-state roll-forward, covered and excluded obligations, due or zero-due status and corroborating trustee evidence. Identify late and open discrepancies. Store de-identified keys or aggregate fields and authorized references in shareable evidence."
+      evidence: "Traceable reconciliation and completeness record with uncertainty and redaction"
+    - id: physical_completeness
+      applies_to: "inventory and attribution"
+      requirement: "Prefer dated primary activity data, check owner, site, period and technology, and show how all measured pools balance across beneficiaries and residuals. Explain material cut-offs, covered supplier components, matched proxy rationale and sensitivity, and data gaps. An unknown material quantity is distinct from verified absence."
+      evidence: "Meter, usage or supplier records and coverage ledger, decision evidence and sensitivity analysis"
+validation_rules:
+  - rule_id: validate_service_scope
+    applies_to: "reference and phase"
+    rule: "Verify direct insurer-to-trustees coverage with an effective policy, the qualifying mixed placement and continuous coverage for the calendar month. Reject pooled undifferentiated predecessor tranches, individual annuities, buy-out months and isolated investment, intermediary, reinsurance or member administration activity as reference output."
+    source_ids:
+      - unsd-cpc3-2025
+      - lg-3i-buy-in-2020
+      - three-i-annual-2021
+      - tpr-db-options-2025
+  - rule_id: validate_month_close
+    applies_to: "coverage evidence and denominator"
+    rule: "Reconcile state balances and dated changes, prevent duplicate obligation coverage across tranches for the same insured benefit, and check due and settlement or zero-due evidence and closure dates. A deferred-to-in-payment move counts as one continuing obligation. Count each qualifying tranche-month once, verify numerator and denominator stem from the same stratum, and keep partial, unresolved and out-of-scope months distinct."
+    source_ids:
+      - three-i-annual-2021
+      - tpr-db-options-2025
+      - ec-pef-2021
+  - rule_id: validate_activity_links
+    applies_to: "supply chain and allocation"
+    rule: "Verify physical numerator records, resources by site and coverage interval, causal all-user driver totals and coherent shared and dedicated assignments. Check for duplicated hosted facility, hardware, backup or treatment. Retain unverified native exchange identity, missing physical activity and material supplier gaps as unresolved evidence. Ensure financial transfers, investment exposures and participant counts do not appear as environmental exchanges."
+    source_ids:
+      - ec-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Operational UK group defined benefit buy-in coverage per reconciled trustee-held tranche-month."
+  allowed_use: "Match jurisdiction, phase, insurer-to-trustee responsibility split, coverage and cohort mix and scale, control and payment frequency, operating technology, sites and supplier coverage. Reuse only with matching reference and reported data gaps."
+  excluded_use: "Whole-policy life cycle, group pension services market average, individual pension or annuity, buy-out, fund or person administration service, financing or portfolio footprint, or benchmark of premium, benefits, investment return or risk adequacy."
+  required_metadata: "Reference unit, effective and reported dates and reporting time zone, tranche and comparability strata, de-identified obligation-state and closure evidence, sites and provider configurations, and boundaries for origination, retention and late work."
+  required_quality_disclosure: "Qualifying and other month statuses, direct and shared inventories, operational cut-offs, proxy sensitivity, allocation and provider coverage, treatment of unresolved identities and amounts, and remaining material omissions."
+  update_trigger: "Changed policy or phase, obligation mix and scale, payment frequency or control process, operating sites or ICT and provider configurations, or new reconciliation, retirement or retention evidence."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=385), subclass 71313"
+    used_for: "Defines group pension underwriting and classification exclusions. The trustee-held mixed tranche and operating month are this PCR's narrower selection."
+  - id: "lg-3i-buy-in-2020"
+    type: "literature"
+    reference: "[Legal & General, 3i Group Pension Plan buy-in announcement, 27 May 2020](https://group.legalandgeneral.com/asset/49368d/globalassets/group/newsroom/press-releases/pdfs/2020/05/3i-lg-press-release-27-may-2020.pdf/#page=1), p. 1, opening paragraphs and Chair of Trustees statement"
+    used_for: "Names the direct insurer and trustees and records completed cover for pensioner and deferred obligations, earlier pensioner-only buy-ins and policy ownership by the scheme."
+  - id: "three-i-annual-2021"
+    type: "literature"
+    reference: "[3i Group plc, Annual report and accounts 2021](https://www.3i.com/media/cqxaja5v/3i_group_ar2021.pdf#page=159), audited note 26(ii), printed pp. 157–158, PDF pp. 159–160"
+    used_for: "Confirms independent trustees, the May 2020 policy, matching of covered benefits' cash flows, separately identified earlier buy-ins, ongoing benefit obligations and payments, and the distinction from possible future buy-out."
+  - id: "tpr-db-options-2025"
+    type: "official_guidance"
+    reference: "[The Pensions Regulator, New models and options in defined benefit pensions schemes, 3 June 2025](https://www.thepensionsregulator.gov.uk/en/document-library/scheme-management-detailed-guidance/funding-and-investment-detailed-guidance/new-models-and-options-in-defined-benefit-pensions-schemes), Longevity insurance, Buy-ins and Buy-outs"
+    used_for: "Explains the insurer-to-scheme payment and continued trustee responsibility under a buy-in and separates buy-out and longevity-only cover. It is general guidance issued after the case."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng), §§3.2 and 4.2–4.6"
+    used_for: "Supports a defined service reference, system boundary, data quality, subdivision and physical allocation. The insurer month and cohort rules are this PCR's application."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "[Recommendation ITU-T L.1410, November 2024](https://www.itu.int/rec/T-REC-L.1410-202411-I/en), §§7.1, 7.2.3, 7.3.3 and Annex K"
+    used_for: "Supports ICT boundary, equipment, networks, use and treatment coverage. Actual workloads and resource values require foreground records."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8dcf95d4f4856127da4a5f9bf9824d79f933296d00fc48c6e1034c359dc546d0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7642"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7642
+          line: 57
+          column: 1
+        end:
+          offset: 11473
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An executed and effective direct buy-in and verified opening schedule of insured obligations for one identifiable trustee-held tranche, at the start of a full operating calendar month. |\n| starting_condition_role | The policy, opening schedule and predecessor-tranche reconciliation establish existing coverage and the period boundary. Origination and asset transfer belong to the preceding phase. |\n| product_classification_scope | Insurer delivery of continuous UK group defined benefit buy-in coverage and related insurer-to-trustee payment and reconciliation for the defined tranche. |\n| recursive_input_rule | Include a purchase only to the extent its measured or transparently attributed operation supports the insurer's coverage, payment controls or required records. Link a compatible supplier inventory for that component and exclude separately identifiable fund management, standalone trustee administration and reinsurance contracts. |\n| upstream_dataset_requirement | Match each material electricity, hardware, hosting, storage, network, consumable, transport or treatment exchange to its measured technology, region, time and scope where it occurs. Review omitted exchanges and overlaps against supplier boundaries. |\n| disclosure | State the phase, insured groups and role split, contract and reporting cut-offs, which obligations and processes are represented, closure and late correction treatment, and the attribution and evidence basis for data quality and any missing inventory. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| phase_cutoff | operating service | Start at the first included full month after coverage takes effect, including the effective month only if coverage is continuous for that entire month. End before a lapse, termination or conversion to direct member coverage interrupts full-month applicability. Maintain separate phase records for placement, partial months, transfer to buy-out and any post-termination run-off work. Attribute corrections for already counted coverage to the original month once. | lg-3i-buy-in-2020, three-i-annual-2021, tpr-db-options-2025 |\n| insurer_delivery | insurer and trustees | Include insurer activities required to maintain covered obligations, apply dated in-scope changes, make contracted payments to the scheme and reconcile scope and settlement against trustee evidence. A deferred obligation can remain covered with no payment due. Use trustee evidence for the interface and exclude trustee member payroll and other independently supplied scheme operations. | lg-3i-buy-in-2020, three-i-annual-2021, tpr-db-options-2025 |\n| financial_boundary | assets, risk and payments | Keep benefit schedules, cash settlements and timing, sponsor or trustee contributions, asset transfers, premiums, reserves and funding information as financial or control metadata. Exclude the underlying investment portfolio, ownership-related impacts, financed emissions, and separately provided asset management. Insurance cover cannot create a physical exchange, credit or allocation weight from monetary amounts. | three-i-annual-2021, tpr-db-options-2025, ec-pef-2021 |\n| physical_support | insurer and supplier operations | Include attributable site energy, production and use of ICT, hosting, storage, communications, backup, security, required record retention and equipment retirement. Check site-specific cooling, fuel, heat, refrigerants, paper, transport and waste where actually present and material, with one row per observed exchange. Record owner, scope and time coverage of each source and prevent duplication of provider-included facility energy, equipment, standby or waste treatment. | itu-l1410-2024, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 261
+              line: 8
+              column: 48
+          text: "# Group defined benefit pension buy-in coverage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7642
+              line: 57
+              column: 1
+            end:
+              offset: 7663
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18307"
+      family: "allocation"
+      span:
+        start:
+          offset: 18307
+          line: 209
+          column: 1
+        end:
+          offset: 20693
+          line: 218
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| split_direct_work | insurer activities and purchases | Subdivide traced work by operating month, tranche, coverage task and owner before allocating. Separately identify costs and resources of initial origination, own investment operations, reinsurance, direct annuities and unrelated pension administration. Record any indistinguishable material resources as an incomplete boundary. | ec-pef-2021, tpr-db-options-2025 |\n| causal_resources | shared resources | Use a driver verified for the specific resource and interval. For example, use work or occupied area-time for appropriate shared office loads, matched hardware workload or power-weighted run time for compute, and reserved or occupied capacity-time for storage, backup and standby according to the relevant load. Include all service lines drawing on the pool in the driver total. Test a justified physical proxy when a direct driver is unavailable. Never apportion by premium, policy value, assets, benefits paid or participant headcount without measured causal workload evidence. | ec-pef-2021, itu-l1410-2024 |\n| stratify_cohorts | operating service denominator | Group comparable tranche-months by phase, coverage arrangements, obligation mix and scale, control and payment cadence, operational locations and technology. Disclose differences that materially change resource intensity. Keep attributable work for closed unsuccessful full candidate months in the matched operating cohort with zero output. Keep open months and work attached to their original months and account separately for partial and out-of-scope months. Suspend per-item results when the qualifying output count is zero or material unresolved evidence prevents cohort reconciliation. | ec-pef-2021, tpr-db-options-2025 |\n| avoid_duplicate_output | benefit state, reports and late work | Deferred and in-payment states and recorded pension events describe the same coverage output. Count no additional output for separate payment postings, reports, reissued documents or trustee-side administration. Trace late corrections and required retention to the origin or to defined shared pools. Disclose and reconcile measured, projected and revised retention to avoid overlapping quantities. | three-i-annual-2021, ec-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 261
+              line: 8
+              column: 48
+          text: "# Group defined benefit pension buy-in coverage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18307
+              line: 209
+              column: 1
+            end:
+              offset: 18347
+              line: 209
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28305"
+      family: "validation"
+      span:
+        start:
+          offset: 28305
+          line: 245
+          column: 1
+        end:
+          offset: 29970
+          line: 253
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_service_scope | reference and phase | Verify direct insurer-to-trustees coverage with an effective policy, the qualifying mixed placement and continuous coverage for the calendar month. Reject pooled undifferentiated predecessor tranches, individual annuities, buy-out months and isolated investment, intermediary, reinsurance or member administration activity as reference output. | unsd-cpc3-2025, lg-3i-buy-in-2020, three-i-annual-2021, tpr-db-options-2025 |\n| validate_month_close | coverage evidence and denominator | Reconcile state balances and dated changes, prevent duplicate obligation coverage across tranches for the same insured benefit, and check due and settlement or zero-due evidence and closure dates. A deferred-to-in-payment move counts as one continuing obligation. Count each qualifying tranche-month once, verify numerator and denominator stem from the same stratum, and keep partial, unresolved and out-of-scope months distinct. | three-i-annual-2021, tpr-db-options-2025, ec-pef-2021 |\n| validate_activity_links | supply chain and allocation | Verify physical numerator records, resources by site and coverage interval, causal all-user driver totals and coherent shared and dedicated assignments. Check for duplicated hosted facility, hardware, backup or treatment. Retain unverified native exchange identity, missing physical activity and material supplier gaps as unresolved evidence. Ensure financial transfers, investment exposures and participant counts do not appear as environmental exchanges. | ec-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 261
+              line: 8
+              column: 48
+          text: "# Group defined benefit pension buy-in coverage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28305
+              line: 245
+              column: 1
+            end:
+              offset: 28327
+              line: 245
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "phase_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 9327
+          line: 72
+          column: 1
+        end:
+          offset: 9889
+          line: 72
+          column: 563
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "insurer_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 9890
+          line: 73
+          column: 1
+        end:
+          offset: 10384
+          line: 73
+          column: 495
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "financial_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 10385
+          line: 74
+          column: 1
+        end:
+          offset: 10910
+          line: 74
+          column: 526
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "physical_support"
+      identity_kind: "explicit"
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 10911
+          line: 75
+          column: 1
+        end:
+          offset: 11471
+          line: 75
+          column: 561
+    - pointer: "/allocation_rules/0"
+      rule_id: "split_direct_work"
+      identity_kind: "explicit"
+      unit_id: "normative_18307"
+      source_span:
+        start:
+          offset: 18420
+          line: 213
+          column: 1
+        end:
+          offset: 18841
+          line: 213
+          column: 422
+    - pointer: "/allocation_rules/1"
+      rule_id: "causal_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_18307"
+      source_span:
+        start:
+          offset: 18842
+          line: 214
+          column: 1
+        end:
+          offset: 19493
+          line: 214
+          column: 652
+    - pointer: "/allocation_rules/2"
+      rule_id: "stratify_cohorts"
+      identity_kind: "explicit"
+      unit_id: "normative_18307"
+      source_span:
+        start:
+          offset: 19494
+          line: 215
+          column: 1
+        end:
+          offset: 20174
+          line: 215
+          column: 681
+    - pointer: "/allocation_rules/3"
+      rule_id: "avoid_duplicate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_18307"
+      source_span:
+        start:
+          offset: 20175
+          line: 216
+          column: 1
+        end:
+          offset: 20691
+          line: 216
+          column: 517
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_28305"
+      source_span:
+        start:
+          offset: 28400
+          line: 249
+          column: 1
+        end:
+          offset: 28872
+          line: 249
+          column: 473
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_month_close"
+      identity_kind: "explicit"
+      unit_id: "normative_28305"
+      source_span:
+        start:
+          offset: 28873
+          line: 250
+          column: 1
+        end:
+          offset: 29421
+          line: 250
+          column: 549
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_activity_links"
+      identity_kind: "explicit"
+      unit_id: "normative_28305"
+      source_span:
+        start:
+          offset: 29422
+          line: 251
+          column: 1
+        end:
+          offset: 29968
+          line: 251
+          column: 547
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 7642
+          line: 57
+          column: 1
+        end:
+          offset: 7663
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 7691
+          line: 61
+          column: 1
+        end:
+          offset: 9254
+          line: 68
+          column: 269
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18307"
+      source_span:
+        start:
+          offset: 18307
+          line: 209
+          column: 1
+        end:
+          offset: 18347
+          line: 209
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28305"
+      source_span:
+        start:
+          offset: 28305
+          line: 245
+          column: 1
+        end:
+          offset: 28327
+          line: 245
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8dcf95d4f4856127da4a5f9bf9824d79f933296d00fc48c6e1034c359dc546d0"
+  generated_content_sha256: "sha256:ee195eb5e831105eb6b48327231f5b64b9f853f45cec2dd31d08c1a78d8ce77f"

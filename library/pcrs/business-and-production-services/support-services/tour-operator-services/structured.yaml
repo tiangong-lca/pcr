@@ -1,10 +1,747 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85961"
-  title: "Tour operator services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.tour-operator-services"
+  classification_refs: "CPC 3.0 85961, narrower"
+  covered_products: "Delivery of one organized overnight package with included outbound and return passenger air travel and an overnight hotel or resort stay under the same agreement"
+  excluded_products: "Day tours, packages without included round-trip air, independent travel or lodging, stand-alone reservations, retail brokerage, separate options, stand-alone guiding, promotion and visitor information"
+  representative_product: "One documented flight-and-resort package delivered by the responsible organizer to one travelling party, with any contracted transfers and meals"
+  production_route: "Define the itinerary and supplier responsibilities → contract one combined package → coordinate and verify the actual transport, lodging and other included components → close the trip record"
+  market_state: "One substantively delivered package with verified outbound and return travel, an actual overnight stay and a reconciled service record identifying delivery, substitutions and shortfalls"
+functional_unit:
+  what: "Deliver the contracted outbound and return air journey and overnight accommodation for one package itinerary under an identified organizer's responsibility"
+  how_much: "One qualifying package for one travelling party on one itinerary"
+  how_well: "Link the agreement and supplier scope to actual outbound and return legs and at least one occupied overnight stay for the delivered party. Verify an organizer-arranged equivalent ground leg if it replaced part of the contracted air journey, with at least one contracted or replacement air leg actually used. Record the actual itinerary, supplied and failed components, substitutions, and dated operational close. Disclose a shortened stay or downgraded component."
+  how_long_or_cycle: "From attributable package planning, assembly and supplier commitments through the documented operational close after the actual return, including actual organizer work for changes and reconciliation. Record later settlement status separately."
+  reference_flow_link: "delivered_package"
+system_boundary:
+  rules:
+    - rule_id: include_package_delivery
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable assembly, purchase and coordination, package-specific sales and customer support, actual contracted air and lodging, material included services, and organizer-arranged replacement service or remediation. Include specifically attributable resources consumed by failed attempts or reserved capacity only where there is evidence of physical use or attributable supplier burden."
+      source_ids:
+        - unsd-cpc3-tour-operator
+        - eu-package-travel-2015
+        - ghgp-product-standard
+    - rule_id: close_actual_trip
+      applies_to: "foreground_system_boundary"
+      rule: "Link the verified outward and return journey and occupied overnight lodging to the same agreement. Record the actually visited itinerary and component completion, including unused reservations, shortfalls and replacements. A package that fails the minimum qualifying delivery has no reference output, even when it consumed resources. Keep such activity distinct and account for shared effort under the allocation rules."
+      source_ids:
+        - cjeu-fti-touristik-2023
+        - cjeu-club-tour-2002
+        - ghgp-product-standard
+    - rule_id: exclude_unrelated_services
+      applies_to: "foreground_system_boundary"
+      rule: "Exclude guest-arranged journeys from home to the first included departure point or from the last included arrival point to home, extra nights and other self-procured items outside the agreement. Exclude independent retail brokerage, even if the same firm offers it alongside organizing, and downstream use of separately purchased travel products."
+      source_ids:
+        - unsd-cpc3-tour-operator
+        - eu-package-travel-2015
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Authorized itinerary assembly, identified organizer and documented commitments or agreement for identified air and lodging components"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "One delivered overnight flight-and-hotel package with organizer responsibility for contracted components"
+  recursive_input_rule: "For a purchased ground arrangement or upstream tour bundle, trace covered operations, components and organizing work to the package ledger. Use one matching upstream inventory for the covered scope or disaggregate it into non-overlapping component inventories. Keep unresolved material coverage visible."
+  upstream_dataset_requirement: "Match each supplier inventory to actual activity, location, dates, technology, basis and covered ancillary operations. Include attributable upstream supply and related waste treatment, with the allocation and end-of-life scope documented where material."
+  disclosure: "Organizer, seller and provider roles, rule for operational closure and exceptions, required travel and stay evidence, supplier coverage matrix, operating conditions, non-delivery, basis changes and uncertainty"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered overnight flight-and-hotel package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Pseudonymous organizer and agreement key"
+    - "seller and component-provider roles"
+    - "itinerary dates and geography"
+    - "contracted and actual party size"
+    - "actual outbound and return legs and modes"
+    - "property and accommodation category"
+    - "actual occupied room-nights or evidence for conversion"
+    - "included component scope"
+    - "substitutions and shortfalls"
+    - "operational close and separate settlement status"
+    - "inventory and allocation coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: package_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one qualifying package per organizer agreement and joint itinerary in cp_delivery. Match actual use and operational close. Traveler totals, vouchers, seats, room-nights and component counts describe the package."
+  - id: travel_distance
+    applies_to: "package_air_travel, package_coach_transfer"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Multiply each verified travel leg's distance by the party's actual passengers on that leg. When a supplier inventory uses vehicle-kilometres, use the evidenced vehicle operation and applicable allocation or occupancy for the matched leg."
+  - id: hotel_occupancy
+    applies_to: "package_hotel_stay"
+    required_property_ref:
+      name: "Occupied room nights"
+      uuid: ""
+    required_unit: "room-night"
+    rule: "Count each distinct occupied room on each actual lodging date. Use coincident room-level occupant evidence to link inventories reported per guest-night. Keep room-nights, guest-nights and reserved nights separate."
+process_map:
+  - id: organize_package
+    name: "Assemble, coordinate and deliver the contracted overnight package"
+    inclusion: "required"
+    inclusion_condition: "One qualifying package with organizer responsibility, actual air travel and overnight lodging, and reconciled delivery and close"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: organize_package
+    label: "Assemble, coordinate and deliver the contracted overnight package"
+    inputs:
+      product:
+        - row_id: package_air_travel
+          role: "Included air passenger service"
+          name: "Air passenger transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include actually flown outbound, connecting or return legs under the agreement and any matching flown replacements. Retain class, route, passenger counts and supplier coverage of fuel, baggage and airport activity."
+          amount:
+            expression: "Attributable air passenger-kilometres per reference flow from cp_journey."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_journey
+              source_ids:
+                - cjeu-fti-touristik-2023
+                - ghgp-product-standard
+            ranges: []
+        - row_id: package_hotel_stay
+          role: "Included hotel stay"
+          name: "Hotel room accommodation service"
+          flow_type: "product"
+          property_unit: "Occupied room nights / room-night"
+          description: "Include occupied overnight room service and use the hotel's matched inventory scope. Review whether catering, linen, cleaning, utilities and waste treatment are included before adding any separate exchange."
+          amount:
+            expression: "Attributable occupied room-nights per reference flow from cp_stay."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stay
+              source_ids:
+                - cjeu-fti-touristik-2023
+                - ghgp-product-standard
+            ranges: []
+        - row_id: package_coach_transfer
+          role: "Included coach transfer"
+          name: "Coach passenger transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include an actually used coach transfer within the agreement when its physical operation is evidenced. Use a separate exchange for other transport modes."
+          amount:
+            expression: "Attributable coach passenger-kilometres per reference flow from cp_journey."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_journey
+              source_ids:
+                - cjeu-club-tour-2002
+                - ghgp-product-standard
+            ranges: []
+        - row_id: package_meal
+          role: "Included catered meal"
+          name: "Catered meal service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Account for evidenced meal service within the agreement. Add a separate meal exchange only for coverage outside the matched lodging or transport inventory. Keep actual number, type and service coverage."
+          amount:
+            expression: "Number of attributable catered meal service items per reference flow from cp_meals."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_meals
+              source_ids:
+                - cjeu-club-tour-2002
+                - ghgp-product-standard
+            ranges: []
+        - row_id: organizer_electricity
+          role: "Organizer's electricity use"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include evidenced site and device electricity attributable to assembling and delivering the package. Reconcile shared meter coverage and externally hosted operations."
+          amount:
+            expression: "Measured and attributed grid electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_package
+          role: "Delivered package"
+          name: "Delivered overnight flight-and-hotel package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one eligible package output after reconciling actual travel, overnight accommodation and the operational close. Store only de-identified evidence links and aggregate counts in shared study records."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - unsd-cpc3-tour-operator
+                - eu-package-travel-2015
+                - cjeu-fti-touristik-2023
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: attribute_direct_consumption
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign each directly linked supplier activity and organizing resource to the same package once. Attribute actual in-scope changes and service-remediation work to that package. The sold package is the intended output. Its included tickets, lodging, transfers and meals are inputs or functions within it, without separate co-product credit."
+    source_ids:
+      - unsd-cpc3-tour-operator
+      - cjeu-fti-touristik-2023
+      - ghgp-product-standard
+  - rule_id: allocate_shared_activity
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide by provider, resource and interval first. For residual shared activity, use an evidenced physical or causal driver with a reconciled positive total for the same pool, such as measured coordinator workload or actual supplier activity. Include work for other, canceled and failed packages that used the pool. Disclose unassigned activity, justify any attribution of unused dedicated capacity and test materially plausible drivers."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: reconcile_supplier_coverage
+    applies_to: "foreground_burden_allocation"
+    rule: "Maintain a component-by-operation coverage ledger linking the agreement, original and substitute fulfillment, and inventory basis. Use complete supplier coverage once and link any supplementary data only to documented uncovered operations. Retain prices, commissions, deposits, refunds and credits as financial evidence. They do not measure physical use or erase it."
+    source_ids:
+      - cjeu-fti-touristik-2023
+      - cjeu-club-tour-2002
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_delivery
+      process_id: "organize_package"
+      flow_role: "delivered_package"
+      record_type: "Package file, performance ledger and close record"
+      raw_fields: "organizer and de-identified agreement key, seller and supplier roles, included components, planned and actual party size and itinerary, component event ids, exceptions, supplier inventory coverage, departure, return, operational close and distinct settlement status"
+      collection_method: "Match the executed package scope and actual fulfillment from carrier and lodging evidence. Reconcile all other included rows to delivery, replacement, documented failure or an explicit evidence gap. Identify the single eligible output."
+      unit: "Item(s)"
+      frequency: "one file per agreement with each activity and status event"
+      temporal_coverage: "assembly through operational close and separately tracked financial status"
+      site_scope: "organizer and actual travel and lodging locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "agreement, matched supplier actual-use evidence and dated operations reconciliation"
+    - protocol_id: cp_journey
+      process_id: "organize_package"
+      flow_role: "package_air_travel, package_coach_transfer"
+      record_type: "Supplier segment and performance records"
+      raw_fields: "segment id, original and replacement links, mode, route, date, actual party passengers, distance basis, vehicle type or cabin, vehicles or occupancy where needed, supplier inventory boundary and unit"
+      collection_method: "Match operated and used legs to the same package. Distinguish actual boarded counts from reservations. Record dated evidence of a canceled leg or no-show and dedicated resources actually consumed."
+      unit: "pkm"
+      frequency: "each applicable leg and event"
+      temporal_coverage: "actual included travel and related disruptions"
+      site_scope: "actual routes included in the contract or authorized replacement"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "traceable actual leg and distance records, supplier coverage and occupancy evidence where applicable"
+    - protocol_id: cp_stay
+      process_id: "organize_package"
+      flow_role: "package_hotel_stay"
+      record_type: "Lodging occupancy and supplier inventory"
+      raw_fields: "property, room category, de-identified room-date pairs, occupants if used for conversion, actual check-in and checkout, substituted occupancy, unused allotment, matched inventory unit and covered services"
+      collection_method: "Match occupied room-dates to the delivered package, reconcile unused or replaced rooms and separately verify resource use or attributable burden."
+      unit: "room-night"
+      frequency: "each property and stay date"
+      temporal_coverage: "actual stay from arrival through departure, including approved replacements"
+      site_scope: "actual contracted or substituted property"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "occupied-night evidence and supplier inventory or supported background match"
+    - protocol_id: cp_meals
+      process_id: "organize_package"
+      flow_role: "package_meal"
+      record_type: "Meal provision record"
+      raw_fields: "service id, date and site, included meal category, instances actually provided, lodging or transport inventory coverage"
+      collection_method: "Match delivered meal instances to the package and remove duplicate records and quantities covered by linked inventories. Account separately for consumed resources of a failed meal service where evidenced."
+      unit: "Item(s)"
+      frequency: "per service date and meal category"
+      temporal_coverage: "actual package dates and any eligible replacement"
+      site_scope: "actual provider location"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provisioning record and component coverage ledger"
+    - protocol_id: cp_electricity
+      process_id: "organize_package"
+      flow_role: "organizer_electricity"
+      record_type: "Meter hierarchy and workload record"
+      raw_fields: "supply site, interval, kWh, dedicated use, nested meters, shared driver by activity, resource-pool total, hosting scope"
+      collection_method: "Partition verified direct electricity, reconcile nested measurements, then attribute shared consumption using the matched workload or other demonstrated driver."
+      unit: "kWh"
+      frequency: "each site and supply interval"
+      temporal_coverage: "attributable package assembly through operational close"
+      site_scope: "covered organizer sites and actual equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter records, site and workload match and partition reconciliation"
+  calculation_rules:
+    - id: count_delivered_package
+      applies_to: "delivered_package"
+      rule: "Record one item for an eligible reconciled itinerary under one agreement. Aggregate its single output with its own attributable inputs."
+      inputs:
+        - cp_delivery
+        - "verified travel and stay"
+        - "operational close"
+      output: "Item(s) per reference flow"
+      source_ids:
+        - cjeu-fti-touristik-2023
+        - ghgp-product-standard
+    - id: sum_matched_travel
+      applies_to: "package_air_travel, package_coach_transfer"
+      rule: "Sum actual segment distance multiplied by actual in-scope passengers by transport mode and matched operation. Convert to a vehicle service inventory only with a verified compatible segment basis and any necessary allocation."
+      inputs:
+        - cp_journey
+        - distance
+        - "boarded passengers"
+        - "matched supplier basis"
+      output: "pkm per reference flow by transport mode"
+      source_ids:
+        - ghgp-product-standard
+    - id: sum_occupied_rooms
+      applies_to: "package_hotel_stay"
+      rule: "Count distinct occupied room-date pairs. If matching a guest-night inventory, sum documented actual occupants for those same occupied pairs in a separate unit-specific conversion."
+      inputs:
+        - cp_stay
+        - "occupied room-date pairs"
+        - "relevant actual occupancy"
+      output: "Occupied room-nights per reference flow and documented conversions"
+      source_ids:
+        - ghgp-product-standard
+    - id: apportion_electricity
+      applies_to: "organizer_electricity"
+      rule: "Add directly measured in-scope kWh and the non-overlapping residual electricity multiplied by the package's measured driver share of the matched positive pool total."
+      inputs:
+        - cp_electricity
+        - "measured direct and shared use"
+        - "package and total driver"
+      output: "kWh per reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: match_contract_and_trip
+      applies_to: "delivered_package"
+      requirement: "Corroborate the organizer's role, package scope, actual outbound and return legs, occupied lodging and operational close with matched sources. Retain only aggregate or de-identified fields in the study data."
+      evidence: "Executed terms, corresponding transport and stay records, closeout ledger"
+    - id: verify_supply_match
+      applies_to: "Process inventory"
+      requirement: "Prioritize primary activity and supplier coverage. Document region, technology, time, basis, ancillary coverage and limitations for each representative upstream inventory."
+      evidence: "Reconciled coverage ledger, supplier inventory or justified secondary inventory with uncertainty evidence"
+    - id: keep_incomplete_visible
+      applies_to: "All material exchanges"
+      requirement: "Mark an unknown amount, inventory boundary or actual use as unresolved. Record verified absence as such. Review material shortages, reserved capacity and substitutions, and document detection and uncertainty without generating default quantities."
+      evidence: "Exceptions and evidence register, matched measurements, proxy justification and sensitivity for material choices"
+validation_rules:
+  - rule_id: validate_reference_eligibility
+    applies_to: "foreground_dataset_conformance"
+    rule: "Flag an absent responsible organizer or missing agreement, unmatched outward or return journey, missing actual air travel, missing occupied overnight lodging, or missing operational close. Verify exactly one output for one eligible delivered booking. Bookings, cancellations and no-shows alone establish no delivered output."
+    source_ids:
+      - unsd-cpc3-tour-operator
+      - cjeu-fti-touristik-2023
+      - ghgp-product-standard
+  - rule_id: validate_basis_and_coverage
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile counted output with matched legs, occupied room-dates and actual components. Check passenger distance, room versus guest basis and shared-resource denominators. Reject counted overlap between bundled inventories, supplemental components, replacements and direct records."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: validate_unresolved_and_financial
+    applies_to: "foreground_dataset_conformance"
+    rule: "Flag missing evidence for material activity, actual allocation or the selected supplier boundary. Require closure or a disclosed incomplete result. Separate prices and settlement outcomes from physical units, and compare actual delivery to the planned service without inferring conformity or satisfaction."
+    source_ids:
+      - cjeu-fti-touristik-2023
+      - cjeu-club-tour-2002
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Foreground unit process for an actual delivered overnight flight-and-hotel package"
+  downstream_use: "Attributional modelling of comparable organized packages with the same included scope, comparable actual itinerary and party size, and compatible transport and lodging inventories"
+  allowed_use: "Package-specific environmental inventory with linked suppliers and explicitly disclosed changes and uncertainty"
+  excluded_use: "Stand-alone transport, hospitality or brokerage inventory, destination totals, itinerary advice or legal or commercial settlement assessment"
+  required_metadata: "Package and role boundaries, aggregate party size, planned and actual dates and itinerary, actual occupancy and supplier scope, operational close, shortfalls, replacements and reference basis"
+  required_quality_disclosure: "Coverage and exclusions, duplicate prevention, measured and secondary data, uncertainty, unresolved activities or amount and exchange identity gaps, shared-resource factors and data period"
+  update_trigger: "Changes to organizer responsibility, package terms, attendance or itinerary profile, included suppliers or technologies, inventory coverage or allocation"
+data_sources:
+  - id: "unsd-cpc3-tour-operator"
+    type: "official_guidance"
+    reference: "[UNSD, CPC version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=460), p. 460, 85961 and 85962, and p. 452, 85610 and 85620"
+    used_for: "Package assembly and sales channels, and classification distinctions for independent guiding and intermediation"
+  - id: "eu-package-travel-2015"
+    type: "standard"
+    reference: "[Directive (EU) 2015/2302, 25 November 2015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32015L2302), Articles 3(2), 3(8), 3(9), 7 and 13(1)"
+    used_for: "Reference for package composition, organizer and retailer roles, contracted scope and responsibility. Verify actual agreement terms."
+  - id: "cjeu-fti-touristik-2023"
+    type: "official_guidance"
+    reference: "[Court of Justice, Case C-396/21, EU:C:2023:10, 12 January 2023](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A62021CJ0396), paras 2 and 10–12"
+    used_for: "Direct purchase from the named organizer, contracted round-trip air and hotel, actual stay and shortened trip. Final settlement and supplier quantities are unavailable."
+  - id: "cjeu-club-tour-2002"
+    type: "official_guidance"
+    reference: "[Court of Justice, Case C-400/00, EU:C:2002:272, 30 April 2002](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A62000CJ0400), paras 6–9"
+    used_for: "Historical distinction between organizer and retailer, air and lodging combination, included meals and transfers and actual arrival. Supplier coverage, liability on all components and settlement require study evidence."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol, Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), 2011, Chapters 6–9"
+    used_for: "Reference basis, attributable boundary, activity data and quality, and physical allocation. Provides methodological principles and no travel-specific defaults."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3280009e6ad7fb89ae6d8419c3f5ff99ccb7cbaa3a3ca8f17bc8fc9109c39c95"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6814"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6814
+          line: 57
+          column: 1
+        end:
+          offset: 9636
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized itinerary assembly, identified organizer and documented commitments or agreement for identified air and lodging components |\n| starting_condition_role | foreground_start |\n| product_classification_scope | One delivered overnight flight-and-hotel package with organizer responsibility for contracted components |\n| recursive_input_rule | For a purchased ground arrangement or upstream tour bundle, trace covered operations, components and organizing work to the package ledger. Use one matching upstream inventory for the covered scope or disaggregate it into non-overlapping component inventories. Keep unresolved material coverage visible. |\n| upstream_dataset_requirement | Match each supplier inventory to actual activity, location, dates, technology, basis and covered ancillary operations. Include attributable upstream supply and related waste treatment, with the allocation and end-of-life scope documented where material. |\n| disclosure | Organizer, seller and provider roles, rule for operational closure and exceptions, required travel and stay evidence, supplier coverage matrix, operating conditions, non-delivery, basis changes and uncertainty |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `include_package_delivery` | Include attributable assembly, purchase and coordination, package-specific sales and customer support, actual contracted air and lodging, material included services, and organizer-arranged replacement service or remediation. Include specifically attributable resources consumed by failed attempts or reserved capacity only where there is evidence of physical use or attributable supplier burden. | `unsd-cpc3-tour-operator` `eu-package-travel-2015` `ghgp-product-standard` |\n| `close_actual_trip` | Link the verified outward and return journey and occupied overnight lodging to the same agreement. Record the actually visited itinerary and component completion, including unused reservations, shortfalls and replacements. A package that fails the minimum qualifying delivery has no reference output, even when it consumed resources. Keep such activity distinct and account for shared effort under the allocation rules. | `cjeu-fti-touristik-2023` `cjeu-club-tour-2002` `ghgp-product-standard` |\n| `exclude_unrelated_services` | Exclude guest-arranged journeys from home to the first included departure point or from the last included arrival point to home, extra nights and other self-procured items outside the agreement. Exclude independent retail brokerage, even if the same firm offers it alongside organizing, and downstream use of separately purchased travel products. | `unsd-cpc3-tour-operator` `eu-package-travel-2015` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 152
+              line: 8
+              column: 1
+            end:
+              offset: 217
+              line: 8
+              column: 66
+          text: "# Tour operator delivery of an overnight flight-and-hotel package"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6814
+              line: 57
+              column: 1
+            end:
+              offset: 6835
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15248"
+      family: "allocation"
+      span:
+        start:
+          offset: 15248
+          line: 186
+          column: 1
+        end:
+          offset: 16772
+          line: 194
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `attribute_direct_consumption` | Assign each directly linked supplier activity and organizing resource to the same package once. Attribute actual in-scope changes and service-remediation work to that package. The sold package is the intended output. Its included tickets, lodging, transfers and meals are inputs or functions within it, without separate co-product credit. | `unsd-cpc3-tour-operator` `cjeu-fti-touristik-2023` `ghgp-product-standard` |\n| `allocate_shared_activity` | Subdivide by provider, resource and interval first. For residual shared activity, use an evidenced physical or causal driver with a reconciled positive total for the same pool, such as measured coordinator workload or actual supplier activity. Include work for other, canceled and failed packages that used the pool. Disclose unassigned activity, justify any attribution of unused dedicated capacity and test materially plausible drivers. | `ghgp-product-standard` |\n| `reconcile_supplier_coverage` | Maintain a component-by-operation coverage ledger linking the agreement, original and substitute fulfillment, and inventory basis. Use complete supplier coverage once and link any supplementary data only to documented uncovered operations. Retain prices, commissions, deposits, refunds and credits as financial evidence. They do not measure physical use or erase it. | `cjeu-fti-touristik-2023` `cjeu-club-tour-2002` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 152
+              line: 8
+              column: 1
+            end:
+              offset: 217
+              line: 8
+              column: 66
+          text: "# Tour operator delivery of an overnight flight-and-hotel package"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15248
+              line: 186
+              column: 1
+            end:
+              offset: 15288
+              line: 186
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23603"
+      family: "validation"
+      span:
+        start:
+          offset: 23603
+          line: 223
+          column: 1
+        end:
+          offset: 24887
+          line: 231
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_reference_eligibility` | Flag an absent responsible organizer or missing agreement, unmatched outward or return journey, missing actual air travel, missing occupied overnight lodging, or missing operational close. Verify exactly one output for one eligible delivered booking. Bookings, cancellations and no-shows alone establish no delivered output. | `unsd-cpc3-tour-operator` `cjeu-fti-touristik-2023` `ghgp-product-standard` |\n| `validate_basis_and_coverage` | Reconcile counted output with matched legs, occupied room-dates and actual components. Check passenger distance, room versus guest basis and shared-resource denominators. Reject counted overlap between bundled inventories, supplemental components, replacements and direct records. | `ghgp-product-standard` |\n| `validate_unresolved_and_financial` | Flag missing evidence for material activity, actual allocation or the selected supplier boundary. Require closure or a disclosed incomplete result. Separate prices and settlement outcomes from physical units, and compare actual delivery to the planned service without inferring conformity or satisfaction. | `cjeu-fti-touristik-2023` `cjeu-club-tour-2002` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 152
+              line: 8
+              column: 1
+            end:
+              offset: 217
+              line: 8
+              column: 66
+          text: "# Tour operator delivery of an overnight flight-and-hotel package"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23603
+              line: 223
+              column: 1
+            end:
+              offset: 23625
+              line: 223
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_package_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6814"
+      source_span:
+        start:
+          offset: 8150
+          line: 72
+          column: 1
+        end:
+          offset: 8655
+          line: 72
+          column: 506
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "close_actual_trip"
+      identity_kind: "explicit"
+      unit_id: "normative_6814"
+      source_span:
+        start:
+          offset: 8656
+          line: 73
+          column: 1
+        end:
+          offset: 9175
+          line: 73
+          column: 520
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "exclude_unrelated_services"
+      identity_kind: "explicit"
+      unit_id: "normative_6814"
+      source_span:
+        start:
+          offset: 9176
+          line: 74
+          column: 1
+        end:
+          offset: 9634
+          line: 74
+          column: 459
+    - pointer: "/allocation_rules/0"
+      rule_id: "attribute_direct_consumption"
+      identity_kind: "explicit"
+      unit_id: "normative_15248"
+      source_span:
+        start:
+          offset: 15342
+          line: 190
+          column: 1
+        end:
+          offset: 15795
+          line: 190
+          column: 454
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_15248"
+      source_span:
+        start:
+          offset: 15796
+          line: 191
+          column: 1
+        end:
+          offset: 16293
+          line: 191
+          column: 498
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_supplier_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_15248"
+      source_span:
+        start:
+          offset: 16294
+          line: 192
+          column: 1
+        end:
+          offset: 16770
+          line: 192
+          column: 477
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_reference_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_23603"
+      source_span:
+        start:
+          offset: 23679
+          line: 227
+          column: 1
+        end:
+          offset: 24120
+          line: 227
+          column: 442
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_basis_and_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_23603"
+      source_span:
+        start:
+          offset: 24121
+          line: 228
+          column: 1
+        end:
+          offset: 24463
+          line: 228
+          column: 343
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_unresolved_and_financial"
+      identity_kind: "explicit"
+      unit_id: "normative_23603"
+      source_span:
+        start:
+          offset: 24464
+          line: 229
+          column: 1
+        end:
+          offset: 24885
+          line: 229
+          column: 422
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6814"
+      source_span:
+        start:
+          offset: 6814
+          line: 57
+          column: 1
+        end:
+          offset: 6835
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6814"
+      source_span:
+        start:
+          offset: 6863
+          line: 61
+          column: 1
+        end:
+          offset: 8096
+          line: 68
+          column: 227
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15248"
+      source_span:
+        start:
+          offset: 15248
+          line: 186
+          column: 1
+        end:
+          offset: 15288
+          line: 186
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23603"
+      source_span:
+        start:
+          offset: 23603
+          line: 223
+          column: 1
+        end:
+          offset: 23625
+          line: 223
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3280009e6ad7fb89ae6d8419c3f5ff99ccb7cbaa3a3ca8f17bc8fc9109c39c95"
+  generated_content_sha256: "sha256:6d0c5413e6c14b4457dc1114260ceef9bc6b824d1f9b1d1d875ef0d44df5e4b1"

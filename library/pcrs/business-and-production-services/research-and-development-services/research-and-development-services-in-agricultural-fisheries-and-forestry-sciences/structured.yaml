@@ -1,10 +1,960 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81152"
-  title: "Research and development services in agricultural, fisheries and forestry sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-agricultural-fisheries-and-forestry-sciences"
+  classification_refs: "CPC 3.0 81152 (narrower scope)"
+  covered_products: "Original field research comparing a native woodland stand restoration intervention with a defined comparator, delivered to the named commissioning or programme authority"
+  excluded_products: "Routine forest operations or surveys, standalone consultancy and general ecological research, downstream restoration implementation, forest products and separately supplied R&D originals"
+  representative_product: "Comparative native woodland stand restoration research service"
+  production_route: "Authorize and design the site-bounded comparison → document trial-specific work → observe outcomes by comparator and period → review and deliver the evidence → reconcile resource disposition"
+  market_state: "One accepted study evidence package under an identified research authorization"
+functional_unit:
+  what: "Investigate one agreed native woodland stand recovery question by field comparison and deliver the methods, evidence, comparative findings and limitations"
+  how_much: "1 accepted study evidence package"
+  how_well: "Meet the agreed criteria for comparator and observation coverage, evidence provenance, and reporting of deviations and uncertainty. Include the analysis and versioned evidence or controlled evidence references."
+  how_long_or_cycle: "From the authorized study design through recipient acceptance, including reconciliation of research-attributable return and waste handling. Declare the field observation window and earlier stand history separately."
+  reference_flow_link: "restoration_study"
+system_boundary:
+  rules:
+    - rule_id: include_field_study
+      applies_to: "Work that produces the original comparison"
+      rule: "Include research design and baseline documentation, trial-specific preparation and field work, repeat observations, data checking, interpretation, delivery and attributable equipment closeout. Include resources already used by failed, repeated or stopped trial work."
+      source_ids:
+        - forestry-commission-coppice-trial-2004
+        - forest-research-paws-trials-2020
+        - eu-pef-2021
+    - rule_id: distinguish_stand_operations
+      applies_to: "Historical stand and mixed field tasks"
+      rule: "Document which stand work was authorized and would have occurred independently. Exclude its independently evidenced share and separately account for incremental work or resources caused by the study. Assign no research share on the basis of stand area or presence inside a study site alone."
+      source_ids:
+        - forestry-commission-coppice-trial-2004
+        - eu-pef-2021
+    - rule_id: distinguish_observation
+      applies_to: "In-situ regeneration, growth and other monitored state"
+      rule: "Record these as scientific observations. Assess actual material land occupation or transformation, extractions or releases caused by the study only when supported by activity and boundary evidence. Neither stem counts nor measured recovery establish an inventory flow, carbon credit or avoided restoration burden."
+      source_ids:
+        - forestry-commission-coppice-trial-2004
+        - forest-research-paws-trials-2020
+        - eu-pef-2021
+    - rule_id: bound_delivered_work
+      applies_to: "Later site management and outputs"
+      rule: "Distinguish the accepted study from later management, commercial conversion or harvest, and reprinting. Reconcile the actual disposition of materials from the trial. Any independently transferred product requires a documented handling decision before the one-study profile can be declared."
+      source_ids:
+        - unsd-cpc3-forestry-research-2025
+        - forestry-commission-coppice-trial-2004
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Research authorization specifies known site history and ordinary management, the new question, comparator, timing, evidence requirements and the accountable provider and recipient"
+  starting_condition_role: "Establishes prior stand and records, committed ordinary work and the start of research attribution"
+  product_classification_scope: "Narrower field-based investigation of native woodland stand restoration within CPC 3.0 81152"
+  recursive_input_rule: "Link independently purchased in-scope research work at its audited interface or expand its attributable physical exchanges once. Treat existing records as reused evidence and account for new access or analysis work if attributable."
+  upstream_dataset_requirement: "Match actual supplies, equipment, land-use or direct-release evidence where material, travel and waste treatment to technology, location, time and supplier boundaries"
+  disclosure: "Authorized sites and time window, project-specific work, overlapping baseline management, shared burdens, land and biological observations, incomplete comparisons, resources and disposition"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Comparative native woodland stand restoration research service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Provider and recipient roles and study authorization"
+    - "applied research question and approved comparator"
+    - "bounded site set and prior stand condition"
+    - "trial and observation windows"
+    - "observation metrics with usable coverage and deviations"
+    - "research-only and shared forestry activity boundaries"
+    - "evidence package version and recipient acceptance reference"
+    - "supplier coverage and research equipment disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_study
+    applies_to: "Reference output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one study when its agreed evidence package is accepted under cp_acceptance. Sites, trial units, revisits, interim results, annexes and corrected versions remain components of that study. Record an unfinished or unaccepted package without declaring a complete one-study result."
+  - id: preserve_study_basis
+    applies_to: "All inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use each exchange's physical unit in the numerator per declared reference flow. Site area, number of plots or stems, and observation duration describe the experiment and give no default inventory quantity."
+  - id: electricity_unit
+    applies_to: "Electricity inputs"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert reconciled meter quantities with 1 kWh = 3.6 MJ at the same supply interface."
+process_map:
+  - id: study_design
+    name: "Research authorization, design and baseline"
+    inclusion: "required"
+    inclusion_condition: "Every covered study"
+    role: "Research question, comparator, coverage and baseline responsibility"
+    quantitative_reference: "per declared reference flow"
+  - id: trial_fieldwork
+    name: "Attributable trial fieldwork"
+    inclusion: "required"
+    inclusion_condition: "Account for direct or subcontracted on-site work required by the comparison"
+    role: "Research-only work, trial equipment use and documented incremental field supplies"
+    quantitative_reference: "per declared reference flow"
+  - id: field_followup
+    name: "Comparative field observations"
+    inclusion: "required"
+    inclusion_condition: "Account for observed and attempted visits during the declared comparison window"
+    role: "Observation coverage, follow-up travel and comparability evidence"
+    quantitative_reference: "per declared reference flow"
+  - id: study_delivery
+    name: "Comparative analysis and original study delivery"
+    inclusion: "required"
+    inclusion_condition: "Every covered study"
+    role: "Quality checks, interpretation, final package and acceptance"
+    quantitative_reference: "per declared reference flow"
+  - id: trial_closeout
+    name: "Equipment and material disposition"
+    inclusion: "required"
+    inclusion_condition: "Reconcile the fate of assigned equipment and actual materials"
+    role: "Return, retention, handoff or treatment"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: study_design
+    label: "Research authorization, design and baseline"
+    inputs:
+      product:
+        - row_id: planning_electricity
+          role: "Study planning and baseline-record electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record electricity attributable to design work and baseline-record review where the project actually uses grid power."
+          amount:
+            expression: "Metered or physically assigned electricity in MJ per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_design_energy
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: trial_fieldwork
+    label: "Attributable trial fieldwork"
+    inputs:
+      product:
+        - row_id: trial_chainsaw
+          role: "Research-attributable chainsaw use"
+          name: "Chainsaw"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Account for the attributable share of the physical equipment when a chainsaw was used for the authorized comparison and its supply is outside any linked fieldwork inventory. Segregate ordinary stand work. Record actual running inputs separately when uncovered by the chosen model."
+          amount:
+            expression: "Documented study share of the asset's comparable lifetime usage in chainsaw equivalents per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trial_equipment
+              source_ids:
+                - forestry-commission-coppice-trial-2004
+                - eu-pef-2021
+            ranges: []
+        - row_id: trial_steel_mesh
+          role: "Separately supplied steel fencing mesh"
+          name: "Steel wire fencing mesh"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this input only when actual separately supplied mesh is identified as steel and is attributable to the study. For a retained or reused portion establish its comparable service life and overlap with existing forestry infrastructure."
+          amount:
+            expression: "Attributed net kg of actual mesh per declared reference flow, using documented equipment service sharing if reused."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trial_mesh
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: field_followup
+    label: "Comparative field observations"
+    inputs:
+      product:
+        - row_id: followup_car
+          role: "Passenger-car travel for field observations"
+          name: "Passenger car transport"
+          flow_type: "product"
+          property_unit: "Length / km"
+          description: "Use this row when actual research visits or attempts use a passenger car. Record other evidenced transport individually and reconcile trial, repeat and shared legs to the actual journeys. The car inventory must cover the corresponding vehicle-kilometres at the chosen interface."
+          amount:
+            expression: "Direct and physically allocated vehicle-km per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field_journeys
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: study_delivery
+    label: "Comparative analysis and original study delivery"
+    inputs:
+      product:
+        - row_id: analysis_electricity
+          role: "Interpretation and delivery electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Account for attributable grid electricity in checking observations, analyzing comparisons and preparing the delivered package. Record already linked hosting or data services once."
+          amount:
+            expression: "Metered or physically assigned electricity in MJ per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis_energy
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: restoration_study
+          role: "Accepted comparative woodland restoration study"
+          name: "Comparative native woodland stand restoration research service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one supported service exchange on documented acceptance of the original evidence package. A scientific result can be limited or inconclusive."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - forestry-commission-coppice-trial-2004
+                - oecd-frascati-2015
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: trial_closeout
+    label: "Equipment and material disposition"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_steel_mesh
+          role: "Steel fencing mesh discarded at closeout"
+          name: "Waste steel fencing mesh"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record documented discarded steel mesh at the actual waste transfer point. Track retained or transferred reusable mesh and supplier coverage separately."
+          amount:
+            expression: "Attributed net kg transferred to the recorded waste route per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mesh_fate
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_incremental_work
+    applies_to: "Fieldwork shared with routine operations"
+    rule: "First subdivide the research and ordinary tasks using approved scope, work logs and separately identifiable exchange amounts. Inseparable work requires a causal physical driver such as measured task-specific asset time if it explains demand. Reconcile all assigned and unassigned quantities to the parent record and test a plausible alternate share where material."
+    source_ids:
+      - forestry-commission-coppice-trial-2004
+      - eu-pef-2021
+  - rule_id: assign_reusable_assets
+    applies_to: "Equipment and shared or reused trial materials"
+    rule: "Use measured attributable service time divided by substantiated total service life in the same metric. Use comparable operating hours for portable machinery and comparable committed deployment time for reusable mesh when those drivers reflect use. Reconcile the asset, supplier inventory and any separately supplied fuel or components. Disclose unknown shares and material sensitivity."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: assign_shared_journeys_and_power
+    applies_to: "Shared vehicle legs and electricity"
+    rule: "Assign actual dedicated trips and submetered energy directly. For remaining shared activity use a documented causal split based on measured work or load and reconcile it to route km or metered kWh. Money spent or received alone does not measure a physical resource or its share. Use linked background coverage once."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: reconcile_trial_outputs
+    applies_to: "Research records and trial materials"
+    rule: "Keep authorized interim components, datasets and final interpretation within one evidence package. Distinguish measured yield from an evidenced biomass transfer. If the trial yields a separate product, first subdivide identifiable activities. An inseparable material joint output requires a documented allocation and review of the one-study profile. Reconcile retained materials and actual waste routing without assuming sale, substitution or recycling credits."
+    source_ids:
+      - forestry-commission-coppice-trial-2004
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_design_energy
+      process_id: "study_design"
+      flow_role: "planning_electricity"
+      record_type: "Energy or activity ledger"
+      raw_fields: "Study and meter tags, kWh, supply interface, work interval, shared equipment time and load, overlaps"
+      collection_method: "Match planning records to submeter data or reconcile measured demand to the same supply point."
+      unit: "kWh"
+      frequency: "Each attributable metered interval or work record"
+      temporal_coverage: "Authorization and design"
+      site_scope: "Design work supply"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter and allocation reconciliation"
+    - protocol_id: cp_trial_equipment
+      process_id: "trial_fieldwork"
+      flow_role: "trial_chainsaw"
+      record_type: "Equipment usage ledger"
+      raw_fields: "Equipment class, task tag, actual research and ordinary operating hours, evidenced comparable lifetime hours, supplier scope"
+      collection_method: "Match work logs to asset use and identify the portions already covered by the linked contractor inventory. Flag missing lifetime and inseparable shares."
+      unit: "h and Item(s)"
+      frequency: "Each use interval"
+      temporal_coverage: "Authorized trial work including repeats"
+      site_scope: "In-scope field locations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Reconciled work records and asset service assumptions"
+    - protocol_id: cp_trial_mesh
+      process_id: "trial_fieldwork"
+      flow_role: "trial_steel_mesh"
+      record_type: "Supply and deployment ledger"
+      raw_fields: "Material specification, net kg, use phase, dedicated and shared deployment, reuse, owned versus purchased scope"
+      collection_method: "Link verified steel mesh to purchase or issue, actual use, attributable period and disposition."
+      unit: "kg and days"
+      frequency: "Each issue, relocation or handoff"
+      temporal_coverage: "Study-specific deployment"
+      site_scope: "In-scope field locations and relevant supplier"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Specification, weights and life evidence when shared"
+    - protocol_id: cp_field_journeys
+      process_id: "field_followup"
+      flow_role: "followup_car"
+      record_type: "Journey ledger"
+      raw_fields: "De-identified leg tag, date, actual vehicle km and class, purpose, overlaps and documented shared driver"
+      collection_method: "Reconcile trip and task logs. Distinguish actual legs from scheduled or cancelled trips and identify supplier coverage."
+      unit: "km"
+      frequency: "Each actual vehicle leg"
+      temporal_coverage: "Trial and field observation periods"
+      site_scope: "Aggregate route and study region"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Distance evidence and whole-journey reconciliation"
+    - protocol_id: cp_comparison_records
+      process_id: "field_followup"
+      flow_role: "recovery_evidence"
+      record_type: "Observation and deviation log"
+      raw_fields: "Coded site, comparator and window, baseline status, observed metric, coverage status, variants, confounders and deviation reason"
+      collection_method: "Compare approved plan and actual observations by condition and period. Preserve verified zero, missing, excluded and discontinued records as distinct statuses."
+      unit: "Recorded metric units and dates"
+      frequency: "Each planned observation window and approved change"
+      temporal_coverage: "Baseline through the last included visit"
+      site_scope: "Declared study and comparison sites"
+      aggregation_rule: "Preserve condition and period traceability across the accepted study"
+      quality_evidence: "Versioned observation index and comparable denominators"
+    - protocol_id: cp_analysis_energy
+      process_id: "study_delivery"
+      flow_role: "analysis_electricity"
+      record_type: "Energy or activity ledger"
+      raw_fields: "Study and meter tags, kWh, actual power and duration if allocated, supply and hosting interfaces, overlap"
+      collection_method: "Cross-check attributed electricity and linked supplier coverage against the analysis and delivery records."
+      unit: "kWh"
+      frequency: "Each attributable interval or work record"
+      temporal_coverage: "Data checks through final handoff"
+      site_scope: "Analysis and delivery work supply"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter evidence, workload share and coverage reconciliation"
+    - protocol_id: cp_acceptance
+      process_id: "study_delivery"
+      flow_role: "restoration_study"
+      record_type: "Authorization and acceptance record"
+      raw_fields: "Provider and authorized recipient roles, study tag, approved question and coverage, evidence and findings version, deviations, delivery and acceptance dates and decision"
+      collection_method: "Match the original authorized comparison and approved scope changes to the final package and a recorded recipient acceptance or equivalent auditable programme approval."
+      unit: "Item(s)"
+      frequency: "Once per accepted study"
+      temporal_coverage: "Authorization through acceptance"
+      site_scope: "Named authority and work package"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Versioned handoff and recipient decision reference"
+    - protocol_id: cp_mesh_fate
+      process_id: "trial_closeout"
+      flow_role: "discarded_steel_mesh"
+      record_type: "Inventory disposition and waste handoff"
+      raw_fields: "Material identity, net kg, attributable share, disposition date and route, treatment interface, retained or reused components"
+      collection_method: "Match records of actual waste transfer to net weights and equipment closeout. Maintain an explicit unresolved fate where records are incomplete."
+      unit: "kg"
+      frequency: "Each disposition or transfer"
+      temporal_coverage: "Issue through closeout"
+      site_scope: "Study, storage and treatment interfaces"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Issue, return and waste receipt reconciliation"
+  calculation_rules:
+    - id: total_accepted_study_inventory
+      applies_to: "Separate physical exchanges"
+      rule: "Sum either direct or allocated contributions per exchange over the attributed scope. Use totals per declared reference flow after one study is accepted. Include performed repeat or stopped work within the accepted study."
+      inputs:
+        - "cp_acceptance and scoped inventory ledgers"
+      output: "Physical quantity per declared reference flow"
+      source_ids:
+        - forestry-commission-coppice-trial-2004
+        - eu-pef-2021
+    - id: comparable_asset_share
+      applies_to: "trial_chainsaw; trial_steel_mesh"
+      rule: "Divide evidenced attributable service hours or deployment days by the comparable lifetime amount in the same unit. Multiply this fraction by asset count or net kg and sum compatible records. Leave unknown service life unresolved."
+      inputs:
+        - cp_trial_equipment
+        - cp_trial_mesh
+      output: "Attributed Item(s) or kg per declared reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: travel_vehicle_km
+      applies_to: "followup_car"
+      rule: "Multiply actual vehicle-km by the evidenced study share for each leg and sum the attributable legs. Reconcile shared and independent portions before normalization."
+      inputs:
+        - cp_field_journeys
+      output: "Vehicle-km per declared reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: convert_attributed_electricity
+      applies_to: "planning_electricity; analysis_electricity"
+      rule: "Multiply the verified kWh at each supply point by 3.6 to obtain MJ after reconciling direct and shared loads."
+      inputs:
+        - cp_design_energy
+        - cp_analysis_energy
+      output: "MJ per declared reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: compare_like_observations
+      applies_to: "recovery_evidence"
+      rule: "Compare the agreed recovery metric using a consistent observation basis across eligible arms and windows. Keep actual denominators and limits visible, avoid pooling unlike windows or baselines, and retain measurements from stopped comparisons as partial coverage."
+      inputs:
+        - cp_comparison_records
+      output: "Site- and period-bounded contrasts and coverage flags"
+      source_ids:
+        - forestry-commission-coppice-trial-2004
+        - forest-research-paws-trials-2020
+    - id: reconcile_mesh_disposition
+      applies_to: "discarded_steel_mesh"
+      rule: "Reconcile issued mesh with documented retained, returned, transferred and discarded net mass. Sum the attributed portions of documented waste transfers. Flag untraced mass and exclude overlaps in linked treatment."
+      inputs:
+        - cp_trial_mesh
+        - cp_mesh_fate
+      output: "Attributed discarded kg per declared reference flow"
+      source_ids:
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: evidence_of_original_comparison
+      applies_to: "Study function and delivery"
+      requirement: "Verify the unresolved applied forestry question, plan and comparator, actual site observations, comparative interpretation and authorized acceptance. A public example can identify the study route and its limits. Foreground acceptance and inventory require their own evidence."
+      evidence: "Work authorization, package index, aggregate records and confirmation of recipient acceptance"
+    - id: qualify_field_coverage
+      applies_to: "Observations, analysis and inference"
+      requirement: "State what was planned, reached, observed, stopped or missing by comparator and period. Check unequal starting conditions, varying regrowth observations and restricted coverage. Retain measured zero separately from missing data. Carry limitations and plausible alternate explanations to the final interpretation."
+      evidence: "Coded study records, deviations and analysis review"
+    - id: verify_exchange_coverage
+      applies_to: "Material inventory and background links"
+      requirement: "Check exact scope, property and units, time and technology fit, dependencies, non-overlap and reconciliation of allocations to actual totals. Distinguish verified absence from gaps. Do not supply generic quantities from forest observations, payment records or the historical study design."
+      evidence: "Scoped equipment, travel, energy, supply and disposition evidence"
+    - id: protect_study_records
+      applies_to: "Dataset metadata and evidence references"
+      requirement: "Publish aggregate site and period scope and de-identified reconciliation evidence. Use controlled references to substantiate full evidence internally. Keep person-level, private site and contractual details out of the public inventory."
+      evidence: "Redacted evidence index and controlled verification record"
+validation_rules:
+  - rule_id: validate_study_function
+    applies_to: "Eligibility"
+    rule: "Confirm that the authorized and actually performed fieldwork compares an intervention for recovery of an existing or former managed woodland stand to a documented comparator, with an unresolved applied forestry question and original evidence. Separate routine management, surveys and advice."
+    source_ids:
+      - unsd-cpc3-forestry-research-2025
+      - oecd-frascati-2015
+      - forestry-commission-coppice-trial-2004
+  - rule_id: validate_one_delivery
+    applies_to: "Reference flow"
+    rule: "Verify one authorized study, matching version and documented acceptance of the actual scope including gaps. Match the declared Item(s) unit. Reject plot, visit and report-fragment totals as reference counts. Distinguish delivery evidenced by publication from contractual or programme acceptance."
+    source_ids:
+      - forestry-commission-coppice-trial-2004
+      - oecd-frascati-2015
+  - rule_id: validate_comparison_limits
+    applies_to: "Comparative findings"
+    rule: "Check site, baseline, comparator, actual coverage and metric consistency. Require explicit limitations on interrupted or unmatched comparisons and flag extrapolations beyond the observed range."
+    source_ids:
+      - forestry-commission-coppice-trial-2004
+      - forest-research-paws-trials-2020
+  - rule_id: validate_resource_boundaries
+    applies_to: "Inventory and allocation"
+    rule: "Check ordinary forestry exclusion, shared allocations, study-attributable failed work, provider overlaps, actual quantity and property-unit pairs, and reconciled asset or material disposition. Flag quantities lacking evidence and unsupported credits or separate-product claims."
+    source_ids:
+      - forestry-commission-coppice-trial-2004
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "Inventory of one accepted original comparative native woodland stand restoration study"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Scope-matched LCA of an original field research service. Compare results with matching study questions, evidence requirements, comparator and time coverage, prior stand context and modelling boundaries."
+  excluded_use: "Generic forestry R&D factor, per-hectare restoration or forest products, proof of restoration success, carbon benefit, or operational management guidance"
+  required_metadata: "Study and recipient roles and references, declared sites at safe aggregate level, prior stand context, comparison and windows, delivery version and acceptance, actual physical and supplier boundaries, allocation and disposition"
+  required_quality_disclosure: "Unbalanced and interrupted observations, historical evidence and inference limits, unknown inventory amounts or identities, omitted ordinary operations with reasons, uncertain shared fractions and upstream coverage"
+  update_trigger: "Material change in research question, site set or comparators, windows or evidence criteria, resource routes, allocation or closeout"
+data_sources:
+  - id: "unsd-cpc3-forestry-research-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, printed pp. 407–408, subclass 81152. Adjacent subclasses 81114, 81151, 81400 and 86141–86142. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=407"
+    used_for: "Classification scope and separation from related research, originals and operating services."
+  - id: "forestry-commission-coppice-trial-2004"
+    type: "literature"
+    reference: "Ralph Harmer, Forest Research, Forestry Commission Information Note 56, March 2004, title page and case study pp. 6–10. See Methods, Assessments, Results and Acknowledgements. https://cdn.forestresearch.gov.uk/2004/01/fcin056.pdf#page=6"
+    used_for: "Original delivered comparison, partial county sponsorship of study site establishment, comparison limits, experimental and ordinary work distinction, evidenced machinery use and study yield observations. No transferable service inventory quantities or direct evidence of recipient acceptance."
+  - id: "forest-research-coppice-programme"
+    type: "official_guidance"
+    reference: "Forest Research, Coppice woodlands, sections Experimental work and Publications about coppice woodlands. https://www.forestresearch.gov.uk/research/lowland-native-woodlands/coppice-woodlands/"
+    used_for: "Identifies native woodland experimental research and links its delivered FCIN56 report."
+  - id: "forest-research-paws-trials-2020"
+    type: "literature"
+    reference: "Willoughby, Stokes, Forster and Harmer, Scottish Forestry 74(3), pp. 20–28 (2020), as summarized in the producer's publication record posted 9 February 2022. https://www.forestresearch.gov.uk/publications/can-direct-seeding-be-used-to-enhance-the-restoration-of-native-species-to-conifer-plantations-on-ancient-woodland-sites/"
+    used_for: "Independent original lowland stand comparison and its site and time limits. The public record supplies aggregate results, without full paper, award or resource quantities."
+  - id: "forest-research-stokes-bibliography"
+    type: "official_guidance"
+    reference: "Forest Research, Victoria Stokes staff bibliography, journal citation for Willoughby et al. (2020), Scottish Forestry 74(3), pp. 20–28. https://www.forestresearch.gov.uk/staff/victoria-stokes/"
+    used_for: "Confirms the article's publication year, distinct from the date of the online public summary."
+  - id: "forestry-commission-regeneration-survey-1995"
+    type: "literature"
+    reference: "Ralph Harmer and Gary Kerr, Forestry Commission Research Information Note 275, October 1995, first page, Summary and Introduction §§3–4. https://cdn.forestresearch.gov.uk/2022/02/rin275.pdf#page=1"
+    used_for: "Separate observational restocking survey used to distinguish existing-stand observation from a study-defined comparative trial."
+  - id: "oecd-frascati-2015"
+    type: "official_guidance"
+    reference: "OECD Frascati Manual 2015, Chapter 2, §§2.5–2.8 and 2.13–2.20. https://doi.org/10.1787/9789264239012-en"
+    used_for: "R&D criteria for novel, uncertain and systematic work and transfer of evidence."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279, Annex I §§4.4–4.6. https://environment.ec.europa.eu/publications/recommendation-use-environmental-footprint-methods_en"
+    used_for: "Physical inventory, data quality and subdivision or causal allocation of shared resource use."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ca944bea1d07bb030b5476ff083a738fad73f54dee273e568bef25104669431e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7708"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7708
+          line: 62
+          column: 1
+        end:
+          offset: 10778
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Research authorization specifies known site history and ordinary management, the new question, comparator, timing, evidence requirements and the accountable provider and recipient |\n| starting_condition_role | Establishes prior stand and records, committed ordinary work and the start of research attribution |\n| product_classification_scope | Narrower field-based investigation of native woodland stand restoration within CPC 3.0 81152 |\n| recursive_input_rule | Link independently purchased in-scope research work at its audited interface or expand its attributable physical exchanges once. Treat existing records as reused evidence and account for new access or analysis work if attributable. |\n| upstream_dataset_requirement | Match actual supplies, equipment, land-use or direct-release evidence where material, travel and waste treatment to technology, location, time and supplier boundaries |\n| disclosure | Authorized sites and time window, project-specific work, overlapping baseline management, shared burdens, land and biological observations, incomplete comparisons, resources and disposition |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| include_field_study | Work that produces the original comparison | Include research design and baseline documentation, trial-specific preparation and field work, repeat observations, data checking, interpretation, delivery and attributable equipment closeout. Include resources already used by failed, repeated or stopped trial work. | forestry-commission-coppice-trial-2004; forest-research-paws-trials-2020; eu-pef-2021 |\n| distinguish_stand_operations | Historical stand and mixed field tasks | Document which stand work was authorized and would have occurred independently. Exclude its independently evidenced share and separately account for incremental work or resources caused by the study. Assign no research share on the basis of stand area or presence inside a study site alone. | forestry-commission-coppice-trial-2004; eu-pef-2021 |\n| distinguish_observation | In-situ regeneration, growth and other monitored state | Record these as scientific observations. Assess actual material land occupation or transformation, extractions or releases caused by the study only when supported by activity and boundary evidence. Neither stem counts nor measured recovery establish an inventory flow, carbon credit or avoided restoration burden. | forestry-commission-coppice-trial-2004; forest-research-paws-trials-2020; eu-pef-2021 |\n| bound_delivered_work | Later site management and outputs | Distinguish the accepted study from later management, commercial conversion or harvest, and reprinting. Reconcile the actual disposition of materials from the trial. Any independently transferred product requires a documented handling decision before the one-study profile can be declared. | unsd-cpc3-forestry-research-2025; forestry-commission-coppice-trial-2004; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 9
+              column: 1
+            end:
+              offset: 332
+              line: 9
+              column: 66
+          text: "# Comparative field research on native woodland stand restoration"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7708
+              line: 62
+              column: 1
+            end:
+              offset: 7729
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18790"
+      family: "allocation"
+      span:
+        start:
+          offset: 18790
+          line: 235
+          column: 1
+        end:
+          offset: 20866
+          line: 244
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| assign_incremental_work | Fieldwork shared with routine operations | First subdivide the research and ordinary tasks using approved scope, work logs and separately identifiable exchange amounts. Inseparable work requires a causal physical driver such as measured task-specific asset time if it explains demand. Reconcile all assigned and unassigned quantities to the parent record and test a plausible alternate share where material. | forestry-commission-coppice-trial-2004; eu-pef-2021 |\n| assign_reusable_assets | Equipment and shared or reused trial materials | Use measured attributable service time divided by substantiated total service life in the same metric. Use comparable operating hours for portable machinery and comparable committed deployment time for reusable mesh when those drivers reflect use. Reconcile the asset, supplier inventory and any separately supplied fuel or components. Disclose unknown shares and material sensitivity. | eu-pef-2021 |\n| assign_shared_journeys_and_power | Shared vehicle legs and electricity | Assign actual dedicated trips and submetered energy directly. For remaining shared activity use a documented causal split based on measured work or load and reconcile it to route km or metered kWh. Money spent or received alone does not measure a physical resource or its share. Use linked background coverage once. | eu-pef-2021 |\n| reconcile_trial_outputs | Research records and trial materials | Keep authorized interim components, datasets and final interpretation within one evidence package. Distinguish measured yield from an evidenced biomass transfer. If the trial yields a separate product, first subdivide identifiable activities. An inseparable material joint output requires a documented allocation and review of the one-study profile. Reconcile retained materials and actual waste routing without assuming sale, substitution or recycling credits. | forestry-commission-coppice-trial-2004; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 9
+              column: 1
+            end:
+              offset: 332
+              line: 9
+              column: 66
+          text: "# Comparative field research on native woodland stand restoration"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18790
+              line: 235
+              column: 1
+            end:
+              offset: 18830
+              line: 235
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29771"
+      family: "validation"
+      span:
+        start:
+          offset: 29771
+          line: 279
+          column: 1
+        end:
+          offset: 31419
+          line: 288
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_study_function | Eligibility | Confirm that the authorized and actually performed fieldwork compares an intervention for recovery of an existing or former managed woodland stand to a documented comparator, with an unresolved applied forestry question and original evidence. Separate routine management, surveys and advice. | unsd-cpc3-forestry-research-2025; oecd-frascati-2015; forestry-commission-coppice-trial-2004 |\n| validate_one_delivery | Reference flow | Verify one authorized study, matching version and documented acceptance of the actual scope including gaps. Match the declared Item(s) unit. Reject plot, visit and report-fragment totals as reference counts. Distinguish delivery evidenced by publication from contractual or programme acceptance. | forestry-commission-coppice-trial-2004; oecd-frascati-2015 |\n| validate_comparison_limits | Comparative findings | Check site, baseline, comparator, actual coverage and metric consistency. Require explicit limitations on interrupted or unmatched comparisons and flag extrapolations beyond the observed range. | forestry-commission-coppice-trial-2004; forest-research-paws-trials-2020 |\n| validate_resource_boundaries | Inventory and allocation | Check ordinary forestry exclusion, shared allocations, study-attributable failed work, provider overlaps, actual quantity and property-unit pairs, and reconciled asset or material disposition. Flag quantities lacking evidence and unsupported credits or separate-product claims. | forestry-commission-coppice-trial-2004; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 9
+              column: 1
+            end:
+              offset: 332
+              line: 9
+              column: 66
+          text: "# Comparative field research on native woodland stand restoration"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29771
+              line: 279
+              column: 1
+            end:
+              offset: 29793
+              line: 279
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_field_study"
+      identity_kind: "explicit"
+      unit_id: "normative_7708"
+      source_span:
+        start:
+          offset: 9000
+          line: 77
+          column: 1
+        end:
+          offset: 9425
+          line: 77
+          column: 426
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "distinguish_stand_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_7708"
+      source_span:
+        start:
+          offset: 9426
+          line: 78
+          column: 1
+        end:
+          offset: 9846
+          line: 78
+          column: 421
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "distinguish_observation"
+      identity_kind: "explicit"
+      unit_id: "normative_7708"
+      source_span:
+        start:
+          offset: 9847
+          line: 79
+          column: 1
+        end:
+          offset: 10335
+          line: 79
+          column: 489
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "bound_delivered_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7708"
+      source_span:
+        start:
+          offset: 10336
+          line: 80
+          column: 1
+        end:
+          offset: 10776
+          line: 80
+          column: 441
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_incremental_work"
+      identity_kind: "explicit"
+      unit_id: "normative_18790"
+      source_span:
+        start:
+          offset: 18903
+          line: 239
+          column: 1
+        end:
+          offset: 19394
+          line: 239
+          column: 492
+    - pointer: "/allocation_rules/1"
+      rule_id: "assign_reusable_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_18790"
+      source_span:
+        start:
+          offset: 19395
+          line: 240
+          column: 1
+        end:
+          offset: 19872
+          line: 240
+          column: 478
+    - pointer: "/allocation_rules/2"
+      rule_id: "assign_shared_journeys_and_power"
+      identity_kind: "explicit"
+      unit_id: "normative_18790"
+      source_span:
+        start:
+          offset: 19873
+          line: 241
+          column: 1
+        end:
+          offset: 20279
+          line: 241
+          column: 407
+    - pointer: "/allocation_rules/3"
+      rule_id: "reconcile_trial_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_18790"
+      source_span:
+        start:
+          offset: 20280
+          line: 242
+          column: 1
+        end:
+          offset: 20864
+          line: 242
+          column: 585
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_study_function"
+      identity_kind: "explicit"
+      unit_id: "normative_29771"
+      source_span:
+        start:
+          offset: 29866
+          line: 283
+          column: 1
+        end:
+          offset: 30296
+          line: 283
+          column: 431
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_one_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_29771"
+      source_span:
+        start:
+          offset: 30297
+          line: 284
+          column: 1
+        end:
+          offset: 30698
+          line: 284
+          column: 402
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_comparison_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_29771"
+      source_span:
+        start:
+          offset: 30699
+          line: 285
+          column: 1
+        end:
+          offset: 31023
+          line: 285
+          column: 325
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_resource_boundaries"
+      identity_kind: "explicit"
+      unit_id: "normative_29771"
+      source_span:
+        start:
+          offset: 31024
+          line: 286
+          column: 1
+        end:
+          offset: 31417
+          line: 286
+          column: 394
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7708"
+      source_span:
+        start:
+          offset: 7708
+          line: 62
+          column: 1
+        end:
+          offset: 7729
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7708"
+      source_span:
+        start:
+          offset: 7757
+          line: 66
+          column: 1
+        end:
+          offset: 8927
+          line: 73
+          column: 207
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18790"
+      source_span:
+        start:
+          offset: 18790
+          line: 235
+          column: 1
+        end:
+          offset: 18830
+          line: 235
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29771"
+      source_span:
+        start:
+          offset: 29771
+          line: 279
+          column: 1
+        end:
+          offset: 29793
+          line: 279
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ca944bea1d07bb030b5476ff083a738fad73f54dee273e568bef25104669431e"
+  generated_content_sha256: "sha256:df1e96ddd8ed167f42d396d6b5b3e73790f7578627c13112cc546e0af256f726"

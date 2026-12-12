@@ -1,10 +1,819 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81141"
-  title: "Research and development services in basic medicine"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-basic-medicine"
+  classification_refs: "CPC 3.0 81141 (narrower)"
+  covered_products: "Separately identifiable commissioned comparative research into existing out-of-hours community palliative care, based on interviews with responsible professionals and delivered with a defined evidence boundary"
+  excluded_products: "Direct care, patient research procedures and records, medicines, clinical experiments, epidemiological or general health-systems studies, independently sold telephone answering, routine staffing and consulting without original research"
+  representative_product: "One completed comparative study of existing community palliative care outside the declared regular hours, independently delivered and accepted for its specified coverage and methods"
+  production_route: "Agreed protocol and access, professional interviews and evidence checking, thematic comparison and documented handover"
+  market_state: "Delivered independent research service with scope and acceptance confirmed by the commissioning organization"
+functional_unit:
+  what: "Deliver a comparative research package on existing out-of-hours community palliative care, including the evidence coverage, methods, findings and limitations"
+  how_much: "One completed and accepted scoped research project"
+  how_well: "Reconcile the agreed question, case selection and evidence scope, interview and comparison method, coverage and limitations to the delivered version and the commissioning organization's acceptance record"
+  how_long_or_cycle: "From first attributable protocol or scoping work for the agreed study through accepted handover at the declared cutoff"
+  reference_flow_kind: "project"
+  reference_flow_link: "accepted_study"
+system_boundary:
+  rules:
+    - rule_id: boundary_fieldwork
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual protocol design and revisions, access and scheduling, professional interviews, transcription, evidence verification and associated rework within scope. The historical Part 2 evidence came from interviews with people who had commissioning, service leadership or equivalent responsibility. Treat their clinical services and the personal matters they discuss as context."
+      source_ids:
+        - marie-curie-ooh-study-2022
+    - rule_id: boundary_synthesis
+      applies_to: "foreground_system_boundary"
+      rule: "Include preparation of the analytic evidence, coding open answers, reconciliation of area-level observations, comparative synthesis and research report quality review. Include attributable transfer, recipient-directed corrections and approved closeout through accepted handover. Exclude separately commissioned implementation and the recipient’s policy, communications and clinical work after handover."
+      source_ids:
+        - marie-curie-ooh-study-2022
+        - marie-curie-ooh-commentary-2022
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable activities at each performing organization and external research supplier. Screen workspace and researcher endpoints, purchased digital sessions and task compute, transcription, storage and required retention, equipment, network transfer, actual travel, paper and waste, plus other material site exchanges. Account for shared services and any retention or disposal obligation caused by the project once through compatible records or background data."
+      source_ids:
+        - ghgp-product
+boundary_abstraction:
+  declared_starting_condition: "The research supplier starts attributable scoping or protocol work for a defined commission with an agreed community palliative care question. Match the earliest accountable work to the commissioned study."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Comparative professional-interview research on availability and organization of out-of-hours community palliative care"
+  recursive_input_rule: "Treat separately supplied research support as a defined input once, matched to its purchased function and known upstream boundaries. Keep the completed research project as the sole reference output."
+  upstream_dataset_requirement: "Supply geographically and temporally compatible inputs for observed electricity, hardware use and upstream production, digital services and other material operations, and account for separately managed study waste where applicable. Check the supplier coverage before adding electricity, equipment or network loads."
+  disclosure: "Declare project scope and cutoff, sites or supplier regions, attribution and supplier coverage, missing resource quantities and scope limitations. Release de-identified coverage and activities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted comparative research study on out-of-hours community palliative care"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "commissioning organization and research supplier roles"
+    - "research question and agreed comparative scope"
+    - "definition of out-of-hours and observation period"
+    - "settings and area coverage"
+    - "professional role and sampling criteria"
+    - "actual evidence coverage and limitations"
+    - "comparison approach"
+    - "deliverable and acceptance identification"
+    - "inventory time window and provider sites or regions"
+reference_flows:
+  []
+measurement_rules:
+  - id: study_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count each independently scoped and accepted eligible study once using cp_acceptance. Link revisions and presentations to the same project."
+  - id: exchange_units
+    applies_to: "foreground resources"
+    required_property_ref:
+      name: "Physical property or documented supplier activity"
+      uuid: ""
+    required_unit: "Documented unit"
+    rule: "Preserve measured site energy and supplier activity units. Use records for the actual sites and service boundaries. Keep grant, fees and invoices in the financial evidence trail and preserve their separately evidenced usage fields."
+process_map:
+  - id: design
+    name: "Define evidence scope and interview protocol"
+    inclusion: "required"
+    inclusion_condition: "Record actual agreed project work, including attributable changes"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: fieldwork
+    name: "Obtain and check professional interview evidence"
+    inclusion: "required"
+    inclusion_condition: "Reconcile attempted, completed and checked evidence within the same project"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: synthesis
+    name: "Compare observations and deliver the accepted research"
+    inclusion: "required"
+    inclusion_condition: "Track coding, comparison, documented limitations, review and accepted version"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Supply attributable operational resources"
+    inclusion: "required"
+    inclusion_condition: "Match each actual resource exchange to a project activity, site or supplier"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: design
+    label: "Define evidence scope and interview protocol"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: fieldwork
+    label: "Obtain and check professional interview evidence"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: synthesis
+    label: "Compare observations and deliver the accepted research"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_study
+          role: "Accepted comparative research study"
+          name: "Accepted comparative research study on out-of-hours community palliative care"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Verify the separately scoped research package and the commissioning organization's acceptance of its version."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - marie-curie-ooh-study-2022
+                - marie-curie-ooh-commentary-2022
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Supply attributable operational resources"
+    inputs:
+      product:
+        - row_id: workspace_electricity
+          role: "Purchased workspace electricity"
+          name: "Grid electricity delivered to the research workspace"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Match actual imported electricity to the performing sites and work intervals. Include endpoint power once, in the measured site load or as a reconciled separate contribution."
+          amount:
+            expression: "Attributable measured kWh per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: telephone
+          role: "Purchased telephone connection"
+          name: "Telephone voice connection for the research project"
+          flow_type: "product"
+          property_unit: "Connected duration / call-minute"
+          description: "Include separately supplied voice calls attributable to the interviews or research coordination. Use connected call minutes measured by the service provider. Keep bundled voice connections with the corresponding video service."
+          amount:
+            expression: "Attributable observed call-minutes per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_telephone
+              source_ids:
+                - marie-curie-ooh-study-2022
+                - ghgp-product
+            ranges: []
+        - row_id: video_meeting
+          role: "Hosted video meeting service"
+          name: "Hosted video meeting service for the research project"
+          flow_type: "product"
+          property_unit: "Service duration / session-minute"
+          description: "Include separately supplied research interview video sessions where applicable. Use service session minutes recorded by the supplier and reconcile parallel rooms and endpoints to the supplier's measurement boundary."
+          amount:
+            expression: "Attributable observed session-minutes per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_video
+              source_ids:
+                - marie-curie-ooh-study-2022
+                - ghgp-product
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted virtual-machine computing"
+          name: "Hosted virtual-machine computing service for the research project"
+          flow_type: "product"
+          property_unit: "Computing activity / vCPU-hour"
+          description: "Include only when a separately supplied virtual-machine workload is evidenced. Use provider-metered vCPU-hours by workload, region and interval and carry included infrastructure in the supplier boundary."
+          amount:
+            expression: "Attributable recorded vCPU-hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: transcription
+          role: "Purchased interview transcription"
+          name: "Human transcription service for research interview audio"
+          flow_type: "product"
+          property_unit: "Transcribed audio duration / audio-minute"
+          description: "Include outsourced transcription when separately supplied. Use actual transcribed audio minutes received and the evidenced supplier boundary."
+          amount:
+            expression: "Attributable recorded audio-minutes per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_transcription
+              source_ids:
+                - marie-curie-ooh-study-2022
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide interview research, separately scoped analysis, and unrelated work in the same programme using project and task records. Assign direct exchange quantities first. Count one research output and keep required annexes, revisions and handover within its delivery."
+    source_ids:
+      - marie-curie-ooh-study-2022
+      - ghgp-product
+  - rule_id: allocate_shared
+    applies_to: "foreground_burden_allocation"
+    rule: "Where subdivision cannot resolve a shared pool, use measured or otherwise evidenced usage for the same site or supplier, activity and interval. Use metered workload for shared compute, logged equipment use for owned devices, and an evidenced occupancy or load driver for relevant shared workspace electricity. Divide project driver by the driver for all users of that pool and reconcile the shares. Keep price and grant accounting separate from physical or activity drivers."
+    source_ids:
+      - ghgp-product
+  - rule_id: avoid_duplicate
+    applies_to: "foreground_burden_allocation"
+    rule: "Reconcile supplier inclusion and foreground load before summing each exchange. Determine where externally supplied workload, facility energy, hardware, connectivity and transcription burden already enter. Preserve sensitivity to a justified alternative driver when the allocation materially affects results."
+    source_ids:
+      - ghgp-product
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "synthesis"
+      flow_role: "accepted_study"
+      record_type: "approved brief, delivery register and acceptance record"
+      raw_fields: "project key, parties and roles, scope, version, delivery and acceptance dates, requested revisions, coverage and cutoff"
+      collection_method: "Match agreed scope and delivered version to explicit acceptance by the authorized recipient. Reconcile all versions under the original project key."
+      unit: "Item(s)"
+      frequency: "per delivery and cutoff"
+      temporal_coverage: "scope agreement through acceptance"
+      site_scope: "research supplier and commissioning organization records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "versioned evidence of scope, handover and acceptance"
+    - protocol_id: cp_activity
+      process_id: "fieldwork"
+      flow_role: "research workload and coverage"
+      record_type: "project ledger and de-identified activity logs"
+      raw_fields: "task and project key, stage, performing party, site, scope category, date, activity minutes, professional role category, evidence coverage status"
+      collection_method: "Reconcile protocol, scheduling, interview, verification, synthesis and review logs with the accepted scope. Record unsuccessful attempts and material revisions without duplicating tracked work."
+      unit: "task-minute"
+      frequency: "per activity"
+      temporal_coverage: "first attributable work to acceptance"
+      site_scope: "performing research organizations and contracted work"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "versioned accepted scope, aggregate coverage and reconciled time evidence"
+    - protocol_id: cp_power
+      process_id: "support"
+      flow_role: "workspace_electricity"
+      record_type: "meter, site energy statement and driver record"
+      raw_fields: "site, meter and load boundary, imported kWh, interval, driver and coverage"
+      collection_method: "Match site meter or statement to work intervals and allocate reconciled shared use. Check separately accounted endpoint and supplier loads."
+      unit: "kWh"
+      frequency: "per metered interval"
+      temporal_coverage: "first attributable work to acceptance"
+      site_scope: "actual performing research sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "metered amount and evidence of driver coverage"
+    - protocol_id: cp_telephone
+      process_id: "support"
+      flow_role: "telephone"
+      record_type: "provider usage record and service coverage"
+      raw_fields: "pseudonymous account, connected call minutes, service area, interval and charging or bundle boundary"
+      collection_method: "Reconcile connected minutes with attributable research activity and verify whether they are included in video service. Retain only de-identified aggregates outside protected records."
+      unit: "call-minute"
+      frequency: "per usage interval"
+      temporal_coverage: "actual interview and research coordination before acceptance"
+      site_scope: "actual voice supplier and evidenced supply regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched usage, service scope and project logs"
+    - protocol_id: cp_video
+      process_id: "support"
+      flow_role: "video_meeting"
+      record_type: "vendor session activity export and coverage statement"
+      raw_fields: "project account tag, pseudonymous session key, duration, service region, interval and included infrastructure"
+      collection_method: "Confirm separately supplied use and reconcile actual supplier session records and boundaries with research logs."
+      unit: "session-minute"
+      frequency: "per session"
+      temporal_coverage: "interviews and other evidenced project meetings before acceptance"
+      site_scope: "actual video supply regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled provider activity and service scope"
+    - protocol_id: cp_compute
+      process_id: "support"
+      flow_role: "hosted_compute"
+      record_type: "account-level metering and supply documentation"
+      raw_fields: "pseudonymous account and workload tags, usage interval, region, vCPU-hours and included infrastructure"
+      collection_method: "Use provider activity export and reconcile the scoped workload to the project. Use the actual metering definition and disclose incompatible or bundled records."
+      unit: "vCPU-hour"
+      frequency: "per usage interval"
+      temporal_coverage: "attributable study compute window"
+      site_scope: "actual supplier platform and region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "account and metering reconciliation and provider scope"
+    - protocol_id: cp_transcription
+      process_id: "support"
+      flow_role: "transcription"
+      record_type: "supplier job and delivery records"
+      raw_fields: "pseudonymous job, attributable transcribed audio minutes, delivery interval, performing region and scope"
+      collection_method: "Match received work and actual audio duration to the separate human transcription service. Reconcile repeats and recorded revisions to the project."
+      unit: "audio-minute"
+      frequency: "per delivered job"
+      temporal_coverage: "actual outsourced transcription window"
+      site_scope: "actual transcription supplier operation"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "recorded activity and matched delivery scope"
+  calculation_rules:
+    - id: count_delivery
+      applies_to: "accepted_study"
+      rule: "Verify that the agreed scoped comparative study was delivered and accepted at the stated cutoff. A brief, draft, interim presentation or public report alone cannot establish a counted project. Count each eligible accepted project once and link repeated deliveries to the original key."
+      inputs:
+        - cp_acceptance
+        - cp_activity
+      output: "One verified accepted project for the reference item"
+      source_ids:
+        - marie-curie-ooh-study-2022
+        - marie-curie-ooh-commentary-2022
+    - id: project_attribution
+      applies_to: "foreground inventory"
+      rule: "For each exchange, sum directly recorded project quantities and the shares of compatible shared pools within the declared work window. Multiply each pool’s physical or activity quantity by its verified project driver share. Assign the total to the one accepted reference item. Keep distinct numerator units and flag missing material exchanges or unresolved shares as incomplete."
+      inputs:
+        - cp_acceptance
+        - cp_activity
+        - cp_power
+        - cp_telephone
+        - cp_video
+        - cp_compute
+        - cp_transcription
+      output: "Exchange amount in its verified unit per accepted project"
+      source_ids:
+        - ghgp-product
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "Separately identifiable research and handover"
+      requirement: "Record the agreed question, case and time coverage, method, exclusions, parties, accepted version and documented acceptance. Retain the historical evidence counts as scope context."
+      evidence: "Approved brief, de-identified coverage summary, versioned delivery and commissioning records"
+    - id: dq_resource
+      applies_to: "Sites, suppliers and resources"
+      requirement: "Reconcile observed activity and exchanges to performing organizations, regions, time bounds and supplier boundaries. Document drivers, actual amounts, native units, unresolved exchange identities and pathway screening."
+      evidence: "Task logs, site meters, provider activity and scope, asset records and documented waste handoff as applicable"
+    - id: dq_evidence_access
+      applies_to: "Information and records"
+      requirement: "Use privacy-protected activity records and aggregate professional roles and evidence coverage. Release neither identifiable participant or provider records, patient records, nor site-level operational vulnerabilities."
+      evidence: "De-identified evidence register, access-controlled reconciliation and approved disclosure"
+validation_rules:
+  - rule_id: verify_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify an original comparative study of existing out-of-hours community palliative care, with interviews of responsible professionals and a defined observation period, sampling and geographic scope. Reject using comparable titles alone or combining Part 2 with the separate epidemiological analysis or direct care."
+    source_ids:
+      - unsd-cpc3-basic-medicine
+      - marie-curie-ooh-study-2022
+  - rule_id: verify_delivery
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify independent supply and the commissioning organization's documented acceptance of the specified delivered version. Count one project and reconcile scope revisions and attempted work. Treat sponsor commentary and publication as evidence of historical receipt and use. Require a scope-specific record to establish formal acceptance for foreground counting."
+    source_ids:
+      - marie-curie-ooh-study-2022
+      - marie-curie-ooh-commentary-2022
+      - marie-curie-ooh-release-2022
+  - rule_id: verify_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify actual energy and activity units, measured or documented quantities, consistent attribution, supplier coverage, material identities and background links. Withhold a complete result if material exchanges, amounts or allocation shares remain unresolved. Check against duplication, fabricated zero values and monetary proxies."
+    source_ids:
+      - ghgp-product
+  - rule_id: verify_comparison
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check consistency of question, out-of-hours definition, observation coverage, professional and regional scope, effort drivers and handover before comparing inventory results. Screen release fields for protected operational and personal details."
+    source_ids:
+      - marie-curie-ooh-study-2022
+      - ghgp-product
+published_dataset_profile:
+  dataset_role: "Attributional cradle-to-handover inventory per accepted comparative research project on out-of-hours community palliative care"
+  downstream_use: "Research service input for an explicitly matched commissioned project and evidence scope"
+  allowed_use: "LCA of comparable independent qualitative research with matched methods and scope and verified service and resource data"
+  excluded_use: "Category-wide average, epidemiology, clinical performance or advice, care operations, use of research findings after handover, or characterization of studied providers"
+  required_metadata: "Commission and supplier roles, scope and stages, interview and observation coverage, accepted version and cutoff, foreground sites, supplier regions, exchange units and attribution basis"
+  required_quality_disclosure: "Evidence and scope limitations, resource coverage, supplier overlap checks, unresolved quantities and links, allocation sensitivity and privacy controls"
+  update_trigger: "Changed work scope, observation period, supplier, acceptance conditions, research method, material inventory pathway or verified exchange identity"
+data_sources:
+  - id: "unsd-cpc3-basic-medicine"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, p. 407, subclasses 81141–81143, and p. 458, subclass 85929](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=407)"
+    used_for: "Positive palliative care scope and adjacent clinical medicine, health sciences and telephone answering boundaries"
+  - id: "marie-curie-ooh-study-2022"
+    type: "literature"
+    reference: "[Pask and colleagues, Better End of Life 2022 research report, cover and printed pp. 7, 11–12, Part 2 results and p. 31 funding](https://www.mariecurie.org.uk/globalassets/media/documents/policy/beol-reports-2022/better-end-of-life-report-2022.pdf#page=11)"
+    used_for: "Performed professional interviews, coverage, checking and analysis, and distinction from separate emergency-department analysis"
+  - id: "marie-curie-ooh-commentary-2022"
+    type: "literature"
+    reference: "[Marie Curie policy commentary on the 2022 report, printed p. 2](https://www.mariecurie.org.uk/globalassets/media/documents/policy/beol-reports-2022/better-end-of-life-commentary-2022-final.pdf#page=2)"
+    used_for: "Identified research collaboration and actual sponsor use of the delivered findings"
+  - id: "marie-curie-ooh-release-2022"
+    type: "literature"
+    reference: "[Marie Curie announcement, 27 November 2022, Editors' Notes, References, Methodology and Funding](https://www.mariecurie.org.uk/media/press-releases/dying-people-left-in-pain-at-evenings-and-weekends-marie-curie-warns2)"
+    used_for: "Programme funding and grant for the named 2022 study and distinction between study components"
+  - id: "ghgp-product"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, Chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributional boundary, data quality and physical or activity-based allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f94986279dd196ee463b4f1dadb1ce7fdacc13c502af3e055f25379aa04ecabf"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6685"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6685
+          line: 59
+          column: 1
+        end:
+          offset: 9492
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The research supplier starts attributable scoping or protocol work for a defined commission with an agreed community palliative care question. Match the earliest accountable work to the commissioned study. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Comparative professional-interview research on availability and organization of out-of-hours community palliative care |\n| recursive_input_rule | Treat separately supplied research support as a defined input once, matched to its purchased function and known upstream boundaries. Keep the completed research project as the sole reference output. |\n| upstream_dataset_requirement | Supply geographically and temporally compatible inputs for observed electricity, hardware use and upstream production, digital services and other material operations, and account for separately managed study waste where applicable. Check the supplier coverage before adding electricity, equipment or network loads. |\n| disclosure | Declare project scope and cutoff, sites or supplier regions, attribution and supplier coverage, missing resource quantities and scope limitations. Release de-identified coverage and activities. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_fieldwork` | Include actual protocol design and revisions, access and scheduling, professional interviews, transcription, evidence verification and associated rework within scope. The historical Part 2 evidence came from interviews with people who had commissioning, service leadership or equivalent responsibility. Treat their clinical services and the personal matters they discuss as context. | marie-curie-ooh-study-2022 |\n| `boundary_synthesis` | Include preparation of the analytic evidence, coding open answers, reconciliation of area-level observations, comparative synthesis and research report quality review. Include attributable transfer, recipient-directed corrections and approved closeout through accepted handover. Exclude separately commissioned implementation and the recipient’s policy, communications and clinical work after handover. | marie-curie-ooh-study-2022; marie-curie-ooh-commentary-2022 |\n| `boundary_resources` | Include attributable activities at each performing organization and external research supplier. Screen workspace and researcher endpoints, purchased digital sessions and task compute, transcription, storage and required retention, equipment, network transfer, actual travel, paper and waste, plus other material site exchanges. Account for shared services and any retention or disposal obligation caused by the project once through compatible records or background data. | ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 251
+              line: 8
+              column: 54
+          text: "# Research and development services in basic medicine"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6685
+              line: 59
+              column: 1
+            end:
+              offset: 6706
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15824"
+      family: "allocation"
+      span:
+        start:
+          offset: 15824
+          line: 201
+          column: 1
+        end:
+          offset: 17114
+          line: 209
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `assign_direct` | Subdivide interview research, separately scoped analysis, and unrelated work in the same programme using project and task records. Assign direct exchange quantities first. Count one research output and keep required annexes, revisions and handover within its delivery. | marie-curie-ooh-study-2022; ghgp-product |\n| `allocate_shared` | Where subdivision cannot resolve a shared pool, use measured or otherwise evidenced usage for the same site or supplier, activity and interval. Use metered workload for shared compute, logged equipment use for owned devices, and an evidenced occupancy or load driver for relevant shared workspace electricity. Divide project driver by the driver for all users of that pool and reconcile the shares. Keep price and grant accounting separate from physical or activity drivers. | ghgp-product |\n| `avoid_duplicate` | Reconcile supplier inclusion and foreground load before summing each exchange. Determine where externally supplied workload, facility energy, hardware, connectivity and transcription burden already enter. Preserve sensitivity to a justified alternative driver when the allocation materially affects results. | ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 251
+              line: 8
+              column: 54
+          text: "# Research and development services in basic medicine"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15824
+              line: 201
+              column: 1
+            end:
+              offset: 15864
+              line: 201
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23799"
+      family: "validation"
+      span:
+        start:
+          offset: 23799
+          line: 238
+          column: 1
+        end:
+          offset: 25429
+          line: 247
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `verify_scope` | Verify an original comparative study of existing out-of-hours community palliative care, with interviews of responsible professionals and a defined observation period, sampling and geographic scope. Reject using comparable titles alone or combining Part 2 with the separate epidemiological analysis or direct care. | unsd-cpc3-basic-medicine; marie-curie-ooh-study-2022 |\n| `verify_delivery` | Verify independent supply and the commissioning organization's documented acceptance of the specified delivered version. Count one project and reconcile scope revisions and attempted work. Treat sponsor commentary and publication as evidence of historical receipt and use. Require a scope-specific record to establish formal acceptance for foreground counting. | marie-curie-ooh-study-2022; marie-curie-ooh-commentary-2022; marie-curie-ooh-release-2022 |\n| `verify_inventory` | Verify actual energy and activity units, measured or documented quantities, consistent attribution, supplier coverage, material identities and background links. Withhold a complete result if material exchanges, amounts or allocation shares remain unresolved. Check against duplication, fabricated zero values and monetary proxies. | ghgp-product |\n| `verify_comparison` | Check consistency of question, out-of-hours definition, observation coverage, professional and regional scope, effort drivers and handover before comparing inventory results. Screen release fields for protected operational and personal details. | marie-curie-ooh-study-2022; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 251
+              line: 8
+              column: 54
+          text: "# Research and development services in basic medicine"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23799
+              line: 238
+              column: 1
+            end:
+              offset: 23821
+              line: 238
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_fieldwork"
+      identity_kind: "explicit"
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 8047
+          line: 74
+          column: 1
+        end:
+          offset: 8485
+          line: 74
+          column: 439
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_synthesis"
+      identity_kind: "explicit"
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 8486
+          line: 75
+          column: 1
+        end:
+          offset: 8977
+          line: 75
+          column: 492
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 8978
+          line: 76
+          column: 1
+        end:
+          offset: 9490
+          line: 76
+          column: 513
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_15824"
+      source_span:
+        start:
+          offset: 15918
+          line: 205
+          column: 1
+        end:
+          offset: 16251
+          line: 205
+          column: 334
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_15824"
+      source_span:
+        start:
+          offset: 16252
+          line: 206
+          column: 1
+        end:
+          offset: 16765
+          line: 206
+          column: 514
+    - pointer: "/allocation_rules/2"
+      rule_id: "avoid_duplicate"
+      identity_kind: "explicit"
+      unit_id: "normative_15824"
+      source_span:
+        start:
+          offset: 16766
+          line: 207
+          column: 1
+        end:
+          offset: 17112
+          line: 207
+          column: 347
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23799"
+      source_span:
+        start:
+          offset: 23875
+          line: 242
+          column: 1
+        end:
+          offset: 24265
+          line: 242
+          column: 391
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_23799"
+      source_span:
+        start:
+          offset: 24266
+          line: 243
+          column: 1
+        end:
+          offset: 24742
+          line: 243
+          column: 477
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23799"
+      source_span:
+        start:
+          offset: 24743
+          line: 244
+          column: 1
+        end:
+          offset: 25113
+          line: 244
+          column: 371
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_23799"
+      source_span:
+        start:
+          offset: 25114
+          line: 245
+          column: 1
+        end:
+          offset: 25427
+          line: 245
+          column: 314
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 6685
+          line: 59
+          column: 1
+        end:
+          offset: 6706
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 6734
+          line: 63
+          column: 1
+        end:
+          offset: 7993
+          line: 70
+          column: 211
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15824"
+      source_span:
+        start:
+          offset: 15824
+          line: 201
+          column: 1
+        end:
+          offset: 15864
+          line: 201
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23799"
+      source_span:
+        start:
+          offset: 23799
+          line: 238
+          column: 1
+        end:
+          offset: 23821
+          line: 238
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f94986279dd196ee463b4f1dadb1ce7fdacc13c502af3e055f25379aa04ecabf"
+  generated_content_sha256: "sha256:f463d1d1e658921fbc235413dbea262592653fd4d9992483c1f4079f48e036df"

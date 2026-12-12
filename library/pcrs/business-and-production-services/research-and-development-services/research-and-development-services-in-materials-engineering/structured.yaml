@@ -1,10 +1,1248 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81126"
-  title: "Research and development services in materials engineering"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-materials-engineering"
+  classification_refs: "CPC 3.0 81126, Research and development services in materials engineering, narrower relationship for comparative injection-grade recycled-carbon-fiber PA66 materials R&D"
+  covered_products: "Agreed experimental materials R&D using physically prepared and measured recycled short-carbon-fiber PA66 and a traceable virgin-fiber benchmark"
+  excluded_products: "Equipment or mechanical component design studies, environmental scenario assessments, routine testing, standalone materials recovery, and continuing manufacture or sale of compound or parts"
+  representative_product: "One accepted versioned package of comparative composition, structure and performance evidence for an automotive injection-grade PA66 research question"
+  production_route: "Define comparison and acceptance, prepare project specimens, measure both compositions and properties, reconcile trial results and resources, and deliver the evidence package"
+  market_state: "First documented acceptance by the named recipient or authorized representative"
+functional_unit:
+  what: "A versioned comparative materials R&D package covering the recycled short-carbon-fiber PA66 compound and the physical virgin-fiber benchmark"
+  how_much: "One complete accepted experimental research package"
+  how_well: "The agreed research question, comparable specimen conditions, measured composition and properties with variability, traceable evidence, documented deviations and recipient acceptance"
+  how_long_or_cycle: "One agreed study from first attributable experimental design through first accepted handoff, including rejects, repeated runs and pre-acceptance revisions"
+  reference_flow_link: "accepted_package"
+system_boundary:
+  rules:
+    - rule_id: performed_scope
+      applies_to: "all project stages"
+      rule: "Include attributable design, input preparation, compounding and molding of experimental and benchmark specimens, test execution, processing and reproducibility checks, and review through first accepted delivery. Include actual failed attempts, invalid tests, repeats and pre-acceptance corrections. Include only the prototype materials trials actually required as research evidence under the accepted brief. Exclude unrelated tooling development, later operation, regular manufacture and vehicle use."
+      source_ids:
+        - iacmi-project-620-2021
+        - eu-pef-2021
+    - rule_id: distinguish_material_routes
+      applies_to: "feedstock, specimens and benchmark"
+      rule: "Separate recovery from epoxy prepreg, mechanical preparation of dry scrap and purchase of finished supplies at their evidenced interfaces. Keep actual process scales, materials, methods and deviations separate. A commercial datasheet is a comparator for context and supplies no physical exchange. An LCA or avoided-burden scenario cannot establish project resource use."
+      source_ids:
+        - iacmi-project-620-2021
+        - caltagirone-pa66-2021
+        - eu-pef-2021
+    - rule_id: physical_exchange_boundary
+      applies_to: "research operators and suppliers"
+      rule: "Record separately the actual material-specific flows for test substrate or specimens, resin, fibers, solvents and test reagents by identified formulation, meter-specific energy, water, consumable tooling and packaging, transport when material, measured discharges and treatment by receiving route. Add only exchanges with evidenced occurrence or material unresolved need. Check overlapping meters and operator scope. Do not infer emissions from analytical composition or scenario benefits."
+      source_ids:
+        - iacmi-project-620-2021
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The named recipient's experimental research brief and observable feedstock, resin and virgin benchmark entry states"
+  starting_condition_role: "First attributable experimental design for the agreed research question, with independently supplied inputs identified at the delivery interface"
+  product_classification_scope: "Comparative short-carbon-fiber PA66 materials engineering R&D within the wider CPC 3.0 subclass 81126"
+  recursive_input_rule: "For externally executed work, link the matching supplier inventory for the specified research, recovery, compounding, molding or test interface, or expand matching supplier exchanges once. Remove overlap with foreground operations and prior projects."
+  upstream_dataset_requirement: "Match actual supply geography, time, fiber provenance, scrap transfer state, resin grade, benchmark, outsourced scope, equipment use and receiving treatment. Do not substitute the commercial prototype application for an upstream research input."
+  disclosure: "State the assignment, acceptance version, period, actual sites, actual test routes, suppliers, meter coverage, adjustment records, treatment evidence and unresolved attribution."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted recycled-carbon-fiber PA66 research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Agreement and authorized named recipient"
+    - "research question and comparison objective"
+    - "PA66 grade and fiber provenance with sizing and measured composition"
+    - "physical benchmark lot and method-specific specimen comparability"
+    - "test methods and conditioning with replication and uncertainty"
+    - "actual project period and performer sites"
+    - "resource attribution and material disposition with gaps"
+    - "delivered version and dated recipient acceptance evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_package
+    applies_to: "accepted_package"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one versioned research package tied to one verified first acceptance under cp_acceptance."
+  - id: normalize_to_package
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Report each exchange per reference flow and preserve its actual numerator unit. Record specimen-level raw measurements separately."
+  - id: preserve_composition_bases
+    applies_to: "cp_specimen; cp_tests"
+    required_property_ref:
+      name: "Mass fraction or volume fraction by stated method"
+      uuid: ""
+    required_unit: "wt% or vol%"
+    rule: "Preserve measured fiber fraction and uncertainty on their original bases. Convert between mass and volume share only with defensible constituent densities and explicitly documented treatment of voids."
+process_map:
+  - id: fiber_preparation
+    name: "Project-specific fiber preparation"
+    inclusion: "conditional"
+    inclusion_condition: "Recovery or agglomeration actually forms part of the commissioned research foreground"
+    role: "foreground research material preparation"
+    quantitative_reference: "per reference flow"
+  - id: specimen_preparation
+    name: "Experimental compounding and specimen molding"
+    inclusion: "required"
+    inclusion_condition: "Prepare actual research samples and the physical virgin benchmark with matched comparison methods"
+    role: "foreground specimen preparation"
+    quantitative_reference: "per reference flow"
+  - id: characterization
+    name: "Comparative materials characterization"
+    inclusion: "required"
+    inclusion_condition: "Perform comparable materials tests and determine uncertainty and limitations"
+    role: "foreground experimental measurement"
+    quantitative_reference: "per reference flow"
+  - id: prototype_trials
+    name: "Conditional research-scale prototype trials"
+    inclusion: "conditional"
+    inclusion_condition: "The accepted brief and trial records support a specific in-scope use of prototype material"
+    role: "foreground study validation"
+    quantitative_reference: "per reference flow"
+  - id: handoff
+    name: "Study design, review and accepted handoff"
+    inclusion: "required"
+    inclusion_condition: "Define the research comparison and review and transfer the documented results for first acceptance"
+    role: "foreground package delivery"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: fiber_preparation
+    label: "Project-specific fiber preparation"
+    inputs:
+      product:
+        - row_id: prepreg_scrap
+          role: "Expired epoxy carbon-fiber prepreg scrap"
+          name: "Expired epoxy carbon-fiber prepreg scrap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the actual received epoxy prepreg batch when the experimental route recovers fiber from prepreg."
+          amount:
+            expression: "Weigh the received batch on the actual transfer-state basis in cp_fiber. Apply only when commissioned recovery is inside the foreground and the scrap is supplied as a product. A documented waste transfer uses a separate waste input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fiber
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: recovery_co2
+          role: "Liquid carbon dioxide"
+          name: "Liquid carbon dioxide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The documented prepreg recovery includes a liquid CO₂ step associated with recovery of the process chemistry."
+          amount:
+            expression: "Record the net supplied liquid CO₂ consumed in the project's recovery operation. Reconcile actual reuse or recovery before claiming a net input; infer no air emission from this quantity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fiber
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: sizing_u201
+          role: "Hydrosize U201 sizing preparation"
+          name: "Hydrosize U201 sizing preparation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track the sizing preparation as a separately supplied formulation where the study directly processes its fiber."
+          amount:
+            expression: "Record as-supplied mass from issue and return records where this specific sizing is applied. Identify the formulation and material state."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fiber
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: fiber_power
+          role: "Alternating-current electricity for fiber preparation"
+          name: "Alternating-current electricity for fiber preparation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Fiber extraction, cutting and agglomeration require distinct attributable equipment activity records."
+          amount:
+            expression: "Sum actual electricity readings attributable to in-house recovery and agglomeration, including project setup and repeats. Use measured common loads only with a reconciled causal share."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fiber_power
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: prepared_fiber
+          role: "Sized recycled short carbon-fiber agglomerate"
+          name: "Sized recycled short carbon-fiber agglomerate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The recovered sized agglomerate is the prepared batch transferred for experimental compounding."
+          amount:
+            expression: "Weigh conditioned output by batch and moisture basis. Match the same internal transfer to specimen preparation once; retain separately any sampled or retained mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fiber
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: specimen_preparation
+    label: "Experimental compounding and specimen molding"
+    inputs:
+      product:
+        - row_id: recycled_fiber
+          role: "Sized recycled short carbon-fiber agglomerate"
+          name: "Sized recycled short carbon-fiber agglomerate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The sized experimental fiber provides the reinforcement phase of the molded experimental material."
+          amount:
+            expression: "Weigh the reused, internal or purchased lot actually charged. Link its conditioning and measured composition to the compound. Do not repeat a separate sizing input embedded in incoming agglomerate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_specimen
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: pa66_resin
+          role: "Unfilled injection-grade polyamide 66 resin"
+          name: "Unfilled injection-grade polyamide 66 resin"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure the actual as-charged thermoplastic matrix feed separately from any recycled fiber."
+          amount:
+            expression: "Weigh the grade and net feed actually charged, retaining drying state. Record intermediate pellets reused in a second compounding pass in the internal batch ledger only."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_specimen
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: virgin_benchmark
+          role: "Virgin short-carbon-fiber-reinforced PA66 benchmark compound"
+          name: "Virgin short-carbon-fiber-reinforced PA66 benchmark compound"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The physical virgin-loaded compound feeds the matched specimen line for the control material."
+          amount:
+            expression: "Weigh the physical benchmark compound actually molded. Record commercial grade, lot and measured fiber content when observed. A datapoint from a datasheet is not a material input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_specimen
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: specimen_power
+          role: "Alternating-current electricity for specimen preparation"
+          name: "Alternating-current electricity for specimen preparation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the actual specimen preparation meter and reconcile any shared service across research and other work."
+          amount:
+            expression: "Sum measured or metered shares for drying, compounding, pelletizing, molding and applicable blank preparation, including heat guns when used. Record each measured interval once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_specimen_power
+              source_ids:
+                - iacmi-project-620-2021
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: recycled_test_coupon
+          role: "Molded recycled carbon-fiber PA66 test coupon"
+          name: "Molded recycled carbon-fiber PA66 test coupon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Trace project material and molding conditions through each group of experimental coupons."
+          amount:
+            expression: "Record the mass for actual traceable coupons by method, lot and geometry and link the IDs accepted for measurement. Record unused stock and rejected parts separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_specimen
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: benchmark_test_coupon
+          role: "Molded virgin carbon-fiber PA66 benchmark test coupon"
+          name: "Molded virgin carbon-fiber PA66 benchmark test coupon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "An independently molded physical benchmark supports a method-matched comparison."
+          amount:
+            expression: "Weigh the molded physical comparison specimens and trace them to the same declared comparison conditions and internal test handoff."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_specimen
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+      waste:
+        - row_id: specimen_reject
+          role: "Discarded recycled-carbon-fiber PA66 molding reject"
+          name: "Discarded recycled-carbon-fiber PA66 molding reject"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Capture the portion of the experimental material that leaves specimen preparation for handling as waste."
+          amount:
+            expression: "Weigh segregated molding rejects assigned to discard. Verify the handling route in cp_disposition. Retained rejects or verified in-project regrind follow distinct documented balances."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_molding_disposition
+              source_ids:
+                - iacmi-project-620-2021
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: characterization
+    label: "Comparative materials characterization"
+    inputs:
+      product:
+        - row_id: recycled_coupon_in
+          role: "Molded recycled carbon-fiber PA66 test coupon"
+          name: "Molded recycled carbon-fiber PA66 test coupon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track the experimental material received at the specific testing site."
+          amount:
+            expression: "Match internal incoming mass to specimen output by coupon ID. Retain paired specimen results and any consumption by destructive testing."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_tests
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: benchmark_coupon_in
+          role: "Molded virgin carbon-fiber PA66 benchmark test coupon"
+          name: "Molded virgin carbon-fiber PA66 benchmark test coupon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the physical controls actually tested and their relationship to the experimental specimens."
+          amount:
+            expression: "Match the physically tested comparison coupons to the corresponding prepared lot and matching geometry and test regime."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_tests
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: instrument_power
+          role: "Alternating-current electricity for materials characterization"
+          name: "Alternating-current electricity for materials characterization"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute electricity from actual mechanical testing, composition analyses and imaging when performed."
+          amount:
+            expression: "Use instrument submeters or attribute metered loads by measured load state and actual occupied intervals. Trace setup, useful and invalid runs, reruns and shared instrument time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_instrument_power
+              source_ids:
+                - iacmi-project-620-2021
+                - eu-pef-2021
+            ranges: []
+        - row_id: tensile_frame_use
+          role: "Tensile test frame capital use"
+          name: "Tensile test frame capital use"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include a material share of this specific capital asset at its compatible lifecycle-use interface."
+          amount:
+            expression: "Record the study's occupied equipment time when a material capital module is modelled. Match frame and service life and exclude electricity covered in instrument_power. Add separate supported capital rows for other distinct devices."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_equipment
+              source_ids:
+                - iacmi-project-620-2021
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: fractured_recycled_coupon
+          role: "Discarded fractured recycled-carbon-fiber PA66 coupon"
+          name: "Discarded fractured recycled-carbon-fiber PA66 coupon"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Follow the actual custody and material transfer of fragments after destructive experimental testing."
+          amount:
+            expression: "Weigh fractured coupons or their remaining fragments at handoff to waste treatment. Where the pieces remain on file as research specimens, record retained inventory and keep them out of the waste transfer."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_test_disposition
+              source_ids:
+                - iacmi-project-620-2021
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: prototype_trials
+    label: "Conditional research-scale prototype trials"
+    inputs:
+      product:
+        - row_id: prototype_compound
+          role: "Dry-scrap-derived short-carbon-fiber PA66 trial compound"
+          name: "Dry-scrap-derived short-carbon-fiber PA66 trial compound"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the actual dry-scrap-derived compound used in the scoped molding trial."
+          amount:
+            expression: "Record the net charged research lot, separately identified from prepreg-derived materials. Count only the accepted brief's documented trial scope."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prototype
+              source_ids:
+                - iacmi-project-620-2021
+            ranges: []
+        - row_id: prototype_power
+          role: "Alternating-current electricity for research prototype trials"
+          name: "Alternating-current electricity for research prototype trials"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Capture attributable power for actual equipment and mold operation at the research trial site."
+          amount:
+            expression: "Assign measured machine and tool electricity for warming, successful shots, short shots and repeats. Check the tooling vendor's actual metering and scope and exclude unrelated work."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_prototype_power
+              source_ids:
+                - iacmi-project-620-2021
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: prototype_short_shot
+          role: "Discarded short-shot carbon-fiber PA66 prototype"
+          name: "Discarded short-shot carbon-fiber PA66 prototype"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separate disposal from in-project regrind and retained evidence when a molded trial part is incomplete."
+          amount:
+            expression: "Weigh tested or failed shots actually segregated for waste handling. Confirm custody, mass and treatment rather than translating a reported failure rate into a waste quantity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prototype_disposition
+              source_ids:
+                - iacmi-project-620-2021
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: handoff
+    label: "Study design, review and accepted handoff"
+    inputs:
+      product:
+        - row_id: handoff_power
+          role: "Alternating-current electricity for study review and handoff"
+          name: "Alternating-current electricity for study review and handoff"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include the separately attributable electricity for experimental design, results analysis, review and handoff activities."
+          amount:
+            expression: "Attribute metered review, analysis, reporting and transfer energy to the actual package using documented activity windows and distinct supplier coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handoff_power
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_package
+          role: "Accepted recycled-carbon-fiber PA66 research package"
+          name: "Accepted recycled-carbon-fiber PA66 research package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One item comprises the versioned report, comparative results and traceability records verified against the recipient's agreed acceptance scope."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - iacmi-project-620-2021
+                - iacmi-project-results
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_attribution
+    applies_to: "research batches, instrument use and supplier work"
+    rule: "Subdivide by activity, site, lot, device and time where possible. Assign dedicated use directly. Divide a measured common meter interval by evidenced causal load shares, using observed device states and run durations where supported. Include attributable setup, valid and failed runs and measured common loads, reconciling project, other projects and unassigned quantities to the measured total. Do not allocate using funding, fees, patent count or study pages."
+    source_ids:
+      - iacmi-project-620-2021
+      - eu-pef-2021
+  - rule_id: equipment_and_overlap
+    applies_to: "instruments, molds, transport and externally run activities"
+    rule: "Attribute material capital use to documented life-cycle use fractions, for example attributable occupied device hours divided by supported lifetime usable hours, or study mold cycles divided by documented usable cycles for comparable loads. Record actual consumable wear separately where it creates a physical replacement. Check vendor and site datasets for covered energy, tool manufacture, consumables, transfers and waste, and include each unit of resource use once."
+    source_ids:
+      - iacmi-project-620-2021
+      - eu-pef-2021
+  - rule_id: disposition_and_outputs
+    applies_to: "specimens, rejects, prototype evidence and publications"
+    rule: "Treat specimens used, archived or transferred solely as research evidence as part of the accepted package. Document internal regrind and recovered material transfers without repeat input accounting. Record a separately delivered physical co-product only where independent use and transfer are evidenced, first seeking subdivision and then a justified physical relationship. Disclose any unresolved partition, retained material and verified treatment. Credit neither hypothetical avoided virgin fiber nor a commercial part that was merely planned."
+    source_ids:
+      - iacmi-project-620-2021
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_fiber
+      process_id: "fiber_preparation"
+      flow_role: "feedstock, recovery utilities and fiber transfer"
+      record_type: "batch_record"
+      raw_fields: "batch and input state; feedstock source; solvent identity and mass; liquid CO₂ use and reuse; sizing and moisture; output, losses and transfer IDs"
+      collection_method: "Reconcile weighed inputs and issued material to recovery, retained material and internal handoff. Identify separate stream records and actual facility or supplier boundary."
+      unit: "kg"
+      frequency: "Each batch"
+      temporal_coverage: "First in-scope receipt through transfer"
+      site_scope: "Actual recovery and agglomeration operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Batch log, scales, issue records and transfer documents"
+    - protocol_id: cp_fiber_power
+      process_id: "fiber_preparation"
+      flow_role: "electricity"
+      record_type: "meter_record"
+      raw_fields: "supply, meter and interval; kWh; equipment, load state and activity"
+      collection_method: "Match meter intervals to in-scope runs and substantiate shared load attribution."
+      unit: "kWh"
+      frequency: "Each run or metered interval"
+      temporal_coverage: "All in-scope recovery and sizing"
+      site_scope: "Actual fiber preparation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter records, run log and coverage"
+    - protocol_id: cp_specimen
+      process_id: "specimen_preparation"
+      flow_role: "compound and molded specimens"
+      record_type: "batch_record"
+      raw_fields: "grade and lot; measured fiber share and method; weights and moisture; compounding passes; machine, mold, serial specimen IDs and internal/reject weights"
+      collection_method: "Weigh actual inputs and outputs. Retain internal charge and regrind crosswalks. Tie the physical benchmark to mold, geometry and test methods."
+      unit: "kg"
+      frequency: "Each batch and preparation stage"
+      temporal_coverage: "Receipt through specimen handoff"
+      site_scope: "Actual compounder and molders"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supply and batch ledgers, balance and traceable specimen list"
+    - protocol_id: cp_specimen_power
+      process_id: "specimen_preparation"
+      flow_role: "electricity"
+      record_type: "meter_record"
+      raw_fields: "supply, meter and interval; kWh; dryer, extruder and molding records; heating and preparation loads"
+      collection_method: "Reconcile meter or submeter readings to actual batches, including setup and unsuccessful attempts."
+      unit: "kWh"
+      frequency: "Each run or metered interval"
+      temporal_coverage: "All in-scope conditioning, compounding and molding"
+      site_scope: "Actual specimen preparation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, meter scope and machine logs"
+    - protocol_id: cp_molding_disposition
+      process_id: "specimen_preparation"
+      flow_role: "molding rejects"
+      record_type: "material_disposition_record"
+      raw_fields: "reject lot and mass; record date; segregation, internal return, inventory change or destination"
+      collection_method: "Match weigh logs and recipient documentation to the actual material disposition."
+      unit: "kg"
+      frequency: "Each rejection or material handoff"
+      temporal_coverage: "Preparation through evidenced disposition"
+      site_scope: "Specimen molding sites and receiving operators"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reject log, transfer receipts or documented internal regrind"
+    - protocol_id: cp_tests
+      process_id: "characterization"
+      flow_role: "actual specimens and comparative test records"
+      record_type: "laboratory_record"
+      raw_fields: "specimen IDs and masses; lots; geometry, conditioning and test method version; instrument calibration; tensile strength and modulus; impact; microscopy and composition where used; results, replicate counts, outliers and failures"
+      collection_method: "Reconcile delivered samples with executed tests, raw data and exclusions. Make method, conditioning and geometry comparable or report method differences and limit interpretation."
+      unit: "kg, MPa, GPa, kJ/m², wt%, vol% as applicable"
+      frequency: "Each specimen and test"
+      temporal_coverage: "Preparation through last scoped measurement and recheck"
+      site_scope: "Actual testing and imaging laboratories"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Chain of custody, lab logs, files and uncertainty statement"
+    - protocol_id: cp_instrument_power
+      process_id: "characterization"
+      flow_role: "metered instrument energy"
+      record_type: "meter_record"
+      raw_fields: "site, meter, device and interval; kWh and coverage; actual occupancy, distinct load states and project identifiers"
+      collection_method: "Use submeter readings or link measured total and observed load states to logged research and nonresearch time. Separate already included supplier burdens."
+      unit: "kWh"
+      frequency: "Each relevant interval"
+      temporal_coverage: "Setup through scoped measurement and review of results"
+      site_scope: "Actual laboratories"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter/load trace, lab bookings and total reconciliation"
+    - protocol_id: cp_equipment
+      process_id: "characterization"
+      flow_role: "instrument capital use and attributable wear"
+      record_type: "equipment_use_record"
+      raw_fields: "asset IDs and configuration; actual occupied interval, lifetime use, load and maintenance; replacement consumable and wear where relevant"
+      collection_method: "Match test logs or reservations to actual use and engineering service-life evidence. Identify independently modelled asset burdens and physical consumables."
+      unit: "h for frame use, cycles or physical quantity for separate applicable assets and consumables"
+      frequency: "Each use interval or replacement event"
+      temporal_coverage: "Scoped machine use including setup and repeat tests"
+      site_scope: "Actual equipment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Instrument logs, matched asset records and maintenance evidence"
+    - protocol_id: cp_test_disposition
+      process_id: "characterization"
+      flow_role: "destructive test residues or archives"
+      record_type: "material_disposition_record"
+      raw_fields: "tested specimen and recovered mass; archive location; waste transfer or return and receiving route"
+      collection_method: "Reconcile incoming and remaining mass, broken specimens, material consumed in test and archived specimen IDs. Verify treatment only when transferred as waste."
+      unit: "kg"
+      frequency: "Each disposition or sample batch"
+      temporal_coverage: "Tests through documented disposition"
+      site_scope: "Testing laboratory and receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Sample custody, archive or treatment records"
+    - protocol_id: cp_prototype
+      process_id: "prototype_trials"
+      flow_role: "prototype masses and outcomes"
+      record_type: "trial_record"
+      raw_fields: "project, performer, supplier and tool; formulation and batch; actual input mass, accepted and short shots; primary records and disposition"
+      collection_method: "Match dated trial runs to the accepted research brief, distinguish unlike tools and materials, and verify the actual outcomes and transfers."
+      unit: "kg and recorded shot count"
+      frequency: "Each research trial"
+      temporal_coverage: "In-scope prototype trial only"
+      site_scope: "Actual trial equipment and performer sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Trial, lot and custody records"
+    - protocol_id: cp_prototype_power
+      process_id: "prototype_trials"
+      flow_role: "metered prototype electricity"
+      record_type: "meter_record"
+      raw_fields: "vendor and site; meter and load; actual machine and tool intervals; kWh and allocation"
+      collection_method: "Confirm actual operator boundary, split in-scope measured load by trial and equipment, and reconcile subcontractor coverage."
+      unit: "kWh"
+      frequency: "Each metered interval"
+      temporal_coverage: "In-scope warming, molding and repeats"
+      site_scope: "Actual prototype trial site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Vendor meters, test logs and load allocation"
+    - protocol_id: cp_prototype_disposition
+      process_id: "prototype_trials"
+      flow_role: "prototype rejects and retained evidence"
+      record_type: "material_disposition_record"
+      raw_fields: "shot IDs and masses; retained part custody; reject handling, reuse or treatment destination"
+      collection_method: "Trace actual disposition from trial records and weigh tickets through internal inventory or evidenced receipt by the treatment operator."
+      unit: "kg"
+      frequency: "Each output lot or transfer"
+      temporal_coverage: "Scoped trial through evidenced disposition"
+      site_scope: "Actual research site and receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh tickets, custody and receiving records"
+    - protocol_id: cp_handoff_power
+      process_id: "handoff"
+      flow_role: "analysis, review and delivery electricity"
+      record_type: "meter_record"
+      raw_fields: "site, meter, device or supplier; interval and kWh; study activity and measured coverage"
+      collection_method: "Attribute actual electricity to study analysis and transfer, checking shared meters and external coverage once."
+      unit: "kWh"
+      frequency: "Each material interval"
+      temporal_coverage: "First scoped design through accepted handoff"
+      site_scope: "Actual design, review and delivery sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Activity and metering logs with supported attribution"
+    - protocol_id: cp_acceptance
+      process_id: "handoff"
+      flow_role: "accepted evidence package"
+      record_type: "acceptance_record"
+      raw_fields: "agreement and authorized recipient; exact version and identifier; scope and criteria; actual methods, result files and deviations; dated receipt and recipient approval"
+      collection_method: "Verify the first accepted version against the agreed experimental and evidence scope using signed acceptance or an equivalent traceable recipient record. Record scope changes and archive versions, drafts and duplicate copies as one delivery."
+      unit: "Item(s)"
+      frequency: "At first documented acceptance"
+      temporal_coverage: "Through first accepted handoff"
+      site_scope: "Actual performers and specified recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Agreement, versioned artifacts and independent recipient acceptance evidence"
+  calculation_rules:
+    - id: check_comparability
+      applies_to: "study evidence"
+      rule: "Compare measured fiber content on the same basis and actual fiber provenance, sizing, geometry, conditioning and method. Preserve separately arithmetic means, reported dispersion, valid and excluded replicate counts and sample traceability. Document method mismatch and refrain from claiming standard conformity or commercial equivalence beyond the data."
+      inputs:
+        - cp_specimen
+        - cp_tests
+        - cp_prototype
+      output: "Reproducible composition and performance comparison"
+      source_ids:
+        - iacmi-project-620-2021
+        - caltagirone-pa66-2021
+    - id: reconcile_mass
+      applies_to: "material input, intermediate and disposition rows"
+      rule: "For each batch reconcile actual input mass to usable output, sampled or destroyed material, rejects, measured losses and stock change on a compatible physical-state basis. Link internal moves by batch, with a single external entry or exit for each external transfer. Keep unknown mass balances open."
+      inputs:
+        - cp_fiber
+        - cp_specimen
+        - cp_tests
+        - cp_prototype
+        - cp_molding_disposition
+        - cp_test_disposition
+        - cp_prototype_disposition
+      output: "Mass by exchange and disposition per reference flow"
+      source_ids:
+        - iacmi-project-620-2021
+        - eu-pef-2021
+    - id: attribute_electricity
+      applies_to: "electricity rows"
+      rule: "Add dedicated measured electricity and the scientifically justified assigned share of each distinct metered interval. Report kWh at the actual supply interface. Reconcile with meter and supplier boundaries and retain uncovered material load as an open gap."
+      inputs:
+        - cp_fiber_power
+        - cp_specimen_power
+        - cp_instrument_power
+        - cp_prototype_power
+        - cp_handoff_power
+      output: "Attributable kWh per reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: attribute_equipment
+      applies_to: "capital and wear exchanges"
+      rule: "Attribute supported compatible device burdens using project occupied hours divided by supported total lifetime usable hours, or use comparable counted mold cycles on the corresponding life basis. Preserve actual separately evidenced consumables and equipment wear and remove overlap with service modules and meters."
+      inputs:
+        - cp_equipment
+        - cp_prototype
+      output: "Equipment use per reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: count_and_normalize
+      applies_to: "all inventory rows"
+      rule: "Use first substantiated acceptance for one package and report the reconciled project quantities per reference flow. Keep units linked to the original quantity and disclose anything unmeasured or unresolved."
+      inputs:
+        - cp_acceptance
+      output: "Scoped and normalized project inventory per reference flow"
+      source_ids:
+        - iacmi-project-620-2021
+        - iacmi-project-results
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: release_evidence
+      applies_to: "research package"
+      requirement: "Bind agreement, evidence scope, version, actual performer sites and research recipient to dated first acceptance. Identify which criteria are demonstrated and document acceptable negative or inconclusive outcomes."
+      evidence: "cp_acceptance"
+    - id: comparable_specimens
+      applies_to: "materials comparison"
+      requirement: "Report material routes, target and measured composition, actual equipment and methods, lot pairing and specimen chronology, calibration and conditioning, variability and excluded replicates. Preserve limitations of research prototypes and distinguish actual execution from the project plan."
+      evidence: "cp_fiber; cp_specimen; cp_tests; cp_prototype"
+    - id: complete_physical_records
+      applies_to: "exchange and treatment evidence"
+      requirement: "Reconcile actual meters, batch weights, use and wear records and independently verified treatment or retained specimen custody. Assess unmetered operations, transport, utilities and actual emissions at their own interfaces. Classify measured, assigned, verified absent and unresolved amounts explicitly."
+      evidence: "cp_specimen; cp_equipment; cp_instrument_power; cp_molding_disposition; cp_test_disposition; cp_prototype_disposition"
+validation_rules:
+  - rule_id: verify_reference
+    applies_to: "accepted_package"
+    rule: "Require one in-scope agreed comparative materials research package and a dated record of its first acceptance by the authorized recipient. Verify the version and counted scope. Public-release approval, archival possession, funding and submission alone do not document acceptance of a new foreground package."
+    source_ids:
+      - iacmi-project-620-2021
+      - iacmi-project-results
+  - rule_id: verify_research_comparison
+    applies_to: "trials and results"
+    rule: "Trace actual coupons and material lots, measured composition, experimental conditions, physical benchmark and replicate data. Separate out-of-method comparisons, dry-scrap and recovered-prepreg routes, planned scale, tests actually completed, and verified outcome. Reject product-conformity or scenario claims substituted for evidence."
+    source_ids:
+      - iacmi-project-620-2021
+      - caltagirone-pa66-2021
+  - rule_id: verify_inventory_and_disposition
+    applies_to: "all inventory rows"
+    rule: "Check source-matched mass and energy, actual suppliers and sites, shared instrument and mold use, and signed or otherwise evidenced project transfers or treatment. Reconcile in-project repeats, stock, rejects and any material co-products. Mark material gaps in identity, attribution or disposition incomplete and reject any quantity or emission inferred solely from a published mass fraction, a performance result or a hypothetical scenario."
+    source_ids:
+      - iacmi-project-620-2021
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory and provenance for one accepted versioned comparative materials R&D service"
+  downstream_use: "Modelling a scoped materials research input in a study that can match the brief, sites, period, experimental process and acceptance basis"
+  allowed_use: "Research-package modelling and method-specific results comparison with the recorded limitations"
+  excluded_use: "Generic engineering or prototype production proxy, certified commercial product data, automotive operation or environmental savings claim"
+  required_metadata: "Agreement and recipient, period and actual sites, package version, composition and benchmark, actual test methods and results, reference unit and acceptance, performer and facility boundaries"
+  required_quality_disclosure: "Deviations and rejects, material flow and treatment gaps, coverage by meter and supplier, uncertainty, allocation rules and the extent of reproducibility"
+  update_trigger: "Material change in accepted scope, fiber and polymer routes, comparison or test basis, resource interfaces, disposition or supplied evidence"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 406, subclass 81126 and adjoining 81125 and 81127. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Materials engineering classification and narrower boundary"
+  - id: "iacmi-project-620-2021"
+    type: "literature"
+    reference: "IACMI/R0016-2021/6.20, PA16-0349-6.20-01, final technical report of 2 December 2021, PDF pp. 1, 3, 7, 10–12 and 14–23; printed pp. 1, 4–6 and 8–17. Section 5 milestone 6.20.5.2, Task 1 and Table 1, Tasks 2–3 and Table 2; sections 7–8. https://info.ornl.gov/sites/publications/Files/Pub171110.pdf"
+    used_for: "Agreement and performers, actual final package, measured materials work, revised execution and reported results and limits"
+  - id: "iacmi-project-results"
+    type: "dataset"
+    reference: "Institute for Advanced Composites Manufacturing Innovation, Projects & Results, Composites Materials & Recycling Projects, entry 6.20 and recipient-hosted final report. https://www.iacmi.org/technology/projects-results/ and https://www.iacmi.org/wp-content/uploads/2025/12/IACMI-6.20-Final-Project-Report-Closing-loop-on-automotive-CF-prepreg-mfg-scrap.pdf"
+    used_for: "Recipient custody and publication of the actual final milestone artifact"
+  - id: "caltagirone-pa66-2021"
+    type: "literature"
+    reference: "Caltagirone et al., Composites Part B: Engineering 221 (2021), 109007, abstract and related Task 1 experimental work. https://doi.org/10.1016/j.compositesb.2021.109007 and https://www.ornl.gov/publication/substitution-virgin-carbon-fiber-low-cost-recycled-fiber-automotive-grade-injection"
+    used_for: "Materials test comparison and fiber alignment and length evidence for the experimental PA66 formulation"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279, Annex I §§ 3.2, 4.4.2, 4.5 and 4.6. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=consolidation%3A2021H2279%2F20211230_0000010"
+    used_for: "System boundary, actual electricity, allocation and process data principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:55f44769f2b0e7fb3499e782a0ab543d3023a457e96196c619d205e0a462839a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8961"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8961
+          line: 64
+          column: 1
+        end:
+          offset: 12010
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The named recipient's experimental research brief and observable feedstock, resin and virgin benchmark entry states |\n| starting_condition_role | First attributable experimental design for the agreed research question, with independently supplied inputs identified at the delivery interface |\n| product_classification_scope | Comparative short-carbon-fiber PA66 materials engineering R&D within the wider CPC 3.0 subclass 81126 |\n| recursive_input_rule | For externally executed work, link the matching supplier inventory for the specified research, recovery, compounding, molding or test interface, or expand matching supplier exchanges once. Remove overlap with foreground operations and prior projects. |\n| upstream_dataset_requirement | Match actual supply geography, time, fiber provenance, scrap transfer state, resin grade, benchmark, outsourced scope, equipment use and receiving treatment. Do not substitute the commercial prototype application for an upstream research input. |\n| disclosure | State the assignment, acceptance version, period, actual sites, actual test routes, suppliers, meter coverage, adjustment records, treatment evidence and unresolved attribution. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| performed_scope | all project stages | Include attributable design, input preparation, compounding and molding of experimental and benchmark specimens, test execution, processing and reproducibility checks, and review through first accepted delivery. Include actual failed attempts, invalid tests, repeats and pre-acceptance corrections. Include only the prototype materials trials actually required as research evidence under the accepted brief. Exclude unrelated tooling development, later operation, regular manufacture and vehicle use. | iacmi-project-620-2021; eu-pef-2021 |\n| distinguish_material_routes | feedstock, specimens and benchmark | Separate recovery from epoxy prepreg, mechanical preparation of dry scrap and purchase of finished supplies at their evidenced interfaces. Keep actual process scales, materials, methods and deviations separate. A commercial datasheet is a comparator for context and supplies no physical exchange. An LCA or avoided-burden scenario cannot establish project resource use. | iacmi-project-620-2021; caltagirone-pa66-2021; eu-pef-2021 |\n| physical_exchange_boundary | research operators and suppliers | Record separately the actual material-specific flows for test substrate or specimens, resin, fibers, solvents and test reagents by identified formulation, meter-specific energy, water, consumable tooling and packaging, transport when material, measured discharges and treatment by receiving route. Add only exchanges with evidenced occurrence or material unresolved need. Check overlapping meters and operator scope. Do not infer emissions from analytical composition or scenario benefits. | iacmi-project-620-2021; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 82
+          text: "# Comparative materials research on recycled-carbon-fiber-reinforced polyamide 66"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8961
+              line: 64
+              column: 1
+            end:
+              offset: 8982
+              line: 64
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31530"
+      family: "allocation"
+      span:
+        start:
+          offset: 31530
+          line: 477
+          column: 1
+        end:
+          offset: 33493
+          line: 485
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_attribution | research batches, instrument use and supplier work | Subdivide by activity, site, lot, device and time where possible. Assign dedicated use directly. Divide a measured common meter interval by evidenced causal load shares, using observed device states and run durations where supported. Include attributable setup, valid and failed runs and measured common loads, reconciling project, other projects and unassigned quantities to the measured total. Do not allocate using funding, fees, patent count or study pages. | iacmi-project-620-2021; eu-pef-2021 |\n| equipment_and_overlap | instruments, molds, transport and externally run activities | Attribute material capital use to documented life-cycle use fractions, for example attributable occupied device hours divided by supported lifetime usable hours, or study mold cycles divided by documented usable cycles for comparable loads. Record actual consumable wear separately where it creates a physical replacement. Check vendor and site datasets for covered energy, tool manufacture, consumables, transfers and waste, and include each unit of resource use once. | iacmi-project-620-2021; eu-pef-2021 |\n| disposition_and_outputs | specimens, rejects, prototype evidence and publications | Treat specimens used, archived or transferred solely as research evidence as part of the accepted package. Document internal regrind and recovered material transfers without repeat input accounting. Record a separately delivered physical co-product only where independent use and transfer are evidenced, first seeking subdivision and then a justified physical relationship. Disclose any unresolved partition, retained material and verified treatment. Credit neither hypothetical avoided virgin fiber nor a commercial part that was merely planned. | iacmi-project-620-2021; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 82
+          text: "# Comparative materials research on recycled-carbon-fiber-reinforced polyamide 66"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31530
+              line: 477
+              column: 1
+            end:
+              offset: 31570
+              line: 477
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_45535"
+      family: "validation"
+      span:
+        start:
+          offset: 45535
+          line: 524
+          column: 1
+        end:
+          offset: 47007
+          line: 532
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_reference | accepted_package | Require one in-scope agreed comparative materials research package and a dated record of its first acceptance by the authorized recipient. Verify the version and counted scope. Public-release approval, archival possession, funding and submission alone do not document acceptance of a new foreground package. | iacmi-project-620-2021; iacmi-project-results |\n| verify_research_comparison | trials and results | Trace actual coupons and material lots, measured composition, experimental conditions, physical benchmark and replicate data. Separate out-of-method comparisons, dry-scrap and recovered-prepreg routes, planned scale, tests actually completed, and verified outcome. Reject product-conformity or scenario claims substituted for evidence. | iacmi-project-620-2021; caltagirone-pa66-2021 |\n| verify_inventory_and_disposition | all inventory rows | Check source-matched mass and energy, actual suppliers and sites, shared instrument and mold use, and signed or otherwise evidenced project transfers or treatment. Reconcile in-project repeats, stock, rejects and any material co-products. Mark material gaps in identity, attribution or disposition incomplete and reject any quantity or emission inferred solely from a published mass fraction, a performance result or a hypothetical scenario. | iacmi-project-620-2021; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 82
+          text: "# Comparative materials research on recycled-carbon-fiber-reinforced polyamide 66"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 45535
+              line: 524
+              column: 1
+            end:
+              offset: 45557
+              line: 524
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "performed_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_8961"
+      source_span:
+        start:
+          offset: 10329
+          line: 79
+          column: 1
+        end:
+          offset: 10910
+          line: 79
+          column: 582
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "distinguish_material_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_8961"
+      source_span:
+        start:
+          offset: 10911
+          line: 80
+          column: 1
+        end:
+          offset: 11412
+          line: 80
+          column: 502
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "physical_exchange_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_8961"
+      source_span:
+        start:
+          offset: 11413
+          line: 81
+          column: 1
+        end:
+          offset: 12008
+          line: 81
+          column: 596
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_31530"
+      source_span:
+        start:
+          offset: 31643
+          line: 481
+          column: 1
+        end:
+          offset: 32220
+          line: 481
+          column: 578
+    - pointer: "/allocation_rules/1"
+      rule_id: "equipment_and_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_31530"
+      source_span:
+        start:
+          offset: 32221
+          line: 482
+          column: 1
+        end:
+          offset: 32818
+          line: 482
+          column: 598
+    - pointer: "/allocation_rules/2"
+      rule_id: "disposition_and_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_31530"
+      source_span:
+        start:
+          offset: 32819
+          line: 483
+          column: 1
+        end:
+          offset: 33491
+          line: 483
+          column: 673
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_45535"
+      source_span:
+        start:
+          offset: 45630
+          line: 528
+          column: 1
+        end:
+          offset: 46027
+          line: 528
+          column: 398
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_research_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_45535"
+      source_span:
+        start:
+          offset: 46028
+          line: 529
+          column: 1
+        end:
+          offset: 46465
+          line: 529
+          column: 438
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_inventory_and_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_45535"
+      source_span:
+        start:
+          offset: 46466
+          line: 530
+          column: 1
+        end:
+          offset: 47005
+          line: 530
+          column: 540
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8961"
+      source_span:
+        start:
+          offset: 8961
+          line: 64
+          column: 1
+        end:
+          offset: 8982
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8961"
+      source_span:
+        start:
+          offset: 9010
+          line: 68
+          column: 1
+        end:
+          offset: 10256
+          line: 75
+          column: 195
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31530"
+      source_span:
+        start:
+          offset: 31530
+          line: 477
+          column: 1
+        end:
+          offset: 31570
+          line: 477
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_45535"
+      source_span:
+        start:
+          offset: 45535
+          line: 524
+          column: 1
+        end:
+          offset: 45557
+          line: 524
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:55f44769f2b0e7fb3499e782a0ab543d3023a457e96196c619d205e0a462839a"
+  generated_content_sha256: "sha256:fd991615e29719c508145d30c0f89f48f1b4e3031375c59ceb7181181920b667"

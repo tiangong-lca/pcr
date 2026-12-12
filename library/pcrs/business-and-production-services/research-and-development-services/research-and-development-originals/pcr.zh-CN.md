@@ -111,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_energy`
 - 来源： `gsf-sci-1-1-0`
@@ -144,7 +144,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_energy`
 - 来源： `gsf-sci-1-1-0`
@@ -159,7 +159,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_material`
 - 来源： `oecd-frascati-2015`
@@ -174,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_material`
 - 来源： `oecd-frascati-2015`
@@ -189,7 +189,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_material`
 - 来源： `oecd-frascati-2015`
@@ -204,7 +204,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_service`
 - 来源： `oecd-frascati-2015`
@@ -229,7 +229,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_waste`
 - 来源： `oecd-frascati-2015`
@@ -246,7 +246,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_emission`
 - 来源： `oecd-frascati-2015`
@@ -267,7 +267,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_energy`
 - 来源： `gsf-sci-1-1-0`
@@ -300,7 +300,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_energy`
 - 来源： `gsf-sci-1-1-0`
@@ -323,7 +323,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_original`
 - 来源： `un-cpc3-originals`
@@ -348,7 +348,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：按参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议： `cp_asset`
 - 来源： `gsf-sci-1-1-0`
@@ -430,7 +430,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| 来源标识 | 类型 | 参考 | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | un-cpc3-originals | official_guidance | 联合国统计司CPC 3.0解释，81400及83920：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/81400 ；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/83920 | 经济产品边界、自行开发起始及科研与设计区分；不提供LCA定量因子 |
 | oecd-frascati-2015 | official_guidance | OECD《弗拉斯卡蒂手册2015》，DOI 10.1787/9789264239012-en；§§2.5–2.8、2.32–2.36、2.49–2.54及表2.3；印刷页44–45、51–52、60–62（PDF页46–47、53–54、62–64） | 研发活动、不确定性、原型及中试商业分界；统计定义不是LCA分配因子或实测消耗 |

@@ -1,10 +1,796 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71122"
-  title: "Deposit services to other depositors"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.deposit-services-to-other-depositors"
+  classification_refs: "CPC 3.0 71122, narrower association"
+  covered_products: "Continuing digital GBP easy-access savings deposit account administration for one individual non-business holder at a UK deposit-taking bank"
+  excluded_products: "Business or institutional accounts, joint accounts, current accounts, notice or term deposits, tax-wrapped accounts, cash/cheque/card/branch routes, lending, managed funds, e-money wallets, stand-alone transfer and clearing services"
+  representative_product: "One accepted operating month of a sole-holder GSIB Marcus Online Savings Account on the verified linked-current-account transfer route"
+  production_route: "Existing funded account → continuous ledger and access operation → actual servicing and linked-account transfers when applicable → reconciled month with customer-facing readout and delivery evidence"
+  market_state: "Operating bank deposit with a closed, verified service month under the applicable account terms"
+functional_unit:
+  what: "Deliver continuing account keeping, digital access to the balance and transaction history, and the ability to submit permitted linked-account transfer instructions"
+  how_much: "One qualifying existing account for one complete closed calendar month"
+  how_well: "Contract-defined access and servicing, reconciled ledger and customer-facing history, recorded outcomes or status for instructions, and evidence that the output was available to the holder"
+  how_long_or_cycle: "From local midnight on the first day of the month up to, but excluding, local midnight on the first day of the next month, using the Europe/London time zone"
+  reference_flow_link: "accepted_account_month"
+system_boundary:
+  rules:
+    - rule_id: boundary_operation
+      applies_to: "full service month"
+      rule: "Include bank ledger availability, authentication, storage, backup, security and ongoing account support. Include actual transaction checks, bank-side postings, daily balance and interest processing, reversals, reconciliations, incident recovery and customer-facing history or statements due during the period. Retain planned and unplanned service interruptions. Opening, onboarding and final closure are separate services."
+      source_ids:
+        - gsib-marcus-terms-2026
+        - gsib-marcus-account-records
+    - rule_id: boundary_channels
+      applies_to: "qualifying route and service period"
+      rule: "Screen terms, account channel flags, exceptions, bank activity and vendor records for cash, paper cheque, card/ATM, branch, printed delivery and transfers to other savings products. Segregate those routes and their resources. If channel or material resource separation is unresolved, withhold the route-specific result. Supplier contracts and interface records must establish whether any external clearing is used. Carry the verified upstream share of the material clearing actually serving this deposit route. The linked account's general operation, unrelated payment services and independently supplied clearing outputs are separate products."
+      source_ids:
+        - unsd-cpc3-notes-7112
+        - gsib-marcus-terms-2026
+    - rule_id: boundary_real_resources
+      applies_to: "operator and providers"
+      rule: "Include traceable workplace and server site energy, hosting/network service, served asset shares and material physical exchanges supporting the period, including standby and redundancy. Screen fuel, cooling, refrigerant losses, equipment replacement, water, waste and any material back-office printing or work travel attributable to the digital service. Add separate records for each actual attributable flow consistent with the selected route. Require affirmative evidence for absence and disclose upstream gaps."
+      source_ids: []
+    - rule_id: boundary_funds
+      applies_to: "financial perimeter"
+      rule: "Treat balances and transfers as ledger state or financial activity. Exclude acquisition or use of funds by savers, loans, investments and other downstream financed activities, the customer's general-purpose devices and access network, and the linked bank's independent service. Keep provider-side digital serving and communications needed for delivery."
+      source_ids:
+        - unsd-cpc3-notes-7112
+        - fca-e-money-safeguarding
+boundary_abstraction:
+  declared_starting_condition: "An existing funded eligible account and verified personal linked current account at period start, with balance, prior status and installed serving systems documented"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "The deposit taker's qualifying ongoing digital account month within a subset of CPC 3.0 71122"
+  recursive_input_rule: "Carry relevant period inventory of upstream purchased services once. Use opening ledger state for financial reconciliation without importing prior account months as inputs."
+  upstream_dataset_requirement: "Obtain inventories for actual electricity supply, serving assets and material purchased hosting, communications and transfer clearing. Match supplier scope, period, location and unit. Disclose unavailable or overlapping links."
+  disclosure: "Declare bank and contracted operations, jurisdictions and measured sites, service period, cohorts, channel and activity limits, asset scope, measured availability, supplier boundaries and exclusions"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered individual digital easy-access deposit account month"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Legal deposit taker"
+    - "applicable agreement and jurisdiction"
+    - "sole individual non-business holder and GBP product type"
+    - "opening eligibility and linked-account status"
+    - "full month and time zone"
+    - "digital and transfer channel scope"
+    - "activity and incident profile"
+    - "annual-statement due status"
+    - "customer-output checks"
+    - "resource period and provider boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: same_service_month
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one output for each accepted account and full calendar month. Count each pair once. Keep partial, closed-out or failed account-months separate."
+  - id: same_resource_period
+    applies_to: "operating inventory"
+    required_property_ref:
+      name: "Physical property applicable to each exchange"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Match resource readings, service logs and denominator to the same period and resource pool. Disclose the allocation from a larger facility or supplier period using observed coverage. Unreconciled periods require review."
+  - id: monetary_records_only
+    applies_to: "account ledger and bank financial reports"
+    required_property_ref:
+      name: "Monetary control fields"
+      uuid: ""
+    required_unit: "GBP where amounts are used"
+    rule: "Reconcile opening and closing ledger positions using posted transfers, interest and adjustments. Principal, balance, interest, cash value, fees, bank revenue and statistical measures of intermediation are control or reporting fields outside the physical inventory. Their amounts provide no physical quantities or allocation weights."
+  - id: service_driver_units
+    applies_to: "shared systems and clearing records"
+    required_property_ref:
+      name: "Relevant observed driver"
+      uuid: ""
+    required_unit: "Declared activity unit"
+    rule: "Record the unit and definition of each driver. A transfer value, instruction count, CPU hour or storage capacity alone provides no physical energy or emission quantity. Reconcile observed drivers to measured or provider-verified exchange totals."
+process_map:
+  - id: platform
+    name: "Operate available deposit platform"
+    inclusion: "required"
+    inclusion_condition: "Ongoing core ledger, access, data retention, backup and security serving the eligible cohort"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: posting
+    name: "Process and reconcile deposit activity"
+    inclusion: "required"
+    inclusion_condition: "Period ledger and interest operations always; electronic transfers, rejects and returns when recorded"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: delivery
+    name: "Serve holder access and complete the month"
+    inclusion: "required"
+    inclusion_condition: "Customer-visible balance, history and incident support, statement when due, and verification of delivered month"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: platform
+    label: "Operate available deposit platform"
+    inputs:
+      product:
+        - row_id: platform_electricity
+          role: "Operator site grid electricity"
+          name: "Grid-supplied alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use interval meters for bank-operated digital infrastructure and its attributable support load. Record actual supply geography and voltage. Preserve standby and redundant capacity in the assigned pool."
+          amount:
+            expression: "Allocated measured platform electricity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_platform_power
+              source_ids: []
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted virtual compute service"
+          name: "Hosted virtual CPU service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Conditional on recorded purchased virtual compute. Retain the contracted compute configuration and provider interval, do not re-enter power already included in its inventory. Record purchased storage and data transmission separately if outside that provider service boundary."
+          amount:
+            expression: "Allocated provider-recorded virtual CPU hours for the declared configuration."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosted_compute
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_server
+          role: "Retired server sent to treatment"
+          name: "Discarded compute server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional on actual attributable server retirement and waste dispatch. Use a settlement or handoff record and mass evidence for the specific server waste stream, including and flag if treatment is already in an upstream asset dataset."
+          amount:
+            expression: "Attributed measured mass of the server waste dispatched."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_server_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: posting
+    label: "Process and reconcile deposit activity"
+    inputs:
+      product:
+        - row_id: transfer_clearing
+          role: "Purchased linked-account transfer clearing"
+          name: "Electronic bank transfer clearing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Conditional on purchased clearing used for this route. Validate each provider's service unit and count only accepted units recorded under its scope. Use separate data for any distinct payment interface that provides a material service."
+          amount:
+            expression: "Allocated provider-recorded clearing items for eligible linked-account instructions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clearing
+              source_ids:
+                - gsib-marcus-terms-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: delivery
+    label: "Serve holder access and complete the month"
+    inputs:
+      product:
+        - row_id: delivery_electricity
+          role: "Account servicing workplace electricity"
+          name: "Grid-supplied alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use disjoint meters or a reconciled allocation of the serving workplace and any bank-operated digital delivery power outside the platform pool. Include exception support attributable to otherwise eligible service months."
+          amount:
+            expression: "Allocated measured electricity for holder delivery and support."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_power
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_account_month
+          role: "Delivered and verified account month"
+          name: "Delivered individual digital easy-access deposit account month"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Release the service output after reconciling the closed month and verifying the holder-facing balance and history, applicable instruction outcomes, availability records and any annual statement due."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_account_month
+              source_ids:
+                - gsib-marcus-terms-2026
+                - gsib-marcus-account-records
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_separate
+    applies_to: "resource pools and provider services"
+    rule: "Submeter or directly trace dedicated activity first. Keep hosting, clearing, platform and service centre scopes distinct and reconcile them to source totals. Include serving asset manufacture and disposal only once using measured capacity use over evidenced service life and matching supplier boundaries."
+    source_ids: []
+  - rule_id: allocation_capacity
+    applies_to: "continuing capacity and shared resources"
+    rule: "Split idle and availability pools from event-driven work where evidence supports it. For comparable persistent account loads, use the supported cohort’s serviced account-days as a share of total serviced account-days in the comparable resource pool. Include other served account types and partial months in the full pool whenever they draw the same capacity. Where reserved capacity differs, use measured reserved resource shares, such as storage occupancy over time, including recovery capacity. Allocate event work by measured compute time or handling time, and clearing by provider-verified units of equivalent service; include retries, rejections and recoveries in the workload where attributable. Validate that the chosen driver tracks the resource and keep rejected or out-of-scope output and resource shares visible."
+    source_ids: []
+  - rule_id: allocation_output
+    applies_to: "complete months and financial entries"
+    rule: "For a declared cohort, divide the attributed physical exchange total for the cohort's accepted accounts and work, including their attributable overhead and remediation, by the count of accepted account-months. Disclose excluded workload shares with their physical totals. An unresolved material common pool or empty accepted denominator leaves the result unavailable. Deposit balances, deposits and withdrawals, interest and revenue do not form physical co-products or allocation keys. Separately identified clearing and other independently supplied services retain independent product boundaries."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_platform_power
+      process_id: "platform"
+      flow_role: "platform_electricity"
+      record_type: "Meter and workload capacity logs"
+      raw_fields: "Site, meter, start and end readings, supply attributes, downtime or standby, scope and workloads"
+      collection_method: "Match overlapping readings and hosting boundaries to month, reconcile standby and shared facility pools"
+      unit: "kWh"
+      frequency: "Interval readings and monthly close"
+      temporal_coverage: "Same closed calendar month, with measured linkage for any broader meter period"
+      site_scope: "Bank-operated digital infrastructure and allocated support"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter reconciliation, capacity split and overlap check"
+    - protocol_id: cp_hosted_compute
+      process_id: "platform"
+      flow_role: "hosted_compute"
+      record_type: "Supplier usage and configuration report"
+      raw_fields: "Provider facility scope, service configuration, workload key, available and used compute, units, inclusions"
+      collection_method: "Reconcile supplier totals and contract boundary to operator work and separately modelled utility pools"
+      unit: "h"
+      frequency: "Continuous usage and monthly close"
+      temporal_coverage: "Closed month with site coverage and attributable idle share"
+      site_scope: "Actual hosting sites and contracted service boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier report, resource units, boundary match and inventory lineage"
+    - protocol_id: cp_server_waste
+      process_id: "platform"
+      flow_role: "retired_server"
+      record_type: "Asset retirement and waste records"
+      raw_fields: "Asset type, dispatch date, measured mass, destination, service pool, upstream disposal scope"
+      collection_method: "Trace actual dispatch and service share to asset register and treatment record"
+      unit: "kg"
+      frequency: "Per dispatch and monthly reconciliation"
+      temporal_coverage: "Closed month"
+      site_scope: "Facilities holding serving assets and verified treatment handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched dispatch and treatment receipt with allocation basis"
+    - protocol_id: cp_clearing
+      process_id: "posting"
+      flow_role: "transfer_clearing"
+      record_type: "Provider reconciliation and transfer event records"
+      raw_fields: "Service identifier, event reference, channel, status, time, provider unit, reversal and period link"
+      collection_method: "Join bank instructions and provider events. Deduplicate statuses, retain retries as actual work, and reconcile cross-period handoffs"
+      unit: "item"
+      frequency: "Per event and monthly close"
+      temporal_coverage: "Closed month for service use, with traceable cross-period exceptions"
+      site_scope: "Deposit institution’s actual provider and interface scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider reconciliation, route evidence and contractual scope"
+    - protocol_id: cp_delivery_power
+      process_id: "delivery"
+      flow_role: "delivery_electricity"
+      record_type: "Serving site meter and work logs"
+      raw_fields: "Meter, interval, delivery workload, channel, locations, platform overlap, outages"
+      collection_method: "Reconcile eligible delivery resource share using meters and work records. Separate workload from separately metered platform electricity"
+      unit: "kWh"
+      frequency: "Interval data and monthly close"
+      temporal_coverage: "Closed month with measured linkage for any broader meter period"
+      site_scope: "Bank workplaces and delivery systems serving the cohort"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter, time records and overlap audit"
+    - protocol_id: cp_account_month
+      process_id: "delivery"
+      flow_role: "accepted_account_month"
+      record_type: "Linked eligibility, ledger, delivery, incident and statement records"
+      raw_fields: "Pseudonymous account-month key, holder and product flags, linked-account status, opening/closing states, posted dates and statuses, access evidence, interruptions, statement schedule and delivery"
+      collection_method: "Freeze dated scope and verify closed reconciled ledger and availability of customer outputs under documented period acceptance criteria. Match issued annual statements only when due, except documented exceptions requiring resolution"
+      unit: "item"
+      frequency: "Daily or event logs and monthly close"
+      temporal_coverage: "Entire Europe/London month, with cutoff checks on either side"
+      site_scope: "Eligible bank cohort and all actual serving sites/providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed or controlled period close, traceable holder-facing comparison, data minimisation and explicit rejected claims"
+  calculation_rules:
+    - id: monthly_output_count
+      applies_to: "accepted_account_month"
+      rule: "Deduplicate qualifying account-month keys after full-period eligibility and delivery checks. Retain completed count and distinct excluded sums."
+      inputs:
+        - cp_account_month
+      output: "Accepted account-month count"
+      source_ids:
+        - gsib-marcus-terms-2026
+        - gsib-marcus-account-records
+    - id: ledger_control
+      applies_to: "posting"
+      rule: "Closing posted balance = opening posted balance + posted inbound principal − posted outbound principal + posted interest + signed adjustments. Reverse using the original event link. Monitor in-flight items separately. Match bank-side work to its operation interval and the ledger posting to its posting date."
+      inputs:
+        - "Ledger snapshots"
+        - "posting and reconciliation records"
+      output: "Reconciled customer-facing ledger and documented exceptions"
+      source_ids:
+        - gsib-marcus-terms-2026
+    - id: pool_assignment
+      applies_to: "operating inventory"
+      rule: "For each coherent measured pool, sum dedicated exchanges and shared period exchanges multiplied by evidenced eligible shares. Divide by the accepted account-month count for that cohort and period. Document the full population and each applied driver."
+      inputs:
+        - "Meter and supplier quantities"
+        - "scope and driver totals"
+        - "accepted account-month count"
+      output: "Quantity of each exchange per reference flow"
+      source_ids: []
+  data_quality_requirements:
+    - id: cohort_closure
+      applies_to: "all processes"
+      requirement: "Join work records and denominators by cutoffs, registry snapshots and stable pseudonymous keys. Reconcile transfers in transit, returns, anomalies and exceptional non-digital routes."
+      evidence: "Cohort selection reasons, ledger closure, interface records and exception register"
+    - id: resource_coverage
+      applies_to: "each resource pool"
+      requirement: "Trace each material exchange and its overlap checks, preserve source units and disclose coverage, meter gaps, supplier uncertainty, pooling and split assumptions. Treat an unexplained missing activity as unknown."
+      evidence: "Site and vendor inventory, physical ledger, boundary reconciliation, gap report"
+    - id: availability_quality
+      applies_to: "delivered output"
+      requirement: "Use versioned terms and actual digital access, incident/recovery, output and annual statement records. Record degraded periods and criteria used to accept or exclude them. Protect customer identifiers and financial detail by controlled inspection and aggregated inventory release."
+      evidence: "Terms revision, service logs and closure evidence"
+validation_rules:
+  - rule_id: validate_identity
+    applies_to: "product scope"
+    rule: "Require deposit contract and provider, sole non-business account, eligible product and same-holder linked route. Reject managed funds, a wallet balance, business or institutional deposits and mixed periods with unresolved channel activity."
+    source_ids:
+      - unsd-cpc3-notes-7112
+      - boe-pra-deposit-takers
+      - gsib-marcus-terms-2026
+      - fca-e-money-safeguarding
+  - rule_id: validate_delivery
+    applies_to: "account-month denominator"
+    rule: "Require exact opening and closing timestamps, eligible state across the month and balance/history available to the holder. Reconcile applicable instructions and verify statements due and incident closure or recorded acceptance. Reject duplicate pairs, incomplete periods and unverified service delivery. An evidenced zero-transaction month can qualify."
+    source_ids:
+      - gsib-marcus-terms-2026
+      - gsib-marcus-account-records
+  - rule_id: validate_physical
+    applies_to: "inventory and allocation"
+    rule: "Trace matter and energy to physical records and procured services to contracted identifiable outputs. Verify resource and supplier period, complete allocation, non-overlap, and upstream versus foreground. Block use of financial amounts as inventory exchanges or weights and reject any asserted complete inventory with unresolved material gaps."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset once a method and concrete inventory have passed the applicable review"
+  downstream_use: "Period-matched LCA modelling of delivered individual digital easy-access savings account services for a comparable bank route"
+  allowed_use: "Declared bank/region, platform and provider scopes, account mix, activity, time and quality, with substantiated comparability"
+  excluded_use: "Account origination, closing or lifetime; other account types and channels; per currency or per payment claims; wallet and clearing output; managed assets or financed impacts"
+  required_metadata: "Reference qualifiers, terms version, clock and covered month, eligible and accepted cohort counts, provider boundaries and allocation drivers"
+  required_quality_disclosure: "Service incidents, availability, incomplete periods, resource coverage, allocation and supplier uncertainty, exclusions and unresolved data"
+  update_trigger: "Changed account terms, product or channel, shared infrastructure, charging or clearing contract, geography, cohort mix or acceptance rules"
+data_sources:
+  - id: "unsd-cpc3-notes-7112"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 381–382](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=381)"
+    used_for: "Parent class 7112, individual versus business/institutional subclass boundary and exclusions"
+  - id: "unsd-cpc3-table-7112"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Structure and Explanatory Notes, 23 October 2026, CPC3!A3427:D3429](https://unsdsna.azure-api.net/files/pages/cpc/CPC_Ver3_Exp_Notes_2026-10-23_for_Website.xlsx)"
+    used_for: "Cross-check of parent, adjacent subclass and 71122 notes"
+  - id: "gsib-marcus-terms-2026"
+    type: "standard"
+    reference: "[Goldman Sachs International Bank, Marcus Account Terms and Conditions, May 2026, Part 1 §§1–5, 19 and Part 2 Online Savings Account §§1–5](https://www.marcus.co.uk/content/dam/mosaic/savings/pdf/Marcus_Terms_and_Conditions_MIAAA_2.0.pdf)"
+    used_for: "Legal provider, deposit route, transfer channels and exceptions, continued digital delivery and annual statements"
+  - id: "gsib-marcus-account-records"
+    type: "handbook"
+    reference: "[Marcus by Goldman Sachs, Opening an account, account statement and history help](https://www.marcus.co.uk/uk/en/public-site/help/opening-an-account)"
+    used_for: "Customer-visible annual statement and downloadable transaction history"
+  - id: "gsib-marcus-product"
+    type: "standard"
+    reference: "[Marcus by Goldman Sachs, Online Savings Account summary](https://www.marcus.co.uk/uk/en/savings/online-savings-account)"
+    used_for: "Easy-access deposit service and posting cycle"
+  - id: "boe-pra-deposit-takers"
+    type: "official_guidance"
+    reference: "[Bank of England, PRA list of UK-incorporated banks authorised to accept deposits, GSIB 124659](https://www.bankofengland.co.uk/prudential-regulation/authorisations/which-firms-does-the-pra-regulate)"
+    used_for: "Verification of the legal deposit-taking entity"
+  - id: "fca-e-money-safeguarding"
+    type: "official_guidance"
+    reference: "[FCA, Safeguarding requirements for payment and e-money institutions](https://www.fca.org.uk/firms/emi-payment-institutions-safeguarding-requirements)"
+    used_for: "Safeguarded funds for payments and e-money as a distinct activity"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:59404e93d06a11c6d229dae5af5aa46c31019c1273ec1e63b8d3b94aca13f26b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7564"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7564
+          line: 58
+          column: 1
+        end:
+          offset: 11074
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An existing funded eligible account and verified personal linked current account at period start, with balance, prior status and installed serving systems documented |\n| starting_condition_role | foreground_start |\n| product_classification_scope | The deposit taker's qualifying ongoing digital account month within a subset of CPC 3.0 71122 |\n| recursive_input_rule | Carry relevant period inventory of upstream purchased services once. Use opening ledger state for financial reconciliation without importing prior account months as inputs. |\n| upstream_dataset_requirement | Obtain inventories for actual electricity supply, serving assets and material purchased hosting, communications and transfer clearing. Match supplier scope, period, location and unit. Disclose unavailable or overlapping links. |\n| disclosure | Declare bank and contracted operations, jurisdictions and measured sites, service period, cohorts, channel and activity limits, asset scope, measured availability, supplier boundaries and exclusions |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_operation` | full service month | Include bank ledger availability, authentication, storage, backup, security and ongoing account support. Include actual transaction checks, bank-side postings, daily balance and interest processing, reversals, reconciliations, incident recovery and customer-facing history or statements due during the period. Retain planned and unplanned service interruptions. Opening, onboarding and final closure are separate services. | gsib-marcus-terms-2026, gsib-marcus-account-records |\n| `boundary_channels` | qualifying route and service period | Screen terms, account channel flags, exceptions, bank activity and vendor records for cash, paper cheque, card/ATM, branch, printed delivery and transfers to other savings products. Segregate those routes and their resources. If channel or material resource separation is unresolved, withhold the route-specific result. Supplier contracts and interface records must establish whether any external clearing is used. Carry the verified upstream share of the material clearing actually serving this deposit route. The linked account's general operation, unrelated payment services and independently supplied clearing outputs are separate products. | unsd-cpc3-notes-7112, gsib-marcus-terms-2026 |\n| `boundary_real_resources` | operator and providers | Include traceable workplace and server site energy, hosting/network service, served asset shares and material physical exchanges supporting the period, including standby and redundancy. Screen fuel, cooling, refrigerant losses, equipment replacement, water, waste and any material back-office printing or work travel attributable to the digital service. Add separate records for each actual attributable flow consistent with the selected route. Require affirmative evidence for absence and disclose upstream gaps. |  |\n| `boundary_funds` | financial perimeter | Treat balances and transfers as ledger state or financial activity. Exclude acquisition or use of funds by savers, loans, investments and other downstream financed activities, the customer's general-purpose devices and access network, and the linked bank's independent service. Keep provider-side digital serving and communications needed for delivery. | unsd-cpc3-notes-7112, fca-e-money-safeguarding |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 299
+              line: 8
+              column: 72
+          text: "# Digital easy-access deposit account service for individual depositors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7564
+              line: 58
+              column: 1
+            end:
+              offset: 7585
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17092"
+      family: "allocation"
+      span:
+        start:
+          offset: 17092
+          line: 206
+          column: 1
+        end:
+          offset: 19146
+          line: 214
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_separate` | resource pools and provider services | Submeter or directly trace dedicated activity first. Keep hosting, clearing, platform and service centre scopes distinct and reconcile them to source totals. Include serving asset manufacture and disposal only once using measured capacity use over evidenced service life and matching supplier boundaries. |  |\n| `allocation_capacity` | continuing capacity and shared resources | Split idle and availability pools from event-driven work where evidence supports it. For comparable persistent account loads, use the supported cohort’s serviced account-days as a share of total serviced account-days in the comparable resource pool. Include other served account types and partial months in the full pool whenever they draw the same capacity. Where reserved capacity differs, use measured reserved resource shares, such as storage occupancy over time, including recovery capacity. Allocate event work by measured compute time or handling time, and clearing by provider-verified units of equivalent service; include retries, rejections and recoveries in the workload where attributable. Validate that the chosen driver tracks the resource and keep rejected or out-of-scope output and resource shares visible. |  |\n| `allocation_output` | complete months and financial entries | For a declared cohort, divide the attributed physical exchange total for the cohort's accepted accounts and work, including their attributable overhead and remediation, by the count of accepted account-months. Disclose excluded workload shares with their physical totals. An unresolved material common pool or empty accepted denominator leaves the result unavailable. Deposit balances, deposits and withdrawals, interest and revenue do not form physical co-products or allocation keys. Separately identified clearing and other independently supplied services retain independent product boundaries. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 299
+              line: 8
+              column: 72
+          text: "# Digital easy-access deposit account service for individual depositors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17092
+              line: 206
+              column: 1
+            end:
+              offset: 17132
+              line: 206
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25592"
+      family: "validation"
+      span:
+        start:
+          offset: 25592
+          line: 243
+          column: 1
+        end:
+          offset: 26928
+          line: 251
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | product scope | Require deposit contract and provider, sole non-business account, eligible product and same-holder linked route. Reject managed funds, a wallet balance, business or institutional deposits and mixed periods with unresolved channel activity. | unsd-cpc3-notes-7112, boe-pra-deposit-takers, gsib-marcus-terms-2026, fca-e-money-safeguarding |\n| `validate_delivery` | account-month denominator | Require exact opening and closing timestamps, eligible state across the month and balance/history available to the holder. Reconcile applicable instructions and verify statements due and incident closure or recorded acceptance. Reject duplicate pairs, incomplete periods and unverified service delivery. An evidenced zero-transaction month can qualify. | gsib-marcus-terms-2026, gsib-marcus-account-records |\n| `validate_physical` | inventory and allocation | Trace matter and energy to physical records and procured services to contracted identifiable outputs. Verify resource and supplier period, complete allocation, non-overlap, and upstream versus foreground. Block use of financial amounts as inventory exchanges or weights and reject any asserted complete inventory with unresolved material gaps. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 299
+              line: 8
+              column: 72
+          text: "# Digital easy-access deposit account service for individual depositors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25592
+              line: 243
+              column: 1
+            end:
+              offset: 25614
+              line: 243
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_operation"
+      identity_kind: "explicit"
+      unit_id: "normative_7564"
+      source_span:
+        start:
+          offset: 8771
+          line: 73
+          column: 1
+        end:
+          offset: 9295
+          line: 73
+          column: 525
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_channels"
+      identity_kind: "explicit"
+      unit_id: "normative_7564"
+      source_span:
+        start:
+          offset: 9296
+          line: 74
+          column: 1
+        end:
+          offset: 10051
+          line: 74
+          column: 756
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_real_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7564"
+      source_span:
+        start:
+          offset: 10052
+          line: 75
+          column: 1
+        end:
+          offset: 10625
+          line: 75
+          column: 574
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_funds"
+      identity_kind: "explicit"
+      unit_id: "normative_7564"
+      source_span:
+        start:
+          offset: 10626
+          line: 76
+          column: 1
+        end:
+          offset: 11072
+          line: 76
+          column: 447
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_17092"
+      source_span:
+        start:
+          offset: 17205
+          line: 210
+          column: 1
+        end:
+          offset: 17579
+          line: 210
+          column: 375
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_capacity"
+      identity_kind: "explicit"
+      unit_id: "normative_17092"
+      source_span:
+        start:
+          offset: 17580
+          line: 211
+          column: 1
+        end:
+          offset: 18477
+          line: 211
+          column: 898
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_output"
+      identity_kind: "explicit"
+      unit_id: "normative_17092"
+      source_span:
+        start:
+          offset: 18478
+          line: 212
+          column: 1
+        end:
+          offset: 19144
+          line: 212
+          column: 667
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_25592"
+      source_span:
+        start:
+          offset: 25687
+          line: 247
+          column: 1
+        end:
+          offset: 26065
+          line: 247
+          column: 379
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_25592"
+      source_span:
+        start:
+          offset: 26066
+          line: 248
+          column: 1
+        end:
+          offset: 26526
+          line: 248
+          column: 461
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_25592"
+      source_span:
+        start:
+          offset: 26527
+          line: 249
+          column: 1
+        end:
+          offset: 26926
+          line: 249
+          column: 400
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7564"
+      source_span:
+        start:
+          offset: 7564
+          line: 58
+          column: 1
+        end:
+          offset: 7585
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7564"
+      source_span:
+        start:
+          offset: 7613
+          line: 62
+          column: 1
+        end:
+          offset: 8698
+          line: 69
+          column: 216
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17092"
+      source_span:
+        start:
+          offset: 17092
+          line: 206
+          column: 1
+        end:
+          offset: 17132
+          line: 206
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25592"
+      source_span:
+        start:
+          offset: 25592
+          line: 243
+          column: 1
+        end:
+          offset: 25614
+          line: 243
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:59404e93d06a11c6d229dae5af5aa46c31019c1273ec1e63b8d3b94aca13f26b"
+  generated_content_sha256: "sha256:a16c2c4e537d0c107df0884103af38436dcc9109bf89f38b881dc6c65fd33e6c"

@@ -1,10 +1,893 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81223"
-  title: "Research and development services in languages and literature"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-languages-and-literature"
+  classification_refs: "CPC 3.0 81223, narrower linguistic research route for comparable, syntactically annotated speech across periods"
+  covered_products: "Externally commissioned or funded comparative spoken-language research delivering a checked diachronic syntactic corpus version from existing digital transcripts"
+  excluded_products: "Other linguistic or literary research routes, routine language and archive services, data processing or software supply as the principal service, existing corpus license sales and own-account research originals for sale"
+  representative_product: "Delivered diachronic spoken-grammar research corpus version"
+  production_route: "Research plan, rights and sample design → comparable syntactic annotation and research tests → release checks and delivery"
+  market_state: "One identified version delivered to the designated external recipient or licensed or otherwise made accessible to the research community specified in the work scope"
+functional_unit:
+  what: "Provide a documented and linguist-checked corpus for comparative research on spoken grammar across periods"
+  how_much: "One delivered research corpus version"
+  how_well: "Versioned transcript selection and period and genre coverage, common syntax and segmentation conventions, checked trees, reproducible comparison checks, access terms, and a record of omitted material and analysis limits"
+  how_long_or_cycle: "One specifically authorized corpus version cycle from research design through documented delivery and closeout of any directly attributable first-release activities"
+  reference_flow_link: "delivered_corpus_version"
+system_boundary:
+  rules:
+    - rule_id: boundary_existing_sources
+      applies_to: "intake and supplier records"
+      rule: "Use the starting source versions and identify their provenance and rights separately from new selection and annotation. Include project-specific access preparation, newly commissioned source work within the eligible route, and any supported share of material upstream preparation attributable to the supplied excerpts. Record the attribution and its limits when an existing digital input is shared or supplied by the sponsor. Reusing those transcripts does not recreate the earlier recording, transcription, or completed digitization as current foreground work. Projects centered on new recording or primary digitization fall outside this route."
+      source_ids:
+        - ucl-dcpse-grant
+        - wallis-cord-dcpse
+        - ghgp-product-standard-2011
+    - rule_id: boundary_rights_changes
+      applies_to: "intake and release"
+      rule: "Track applicable license and research permission by source edition, excerpt, media type and released version. Reconcile removals, replacements and changes in permissions before transfer. Include attributable screening, restricted processing, rechecks and replacement work induced by a withdrawal. Preserve only lawful reference metadata when removing text or audio. A planned audio or archive deposit provides no evidence for its actual delivery."
+      source_ids:
+        - ucl-dcpse-grant
+        - ucl-seu-annual-report-2006
+        - wallis-cord-dcpse
+    - rule_id: boundary_research_work
+      applies_to: "annotation and release"
+      rule: "Include design, matching samples across periods within comparable speech categories, annotation development, parsing, human corrections, error probes, comparable-grammar tests, and final quality checks and first delivery. Assign same-version failed or rejected attempts and reruns to the work that caused them. Subdivide post-release research using the corpus, continuing hosting, routine maintenance, customer use and later version cycles."
+      source_ids:
+        - ucl-dcpse-design
+        - aarts-close-wallis-progressive-2010
+        - ghgp-product-standard-2011
+    - rule_id: boundary_resource_screen
+      applies_to: "all covered stages"
+      rule: "Include attributable performer and supplier electricity, shared facilities and equipment, and material computing, temporary storage and transfer used for the first delivery. Screen actual heat, water, travel, publication media, packing, freight, waste treatment and direct emissions for material exchanges. Enter distinct applicable flows and document exclusions using activity evidence. Use actual physical or service quantities and supply interfaces. Grant, wage and license payments belong to the financial ledger."
+      source_ids:
+        - ucl-seu-annual-report-2006
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized scientific scope, identified existing machine-readable transcripts and editions, baseline, documented access constraints and intended external recipient or community"
+  starting_condition_role: "Foreground corpus-version work boundary with attributable upstream services, supplies and disposition"
+  product_classification_scope: "Narrower than CPC 3.0 81223, limited to comparative spoken-grammar research delivering a checked diachronic treebank from existing digital transcripts"
+  recursive_input_rule: "For a supplied research or annotation input, use a scope-matched upstream dataset or account for the supplier's disaggregated activity. Reconcile the supplier and performer ledgers before counting the input."
+  upstream_dataset_requirement: "Actual grid and delivery interfaces, supplier scope, attributable equipment or hosted computing inventories, upstream attribution of required source or production services, and the physical medium supply and disposition where used"
+  disclosure: "Report scope, versions and permissions, research sites and cycle, rejected and reworked material, allocation drivers, excluded legacy or downstream work, and material inventory gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered diachronic spoken-grammar research corpus version"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Research authorization and performing organization"
+    - "intended external recipient or community and access terms"
+    - "corpus ID and delivered version"
+    - "linguistic question and prior baseline"
+    - "source editions and periods"
+    - "comparable speech categories and scope"
+    - "tagging and syntax conventions"
+    - "human checking and comparison evidence"
+    - "changes in source permissions and exclusions"
+    - "sites and dates"
+    - "delivery evidence and inventory cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Record 1 item per delivered research corpus version verified through cp_delivery. Use the same version identifier when joining resources, coverage and delivery."
+  - id: version_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Delivered research corpus version count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use per declared reference flow for each exchange and collection result. Keep the physical numerator and its original unit."
+  - id: convert_electricity
+    applies_to: "intake_electricity, annotation_electricity, release_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert the attributable measured 1 kWh to 3.6 MJ for the same electricity supply and time boundary."
+process_map:
+  - id: intake
+    name: "Research design and source intake"
+    inclusion: "required"
+    inclusion_condition: "All eligible corpus versions"
+    role: "Resolve scope, baseline, source editions and rights before matching samples"
+    quantitative_reference: "per declared reference flow"
+  - id: annotation
+    name: "Annotation and comparative research checks"
+    inclusion: "required"
+    inclusion_condition: "All eligible corpus versions, including failed and repeated attempts"
+    role: "Develop or adapt rules, parse, correct and reconcile the matched sample"
+    quantitative_reference: "per declared reference flow"
+  - id: release
+    name: "Version checks, delivery and closeout"
+    inclusion: "required"
+    inclusion_condition: "All eligible corpus versions"
+    role: "Verify permissions and export, and provide documented access to the authorized recipient"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: intake
+    label: "Research design and source intake"
+    inputs:
+      product:
+        - row_id: intake_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Measure project-attributable electricity for source identity and rights review, sample design and preparation of excerpts in the secure work environment."
+          amount:
+            expression: "Sum attributable delivered electricity using cp_intake_energy, per declared reference flow. Convert to MJ using convert_electricity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_intake_energy
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: annotation
+    label: "Annotation and comparative research checks"
+    inputs:
+      product:
+        - row_id: annotation_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record performer-controlled loads for manual annotation and checking, scripted parsing and prototype runs, and active comparison work. Maintain separate intervals or supported workload shares for each device and site, including resources consumed by failed or repeated work."
+          amount:
+            expression: "Sum attributable delivered electricity using cp_annotation_energy, per declared reference flow. Convert to MJ using convert_electricity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_annotation_energy
+              source_ids:
+                - ucl-dcpse-design
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: annotation_batch
+          role: "Contracted human syntactic annotation batch"
+          name: "Contracted human syntactic annotation batch"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Applies when a provider supplies a defined batch of human-annotated segments to the research performer. Match the delivered batch identifier and assignment to logged tree work. Include provider-side attempts and rework attributable to the batch in its upstream inventory. Directly expanded provider activities replace the linked batch inventory."
+          amount:
+            expression: "Record actual distinct supplied batches assigned to the version by cp_supplier_annotation, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier_annotation
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: release
+    label: "Version checks, delivery and closeout"
+    inputs:
+      product:
+        - row_id: release_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record attributable electricity for release testing, generation of documentation and search indexes, final rights checks, export and the first release or transfer. Verify absence or record amounts separately for supplier-controlled computing and delivery."
+          amount:
+            expression: "Sum attributable delivered electricity using cp_release_energy, per declared reference flow. Convert to MJ using convert_electricity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_release_energy
+              source_ids:
+                - ucl-seu-annual-report-2006
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: release_disc
+          role: "Recorded compact disc"
+          name: "Recorded compact disc"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Applies when an external supplier provides recorded discs specifically to fulfill the in-scope initial physical release. Record actual batch and disc quantities, including attributable rejects in that supplier's inventory. For in-house recording, model actual blank media and recording activity separately. Avoid counting later duplication or shipment to new licensees as another research corpus version."
+          amount:
+            expression: "Sum traceable first-release recorded discs received using cp_release_media, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_release_media
+              source_ids:
+                - ucl-seu-annual-report-2006
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_corpus_version
+          role: "Delivered diachronic spoken-grammar research corpus version"
+          name: "Delivered diachronic spoken-grammar research corpus version"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use the immutable corpus release or its file manifest, its documentation, rights record and evidence of delivery or authorized release to the designated recipient or community. Accreditation of the scientific results is a separate decision."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - ucl-dcpse-design
+                - ucl-seu-annual-report-2006
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "project, version and supplier ledgers"
+    rule: "Assign directly traceable parsing runs, annotation and checking activity, project-specific purchases and first-release loads to this version. Split multi-version contracts by itemized or measured activities first. Include same-scope abandoned settings, rejected samples and corrections in the initiating version. Keep unused pre-existing material and work performed for a different deliverable distinct."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocation_shared
+    applies_to: "shared workstation, compute, storage and facility loads"
+    rule: "For the residual shared pool use a physical driver consistent with the process and matched time interval. Use active device time weighted by measured power for variable equipment load, booked conditioned area-time for a verified stable room load, and byte-hours for a storage pool with an evidenced capacity-linked load. Attribute reusable equipment production using actual usage hours over supportable lifetime hours on the same basis. Document all users, residual and idle load, sensitivity and non-overlap with direct meter or supplier figures."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocation_bundle
+    applies_to: "version deliverables"
+    rule: "Treat the delivered treebank and the documentation and query configuration necessary to use it as one research output. Subdivide separately commissioned software or downstream syntax studies and assign any remaining common pool on a causal activity basis. Withhold a completeness claim when a material share is unsubstantiated. License revenue, grant value or undifferentiated token counts do not establish causal shares."
+    source_ids:
+      - oecd-frascati-2015
+      - ghgp-product-standard-2011
+      - ucl-seu-annual-report-2006
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_material
+      process_id: "intake"
+      flow_role: "Source selection and permissions"
+      record_type: "Source and eligibility register"
+      raw_fields: "Award or contract ID, version ID, source editions, media, period and speech category codes, sample counts and sizes, rights terms and checks, exclusion and replacement reason, dates"
+      collection_method: "Match eligible excerpts across periods on speech categories and relevant metadata. Record the source state, permissions and shortlist decisions from project records."
+      unit: "item"
+      frequency: "Each source version, sampling decision or rights change"
+      temporal_coverage: "Authorization through release rights reconciliation"
+      site_scope: "Each corpus supplier and performer site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Versioned manifest, scope and permissions evidence with restricted identifiers secured"
+    - protocol_id: cp_intake_energy
+      process_id: "intake"
+      flow_role: "Electricity for design and source intake"
+      record_type: "Meter and workload records"
+      raw_fields: "Meter and site IDs, readings and times, grid interface, tagged device sessions, measured power basis, shared pool and other users"
+      collection_method: "Join intake activities and meter periods. Trace the attributable share of jointly used workstations and room services."
+      unit: "kWh"
+      frequency: "Each measured interval or distinct workload"
+      temporal_coverage: "Authorization through final intake work"
+      site_scope: "All intake sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter coverage, meter reconciliation and driver records"
+    - protocol_id: cp_annotation_energy
+      process_id: "annotation"
+      flow_role: "Electricity for annotation and tests"
+      record_type: "Meter, workstation and job records"
+      raw_fields: "Meter and site IDs, readings, job and reviewer session IDs, run status, seconds by device or compute class, measured power, version, provider boundary, shared allocation bases"
+      collection_method: "Join meter data to both human checking sessions and processing jobs by activity interval. Retain failed jobs and subtract overlaps."
+      unit: "kWh"
+      frequency: "Each recorded job, checking session or meter interval"
+      temporal_coverage: "First annotation setup through comparison and rechecking"
+      site_scope: "All performer annotation sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Calibrated records where available, workload history, documented allocation and provider reconciliation"
+    - protocol_id: cp_supplier_annotation
+      process_id: "annotation"
+      flow_role: "External human syntactic annotation"
+      record_type: "Supplier batch and provenance records"
+      raw_fields: "Batch ID, version, coded segment list, scope, date and site, delivered quantity, rejected or repeated work, upstream service inventory coverage"
+      collection_method: "Reconcile distinctly procured annotation and provider work against delivery and checking records. Check that electricity and equipment are covered only once."
+      unit: "item"
+      frequency: "Each supplier batch and correction"
+      temporal_coverage: "Supplier start through batch verification"
+      site_scope: "Actual supplier sites and performer intake"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Delivered versioned batch, supplier activity evidence and gap register"
+    - protocol_id: cp_research_checks
+      process_id: "annotation"
+      flow_role: "Cross-period syntax comparison and correction"
+      record_type: "Sampling, annotation and QA log"
+      raw_fields: "Stratum and query IDs, time period, genre, segments and eligible counts, grammar and rule versions, candidate and corrected tree IDs, reviewer decisions, rejected jobs and recheck outcomes"
+      collection_method: "Join reviewer notes and automated jobs to sampling and release manifests. Record comparable query inputs, denominators, residual errors and limitations."
+      unit: "item"
+      frequency: "Each text batch, test or recheck"
+      temporal_coverage: "Sample design through final annotations"
+      site_scope: "Actual research and annotation sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Matched stratum coverage, reproducible tests and checked annotation decisions"
+    - protocol_id: cp_release_energy
+      process_id: "release"
+      flow_role: "Electricity for checks, export and delivery"
+      record_type: "Meter and workload records"
+      raw_fields: "Meter and site IDs, readings and times, export and release identifiers, storage or transfer scope, shared pool and actual provider coverage"
+      collection_method: "Join release work and dated delivery to measured intervals and supportable shares. Subdivide later access and independent supplier loads."
+      unit: "kWh"
+      frequency: "Each export, transfer or meter interval"
+      temporal_coverage: "First release operation through in-scope closeout"
+      site_scope: "Performer release sites and documented in-scope service interfaces"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter or provider records, cutoff and workload overlap checks"
+    - protocol_id: cp_release_media
+      process_id: "release"
+      flow_role: "Supplier-recorded compact disc"
+      record_type: "Batch receipt and disposition records"
+      raw_fields: "Medium type, batch and parcel IDs, disc quantities, version, supplier place and scope, spoiled product and treatment, delivery scope"
+      collection_method: "Join shipment and supplier records to the first-release boundary. Add any distinct material or treatment exchanges using actual invoices, weights and treatment evidence."
+      unit: "item"
+      frequency: "Each procurement, batch or transfer"
+      temporal_coverage: "In-scope physical delivery and attributable disposition"
+      site_scope: "Actual disc suppliers, performer and delivery chain"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Batch and count reconciliation, purchase ledger and documented delivery route"
+    - protocol_id: cp_delivery
+      process_id: "release"
+      flow_role: "Delivered research corpus version"
+      record_type: "Work scope, release manifest and delivery record"
+      raw_fields: "Authorization, recipient or intended community, exact version and date, manifest or hash, scope and quality criteria, actual access or handover evidence, unresolved errors and marked exclusions"
+      collection_method: "Verify one cataloged or transferred version with its documentation and permitted access. Use a recipient's acceptance record when the work terms require acceptance."
+      unit: "item"
+      frequency: "Once for the delivered version"
+      temporal_coverage: "Authorized version cycle through evidenced release and inventory cutoff"
+      site_scope: "Performer and external recipient or designated research community"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Release manifest, recorded distribution or handover, rights reconciliation and scope match"
+    - protocol_id: cp_support
+      process_id: "release"
+      flow_role: "Attributable facility, equipment and supplier resource reconciliation"
+      record_type: "Activity and supplier ledger"
+      raw_fields: "Work stage and version, actual supply period and region, service or asset ID, recorded native quantity and unit, supplier inventory layers, equipment usage and lifetime, measured pool and physical driver, excluded or duplicated shares"
+      collection_method: "Reconcile records from all stages at closeout. Record each material service or physical exchange separately using the measured interface, such as byte-hours for attributable temporary storage or net kg by discarded material. Replace linked supplier coverage with primary activities only when their scopes match."
+      unit: "native exchange unit"
+      frequency: "Each applicable activity or provider billing interval and final reconciliation"
+      temporal_coverage: "Authorized work through first delivery and attributable closeout"
+      site_scope: "Performer and actual supplier sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Device, shipment or supplier logs, upstream inventory match, and omission and overlap reconciliation"
+  calculation_rules:
+    - id: calculate_stage_energy
+      applies_to: "intake_electricity, annotation_electricity, release_electricity"
+      rule: "For each stage and supply interface sum direct kWh and its non-overlapping kWh shares from shared pools. Multiply by 3.6 MJ/kWh. Reconcile the stage sums against the source meters and exclude any separately modelled supplier inventory from those pools."
+      inputs:
+        - cp_intake_energy
+        - cp_annotation_energy
+        - cp_release_energy
+      output: "MJ per declared reference flow by stage and supply interface"
+      source_ids:
+        - nist-sp811-energy
+        - ghgp-product-standard-2011
+    - id: calculate_shared_energy
+      applies_to: "intake_electricity, annotation_electricity, release_electricity"
+      rule: "Within each matched site and time interval multiply the residual common kWh pool by the version's supported driver divided by the corresponding total driver. Use identical units and equipment or room coverage for both terms. Account explicitly for other users and idle intervals."
+      inputs:
+        - cp_intake_energy
+        - cp_annotation_energy
+        - cp_release_energy
+      output: "Attributable kWh per declared reference flow by covered pool"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calculate_equipment_share
+      applies_to: "reusable equipment production"
+      rule: "Divide attributable version use hours by supported total lifetime use hours on the same equipment and operating-time basis. Apply the fraction to the applicable manufacturing inventory. Keep electricity and supplier-covered manufacturing out of this allocation."
+      inputs:
+        - cp_support
+      output: "Attributable equipment production inventory per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calculate_research_coverage
+      applies_to: "sampling and comparison checks"
+      rule: "Within each version and speech category reconcile proposed, permitted, checked and retained segments by period. Use actual eligible comparison denominators and record mismatched category sizes, withdrawn items, unresolved parses and uncertainty. These counts describe the research output and its comparability."
+      inputs:
+        - cp_material
+        - cp_research_checks
+        - cp_delivery
+      output: "Version coverage and comparison basis"
+      source_ids:
+        - ucl-dcpse-design
+        - aarts-close-wallis-progressive-2010
+  data_quality_requirements:
+    - id: dq_source_and_rights
+      applies_to: "source material and version"
+      requirement: "Match source editions, trace selected and rejected material, and verify license and release permissions for the type of content actually supplied."
+      evidence: "Version and rights register, excerpt provenance, withdrawal and replacement record"
+    - id: dq_review_and_coverage
+      applies_to: "checked syntax and comparison"
+      requirement: "Identify periods, speech categories, eligible counts, grammar conventions and documented human review findings, including unresolved or reworked cases."
+      evidence: "Versioned strata and test records, linguist checks and correction history"
+    - id: dq_inventory_trace
+      applies_to: "all resource and provider layers"
+      requirement: "Keep measured and estimated records distinct. Verify site and time, applicable physical quantity, provider layers, shared-pool denominators, and actual cutoff. Investigate material gaps before reporting complete inventory."
+      evidence: "Meter and workload records, supplier coverage and sensitivity and omission register"
+validation_rules:
+  - rule_id: validate_research_scope
+    applies_to: "work authorization and reference product"
+    rule: "Verify the external research obligation, specified recipient or community, an original and uncertain comparative linguistic question, and systematic transferable or reproducible work. Routine processing, licensing or access provision alone is insufficient."
+    source_ids:
+      - unsd-cpc3-languages-literature
+      - oecd-frascati-2015
+      - ucl-dcpse-grant
+  - rule_id: validate_release_basis
+    applies_to: "delivered version and all exchanges"
+    rule: "Require one unique delivered corpus version of 1 item. Reconcile the release manifest, dated delivery and access permissions. Keep failed and repeated work within the same version and preserve actual counts and units of resource inputs. Withhold the reference-flow claim if delivery cannot be evidenced."
+    source_ids:
+      - ucl-seu-annual-report-2006
+      - ghgp-product-standard-2011
+  - rule_id: validate_comparison
+    applies_to: "sampling, annotation and checks"
+    rule: "Confirm comparable strata across periods, clearly scoped quantities and common grammar rules. Match human checks and error corrections to the released version. Document unresolved comparability, rights or quality issues and their effect on the release."
+    source_ids:
+      - ucl-dcpse-design
+      - aarts-close-wallis-progressive-2010
+  - rule_id: validate_inventory
+    applies_to: "resource attribution"
+    rule: "Confirm matching site, time and physical denominator in each shared pool, conversion and supplier boundary, including distribution medium where used. Require evidence for absent conditional exchanges and disclose gaps in any material resource layer. Exclude post-release use and duplicate supplier or performer coverage."
+    source_ids:
+      - ghgp-product-standard-2011
+      - nist-sp811-energy
+published_dataset_profile:
+  dataset_role: "Research service inventory per delivered diachronic spoken-grammar corpus version"
+  downstream_use: "Attributable supply inventory for research projects procuring comparable corpus development"
+  allowed_use: "Compare versions with equivalent scope, sample and annotation effort, rights conditions, checking and delivery endpoint, and inventory perimeter"
+  excluded_use: "Routine translation, text processing, data archiving, corpus subscriptions, general software supply, later research using the released corpus and rights or quality certification"
+  required_metadata: "Corpus version, authorization, sites and cycle, declared recipients, source and rights scope, covered periods and speech categories, annotation and check methods, actual release and inventory cutoff"
+  required_quality_disclosure: "Data age, resource provenance, metered and estimated quantities, shared allocation, rights and comparability limits, and excluded or unresolved activities"
+  update_trigger: "Material change in covered source periods or strata, research and checking method, source restrictions, supplier responsibility or mode and cutoff of first delivery"
+data_sources:
+  - id: "unsd-cpc3-languages-literature"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 explanatory notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), subclasses 81223, 81400, 83950 and group 845"
+    used_for: "Scope in linguistics, separate own-account originals, translation and archive services."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), §§2.5–2.20 and 2.102–2.106"
+    used_for: "Definition, R&D criteria and discernment of routine collection from R&D activity."
+  - id: "ucl-dcpse-grant"
+    type: "official_guidance"
+    reference: "[UCL Survey of English Usage: DCPSE Research Project](https://www.ucl.ac.uk/arts-humanities/english/research/survey-english-usage/survey-english-usage-projects/dcpse-research-project), award header R000239643, Aims and objectives, Methodology and Dissemination"
+    used_for: "Primary project award, research purpose, starting data and expected delivery scope."
+  - id: "ucl-dcpse-design"
+    type: "dataset"
+    reference: "[UCL Survey of English Usage: DCPSE](https://www.ucl.ac.uk/arts-humanities/research-projects/2006/sep/dcpse), Introduction, Why is DCPSE still special?, Corpus Design"
+    used_for: "Release 1, actual matched categories and corpus counts, manual verification and cross-sectional error searches."
+  - id: "ucl-seu-annual-report-2006"
+    type: "literature"
+    reference: "[UCL Survey of English Usage Annual Report 2006](https://www.ucl.ac.uk/arts-humanities/sites/arts_humanities/files/ucl_survey_of_english_usage_annual_report_2006.pdf), §§1 and 2.1 and Publications"
+    used_for: "Contemporaneous release record, CD and bundled ICECUP 3.1, sample and research and education recipients. DCPSE audio playback is described as future work."
+  - id: "ucl-dcpse-release-announcement-2006"
+    type: "literature"
+    reference: "[UCL Survey of English Usage release announcement, LINGUIST List 17.1967](https://listser1000v.linguistlist.org/issues/17/17-1967.html), 6 July 2006, DCPSE paragraph"
+    used_for: "Contemporaneous publication announcement and first release medium, user community and manual."
+  - id: "wallis-cord-dcpse"
+    type: "handbook"
+    reference: "[DCPSE Corpus Resource Database entry](https://varieng.helsinki.fi/CoRD/corpora/DCPSE/) and [Background](https://varieng.helsinki.fi/CoRD/corpora/DCPSE/background.html), compiler-submitted entry by Sean Wallis and LLC and ICE-GB material descriptions"
+    used_for: "Distinguishes historical corpus capture and computerization from new harmonization and syntactic annotation. Explains original recording awareness varies."
+  - id: "aarts-close-wallis-progressive-2010"
+    type: "literature"
+    reference: "[Aarts, Close and Wallis, Recent Changes in the Use of the Progressive Construction in English](https://discovery.ucl.ac.uk/id/eprint/144816/1/Aarts_RecetChangesProgressive.pdf), §§2–3"
+    used_for: "Actual spoken grammar comparison using DCPSE, comparable source categories and interpretation of progressive usage."
+  - id: "leech-et-al-grammar-2009"
+    type: "literature"
+    reference: "[Leech et al., Change in Contemporary English, 2009](https://assets.cambridge.org/97805218/67221/frontmatter/9780521867221_frontmatter.pdf#page=21), preface p. xxi n. 5"
+    used_for: "Witness from a named research user of a pre-release copy. The independent first-release record establishes publication."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), 2011, chapters 6–9 and 11"
+    used_for: "Analysis unit, material life-cycle activities, primary data, attribution and reporting."
+  - id: "nist-sp811-energy"
+    type: "method_factor"
+    reference: "[NIST SP 811, Appendix B.9, Energy](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)"
+    used_for: "Electricity quantity conversion from kWh to MJ."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7b0e393f3a729d7819f5132425d1430408a229237358ba735c0f25c89f9a95bb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7247"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7247
+          line: 60
+          column: 1
+        end:
+          offset: 11172
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized scientific scope, identified existing machine-readable transcripts and editions, baseline, documented access constraints and intended external recipient or community |\n| starting_condition_role | Foreground corpus-version work boundary with attributable upstream services, supplies and disposition |\n| product_classification_scope | Narrower than CPC 3.0 81223, limited to comparative spoken-grammar research delivering a checked diachronic treebank from existing digital transcripts |\n| recursive_input_rule | For a supplied research or annotation input, use a scope-matched upstream dataset or account for the supplier's disaggregated activity. Reconcile the supplier and performer ledgers before counting the input. |\n| upstream_dataset_requirement | Actual grid and delivery interfaces, supplier scope, attributable equipment or hosted computing inventories, upstream attribution of required source or production services, and the physical medium supply and disposition where used |\n| disclosure | Report scope, versions and permissions, research sites and cycle, rejected and reworked material, allocation drivers, excluded legacy or downstream work, and material inventory gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_existing_sources | intake and supplier records | Use the starting source versions and identify their provenance and rights separately from new selection and annotation. Include project-specific access preparation, newly commissioned source work within the eligible route, and any supported share of material upstream preparation attributable to the supplied excerpts. Record the attribution and its limits when an existing digital input is shared or supplied by the sponsor. Reusing those transcripts does not recreate the earlier recording, transcription, or completed digitization as current foreground work. Projects centered on new recording or primary digitization fall outside this route. | ucl-dcpse-grant; wallis-cord-dcpse; ghgp-product-standard-2011 |\n| boundary_rights_changes | intake and release | Track applicable license and research permission by source edition, excerpt, media type and released version. Reconcile removals, replacements and changes in permissions before transfer. Include attributable screening, restricted processing, rechecks and replacement work induced by a withdrawal. Preserve only lawful reference metadata when removing text or audio. A planned audio or archive deposit provides no evidence for its actual delivery. | ucl-dcpse-grant; ucl-seu-annual-report-2006; wallis-cord-dcpse |\n| boundary_research_work | annotation and release | Include design, matching samples across periods within comparable speech categories, annotation development, parsing, human corrections, error probes, comparable-grammar tests, and final quality checks and first delivery. Assign same-version failed or rejected attempts and reruns to the work that caused them. Subdivide post-release research using the corpus, continuing hosting, routine maintenance, customer use and later version cycles. | ucl-dcpse-design; aarts-close-wallis-progressive-2010; ghgp-product-standard-2011 |\n| boundary_resource_screen | all covered stages | Include attributable performer and supplier electricity, shared facilities and equipment, and material computing, temporary storage and transfer used for the first delivery. Screen actual heat, water, travel, publication media, packing, freight, waste treatment and direct emissions for material exchanges. Enter distinct applicable flows and document exclusions using activity evidence. Use actual physical or service quantities and supply interfaces. Grant, wage and license payments belong to the financial ledger. | ucl-seu-annual-report-2006; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 9
+              column: 1
+            end:
+              offset: 310
+              line: 9
+              column: 64
+          text: "# Research and development services in languages and literature"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7247
+              line: 60
+              column: 1
+            end:
+              offset: 7268
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18904"
+      family: "allocation"
+      span:
+        start:
+          offset: 18904
+          line: 236
+          column: 1
+        end:
+          offset: 20720
+          line: 244
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | project, version and supplier ledgers | Assign directly traceable parsing runs, annotation and checking activity, project-specific purchases and first-release loads to this version. Split multi-version contracts by itemized or measured activities first. Include same-scope abandoned settings, rejected samples and corrections in the initiating version. Keep unused pre-existing material and work performed for a different deliverable distinct. | ghgp-product-standard-2011 |\n| allocation_shared | shared workstation, compute, storage and facility loads | For the residual shared pool use a physical driver consistent with the process and matched time interval. Use active device time weighted by measured power for variable equipment load, booked conditioned area-time for a verified stable room load, and byte-hours for a storage pool with an evidenced capacity-linked load. Attribute reusable equipment production using actual usage hours over supportable lifetime hours on the same basis. Document all users, residual and idle load, sensitivity and non-overlap with direct meter or supplier figures. | ghgp-product-standard-2011 |\n| allocation_bundle | version deliverables | Treat the delivered treebank and the documentation and query configuration necessary to use it as one research output. Subdivide separately commissioned software or downstream syntax studies and assign any remaining common pool on a causal activity basis. Withhold a completeness claim when a material share is unsubstantiated. License revenue, grant value or undifferentiated token counts do not establish causal shares. | oecd-frascati-2015; ghgp-product-standard-2011; ucl-seu-annual-report-2006 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 9
+              column: 1
+            end:
+              offset: 310
+              line: 9
+              column: 64
+          text: "# Research and development services in languages and literature"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18904
+              line: 236
+              column: 1
+            end:
+              offset: 18944
+              line: 236
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30765"
+      family: "validation"
+      span:
+        start:
+          offset: 30765
+          line: 277
+          column: 1
+        end:
+          offset: 32475
+          line: 286
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_research_scope | work authorization and reference product | Verify the external research obligation, specified recipient or community, an original and uncertain comparative linguistic question, and systematic transferable or reproducible work. Routine processing, licensing or access provision alone is insufficient. | unsd-cpc3-languages-literature; oecd-frascati-2015; ucl-dcpse-grant |\n| validate_release_basis | delivered version and all exchanges | Require one unique delivered corpus version of 1 item. Reconcile the release manifest, dated delivery and access permissions. Keep failed and repeated work within the same version and preserve actual counts and units of resource inputs. Withhold the reference-flow claim if delivery cannot be evidenced. | ucl-seu-annual-report-2006; ghgp-product-standard-2011 |\n| validate_comparison | sampling, annotation and checks | Confirm comparable strata across periods, clearly scoped quantities and common grammar rules. Match human checks and error corrections to the released version. Document unresolved comparability, rights or quality issues and their effect on the release. | ucl-dcpse-design; aarts-close-wallis-progressive-2010 |\n| validate_inventory | resource attribution | Confirm matching site, time and physical denominator in each shared pool, conversion and supplier boundary, including distribution medium where used. Require evidence for absent conditional exchanges and disclose gaps in any material resource layer. Exclude post-release use and duplicate supplier or performer coverage. | ghgp-product-standard-2011; nist-sp811-energy |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 9
+              column: 1
+            end:
+              offset: 310
+              line: 9
+              column: 64
+          text: "# Research and development services in languages and literature"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30765
+              line: 277
+              column: 1
+            end:
+              offset: 30787
+              line: 277
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_existing_sources"
+      identity_kind: "explicit"
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 8629
+          line: 75
+          column: 1
+        end:
+          offset: 9401
+          line: 75
+          column: 773
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_rights_changes"
+      identity_kind: "explicit"
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 9402
+          line: 76
+          column: 1
+        end:
+          offset: 9964
+          line: 76
+          column: 563
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_research_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 9965
+          line: 77
+          column: 1
+        end:
+          offset: 10543
+          line: 77
+          column: 579
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resource_screen"
+      identity_kind: "explicit"
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 10544
+          line: 78
+          column: 1
+        end:
+          offset: 11170
+          line: 78
+          column: 627
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_18904"
+      source_span:
+        start:
+          offset: 19017
+          line: 240
+          column: 1
+        end:
+          offset: 19513
+          line: 240
+          column: 497
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_18904"
+      source_span:
+        start:
+          offset: 19514
+          line: 241
+          column: 1
+        end:
+          offset: 20172
+          line: 241
+          column: 659
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_bundle"
+      identity_kind: "explicit"
+      unit_id: "normative_18904"
+      source_span:
+        start:
+          offset: 20173
+          line: 242
+          column: 1
+        end:
+          offset: 20718
+          line: 242
+          column: 546
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_research_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_30765"
+      source_span:
+        start:
+          offset: 30860
+          line: 281
+          column: 1
+        end:
+          offset: 31259
+          line: 281
+          column: 400
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_release_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_30765"
+      source_span:
+        start:
+          offset: 31260
+          line: 282
+          column: 1
+        end:
+          offset: 31687
+          line: 282
+          column: 428
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_30765"
+      source_span:
+        start:
+          offset: 31688
+          line: 283
+          column: 1
+        end:
+          offset: 32056
+          line: 283
+          column: 369
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_30765"
+      source_span:
+        start:
+          offset: 32057
+          line: 284
+          column: 1
+        end:
+          offset: 32473
+          line: 284
+          column: 417
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 7247
+          line: 60
+          column: 1
+        end:
+          offset: 7268
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 7296
+          line: 64
+          column: 1
+        end:
+          offset: 8556
+          line: 71
+          column: 199
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18904"
+      source_span:
+        start:
+          offset: 18904
+          line: 236
+          column: 1
+        end:
+          offset: 18944
+          line: 236
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30765"
+      source_span:
+        start:
+          offset: 30765
+          line: 277
+          column: 1
+        end:
+          offset: 30787
+          line: 277
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7b0e393f3a729d7819f5132425d1430408a229237358ba735c0f25c89f9a95bb"
+  generated_content_sha256: "sha256:7f580c41d3892050f0debd9fa10b43bf47393290faf14b7a1a24c9b4cb39dc2f"

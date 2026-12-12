@@ -1,10 +1,885 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85516"
-  title: "Intermediation services for wholesale trade of construction materials and hardware"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-construction-materials-and-hardware"
+  classification_refs: "CPC 3.0 85516 (narrower scope)"
+  covered_products: "Fee-based online matching of a UK business Site Seller and verified business Trade Partner for one homogeneous lot of reclaimed Britmac three-compartment raised-floor service boxes for resale, collected at one site"
+  excluded_products: "Stock checkout, mixed or multi-site orders, purchases for own use, title-taking or resale by the intermediary, audits and separately contracted on-site brokerage, dismantling, refurbishment, physical goods and freight services, commodity trading and standalone advertising"
+  representative_product: "Accepted wholesale brokerage order for reclaimed raised-floor service boxes"
+  production_route: "Verified accounts and seller listing → offer, exception handling and seller acceptance → payment administration and evidenced collection and acceptance → commission reconciliation and close"
+  market_state: "One binding seller-accepted order with buyer collection and conformity acceptance, no open dispute and a reconciled commission record"
+functional_unit:
+  what: "Deliver the completed brokerage service evidenced by the accepted order between one Site Seller and one resale Trade Partner for one eligible lot collected from one UK site."
+  how_much: "One accepted order. Report the actual number of service boxes in the accepted lot as a qualifier."
+  how_well: "Link verified party roles, resale evidence and lot specification to the final seller acceptance record. Match buyer collection and conformity acceptance and the actual commission record to that same order. An order with an unresolved dispute or a reversed sale cannot be counted."
+  how_long_or_cycle: "Follow the same case from eligible offer intake through the final accepted order with documented collection and settlement. Assign preparatory account and listing work, follow-up, failed attempts, retry and resolution activity as attributable resources. Use the governing terms and real event times to establish closure."
+  reference_flow_link: "accepted_order"
+system_boundary:
+  rules:
+    - rule_id: b_order_work
+      applies_to: "brokerage foreground"
+      rule: "Include business account checks and checks of the seller lot listing attributable to this lane, offer handling, confirmation, electronic messaging, payment administration, collection coordination, dispute handling, settlement and in-scope record retention. Include attributable rejected, expired, cancelled and reworked cases and failed collection coordination. Treat the 48-hour seller response window as applicable under the cited terms. Use actual closure and settlement timestamps under the governing order terms."
+      source_ids:
+        - mi-marketplace-terms
+        - mi-trade-partner-faq
+        - ghg-product-standard-2011
+    - rule_id: b_goods_and_freight
+      applies_to: "transfer and collection"
+      rule: "Use the collection record as evidence of direct title and risk transfer from Site Seller to Trade Partner. Include the broker's order-specific scheduling, communications and actual broker-controlled visits solely for this matching service. Exclude the goods themselves, dismantling, tests or preparation by the parties, seller packaging and handling, third-party or buyer carriage and returns transport, buyer refurbishment, downstream resale, installation and use. Screen separately contracted site inspections, audits and physical logistics for a separate service boundary."
+      source_ids:
+        - mi-marketplace-terms
+        - ghg-product-standard-2011
+    - rule_id: b_ict_and_sites
+      applies_to: "operator and supplier infrastructure"
+      rule: "Include attributable office equipment and energy, compute, storage, backups, reserved capacity, network and facility overhead at actual operating sites and supplier regions. Attribute shared identity checks and platform resources for other channels only by their evidenced share. Scope transaction listings separately from advertising or audit products. Record attributable premises or travel at actual locations and keep supplier-specific physical boundaries."
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+    - rule_id: b_separate_exchanges
+      applies_to: "applicable ancillary exchanges"
+      rule: "Screen for attributable network services, office or server equipment production and retirement, cooling water, backup diesel, refrigerant loss, building heat and travel. Record each applicable exchange separately using an observed amount and verified interface or document the unresolved inventory layer. Screen each supplier's coverage before adding an overlapping exchange."
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "The Site Seller controls an available, identifiable lot of reclaimed service boxes at the declared collection site. Verified business account and listing data and the eligible resale offer identify the case."
+  starting_condition_role: "The order episode starts with eligible offer intake. Attribute order-facing eligibility checks, listing maintenance and other preparatory service used by the case. Procurement, ownership, dismantling and preparation of the hardware remain with the trading parties."
+  product_classification_scope: "Online intermediation of a commission-bearing wholesale Site Item order between businesses for resale of one homogeneous reclaimed service-box lot within the UK"
+  recursive_input_rule: "For separately purchased hosting, payment processing or another contracted service attributable to the brokerage, include each verified upstream service once or replace it with its attributable physical inventory. Retain a common order/resource key and reconcile overlap with the operator's inventory."
+  upstream_dataset_requirement: "Match each electricity interface, equipment item, hosted workload and purchased service to its actual geography, technology, operating period and covered activities. Record missing or confidential supplier layers and associated coverage."
+  disclosure: "Declare the site and channel, seller/buyer/platform roles, failed and open cases, acceptance and record-retention cutoff, lot and freight responsibility, operator and supplier regions, residual loads, physical visits and omitted layers."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted wholesale brokerage order for reclaimed raised-floor service boxes"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Platform role and terms version"
+    - "business seller and verified Trade Partner roles"
+    - "evidence of resale intent and no platform ownership"
+    - "one listing"
+    - "lot and collection site"
+    - "product model"
+    - configuration
+    - "condition and quantity"
+    - "order key and accepted version"
+    - offer
+    - acceptance
+    - collection
+    - conformity
+    - "settlement and closure status"
+    - "fee scope"
+    - "observation interval and episode selection"
+    - "actual operator premises"
+    - "ICT regions and supplier boundaries"
+    - "failure coverage and exclusions"
+reference_flows:
+  []
+measurement_rules:
+  - id: order_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count each eligible final accepted order key once using cp_order. Count duplicate, superseded, declined, expired, cancelled, refunded or unresolved order records as zero accepted output. Use the same per reference flow basis for inventory."
+  - id: electricity_unit
+    applies_to: "office_electricity; hosting_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert metered electricity using 1 kWh = 3.6 MJ. Preserve site, supply technology, voltage and meter boundary."
+process_map:
+  - id: qualify
+    name: "Verify accounts and offered site lot"
+    inclusion: "required"
+    inclusion_condition: "Include attributable registration, eligibility and listing work"
+    role: "supporting"
+    quantitative_reference: "per reference flow"
+  - id: match
+    name: "Reconcile offer and seller acceptance"
+    inclusion: "required"
+    inclusion_condition: "Retain declined, expired, cancelled and revised attempts with outcomes"
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Reconcile collection, acceptance and commission"
+    inclusion: "required"
+    inclusion_condition: "Check acceptance, collection, settlement, disputes and closure under the same key"
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Operate brokerage resources"
+    inclusion: "required"
+    inclusion_condition: "Record measured or otherwise substantiated pools and actual supplier services"
+    role: "supporting"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: qualify
+    label: "Verify accounts and offered site lot"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: match
+    label: "Reconcile offer and seller acceptance"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Reconcile collection, acceptance and commission"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_order
+          role: "Accepted wholesale brokerage order for reclaimed raised-floor service boxes"
+          name: "Accepted wholesale brokerage order for reclaimed raised-floor service boxes"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "The accepted and fulfilled brokerage episode produces one service unit. Preserve the order linkage across the signed or system-authenticated acceptance, collection and conformity record, and commission reconciliation."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_order
+              source_ids:
+                - mi-marketplace-terms
+                - mi-britmac-site-listing
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - mi-marketplace-terms
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Operate brokerage resources"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Operator office electricity"
+          name: "Office electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use one row per matched supply interface. Include metered workstation loads and the attributable share of common office loads within the same meter boundary. Verify the office country, grid or separate supply and voltage before selecting the inventory identity."
+          amount:
+            expression: "Attributable metered office electricity in MJ per reference flow from cp_office."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: hosting_electricity
+          role: "Operator-managed hosting electricity"
+          name: "Hosting facility electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Apply to separately measured or disaggregated hosting electricity. Match the actual hosting interface. Reconcile ICT and facility overhead and retain the distinction between workload logs and meter evidence. Use the purchased service route where its verified inventory already covers this layer."
+          amount:
+            expression: "Attributable hosting electricity in MJ per reference flow from cp_host."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: purchased_hosting
+          role: "Purchased order application hosting"
+          name: "Managed brokerage application hosting service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use when a matched hosting supplier provides the brokerage application as a discrete contracted service unit. Confirm the supplier's unit, boundary, included resources and attribution. When the supplier uses another unit, record its verified exchange and unit basis or disaggregate the attributable physical resources with evidence."
+          amount:
+            expression: "Attributable delivered hosting service units per reference flow from cp_supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: payment_processing
+          role: "Purchased order payment processing"
+          name: "Electronic order payment processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use when the contracted provider supplies an identifiable count-based payment processing service for the order. Document covered processing, retries, refunds and settlement, provider unit and region. Distinguish third-party service activity from escrow balances, proceeds, fees and taxes. Where a different supplier unit applies, select its verified exchange and basis or represent each evidenced component separately."
+          amount:
+            expression: "Attributable delivered payment processing units per reference flow from cp_supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - mi-marketplace-terms
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: laptop_manufacture
+          role: "Manufacture of an operator laptop"
+          name: "Portable laptop computer"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Apply when an attributable operator-owned laptop serves the eligible brokerage work. Select the actual device configuration and include its attributable manufacture. Model any supplier-owned device through the matching service inventory if that inventory already includes its production."
+          amount:
+            expression: "Attributable configured net device mass per reference flow from cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_and_shared
+    applies_to: "brokerage resources"
+    rule: "Directly assign measured resources where separable. For shared pools use a causal physical driver for the same site, period and technology, such as logged operator device time weighted by measured power for office loads, attributable usage and reservations for compute, or storage capacity-time for storage. Include other beneficiaries in pool totals and reconcile recorded idle, reserve and residual loads. Disclose unresolved allocation and material sensitivity to alternative drivers."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+  - rule_id: a_failed_work
+    applies_to: "incomplete episodes"
+    rule: "Attach attributable revision, repeat offer, retry, dispute and closure work to the original order episode. Include attributable closed unsuccessful cases in the same eligible channel, service implementation and observation cohort with zero output. Preserve pending case work and follow pending cases to final disposition before claiming a complete cohort. Document unmatched or unassignable work and any related incompleteness."
+    source_ids:
+      - mi-marketplace-terms
+      - ghg-product-standard-2011
+  - rule_id: a_distinct_services
+    applies_to: "exclusions and overlap"
+    rule: "Assign only the brokerage share of shared platform and on-site work to the declared product. Segregate advertising, audits, freight, merchant services and unrelated channels. One accepted order and its settlement are one service. Monetary values and the material lot are commercial records without brokerage inventory quantities, allocation shares or avoided-material credits."
+    source_ids:
+      - mi-marketplace-terms
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "close"
+      flow_role: "accepted_order"
+      record_type: "order, listing, registration, collection and settlement ledger"
+      raw_fields: "pseudonymous case, seller and buyer keys; business and resale evidence; contract version and title/risk chain; site, lot, model, condition, quantity and accepted version; offer and status times; collection outcome, buyer acceptance and dispute result; merchant and broker payment roles, commission and actual settlement time"
+      collection_method: "Cross-check eligible roles and the order event log against seller acceptance, buyer collection and conformity evidence and commission reconciliation. Store cancelled, expired, rejected, refunded, pending and superseded cases and their activity links. Check records under controlled access."
+      unit: "item"
+      frequency: "each episode and event"
+      temporal_coverage: "first eligible offer in observation interval, tracked through final disposition"
+      site_scope: "marketplace, one UK collection site per case, business buyer and seller acceptance interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated terms, business and resale records, accepted order, buyer collection and conformity acknowledgement, commission reconciliation and exception history"
+    - protocol_id: cp_office
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "electricity meter and activity records"
+      raw_fields: "premises and supply interface; meter interval and kWh; submeter and common-boundary records; operator work tags and shared driver"
+      collection_method: "Reconcile directly measured loads and allocations of the remaining measured pool once. Preserve the activity contributions from unsuccessful and revised episodes."
+      unit: "kWh"
+      frequency: "each measured interval and relevant workload block"
+      temporal_coverage: "matched service cohort and actual attributable preparatory and close work"
+      site_scope: "actual office premises and metered supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter trace and calibration, work keys, common-pool reconciliation"
+    - protocol_id: cp_host
+      process_id: "support"
+      flow_role: "hosting_electricity"
+      record_type: "hosting and resource usage logs"
+      raw_fields: "actual site, power interface, meter kWh and period; provisioned and used compute; storage and backups; network resources; separately evidenced site overhead and responsibility"
+      collection_method: "Reconcile disjoint metering and real resource use. When reporting ICT-only metering, use a measured same-site, same-period ratio of facility energy to ICT energy only if overhead is otherwise absent. Reconcile storage and retention scope and do not infer a meter reading from a workload count."
+      unit: "kWh"
+      frequency: "each matched meter and resource interval"
+      temporal_coverage: "provisioned shares and actual activity through closure and attributable record retention"
+      site_scope: "actual region and operated or evidenced disaggregated hosting boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "energy and usage records, region and overhead boundary, idle and shared-pool reconciliation"
+    - protocol_id: cp_supplier
+      process_id: "support"
+      flow_role: "purchased_hosting; payment_processing"
+      record_type: "supplier service and activity records"
+      raw_fields: "supplier, region, delivered unit and quantities by resource/action, period, linked order/workload, included physical layers, exclusions and uncertainty"
+      collection_method: "Reconcile contracted service units and received activity records with supplier inventory, retaining attempts and reversals within the applicable provider scope. Detect and remove overlap with in-house or separately supplied layers. Add separate atomic rows for other verified service or physical exchanges if required."
+      unit: "item"
+      frequency: "each delivered unit or reporting interval"
+      temporal_coverage: "actual delivery and processing intervals for the selected episodes"
+      site_scope: "each provider and operating region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "contract, usage evidence, supplier inventory and boundary reconciliation"
+    - protocol_id: cp_asset
+      process_id: "support"
+      flow_role: "laptop_manufacture"
+      record_type: "asset configuration and use ledger"
+      raw_fields: "site and device configuration, actual net kg, documented service life, productive, reserved and other use, eligible work keys"
+      collection_method: "Verify actual mass against device records or weighing without packaging. Attribute manufacture by linked device-use share and justified service life. Reconcile all device beneficiaries and record uncertainty."
+      unit: "kg"
+      frequency: "each hardware change and usage period"
+      temporal_coverage: "actual or justified projected device life and matched work periods"
+      site_scope: "actual operator premises and equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset record, mass evidence, workload and hardware lifetime reconciliation"
+    - protocol_id: cp_visit
+      process_id: "support"
+      flow_role: "broker-controlled visits"
+      record_type: "activity and travel records"
+      raw_fields: "trip purpose and case key, date, origin and destination, travel mode and distance, occupancy where applicable, who operated and paid, separate freight and audit scope"
+      collection_method: "Reconcile appointment and journey evidence to the order episode and separate audit or freight movements. Select a distinct matching exchange and primary activity unit for each applicable mode. Declare whether actual broker visits occurred and disclose unverified coverage."
+      unit: "matched exchange unit"
+      frequency: "each journey"
+      temporal_coverage: "attributable work for the selected order cohort"
+      site_scope: "actual journey geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "redacted visit records plus travel and invoice evidence"
+  calculation_rules:
+    - id: shared_quantity
+      applies_to: "shared inventory"
+      rule: "For each measured resource pool and matching interval multiply the total remaining after direct assignments by the eligible cohort's evidenced physical driver divided by the driver total for all beneficiaries. Add direct quantities once and track idle and unsupported residual separately. Keep exchanges separate by supply, site and unit."
+      inputs:
+        - cp_order
+        - cp_office
+        - cp_host
+        - cp_supplier
+        - cp_asset
+        - cp_visit
+      output: "attributable native quantity by exchange and cohort"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: energy_conversion
+      applies_to: "office_electricity; hosting_electricity"
+      rule: "Convert attributable kWh using 3.6 MJ/kWh. If justified under cp_host, apply the same-site and same-period metered facility-to-ICT ratio to ICT electricity once before conversion."
+      inputs:
+        - cp_office
+        - cp_host
+      output: "MJ per reference flow after order normalization"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: asset_manufacture
+      applies_to: "laptop_manufacture"
+      rule: "Multiply configured device mass by the measured or documented eligible device-use fraction of its lifetime allocation pool. Reconcile the total shares to the actual or projected lifetime, and apply no duplicate manufacture share from a linked supplier inventory."
+      inputs:
+        - cp_asset
+      output: "attributed kg per reference flow after order normalization"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: accepted_order_normalization
+      applies_to: "all inventory rows"
+      rule: "Select an episode cohort by first eligible offer in the observation interval and follow each eligible case to final disposition. Sum attributable exchange amounts for those cases, including failed cases and retry and closure work. Divide each sum by the positive count of distinct accepted order keys for that same cohort. An empty denominator or materially unresolved cohort produces no complete dataset."
+      inputs:
+        - cp_order
+        - cp_office
+        - cp_host
+        - cp_supplier
+        - cp_asset
+        - cp_visit
+      output: "native exchange quantity per reference flow"
+      source_ids:
+        - mi-marketplace-terms
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: dq_eligible_order
+      applies_to: "accepted_order"
+      requirement: "Verify the business and resale scope independently of account registration. Reconcile the final lot and acceptance chain without exposing personal information, contracts or financial records in the dataset."
+      evidence: "cp_order"
+    - id: dq_cohort
+      applies_to: "comparable orders"
+      requirement: "Disclose number of accepted and unsuccessful cases, open cases and handling, lot-size and condition distribution, site and ICT boundaries and known selection effects. Report material missing activity and uncertainty."
+      evidence: "cp_order; cp_office; cp_host; cp_supplier; cp_asset; cp_visit"
+    - id: dq_shared_resources
+      applies_to: "supporting exchanges"
+      requirement: "State measured, supplier-backed and estimated layers separately. Reconcile each pool with supporting site and technology evidence, and disclose uncertainty from unmatched hardware, regions, allocation drivers or coverage."
+      evidence: "cp_office; cp_host; cp_supplier; cp_asset; cp_visit"
+validation_rules:
+  - rule_id: v_wholesale
+    applies_to: "scope"
+    rule: "Confirm one UK business Site Seller, a verified business Trade Partner buying for resale, one eligible site lot and a direct seller-buyer sale. Verify the platform's fee and service role and absence of goods title or resale by the platform. Reject own-use, mixed-lot, retail, own-account and separately delivered marketing or transport cases from this scope."
+    source_ids:
+      - unsd-cpc3-wholesale-intermediation-2025
+      - mi-marketplace-terms
+      - mi-trade-partner-faq
+      - mi-britmac-site-listing
+  - rule_id: v_order_close
+    applies_to: "output"
+    rule: "Verify the final seller-accepted order, buyer collection and conformity acceptance, reconciled commission and closed dispute status against the same key. Reject incomplete or reversed outputs. Deduplicate replacements and order revisions and keep unsuccessful work in the numerator."
+    source_ids:
+      - mi-marketplace-terms
+      - ghg-product-standard-2011
+  - rule_id: v_inventory
+    applies_to: "inventory"
+    rule: "Reconcile denominator and measured, supplier and allocated quantities to the same observation cohort. Check units, scope and region for each support exchange and prevent duplicate hosting or payment layers. Require direct evidence or explicit incompleteness for material missing quantities or geography."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+  - rule_id: v_no_goods_credit
+    applies_to: "downstream dataset"
+    rule: "Verify that the inventory represents brokerage, with the physical hardware system and transport outside its scope. Count no material substitution or avoided disposal credit in the brokerage dataset."
+    source_ids:
+      - mi-marketplace-terms
+      - ghg-product-standard-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "One accepted wholesale brokerage service input for the matched declared route. Link the actual goods, logistics and other services independently."
+  allowed_use: "Comparisons or upstream use with equivalent order acceptance, construction hardware scope, business roles, channel, cohort and geographic ICT and office boundaries."
+  excluded_use: "Hardware manufacturing or reuse dataset, avoided-carbon assertion, logistics or inventory-holding wholesaler proxy, general retail or advertising proxy, or an average for the complete wholesale subclass"
+  required_metadata: "Functional unit and qualifying role/scope, count, inclusion criteria, actual lot/profile range, cohort dates, site/supplier geography, acceptance and settlement evidence, observation and retention windows, responsibility and inventory boundaries"
+  required_quality_disclosure: "Cohort counts and exclusions, material unresolved activity, resource coverage, uncertainty, allocation choice, cutoffs and comparison limitations"
+  update_trigger: "Change in terms, commission or title chain, order and settlement profile, lot or channel scope, cloud or other supplier geography, physical service boundary, or material workload and collection coverage"
+data_sources:
+  - id: "unsd-cpc3-wholesale-intermediation-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 450–451; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=450"
+    used_for: "CPC class and subclass identity and wholesale versus retail hierarchy"
+  - id: "mi-marketplace-terms"
+    type: "standard"
+    reference: "Material Index Marketplace Terms and Conditions, §§1, 3–6, 9–13, 17–18, accessed 2026-12-02; https://material-index.co.uk/terms-and-conditions"
+    used_for: "Primary agreement for eligibility, no intermediary title, seller acceptance, contract, escrow and fee, direct collection/title transfer, disputes and amendments. Verify current terms on the individual order."
+  - id: "mi-trade-partner-faq"
+    type: "handbook"
+    reference: "Material Index Marketplace FAQ, site and stock items, ordering and Trade Partner registration, accessed 2026-12-02; https://material-index.co.uk/faq"
+    used_for: "Verified company accounts, Site Item access and offers, distinction from stock guest checkout"
+  - id: "mi-trade-partner-sell"
+    type: "handbook"
+    reference: "Material Index, Sell reclaimed and surplus building materials, accessed 2026-12-02; https://material-index.co.uk/sell"
+    used_for: "Trade Partner reseller role, buying from strip-out sites, fee upon ordering and separate listing activity"
+  - id: "mi-britmac-site-listing"
+    type: "dataset"
+    reference: "Material Index, Britmac Floor Box - 3 Compartment, Site Item listing, accessed 2026-12-02; https://material-index.co.uk/products/britmac-floor-box-3-4puhgi0p"
+    used_for: "Named reclaimed building hardware and offer channel. An individual completed order or empirical range requires separate primary records."
+  - id: "us-census-wholesale-brokers-2022"
+    type: "official_guidance"
+    reference: "U.S. Census Bureau, NAICS 2022, 425120 Wholesale Trade Agents and Brokers; https://www.census.gov/naics/?details=425120&input=425120&year=2022"
+    used_for: "Corroborates commission and no-title brokerage distinction from own-account merchant trade"
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification, v1.1.0; https://sci.greensoftware.foundation/"
+    used_for: "ICT software boundary, actual resource allocation, region, facility energy and equipment screening"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9; https://ghgprotocol.org/product-standard"
+    used_for: "System boundary, data collection and allocation principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5610581c0959ba5c1567235a2737190244c1c53bdf0efd3ae8b4bb4eaa47d9db"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6486"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6486
+          line: 59
+          column: 1
+        end:
+          offset: 10583
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The Site Seller controls an available, identifiable lot of reclaimed service boxes at the declared collection site. Verified business account and listing data and the eligible resale offer identify the case. |\n| starting_condition_role | The order episode starts with eligible offer intake. Attribute order-facing eligibility checks, listing maintenance and other preparatory service used by the case. Procurement, ownership, dismantling and preparation of the hardware remain with the trading parties. |\n| product_classification_scope | Online intermediation of a commission-bearing wholesale Site Item order between businesses for resale of one homogeneous reclaimed service-box lot within the UK |\n| recursive_input_rule | For separately purchased hosting, payment processing or another contracted service attributable to the brokerage, include each verified upstream service once or replace it with its attributable physical inventory. Retain a common order/resource key and reconcile overlap with the operator's inventory. |\n| upstream_dataset_requirement | Match each electricity interface, equipment item, hosted workload and purchased service to its actual geography, technology, operating period and covered activities. Record missing or confidential supplier layers and associated coverage. |\n| disclosure | Declare the site and channel, seller/buyer/platform roles, failed and open cases, acceptance and record-retention cutoff, lot and freight responsibility, operator and supplier regions, residual loads, physical visits and omitted layers. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_order_work | brokerage foreground | Include business account checks and checks of the seller lot listing attributable to this lane, offer handling, confirmation, electronic messaging, payment administration, collection coordination, dispute handling, settlement and in-scope record retention. Include attributable rejected, expired, cancelled and reworked cases and failed collection coordination. Treat the 48-hour seller response window as applicable under the cited terms. Use actual closure and settlement timestamps under the governing order terms. | mi-marketplace-terms; mi-trade-partner-faq; ghg-product-standard-2011 |\n| b_goods_and_freight | transfer and collection | Use the collection record as evidence of direct title and risk transfer from Site Seller to Trade Partner. Include the broker's order-specific scheduling, communications and actual broker-controlled visits solely for this matching service. Exclude the goods themselves, dismantling, tests or preparation by the parties, seller packaging and handling, third-party or buyer carriage and returns transport, buyer refurbishment, downstream resale, installation and use. Screen separately contracted site inspections, audits and physical logistics for a separate service boundary. | mi-marketplace-terms; ghg-product-standard-2011 |\n| b_ict_and_sites | operator and supplier infrastructure | Include attributable office equipment and energy, compute, storage, backups, reserved capacity, network and facility overhead at actual operating sites and supplier regions. Attribute shared identity checks and platform resources for other channels only by their evidenced share. Scope transaction listings separately from advertising or audit products. Record attributable premises or travel at actual locations and keep supplier-specific physical boundaries. | gsf-sci-1-1-0; ghg-product-standard-2011 |\n| b_separate_exchanges | applicable ancillary exchanges | Screen for attributable network services, office or server equipment production and retirement, cooling water, backup diesel, refrigerant loss, building heat and travel. Record each applicable exchange separately using an observed amount and verified interface or document the unresolved inventory layer. Screen each supplier's coverage before adding an overlapping exchange. | gsf-sci-1-1-0; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 251
+              line: 9
+              column: 1
+            end:
+              offset: 312
+              line: 9
+              column: 62
+          text: "# Wholesale brokerage of reclaimed raised-floor service boxes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6486
+              line: 59
+              column: 1
+            end:
+              offset: 6507
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18575"
+      family: "allocation"
+      span:
+        start:
+          offset: 18575
+          line: 219
+          column: 1
+        end:
+          offset: 20266
+          line: 227
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_and_shared | brokerage resources | Directly assign measured resources where separable. For shared pools use a causal physical driver for the same site, period and technology, such as logged operator device time weighted by measured power for office loads, attributable usage and reservations for compute, or storage capacity-time for storage. Include other beneficiaries in pool totals and reconcile recorded idle, reserve and residual loads. Disclose unresolved allocation and material sensitivity to alternative drivers. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n| a_failed_work | incomplete episodes | Attach attributable revision, repeat offer, retry, dispute and closure work to the original order episode. Include attributable closed unsuccessful cases in the same eligible channel, service implementation and observation cohort with zero output. Preserve pending case work and follow pending cases to final disposition before claiming a complete cohort. Document unmatched or unassignable work and any related incompleteness. | mi-marketplace-terms; ghg-product-standard-2011 |\n| a_distinct_services | exclusions and overlap | Assign only the brokerage share of shared platform and on-site work to the declared product. Segregate advertising, audits, freight, merchant services and unrelated channels. One accepted order and its settlement are one service. Monetary values and the material lot are commercial records without brokerage inventory quantities, allocation shares or avoided-material credits. | mi-marketplace-terms; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 251
+              line: 9
+              column: 1
+            end:
+              offset: 312
+              line: 9
+              column: 62
+          text: "# Wholesale brokerage of reclaimed raised-floor service boxes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18575
+              line: 219
+              column: 1
+            end:
+              offset: 18615
+              line: 219
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28528"
+      family: "validation"
+      span:
+        start:
+          offset: 28528
+          line: 257
+          column: 1
+        end:
+          offset: 30153
+          line: 266
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_wholesale | scope | Confirm one UK business Site Seller, a verified business Trade Partner buying for resale, one eligible site lot and a direct seller-buyer sale. Verify the platform's fee and service role and absence of goods title or resale by the platform. Reject own-use, mixed-lot, retail, own-account and separately delivered marketing or transport cases from this scope. | unsd-cpc3-wholesale-intermediation-2025; mi-marketplace-terms; mi-trade-partner-faq; mi-britmac-site-listing |\n| v_order_close | output | Verify the final seller-accepted order, buyer collection and conformity acceptance, reconciled commission and closed dispute status against the same key. Reject incomplete or reversed outputs. Deduplicate replacements and order revisions and keep unsuccessful work in the numerator. | mi-marketplace-terms; ghg-product-standard-2011 |\n| v_inventory | inventory | Reconcile denominator and measured, supplier and allocated quantities to the same observation cohort. Check units, scope and region for each support exchange and prevent duplicate hosting or payment layers. Require direct evidence or explicit incompleteness for material missing quantities or geography. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n| v_no_goods_credit | downstream dataset | Verify that the inventory represents brokerage, with the physical hardware system and transport outside its scope. Count no material substitution or avoided disposal credit in the brokerage dataset. | mi-marketplace-terms; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 251
+              line: 9
+              column: 1
+            end:
+              offset: 312
+              line: 9
+              column: 62
+          text: "# Wholesale brokerage of reclaimed raised-floor service boxes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28528
+              line: 257
+              column: 1
+            end:
+              offset: 28550
+              line: 257
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_order_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6486"
+      source_span:
+        start:
+          offset: 8228
+          line: 74
+          column: 1
+        end:
+          offset: 8859
+          line: 74
+          column: 632
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_goods_and_freight"
+      identity_kind: "explicit"
+      unit_id: "normative_6486"
+      source_span:
+        start:
+          offset: 8860
+          line: 75
+          column: 1
+        end:
+          offset: 9537
+          line: 75
+          column: 678
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_ict_and_sites"
+      identity_kind: "explicit"
+      unit_id: "normative_6486"
+      source_span:
+        start:
+          offset: 9538
+          line: 76
+          column: 1
+        end:
+          offset: 10102
+          line: 76
+          column: 565
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_separate_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_6486"
+      source_span:
+        start:
+          offset: 10103
+          line: 77
+          column: 1
+        end:
+          offset: 10581
+          line: 77
+          column: 479
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_18575"
+      source_span:
+        start:
+          offset: 18688
+          line: 223
+          column: 1
+        end:
+          offset: 19266
+          line: 223
+          column: 579
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_failed_work"
+      identity_kind: "explicit"
+      unit_id: "normative_18575"
+      source_span:
+        start:
+          offset: 19267
+          line: 224
+          column: 1
+        end:
+          offset: 19786
+          line: 224
+          column: 520
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_distinct_services"
+      identity_kind: "explicit"
+      unit_id: "normative_18575"
+      source_span:
+        start:
+          offset: 19787
+          line: 225
+          column: 1
+        end:
+          offset: 20264
+          line: 225
+          column: 478
+    - pointer: "/validation_rules/0"
+      rule_id: "v_wholesale"
+      identity_kind: "explicit"
+      unit_id: "normative_28528"
+      source_span:
+        start:
+          offset: 28623
+          line: 261
+          column: 1
+        end:
+          offset: 29118
+          line: 261
+          column: 496
+    - pointer: "/validation_rules/1"
+      rule_id: "v_order_close"
+      identity_kind: "explicit"
+      unit_id: "normative_28528"
+      source_span:
+        start:
+          offset: 29119
+          line: 262
+          column: 1
+        end:
+          offset: 29480
+          line: 262
+          column: 362
+    - pointer: "/validation_rules/2"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_28528"
+      source_span:
+        start:
+          offset: 29481
+          line: 263
+          column: 1
+        end:
+          offset: 29857
+          line: 263
+          column: 377
+    - pointer: "/validation_rules/3"
+      rule_id: "v_no_goods_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_28528"
+      source_span:
+        start:
+          offset: 29858
+          line: 264
+          column: 1
+        end:
+          offset: 30151
+          line: 264
+          column: 294
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6486"
+      source_span:
+        start:
+          offset: 6486
+          line: 59
+          column: 1
+        end:
+          offset: 6507
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6486"
+      source_span:
+        start:
+          offset: 6535
+          line: 63
+          column: 1
+        end:
+          offset: 8155
+          line: 70
+          column: 254
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18575"
+      source_span:
+        start:
+          offset: 18575
+          line: 219
+          column: 1
+        end:
+          offset: 18615
+          line: 219
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28528"
+      source_span:
+        start:
+          offset: 28528
+          line: 257
+          column: 1
+        end:
+          offset: 28550
+          line: 257
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5610581c0959ba5c1567235a2737190244c1c53bdf0efd3ae8b4bb4eaa47d9db"
+  generated_content_sha256: "sha256:26f4b9c7290e0871a30e84cc2f269404649cd3359fa73516d8223f53fdd78bda"

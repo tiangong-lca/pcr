@@ -1,10 +1,828 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81159"
-  title: "Research and development services in other agricultural and veterinary sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-other-agricultural-and-veterinary-sciences"
+  classification_refs: "CPC 3.0 81159, narrower than the full subclass"
+  covered_products: "Versioned original comparison of agricultural fertilizer substitution and reference scenarios using existing evidence, with matched recipient receipt or acceptance"
+  excluded_products: "Crop or farm management R&D, engineering development, inseparable mixed programmes, routine inventory verification, new trials, fertilizer production or use, and advisory recommendations"
+  representative_product: "One completed and independently received comparative research study of the environmental effects of a defined fertilizer substitution"
+  production_route: "Define and prepare evidence → conduct comparative scenario research and examine uncertainty → review, revise and hand off the identified study version"
+  market_state: "Completed versioned research study with documented receipt or acceptance by the intended recipient"
+functional_unit:
+  what: "Deliver one original environmental comparison for a declared agricultural fertilizer substitution question using existing evidence"
+  how_much: "One independently received or accepted study covering the specified comparison and uncertainty analysis"
+  how_well: "Match the delivered version to the research scope, provenance and comparison conditions, methodological review and recipient record. Obtain formal acceptance when required by the agreed scope."
+  how_long_or_cycle: "From first recorded attributable question definition or evidence preparation through handoff of the reviewed completed version and documented recipient receipt or acceptance"
+  reference_flow_link: "accepted_study"
+system_boundary:
+  rules:
+    - rule_id: boundary_fertilizer_question
+      applies_to: "foreground_system_boundary"
+      rule: "Require an independently deliverable new environmental comparison of a specific agricultural fertilizer substitution. Use existing evidence. Match the common analytical basis, provenance, comparison boundaries and uncertainty across the scenarios. Keep the agricultural research question distinct from crop or farm management, equipment design, routine verification and a blended multidisciplinary deliverable."
+      source_ids:
+        - unsd-cpc-fertilizer-research-2025
+        - wur-report-480-2011
+    - rule_id: boundary_previous_work
+      applies_to: "foreground_system_boundary"
+      rule: "Distinguish study authors and providers, commissioner or funder, data owners and producers, reviewer and research recipient. Include actual work to acquire, check and harmonize existing data. Separate original data-generating pilot work and parallel modules. Study access to earlier evidence does not assign the pilot's operations to this service."
+      source_ids:
+        - wur-report-480-2011
+        - wur-fertilizer-project-2011
+        - devries-project-funding-2012
+    - rule_id: boundary_research_inventory
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable data preparation, computational comparison and exploration, findings documentation, research-side review and revision, and delivery activity. Keep the analytical results and scenario inputs outside the physical inventory of performing the research. Use only actual study-side resource records."
+      source_ids:
+        - wur-report-480-2011
+    - rule_id: boundary_delivery
+      applies_to: "foreground_system_boundary"
+      rule: "End at handoff of the completed version with documented independent receipt or required acceptance. Record later dissemination and follow-on research separately. Public listing alone does not establish contractual acceptance or substitute for the scoped handoff record."
+      source_ids:
+        - wur-fertilizer-project-2011
+        - nl-parliament-pilot-report-2024
+boundary_abstraction:
+  declared_starting_condition: "First attributable definition or preparation of a distinct comparative fertilizer research question using existing datasets"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Original data-based fertilizer substitution environmental research through handoff of one independently received or accepted version"
+  recursive_input_rule: "Use traceable existing evidence and include the actual resources required to access, harmonize and analyse it. Model separately obtained study support once. Avoid carrying modelled production or field impacts into the research inventory."
+  upstream_dataset_requirement: "Use actual geography and technology for energy and equipment and compatible activity basis and coverage for purchased computing, data access or review. Identify missing quantities and links."
+  disclosure: "Research scope and comparator identity, work version, role boundaries, periods and sites, distinct study and scenario quantities, acceptance status, allocation and inventory gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted comparative fertilizer substitution research service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Research provider and approved scope key"
+    - "declared agricultural fertilizer question and reference case"
+    - "version identifiers for the datasets and the analytical model and the delivered study"
+    - "comparison conditions and uncertainties"
+    - "data provider and reuse rights"
+    - "review and recipient receipt or acceptance"
+    - "resource activity period and sites"
+    - "supplier coverage and allocation gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: study_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one study only after the scoped research, review and documented receipt or required acceptance are matched through cp_handoff."
+  - id: metered_energy
+    applies_to: "preparation_electricity, modelling_electricity, delivery_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use measured electricity for actual research work. Convert a different recorded energy unit only with a traceable factor. Preserve the distinct per-study denominator."
+  - id: equipment_and_services
+    applies_to: "workstation_share, hosted_computation, external_review"
+    required_property_ref:
+      name: "Number of items or time"
+      uuid: ""
+    required_unit: "Item(s) or h"
+    rule: "Match lifetime use shares and defined delivered hours to equipment or supplier inventories. Computing hours require the measured resource scope and capacity."
+process_map:
+  - id: prepare
+    name: "Frame the fertilizer question and prepare existing evidence"
+    inclusion: "required"
+    inclusion_condition: "Existing evidence and work scope identified"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: model
+    name: "Conduct original comparative environmental research"
+    inclusion: "required"
+    inclusion_condition: "Research model and exploration tied to the declared comparison"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: deliver
+    name: "Document, review and hand off the completed study"
+    inclusion: "required"
+    inclusion_condition: "Identified completed version with matched receipt or required acceptance"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare
+    label: "Frame the fertilizer question and prepare existing evidence"
+    inputs:
+      product:
+        - row_id: preparation_electricity
+          role: "Evidence preparation alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for power actually used to compile and check existing research data. Reconcile author work sites and device loads with facility meters and other project assignments."
+          amount:
+            expression: "Attributable measured evidence preparation electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prepare_power
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: model
+    label: "Conduct original comparative environmental research"
+    inputs:
+      product:
+        - row_id: modelling_electricity
+          role: "Comparative modelling alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual electricity consumed by the research provider during local model execution and analysis. Capture shared meter allocation and distinguish hosted computation and its supplier power."
+          amount:
+            expression: "Attributable measured modelling electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_model_power
+              source_ids: []
+            ranges: []
+        - row_id: workstation_share
+          role: "Research workstation manufacture share"
+          name: "Desktop research workstation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When a workstation is used, assign its manufacture once using attributable use across all stages and the justified lifetime use of that configuration. Account for operational electricity in the applicable stage."
+          amount:
+            expression: "Attributable workstation manufacturing share per reference flow."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation
+              source_ids: []
+            ranges: []
+        - row_id: hosted_computation
+          role: "Hosted model execution"
+          name: "Hosted computation service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "When used, record the delivered remote computation service for the study. Match workload hours to the documented resource configuration, utilization and provider region. Declare energy, equipment and network already included in the service to avoid duplicate accounting."
+          amount:
+            expression: "Attributable provider computing resource hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosted_compute
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: deliver
+    label: "Document, review and hand off the completed study"
+    inputs:
+      product:
+        - row_id: delivery_electricity
+          role: "Reporting alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for actual electricity required for interpretation, drafting, response to review and transfer of the completed version. Reconcile overlap with earlier stage assignments from the same meter and with independently provided services."
+          amount:
+            expression: "Attributable measured reporting and handoff electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_power
+              source_ids: []
+            ranges: []
+        - row_id: external_review
+          role: "Purchased study methods review"
+          name: "Comparative study methods review service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include a purchased methodological review only for actually delivered work attributable to the study. Recipient or publisher review that occurs independently supplies separate evidence. Do not attribute it to the provider's purchase inventory without records of procurement and scope."
+          amount:
+            expression: "Attributable purchased review hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_review
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_study
+          role: "Accepted comparative fertilizer substitution research service"
+          name: "Accepted comparative fertilizer substitution research service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record one completed reviewed study package when its scope, version and actual delivery link to the designated recipient's independent receipt record or the required acceptance decision. An interim review or public citation supports only its respective evidentiary role."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff
+              source_ids:
+                - wur-report-480-2011
+                - nl-parliament-pilot-report-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_task_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Allocate measured resources directly to the research study where attributable. Separate prior data-generation and other project work. For a resource jointly used, document the other outputs and retain their shares in the total reconciliation."
+    source_ids:
+      - ghg-product-standard-2011
+      - wur-fertilizer-project-2011
+  - rule_id: allocation_supported_drivers
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide shared activities first and allocate residual common resources by a supported causal driver such as actual logged device use, metered computing use or documented workspace occupation. Match measured totals, total driver and study share over the same period. Reconcile supplier overlap."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: allocation_study_count
+    applies_to: "foreground_burden_allocation"
+    rule: "Count one accepted research service for one scoped output including associated versions. Do not assign research resources using study scenario amounts, funding, modelled savings or the wider project's costs. Keep unresolved material shares explicit."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_prepare_power
+      process_id: "prepare"
+      flow_role: "preparation_electricity"
+      record_type: "Meter, utility and task records"
+      raw_fields: "Site, supply, meter, period, measured electricity, use driver and total"
+      collection_method: "Reconcile attributable preparation tasks to measured or billed resource use"
+      unit: "kWh"
+      frequency: "Each measured or billed interval"
+      temporal_coverage: "Evidence preparation period"
+      site_scope: "Actual provider work locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or invoice, tariff scope and matched task use evidence"
+    - protocol_id: cp_model_power
+      process_id: "model"
+      flow_role: "modelling_electricity"
+      record_type: "Local meter and workload records"
+      raw_fields: "Site, supply, meter, period, kWh, scoped and total use, service overlap"
+      collection_method: "Match actual local model work to measured load and partition common meter amounts"
+      unit: "kWh"
+      frequency: "Each measured or billed interval"
+      temporal_coverage: "Actual model research period"
+      site_scope: "Provider local computing scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, activity records and compatible site electricity"
+    - protocol_id: cp_workstation
+      process_id: "model"
+      flow_role: "workstation_share"
+      record_type: "Asset and equipment use records"
+      raw_fields: "Device configuration, activity hours, attributable and lifetime usage basis"
+      collection_method: "Match actual use across study stages and reconcile to supported lifetime use for the same asset"
+      unit: "Item(s)"
+      frequency: "Each study device"
+      temporal_coverage: "Full attributable period"
+      site_scope: "Verified equipment and location"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset records, physical use evidence and compatible supply inventory"
+    - protocol_id: cp_hosted_compute
+      process_id: "model"
+      flow_role: "hosted_computation"
+      record_type: "Supplier workload and service record"
+      raw_fields: "Provider region and scope, capacity, actual resource hours, use and coverage"
+      collection_method: "Reconcile workload records with provider computing profile and remove bundle overlaps"
+      unit: "h"
+      frequency: "Each measured workload interval"
+      temporal_coverage: "Actual model research period"
+      site_scope: "Identified supplier computing sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier resource records and compatible workload inventory"
+    - protocol_id: cp_delivery_power
+      process_id: "deliver"
+      flow_role: "delivery_electricity"
+      record_type: "Meter, bill and activity record"
+      raw_fields: "Work site, supply, metered period, kWh, assigned study share and total activity"
+      collection_method: "Match reporting and handoff use to actual energy and reconcile other assigned meter parts"
+      unit: "kWh"
+      frequency: "Each measured or billed interval"
+      temporal_coverage: "Reporting through confirmed handoff"
+      site_scope: "Actual provider work locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Bill or meter, power coverage and activity allocation evidence"
+    - protocol_id: cp_review
+      process_id: "deliver"
+      flow_role: "external_review"
+      record_type: "Commissioned work and delivery log"
+      raw_fields: "Provider role, research version, attributable hours, scope and overlap"
+      collection_method: "Match completed review work to the delivered study and separate independently performed review"
+      unit: "h"
+      frequency: "Each delivered task"
+      temporal_coverage: "Review through handoff"
+      site_scope: "Purchased review provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted work evidence and compatible provider activity profile"
+    - protocol_id: cp_handoff
+      process_id: "deliver"
+      flow_role: "accepted_study"
+      record_type: "Approved research scope, version and handoff record"
+      raw_fields: "Provider, recipient and scope keys, data and model identifiers, study version, review evidence, handoff date, receipt or acceptance status"
+      collection_method: "Reconcile the defined question and study with the actual completed version, review and verified recipient proof. Require formal acceptance where agreed."
+      unit: "Item(s)"
+      frequency: "Once per qualifying completed study"
+      temporal_coverage: "From scoped preparation through documented completion and handoff"
+      site_scope: "Research provider and designated recipient records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable scope and data roles, reviewed version, verifiable receipt or required acceptance"
+  calculation_rules:
+    - id: count_study
+      applies_to: "accepted_study"
+      rule: "Count one completed study when cp_handoff is satisfied. Multiple scenarios and reports representing the same study add no reference quantity."
+      inputs:
+        - cp_handoff
+      output: "Confirmed service output in Item(s)"
+      source_ids: []
+    - id: attribute_research_use
+      applies_to: "preparation_electricity, modelling_electricity, workstation_share, hosted_computation, delivery_electricity, external_review"
+      rule: "Add separately measured activities and justified shares. For a shared resource multiply the measured whole by attributable usage divided by total corresponding usage. Use a supported device lifetime total for equipment manufacturing allocation. Divide by the accepted study count for the same scope."
+      inputs:
+        - cp_prepare_power
+        - cp_model_power
+        - cp_workstation
+        - cp_hosted_compute
+        - cp_delivery_power
+        - cp_review
+        - cp_handoff
+      output: "Each exchange in its recorded physical or supplier unit per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: quality_research_scope
+      applies_to: "accepted_study"
+      requirement: "Confirm a distinct fertilizer-focused question, existing evidence, actual comparison and limits, independent receipt or required acceptance. Match scope and version, preserving confidential data under controlled access."
+      evidence: "Versioned research scope and output, assessment and receipt records"
+    - id: quality_model_provenance
+      applies_to: "accepted_study"
+      requirement: "Document provenance, comparator identity, model and dataset versions, scenario boundary and uncertainty within the research record. Retain the model findings separately from study resource quantities."
+      evidence: "Dataset provenance, analytical model register, reviewed study and declared limitations"
+    - id: quality_coverage
+      applies_to: "all inventory rows"
+      requirement: "Confirm actual resource and supplier boundaries, applicability, geography, timing and unit. Distinguish unsupported activity from measured absence. Disclose estimates and missing upstream links."
+      evidence: "Measurement and allocation records, supplier scope and verified unit or coverage documentation"
+validation_rules:
+  - rule_id: validate_narrow_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify original comparative environmental research focused on a stated agricultural fertilizer substitution with prior data. Exclude new trials, equipment development, merged research programmes, crop-management services and routine checks as qualifying outputs."
+    source_ids:
+      - unsd-cpc-fertilizer-research-2025
+      - wur-report-480-2011
+  - rule_id: validate_handoff
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check that provider, defined study, model and final version identifiers, review evidence and recipient record support one completed service. Verify acceptance where the agreement requires it. Receipt, public dissemination and contract acceptance have distinct evidence roles."
+    source_ids:
+      - wur-fertilizer-project-2011
+      - nl-parliament-pilot-report-2024
+  - rule_id: validate_distinct_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the foreground numerator amounts are actual attributable research activities, normalized per one study. Exclude studied product quantities, scenario outcomes and whole-programme amounts. Compare common-resource allocation against traceable totals and compatible upstream inventories."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: validate_completeness
+    applies_to: "foreground_dataset_conformance"
+    rule: "Report missing data, supplier and research boundary coverage separately from zero flows. Leave the study footprint incomplete when material attribution, quantity or upstream links are unavailable."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Unit process or linked foreground model of one completed comparative fertilizer substitution environmental research service"
+  downstream_use: "Inventory modelling of the delivery of a comparably scoped original research service"
+  allowed_use: "Equivalent research question, prior-data method, model scope, review and handoff stage with comparable research operations and supply regions"
+  excluded_use: "Environmental conclusions about fertilizer products, fertilizer preparation or application decisions, whole-pilot footprints, and study transfer to farm management or technology implementation"
+  required_metadata: "Reference qualifiers, study and provider scope, versions, recipient evidence, work period, operations and geographical coverage, shared work attribution"
+  required_quality_disclosure: "Provenance, data and model evidence, supplier boundaries, actual resource coverage, allocation uncertainty and unresolved completeness gaps"
+  update_trigger: "Changes to actual question or comparator, existing-data scope, model boundary, workflow, recipient acceptance or resource and provider evidence"
+data_sources:
+  - id: "unsd-cpc-fertilizer-research-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=408), pp. 407–408 and 410, subclasses 81152, 81159 and 81300"
+    used_for: "Fertilizer research and sustainable agriculture, neighboring discipline and interdisciplinary boundaries"
+  - id: "wur-report-480-2011"
+    type: "literature"
+    reference: "[J. W. de Vries, P. Hoeksma and C. M. Groenestein, Wageningen UR Livestock Research Report 480, May 2011](https://edepot.wur.nl/177151#page=11), PDF p. 5 Foreword, p. 11 Summary and pp. 17–18 research context and question"
+    used_for: "Completed comparison using pilot evidence, distinct study scope, provider and contributors, interim review"
+  - id: "wur-fertilizer-project-2011"
+    type: "official_guidance"
+    reference: "[Wageningen University & Research, BO-12.02-006-002, Research output](https://research.wur.nl/en/projects/onderzoek-mineralenconcentraat-bo-1202-006-002/publications/), 2011 Report 480 listing"
+    used_for: "Project link to the exact completed report and distinct other work outputs"
+  - id: "devries-project-funding-2012"
+    type: "literature"
+    reference: "[J. W. de Vries, C. M. Groenestein and I. J. M. de Boer, Journal of Environmental Management (2012), DOI 10.1016/j.jenvman.2012.02.032](https://edepot.wur.nl/211021), Acknowledgements"
+    used_for: "Authors' description of Dutch ministries and agricultural industry project funding. The paper is separate from Report 480."
+  - id: "nl-parliament-pilot-report-2024"
+    type: "official_guidance"
+    reference: "[Dutch parliamentary paper 33 037 no. 534, ministerial letter dated 24 April 2024](https://zoek.officielebekendmakingen.nl/kst-33037-534.html), section Onderzoek Joint Research Centre and Bijlage entry for Report 480"
+    used_for: "Exact independent government citation of the completed study and documented provision of pilot research. The public record does not provide a final contract signoff."
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf#page=65), Ch. 9, tables 9.1–9.2"
+    used_for: "Subdivision and causal physical resource allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:82a6eb0e1e5a99423254a69b6a512c2423c8ceab17f4e6244151eb0dbb1587b9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6737"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6737
+          line: 59
+          column: 1
+        end:
+          offset: 9629
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First attributable definition or preparation of a distinct comparative fertilizer research question using existing datasets |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Original data-based fertilizer substitution environmental research through handoff of one independently received or accepted version |\n| recursive_input_rule | Use traceable existing evidence and include the actual resources required to access, harmonize and analyse it. Model separately obtained study support once. Avoid carrying modelled production or field impacts into the research inventory. |\n| upstream_dataset_requirement | Use actual geography and technology for energy and equipment and compatible activity basis and coverage for purchased computing, data access or review. Identify missing quantities and links. |\n| disclosure | Research scope and comparator identity, work version, role boundaries, periods and sites, distinct study and scenario quantities, acceptance status, allocation and inventory gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_fertilizer_question` | Require an independently deliverable new environmental comparison of a specific agricultural fertilizer substitution. Use existing evidence. Match the common analytical basis, provenance, comparison boundaries and uncertainty across the scenarios. Keep the agricultural research question distinct from crop or farm management, equipment design, routine verification and a blended multidisciplinary deliverable. | unsd-cpc-fertilizer-research-2025, wur-report-480-2011 |\n| `boundary_previous_work` | Distinguish study authors and providers, commissioner or funder, data owners and producers, reviewer and research recipient. Include actual work to acquire, check and harmonize existing data. Separate original data-generating pilot work and parallel modules. Study access to earlier evidence does not assign the pilot's operations to this service. | wur-report-480-2011, wur-fertilizer-project-2011, devries-project-funding-2012 |\n| `boundary_research_inventory` | Include attributable data preparation, computational comparison and exploration, findings documentation, research-side review and revision, and delivery activity. Keep the analytical results and scenario inputs outside the physical inventory of performing the research. Use only actual study-side resource records. | wur-report-480-2011 |\n| `boundary_delivery` | End at handoff of the completed version with documented independent receipt or required acceptance. Record later dissemination and follow-on research separately. Public listing alone does not establish contractual acceptance or substitute for the scoped handoff record. | wur-fertilizer-project-2011, nl-parliament-pilot-report-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 302
+              line: 8
+              column: 77
+          text: "# Comparative environmental research on agricultural fertilizer substitution"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6737
+              line: 59
+              column: 1
+            end:
+              offset: 6758
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16334"
+      family: "allocation"
+      span:
+        start:
+          offset: 16334
+          line: 212
+          column: 1
+        end:
+          offset: 17405
+          line: 220
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocation_task_direct` | Allocate measured resources directly to the research study where attributable. Separate prior data-generation and other project work. For a resource jointly used, document the other outputs and retain their shares in the total reconciliation. | ghg-product-standard-2011, wur-fertilizer-project-2011 |\n| `allocation_supported_drivers` | Subdivide shared activities first and allocate residual common resources by a supported causal driver such as actual logged device use, metered computing use or documented workspace occupation. Match measured totals, total driver and study share over the same period. Reconcile supplier overlap. | ghg-product-standard-2011 |\n| `allocation_study_count` | Count one accepted research service for one scoped output including associated versions. Do not assign research resources using study scenario amounts, funding, modelled savings or the wider project's costs. Keep unresolved material shares explicit. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 302
+              line: 8
+              column: 77
+          text: "# Comparative environmental research on agricultural fertilizer substitution"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16334
+              line: 212
+              column: 1
+            end:
+              offset: 16374
+              line: 212
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23256"
+      family: "validation"
+      span:
+        start:
+          offset: 23256
+          line: 249
+          column: 1
+        end:
+          offset: 24632
+          line: 258
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_narrow_scope` | Verify original comparative environmental research focused on a stated agricultural fertilizer substitution with prior data. Exclude new trials, equipment development, merged research programmes, crop-management services and routine checks as qualifying outputs. | unsd-cpc-fertilizer-research-2025, wur-report-480-2011 |\n| `validate_handoff` | Check that provider, defined study, model and final version identifiers, review evidence and recipient record support one completed service. Verify acceptance where the agreement requires it. Receipt, public dissemination and contract acceptance have distinct evidence roles. | wur-fertilizer-project-2011, nl-parliament-pilot-report-2024 |\n| `validate_distinct_inventory` | Verify the foreground numerator amounts are actual attributable research activities, normalized per one study. Exclude studied product quantities, scenario outcomes and whole-programme amounts. Compare common-resource allocation against traceable totals and compatible upstream inventories. | ghg-product-standard-2011 |\n| `validate_completeness` | Report missing data, supplier and research boundary coverage separately from zero flows. Leave the study footprint incomplete when material attribution, quantity or upstream links are unavailable. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 302
+              line: 8
+              column: 77
+          text: "# Comparative environmental research on agricultural fertilizer substitution"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23256
+              line: 249
+              column: 1
+            end:
+              offset: 23278
+              line: 249
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_fertilizer_question"
+      identity_kind: "explicit"
+      unit_id: "normative_6737"
+      source_span:
+        start:
+          offset: 7931
+          line: 74
+          column: 1
+        end:
+          offset: 8435
+          line: 74
+          column: 505
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_previous_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6737"
+      source_span:
+        start:
+          offset: 8436
+          line: 75
+          column: 1
+        end:
+          offset: 8895
+          line: 75
+          column: 460
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_research_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_6737"
+      source_span:
+        start:
+          offset: 8896
+          line: 76
+          column: 1
+        end:
+          offset: 9268
+          line: 76
+          column: 373
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6737"
+      source_span:
+        start:
+          offset: 9269
+          line: 77
+          column: 1
+        end:
+          offset: 9627
+          line: 77
+          column: 359
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_task_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_16334"
+      source_span:
+        start:
+          offset: 16428
+          line: 216
+          column: 1
+        end:
+          offset: 16758
+          line: 216
+          column: 331
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_supported_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_16334"
+      source_span:
+        start:
+          offset: 16759
+          line: 217
+          column: 1
+        end:
+          offset: 17119
+          line: 217
+          column: 361
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_study_count"
+      identity_kind: "explicit"
+      unit_id: "normative_16334"
+      source_span:
+        start:
+          offset: 17120
+          line: 218
+          column: 1
+        end:
+          offset: 17403
+          line: 218
+          column: 284
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_narrow_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23256"
+      source_span:
+        start:
+          offset: 23332
+          line: 253
+          column: 1
+        end:
+          offset: 23681
+          line: 253
+          column: 350
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_23256"
+      source_span:
+        start:
+          offset: 23682
+          line: 254
+          column: 1
+        end:
+          offset: 24045
+          line: 254
+          column: 364
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_distinct_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23256"
+      source_span:
+        start:
+          offset: 24046
+          line: 255
+          column: 1
+        end:
+          offset: 24400
+          line: 255
+          column: 355
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_23256"
+      source_span:
+        start:
+          offset: 24401
+          line: 256
+          column: 1
+        end:
+          offset: 24630
+          line: 256
+          column: 230
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6737"
+      source_span:
+        start:
+          offset: 6737
+          line: 59
+          column: 1
+        end:
+          offset: 6758
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6737"
+      source_span:
+        start:
+          offset: 6786
+          line: 63
+          column: 1
+        end:
+          offset: 7877
+          line: 70
+          column: 196
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16334"
+      source_span:
+        start:
+          offset: 16334
+          line: 212
+          column: 1
+        end:
+          offset: 16374
+          line: 212
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23256"
+      source_span:
+        start:
+          offset: 23256
+          line: 249
+          column: 1
+        end:
+          offset: 23278
+          line: 249
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:82a6eb0e1e5a99423254a69b6a512c2423c8ceab17f4e6244151eb0dbb1587b9"
+  generated_content_sha256: "sha256:22d13d16dfbdecb7f67b4a41d18f0cc84c15bd2048c1720a3e2daabce31bb9ff"

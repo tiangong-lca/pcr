@@ -1,10 +1,934 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71331"
-  title: "Motor vehicle insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.motor-vehicle-insurance-services"
+  classification_refs: "CPC 3.0 71331 (narrower)"
+  covered_products: "Direct UK private passenger car comprehensive first-party collision damage underwriting and attributable policy and claim administration"
+  excluded_products: "Other perils or policy components, third-party liability, commercial vehicle underwriting, cargo and GAP insurance, lending and finance, independent ancillary services and underlying vehicle activities"
+  representative_product: "First-party collision damage insurance service for one identified private passenger car over one documented, completed policy term"
+  production_route: "Risk review, binding and servicing the named component, plus attributable first-party claim handling when triggered"
+  market_state: "Effective insurer-to-policyholder risk cover with policy and, when applicable, claim disposition reconciled"
+functional_unit:
+  what: "Provide and administer direct first-party collision damage cover for an identified private passenger car under comprehensive motor insurance"
+  how_much: "One eligible policy–vehicle term with continuous effective protection for the documented contractual duration"
+  how_well: "Verify risk carrier, policyholder, covered car and period, scope and terms of cover, and the attributable processing of reported claims or evidenced absence of claims through the cutoff"
+  how_long_or_cycle: "One effective contractual term, with attributable pre-inception effort and follow-up for claims from that term through a declared evidence cutoff"
+  reference_flow_link: "collision_cover_term"
+system_boundary:
+  rules:
+    - rule_id: underwriting_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable eligibility and risk review, issuing the contract, activation, verification, endorsements and termination administration. Reconcile the application roster and allocate attempted but unsuccessful work for this route to the corresponding issuance pool. Split work directly attributable to shortened or different supplied terms into documented separate activities and include those activities in relevant shared pool denominators."
+      source_ids:
+        - direct-line-policy-1225
+        - ghg-product-standard
+    - rule_id: claim_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Attribute first-party collision work from notification and eligibility through appraisal, valuation, decision, any applicable appeal, payment reconciliation and documented disposition. Link work by loss date and policy–vehicle–term even when notified, paid or reopened after the term expires. Include denied or withdrawn claim processing when the records show it was incurred for the scoped cover. An open material dispute, open material payment or materially immature reporting window leaves the cohort incomplete."
+      source_ids:
+        - fos-drn-5356897
+        - direct-line-policy-1225
+    - rule_id: supplier_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual insurer or commissioned claim-handling work such as vehicle damage appraisal once. Where the insurer actually commissions or performs recovery, repair, replacement or salvage under the component, identify and quantify any attributable material service and its distinct vehicle-system boundary before linking it once. Keep independent vehicle activity outside this inventory and do not infer physical activity from reimbursement, an invoice amount, a total-loss classification or policy options alone. Flag unresolved material scope or activity."
+      source_ids:
+        - direct-line-policy-1225
+        - fos-drn-5356897
+        - ghg-product-standard
+    - rule_id: financial_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Reconcile relevant premium and settlement entries for documentary control. Distinguish original indemnity, payees, excess, reversals, refunds, adjustments, later payments, recoveries, interest and compensation. Record only attributable operating work and physical or evidenced supplier activity in inventory. Exclude underwriting of other components, how the car was financed, and any investment portfolio, capital transfer or financed emissions."
+      source_ids:
+        - fos-drn-5356897
+        - direct-line-policy-1225
+    - rule_id: resources_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Screen all relevant sites, remote work, digital hosting and networks, owned equipment and its supply and retirement, water, distinct heating and fuel flows, refrigerant loss, office materials, mail, travel and waste. Add each material exchange individually. Match physical or supplier amounts to the actual work and omit overlap with already inventoried suppliers."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "The insurer begins attributable risk review for the named private car collision component, matched to its eventual term or to an unsuccessful application in the same route."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Operating service attributable to a separately evidenced UK private passenger car first-party collision coverage component"
+  recursive_input_rule: "Record an outsourced work package through its verified activity boundary once. Keep risk transfer under reinsurance and any other policy that pays separately as distinct financial and service arrangements."
+  upstream_dataset_requirement: "Match material electricity, facilities, computing, equipment, supplies, outsourced inspection and waste treatment to actual suppliers, delivery regions and activities."
+  disclosure: "Declare effective cover duration, claim development and cutoff, failed applications and shortened terms, outcome mix, procurement and supplier boundaries, and unresolved inventory evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First-party private car collision damage insurance for one completed policy–vehicle term"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "risk carrier and market"
+    - "insured private vehicle and permitted use"
+    - "policy and effective wording versions"
+    - "covered collision risk and territorial limits"
+    - "coverage start and end"
+    - "valuation basis"
+    - "policy limit"
+    - "excess basis"
+    - "term cohort and claim cutoff"
+    - "claim frequency and disposition mix"
+    - "operating sites and supplier boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: term_item
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one eligible term with cp_term and eligible_terms. Reconcile claims separately using cp_claim and preserve the same policy–vehicle–term key across valid amendments."
+  - id: observed_units
+    applies_to: "exchanges and activity drivers"
+    required_property_ref:
+      name: "Observed physical property or documented supplier activity"
+      uuid: ""
+    required_unit: "Documented unit"
+    rule: "Measure physical exchanges and operating activities in supported units. Keep amounts of premiums, claims, excesses and recoveries as financial reconciliation data."
+process_map:
+  - id: underwrite
+    name: "Review and bind collision cover"
+    inclusion: "required"
+    inclusion_condition: "Verify application, carrier, insured car and separately supported effective cover"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: administer
+    name: "Deliver and reconcile coverage term"
+    inclusion: "required"
+    inclusion_condition: "Verify duration, endorsements, status and claims linkage for the reference output"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: claims
+    name: "Handle first-party collision claims"
+    inclusion: "conditional"
+    inclusion_condition: "Include observed in-scope reported claims, including applicable follow-up after the term"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Supply operating resources and manage waste"
+    inclusion: "required"
+    inclusion_condition: "Include each observed attributable material exchange at sites or suppliers"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: underwrite
+    label: "Review and bind collision cover"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: administer
+    label: "Deliver and reconcile coverage term"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: collision_cover_term
+          role: "First-party private car collision coverage term"
+          name: "First-party private car collision damage insurance for one completed policy–vehicle term"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Recognize a term when the insured car, dates, coverage and outcome are verified. Persist the original policy–vehicle–term key."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_term
+              source_ids:
+                - fos-drn-5356897
+                - direct-line-policy-1225
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: claims
+    label: "Handle first-party collision claims"
+    inputs:
+      product:
+        - row_id: damage_inspection
+          role: "Commissioned vehicle damage inspection"
+          name: "Commissioned motor vehicle collision damage inspection service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "When evidenced, count actual external appraisals of damage to a scoped car as a supplier activity. Treat a database valuation without commissioned vehicle inspection as a distinct activity if material."
+          amount:
+            expression: "Attributable completed inspections per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_inspection
+              source_ids:
+                - direct-line-policy-1225
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Supply operating resources and manage waste"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Purchased workplace electricity"
+          name: "Grid electricity delivered to insurer offices"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use imported meter readings for actual occupied sites and match the delivered grid and voltage. Respect the supplier boundary for hosted loads."
+          amount:
+            expression: "Attributable observed kWh per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted virtual machine computing"
+          name: "Hosted virtual machine computing service"
+          flow_type: "product"
+          property_unit: "Computing time / vCPU-hour"
+          description: "When supported by contract and supplier logging, use the attributable vCPU-hours on the evidenced service boundary and region. Include the hardware and energy already represented in that service once."
+          amount:
+            expression: "Attributable observed vCPU-hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: office_water
+          role: "Delivered workplace tap water"
+          name: "Tap water delivered to insurer offices"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use the delivered volume for workplaces with evidenced attributable consumption."
+          amount:
+            expression: "Attributable observed m3 per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: copy_paper
+          role: "Uncoated office copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure consumed paper mass directly or derive it from counted sheets and the recorded sheet area and grammage."
+          amount:
+            expression: "Attributable observed kg per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_paper
+          role: "Segregated office waste paper"
+          name: "Segregated office waste paper sent to documented treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the attributable mass, recipient and actual treatment or recovery route. Record any service already including treatment and avoid a second treatment inventory."
+          amount:
+            expression: "Attributable observed kg per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_assignment
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign separately identified term, claim and component work and resources directly first. Use coverage and claim records to distinguish other policy components and record shared stages explicitly. Treat the policy's financial entries and claim payees as reconciliation fields."
+    source_ids:
+      - fos-drn-5356897
+      - direct-line-policy-1225
+      - ghg-product-standard
+  - rule_id: shared_pool
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide by site or supplier, function and time. Use observed processing minutes for shared task resources, evidenced occupied workstation time for shared workplace overhead, metered usage for hosting and physically substantiated use or handoff for materials and waste. Divide the cohort driver by the total of the same driver for all activities drawing from that pool, including other coverage. Require a finite positive total driver, nonnegative shares and reconciliation of all shares to one. Disclose the driver and sensitivity to plausible alternatives when material. An unmeasured material pool stays unresolved."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: linked_suppliers
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign evidence-matched quantities with the actual supplier's process boundary. Separate insurer appraisal or coordination from supplied recovery, repair, replacement or salvage activities and deduplicate host, equipment, travel, energy, and waste treatment where already included."
+    source_ids:
+      - direct-line-policy-1225
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_term
+      process_id: "administer"
+      flow_role: "collision_cover_term"
+      record_type: "policy register, certificate, schedule, effective wording and claim register crosswalk"
+      raw_fields: "pseudonymous policy and vehicle keys, insurer, term dates, component, vehicle use, scope, limit and excess, binding and cancellation dates, amendments, status, claim links and cutoff"
+      collection_method: "Match actual continuous cover through scheduled expiry and join reports and dispositions by original term key and loss date. Use a reconciled register to verify terms without claims."
+      unit: "item"
+      frequency: "per term, amendment and cutoff"
+      temporal_coverage: "application through expiry and claim follow-up through cutoff"
+      site_scope: "actual insurer and authorized system records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "effective dated and reconciled records"
+    - protocol_id: cp_terms_work
+      process_id: "underwrite"
+      flow_role: "term and cohort activity"
+      record_type: "case tasks, staffing and shared operating logs"
+      raw_fields: "term or application key, activity type, outcome, component, interval, site, measured duration, supplier, pool and full driver denominator"
+      collection_method: "Join application, issued terms, servicing and claims tasks through cutoff, including measurable work for unsuccessful attempts and other cohort outcomes. Compute denominators across all users of each pool."
+      unit: "task minute"
+      frequency: "per task and pool interval"
+      temporal_coverage: "activity preceding inception through cutoff, including late reporting"
+      site_scope: "actual insurer and contractor sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "task logs, auditable crosswalk and full pool reconciliation"
+    - protocol_id: cp_claim
+      process_id: "claims"
+      flow_role: "claim disposition and financial control"
+      record_type: "linked claim, valuation, appeal, cash and reconciliation ledgers"
+      raw_fields: "claim and term keys, loss and notice dates, peril, decision, valuation, excess, authorized payees, obligation and payment statuses, booked and paid dates, due amounts, offsets, recoveries, reopenings and closing evidence"
+      collection_method: "Verify attributable claim work and trace the original own-damage obligation across linked settlement events and payees. Separate directives, revised offers and actual payments, reconcile separate compensation and interest, and identify other component work."
+      unit: "claim records and recorded currency"
+      frequency: "per claim event and cutoff"
+      temporal_coverage: "in-term loss with records followed to cutoff"
+      site_scope: "authorized insurer and supplier records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched decisions, disbursement evidence and claim ledger"
+    - protocol_id: cp_inspection
+      process_id: "claims"
+      flow_role: "damage_inspection"
+      record_type: "commissioned inspection order and completion record"
+      raw_fields: "supplier, claim key, date, scope, location, completed units and included travel or support"
+      collection_method: "Join each completed external inspection to a scoped claim, separate desktop valuation and identify the included stages."
+      unit: "item"
+      frequency: "per completed inspection"
+      temporal_coverage: "actual claim activity through cutoff"
+      site_scope: "supplier activity locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "order, completion record and supplier boundary"
+    - protocol_id: cp_power
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "electricity meter and utility or landlord record"
+      raw_fields: "site, delivery characteristics, meter, interval, kWh and usage driver"
+      collection_method: "Match delivery and meter interval to actual operating scope and reconcile total metered use to site allocation."
+      unit: "kWh"
+      frequency: "meter interval"
+      temporal_coverage: "attributable operating intervals through cutoff"
+      site_scope: "actual metered sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter, bill and full allocation"
+    - protocol_id: cp_compute
+      process_id: "support"
+      flow_role: "hosted_compute"
+      record_type: "supplier contract and usage log"
+      raw_fields: "supplier, service region, interval, logged vCPU-hours, covered hardware and energy, workload key"
+      collection_method: "Match actual workload and service coverage. Treat different evidenced computing units as distinct exchanges when they cannot be converted on a documented basis."
+      unit: "vCPU-hour"
+      frequency: "usage interval"
+      temporal_coverage: "attributable computing intervals through cutoff"
+      site_scope: "actual supplier facility or evidenced region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier contract and usage logs"
+    - protocol_id: cp_water
+      process_id: "support"
+      flow_role: "office_water"
+      record_type: "site water meter and utility record"
+      raw_fields: "site, supply, meter interval, volume and site-use driver"
+      collection_method: "Reconcile actual deliveries and allocate with the substantiated use driver."
+      unit: "m3"
+      frequency: "metering interval"
+      temporal_coverage: "attributable operating intervals through cutoff"
+      site_scope: "actual supplied sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "consumption records and driver"
+    - protocol_id: cp_paper
+      process_id: "support"
+      flow_role: "copy_paper"
+      record_type: "stock and issues records"
+      raw_fields: "site, dates, mass or sheet count, dimensions, grammage and work attribution"
+      collection_method: "Reconcile actual issues and use and retain any count to mass calculation evidence."
+      unit: "kg"
+      frequency: "issue and stock interval"
+      temporal_coverage: "attributable operating intervals through cutoff"
+      site_scope: "actual consuming sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "source measurements and conversion records"
+    - protocol_id: cp_paper_waste
+      process_id: "support"
+      flow_role: "waste_paper"
+      record_type: "segregated waste handoff record"
+      raw_fields: "site, generation and handoff dates, stream, mass, processor, route and allocation basis"
+      collection_method: "Match measured waste to the observed work, collection and treatment route. Record post-cutoff handoff where needed to evidence treatment of waste generated before cutoff."
+      unit: "kg"
+      frequency: "per collection"
+      temporal_coverage: "attributable generation and documented handoff"
+      site_scope: "actual sites and waste processor"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "waste note and route evidence"
+  calculation_rules:
+    - id: eligible_terms
+      applies_to: "collision_cover_term"
+      rule: "Fix a cohort before sampling by common terms, comparable completed duration, effective inception window and risk-carrier and vehicle scope. Reconcile the original term roster to actual expiry and claims through the declared cutoff. D is the finite positive count of unique eligible policy–vehicle–term keys. Count evidenced no-claim terms and terms with completed attributable claim work once. An offer, duplicate, midterm cancellation, vehicle replacement without separate continuous covered term, excluded route or unverified outcome supplies no completed term. Separate shorter delivered exposures. When material pending, reopened, unreported or unmatched cases could change the completeness of work, keep the cohort result incomplete."
+      inputs:
+        - cp_term
+        - cp_terms_work
+        - cp_claim
+      output: "D eligible completed insurance terms in items"
+      source_ids:
+        - direct-line-policy-1225
+        - fos-drn-5356897
+    - id: claim_reconciliation
+      applies_to: "claim disposition"
+      rule: "For each claim match covered loss and contractual adjustments to the recorded own-damage obligation. Compare net due after applicable excess and authorized offsets to verified net indemnity payments across beneficiaries, reconciled remaining balance and documented reversals. Record recoveries, interest and compensation separately. Flag unexplained or pending balances and reopening. No financial figure is a physical inventory quantity."
+      inputs:
+        - cp_term
+        - cp_claim
+      output: "verified claim disposition and separable handling work"
+      source_ids:
+        - fos-drn-5356897
+        - direct-line-policy-1225
+    - id: exchange_per_term
+      applies_to: "foreground inventory"
+      rule: "For each exchange, add the directly assigned cohort quantity and the sum of each shared pool quantity multiplied by its evidenced cohort share. Divide by the same D for the roster and cutoff above. Use compatible units and reporting periods and include observed in-scope work after expiry through cutoff. Validate quantity and driver inputs as finite and physically admissible. Do not divide by claim count or payout. A missing material amount, justified share, identity or supplier boundary leaves the normalized dataset incomplete."
+      inputs:
+        - cp_term
+        - cp_terms_work
+        - cp_claim
+        - cp_inspection
+        - cp_power
+        - cp_compute
+        - cp_water
+        - cp_paper
+        - cp_paper_waste
+      output: "attributable quantity of each exchange per reference flow"
+      source_ids:
+        - ghg-product-standard
+        - direct-line-policy-1225
+  data_quality_requirements:
+    - id: dq_terms
+      applies_to: "service cohort"
+      requirement: "Verify the policy and vehicle roster, cover continuity, terms, collision separability, duration and policy versions. Retain eligibility and unsuccessful application decisions and separately record other delivered exposures."
+      evidence: "certificate, schedule, effective wording, term and underwriting records"
+    - id: dq_claims
+      applies_to: "claims and cutoff"
+      requirement: "Report loss, notice, work, payment and closure timing separately. Reconcile no reported claim, denied, withdrawn, completed, pending and reopened statuses. Justify the cutoff using observed reporting and closure development. Revisit the whole affected cohort if later events materially alter it."
+      evidence: "versioned term and claim ledgers and accrual and payment reconciliation"
+    - id: dq_inventory
+      applies_to: "quantities and supplier coverage"
+      requirement: "Record work locations, actual amounts, units, identity, supplier coverage and the allocation driver or absent-pathway evidence. Keep unresolved values unresolved. The public decision and wording supply no operating quantity, range, representative exposure or resource share."
+      evidence: "operational records, unit evidence, supplier records and allocation reconciliation"
+    - id: dq_access
+      applies_to: "personal information"
+      requirement: "Use pseudonymous term and claim keys and aggregate published outputs. Keep personal, claim, payment and vehicle identifiers in access-controlled study records."
+      evidence: "authorized records and documented evidence controls"
+validation_rules:
+  - rule_id: validate_cover
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check insurer and policyholder roles, policy, private car, actual effective cover and contract dates, and distinguish the collision component from liability and other cover. Require comparable term durations and separately traceable or supportably allocated workloads."
+    source_ids:
+      - unsd-cpc3-motor-insurance
+      - direct-line-policy-1225
+  - rule_id: validate_claim
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match loss dates, claim status and process records to the original term. Validate payee splits, actual payments, offsets and outstanding obligations without adding term items. Reject using an unconfirmed later directive as payment proof. Require documented closure or a cohort incompleteness finding where unresolved work or evidence is material."
+    source_ids:
+      - fos-drn-5356897
+      - direct-line-policy-1225
+  - rule_id: validate_basis
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify one item for each eligible policy–vehicle term and a finite positive denominator from the complete roster. Check that the numerator captures assigned work and the same cohort and cutoff, including materially late processing, with shared driver totals, shares, records and physical or supplier activity units reconciled."
+    source_ids:
+      - direct-line-policy-1225
+      - ghg-product-standard
+  - rule_id: validate_exchanges
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify material distinct exchange identities, quantities and supplier coverage, including commissioning relationships and the vehicle-system boundary. Reject monetary proxies, unsubstantiated zeroes and duplicate supplier coverage. Leave a result incomplete if material exchanges or allocation remain unresolved."
+    source_ids:
+      - fos-drn-5356897
+      - ghg-product-standard
+  - rule_id: validate_use
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require comparable market, terms, cover scope, duration, claim development and activities for comparison or substitution. Exclude use as an industry average or for unrelated insurance and vehicle activities."
+    source_ids:
+      - unsd-cpc3-motor-insurance
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "Attributional operating inventory per completed term of direct first-party private car collision damage cover"
+  downstream_use: "Operating insurance service input for a study with matched coverage, period and claim boundaries"
+  allowed_use: "Verified cohort of comparable UK private passenger car policy–vehicle terms with separately evidenced collision cover and attributable operations"
+  excluded_use: "General motor insurance, third-party or cargo risk, GAP, loans, financial losses or financed emissions, or a substitute inventory for cars, repair, replacement or salvage"
+  required_metadata: "Insurer, market and effective terms, eligible vehicle use, term duration, risks and valuation, D, cohort and cutoff, claims mix, locations and supplier boundaries"
+  required_quality_disclosure: "Verification coverage, claims maturity and pending or late cases, shared pool drivers and sensitivity, physical procurement boundaries and unresolved exchanges"
+  update_trigger: "Changed cover, renewal or claims process, material late claim or reopening, new supplier or allocation data or verified exchange identity"
+data_sources:
+  - id: "unsd-cpc3-motor-insurance"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, p. 386, subclasses 71331–71334](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=386)"
+    used_for: "Motor risk underwriting scope and neighboring transport, freight and property edges"
+  - id: "fos-drn-5356897"
+    type: "official_guidance"
+    reference: "[Financial Ombudsman Service decision DRN-5356897, pp. 1–2, What happened and Putting things right](https://www.financial-ombudsman.org.uk/decision/DRN-5356897.pdf)"
+    used_for: "Actual provider, insured car collision loss and private claim, initial split disbursement, case valuation and coverage, and limits on what a later directive proves"
+  - id: "direct-line-policy-1225"
+    type: "standard"
+    reference: "[Direct Line car insurance policy booklet DL 1225, pp. 5, 7–8, 12–14, 21–22, 40 and 45](https://assets.directline.com/motor-docs/policy-booklet-1225.pdf)"
+    used_for: "Authentic U K Insurance Limited wording showing that actual certificate and schedule specify effective dates and cover, distinct liability and accidental damage, and claims and payment arrangements. Complementary wording only."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, 2011, chapters 6–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Service unit, attributable process boundary, data quality and allocation principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:00bbb5263fb532acbfe3c467a0393561e77da64f001d16855030811f4ebc47df"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6542"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6542
+          line: 58
+          column: 1
+        end:
+          offset: 10424
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The insurer begins attributable risk review for the named private car collision component, matched to its eventual term or to an unsuccessful application in the same route. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Operating service attributable to a separately evidenced UK private passenger car first-party collision coverage component |\n| recursive_input_rule | Record an outsourced work package through its verified activity boundary once. Keep risk transfer under reinsurance and any other policy that pays separately as distinct financial and service arrangements. |\n| upstream_dataset_requirement | Match material electricity, facilities, computing, equipment, supplies, outsourced inspection and waste treatment to actual suppliers, delivery regions and activities. |\n| disclosure | Declare effective cover duration, claim development and cutoff, failed applications and shortened terms, outcome mix, procurement and supplier boundaries, and unresolved inventory evidence. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `underwriting_boundary` | Include attributable eligibility and risk review, issuing the contract, activation, verification, endorsements and termination administration. Reconcile the application roster and allocate attempted but unsuccessful work for this route to the corresponding issuance pool. Split work directly attributable to shortened or different supplied terms into documented separate activities and include those activities in relevant shared pool denominators. | direct-line-policy-1225; ghg-product-standard |\n| `claim_boundary` | Attribute first-party collision work from notification and eligibility through appraisal, valuation, decision, any applicable appeal, payment reconciliation and documented disposition. Link work by loss date and policy–vehicle–term even when notified, paid or reopened after the term expires. Include denied or withdrawn claim processing when the records show it was incurred for the scoped cover. An open material dispute, open material payment or materially immature reporting window leaves the cohort incomplete. | fos-drn-5356897; direct-line-policy-1225 |\n| `supplier_boundary` | Include actual insurer or commissioned claim-handling work such as vehicle damage appraisal once. Where the insurer actually commissions or performs recovery, repair, replacement or salvage under the component, identify and quantify any attributable material service and its distinct vehicle-system boundary before linking it once. Keep independent vehicle activity outside this inventory and do not infer physical activity from reimbursement, an invoice amount, a total-loss classification or policy options alone. Flag unresolved material scope or activity. | direct-line-policy-1225; fos-drn-5356897; ghg-product-standard |\n| `financial_boundary` | Reconcile relevant premium and settlement entries for documentary control. Distinguish original indemnity, payees, excess, reversals, refunds, adjustments, later payments, recoveries, interest and compensation. Record only attributable operating work and physical or evidenced supplier activity in inventory. Exclude underwriting of other components, how the car was financed, and any investment portfolio, capital transfer or financed emissions. | fos-drn-5356897; direct-line-policy-1225 |\n| `resources_boundary` | Screen all relevant sites, remote work, digital hosting and networks, owned equipment and its supply and retirement, water, distinct heating and fuel flows, refrigerant loss, office materials, mail, travel and waste. Add each material exchange individually. Match physical or supplier amounts to the actual work and omit overlap with already inventoried suppliers. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 258
+              line: 8
+              column: 35
+          text: "# Motor vehicle insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6542
+              line: 58
+              column: 1
+            end:
+              offset: 6563
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16897"
+      family: "allocation"
+      span:
+        start:
+          offset: 16897
+          line: 225
+          column: 1
+        end:
+          offset: 18378
+          line: 233
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `direct_assignment` | Assign separately identified term, claim and component work and resources directly first. Use coverage and claim records to distinguish other policy components and record shared stages explicitly. Treat the policy's financial entries and claim payees as reconciliation fields. | fos-drn-5356897; direct-line-policy-1225; ghg-product-standard |\n| `shared_pool` | Subdivide by site or supplier, function and time. Use observed processing minutes for shared task resources, evidenced occupied workstation time for shared workplace overhead, metered usage for hosting and physically substantiated use or handoff for materials and waste. Divide the cohort driver by the total of the same driver for all activities drawing from that pool, including other coverage. Require a finite positive total driver, nonnegative shares and reconciliation of all shares to one. Disclose the driver and sensitivity to plausible alternatives when material. An unmeasured material pool stays unresolved. | ghg-product-standard |\n| `linked_suppliers` | Assign evidence-matched quantities with the actual supplier's process boundary. Separate insurer appraisal or coordination from supplied recovery, repair, replacement or salvage activities and deduplicate host, equipment, travel, energy, and waste treatment where already included. | direct-line-policy-1225; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 258
+              line: 8
+              column: 35
+          text: "# Motor vehicle insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16897
+              line: 225
+              column: 1
+            end:
+              offset: 16937
+              line: 225
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27667"
+      family: "validation"
+      span:
+        start:
+          offset: 27667
+          line: 266
+          column: 1
+        end:
+          offset: 29559
+          line: 276
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_cover` | Check insurer and policyholder roles, policy, private car, actual effective cover and contract dates, and distinguish the collision component from liability and other cover. Require comparable term durations and separately traceable or supportably allocated workloads. | unsd-cpc3-motor-insurance; direct-line-policy-1225 |\n| `validate_claim` | Match loss dates, claim status and process records to the original term. Validate payee splits, actual payments, offsets and outstanding obligations without adding term items. Reject using an unconfirmed later directive as payment proof. Require documented closure or a cohort incompleteness finding where unresolved work or evidence is material. | fos-drn-5356897; direct-line-policy-1225 |\n| `validate_basis` | Verify one item for each eligible policy–vehicle term and a finite positive denominator from the complete roster. Check that the numerator captures assigned work and the same cohort and cutoff, including materially late processing, with shared driver totals, shares, records and physical or supplier activity units reconciled. | direct-line-policy-1225; ghg-product-standard |\n| `validate_exchanges` | Verify material distinct exchange identities, quantities and supplier coverage, including commissioning relationships and the vehicle-system boundary. Reject monetary proxies, unsubstantiated zeroes and duplicate supplier coverage. Leave a result incomplete if material exchanges or allocation remain unresolved. | fos-drn-5356897; ghg-product-standard |\n| `validate_use` | Require comparable market, terms, cover scope, duration, claim development and activities for comparison or substitution. Exclude use as an industry average or for unrelated insurance and vehicle activities. | unsd-cpc3-motor-insurance; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 258
+              line: 8
+              column: 35
+          text: "# Motor vehicle insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27667
+              line: 266
+              column: 1
+            end:
+              offset: 27689
+              line: 266
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "underwriting_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6542"
+      source_span:
+        start:
+          offset: 7731
+          line: 73
+          column: 1
+        end:
+          offset: 8257
+          line: 73
+          column: 527
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "claim_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6542"
+      source_span:
+        start:
+          offset: 8258
+          line: 74
+          column: 1
+        end:
+          offset: 8839
+          line: 74
+          column: 582
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "supplier_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6542"
+      source_span:
+        start:
+          offset: 8840
+          line: 75
+          column: 1
+        end:
+          offset: 9490
+          line: 75
+          column: 651
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "financial_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6542"
+      source_span:
+        start:
+          offset: 9491
+          line: 76
+          column: 1
+        end:
+          offset: 10007
+          line: 76
+          column: 517
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "resources_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6542"
+      source_span:
+        start:
+          offset: 10008
+          line: 77
+          column: 1
+        end:
+          offset: 10422
+          line: 77
+          column: 415
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_16897"
+      source_span:
+        start:
+          offset: 16991
+          line: 229
+          column: 1
+        end:
+          offset: 17358
+          line: 229
+          column: 368
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_16897"
+      source_span:
+        start:
+          offset: 17359
+          line: 230
+          column: 1
+        end:
+          offset: 18021
+          line: 230
+          column: 663
+    - pointer: "/allocation_rules/2"
+      rule_id: "linked_suppliers"
+      identity_kind: "explicit"
+      unit_id: "normative_16897"
+      source_span:
+        start:
+          offset: 18022
+          line: 231
+          column: 1
+        end:
+          offset: 18376
+          line: 231
+          column: 355
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_cover"
+      identity_kind: "explicit"
+      unit_id: "normative_27667"
+      source_span:
+        start:
+          offset: 27743
+          line: 270
+          column: 1
+        end:
+          offset: 28087
+          line: 270
+          column: 345
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_27667"
+      source_span:
+        start:
+          offset: 28088
+          line: 271
+          column: 1
+        end:
+          offset: 28500
+          line: 271
+          column: 413
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_27667"
+      source_span:
+        start:
+          offset: 28501
+          line: 272
+          column: 1
+        end:
+          offset: 28898
+          line: 272
+          column: 398
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_27667"
+      source_span:
+        start:
+          offset: 28899
+          line: 273
+          column: 1
+        end:
+          offset: 29278
+          line: 273
+          column: 380
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_use"
+      identity_kind: "explicit"
+      unit_id: "normative_27667"
+      source_span:
+        start:
+          offset: 29279
+          line: 274
+          column: 1
+        end:
+          offset: 29557
+          line: 274
+          column: 279
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6542"
+      source_span:
+        start:
+          offset: 6542
+          line: 58
+          column: 1
+        end:
+          offset: 6563
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6542"
+      source_span:
+        start:
+          offset: 6591
+          line: 62
+          column: 1
+        end:
+          offset: 7677
+          line: 69
+          column: 207
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16897"
+      source_span:
+        start:
+          offset: 16897
+          line: 225
+          column: 1
+        end:
+          offset: 16937
+          line: 225
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27667"
+      source_span:
+        start:
+          offset: 27667
+          line: 266
+          column: 1
+        end:
+          offset: 27689
+          line: 266
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:00bbb5263fb532acbfe3c467a0393561e77da64f001d16855030811f4ebc47df"
+  generated_content_sha256: "sha256:5280215cac85f3c3864c5818ae9fb9dc5f71749744f9448a83c1d706c0362d87"

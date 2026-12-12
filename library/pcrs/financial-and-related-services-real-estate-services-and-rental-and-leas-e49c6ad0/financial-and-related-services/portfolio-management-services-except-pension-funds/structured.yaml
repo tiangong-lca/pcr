@@ -1,10 +1,922 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71530"
-  title: "Portfolio management services except pension funds"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.portfolio-management-services-except-pension-funds"
+  classification_refs: "CPC 3.0 71530 (narrower)"
+  covered_products: "Separately identifiable fee-based discretionary management of a predominantly cash-equity portfolio for a registered open-end mutual fund"
+  excluded_products: "Pension mandates, materially different investment strategies, advice-only engagements, external brokerage and clearing, custody, transfer agency, and separate fund or shareholder administration"
+  representative_product: "One completed and reconciled management month for one managed fund portfolio across its share classes"
+  production_route: "In-force mandate, documented investment decisions and their follow-up, monitoring and exception work, portfolio reporting and fund-month reconciliation"
+  market_state: "Delivered portfolio-management service supplied by an identified investment manager to a fund"
+functional_unit:
+  what: "Deliver discretionary portfolio management for one registered open-end mutual fund with a predominantly cash-equity mandate"
+  how_much: "One unique fund-month across all classes sharing the same managed portfolio"
+  how_well: "Verify an in-force mandate, actual monitoring and decision records, order instructions where applicable, evidence of portfolio oversight or reporting and a reconciled advisory fee ledger for the same fund-month"
+  how_long_or_cycle: "One complete contractual monthly accrual interval, with evidence of closing review and reconciled final postings linked back to that interval"
+  reference_flow_link: "managed_fund_month"
+system_boundary:
+  rules:
+    - rule_id: boundary_decision
+      applies_to: "foreground_system_boundary"
+      rule: "Include investment research demonstrably used by the mandate, portfolio construction, asset selection, risk checks, rebalance and hold decisions, manager-side order instructions and portfolio-level compliance and exceptions needed to deliver them. Link instructions and review outcomes to the retained records without pulling in intermediary execution, clearing, settlement or safekeeping."
+      source_ids:
+        - dodge-cox-advisory-agreement-2022
+        - dodge-cox-prospectus-2025
+        - unsd-cpc3-71530
+    - rule_id: boundary_close
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual manager-side review and reporting to the fund and reconciliation of the in-scope service for the month. Use holdings and confirmations from the separate fund accountant or custodian as corroboration when applicable. Include the manager's work to read and reconcile them. Attribute delayed close work to the underlying month once."
+      source_ids:
+        - dodge-cox-advisory-agreement-2022
+        - dodge-cox-stock-fund-2025
+        - dodge-cox-renewal-2025
+    - rule_id: boundary_separate
+      applies_to: "foreground_system_boundary"
+      rule: "Separate class-specific administration, fund accounting and transfer agency, subscriptions and redemptions processing, distribution, advisory work outside this mandate, and research produced for separate products. Split common staff, files and systems by evidenced use. A provider name or combined expense caption alone cannot assign work to the mandate."
+      source_ids:
+        - dodge-cox-admin-agreement-2022
+        - dodge-cox-stock-fund-2025
+        - dodge-cox-renewal-2026
+    - rule_id: boundary_positions
+      applies_to: "foreground_system_boundary"
+      rule: "Treat securities, notional exposures, cash reserves, net assets, turnover, fees, dividends, distributions and returns as financial evidence or descriptors. The operations of owned or financed issuers, their products and financed emissions lie outside the service inventory."
+      source_ids:
+        - unsd-cpc3-71530
+        - dodge-cox-stock-fund-2025
+        - ghgp-product
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable workplace, endpoint, data and compute resources, other demonstrated upstream services and physical supplies, and attributable waste treatment. Use actual staff and supplier locations. Screen site and provider inventories for omitted material resources and repeated coverage."
+      source_ids:
+        - dodge-cox-renewal-2026
+        - ghgp-product
+boundary_abstraction:
+  declared_starting_condition: "A registered open-end fund has a dated, in-force discretionary mandate and a documented opening portfolio and agreed investment constraints for the declared month."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Discretionary service for one predominantly cash-equity fund portfolio, from opening mandate and holdings through period close"
+  recursive_input_rule: "The opening securities and cash positions are record inputs. For any purchased service substantively delivering part of the mandate, identify its recipient, task and distinct resource coverage and include equivalent work once in the overall unit. A shared internal team or subcontractor does not create a second reference output."
+  upstream_dataset_requirement: "Link evidenced compatible supply for electricity, equipment, purchased digital services and consumables, and treatment of attributable waste as applicable. Specify service or facility boundary and actual region and period before linkage."
+  disclosure: "Declare supplier and recipient, mandate and share-class scope, operating and supplier sites, decision and reporting evidence, monthly accrual and cutoff, consumed supplier services, separated activities, and material coverage gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed discretionary cash-equity mutual fund management service for one fund-month"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "legal manager and fund series"
+    - "signed mandate and effective dates"
+    - "registered open-end fund and predominant direct cash-equity strategy"
+    - "class-to-portfolio coverage"
+    - "monthly interval and time zone"
+    - "fund oversight or reporting evidence"
+    - "advisory fee basis and reconciliation status"
+    - "included activities and operating and supplier geographies"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_fund_month
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique eligible fund portfolio and complete reconciled management month once using cp_close. Join multiple classes and internal teams to that same count. Report a partial or unreconciled month separately."
+  - id: retain_units
+    applies_to: "foreground exchanges"
+    required_property_ref:
+      name: "Observed physical property or metered service quantity"
+      uuid: ""
+    required_unit: "Documented unit"
+    rule: "Keep energy, material, waste and supplier usage in evidence-matched units. Use monthly advisory charges, securities values, asset balances and ordinary financial cash flows only as contextual or reconciliation records."
+process_map:
+  - id: mandate_delivery
+    name: "Discretionary management and fund-month close"
+    inclusion: "required"
+    inclusion_condition: "Actual effective mandate with a complete, evidenced month"
+    role: "foreground service"
+    quantitative_reference: "managed_fund_month"
+  - id: operating_support
+    name: "Attributable site and supplier resources"
+    inclusion: "required"
+    inclusion_condition: "Screen actual manager and provider operations for each eligible month"
+    role: "foreground and upstream supply"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: mandate_delivery
+    label: "Discretionary management and fund-month close"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: managed_fund_month
+          role: "Reconciled discretionary fund management month"
+          name: "Completed discretionary cash-equity mutual fund management service for one fund-month"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Release one reference item for the same fund, mandate and month evidenced by the activity records and financial close."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_close
+              source_ids:
+                - dodge-cox-advisory-agreement-2022
+                - dodge-cox-stock-fund-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: operating_support
+    label: "Attributable site and supplier resources"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Imported office electricity"
+          name: "Grid electricity delivered to the manager workplace"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use metered imported kWh for the actual delivery and voltage, with grid region and coverage. Share the measured workplace load using evidenced occupancy or segregated load, including directly powered hardware once."
+          amount:
+            expression: "Attributable imported kWh"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: market_data_feed
+          role: "Purchased equity-market data feed"
+          name: "Electronic equity-market data feed service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record this purchased service when its contract and usage show data actually supplied to the mandate. Use supported feed-months when applicable, with observed beneficiary usage to split shared access. An entitlement by itself is not evidence of use."
+          amount:
+            expression: "Attributable purchased feed-months on the verified supplier unit basis"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_market_data
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased virtual machine computing"
+          name: "Hosted virtual machine computing service"
+          flow_type: "product"
+          property_unit: "Computing time / vCPU-hour"
+          description: "For material hosted virtual machine work actually used by the mandate, match tagged usage and data center region. Trace bundled hardware and power through the supplier inventory once."
+          amount:
+            expression: "Attributable metered vCPU-hours where this is the verified supply unit"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: owned_laptop
+          role: "Production share of an owned notebook computer"
+          name: "Notebook computer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the manufacturing inventory through evidenced service lifetime and relative usage. Capture electricity for use in the relevant site or energy pathway once."
+          amount:
+            expression: "Attributable fraction of the manufactured notebook computer"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: office_paper
+          role: "Purchased uncoated copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record observed consumption for analysis or management reporting where present. Convert sheets to mass using actual dimensions and grammage."
+          amount:
+            expression: "Attributable consumed paper mass"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_copy_paper
+          role: "Separated waste copy paper"
+          name: "Waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use documented mass handed to the receiving operator and the applicable route. Include shredding and further treatment only once for a bundled route."
+          amount:
+            expression: "Attributable waste copy paper mass"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_paper
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: discarded_laptop
+          role: "Discarded notebook computer"
+          name: "Waste notebook computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Model documented discarded equipment, with treatment attributed consistently across the corresponding service life and without an additional current-month charge for the same end-of-life quantity. Document any reuse route separately."
+          amount:
+            expression: "Attributable discarded notebook computer mass"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_laptop
+              source_ids:
+                - ghgp-product
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide and attribute resources by actual task, provider, location and interval first. Use tagged meters and job records where available. Include actual decision reviews, exceptions and rework within the applicable month. Count output across all classes sharing the pool."
+    source_ids:
+      - dodge-cox-advisory-agreement-2022
+      - dodge-cox-renewal-2026
+      - ghgp-product
+  - rule_id: allocate_pool
+    applies_to: "foreground_burden_allocation"
+    rule: "For each remaining pool, use a causal activity driver and reconcile the whole denominator. Use observed task minutes for shared decision and research work, metered workload for compute, occupancy or measured load for shared premises where supported, and usage time over the evidenced service life for owned devices. Include unrelated funds, research products and separate administrative work in the pool denominator where they draw from it. Document and test uncertain material shares. Do not use assets, investment fees, revenue or transaction value as operating drivers."
+    source_ids:
+      - dodge-cox-renewal-2026
+      - ghgp-product
+  - rule_id: allocate_once
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign purchased services with a documented boundary and usage share. Count provider hardware, electricity and other burdens once where embedded. Separate on-premises endpoint electricity from cloud energy and reconcile asset production, projected service life and actual retirement treatment. Financial positions and gain are not co-products."
+    source_ids:
+      - ghgp-product
+      - dodge-cox-stock-fund-2025
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_close
+      process_id: "mandate_delivery"
+      flow_role: "managed_fund_month"
+      record_type: "mandate, operational close, and oversight records"
+      raw_fields: "fund series, mandate ID and version, all share classes, period and time zone, close and oversight dates, decision and holdings cross-references, activity changes and approval or review status"
+      collection_method: "Match a signed effective mandate and opening and closing portfolio to actual decision and monitoring logs. Reconcile same-fund closing exception and oversight records including evidence of delivery or receipt where required by the mandate. Compare filings on a consistent accounting basis and resolve material differences using the authorized close records."
+      unit: "item"
+      frequency: "each accounting month and revision"
+      temporal_coverage: "full accrual month and linked close work"
+      site_scope: "manager and fund records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated mandate, workflow trace, reconciled fund close and manager reporting evidence"
+    - protocol_id: cp_work
+      process_id: "mandate_delivery"
+      flow_role: "operating workload"
+      record_type: "decision, order and review logs, task and system usage"
+      raw_fields: "dates, site, fund and team, task type, hold or action, versions, exception status, actual minutes or tagged system usage, shared activity population"
+      collection_method: "Match manager instructions and decisions to actual records. Reconcile material reruns and unattributed shared time. Tag separate administration, execution and other funds, and record work dated after close against its actual service month."
+      unit: "task minute or metered activity unit"
+      frequency: "per task or usage interval"
+      temporal_coverage: "full month and linked close"
+      site_scope: "actual manager teams, work sites and material contractors"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "work log, role map, closed task or supported pending exception, verified pool denominator"
+    - protocol_id: cp_fee
+      process_id: "mandate_delivery"
+      flow_role: "advisory fee evidence"
+      record_type: "advisory ledger, fund payable and settlement records"
+      raw_fields: "daily accrual, applicable rate and basis, reversals and waivers, opening and closing payable, dated settlements, adjustments and separate administration entries"
+      collection_method: "Match authorized fund and manager records by fund, contract and month. Bridge accrual, recognized payable and actual settlement, allowing documented due and payment dates in different intervals. Keep reimbursements and separately charged work identifiable."
+      unit: "recorded currency"
+      frequency: "daily accrual and monthly close or settlement"
+      temporal_coverage: "month, prior balance and linked posted settlements or corrections"
+      site_scope: "manager and fund finance records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled accrual journal, ledger tie-out and settlement record or recorded payable"
+    - protocol_id: cp_electricity
+      process_id: "operating_support"
+      flow_role: "office_electricity"
+      record_type: "meter and utility or landlord record"
+      raw_fields: "site, meter, start and end dates, delivered kWh, grid and voltage, covered loads, fund-month driver and full meter population"
+      collection_method: "Tie the actual meter and billing dates to work sites and reconcile allocated kWh to the metered quantity, including premises shared with other funds."
+      unit: "kWh"
+      frequency: "site metering or billing interval"
+      temporal_coverage: "whole month and linked closing work"
+      site_scope: "observed workplace meter locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter or billing line and load allocation"
+    - protocol_id: cp_market_data
+      process_id: "operating_support"
+      flow_role: "market_data_feed"
+      record_type: "supplier terms, access logs and task links"
+      raw_fields: "supplier and region, feed entitlement and service month, coverage, actual tagged data access and all beneficiaries"
+      collection_method: "Reconcile technically distinct purchased feeds to observed mandate use. Split a shared feed with a verified usage measure and confirm included infrastructure. If the provider uses another metered unit, document the compatible service exchange and use that unit instead."
+      unit: "item for a verified feed-month"
+      frequency: "supplier month and access event"
+      temporal_coverage: "whole month and linked closing work"
+      site_scope: "manager work locations and supplier service region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "service scope, consumption log and documented allocations"
+    - protocol_id: cp_compute
+      process_id: "operating_support"
+      flow_role: "hosted_compute"
+      record_type: "hosting contract and usage meter"
+      raw_fields: "provider, region, workload and task tags, interval, metered virtual processor time and included infrastructure"
+      collection_method: "Reconcile fund workload and provider meter, separate shared workloads by metered activity, and identify compute already included in another purchased service. Where the metered service is different, use its actual separately evidenced exchange and unit."
+      unit: "vCPU-hour"
+      frequency: "provider usage period"
+      temporal_coverage: "whole month and linked closing work"
+      site_scope: "actual data center or documented supplier region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider usage record and infrastructure boundary"
+    - protocol_id: cp_laptop
+      process_id: "operating_support"
+      flow_role: "owned_laptop"
+      record_type: "asset register and usage records"
+      raw_fields: "asset model and serial key, ownership, deployment and retirement dates or supported service life, usage and total lifetime activity"
+      collection_method: "Verify technology and asset history. Attribute the month according to the share of evidenced lifetime use, distinguishing manufacture from in-use electricity. Update forecast service life when actual evidence changes."
+      unit: "item"
+      frequency: "asset entry, monthly use and retirement"
+      temporal_coverage: "whole month and linked closing work"
+      site_scope: "actual asset deployment site and equipment supply geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset and usage register, justified lifetime and production-dataset scope"
+    - protocol_id: cp_paper
+      process_id: "operating_support"
+      flow_role: "office_paper"
+      record_type: "stock and issue records"
+      raw_fields: "site, dates, paper grade, mass or sheet count, area, grammage and actual use"
+      collection_method: "Reconcile stock movements to task usage. Verify the conversion, and distinguish separately contracted print supply."
+      unit: "kg"
+      frequency: "stock or issue interval"
+      temporal_coverage: "whole month and linked closing work"
+      site_scope: "actual office and supplier regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "usage reconciliation and product specification"
+    - protocol_id: cp_waste_paper
+      process_id: "operating_support"
+      flow_role: "waste_copy_paper"
+      record_type: "waste handoff and treatment records"
+      raw_fields: "site, dates, paper stream mass, collector, treatment facility and route, allocation basis"
+      collection_method: "Reconcile recipient and measured amount to actual collection. Split other streams and document paper treatment and coverage."
+      unit: "kg"
+      frequency: "handoff and accounting month"
+      temporal_coverage: "whole month and linked closing work"
+      site_scope: "actual handoff and treatment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "handoff and downstream treatment evidence"
+    - protocol_id: cp_waste_laptop
+      process_id: "operating_support"
+      flow_role: "discarded_laptop"
+      record_type: "asset disposition and waste handoff"
+      raw_fields: "asset key and model, status, actual waste mass or documented equipment weight, handoff date, reuse or disposal route, life and workload allocation"
+      collection_method: "Join the retired asset to treatment or handoff evidence and tie shares to modelled lifetime use. Distinguish actual reuse from disposal and trace treatment coverage once."
+      unit: "kg"
+      frequency: "disposition and review at month close"
+      temporal_coverage: "whole month and linked closing work"
+      site_scope: "actual asset disposition and handler locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset record and verified destination"
+  calculation_rules:
+    - id: fund_month_count
+      applies_to: "management output"
+      rule: "Count one qualifying key defined by fund series, managed portfolio and complete contractual month under an effective mandate. Merge class, order and confirmed trade records into the same key. Exclude duplicate, partial or materially unreconciled units from any complete published result. An evidenced hold decision still qualifies when all other conditions hold."
+      inputs:
+        - cp_close
+        - cp_work
+        - cp_fee
+      output: "positive count of reconciled fund-months"
+      source_ids:
+        - dodge-cox-advisory-agreement-2022
+        - dodge-cox-stock-fund-2025
+    - id: pool_quantities
+      applies_to: "foreground exchanges"
+      rule: "For each exchange and eligible key, add direct quantity to each shared physical pool quantity multiplied by the key's driver divided by the driver sum for all activities served by that pool. Verify disjoint pool boundaries and that attribution sums back to the whole. For an explicitly declared comparable group, sum all attributable quantities and divide by its positive reconciled fund-month count. Preserve original exchange units."
+      inputs:
+        - cp_close
+        - cp_work
+        - cp_electricity
+        - cp_market_data
+        - cp_compute
+        - cp_laptop
+        - cp_paper
+        - cp_waste_paper
+        - cp_waste_laptop
+      output: "quantity of each exchange per reference flow"
+      source_ids:
+        - dodge-cox-renewal-2026
+        - ghgp-product
+    - id: reconcile_fee
+      applies_to: "advisory activity and financial evidence"
+      rule: "Reconcile closing advisory payable to opening advisory payable plus actual daily advisory accruals and signed fee adjustments, less advisory settlements, with any other differences separately supported. A verified adjustment or waiver does not create or cancel a delivered month. Keep financial amounts outside the physical inventory and never derive a monthly payment from an annual sum."
+      inputs:
+        - cp_fee
+        - cp_close
+      output: "verified monthly service fee and settlement status"
+      source_ids:
+        - dodge-cox-advisory-agreement-2022
+        - dodge-cox-stock-fund-2025
+  data_quality_requirements:
+    - id: dq_mandate
+      applies_to: "delivered fund-month"
+      requirement: "Preserve original mandate dates, fund, class-to-portfolio identity, discretion and the in-force version. Reconcile opening and closing positions, actual decisions or evidence of an active hold, oversight records, accounting periods and fee adjustments."
+      evidence: "authorized manager and fund records across the same period"
+    - id: dq_operations
+      applies_to: "operating geography and upstream resource attribution"
+      requirement: "Verify actual sites, task and provider usage, meter boundary and dates, equipment use period, and the full population sharing a pool. Use local or supplier-matched background per exchange. Disclose model scope, material gaps and uncertainty."
+      evidence: "rosters, meters, contracts and usage records, site and supplier boundaries, asset and treatment evidence"
+    - id: dq_trace
+      applies_to: "private commercial and portfolio records"
+      requirement: "Retain auditable evidence keys and versions under access controls. Publish aggregated service descriptors and activity coverage without account identifiers or restricted order and position details."
+      evidence: "traceable source register and redaction record"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify a registered open-end fund, eligible cash-equity strategy and actual delegated investment authority. Trace a dated mandate to manager decisions within the same declared monthly interval. Reject an advice-only letter, pension mandate or standalone custody or execution record as the reference service."
+    source_ids:
+      - unsd-cpc3-71530
+      - dodge-cox-advisory-agreement-2022
+      - dodge-cox-prospectus-2025
+  - rule_id: validate_close
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match actual manager work, closing oversight evidence and separate advisory fee reconciliation to the same fund-month. Flag unresolved material differences. Count one unique portfolio-month across classes and prevent distinct billing dates, cash transfers, class reports or split trades from increasing the count. Reject an annual aggregate divided by twelve as a monthly fee, cash or activity observation."
+    source_ids:
+      - dodge-cox-stock-fund-2025
+      - dodge-cox-renewal-2025
+  - rule_id: validate_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile direct and allocated resources, periods, units, actual locations and shared pool drivers. Catch leased and owned or provider overlap, duplicated treatment and unsupported zeros. A missing material amount, method, flow identity or supplier boundary keeps linked inventory incomplete."
+    source_ids:
+      - dodge-cox-renewal-2026
+      - ghgp-product
+  - rule_id: validate_use
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify declared mandate, strategy, period, decision workflow and operations compatibility. Reject use as financed-emissions data, per-dollar investment performance, a class administration factor or a generic factor for every portfolio-management service."
+    source_ids:
+      - unsd-cpc3-71530
+      - dodge-cox-stock-fund-2025
+      - ghgp-product
+published_dataset_profile:
+  dataset_role: "Attributional manager operations inventory for one reconciled discretionary cash-equity fund-month"
+  downstream_use: "secondary_dataset or background_dataset for separately modelled eligible purchased portfolio-management operations"
+  allowed_use: "Match one complete management month with a comparable strategy, mandate, service and resource boundary"
+  excluded_use: "Financed emissions, fund performance, trading or custody, shareholder administration, separate retirement mandates, or substitution across materially different strategies and operating geographies"
+  required_metadata: "Fund type, mandate, fee and portfolio unit and reporting cadence, period, strategy and included work, provider roles, geography and allocation basis"
+  required_quality_disclosure: "Observed versus allocated activity, missing or estimated coverage, provider boundaries, monthly reconciliation, and adverse effects of pooling on comparability"
+  update_trigger: "Material change in mandate, portfolio route, discretion or reporting, fee separation, delivery sites, supplier infrastructure, or evidence supporting inventory or allocation"
+data_sources:
+  - id: "unsd-cpc3-71530"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 390, subclass 71530](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=390)"
+    used_for: "CPC scope, examples and explicit exclusion of pension management, advice-only and brokerage"
+  - id: "dodge-cox-advisory-agreement-2022"
+    type: "dataset"
+    reference: "[Dodge & Cox Funds, executed May 1, 2022 Investment Advisory Agreement, SEC Exhibit 99(d)(1), §§1–4, 6 and Schedule A](https://www.sec.gov/Archives/edgar/data/29440/000119312522127924/d246662dex99d1.htm)"
+    used_for: "Named fund and supplier, delegated authority, reporting, fee and trade-instruction boundary"
+  - id: "dodge-cox-admin-agreement-2022"
+    type: "dataset"
+    reference: "[Dodge & Cox Funds, May 1, 2022 Administrative and Shareholder Services Agreement, SEC Exhibit 99(d)(2), §§1–4 and Annexes A–C](https://www.sec.gov/Archives/edgar/data/29440/000119312522127924/d246662dex99d2.htm)"
+    used_for: "Separate administration and shareholder services, including service and provider roles"
+  - id: "dodge-cox-prospectus-2025"
+    type: "dataset"
+    reference: "[Dodge & Cox Funds, May 1, 2025 prospectus and SAI, Stock Fund Principal Investment Strategies and Fund Management, SAI Investment Advisory Services](https://www.sec.gov/Archives/edgar/data/29440/000119312525107950/d44849d497.htm)"
+    used_for: "Named equity committee, disclosed mandate, permitted ancillary instruments, share classes and fee separation"
+  - id: "dodge-cox-renewal-2025"
+    type: "dataset"
+    reference: "[Dodge & Cox Funds N-CSR, June 30, 2025, Item 7(a), Stock Fund, Board Approval of Investment Advisory Agreement](https://www.sec.gov/Archives/edgar/data/29440/000114554925055956/8dde668d05e2be6.htm)"
+    used_for: "June 11, 2025 vote continuing the agreement from July 1, 2025"
+  - id: "dodge-cox-stock-fund-2025"
+    type: "dataset"
+    reference: "[Dodge & Cox Funds N-CSR, December 31, 2025, Item 7(a), Stock Fund audited statements pp. 1–5 and Notes 1, 3 and 7](https://www.sec.gov/Archives/edgar/data/29440/000002944026000002/8de7a3fff0d1081.htm)"
+    used_for: "Actual portfolio, annual advisory and separate administration expenses, fee cadence and realized aggregate trading activity"
+  - id: "dodge-cox-december-portfolio-2025"
+    type: "dataset"
+    reference: "[Dodge & Cox Stock Fund NPORT-P, December 31, 2025, accession 0001193125-26-080198, series and class header, Parts A and C](https://www.sec.gov/Archives/edgar/data/29440/000119312526080198/primary_doc.xml)"
+    used_for: "Same fund series and share classes, one month-end portfolio, corroboration of actual delivered period conditions"
+  - id: "dodge-cox-renewal-2026"
+    type: "dataset"
+    reference: "[Dodge & Cox Funds N-CSR, June 30, 2026, Item 7(a), Stock Fund, Board Approval of Investment Advisory Agreement, pp. 12–13](https://www.sec.gov/Archives/edgar/data/29440/000002944026000005/8df07b5f1c23edd.htm)"
+    used_for: "June 10, 2026 continuation vote, disclosed shared operations and lack of management cost accounting by fund"
+  - id: "ghgp-product"
+    type: "standard"
+    reference: "[WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 6–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Unit of analysis, resource boundary, activity records and allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:591385e3e8e420f1a5f49e818fd376dfe5aef64dbf2c833a3ec4063fdda187f2"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7387"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7387
+          line: 58
+          column: 1
+        end:
+          offset: 10946
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A registered open-end fund has a dated, in-force discretionary mandate and a documented opening portfolio and agreed investment constraints for the declared month. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Discretionary service for one predominantly cash-equity fund portfolio, from opening mandate and holdings through period close |\n| recursive_input_rule | The opening securities and cash positions are record inputs. For any purchased service substantively delivering part of the mandate, identify its recipient, task and distinct resource coverage and include equivalent work once in the overall unit. A shared internal team or subcontractor does not create a second reference output. |\n| upstream_dataset_requirement | Link evidenced compatible supply for electricity, equipment, purchased digital services and consumables, and treatment of attributable waste as applicable. Specify service or facility boundary and actual region and period before linkage. |\n| disclosure | Declare supplier and recipient, mandate and share-class scope, operating and supplier sites, decision and reporting evidence, monthly accrual and cutoff, consumed supplier services, separated activities, and material coverage gaps. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_decision` | Include investment research demonstrably used by the mandate, portfolio construction, asset selection, risk checks, rebalance and hold decisions, manager-side order instructions and portfolio-level compliance and exceptions needed to deliver them. Link instructions and review outcomes to the retained records without pulling in intermediary execution, clearing, settlement or safekeeping. | dodge-cox-advisory-agreement-2022; dodge-cox-prospectus-2025; unsd-cpc3-71530 |\n| `boundary_close` | Include actual manager-side review and reporting to the fund and reconciliation of the in-scope service for the month. Use holdings and confirmations from the separate fund accountant or custodian as corroboration when applicable. Include the manager's work to read and reconcile them. Attribute delayed close work to the underlying month once. | dodge-cox-advisory-agreement-2022; dodge-cox-stock-fund-2025; dodge-cox-renewal-2025 |\n| `boundary_separate` | Separate class-specific administration, fund accounting and transfer agency, subscriptions and redemptions processing, distribution, advisory work outside this mandate, and research produced for separate products. Split common staff, files and systems by evidenced use. A provider name or combined expense caption alone cannot assign work to the mandate. | dodge-cox-admin-agreement-2022; dodge-cox-stock-fund-2025; dodge-cox-renewal-2026 |\n| `boundary_positions` | Treat securities, notional exposures, cash reserves, net assets, turnover, fees, dividends, distributions and returns as financial evidence or descriptors. The operations of owned or financed issuers, their products and financed emissions lie outside the service inventory. | unsd-cpc3-71530; dodge-cox-stock-fund-2025; ghgp-product |\n| `boundary_resources` | Include attributable workplace, endpoint, data and compute resources, other demonstrated upstream services and physical supplies, and attributable waste treatment. Use actual staff and supplier locations. Screen site and provider inventories for omitted material resources and repeated coverage. | dodge-cox-renewal-2026; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 53
+          text: "# Portfolio management services except pension funds"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7387
+              line: 58
+              column: 1
+            end:
+              offset: 7408
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17868"
+      family: "allocation"
+      span:
+        start:
+          offset: 17868
+          line: 228
+          column: 1
+        end:
+          offset: 19377
+          line: 236
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocate_direct` | Subdivide and attribute resources by actual task, provider, location and interval first. Use tagged meters and job records where available. Include actual decision reviews, exceptions and rework within the applicable month. Count output across all classes sharing the pool. | dodge-cox-advisory-agreement-2022; dodge-cox-renewal-2026; ghgp-product |\n| `allocate_pool` | For each remaining pool, use a causal activity driver and reconcile the whole denominator. Use observed task minutes for shared decision and research work, metered workload for compute, occupancy or measured load for shared premises where supported, and usage time over the evidenced service life for owned devices. Include unrelated funds, research products and separate administrative work in the pool denominator where they draw from it. Document and test uncertain material shares. Do not use assets, investment fees, revenue or transaction value as operating drivers. | dodge-cox-renewal-2026; ghgp-product |\n| `allocate_once` | Assign purchased services with a documented boundary and usage share. Count provider hardware, electricity and other burdens once where embedded. Separate on-premises endpoint electricity from cloud energy and reconcile asset production, projected service life and actual retirement treatment. Financial positions and gain are not co-products. | ghgp-product; dodge-cox-stock-fund-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 53
+          text: "# Portfolio management services except pension funds"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17868
+              line: 228
+              column: 1
+            end:
+              offset: 17908
+              line: 228
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29522"
+      family: "validation"
+      span:
+        start:
+          offset: 29522
+          line: 269
+          column: 1
+        end:
+          offset: 31186
+          line: 278
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_scope` | Verify a registered open-end fund, eligible cash-equity strategy and actual delegated investment authority. Trace a dated mandate to manager decisions within the same declared monthly interval. Reject an advice-only letter, pension mandate or standalone custody or execution record as the reference service. | unsd-cpc3-71530; dodge-cox-advisory-agreement-2022; dodge-cox-prospectus-2025 |\n| `validate_close` | Match actual manager work, closing oversight evidence and separate advisory fee reconciliation to the same fund-month. Flag unresolved material differences. Count one unique portfolio-month across classes and prevent distinct billing dates, cash transfers, class reports or split trades from increasing the count. Reject an annual aggregate divided by twelve as a monthly fee, cash or activity observation. | dodge-cox-stock-fund-2025; dodge-cox-renewal-2025 |\n| `validate_inventory` | Reconcile direct and allocated resources, periods, units, actual locations and shared pool drivers. Catch leased and owned or provider overlap, duplicated treatment and unsupported zeros. A missing material amount, method, flow identity or supplier boundary keeps linked inventory incomplete. | dodge-cox-renewal-2026; ghgp-product |\n| `validate_use` | Verify declared mandate, strategy, period, decision workflow and operations compatibility. Reject use as financed-emissions data, per-dollar investment performance, a class administration factor or a generic factor for every portfolio-management service. | unsd-cpc3-71530; dodge-cox-stock-fund-2025; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 53
+          text: "# Portfolio management services except pension funds"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29522
+              line: 269
+              column: 1
+            end:
+              offset: 29544
+              line: 269
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_decision"
+      identity_kind: "explicit"
+      unit_id: "normative_7387"
+      source_span:
+        start:
+          offset: 8807
+          line: 73
+          column: 1
+        end:
+          offset: 9302
+          line: 73
+          column: 496
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_close"
+      identity_kind: "explicit"
+      unit_id: "normative_7387"
+      source_span:
+        start:
+          offset: 9303
+          line: 74
+          column: 1
+        end:
+          offset: 9757
+          line: 74
+          column: 455
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_7387"
+      source_span:
+        start:
+          offset: 9758
+          line: 75
+          column: 1
+        end:
+          offset: 10222
+          line: 75
+          column: 465
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_positions"
+      identity_kind: "explicit"
+      unit_id: "normative_7387"
+      source_span:
+        start:
+          offset: 10223
+          line: 76
+          column: 1
+        end:
+          offset: 10582
+          line: 76
+          column: 360
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7387"
+      source_span:
+        start:
+          offset: 10583
+          line: 77
+          column: 1
+        end:
+          offset: 10944
+          line: 77
+          column: 362
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17868"
+      source_span:
+        start:
+          offset: 17962
+          line: 232
+          column: 1
+        end:
+          offset: 18333
+          line: 232
+          column: 372
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_17868"
+      source_span:
+        start:
+          offset: 18334
+          line: 233
+          column: 1
+        end:
+          offset: 18967
+          line: 233
+          column: 634
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_once"
+      identity_kind: "explicit"
+      unit_id: "normative_17868"
+      source_span:
+        start:
+          offset: 18968
+          line: 234
+          column: 1
+        end:
+          offset: 19375
+          line: 234
+          column: 408
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_29522"
+      source_span:
+        start:
+          offset: 29598
+          line: 273
+          column: 1
+        end:
+          offset: 30008
+          line: 273
+          column: 411
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_close"
+      identity_kind: "explicit"
+      unit_id: "normative_29522"
+      source_span:
+        start:
+          offset: 30009
+          line: 274
+          column: 1
+        end:
+          offset: 30490
+          line: 274
+          column: 482
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_29522"
+      source_span:
+        start:
+          offset: 30491
+          line: 275
+          column: 1
+        end:
+          offset: 30849
+          line: 275
+          column: 359
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_use"
+      identity_kind: "explicit"
+      unit_id: "normative_29522"
+      source_span:
+        start:
+          offset: 30850
+          line: 276
+          column: 1
+        end:
+          offset: 31184
+          line: 276
+          column: 335
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7387"
+      source_span:
+        start:
+          offset: 7387
+          line: 58
+          column: 1
+        end:
+          offset: 7408
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7387"
+      source_span:
+        start:
+          offset: 7436
+          line: 62
+          column: 1
+        end:
+          offset: 8753
+          line: 69
+          column: 249
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17868"
+      source_span:
+        start:
+          offset: 17868
+          line: 228
+          column: 1
+        end:
+          offset: 17908
+          line: 228
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29522"
+      source_span:
+        start:
+          offset: 29522
+          line: 269
+          column: 1
+        end:
+          offset: 29544
+          line: 269
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:591385e3e8e420f1a5f49e818fd376dfe5aef64dbf2c833a3ec4063fdda187f2"
+  generated_content_sha256: "sha256:a3b205fdb20940bd772bf1f011e67fcde913b26ab0e88d60a75356e040943286"

@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-services-for-electricity-transmission
 title:
-  en-US: "Intermediation services for electricity transmission"
-  zh-CN: null
-status: scaffold
+  en-US: "Intermediation of explicit day-ahead France–Switzerland transmission capacity auctions"
+  zh-CN: "法国—瑞士跨境输电容量日前显式拍卖中介服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+version: "0.1.0"
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,39 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85681"
     title: "Intermediation services for electricity transmission"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: completed_auction
+      reason: "Verify a native product flow for one completed delegated directional day-ahead physical transmission capacity auction service. The verified count property and unit group do not establish the product flow identity."
+    - row_id: office_electricity
+      reason: "Verify the electricity flow and energy property for the actual operator office supply region and connection."
+    - row_id: platform_electricity
+      reason: "Verify the electricity flow and energy property for the actual separately metered computing supply region and connection."
+    - row_id: purchased_compute
+      reason: "Verify the purchased virtual CPU service flow and native resource-time property and unit against the actual delivered supplier product."
+    - row_id: server_share
+      reason: "Verify the server hardware flow and mass property for the actual equipment configuration and upstream inventory."
+  evidence_limitations:
+    - "The JAO historical workbook substantiates actual directional aggregate outcomes. Participant notifications, valid rights documents, finality and cancellation status must be verified with the operator before treating an observed auction as eligible."
+    - "CRE approved the December 2024 rule text for France–Switzerland in 2025. Match the governing edition and applicable effective date to the studied delivery date. The January 2022 announcement does not substantiate the newer rule timeline."
+    - "No measured provider activity, eligible study counts, native scoped exchange identities, actual resource amounts, representative ranges or supplier background factors were established. Collect scoped records and reconcile resource pools before producing a dataset."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T12:48:25Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-006.md#cpc-85681
+    code: "85681"
+    mapping_type: narrower
+    scope: 受法瑞输电系统运营商委托的独立拍卖平台，针对同一交割日、法国与瑞士之间一个方向的一场显式日前输电容量拍卖，已交付有效分配结果及适用的权利文件。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-006.json

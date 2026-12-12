@@ -1,10 +1,775 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82130"
-  title: "Legal documentation and certification services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.legal-documentation-and-certification-services"
+  classification_refs: "CPC 3.0 82130 Legal documentation and certification services, narrower scope. The subclass also includes drafting and certification concerning intellectual property and other legal documents."
+  covered_products: "In-person California acknowledgment of a paper commercial deed of trust by an externally engaged private commissioned notary"
+  excluded_products: "Instrument preparation and advice, other types of legal documents and notarial acts, financing, general closing and escrow services, authentication of public documents, and government recording"
+  representative_product: "One signed and sealed acknowledgment certificate on or attached to a commercial deed of trust and handed off to its designated recipient"
+  production_route: "Receive the eligible request and existing instrument → arrange and attend the face-to-face session → take the acknowledgment and record the notarial act → complete the signed and sealed certificate → hand off the certified instrument"
+  market_state: "Supplied private acknowledgment service at documented handoff to the signer, ordering party or designated closing recipient"
+functional_unit:
+  what: "Complete and hand off a signed and sealed California acknowledgment certificate linked to a commercial deed of trust"
+  how_much: "1 completed acknowledgment certificate"
+  how_well: "Controlled evidence links a commissioned external notary, face-to-face appearance, satisfactory identity evidence and acknowledgment, required official record, signed and sealed certificate, and completed handoff"
+  how_long_or_cycle: "From intake of the eligible request through documented handoff. Record actual activity under the same intake cohort through documented disposition."
+  reference_flow_link: "completed_acknowledgment"
+system_boundary:
+  rules:
+    - rule_id: sb_intake
+      applies_to: "intake_handoff"
+      rule: "Include receiving the request and existing instrument, operational screening, scheduling, document handling, any provider-side printing or secure transfer, and the resources of actual handoff or delivery retries before the declared end event."
+      source_ids:
+        - ca-sos-notary-handbook-2026
+        - ec-pef-2021
+    - rule_id: sb_act
+      applies_to: "acknowledgment_session"
+      rule: "Include the provider's attributable travel where it occurred, face-to-face appearance, identity and acknowledgment work, the required journal entry including applicable fingerprint handling under law, certificate completion, signature and seal. Include attributable in-route refusal, failed appointments and replacement work through disposition."
+      source_ids:
+        - ca-sos-acknowledgments
+        - ca-sos-notary-handbook-2026
+        - ani-receiver-deed-2019
+    - rule_id: sb_exclusions
+      applies_to: "document, financing and public services"
+      rule: "Exclude the underlying instrument's preparation and pre-existing paper, advice, general closing or lender work, the parties' own activities and travel, and the county recorder's operations even when a recorder's stamp supplies receipt evidence. Exclude manufacture or operation of the secured property. Include independently supplied notarization logistics only to the extent attributable and inside the handoff boundary."
+      source_ids:
+        - unsd-cpc3-82130
+        - la-commercial-deed-2017
+        - hutton-fidelity-2013
+        - ec-pef-2021
+    - rule_id: sb_ancillary
+      applies_to: "material operating inputs"
+      rule: "Cover actual electricity, provider transport, certificate and confidential-discard paper, stamp or fingerprint ink, toner, journal paper, shipping and information handling where materially used. Count a supplier's embedded travel, equipment, energy or digital infrastructure only once. Retain waste treatment and material gaps."
+      source_ids:
+        - ca-sos-notary-handbook-2026
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "External provider receives an eligible request for acknowledgment with an existing paper commercial deed of trust, or receives the existing instrument from the ordering party as part of that request"
+  starting_condition_role: "The existing instrument is the subject of the acknowledgment. Include the notary's attributable handling and any additional production resources."
+  product_classification_scope: "Private commissioned notarial acknowledgment on a paper commercial deed of trust in a California face-to-face session through documented handoff of the certificate"
+  recursive_input_rule: "Link scheduling, the session, certificate preparation, rework and handoff using one engagement record. If another external notary provides a documented segment, include its bounded inventory once."
+  upstream_dataset_requirement: "Link the actual electricity market, travel mode and vehicle, paper, printing and notarial supplies, digital activities, third-party logistics and the observed waste treatments as applicable. Inspect boundaries for overlap between provider and supplier records."
+  disclosure: "Declare the provider and recipient roles, work sites and mobility, custody and handoff evidence, intake cohort and outcomes, evidence gaps, coverage of shared equipment and premises, and the treatment boundary for wastes."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed in-person commercial deed of trust acknowledgment service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "California venue and governing period"
+    - "paper commercial deed of trust"
+    - "commissioned external notary and ordering or receiving roles"
+    - "site or mobile session"
+    - "distinct completed certificates and appearance counts"
+    - "linked attempts and replacements"
+    - "physical or traced delivery method and outcome"
+    - "provider work locations"
+    - "cohort period and resource coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_certificate
+    applies_to: "completed_acknowledgment"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one distinct qualifying handed-off certificate under cp_completion. A failed, voided, open or superseded certificate has zero reference output. Reconcile all qualifying outputs against the matching cohort."
+  - id: measure_travel
+    applies_to: "provider_petrol_transport"
+    required_property_ref:
+      name: "Distance"
+      uuid: ""
+    required_unit: "vehicle-km"
+    rule: "Count actual provider vehicle kilometres by mode and trip leg, including returns attributable to the service. Subdivide shared routes and reconcile attributed distance to the full trip. Verify the dataset's vehicle, occupancy and fuel scope before using its distance basis."
+  - id: measure_paper
+    applies_to: "certificate_paper, office_paper_waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use weighed mass or multiply counted sheets by their actual usable sheet area and documented grammage, with 1,000 g per kg. Collect waste independently when possible. A statutory form or the pages of the original deed alone provide no consumption or waste quantity."
+process_map:
+  - id: intake_handoff
+    name: "Request intake and certificate handoff"
+    inclusion: "required"
+    inclusion_condition: "From eligible request intake through documented handoff, abandonment or route exit"
+    role: "Screening, scheduling, document handling and transfer to the designated recipient"
+    quantitative_reference: "completed_acknowledgment"
+  - id: acknowledgment_session
+    name: "Face-to-face notarial acknowledgment"
+    inclusion: "conditional"
+    inclusion_condition: "On-site preparation, travel or session activity actually occurs on the eligible route"
+    role: "Appearance and identity check, acknowledgment, journal and certificate completion"
+    quantitative_reference: "Attributable session activity linked to the same intake record"
+process_inventory:
+  - id: intake_handoff
+    label: "Request intake and certificate handoff"
+    inputs:
+      product:
+        - row_id: intake_electricity
+          role: "Office electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Separate actual operating locations and supply periods. Cover attributable booking, printing, digital handling and delivery preparation."
+          amount:
+            expression: "Divide attributed intake and handoff electricity by the positive matched completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: certificate_paper
+          role: "Certificate paper"
+          name: "Uncoated office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only provider-consumed uncoated office sheets used for the certificate, including sheets spoiled or replaced during the same service. Record paper consumed at the session or custody stages here once when drawn from the same measured stock."
+          amount:
+            expression: "Divide supported office-paper consumption across the eligible cohort by the positive matched completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_acknowledgment
+          role: "Completed acknowledgment service"
+          name: "Completed in-person commercial deed of trust acknowledgment service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count at confirmed handoff of the original signed and sealed certificate with the linked instrument or as an accepted part of its custody chain."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - ca-sos-acknowledgments
+                - ani-receiver-deed-2019
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ca-sos-acknowledgments
+      waste:
+        - row_id: office_paper_waste
+          role: "Discarded certificate paper"
+          name: "Discarded uncoated office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the observed waste paper stream and its actual treatment, including separate secure destruction if used."
+          amount:
+            expression: "Divide the attributed measured waste paper mass by the positive matched completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: acknowledgment_session
+    label: "Face-to-face notarial acknowledgment"
+    inputs:
+      product:
+        - row_id: session_electricity
+          role: "Session electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable on-site electricity for provider work and reconcile any overlap with intake and host premises."
+          amount:
+            expression: "Divide the face-to-face stage's attributed electricity by the positive matched completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_session_energy
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: provider_petrol_transport
+          role: "Petrol passenger-car travel"
+          name: "Petrol passenger-car transport"
+          flow_type: "product"
+          property_unit: "Distance / vehicle-km"
+          description: "Use this exchange when the notary actually uses a petrol passenger car and a compatible vehicle-kilometre transport dataset. For other actual modes, add their corresponding distinct exchanges when relevant. Where direct vehicle modelling is used, substitute actual fuel input and measured or defensibly modelled direct exhaust emissions with the appropriate upstream fuel links. When used and material, add one distinct row per consumed supply or service and per waste stream. Examples include actual black toner, notarial seal ink, fingerprint-pad ink, journal paper, a mailing envelope, courier service or a separately supplied document transfer service. Match each material exchange to observed activity, physical units and a verified upstream or treatment boundary. Record printing impressions, digital transfer volume and by-site metering where they establish attribution. Keep use of a form, stored document, digital receipt or office address from standing in for physical quantities. Direct vehicle emissions belong to the foreground only under direct vehicle modelling. Exclude duplicate fuel, exhaust and logistics already embedded in transport or courier data."
+          amount:
+            expression: "Divide attributable legs of petrol passenger-car travel including the supported share of return travel by the positive matched completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - hutton-fidelity-2013
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_shared_work
+    applies_to: "shared trips, sites, supplies and equipment"
+    rule: "Subdivide booked time, trips and measured consumption where supported. Use actual leg distance and service stops for common trips, metered or timed power for electricity, and counted sheets, impressions or weighed material for supplies where those drivers explain use. Reconcile the chosen driver to total activity, including separately supplied closing work, and disclose its sensitivity."
+    source_ids:
+      - hutton-fidelity-2013
+      - ec-pef-2021
+  - rule_id: alloc_outcomes
+    applies_to: "eligible requests and bundled engagements"
+    rule: "Carry attributable attempts, refusals, cancellations and retries made on the covered route in the numerator for the same cohort, with zero output for requests without a qualifying handoff. Keep other deeds, other acts and separately delivered services in their own inventories. Any per-signature statutory ceiling, actual fee, travel surcharge, bundled closing charge, interest, deed value, tax or recording fee is an accounting field only."
+    source_ids:
+      - ca-sos-notary-handbook-2026
+      - hutton-fidelity-2013
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_completion
+      process_id: "intake_handoff"
+      flow_role: "count and completion evidence"
+      record_type: "de-identified engagement, session, certificate and delivery register"
+      raw_fields: "request key, ordering and receiving roles, act and instrument class, venue and day, provider and commission verification flag, appearance count, identity and journal completion flags, certificate key and replacement keys, issue and handoff events, outcome with date, fees in accounting ledger only"
+      collection_method: "Reconcile eligible intake to controlled provider records and documented completed handoff or terminal outcome. The provider confirms legally held evidence via status or redacted audit records. Count unique signed and sealed certificates with completed handoff."
+      unit: "item"
+      frequency: "each request, attempt and handoff"
+      temporal_coverage: "cohort through final disposition"
+      site_scope: "covered California visits and related provider activity"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "controlled case evidence, retained de-identified extracts, receipt log and count reconciliation"
+    - protocol_id: cp_energy
+      process_id: "intake_handoff"
+      flow_role: "booking and handoff electricity"
+      record_type: "metering and use records"
+      raw_fields: "operating site and supplier, kWh, device operating states, measured power and durations, allocation scope"
+      collection_method: "Measure matched electricity or attribute a reconciled electricity total using supported operating-state load and time. Remove coverage already in a separately modelled service."
+      unit: "kWh"
+      frequency: "site or device interval"
+      temporal_coverage: "each covered work interval"
+      site_scope: "actual provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter records, calibrated device readings and allocation reconciliation"
+    - protocol_id: cp_paper
+      process_id: "intake_handoff"
+      flow_role: "office paper input"
+      record_type: "measured stock issue and job log"
+      raw_fields: "allocated grams or used sheets, sheet area, grammage, issue, rejects and date"
+      collection_method: "Weigh actual stock issued or multiply counted consumed sheets by verified sheet area and grammage. Reconcile shared stock and ensure reject sheets are counted once."
+      unit: "kg"
+      frequency: "each job or matched stock issue interval"
+      temporal_coverage: "each covered print run"
+      site_scope: "provider or printer site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "stock records, paper specifications and reconciliation"
+    - protocol_id: cp_paper_waste
+      process_id: "intake_handoff"
+      flow_role: "office paper output to treatment"
+      record_type: "weight and discard or destruction records"
+      raw_fields: "weighed kg, attributable share, collection period, treatment destination and handling route"
+      collection_method: "Measure separately collected discarded paper or use documented waste-service weights with attributable share and an actual treatment link."
+      unit: "kg"
+      frequency: "each collection or disposal interval"
+      temporal_coverage: "matching service waste period"
+      site_scope: "covered provider and waste route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "scale or contractor evidence, site and treatment records"
+    - protocol_id: cp_session_energy
+      process_id: "acknowledgment_session"
+      flow_role: "session electricity"
+      record_type: "provider and premises energy records"
+      raw_fields: "site, kWh or observed duration and measured device power, shared load and time"
+      collection_method: "Measure or attribute provider and host-site energy for the session and reconcile the attributable share and potential overlap."
+      unit: "kWh"
+      frequency: "each session or metered interval"
+      temporal_coverage: "covered face-to-face work including attempts"
+      site_scope: "actual session sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter records or timed device record and share reconciliation"
+    - protocol_id: cp_trip
+      process_id: "acknowledgment_session"
+      flow_role: "mobile provider travel"
+      record_type: "trip and activity logs"
+      raw_fields: "matched request and run keys, vehicle and fuel type, actual leg distance in vehicle-km, start and return events, served activities and route shares"
+      collection_method: "Verify odometer or itinerary records and the relationship of all service legs and stops to the cohort. Allocate shared travel once and check the selected transport dataset for coverage."
+      unit: "vehicle-km"
+      frequency: "each actual leg"
+      temporal_coverage: "all traced outbound, intervening and return legs for the service"
+      site_scope: "covered provider trips"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "trip record, mode evidence and whole-route reconciliation"
+  calculation_rules:
+    - id: normalize_completion
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable cohort exchange total by the positive count of distinct signed and sealed certificates handed off. Keep attributable quantities from unsuccessful attempts in the numerator and record them separately."
+      inputs:
+        - "eligible cohort"
+        - "attributed exchange totals"
+        - "qualifying certificate count"
+        - cp_completion
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - la-commercial-deed-2017
+        - ec-pef-2021
+    - id: reconcile_trip
+      applies_to: "provider_petrol_transport"
+      rule: "Sum apportioned actual vehicle distance for the matched driving route and reconcile to the source trip record before dividing by the completion count."
+      inputs:
+        - cp_trip
+        - cp_completion
+      output: "transport quantity per reference flow"
+      source_ids:
+        - hutton-fidelity-2013
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_case_trace
+      applies_to: "eligibility, outcome and confidentiality"
+      requirement: "Verify the external provider role and commission in effect, the correct dated and signed certificate, controlled journal confirmation and the designated recipient's handoff. Keep personal identification data, signatures, thumbprints, instrument text and controlled journal records out of exported LCA datasets."
+      evidence: "redacted or aggregated controlled records and authorization for any verification, along with the receipt and reconciliation"
+    - id: dq_resources
+      applies_to: "physical exchanges and gaps"
+      requirement: "Document the quantity, units, time, location, supplier coverage and linkage per exchange. Retain supported absence and distinguish missing activity data from observed zero. The historical sources support boundary design and do not supply foreground operating quantities."
+      evidence: "meters, trip logs, stock and supplier records, waste evidence and gap register"
+    - id: dq_comparability
+      applies_to: "study results"
+      requirement: "Disclose mobility, certificate and signer mix, shared travel and facility drivers, treatment and equipment scope, supplier representativeness, and the effect of unsuccessful attempts. Report a single case explicitly as such."
+      evidence: "cohort distributions, activity and supplier boundaries, sensitivity and period coverage"
+validation_rules:
+  - rule_id: vr_reference
+    applies_to: "completed_acknowledgment"
+    rule: "Verify the declared paper commercial deed of trust, California personal appearance before an externally engaged commissioned notary, recorded act, certificate signature and seal, and receipt by the designated custody point. Reconcile duplicate and replaced certificates and separate the count of signers and billing lines."
+    source_ids:
+      - ca-sos-acknowledgments
+      - ca-sos-notary-handbook-2026
+      - la-commercial-deed-2017
+      - ani-receiver-deed-2019
+  - rule_id: vr_cohort
+    applies_to: "cohort, denominator and activity"
+    rule: "Reconcile all eligible requests, linked attempts, outcomes and open work. Require a positive handoff count before normalization and exclude activity outside the covered route. Flag a missing outcome or a material quantity without physical evidence as incomplete."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: vr_overlap_privacy
+    applies_to: "inventory and exported evidence"
+    rule: "Verify units, upstream electricity, digital and transport scopes, actual waste treatment, evidence of absence and no duplicate activities. Reject currency as a physical exchange or proxy for allocation. Check public evidence exports for sensitive signer, journal and instrument information."
+    source_ids:
+      - ca-sos-notary-handbook-2026
+      - hutton-fidelity-2013
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory of externally supplied in-person California commercial deed of trust acknowledgment through documented handoff"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Use for an equivalent documented route, supplier structure, geographic scope, visit and delivery mode, deed class, cohort and boundary."
+  excluded_use: "General legal work, other instruments or notarial acts, whole closings, financing, title or escrow, government recording, and proof of the instrument's validity or fitness."
+  required_metadata: "Reference qualifiers, positive completion count, operating and custody route, source periods and sites, scope of travel and shared work, background data and outcome reconciliation."
+  required_quality_disclosure: "Explain failed and open case coverage, unavailable physical quantities, missing exchange identities, evidence access, cut-offs, uncertainty and limits of using a single case."
+  update_trigger: "Legal or practice changes affecting evidence and completion, different instrument or supplier route, material change in travel, certificate production or handoff, or new verified study data."
+data_sources:
+  - id: "unsd-cpc3-82130"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 411, subclass 82130. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=411"
+    used_for: "Classification scope and narrower application"
+  - id: "ca-sos-acknowledgments"
+    type: "official_guidance"
+    reference: "California Secretary of State, Acknowledgments and California Civil Code § 1189. https://www.sos.ca.gov/notary/acknowledgments"
+    used_for: "Statutory certificate and signature identity scope"
+  - id: "ca-sos-notary-handbook-2019"
+    type: "handbook"
+    reference: "California Secretary of State, 2019 Notary Public Handbook, Acknowledgment, Notarial Journal and Fees, with Civil Code §§ 1185 and 1189 and Government Code §§ 8206, 8211 and 8224. https://notary.cdn.sos.ca.gov/forms/notary-handbook-2019.pdf"
+    used_for: "Contemporaneous journal, appearance, commission practice and per-signature fee basis for the 2019 historic act"
+  - id: "ca-sos-notary-handbook-2026"
+    type: "handbook"
+    reference: "California Secretary of State, 2026 Notary Public Handbook, Acknowledgment, Notarial Journal, Conflict of Interest and Fees. Civil Code §§ 1181, 1185, 1189 and Government Code §§ 8206, 8211, 8224 and 27287. https://notary.cdn.sos.ca.gov/forms/notary-handbook-current.pdf"
+    used_for: "Current workflow evidence boundary and the statutory acknowledgment fee ceiling of $15 per signature, with no cost proxy for a certificate"
+  - id: "la-commercial-deed-2017"
+    type: "official_guidance"
+    reference: "Los Angeles City Clerk, Council File 20-0160-S29, Department of Building and Safety packet of February 11, 2020, PDF pp. 6–7, 35–36. https://cityclerk.lacity.org/onlinedocs/2020/20-0160-s29_rpt_DBS_02-11-2020.pdf#page=35 (legacy archive), Council File locator https://lms.lacity.gov/files/20-0160-S29"
+    used_for: "Recorder cover sheet and executed commercial deed with two signed and sealed certificates for four borrowers, including actual downstream custody"
+  - id: "ani-receiver-deed-2019"
+    type: "official_guidance"
+    reference: "SEC v. Gina Champion-Cain et al., No. 3:19-cv-01628-LAB-AHG, filed August 28, 2020, Doc. 440-2 para. 4, and Doc. 440-3 exhibit A, recorded document 2019-0376706 pp. 1, 4 and 6 of 8 (combined PDF pp. 7, 10 and 12). https://anireceivership.com/downloads/2020-08-28-Receiver-Decl-re-Amending-Order-Approving-Sale-of-737-Windeme....pdf#page=3"
+    used_for: "Reported mobile attendance alongside an executed instrument, California notary's signed and sealed acknowledgment and subsequent recording. The underlying instrument was disputed."
+  - id: "hutton-fidelity-2013"
+    type: "official_guidance"
+    reference: "California Court of Appeal, Hutton v. Fidelity National Title Co., 213 Cal.App.4th 486 (2013), F063318 and F063922, published facts and Part II, slip opinion pp. 2 and 4–6. https://law.justia.com/cases/california/court-of-appeal/2013/f063318m.html"
+    used_for: "Separate residential refinance context showing two undisputed acknowledgment acts in a bundled signing engagement, and an actual escrow disbursement of $75 for the bundle. This is distinct from the fee, which is unknown, for the commercial examples."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I §§ 3.2, 4.5 and 4.6.1. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Functional unit, subdivision and physical allocation, company-specific foreground evidence"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:798ab3c75c81b99aa11d1322033527318adb1157970c7e4be4c2c5f4c5d364e6"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8092"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8092
+          line: 64
+          column: 1
+        end:
+          offset: 11404
+          line: 84
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | External provider receives an eligible request for acknowledgment with an existing paper commercial deed of trust, or receives the existing instrument from the ordering party as part of that request |\n| starting_condition_role | The existing instrument is the subject of the acknowledgment. Include the notary's attributable handling and any additional production resources. |\n| product_classification_scope | Private commissioned notarial acknowledgment on a paper commercial deed of trust in a California face-to-face session through documented handoff of the certificate |\n| recursive_input_rule | Link scheduling, the session, certificate preparation, rework and handoff using one engagement record. If another external notary provides a documented segment, include its bounded inventory once. |\n| upstream_dataset_requirement | Link the actual electricity market, travel mode and vehicle, paper, printing and notarial supplies, digital activities, third-party logistics and the observed waste treatments as applicable. Inspect boundaries for overlap between provider and supplier records. |\n| disclosure | Declare the provider and recipient roles, work sites and mobility, custody and handoff evidence, intake cohort and outcomes, evidence gaps, coverage of shared equipment and premises, and the treatment boundary for wastes. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_intake` | intake_handoff | Include receiving the request and existing instrument, operational screening, scheduling, document handling, any provider-side printing or secure transfer, and the resources of actual handoff or delivery retries before the declared end event. | `ca-sos-notary-handbook-2026`, `ec-pef-2021` |\n| `sb_act` | acknowledgment_session | Include the provider's attributable travel where it occurred, face-to-face appearance, identity and acknowledgment work, the required journal entry including applicable fingerprint handling under law, certificate completion, signature and seal. Include attributable in-route refusal, failed appointments and replacement work through disposition. | `ca-sos-acknowledgments`, `ca-sos-notary-handbook-2026`, `ani-receiver-deed-2019` |\n| `sb_exclusions` | document, financing and public services | Exclude the underlying instrument's preparation and pre-existing paper, advice, general closing or lender work, the parties' own activities and travel, and the county recorder's operations even when a recorder's stamp supplies receipt evidence. Exclude manufacture or operation of the secured property. Include independently supplied notarization logistics only to the extent attributable and inside the handoff boundary. | `unsd-cpc3-82130`, `la-commercial-deed-2017`, `hutton-fidelity-2013`, `ec-pef-2021` |\n| `sb_ancillary` | material operating inputs | Cover actual electricity, provider transport, certificate and confidential-discard paper, stamp or fingerprint ink, toner, journal paper, shipping and information handling where materially used. Count a supplier's embedded travel, equipment, energy or digital infrastructure only once. Retain waste treatment and material gaps. | `ca-sos-notary-handbook-2026`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 9
+              column: 1
+            end:
+              offset: 304
+              line: 9
+              column: 77
+          text: "# In-person California notarial acknowledgment of a commercial deed of trust"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8092
+              line: 64
+              column: 1
+            end:
+              offset: 8113
+              line: 64
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18230"
+      family: "allocation"
+      span:
+        start:
+          offset: 18230
+          line: 212
+          column: 1
+        end:
+          offset: 19425
+          line: 219
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_shared_work` | shared trips, sites, supplies and equipment | Subdivide booked time, trips and measured consumption where supported. Use actual leg distance and service stops for common trips, metered or timed power for electricity, and counted sheets, impressions or weighed material for supplies where those drivers explain use. Reconcile the chosen driver to total activity, including separately supplied closing work, and disclose its sensitivity. | `hutton-fidelity-2013`, `ec-pef-2021` |\n| `alloc_outcomes` | eligible requests and bundled engagements | Carry attributable attempts, refusals, cancellations and retries made on the covered route in the numerator for the same cohort, with zero output for requests without a qualifying handoff. Keep other deeds, other acts and separately delivered services in their own inventories. Any per-signature statutory ceiling, actual fee, travel surcharge, bundled closing charge, interest, deed value, tax or recording fee is an accounting field only. | `ca-sos-notary-handbook-2026`, `hutton-fidelity-2013`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 9
+              column: 1
+            end:
+              offset: 304
+              line: 9
+              column: 77
+          text: "# In-person California notarial acknowledgment of a commercial deed of trust"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18230
+              line: 212
+              column: 1
+            end:
+              offset: 18270
+              line: 212
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26378"
+      family: "validation"
+      span:
+        start:
+          offset: 26378
+          line: 249
+          column: 1
+        end:
+          offset: 27711
+          line: 257
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference` | completed_acknowledgment | Verify the declared paper commercial deed of trust, California personal appearance before an externally engaged commissioned notary, recorded act, certificate signature and seal, and receipt by the designated custody point. Reconcile duplicate and replaced certificates and separate the count of signers and billing lines. | `ca-sos-acknowledgments`, `ca-sos-notary-handbook-2026`, `la-commercial-deed-2017`, `ani-receiver-deed-2019` |\n| `vr_cohort` | cohort, denominator and activity | Reconcile all eligible requests, linked attempts, outcomes and open work. Require a positive handoff count before normalization and exclude activity outside the covered route. Flag a missing outcome or a material quantity without physical evidence as incomplete. | `ec-pef-2021` |\n| `vr_overlap_privacy` | inventory and exported evidence | Verify units, upstream electricity, digital and transport scopes, actual waste treatment, evidence of absence and no duplicate activities. Reject currency as a physical exchange or proxy for allocation. Check public evidence exports for sensitive signer, journal and instrument information. | `ca-sos-notary-handbook-2026`, `hutton-fidelity-2013`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 9
+              column: 1
+            end:
+              offset: 304
+              line: 9
+              column: 77
+          text: "# In-person California notarial acknowledgment of a commercial deed of trust"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26378
+              line: 249
+              column: 1
+            end:
+              offset: 26400
+              line: 249
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_8092"
+      source_span:
+        start:
+          offset: 9612
+          line: 79
+          column: 1
+        end:
+          offset: 9936
+          line: 79
+          column: 325
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_act"
+      identity_kind: "explicit"
+      unit_id: "normative_8092"
+      source_span:
+        start:
+          offset: 9937
+          line: 80
+          column: 1
+        end:
+          offset: 10406
+          line: 80
+          column: 470
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_8092"
+      source_span:
+        start:
+          offset: 10407
+          line: 81
+          column: 1
+        end:
+          offset: 10978
+          line: 81
+          column: 572
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_ancillary"
+      identity_kind: "explicit"
+      unit_id: "normative_8092"
+      source_span:
+        start:
+          offset: 10979
+          line: 82
+          column: 1
+        end:
+          offset: 11402
+          line: 82
+          column: 424
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_shared_work"
+      identity_kind: "explicit"
+      unit_id: "normative_18230"
+      source_span:
+        start:
+          offset: 18343
+          line: 216
+          column: 1
+        end:
+          offset: 18844
+          line: 216
+          column: 502
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_outcomes"
+      identity_kind: "explicit"
+      unit_id: "normative_18230"
+      source_span:
+        start:
+          offset: 18845
+          line: 217
+          column: 1
+        end:
+          offset: 19423
+          line: 217
+          column: 579
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_26378"
+      source_span:
+        start:
+          offset: 26473
+          line: 253
+          column: 1
+        end:
+          offset: 26954
+          line: 253
+          column: 482
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_26378"
+      source_span:
+        start:
+          offset: 26955
+          line: 254
+          column: 1
+        end:
+          offset: 27286
+          line: 254
+          column: 332
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_overlap_privacy"
+      identity_kind: "explicit"
+      unit_id: "normative_26378"
+      source_span:
+        start:
+          offset: 27287
+          line: 255
+          column: 1
+        end:
+          offset: 27709
+          line: 255
+          column: 423
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8092"
+      source_span:
+        start:
+          offset: 8092
+          line: 64
+          column: 1
+        end:
+          offset: 8113
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8092"
+      source_span:
+        start:
+          offset: 8141
+          line: 68
+          column: 1
+        end:
+          offset: 9539
+          line: 75
+          column: 239
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18230"
+      source_span:
+        start:
+          offset: 18230
+          line: 212
+          column: 1
+        end:
+          offset: 18270
+          line: 212
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26378"
+      source_span:
+        start:
+          offset: 26378
+          line: 249
+          column: 1
+        end:
+          offset: 26400
+          line: 249
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:798ab3c75c81b99aa11d1322033527318adb1157970c7e4be4c2c5f4c5d364e6"
+  generated_content_sha256: "sha256:c10accd04ae5993045787986c10c3e6e978506b392670ac166e93bdaed5452ab"

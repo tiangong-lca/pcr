@@ -1,10 +1,1132 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81212"
-  title: "Research and development services in education"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-education"
+  classification_refs: "CPC 3.0 81212 Research and development services in education, narrower scope"
+  covered_products: "Commissioned randomized field trial of content-focused elementary mathematics teacher professional development against usual practice, with a recipient-accepted report and traceable evidence package"
+  excluded_products: "Routine schooling, coaching, training, testing or monitoring, standalone survey or secondary analysis, and other education R&D routes outside section 1"
+  representative_product: "One commissioned trial report with its quality-assured and traceable supporting evidence package, accepted by the recipient"
+  production_route: "Design and recruit → assign study arms and implement the study-specific intervention → collect and quality-check implementation and outcome data → analyze and deliver the report and evidence package for acceptance"
+  market_state: "Supplied commissioned education research service at documented recipient acceptance of the defined trial deliverable"
+functional_unit:
+  what: "Perform a defined randomized impact trial and deliver a quality-assured report with traceable supporting evidence to the commissioning recipient"
+  how_much: "1 accepted trial report and evidence package"
+  how_well: "Meet the declared intervention and comparison protocol, report prespecified outcomes, deviations, missingness and limitations, document analytic checks and meet the recipient's acceptance and evidence-access conditions"
+  how_long_or_cycle: "From commencement of commissioned protocol and recruitment work through documented acceptance of the report and evidence package. Declare the actual fieldwork, observation and reporting windows."
+  reference_flow_link: "accepted_trial_package"
+system_boundary:
+  rules:
+    - rule_id: sb_design_recruit
+      applies_to: "trial_design"
+      rule: "Include trial protocol and instrument setup, recruitment of schools and eligible participants, permissions and consent administration where applicable, baseline coordination and random assignment. Include resources spent on unsuccessful recruitment attributable to this trial."
+      source_ids:
+        - ies-ncee-2016-4010
+        - oecd-frascati-2015
+    - rule_id: sb_intervention
+      applies_to: "trial_intervention"
+      rule: "Include provision and monitoring of the tested intervention only to the extent that the commissioned research causes and requires the additional work. Examples are trial workshop setup and delivery, study-specific group meetings, intervention recording, scoring and video coaching, and additional travel and facilities use. Where a normal training session or lesson is used for the trial, isolate the added research requirements. Reconcile contractor and school-side shares and distinguish coaching recordings from outcome observation, counting any genuinely shared capture once."
+      source_ids:
+        - ies-ncee-2016-4010
+        - ec-pef-2021
+    - rule_id: sb_observe
+      applies_to: "trial_data"
+      rule: "Include incremental study tests, classroom observation and scoring, surveys and follow-up attempts in both arms. Include authorized extraction, secure transfer and linkage of pre-existing records for the study. Include additional resources for recording, processing and transmitting evidence and for repeated, failed or incomplete visits and assessments. Exclude production of the existing state assessments and source records."
+      source_ids:
+        - ies-ncee-2016-4010
+        - ec-pef-2021
+    - rule_id: sb_deliver
+      applies_to: "trial_analysis"
+      rule: "Include attributable cleaning and linkage, coding, analysis and sensitivity checks, computing and storage, review, corrections, delivery and evidence handover through acceptance. Include actual media or material disposition within this period and linked treatment. Declare any contractually required continuing retention and disclose coverage beyond acceptance."
+      source_ids:
+        - ies-ncee-2016-4010
+        - ec-pef-2021
+    - rule_id: sb_ordinary_activity
+      applies_to: "existing schooling and downstream activities"
+      rule: "Exclude routine teaching, normally scheduled training and coaching in either arm, routine testing, unrelated school operations and post-acceptance program delivery or policy use. Keep teacher and student outcomes, hypothetical effects and payments outside the physical exchange inventory. Study participation time, procurement records and fees can help identify the relevant activity without quantifying its physical burden."
+      source_ids:
+        - unsd-cpc3-81212
+        - ies-ncee-2016-4010
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A recipient commissions a defined study to resolve an uncertain intervention effect. Existing schools, normal teaching and existing routinely collected education records provide the study context."
+  starting_condition_role: "Record the mandate and contextual baselines. Include commissioned study design and the additional work necessary to engage the schools and use existing records, subject to authorization."
+  product_classification_scope: "Externally supplied randomized education impact research on the defined elementary mathematics teacher development intervention through recipient acceptance"
+  recursive_input_rule: "Track internal handoffs under one trial key. Link a bounded purchased trial component once. Where the foreground is decomposed, reconcile a component's supplier dataset against the measured inventory for the same boundary."
+  upstream_dataset_requirement: "Match purchased site, travel, materials, test platform, computing and waste services by actual provision, geography, period and unit. Document included equipment and infrastructure and their use shares or coverage gaps."
+  disclosure: "State the commission period, phase and site boundaries, both arms' observed activity, permitted data pathways, the treatment of ordinary activities, periods and coverage of shared records, and treatment of retention and disposition."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted elementary mathematics teacher development trial evidence package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Commission and recipient"
+    - "study provider and relevant suppliers"
+    - "research question and protocol version"
+    - "intervention and usual-practice comparator"
+    - "grade and eligibility"
+    - "assignment level and arms and site scope"
+    - "implementation and assessment windows and modes"
+    - "disposition and follow-up by arm"
+    - "study activity and supplier boundaries"
+    - "permissions and evidence access"
+    - "report and evidence version"
+    - "quality checks and recipient acceptance"
+    - "inventory coverage and gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_accepted_trial
+    applies_to: "accepted_trial_package"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one commissioned trial deliverable at documented package acceptance using cp_acceptance. Interim reports, revisions, annexes, public summaries and permitted copies that serve the same commission do not multiply the output."
+  - id: measure_electricity
+    applies_to: "design_electricity, workshop_electricity, field_electricity, analysis_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Keep delivered electricity in measured or attributed kWh by eligible site and period. Convert at 1 kWh = 3.6 MJ if the linked dataset requires it. Reconcile device estimates and premises meters to avoid overlap."
+  - id: measure_storage
+    applies_to: "hosted_trial_storage"
+    required_property_ref:
+      name: "Stored data over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Calculate occupied byte-hours divided by 10^9 for decimal GB·h and match the supplier's redundancy boundary. A file size, traffic volume or storage quota without duration does not measure this input."
+process_map:
+  - id: trial_design
+    name: "Trial design, recruitment and assignment"
+    inclusion: "required"
+    inclusion_condition: "From commissioned work initiation"
+    role: "Protocol, approvals, recruitment, enrollment and assignment"
+    quantitative_reference: "Assigned study design and documented recruitment linked to trial"
+  - id: trial_intervention
+    name: "Trial-specific intervention and fidelity monitoring"
+    inclusion: "required"
+    inclusion_condition: "During intervention setup and delivery on the covered route, with resource attribution limited by sb_intervention"
+    role: "Additional trial provision, observation and fidelity documentation"
+    quantitative_reference: "Trial-specific intervention activity linked to trial"
+  - id: trial_data
+    name: "Study fieldwork and evidence intake"
+    inclusion: "required"
+    inclusion_condition: "Across both arms and all defined trial data waves"
+    role: "Assessments, observations, follow-up and authorized intake"
+    quantitative_reference: "Study observations and intake linked to trial"
+  - id: trial_analysis
+    name: "Evidence processing, reporting and acceptance"
+    inclusion: "required"
+    inclusion_condition: "Through recipient acceptance"
+    role: "Quality control, analysis, reporting and approved evidence delivery"
+    quantitative_reference: "accepted_trial_package"
+process_inventory:
+  - id: trial_design
+    label: "Trial design, recruitment and assignment"
+    inputs:
+      product:
+        - row_id: design_electricity
+          role: "Design and recruitment electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include electricity for attributable provider design, communication and enrollment work at a confirmed low-voltage supply interface."
+          amount:
+            expression: "Sum metered or attributed design-stage electricity by site."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_design_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: design_paper
+          role: "Recruitment and consent paper"
+          name: "Uncoated office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include this specific paper when used to print research recruitment or permission material. Track extra paper grades and printing supplies separately where material."
+          amount:
+            expression: "Sum the net mass used for the trial in design and recruitment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: trial_intervention
+    label: "Trial-specific intervention and fidelity monitoring"
+    inputs:
+      product:
+        - row_id: workshop_electricity
+          role: "Trial workshop electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use this exchange where trial-specific workshop or coaching facility and device electricity has a confirmed low-voltage supply and is outside purchased venue coverage."
+          amount:
+            expression: "Sum additional metered or attributed electricity of the intervention stage by site."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workshop_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: intervention_venue
+          role: "Serviced trial workshop space"
+          name: "Serviced workshop room provision"
+          flow_type: "product"
+          property_unit: "Area × time / m²·h"
+          description: "Use where an actual supplier provides a serviced room for the intervention and supplies a matching footprint boundary per occupied area-hour. Track heat and other material facility resources separately only when outside that coverage."
+          amount:
+            expression: "Sum attributed room area multiplied by recorded trial occupancy time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_venue
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: trial_data
+    label: "Study fieldwork and evidence intake"
+    inputs:
+      product:
+        - row_id: field_car_travel
+          role: "Attributable car travel"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Use for documented additional car trips made for study preparation, intervention logistics or fieldwork. Record vehicle type and fuel. Count each shared vehicle leg once. If another mode was used, model its actual service as a separate atomic exchange."
+          amount:
+            expression: "Sum attributed kilometers of distinct vehicle legs over the commissioned study."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: field_electricity
+          role: "Field measurement electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable low-voltage electricity for on-site study tests, recording and study-specific use of school rooms. Match by stage and supply boundary and keep ordinary lessons outside the attribution."
+          amount:
+            expression: "Sum additional metered or attributed electricity of the measurement stage by site."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_field_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: camera_use
+          role: "Study digital video camera use"
+          name: "Digital video camera"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Link an equipment production share for the actual camera used for trial observation or feedback recordings where it is outside a supplier or platform inventory. Include actual recorded data transfer resources separately when material."
+          amount:
+            expression: "Use the attributable share of the recorded camera count for the trial."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_camera
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_assessment_service
+          role: "Hosted mathematics test administration"
+          name: "Hosted mathematics assessment administration service"
+          flow_type: "product"
+          property_unit: "Assessment session count / item"
+          description: "Use only where a named supplier provides a bounded hosted delivery and scoring service with physical inventory on a documented session basis. Include rescheduled and unsuccessful service use where resources are incurred. Use disaggregated activity records if no matching service inventory is available."
+          amount:
+            expression: "Sum supplier-documented study session equivalents on the matched inventory basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_test_service
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: trial_analysis
+    label: "Evidence processing, reporting and acceptance"
+    inputs:
+      product:
+        - row_id: analysis_electricity
+          role: "Evidence analysis and handover electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable low-voltage workstation, local storage and premises electricity for processing, review and handover. Exclude electricity already counted through attributed site or hosted service inventories."
+          amount:
+            expression: "Sum metered or attributed electricity of the analysis and handover stage by site."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: workstation_use
+          role: "Evidence processing workstation use"
+          name: "Desktop computer workstation"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include attributable equipment production for actual desktop workstations used during the trial if not already covered by an equipment lease, provider or platform. Resolve any different equipment as its own exchange."
+          amount:
+            expression: "Use the attributable share of the recorded desktop workstation count for the trial."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_trial_storage
+          role: "Secure hosted trial storage"
+          name: "Hosted digital file storage service"
+          flow_type: "product"
+          property_unit: "Stored data over time / GB·h"
+          description: "Use for observed trial files stored with an identified provider and a compatible volume-time dataset. Where hosted assessment or cloud-processing evidence covers overlapping storage, reconcile tenancy and intervals."
+          amount:
+            expression: "Sum attributable occupied decimal GB·h across the documented trial period."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_trial_compute
+          role: "Hosted trial processing"
+          name: "Hosted virtual CPU processing service"
+          flow_type: "product"
+          property_unit: "Processing time / vCPU·h"
+          description: "Use for documentedly attributable hosted trial workloads with a provider inventory matched by instance, region and vCPU hour. Represent GPU or other distinct material supplier activity separately when present and reconcile any bundled content."
+          amount:
+            expression: "Sum the matched vCPU hours attributable to the trial."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_trial_package
+          role: "Accepted research report and evidence package"
+          name: "Accepted elementary mathematics teacher development trial evidence package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one accepted deliverable. The report, permitted evidence and trace index form one output."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - ies-ed-ies-12-c-0080
+                - ies-ncee-2016-4010
+            ranges: []
+      waste:
+        - row_id: discarded_office_paper
+          role: "Discarded study office paper"
+          name: "Waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include segregated office paper actually discarded through the documented secure handling and treatment route. Do not assume recycling from segregation or shredding alone."
+          amount:
+            expression: "Sum net segregated office paper mass actually sent to the identified waste route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_trial_work
+    applies_to: "trials, activities and arms"
+    rule: "Directly assign dedicated activities and divide separately metered or recordable components before using shared allocation. Carry within-trial preparation, both arms' study activity, failed enrollment or follow-up, repeats and rework in the accepted trial package. Preserve separate ledgers for abandoned commissions. A commission without an accepted deliverable has no eligible output and its activity can enter another package only when the underlying work is demonstrably part of that package under the documented commission."
+    source_ids:
+      - ies-ncee-2016-4010
+      - ec-pef-2021
+  - rule_id: alloc_shared
+    applies_to: "shared venues, devices, trips and digital services"
+    rule: "Assign only the study’s share of a joint activity using recorded causal quantities. Use measured loads and duration for variable electricity, occupied area-time for a justified stable shared premises load, and matching use-hours in trial use and documented lifetime use for embodied equipment. For a multipurpose trip attribute only supported study legs or purpose shares and account for other users. Reconcile allocated and remaining totals and disclose material sensitivity. Dedicated interventions and observations retain their own boundaries even when procurement combines them."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_output
+    applies_to: "commissioned deliverable and independent services"
+    rule: "Deliver the report, permitted supporting evidence, methods and trace index as one service. Subdivide independent training, subsequent consulting, separately commissioned research or commercial products before allocating residual shared burdens. Keep actual additional study training inputs wholly attributable where dedicated. Do not credit estimated downstream attainment, professed avoided teaching or wider adoption."
+    source_ids:
+      - oecd-frascati-2015
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_study_activity
+      process_id: "trial_data"
+      flow_role: "Study event and resource attribution"
+      record_type: "Commission, protocol and restricted event ledger"
+      raw_fields: "Trial and activity key, provider, phase, site, arm or shared status, event purpose, mode, eligible window, attempts and actual duration, disposition, approval reference, related resource record"
+      collection_method: "Reconcile consent and assignment counts, attendance and fidelity, instrument waves and observation attempts, authorized record requests and linkage, analysis and handoff. Track attrition, missing data and repeated work in both arms. Keep study subjects and individual outcomes in restricted custody."
+      unit: "record"
+      frequency: "Each trial event and resource reconciliation"
+      temporal_coverage: "Design through acceptance, with distinct fieldwork waves"
+      site_scope: "Provider, supplier and participating sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Approved protocol, access-scoped audit index, reconciled attempt and resource ledgers"
+    - protocol_id: cp_design_electricity
+      process_id: "trial_design"
+      flow_role: "Design and recruitment electricity"
+      record_type: "Meter or device workload and premises record"
+      raw_fields: "Site, supply interface, period, meter boundary, interval kWh or measured load and use time, shared use and supplier inclusions"
+      collection_method: "Isolate the study use with readings or documented measured load and duration, attribute any residual once with a supported driver, and reconcile site and supplier totals."
+      unit: "kWh"
+      frequency: "Each material activity interval"
+      temporal_coverage: "Dates of actual stage activity"
+      site_scope: "Applicable sites and supply interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage or measured power, time record, attribution and overlap check"
+    - protocol_id: cp_workshop_electricity
+      process_id: "trial_intervention"
+      flow_role: "Additional intervention electricity"
+      record_type: "Meter or device workload and premises record"
+      raw_fields: "Site, supply interface, period, meter boundary, interval kWh or measured load and use time, shared use and supplier inclusions"
+      collection_method: "Isolate the study use with readings or documented measured load and duration, attribute any residual once with a supported driver, and reconcile site and supplier totals."
+      unit: "kWh"
+      frequency: "Each material activity interval"
+      temporal_coverage: "Dates of actual stage activity"
+      site_scope: "Applicable sites and supply interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage or measured power, time record, attribution and overlap check"
+    - protocol_id: cp_field_electricity
+      process_id: "trial_data"
+      flow_role: "Additional field electricity"
+      record_type: "Meter or device workload and premises record"
+      raw_fields: "Site, supply interface, period, meter boundary, interval kWh or measured load and use time, shared use and supplier inclusions"
+      collection_method: "Isolate the study use with readings or documented measured load and duration, attribute any residual once with a supported driver, and reconcile site and supplier totals."
+      unit: "kWh"
+      frequency: "Each material activity interval"
+      temporal_coverage: "Dates of actual stage activity"
+      site_scope: "Applicable sites and supply interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage or measured power, time record, attribution and overlap check"
+    - protocol_id: cp_analysis_electricity
+      process_id: "trial_analysis"
+      flow_role: "Analysis and delivery electricity"
+      record_type: "Meter or device workload and premises record"
+      raw_fields: "Site, supply interface, period, meter boundary, interval kWh or measured load and use time, shared use and supplier inclusions"
+      collection_method: "Isolate the study use with readings or documented measured load and duration, attribute any residual once with a supported driver, and reconcile site and supplier totals."
+      unit: "kWh"
+      frequency: "Each material activity interval"
+      temporal_coverage: "Dates of actual stage activity"
+      site_scope: "Applicable sites and supply interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage or measured power, time record, attribution and overlap check"
+    - protocol_id: cp_paper
+      process_id: "trial_design"
+      flow_role: "Uncoated office paper"
+      record_type: "Print issue or procurement and usage record"
+      raw_fields: "Grade, formats, net quantity, traceable sheet mass or measured net mass, consumption date and purpose, unused stock"
+      collection_method: "Reconcile actual sheets or mass consumed for the trial after separating unused stock and paper that would have been consumed anyway."
+      unit: "kg"
+      frequency: "Each issue or reconciled stock period"
+      temporal_coverage: "Actual trial print work"
+      site_scope: "Printing site or supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Print, purchase and usage records and mass basis"
+    - protocol_id: cp_venue
+      process_id: "trial_intervention"
+      flow_role: "Serviced workshop room"
+      record_type: "Booking, occupancy and supplier boundary record"
+      raw_fields: "Room, floor area, occupied hours, shared use, included electricity, heating and ancillary service boundaries"
+      collection_method: "Match actual trial bookings to documented occupancy and supplier physical inventory. Use only additional scope and reconcile overlap against site utility and supplier entries."
+      unit: "m²·h"
+      frequency: "Each booked and used trial interval"
+      temporal_coverage: "Intervention preparation and delivery"
+      site_scope: "Actual supplier room"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Floor plan, time record, contract scope and supplier inventory"
+    - protocol_id: cp_travel
+      process_id: "trial_data"
+      flow_role: "Additional passenger car travel"
+      record_type: "Trip and route record"
+      raw_fields: "Coded trip and leg key, phase, purpose, mode, vehicle class and fuel, distance, other users, shared purpose, canceled or failed visit outcome"
+      collection_method: "Link dispatch and route or mileage records to the event ledger. Deduplicate shared legs, retain traveled legs for unsuccessful visits and isolate the trial share."
+      unit: "vehicle-km"
+      frequency: "Each traveled leg"
+      temporal_coverage: "Through actual trial travel"
+      site_scope: "Actual journey legs"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable trip distance, trip-purpose support and overlap reconciliation"
+    - protocol_id: cp_camera
+      process_id: "trial_data"
+      flow_role: "Digital video camera attribution"
+      record_type: "Asset and usage record"
+      raw_fields: "Equipment type, count, device code, trial-use hours, supported lifetime use hours, included components and ownership, external coverage and disposition"
+      collection_method: "Link actual use to research capture or intervention recording. Isolate production share with compatible measured or supported hours, and remove integrated or supplier-covered items."
+      unit: "item"
+      frequency: "Each recording interval and asset reconciliation"
+      temporal_coverage: "Actual trial recording and asset period"
+      site_scope: "Study and relevant supplier equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Equipment ledger, duration records and representative lifetime evidence"
+    - protocol_id: cp_test_service
+      process_id: "trial_data"
+      flow_role: "Hosted assessment administration"
+      record_type: "Supplier session and service record"
+      raw_fields: "Supplier, instrument version, event key, site, arm, attempted or completed session, session inventory denominator and service inclusions"
+      collection_method: "Reconcile supplier activity with actual study administration, including failed operations that consumed resources. Link sessions to physical upstream inventory when the supplier scope matches."
+      unit: "item"
+      frequency: "Each billable or recorded activity event"
+      temporal_coverage: "Across relevant assessment windows"
+      site_scope: "Actual delivery sites and supplier service boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Session records, supplier scope and compatible inventory basis"
+    - protocol_id: cp_workstation
+      process_id: "trial_analysis"
+      flow_role: "Desktop computer workstation attribution"
+      record_type: "Asset and processing log"
+      raw_fields: "Equipment type, count, trial-use and supported lifetime-use hours, components, supplier coverage and disposition"
+      collection_method: "Match actual device use for data handling, analysis and reporting to equipment records and reconcile attributable production with lease or infrastructure coverage."
+      unit: "item"
+      frequency: "Each material equipment-use interval"
+      temporal_coverage: "Processing through reporting and asset reconciliation"
+      site_scope: "Analysis sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Workload, asset and representative lifetime records"
+    - protocol_id: cp_storage
+      process_id: "trial_analysis"
+      flow_role: "Hosted digital file storage"
+      record_type: "Access-controlled supplier usage report"
+      raw_fields: "Provider, region, storage class, occupied bytes and hours, replication boundary, overlapping subscription, retention period"
+      collection_method: "Obtain metadata-only usage reports for attributable periods through acceptance. Match physical coverage and resolve bundled storage and duplicate replication."
+      unit: "GB·h"
+      frequency: "Each measured supplier interval"
+      temporal_coverage: "Actual trial storage through acceptance"
+      site_scope: "Supplier regions and covered tenants"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider use report and matched footprint boundary"
+    - protocol_id: cp_compute
+      process_id: "trial_analysis"
+      flow_role: "Hosted virtual CPU processing"
+      record_type: "Supplier and job activity record"
+      raw_fields: "Provider, region, instance class, elapsed time, configured vCPUs and matching provider usage basis, allocation, bundled scope"
+      collection_method: "Review trial job or dedicated tenant utilization. Resolve overlapping provider, instrument and local inventories and use the supplier quantity basis."
+      unit: "vCPU·h"
+      frequency: "Each applicable job or usage interval"
+      temporal_coverage: "Actual study processing through acceptance"
+      site_scope: "Supplier region and tenant"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Workload and supplier report with comparable basis and covered services"
+    - protocol_id: cp_acceptance
+      process_id: "trial_analysis"
+      flow_role: "Accepted trial report and evidence package"
+      record_type: "Commission and dated acceptance record"
+      raw_fields: "Commission and trial key, provider and recipient, package version, report and trace index, data-access constraints, QA and deviations, acceptance event and date"
+      collection_method: "Compare the study's actual completion and delivered version with the recipient's documented acceptance and agreed conditions. Record any revisions under the same trial."
+      unit: "Item(s)"
+      frequency: "Once per accepted trial"
+      temporal_coverage: "Commissioned scope through acceptance"
+      site_scope: "Provider and commissioning recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Accepted package reference, QA evidence and recipient acceptance record"
+    - protocol_id: cp_paper_waste
+      process_id: "trial_analysis"
+      flow_role: "Waste office paper"
+      record_type: "Weighing or treatment receipt and paper ledger"
+      raw_fields: "Source and paper stream, net mass, date, custody, treatment route and receipt, overlap with other stages"
+      collection_method: "Reconcile securely segregated and transferred paper from in-scope stages with actual destination and treatment."
+      unit: "kg"
+      frequency: "At each transfer or treatment reconciliation"
+      temporal_coverage: "Attributable discard through the defined boundary"
+      site_scope: "Actual sites and handlers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Net mass, traceable custody and treatment evidence"
+  calculation_rules:
+    - id: calc_trial_total
+      applies_to: "all inventory rows"
+      rule: "Attribute physical measurements to activities under the same accepted trial. Group by distinct exchange, compatible unit and provider or site as appropriate. Sum direct and reconciled shared amounts once for the one package. Keep expected and observed study activity counts as coverage evidence."
+      inputs:
+        - cp_study_activity
+        - cp_acceptance
+        - "linked collection protocols"
+      output: "Attributable physical exchanges per reference flow"
+      source_ids:
+        - ec-pef-2021
+        - ies-ncee-2016-4010
+    - id: calc_electricity
+      applies_to: "design_electricity, workshop_electricity, field_electricity, analysis_electricity"
+      rule: "Sum direct meter readings or integrate measured average power in kW over recorded hours for attributable intervals. Aggregate matched, non-overlapping quantities by compatible supply."
+      inputs:
+        - cp_design_electricity
+        - cp_workshop_electricity
+        - cp_field_electricity
+        - cp_analysis_electricity
+      output: "kWh per reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_equipment
+      applies_to: "camera_use, workstation_use"
+      rule: "Divide recorded use hours for the trial by supported lifetime use hours of the same equipment on the same basis. Multiply the used item count by its supported share and sum by equipment type. Keep any unsupported denominator open."
+      inputs:
+        - cp_camera
+        - cp_workstation
+      output: "Attributable item-equivalents per reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_hosted_storage
+      applies_to: "hosted_trial_storage"
+      rule: "Multiply average measured occupied bytes by the duration in hours for each non-overlapping observation interval and divide by 10^9. Sum intervals within a matched replication boundary."
+      inputs:
+        - cp_storage
+      output: "GB·h per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_study_design
+      applies_to: "Research process"
+      requirement: "Declare the original uncertain question and creative design, population and randomization, design and realized activity by arm, waves and missing-data handling. Provide enough protocol and analysis detail to support reproducibility under approved access."
+      evidence: "Commission, approved design, event and attrition totals, QA and deviations"
+    - id: dq_activity_coverage
+      applies_to: "Foreground inputs and outputs"
+      requirement: "Keep dates, sites, activity purpose, physical measurement and supplier coverages traceable. Reconcile overlap across research provider, schools and intervention or digital suppliers. Report measured and estimated shares, limitations, representativeness and sensitivity and keep material quantities unresolved when evidence is unavailable."
+      evidence: "Activity links, supplier scope and meter, device, trip, material and treatment records"
+    - id: dq_data_protection
+      applies_to: "Research evidence and foreground inventory"
+      requirement: "Publish only non-identifying inventory facts and disclosure-controlled aggregate evidence. Restrict custody and access to permitted participant records, linkage keys, recordings or raw outcomes and confirm retention rules and actual handling. Use a non-identifying package and evidence index for LCA."
+      evidence: "Permissions and access record, versioned restricted provenance, disclosure review and retention schedule"
+    - id: dq_temporal_scope
+      applies_to: "Research and material inventories"
+      requirement: "Keep contract duration, actual fieldwork and observation waves, actual report delivery and acceptance and resource record intervals separately identifiable. Borrow no activity quantity, default range or environmental factor from the historical example."
+      evidence: "Stage dates, time-matched activity evidence, version and acceptance records"
+validation_rules:
+  - rule_id: validate_route
+    applies_to: "Study commission and evidence"
+    rule: "Verify a named external provider and recipient, a prospectively randomized study of a defined elementary mathematics teacher development intervention against usual practice, and an original uncertain causal question. Require evidence of actual execution and receipt and acceptance of the versioned report and traceable package."
+    source_ids:
+      - unsd-cpc3-81212
+      - ies-ed-ies-12-c-0080
+      - oecd-frascati-2015
+  - rule_id: validate_basis_and_attempts
+    applies_to: "Reference flow and records"
+    rule: "Verify 1 item for the same accepted trial in all linked protocols. Reject a per-participant, per-class, per-test, per-arm or per-report-version substitute. Verify coverage of activity in both arms including attempts, repeats and work on records excluded from the outcome analysis."
+    source_ids:
+      - ies-ncee-2016-4010
+      - ec-pef-2021
+  - rule_id: validate_attribution
+    applies_to: "Resources, suppliers and treatment"
+    rule: "Reconcile physical records and units to site, trial activity and purpose. Check exclusion of routine schooling and training, confirm in-scope burdens from intervention components, and check supplier overlaps, asset shares, travel, materials and treatment. Missing material bounded identities, quantities or routes leave inventory completeness inconclusive. No credit is allowed for hypothetical educational changes."
+    source_ids:
+      - ies-ncee-2016-4010
+      - ec-pef-2021
+  - rule_id: validate_evidence_access
+    applies_to: "LCA package, report and evidence index"
+    rule: "Use protected provenance to verify permission, linkage, actual activity and report completeness. Keep names, directly or indirectly identifiable student or teacher data, recordings, raw scores and linkage keys out of the inventory package. Report null results and other study limitations without using them as inventory inputs or offsets."
+    source_ids:
+      - ies-ed-ies-12-c-0080
+      - ies-ncee-2016-4010
+published_dataset_profile:
+  dataset_role: "Attributional service inventory per accepted elementary mathematics teacher development trial evidence package"
+  downstream_use: "Background inventory for an equivalent commissioned educational impact trial service"
+  allowed_use: "Compare services only after matching question and protocol scope, intervention and comparator, study size and site design, observation schedule, physical boundary and acceptance criteria"
+  excluded_use: "Normal education or teacher training service inventories, appraisal of teaching effectiveness, extrapolated outcome benefits and generic R&D"
+  required_metadata: "Commission and recipient, study protocol, assignment and site scope, interventions, waves, actual activity and study limits, suppliers and physical coverage, acceptance and restricted provenance reference"
+  required_quality_disclosure: "Activity and supplier gaps, analytical missingness, shared allocation and sensitivity, temporal and geographic representativeness, evidence-access limits and disposition"
+  update_trigger: "Change in assignment design, intervention or comparator, trial data and access scope, site and supplier boundaries, deliverable or acceptance criteria"
+data_sources:
+  - id: "unsd-cpc3-81212"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 subclass 81212](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/81212) and [30 June 2025 Explanatory Notes, printed page 408](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=408)"
+    used_for: "Education research category and the narrower scope of commissioned experimental work"
+  - id: "ies-ed-ies-12-c-0080"
+    type: "official_guidance"
+    reference: "[IES Elementary School Math Professional Development Impact Evaluation](https://ies.ed.gov/use-work/evaluations/elementary-school-math-professional-development-impact-evaluation), award metadata, Project Activities, Structured Abstract and Products and publications"
+    used_for: "Commission, provider, intervention, questions and completed report. IES identifies a restricted-use de-identified replication file, which does not establish permission for general publication of individual records."
+  - id: "ies-ncee-2016-4010"
+    type: "literature"
+    reference: "[Garet et al., Focusing on Mathematical Knowledge: The Impact of Content-Intensive Teacher Professional Development](https://files.eric.ed.gov/fulltext/ED569154.pdf), NCEE 2016-4010, September 2016, imprint and disclosure p. v, chapters I–IV, Appendix A pp. A–1–A–7 and exhibits A.4, A.7 and A.8"
+    used_for: "Report prepared for IES, AIR as prime contractor, uncertain effects, actual intervention and comparison activity, repeated measures, administrative records, attrition and research results. Research data do not supply physical inventory values, general permission or the recipient's package acceptance record."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), paragraphs 2.5–2.20"
+    used_for: "R&D purpose and the novelty, creativity, uncertainty, systematic design and transferable or reproducible evidence criteria"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I PEF method](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng), sections on system boundary, life cycle inventory, data quality and multifunctional processes"
+    used_for: "Attributional inventory, evidence collection, subdivision and physical allocation principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:21ac7483577ca5497868fda8aed210fb43527d4a1e2ce742376df7749df28452"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7208"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7208
+          line: 60
+          column: 1
+        end:
+          offset: 11275
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A recipient commissions a defined study to resolve an uncertain intervention effect. Existing schools, normal teaching and existing routinely collected education records provide the study context. |\n| starting_condition_role | Record the mandate and contextual baselines. Include commissioned study design and the additional work necessary to engage the schools and use existing records, subject to authorization. |\n| product_classification_scope | Externally supplied randomized education impact research on the defined elementary mathematics teacher development intervention through recipient acceptance |\n| recursive_input_rule | Track internal handoffs under one trial key. Link a bounded purchased trial component once. Where the foreground is decomposed, reconcile a component's supplier dataset against the measured inventory for the same boundary. |\n| upstream_dataset_requirement | Match purchased site, travel, materials, test platform, computing and waste services by actual provision, geography, period and unit. Document included equipment and infrastructure and their use shares or coverage gaps. |\n| disclosure | State the commission period, phase and site boundaries, both arms' observed activity, permitted data pathways, the treatment of ordinary activities, periods and coverage of shared records, and treatment of retention and disposition. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_design_recruit` | trial_design | Include trial protocol and instrument setup, recruitment of schools and eligible participants, permissions and consent administration where applicable, baseline coordination and random assignment. Include resources spent on unsuccessful recruitment attributable to this trial. | `ies-ncee-2016-4010`, `oecd-frascati-2015` |\n| `sb_intervention` | trial_intervention | Include provision and monitoring of the tested intervention only to the extent that the commissioned research causes and requires the additional work. Examples are trial workshop setup and delivery, study-specific group meetings, intervention recording, scoring and video coaching, and additional travel and facilities use. Where a normal training session or lesson is used for the trial, isolate the added research requirements. Reconcile contractor and school-side shares and distinguish coaching recordings from outcome observation, counting any genuinely shared capture once. | `ies-ncee-2016-4010`, `ec-pef-2021` |\n| `sb_observe` | trial_data | Include incremental study tests, classroom observation and scoring, surveys and follow-up attempts in both arms. Include authorized extraction, secure transfer and linkage of pre-existing records for the study. Include additional resources for recording, processing and transmitting evidence and for repeated, failed or incomplete visits and assessments. Exclude production of the existing state assessments and source records. | `ies-ncee-2016-4010`, `ec-pef-2021` |\n| `sb_deliver` | trial_analysis | Include attributable cleaning and linkage, coding, analysis and sensitivity checks, computing and storage, review, corrections, delivery and evidence handover through acceptance. Include actual media or material disposition within this period and linked treatment. Declare any contractually required continuing retention and disclose coverage beyond acceptance. | `ies-ncee-2016-4010`, `ec-pef-2021` |\n| `sb_ordinary_activity` | existing schooling and downstream activities | Exclude routine teaching, normally scheduled training and coaching in either arm, routine testing, unrelated school operations and post-acceptance program delivery or policy use. Keep teacher and student outcomes, hypothetical effects and payments outside the physical exchange inventory. Study participation time, procurement records and fees can help identify the relevant activity without quantifying its physical burden. | `unsd-cpc3-81212`, `ies-ncee-2016-4010`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 9
+              column: 1
+            end:
+              offset: 327
+              line: 9
+              column: 96
+          text: "# Commissioned experimental research on elementary mathematics teacher professional development"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7208
+              line: 60
+              column: 1
+            end:
+              offset: 7229
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24339"
+      family: "allocation"
+      span:
+        start:
+          offset: 24339
+          line: 334
+          column: 1
+        end:
+          offset: 26279
+          line: 342
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_trial_work` | trials, activities and arms | Directly assign dedicated activities and divide separately metered or recordable components before using shared allocation. Carry within-trial preparation, both arms' study activity, failed enrollment or follow-up, repeats and rework in the accepted trial package. Preserve separate ledgers for abandoned commissions. A commission without an accepted deliverable has no eligible output and its activity can enter another package only when the underlying work is demonstrably part of that package under the documented commission. | `ies-ncee-2016-4010`, `ec-pef-2021` |\n| `alloc_shared` | shared venues, devices, trips and digital services | Assign only the study’s share of a joint activity using recorded causal quantities. Use measured loads and duration for variable electricity, occupied area-time for a justified stable shared premises load, and matching use-hours in trial use and documented lifetime use for embodied equipment. For a multipurpose trip attribute only supported study legs or purpose shares and account for other users. Reconcile allocated and remaining totals and disclose material sensitivity. Dedicated interventions and observations retain their own boundaries even when procurement combines them. | `ec-pef-2021` |\n| `alloc_output` | commissioned deliverable and independent services | Deliver the report, permitted supporting evidence, methods and trace index as one service. Subdivide independent training, subsequent consulting, separately commissioned research or commercial products before allocating residual shared burdens. Keep actual additional study training inputs wholly attributable where dedicated. Do not credit estimated downstream attainment, professed avoided teaching or wider adoption. | `oecd-frascati-2015`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 9
+              column: 1
+            end:
+              offset: 327
+              line: 9
+              column: 96
+          text: "# Commissioned experimental research on elementary mathematics teacher professional development"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24339
+              line: 334
+              column: 1
+            end:
+              offset: 24379
+              line: 334
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39626"
+      family: "validation"
+      span:
+        start:
+          offset: 39626
+          line: 382
+          column: 1
+        end:
+          offset: 41535
+          line: 391
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | Study commission and evidence | Verify a named external provider and recipient, a prospectively randomized study of a defined elementary mathematics teacher development intervention against usual practice, and an original uncertain causal question. Require evidence of actual execution and receipt and acceptance of the versioned report and traceable package. | `unsd-cpc3-81212`, `ies-ed-ies-12-c-0080`, `oecd-frascati-2015` |\n| `validate_basis_and_attempts` | Reference flow and records | Verify 1 item for the same accepted trial in all linked protocols. Reject a per-participant, per-class, per-test, per-arm or per-report-version substitute. Verify coverage of activity in both arms including attempts, repeats and work on records excluded from the outcome analysis. | `ies-ncee-2016-4010`, `ec-pef-2021` |\n| `validate_attribution` | Resources, suppliers and treatment | Reconcile physical records and units to site, trial activity and purpose. Check exclusion of routine schooling and training, confirm in-scope burdens from intervention components, and check supplier overlaps, asset shares, travel, materials and treatment. Missing material bounded identities, quantities or routes leave inventory completeness inconclusive. No credit is allowed for hypothetical educational changes. | `ies-ncee-2016-4010`, `ec-pef-2021` |\n| `validate_evidence_access` | LCA package, report and evidence index | Use protected provenance to verify permission, linkage, actual activity and report completeness. Keep names, directly or indirectly identifiable student or teacher data, recordings, raw scores and linkage keys out of the inventory package. Report null results and other study limitations without using them as inventory inputs or offsets. | `ies-ed-ies-12-c-0080`, `ies-ncee-2016-4010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 9
+              column: 1
+            end:
+              offset: 327
+              line: 9
+              column: 96
+          text: "# Commissioned experimental research on elementary mathematics teacher professional development"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39626
+              line: 382
+              column: 1
+            end:
+              offset: 39648
+              line: 382
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_design_recruit"
+      identity_kind: "explicit"
+      unit_id: "normative_7208"
+      source_span:
+        start:
+          offset: 8756
+          line: 75
+          column: 1
+        end:
+          offset: 9118
+          line: 75
+          column: 363
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_intervention"
+      identity_kind: "explicit"
+      unit_id: "normative_7208"
+      source_span:
+        start:
+          offset: 9119
+          line: 76
+          column: 1
+        end:
+          offset: 9781
+          line: 76
+          column: 663
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_observe"
+      identity_kind: "explicit"
+      unit_id: "normative_7208"
+      source_span:
+        start:
+          offset: 9782
+          line: 77
+          column: 1
+        end:
+          offset: 10279
+          line: 77
+          column: 498
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_deliver"
+      identity_kind: "explicit"
+      unit_id: "normative_7208"
+      source_span:
+        start:
+          offset: 10280
+          line: 78
+          column: 1
+        end:
+          offset: 10715
+          line: 78
+          column: 436
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "sb_ordinary_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_7208"
+      source_span:
+        start:
+          offset: 10716
+          line: 79
+          column: 1
+        end:
+          offset: 11273
+          line: 79
+          column: 558
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_trial_work"
+      identity_kind: "explicit"
+      unit_id: "normative_24339"
+      source_span:
+        start:
+          offset: 24452
+          line: 338
+          column: 1
+        end:
+          offset: 25073
+          line: 338
+          column: 622
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_24339"
+      source_span:
+        start:
+          offset: 25074
+          line: 339
+          column: 1
+        end:
+          offset: 25746
+          line: 339
+          column: 673
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_output"
+      identity_kind: "explicit"
+      unit_id: "normative_24339"
+      source_span:
+        start:
+          offset: 25747
+          line: 340
+          column: 1
+        end:
+          offset: 26277
+          line: 340
+          column: 531
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route"
+      identity_kind: "explicit"
+      unit_id: "normative_39626"
+      source_span:
+        start:
+          offset: 39721
+          line: 386
+          column: 1
+        end:
+          offset: 40169
+          line: 386
+          column: 449
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_basis_and_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_39626"
+      source_span:
+        start:
+          offset: 40170
+          line: 387
+          column: 1
+        end:
+          offset: 40553
+          line: 387
+          column: 384
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_39626"
+      source_span:
+        start:
+          offset: 40554
+          line: 388
+          column: 1
+        end:
+          offset: 41073
+          line: 388
+          column: 520
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_evidence_access"
+      identity_kind: "explicit"
+      unit_id: "normative_39626"
+      source_span:
+        start:
+          offset: 41074
+          line: 389
+          column: 1
+        end:
+          offset: 41533
+          line: 389
+          column: 460
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7208"
+      source_span:
+        start:
+          offset: 7208
+          line: 60
+          column: 1
+        end:
+          offset: 7229
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7208"
+      source_span:
+        start:
+          offset: 7257
+          line: 64
+          column: 1
+        end:
+          offset: 8683
+          line: 71
+          column: 250
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24339"
+      source_span:
+        start:
+          offset: 24339
+          line: 334
+          column: 1
+        end:
+          offset: 24379
+          line: 334
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39626"
+      source_span:
+        start:
+          offset: 39626
+          line: 382
+          column: 1
+        end:
+          offset: 39648
+          line: 382
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:21ac7483577ca5497868fda8aed210fb43527d4a1e2ce742376df7749df28452"
+  generated_content_sha256: "sha256:0179f2b034ae7042fe1ad7b4a232b3409b812eb8df269da300ec9c6e2cda5614"

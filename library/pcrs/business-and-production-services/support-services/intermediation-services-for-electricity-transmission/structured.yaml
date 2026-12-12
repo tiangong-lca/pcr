@@ -1,10 +1,887 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85681"
-  title: "Intermediation services for electricity transmission"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-electricity-transmission"
+  classification_refs: "CPC 3.0 85681, Intermediation services for electricity transmission (narrower scope)"
+  covered_products: "Third-party operation of a completed explicit day-ahead auction of physical transmission capacity for one France–Switzerland border direction"
+  excluded_products: "Electricity trade and implicit coupling, grid capacity calculation and grid operation, distribution, intraday and longer-term allocation, standalone market-administration outputs"
+  representative_product: "Completed explicit day-ahead transmission capacity auction service for one border direction"
+  production_route: "Confirm delegated capacity specification, run bid intake and clearing, notify results and issue applicable rights evidence, then reconcile final outcome"
+  market_state: "Final effective auction result for one delivery day and one direction, with required rights evidence and no voiding cancellation"
+functional_unit:
+  what: "Deliver one explicit day-ahead capacity auction service from the delegated allocation platform to the TSOs and registered market participants"
+  how_much: "One completed auction for one oriented France–Switzerland bidding-zone border, one delivery day and all applicable market time units"
+  how_well: "Verify the governing edition, bid closing record, result and participant notification, finality, and provision of applicable valid rights documents where rights are awarded. Reconcile any cancellation or replacement."
+  how_long_or_cycle: "From auction-specific intake of the TSO capacity offer and preparation of the specification through result finality and required rights handoff. State the later cancellation and correction verification cutoff. Delivery-day intervals describe the auction product."
+  reference_flow_link: "completed_auction"
+system_boundary:
+  rules:
+    - rule_id: b_delegation
+      applies_to: "service boundary"
+      rule: "Include attributable platform work for preparing the auction from the TSO inputs, bid and applicable credit checks, directional clearing, notifying and reconciling results, adjudicating error claims, and issuing required rights documents. Include auction-specific support and reconciled retries. General participant onboarding, recurring collateral and financial administration, and unrelated market operations are separate workloads."
+      source_ids:
+        - unsd-cpc3-85681
+        - swissgrid-delegation
+        - jao-daily-rules-2025
+    - rule_id: b_finality
+      applies_to: "cutoff"
+      rule: "Under the December 2024 rule edition, Article 26 gives 09:45 on the preceding day as the regular bid-close time for the schedule labelled CH-FR. Record the actual cutoff from the directional auction specification, using the applicable time zone. The platform determines results after bid close and applicable credit checks. It publishes provisional aggregate results, notifies bidding participants, and sends provisional rights documents. Article 34 allows contestation by the specified deadline within 30 minutes of notification. Absent cancellation for erroneous results, the results are binding after 90 minutes from participant notification. Article 37 requires dispatch of the rights document within 15 minutes of provisional results being sent and treats the document as provisional through the contestation period. Apply the edition in force, verify both result finality and required valid rights handoff, and check for voiding cancellations through the declared cutoff."
+      source_ids:
+        - cre-approval-2025
+        - jao-daily-rules-2025
+    - rule_id: b_routes
+      applies_to: "alternative execution"
+      rule: "A canceled or superseded attempt has zero outputs. Count a replacement or fallback only where the rules for that event permit it and the operator proves a single effective directional outcome with valid rights evidence where applicable. A test or simulated result never released as an effective allocation yields zero outputs. Record fallback and ordinary auctions as separate production strata. A change of result publication channel alone yields no additional output."
+      source_ids:
+        - jao-daily-rules-2025
+        - jao-results-2022
+    - rule_id: b_physical
+      applies_to: "adjacent services and accounting"
+      rule: "Exclude electricity generation, traded electricity, nomination and physical delivery, TSO capacity calculation, grid assets, losses, balancing, curtailment after completion and downstream settlement. Keep bids, capacities, auction prices, collateral, congestion income and any evidenced platform remuneration as attributes or monetary records. Include the platform's own purchased electricity and provider resources."
+      source_ids:
+        - rte-interconnection
+        - swissgrid-delegation
+        - jao-daily-rules-2025
+    - rule_id: b_resources
+      applies_to: "resource system"
+      rule: "Screen office energy, separately metered computing, facility overhead, purchased processing and data services, covered hardware life cycle, and material device retirement. Where used and material, record dedicated storage, data transfer, office heat, cooling water, refrigerant releases, travel or waste as individual exchanges with primary evidence. Reconcile all supplier layers before inventorying added resources."
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+boundary_abstraction:
+  declared_starting_condition: "The delegated platform receives the directional day-ahead capacity offer for a defined delivery day and prepares the applicable auction specification"
+  starting_condition_role: "Treat the TSO capacity offer as input information. Start foreground with preparation for the identified auction."
+  product_classification_scope: "Delegated, explicit day-ahead physical transmission-capacity auctions on the France–Switzerland border, a subset of CPC 3.0 85681"
+  recursive_input_rule: "Inventory a separately sourced auction-processing task using its verified service boundary or model its underlying attributable resources. Reconcile responsibility and overlap with direct platform and supplier records."
+  upstream_dataset_requirement: "Match actual office and hosting supply, equipment, and other material exchanges to region, period, unit and included layers. Record an unresolved link as a gap."
+  disclosure: "Declare role evidence, schedule and completion, included execution route, attributable resource and supplier scope, drivers, exclusions, and coverage. Publish de-identified evidence summaries."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed explicit day-ahead transmission capacity auction service for one border direction"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Allocation platform and commissioning TSOs"
+    - "explicit day-ahead physical rights"
+    - "origin and destination bidding zones"
+    - "auction identifier and replacement lineage"
+    - "product and delivery date"
+    - "market time unit schedule and time zone"
+    - "governing rule edition and applicability date"
+    - "bid close"
+    - "notification and finality"
+    - "rights issuance or final zero-award status"
+    - "execution route and version"
+    - "final verification cutoff"
+    - "observation window"
+    - "resource geography and operator or supplier boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one effective directional auction once after the cp_auction checks. Express each inventory amount per reference flow."
+  - id: m_electricity
+    applies_to: "office_electricity; platform_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Retain actual metered kWh by region and interval. Convert at 3.6 MJ per kWh and reconcile meter boundaries."
+  - id: m_cloud
+    applies_to: "purchased_compute"
+    required_property_ref:
+      name: "Processor resource time"
+      uuid: ""
+    required_unit: "vCPU-hour"
+    rule: "Use delivered vCPU-hours for the actual comparable product and service region. Convert recorded vCPU-seconds by dividing by 3600 if required. Retain storage and data transfer in their own units and resource pools."
+process_map:
+  - id: prepare
+    name: "Prepare the directional auction"
+    inclusion: "required"
+    inclusion_condition: "Identify delegation, rules, direction, delivery schedule and offered capacity"
+    role: "Auction administration"
+    quantitative_reference: "per reference flow"
+  - id: clear
+    name: "Receive, verify and clear eligible bids"
+    inclusion: "required"
+    inclusion_condition: "Reconcile bid closure, final input versions, checks and directional clearing run"
+    role: "Allocation activity"
+    quantitative_reference: "per reference flow"
+  - id: complete
+    name: "Notify and verify effective outcome"
+    inclusion: "required"
+    inclusion_condition: "Link notification, rights disposition and cancel or replacement status"
+    role: "Reference output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Supply attributable operator and contracted resources"
+    inclusion: "required"
+    inclusion_condition: "Screen material loads and attribute each evidenced resource once"
+    role: "Foreground support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare
+    label: "Prepare the directional auction"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: clear
+    label: "Receive, verify and clear eligible bids"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: complete
+    label: "Notify and verify effective outcome"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_auction
+          role: "Completed directional auction service"
+          name: "Completed explicit day-ahead transmission capacity auction service for one border direction"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use the effective operator, auction identifier, delivery day, product and direction, reconciled across attempts and notification versions. Allow a zero-award result only if the operator attests that the auction completed validly under the applicable rules and explains why no rights document was due. Pending or canceled runs produce zero countable output."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_auction
+              source_ids:
+                - jao-daily-rules-2025
+                - swissgrid-delegation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Supply attributable operator and contracted resources"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office electricity"
+          name: "Grid electricity supplied to the allocation platform office"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use attributable electricity of the allocation platform's operating premises. Identify the meter coverage of workstations, server loads and common services before attributing measured quantities."
+          amount:
+            expression: "Attributable metered office electricity converted from kWh to MJ per reference flow using cp_office."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: platform_electricity
+          role: "Separately metered computing electricity"
+          name: "Grid electricity supplied to the operator-run computing facility"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use where the operator runs separate computing facilities and can attribute actual measured energy. Cover auction-specific compute and rights processing, including applicable shared overhead, storage and communication within the metered service boundary."
+          amount:
+            expression: "Attributable separately metered computing electricity converted from kWh to MJ per reference flow using cp_platform."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: purchased_compute
+          role: "Purchased virtual compute"
+          name: "Purchased virtual CPU processing service"
+          flow_type: "product"
+          property_unit: "Processor resource time / vCPU-hour"
+          description: "Use when a virtual CPU service is purchased and evidenced in vCPU-hours. Match the serving region and actual class of service. Identify supply layers covered by that product before separately inventorying other cloud services or supplier electricity, cooling and equipment."
+          amount:
+            expression: "Attributed delivered vCPU-hours per reference flow using cp_cloud."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cloud
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: server_share
+          role: "Operator-run server hardware"
+          name: "Server computer for operator-run auction processing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the modelled share of the actual in-scope server hardware where the background match uses mass. Keep operator-owned network devices and office equipment separate where material. Reconcile supplier equipment already covered by the supplied compute service."
+          amount:
+            expression: "Documented net hardware mass multiplied by the attributable fraction of useful service hours, in kg per reference flow using cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_workload
+    applies_to: "shared premises and platform pools"
+    rule: "Assign direct measured use first. Divide each supported residual pool using a measured causal driver covering all its workloads, including opposite direction, other borders, other time horizons and market administration. Use matched task or workstation time for office loads and energy-weighted processing and delivery workload for computing, with separately matched storage or network pools if material. Equal splitting between directions requires evidence of equivalent loads. Keep unsupported idle or unresolved resource pools visible."
+    source_ids:
+      - gsf-sci-1-1-0
+      - ghg-product-standard-2011
+  - rule_id: a_retries
+    applies_to: "replacement and unsuccessful work"
+    rule: "Include attributable rework in the effective output's activity numerator once. Attribute failed attempts with no effective output to a comparable directional auction cohort only if evidence links them to its operating pool and observation period. Keep their outputs at zero. Separate genuine fallback routes where work differs."
+    source_ids:
+      - jao-daily-rules-2025
+      - ghg-product-standard-2011
+  - rule_id: a_no_market_denominator
+    applies_to: "auction data and ancillary deliverables"
+    rule: "Rights, award notices and public or participant copies evidence delivery of the auction outcome. Separate independently commissioned market-administration services using actual activity records. Keep MW, MWh, prices, concession or service fees, congestion income, bids and rights document counts out of the reference denominator. Workload counts may inform allocation only with a verified causal relationship to the resource pool."
+    source_ids:
+      - unsd-cpc3-85681
+      - jao-daily-rules-2025
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_auction
+      process_id: "complete"
+      flow_role: "completed_auction"
+      record_type: "Directional operator register and delivery record"
+      raw_fields: "Delegation and participation conditions, rule edition and applicable date, pseudonymous auction and run IDs, direction, product day, local offset and time units, capacity offer, bid close, clearing status, result versions, participant notification, contestation and finality evidence, rights issue and validity or confirmed zero-award reason, cancellation or replacement chain, execution route"
+      collection_method: "Reconcile the specification, operation and authoritative result status. Match participant notification and applicable valid rights evidence to the same effective directional outcome. Record subsequent voiding through cutoff and exclude copies, cancellations and unresolved outcomes from the output count."
+      unit: "item"
+      frequency: "Each directional auction, attempt and final disposition"
+      temporal_coverage: "Capacity intake through effective rights/result handoff and declared verification cutoff"
+      site_scope: "Allocation platform and TSO and participant interfaces"
+      aggregation_rule: "Count one output per distinct completed directional auction. Normalize per reference flow."
+      quality_evidence: "Versioned operator export, authority, reconciled result and redacted participant or rights evidence"
+    - protocol_id: cp_office
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "Office meter and work record"
+      raw_fields: "Supply region and voltage, meter and interval boundary, kWh, attributable activity and common-load driver"
+      collection_method: "Reconcile bills or meters and included subloads with activity by beneficiary."
+      unit: "kWh"
+      frequency: "Each contributing interval and work record"
+      temporal_coverage: "Included operating and support activity"
+      site_scope: "Actual operator offices or evidenced remote work"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, scoped load driver and reconciliation"
+    - protocol_id: cp_platform
+      process_id: "support"
+      flow_role: "platform_electricity"
+      record_type: "Computing meter and workload record"
+      raw_fields: "Serving region, interval, IT and facility kWh, included overhead, normalized work tags, resource use and workload totals"
+      collection_method: "Reconcile the computing pool to meters and logs. Match actual resource drivers for preparation, bid handling, clearing, rights processing and related storage or communication. Attribute cooling overhead once using matching measured data if material."
+      unit: "kWh"
+      frequency: "Each contributing meter and matching workload interval"
+      temporal_coverage: "Eligible runs plus attributable support and bounded storage"
+      site_scope: "Actual operator-run computing facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter, facility boundary, resource reconciliation and workload coverage"
+    - protocol_id: cp_cloud
+      process_id: "support"
+      flow_role: "purchased_compute"
+      record_type: "Contracted computing delivery record"
+      raw_fields: "Service region and class, billed vCPU-hours or measured vCPU-seconds, work tags, reservations and attribution, included storage, transfer, cooling and equipment coverage"
+      collection_method: "Map contracted consumption to scoped workload and reconcile reserved and consumed usage with billed totals. Link actually delivered products or record a supplier data gap."
+      unit: "vCPU-hour"
+      frequency: "Each usage and billing interval"
+      temporal_coverage: "Included processing, rework and bounded support"
+      site_scope: "Supplier region that serves the auction workloads"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage register, contract coverage and matched background evidence"
+    - protocol_id: cp_asset
+      process_id: "support"
+      flow_role: "server_share"
+      record_type: "Asset and utilization record"
+      raw_fields: "Equipment configuration, net mass, period and total useful service hours, included share of attributed service hours, retirement basis"
+      collection_method: "Use verified configured mass and useful-life evidence. Reconcile useful service hours assigned to the included uses against the total."
+      unit: "kg"
+      frequency: "At setup, configuration and lifecycle change and usage intervals"
+      temporal_coverage: "Reported operating use and evidenced useful life"
+      site_scope: "In-scope operator-run computing assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset record, same-basis usage log, service-life estimate and uncertainty"
+  calculation_rules:
+    - id: c_count
+      applies_to: "completed_auction"
+      rule: "Count one final, valid outcome per directional auction for the delivery date after linking all attempts and copies. Count each qualifying direction once. Use valid zero-award status only when verified. Missing finality or required rights evidence leaves a case unresolved."
+      inputs:
+        - cp_auction
+      output: "Number of completed directional auctions"
+      source_ids:
+        - jao-daily-rules-2025
+    - id: c_pool
+      applies_to: "shared resource pools"
+      rule: "For each matched pool subtract directly attributed use from the measured total. Multiply the supported residual by the target workload driver divided by the total driver of all workloads, then add direct use. Use mutually exclusive meter or supplier boundaries. Keep insufficiently evidenced residuals as gaps."
+      inputs:
+        - cp_auction
+        - cp_office
+        - cp_platform
+        - cp_cloud
+        - cp_asset
+      output: "Attributable quantities by atomic resource"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: c_energy
+      applies_to: "office_electricity; platform_electricity"
+      rule: "Multiply attributable electricity by 3.6 MJ per measured kWh. Include justified facility overhead only for measurements that omit it."
+      inputs:
+        - cp_office
+        - cp_platform
+      output: "MJ per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: c_compute_time
+      applies_to: "purchased_compute"
+      rule: "Divide delivered vCPU-seconds by 3600 seconds per hour where applicable. Normalize comparable delivered vCPU-hours after attribution."
+      inputs:
+        - cp_cloud
+      output: "vCPU-hour per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: c_asset
+      applies_to: "server_share"
+      rule: "Multiply verified net mass by attributable service hours divided by evidenced useful service hours on the same basis."
+      inputs:
+        - cp_asset
+      output: "kg per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: c_cohort
+      applies_to: "representative dataset"
+      rule: "Freeze eligible directional auctions by planned delivery date and consistent strata, follow each to disposition, and sum each atomic resource assigned to the matched cohort including evidenced unsuccessful work. Divide by that cohort's positive count of unique completed directional auctions. Reconcile unmatched work and unresolved cases explicitly."
+      inputs:
+        - cp_auction
+        - cp_office
+        - cp_platform
+        - cp_cloud
+        - cp_asset
+      output: "Exchange quantities per reference flow"
+      source_ids:
+        - jao-daily-rules-2025
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: dq_delivery
+      applies_to: "completed_auction"
+      requirement: "Retain effective edition, directional scope, timestamp and status lineage in controlled records. Release de-identified proof summaries without bids, participant identities, confidential financial fields or infrastructure details."
+      evidence: "cp_auction"
+    - id: dq_pools
+      applies_to: "support"
+      requirement: "Verify pool coverage, resource attribution, matching units, included supplier layers and representations of unobserved use. Check sensitivity to material idle loads, allocation assumptions and hardware life. Report gaps instead of interpreting absent values as zero."
+      evidence: "cp_office; cp_platform; cp_cloud; cp_asset"
+    - id: dq_representativeness
+      applies_to: "representative dataset"
+      requirement: "Declare observation interval, strata and counts of eligible attempts, completed, replaced, canceled and unresolved auctions. Record variations in delivery-day schedule, route, platform workload and supply geography."
+      evidence: "cp_auction; cp_office; cp_platform; cp_cloud; cp_asset"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "completed_auction"
+    rule: "Verify delegated operator, TSOs, participant interface, explicit day-ahead physical capacity product and one allowed direction. Verify the governing edition and applicable delivery date. Reject implicitly coupled electricity trading, other time horizons and direct grid operation as the declared service."
+    source_ids:
+      - unsd-cpc3-85681
+      - swissgrid-delegation
+      - rte-interconnection
+      - jao-daily-rules-2025
+  - rule_id: v_completion
+    applies_to: "completed_auction"
+    rule: "Reconcile bid closure, reported result, participant notification, contestation and finality, applicable rights records and final operator disposition. Check replacement and cancellation lineage through cutoff. Treat public aggregate results alone, unissued required rights or unresolved finality as inconclusive. Verify a valid zero-award outcome with the operator where claimed."
+    source_ids:
+      - jao-daily-rules-2025
+      - jao-results-2022
+  - rule_id: v_count
+    applies_to: "reference and cohort"
+    rule: "Verify unique key coverage and one item per effective directional auction over its applicable day schedule. Reconcile all attempt statuses, retained results and copies. Require a positive validated output denominator for any cohort mean."
+    source_ids:
+      - jao-daily-rules-2025
+      - ghg-product-standard-2011
+  - rule_id: v_inventory
+    applies_to: "support"
+    rule: "Reconcile operator and supplier boundaries, office and computing meters, conversions, hardware shares, workload attribution and resource totals. Flag unmatched material amounts, missing identities, duplicate layers or unknown scope as incomplete. Verify that financial transfers, transmission MW and delivered MWh are absent from the physical auction inventory."
+    source_ids:
+      - jao-daily-rules-2025
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory of one completed delegated explicit day-ahead physical transmission-capacity auction for one direction"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Model a comparable delegated directional auction with equivalent timing, scope, workload, authority and sourcing"
+  excluded_use: "Grid or generation impacts, delivered electricity, capacity amount, market-coupled electricity purchases, other horizons, standalone administration or claimed effects on physical congestion"
+  required_metadata: "Product and roles, direction, governing edition, schedule, completion and cutoff evidence, execution route, sampling window, resource geography, supplier coverage, allocations and exclusion scope"
+  required_quality_disclosure: "Counts and completeness of result evidence, metering and supplier boundaries, missed activity and data coverage, unresolved flow identities, allocation and useful-life uncertainty"
+  update_trigger: "A material change in rules, timing or products, delegation, route, workload attribution, regional sourcing, infrastructure mix or representativeness"
+data_sources:
+  - id: "unsd-cpc3-85681"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 454, subclasses 85681 and 85682. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=454"
+    used_for: "Classifies transmission-capacity exchange intermediation and distinguishes distribution intermediation"
+  - id: "swissgrid-delegation"
+    type: "official_guidance"
+    reference: "Swissgrid, Congestion management, Switzerland – France, explicit auctions and intraday allocations. https://www.swissgrid.ch/en/home/customers/topics/congestion-mgmt.html"
+    used_for: "RTE and Swissgrid role, JAO delegation and different intraday service"
+  - id: "rte-interconnection"
+    type: "official_guidance"
+    reference: "RTE, Access to French interconnections, Acquiring interconnexion capacity. https://www.services-rte.com/en/learn-more-about-our-services/access-to-french-interconnections.html"
+    used_for: "Distinguishes JAO explicit allocation, implicit electricity market coupling, intraday allocation and later nomination"
+  - id: "jao-participation-2022"
+    type: "handbook"
+    reference: "JAO Participation Agreement Amendment No. 19.1, pp. 1, 3–4, attachment 1 section 3 and attachment 4. https://www.jao.eu/sites/default/files/2022-01/20220101_JAO_Participation%20Agreement_Amendment_19.1.pdf"
+    used_for: "Participant agreement structure and direction-specific applicability evidence from the 2022 period"
+  - id: "jao-results-2022"
+    type: "dataset"
+    reference: "JAO Daily auction results, posted 19 January 2022 for the 20 January market period. <https://www.jao.eu/news/daily-auction-results-20012022>. Original workbook Sheet2, B58:F83 and H58:L83. https://www.jao.eu/sites/default/files/news/mail/Results_20220120.xls"
+    used_for: "Actual directional aggregate outcomes and separate market intervals, published via a notice after a website issue. Neither the workbook nor the notice supplies individual rights, finality, provider workload or measured resource use."
+  - id: "cre-approval-2025"
+    type: "standard"
+    reference: "CRE Decision 2025-99 of 3 April 2025, decision and English daily rules annex. https://www.cre.fr/documents/deliberations/regles-dallocation-de-capacites-journalieres-et-de-long-terme-sur-la-frontiere-suisse.html"
+    used_for: "French approval for the France–Switzerland border, with entry into force on the date set by the relevant TSOs"
+  - id: "jao-daily-rules-2025"
+    type: "standard"
+    reference: "JAO, Rules for daily capacity allocation on Swiss borders, December 2024 edition listed in the resource center on 25 June 2025, Article 4, Articles 25–37 and 39–43, Annexes 1–3. https://www.jao.eu/sites/default/files/2025-04/1744706144743dailyswb_2025_public.pdf"
+    used_for: "Product, roles, specification and bidding, notification, finality, rights evidence, and cancellation and fallback. Article 4 states a 1 May 2025 delivery date subject to approval and entry-into-force conditions. This edition provides no evidence that its timelines governed the historical workbook."
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9. https://ghgprotocol.org/product-standard"
+    used_for: "Boundary, data collection and allocation principles"
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity specification v1.1.0, Procedure and Software boundaries. https://sci.greensoftware.foundation/"
+    used_for: "Workload attribution, measured ICT energy and embodied hardware boundaries, with no auction-specific factor"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b0efca2334dd8569a23abbe43049fdd0818030c5d71febf9c9dc0274b889d868"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6696"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6696
+          line: 60
+          column: 1
+        end:
+          offset: 11157
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The delegated platform receives the directional day-ahead capacity offer for a defined delivery day and prepares the applicable auction specification |\n| starting_condition_role | Treat the TSO capacity offer as input information. Start foreground with preparation for the identified auction. |\n| product_classification_scope | Delegated, explicit day-ahead physical transmission-capacity auctions on the France–Switzerland border, a subset of CPC 3.0 85681 |\n| recursive_input_rule | Inventory a separately sourced auction-processing task using its verified service boundary or model its underlying attributable resources. Reconcile responsibility and overlap with direct platform and supplier records. |\n| upstream_dataset_requirement | Match actual office and hosting supply, equipment, and other material exchanges to region, period, unit and included layers. Record an unresolved link as a gap. |\n| disclosure | Declare role evidence, schedule and completion, included execution route, attributable resource and supplier scope, drivers, exclusions, and coverage. Publish de-identified evidence summaries. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_delegation | service boundary | Include attributable platform work for preparing the auction from the TSO inputs, bid and applicable credit checks, directional clearing, notifying and reconciling results, adjudicating error claims, and issuing required rights documents. Include auction-specific support and reconciled retries. General participant onboarding, recurring collateral and financial administration, and unrelated market operations are separate workloads. | unsd-cpc3-85681; swissgrid-delegation; jao-daily-rules-2025 |\n| b_finality | cutoff | Under the December 2024 rule edition, Article 26 gives 09:45 on the preceding day as the regular bid-close time for the schedule labelled CH-FR. Record the actual cutoff from the directional auction specification, using the applicable time zone. The platform determines results after bid close and applicable credit checks. It publishes provisional aggregate results, notifies bidding participants, and sends provisional rights documents. Article 34 allows contestation by the specified deadline within 30 minutes of notification. Absent cancellation for erroneous results, the results are binding after 90 minutes from participant notification. Article 37 requires dispatch of the rights document within 15 minutes of provisional results being sent and treats the document as provisional through the contestation period. Apply the edition in force, verify both result finality and required valid rights handoff, and check for voiding cancellations through the declared cutoff. | cre-approval-2025; jao-daily-rules-2025 |\n| b_routes | alternative execution | A canceled or superseded attempt has zero outputs. Count a replacement or fallback only where the rules for that event permit it and the operator proves a single effective directional outcome with valid rights evidence where applicable. A test or simulated result never released as an effective allocation yields zero outputs. Record fallback and ordinary auctions as separate production strata. A change of result publication channel alone yields no additional output. | jao-daily-rules-2025; jao-results-2022 |\n| b_physical | adjacent services and accounting | Exclude electricity generation, traded electricity, nomination and physical delivery, TSO capacity calculation, grid assets, losses, balancing, curtailment after completion and downstream settlement. Keep bids, capacities, auction prices, collateral, congestion income and any evidenced platform remuneration as attributes or monetary records. Include the platform's own purchased electricity and provider resources. | rte-interconnection; swissgrid-delegation; jao-daily-rules-2025 |\n| b_resources | resource system | Screen office energy, separately metered computing, facility overhead, purchased processing and data services, covered hardware life cycle, and material device retirement. Where used and material, record dedicated storage, data transfer, office heat, cooling water, refrigerant releases, travel or waste as individual exchanges with primary evidence. Reconcile all supplier layers before inventorying added resources. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 9
+              column: 1
+            end:
+              offset: 309
+              line: 9
+              column: 89
+          text: "# Intermediation of explicit day-ahead France–Switzerland transmission capacity auctions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6696
+              line: 60
+              column: 1
+            end:
+              offset: 6717
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17357"
+      family: "allocation"
+      span:
+        start:
+          offset: 17357
+          line: 195
+          column: 1
+        end:
+          offset: 19107
+          line: 203
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_workload | shared premises and platform pools | Assign direct measured use first. Divide each supported residual pool using a measured causal driver covering all its workloads, including opposite direction, other borders, other time horizons and market administration. Use matched task or workstation time for office loads and energy-weighted processing and delivery workload for computing, with separately matched storage or network pools if material. Equal splitting between directions requires evidence of equivalent loads. Keep unsupported idle or unresolved resource pools visible. | gsf-sci-1-1-0; ghg-product-standard-2011 |\n| a_retries | replacement and unsuccessful work | Include attributable rework in the effective output's activity numerator once. Attribute failed attempts with no effective output to a comparable directional auction cohort only if evidence links them to its operating pool and observation period. Keep their outputs at zero. Separate genuine fallback routes where work differs. | jao-daily-rules-2025; ghg-product-standard-2011 |\n| a_no_market_denominator | auction data and ancillary deliverables | Rights, award notices and public or participant copies evidence delivery of the auction outcome. Separate independently commissioned market-administration services using actual activity records. Keep MW, MWh, prices, concession or service fees, congestion income, bids and rights document counts out of the reference denominator. Workload counts may inform allocation only with a verified causal relationship to the resource pool. | unsd-cpc3-85681; jao-daily-rules-2025; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 9
+              column: 1
+            end:
+              offset: 309
+              line: 9
+              column: 89
+          text: "# Intermediation of explicit day-ahead France–Switzerland transmission capacity auctions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17357
+              line: 195
+              column: 1
+            end:
+              offset: 17397
+              line: 195
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26470"
+      family: "validation"
+      span:
+        start:
+          offset: 26470
+          line: 234
+          column: 1
+        end:
+          offset: 28228
+          line: 243
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | completed_auction | Verify delegated operator, TSOs, participant interface, explicit day-ahead physical capacity product and one allowed direction. Verify the governing edition and applicable delivery date. Reject implicitly coupled electricity trading, other time horizons and direct grid operation as the declared service. | unsd-cpc3-85681; swissgrid-delegation; rte-interconnection; jao-daily-rules-2025 |\n| v_completion | completed_auction | Reconcile bid closure, reported result, participant notification, contestation and finality, applicable rights records and final operator disposition. Check replacement and cancellation lineage through cutoff. Treat public aggregate results alone, unissued required rights or unresolved finality as inconclusive. Verify a valid zero-award outcome with the operator where claimed. | jao-daily-rules-2025; jao-results-2022 |\n| v_count | reference and cohort | Verify unique key coverage and one item per effective directional auction over its applicable day schedule. Reconcile all attempt statuses, retained results and copies. Require a positive validated output denominator for any cohort mean. | jao-daily-rules-2025; ghg-product-standard-2011 |\n| v_inventory | support | Reconcile operator and supplier boundaries, office and computing meters, conversions, hardware shares, workload attribution and resource totals. Flag unmatched material amounts, missing identities, duplicate layers or unknown scope as incomplete. Verify that financial transfers, transmission MW and delivered MWh are absent from the physical auction inventory. | jao-daily-rules-2025; ghg-product-standard-2011; gsf-sci-1-1-0 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 9
+              column: 1
+            end:
+              offset: 309
+              line: 9
+              column: 89
+          text: "# Intermediation of explicit day-ahead France–Switzerland transmission capacity auctions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26470
+              line: 234
+              column: 1
+            end:
+              offset: 26492
+              line: 234
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_delegation"
+      identity_kind: "explicit"
+      unit_id: "normative_6696"
+      source_span:
+        start:
+          offset: 7993
+          line: 75
+          column: 1
+        end:
+          offset: 8527
+          line: 75
+          column: 535
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_finality"
+      identity_kind: "explicit"
+      unit_id: "normative_6696"
+      source_span:
+        start:
+          offset: 8528
+          line: 76
+          column: 1
+        end:
+          offset: 9573
+          line: 76
+          column: 1046
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_6696"
+      source_span:
+        start:
+          offset: 9574
+          line: 77
+          column: 1
+        end:
+          offset: 10123
+          line: 77
+          column: 550
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_6696"
+      source_span:
+        start:
+          offset: 10124
+          line: 78
+          column: 1
+        end:
+          offset: 10658
+          line: 78
+          column: 535
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6696"
+      source_span:
+        start:
+          offset: 10659
+          line: 79
+          column: 1
+        end:
+          offset: 11155
+          line: 79
+          column: 497
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_workload"
+      identity_kind: "explicit"
+      unit_id: "normative_17357"
+      source_span:
+        start:
+          offset: 17470
+          line: 199
+          column: 1
+        end:
+          offset: 18105
+          line: 199
+          column: 636
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_retries"
+      identity_kind: "explicit"
+      unit_id: "normative_17357"
+      source_span:
+        start:
+          offset: 18106
+          line: 200
+          column: 1
+        end:
+          offset: 18535
+          line: 200
+          column: 430
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_no_market_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_17357"
+      source_span:
+        start:
+          offset: 18536
+          line: 201
+          column: 1
+        end:
+          offset: 19105
+          line: 201
+          column: 570
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26470"
+      source_span:
+        start:
+          offset: 26565
+          line: 238
+          column: 1
+        end:
+          offset: 26986
+          line: 238
+          column: 422
+    - pointer: "/validation_rules/1"
+      rule_id: "v_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_26470"
+      source_span:
+        start:
+          offset: 26987
+          line: 239
+          column: 1
+        end:
+          offset: 27446
+          line: 239
+          column: 460
+    - pointer: "/validation_rules/2"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_26470"
+      source_span:
+        start:
+          offset: 27447
+          line: 240
+          column: 1
+        end:
+          offset: 27771
+          line: 240
+          column: 325
+    - pointer: "/validation_rules/3"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_26470"
+      source_span:
+        start:
+          offset: 27772
+          line: 241
+          column: 1
+        end:
+          offset: 28226
+          line: 241
+          column: 455
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6696"
+      source_span:
+        start:
+          offset: 6696
+          line: 60
+          column: 1
+        end:
+          offset: 6717
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6696"
+      source_span:
+        start:
+          offset: 6745
+          line: 64
+          column: 1
+        end:
+          offset: 7920
+          line: 71
+          column: 210
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17357"
+      source_span:
+        start:
+          offset: 17357
+          line: 195
+          column: 1
+        end:
+          offset: 17397
+          line: 195
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26470"
+      source_span:
+        start:
+          offset: 26470
+          line: 234
+          column: 1
+        end:
+          offset: 26492
+          line: 234
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b0efca2334dd8569a23abbe43049fdd0818030c5d71febf9c9dc0274b889d868"
+  generated_content_sha256: "sha256:8e6b8ee727411440fdf9fc11ff605a570f7c8ba4c431c08a68b6f1ab4cdcf456"

@@ -1,10 +1,909 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71110"
-  title: "Central banking services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.central-banking-services"
+  classification_refs: "CPC 3.0 71110, Central banking services (narrower scope)"
+  covered_products: "Federal Reserve Bank wholesale supply of previously circulated, fit Federal Reserve notes to an eligible depository institution"
+  excluded_products: "New-note supply, printing and design, coin and digital currency, separate carriage or custody, correspondent and retail cash services, payment clearing and other central banking functions"
+  representative_product: "One accepted and reconciled fit-banknote recirculation batch within one completed direct order"
+  production_route: "Returned notes accepted into the Reserve Bank's circulation function → fit-note stock supported by fitness records → fit portion of a depository institution's order released, accepted and reconciled"
+  market_state: "The eligible institution has accepted the documented fit-note portion and its quantities and closing record reconcile"
+functional_unit:
+  what: "Supply the evidenced fit-recirculated portion of one depository institution's completed direct currency order under Federal Reserve Bank control"
+  how_much: "One accepted and reconciled fit-banknote recirculation batch"
+  how_well: "Verify that a positive note count was previously circulated and was classified fit for circulation. Reconcile the released and accepted pieces by denomination, the originating fit-stock record and the corresponding order close, including corrections."
+  how_long_or_cycle: "One completed order from recorded request through release and reconciled acceptance, with attributable prior fitness work linked to the supplying stock cohort once"
+  reference_flow_link: "completed_fit_batch"
+system_boundary:
+  rules:
+    - rule_id: b_gate
+      applies_to: "fitness_accounting, circulation_close"
+      rule: "Include Reserve Bank controlled fitness accounting and the work that supplies the fit-note portion of a completed, accepted and reconciled order. End provider foreground at the agreed fulfillment handoff. Use recipient acceptance to verify delivery. Assign independent carriage and the institution's subsequent activity to other processes."
+      source_ids:
+        - fed-board-currency-roles
+        - fedcash-currency-service
+        - unsd-cpc3-71110
+    - rule_id: b_stock
+      applies_to: "fitness_accounting"
+      rule: "Trace the accepted returned notes and assessed fit stock, including opening stock. Reconcile withdrawals for all receiving outputs and closing stock by denomination and state. Include attributable assessment effects from the linked prior period and account for actual retirement waste using the shared-work rules."
+      source_ids:
+        - fed-board-currency-roles
+        - fedcash-currency-service
+        - ilcd-allocation
+    - rule_id: b_resources
+      applies_to: "resource_accounting"
+      rule: "Include the physical exchanges attributable to the defined service, including shared processing and order work, materials, waste treatment and operating support. For other material energy carriers, water, wastes, emissions and equipment life-cycle contributions, add separately identified exchanges only when relevant to the study boundary and supported by operator or supplier records."
+      source_ids:
+        - ecb-banknote-pef-2023
+        - ilcd-allocation
+    - rule_id: b_adjacent
+      applies_to: "classification and broader studies"
+      rule: "Distinguish new-note manufacture and supply, coin, digital currency, commercial cash handling and payment clearing. Where the work is physically shared, retain each activity in the relevant allocation population before isolating the fit-note share. Treat face value and the corresponding account postings as financial reconciliation fields."
+      source_ids:
+        - unsd-cpc3-71110
+        - fed-board-currency-roles
+        - fedcash-currency-service
+        - ilcd-allocation
+boundary_abstraction:
+  declared_starting_condition: "Previously circulated Federal Reserve notes enter the Reserve Bank circulation function with verified intake and fitness records, or are represented by reconciled opening fit stock with a linked assessment cohort. An eligible depository institution has a recorded direct order."
+  starting_condition_role: "Account for the fit-note stock feeding the selected output, the attributable share of its assessment and retirement work, and fulfillment through documented release and acceptance."
+  product_classification_scope: "Central-bank fit-banknote recirculation to a depository institution within CPC 3.0 subclass 71110"
+  recursive_input_rule: "Carry the physical note and its prior stock link across the declared opening boundary. Link attributable assessment from an earlier period once. If a contracted operation has already counted the same circulation work, use its documented service inventory or the disaggregated exchanges once."
+  upstream_dataset_requirement: "Match attributable electricity, consumables, treatment and other material support to actual scope, supply region, technology and period. For a wider banknote life-cycle study attach printing and downstream burdens independently at the appropriate stage."
+  disclosure: "State the period, operator and customer roles, agreed handoff, scope of assessment and order resources, note states, exclusions, and all unassigned quantities. Keep published evidence at the level needed for environmental accounting and use protected audit records for the order link."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted and reconciled fit-banknote recirculation batch service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Reserve Bank supplier role and eligible depository recipient role"
+    - "controlled order key and reporting period"
+    - "completed order scope and reconciled acceptance"
+    - "currency and denomination mix"
+    - "fit-recirculated quantities and separately identified new or excluded notes"
+    - "fit-stock linkage and reconciliation"
+    - "accountable adjustments and final version"
+    - "shared workload and physical inventory coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_batch
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one qualifying batch for each unique completed, accepted and reconciled order with a positive verified fit-note portion. Use the same reference basis for every inventory row."
+  - id: m_note_count
+    applies_to: "returned_notes, fit_stock_output, fit_stock_input, delivered_fit_notes"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Reconcile actual integer piece counts by denomination and stock state separately from the number of service batches. Keep currencies separate."
+  - id: m_electricity
+    applies_to: "operating_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Keep the relevant meter or supplier record and its reporting interval. Divide recorded MJ by 3.6 to obtain kWh before normalizing to the reference flow."
+  - id: m_mass
+    applies_to: "paper_band, retired_banknote_paper"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record attributable measured net mass or convert a recorded piece count using a separately measured net mass per piece for the corresponding material and period. Apply waste mass at the treatment handoff and reconcile the actual treatment scope."
+process_map:
+  - id: fitness_accounting
+    name: "Account for returned notes and assessed fit stock"
+    inclusion: "required"
+    inclusion_condition: "Use the cohort linked to the supplied fit note stock, including traceable prior-period work"
+    role: "Physical circulating-note input, fit-stock yield and unrecoverable note material"
+    quantitative_reference: "per reference flow"
+  - id: circulation_close
+    name: "Reconcile a completed fit-banknote batch"
+    inclusion: "required"
+    inclusion_condition: "Positive fit-note portion from a completed order with matched release, receipt and close"
+    role: "Sole service reference output and associated physical handoff"
+    quantitative_reference: "per reference flow"
+  - id: resource_accounting
+    name: "Inventory attributable operating resources"
+    inclusion: "required"
+    inclusion_condition: "Use actual dedicated and shared records for the included service"
+    role: "Electricity and evidenced material exchanges counted once"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: fitness_accounting
+    label: "Account for returned notes and assessed fit stock"
+    inputs:
+      product:
+        - row_id: returned_notes
+          role: "Returned Federal Reserve notes"
+          name: "Returned Federal Reserve banknotes"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Represent the actual paper currency accepted from circulation into the assessed cohort. Preserve its opening state and the physical count behind the allocated share."
+          amount:
+            expression: "Attributable returned-note piece equivalents from the matched cohort. Preserve the measured integer counts separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fit_stock
+              source_ids:
+                - fed-board-currency-roles
+                - fedcash-currency-service
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: fit_stock_output
+          role: "Assessed fit stock"
+          name: "Fit Federal Reserve banknotes in circulation stock"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record the actual fit stock that contributes to the reference batch. This intermediate physical output links to the corresponding stock input and preserves the cohort's assessment history."
+          amount:
+            expression: "Attributable fit stock pieces linked to the circulation close."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fit_stock
+              source_ids:
+                - fed-board-currency-roles
+                - fedcash-currency-service
+            ranges: []
+      waste:
+        - row_id: retired_banknote_paper
+          role: "Retired banknote paper from the assessed cohort"
+          name: "Retired Federal Reserve banknote paper waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where the selected cohort contributes to a shared assessment that retires unfit note material, record the attributable waste that actually goes to treatment. Distinguish that waste and its treatment from the accounting write-off."
+          amount:
+            expression: "Attributable measured net mass sent for treatment from the linked cohort when this waste occurs."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retired_paper
+              source_ids:
+                - fed-board-currency-roles
+                - ecb-banknote-pef-2023
+                - ilcd-allocation
+            ranges: []
+      elementary:
+        []
+  - id: circulation_close
+    label: "Reconcile a completed fit-banknote batch"
+    inputs:
+      product:
+        - row_id: fit_stock_input
+          role: "Fit stock drawn for the completed order"
+          name: "Fit Federal Reserve banknotes in circulation stock"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Link the documented fit stock allocated to the selected output to the matching assessment cohort or reconciled opening stock. Match the material count and identity across the internal link."
+          amount:
+            expression: "Documented fit-stock pieces for the accepted scope, with any adjustments reconciled separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fit_stock
+              source_ids:
+                - fed-board-currency-roles
+                - fedcash-currency-service
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_fit_batch
+          role: "Completed fit-banknote recirculation batch service"
+          name: "Accepted and reconciled fit-banknote recirculation batch service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Reconcile the Reserve Bank's release and fit-stock records and the eligible institution's receipt or accepted delivery record to the same unique order. Verify and account for corrections before counting a completed batch."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_order_close
+              source_ids:
+                - unsd-cpc3-71110
+                - fedcash-currency-service
+                - fed-board-currency-roles
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - fedcash-currency-service
+        - row_id: delivered_fit_notes
+          role: "Delivered fit Federal Reserve notes"
+          name: "Delivered fit Federal Reserve banknotes"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record the physical note exchange corresponding to the delivered service. Use it to link the batch to later circulation in a wider model, keeping the linked note and service burdens from overlapping."
+          amount:
+            expression: "Actual accepted fit-note pieces by denomination, reconciled to the selected release and stock draw."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_order_close
+              source_ids:
+                - fed-board-currency-roles
+                - fedcash-currency-service
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: resource_accounting
+    label: "Inventory attributable operating resources"
+    inputs:
+      product:
+        - row_id: operating_electricity
+          role: "Electricity for fit-note assessment and order work"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for dedicated and allocated electricity from measured operator or supplier totals. Separate the supply scopes before attributing the same interval to the batch, and include essential operating support where it is material."
+          amount:
+            expression: "Measured or causally allocated electricity within the declared boundary."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ecb-banknote-pef-2023
+                - ilcd-allocation
+            ranges: []
+        - row_id: paper_band
+          role: "Paper band consumed for the in-scope fit-note batch"
+          name: "Paper band"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where the studied Reserve Bank operation uses paper bands, record actual material drawn and reconcile consumption and residuals. Verify the material and scope from stock or purchase records. If the operating records show material support or waste outside the listed cards, identify each exchange individually and record its actual quantity and matching upstream or treatment dataset. Give the disposition of uncovered resource pools. A missing record does not establish an absent exchange."
+          amount:
+            expression: "Attributable net mass consumed when a paper band exchange is evidenced."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_band
+              source_ids:
+                - ilcd-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "all included work"
+    rule: "Use direct measurements and subdivide by assessment, order work, retirement treatment and other separately observable activities. Assign dedicated retirement and unrelated outputs separately. Only the evidenced share of combined assessment and its inseparable waste treatment enters the fit-batch inventory."
+    source_ids:
+      - ilcd-allocation
+      - ecb-banknote-pef-2023
+  - rule_id: a_shared
+    applies_to: "shared physical work"
+    rule: "For each remaining shared pool, choose a measured physical driver that explains that resource. Prefer attributable workload for assessment or order work and measured energy use for shared powered operations. Use pieces handled as a driver only with evidence that the work per piece is comparable within that pool. The denominator includes all causally related work, including new notes where the pool served them, unfinished work and attributable adjustments. Track opening and closing stock so the same past work cannot be assigned twice. Keep unresolved shares explicit."
+    source_ids:
+      - ilcd-allocation
+      - fedcash-currency-service
+  - rule_id: a_stock
+    applies_to: "fit stock supplying the order"
+    rule: "Keep the measured assessment resource and its returned-note input linked to the stock cohort through reporting cutoffs. Where direct attribution to the released stock is unavailable, use the batch draw as a share of comparable fit pieces enabled by that cohort. Account for all other draws and the remaining stock share. Use the same link for each external resource and the related physical input once."
+    source_ids:
+      - ilcd-allocation
+      - fed-board-currency-roles
+  - rule_id: a_transfer
+    applies_to: "delivered notes, waste and monetary fields"
+    rule: "Treat physical fit notes as the material associated with the one circulation service and carry the movement into the receiving process once. Keep service inputs and note inventory links from bringing in the same work again. Do not infer a substitution credit for new-note production, waste recovery or retirement from counts alone. Use banknote face values, settlement amounts and fees only to reconcile the financial service record."
+    source_ids:
+      - fed-board-currency-roles
+      - ecb-banknote-pef-2023
+      - ilcd-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_fit_stock
+      process_id: "fitness_accounting"
+      flow_role: "Fit-stock and assessment accounting"
+      record_type: "Reconciled circulation stock and fitness ledger"
+      raw_fields: "Controlled cohort and order links, denomination, prior circulation status, accepted pieces, measured fit yield, retirements, other dispositions, stock balances, released quantities and adjustments"
+      collection_method: "Join the provider's stock and fitness records, reconcile the cohort and stock bridge, and link each use of opening stock to the assessed cohort without reassigning the same workload."
+      unit: "Item(s)"
+      frequency: "Each included cohort at close"
+      temporal_coverage: "Assessment intervals, opening and closing stock, and linked order period"
+      site_scope: "Reserve Bank circulation function, grouped for study"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reconciled dated extracts, linked release, explained exceptions"
+    - protocol_id: cp_order_close
+      process_id: "circulation_close"
+      flow_role: "Completed service and note handoff"
+      record_type: "Order close, release and acceptance account records"
+      raw_fields: "Pseudonymous order key, operator and recipient roles, period, accepted and released pieces by denomination and fitness class, correction and close status, accounted financial match"
+      collection_method: "Join matched provider and recipient evidence. Determine the fit portion and any separately supplied new portion. Resolve differences and count the completed fit portion once."
+      unit: "Item(s)"
+      frequency: "Each included order at close and upon correction"
+      temporal_coverage: "Request through accepted and reconciled completion"
+      site_scope: "Order under Reserve Bank control and receiving institution evidence"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked release, receipt or approved acceptance record, fitness and final reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "resource_accounting"
+      flow_role: "operating_electricity"
+      record_type: "Meter or verified supplier energy ledger"
+      raw_fields: "Reporting interval and coverage, measured electricity, supply region, eligible measured driver, total driver and unassigned amounts"
+      collection_method: "Collect direct operation measurements first. Isolate scope-matched supplier electricity and reconcile interval coverage and overhead. Assign the residual by evidenced resource causation."
+      unit: "kWh"
+      frequency: "Each matching reporting interval"
+      temporal_coverage: "All periods contributing to the linked stock cohort and order close"
+      site_scope: "Aggregated operator and committed supplier coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reconciled readings, supply evidence and allocation records"
+    - protocol_id: cp_paper_band
+      process_id: "resource_accounting"
+      flow_role: "paper_band"
+      record_type: "Consumables stock or supplier records"
+      raw_fields: "Actual material grade, net mass or pieces and measured unit mass, issues, returns, unused material, attribution"
+      collection_method: "Derive actual consumption from net issues or equivalent measurement. Confirm the stock scope and include the study's fit-batch share only."
+      unit: "kg"
+      frequency: "Each applicable material interval"
+      temporal_coverage: "Consumable use for the included operations"
+      site_scope: "Aggregated operator and committed supplier coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier or stock evidence, measurement basis and reconciled balance"
+    - protocol_id: cp_retired_paper
+      process_id: "fitness_accounting"
+      flow_role: "retired_banknote_paper"
+      record_type: "Waste weighing and treatment record"
+      raw_fields: "Net measured mass, linked cohort and period, handoff, treatment scope and attributable share"
+      collection_method: "Reconcile waste weights and treatment evidence with the linked stock cohort. Separate dedicated retirement work and independently recorded streams."
+      unit: "kg"
+      frequency: "Each applicable waste reporting interval"
+      temporal_coverage: "Intervals linked to relevant assessment and treatment"
+      site_scope: "Aggregated operator and treatment provider coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weighing records, treatment evidence and burden assignment"
+  calculation_rules:
+    - id: c_order_count
+      applies_to: "completed_fit_batch"
+      rule: "Assign one reference service to each distinct completed order with matched release and acceptance, verified positive fit count and cleared differences. Sum the distinct accepted batches only for averaging over comparable outputs."
+      inputs:
+        - cp_order_close
+        - cp_fit_stock
+      output: "Number of qualifying batches"
+      source_ids:
+        - fedcash-currency-service
+        - fed-board-currency-roles
+    - id: c_note_balance
+      applies_to: "returned_notes, fit_stock_output, fit_stock_input, delivered_fit_notes"
+      rule: "By denomination, reconcile accepted returns to fit additions, unfit retirements and other independently documented dispositions. Reconcile opening fit stock plus fit additions and net documented stock adjustments to fit releases plus closing fit stock. Match the accepted fit pieces to the release and close after documented corrections."
+      inputs:
+        - cp_fit_stock
+        - cp_order_close
+      output: "Reconciled physical quantities and exception status"
+      source_ids:
+        - fed-board-currency-roles
+        - fedcash-currency-service
+    - id: c_cohort_share
+      applies_to: "returned_notes, fit_stock_output, fit_stock_input, retired_banknote_paper, operating_electricity"
+      rule: "For each comparable assessment cohort divide the batch's reconciled fit-stock draw by the cohort's total fit output. Apply the share to the original assessment pool assigned to comparable fit output and its linked returned inputs and inseparable waste when direct attribution to the batch is unavailable. Account for all previous and current draws against the original total, and carry only the remaining balance with stock. Keep raw physical counts distinct from allocated piece equivalents."
+      inputs:
+        - cp_fit_stock
+        - cp_order_close
+        - cp_retired_paper
+        - cp_electricity
+      output: "Cohort attribution and remaining balance"
+      source_ids:
+        - ilcd-allocation
+        - fed-board-currency-roles
+    - id: c_resource_share
+      applies_to: "operating_electricity, paper_band, retired_banknote_paper"
+      rule: "For shared exchanges outside the assessment pool already handled by c_cohort_share, add dedicated exchanges to the jointly measured exchange multiplied by the included physical driver divided by the complete driver for the same pool. Keep uncovered quantities and remaining stock shares explicit. In a defined and comparable group, divide only group-assigned amounts by the number of qualifying batches."
+      inputs:
+        - cp_electricity
+        - cp_paper_band
+        - cp_retired_paper
+        - cp_fit_stock
+        - cp_order_close
+      output: "Physical inventory per reference flow and reconciled pool totals"
+      source_ids:
+        - ilcd-allocation
+  data_quality_requirements:
+    - id: dq_batch
+      applies_to: "Reference service eligibility"
+      requirement: "Verify provider authority, recipient status, denomination, prior circulation, fitness, fulfillment acceptance and final reconciliation. Treat unmatched, canceled and unresolved records as outside the count while tracking the resources that served them."
+      evidence: "Joined controlled records and reconciliation of corrections"
+    - id: dq_resources
+      applies_to: "Physical inventory and allocation"
+      requirement: "Check record-to-output scope, attributable prior-period work, resource units, complete driver populations, prior and closing stock, supplier overlap, and residuals. Report affected coverage and sensitivity when a material share depends on a shared driver."
+      evidence: "Meter or verified supplier records, mass and waste evidence, and reconciled allocations"
+    - id: dq_public_evidence
+      applies_to: "External evidence"
+      requirement: "Use national aggregate volumes as evidence of service operation. Require actual study records for the fit share, accepted order, material quantity, meter and treatment scope."
+      evidence: "Source locators and study-specific evidence for each critical field"
+validation_rules:
+  - rule_id: v_gate
+    applies_to: "completed_fit_batch"
+    rule: "Reject a service count unless one unique completed direct order has a separately documented positive fit-recirculated portion, reconciled eligible recipient acceptance and closure. Count corrected records once."
+    source_ids:
+      - fedcash-currency-service
+      - fed-board-currency-roles
+  - rule_id: v_pieces
+    applies_to: "fit note and order ledger"
+    rule: "Check integer note counts by denomination, fit-state and cutoff. Reconcile opening and closing balances, accepted notes, new notes separated from the fit portion, stock changes and all dispositions. Escalate unresolved differences before claiming a complete output."
+    source_ids:
+      - fed-board-currency-roles
+      - fedcash-currency-service
+  - rule_id: v_coverage
+    applies_to: "resource quantities and overlaps"
+    rule: "Require complete physical evidence or identify material coverage gaps. Verify attributable work, the match to the reference denominator, treatment and upstream scope, and absence of duplicate charges across stock cohorts, actors and processes. National volumes and currency amounts cannot substitute for measured resources or demonstrate an eligible order."
+    source_ids:
+      - fed-board-operations-2025
+      - fed-board-operations-2024
+      - ilcd-allocation
+  - rule_id: v_broader
+    applies_to: "model interpretation"
+    rule: "When using this dataset in a wider currency model, verify that the model attaches manufacturing, separate logistics, retail use and end of life only at their own declared stages. Keep the one delivered circulation service and associated banknote movement linked without counting their burdens twice."
+    source_ids:
+      - ecb-banknote-pef-2023
+      - ilcd-allocation
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "A scoped central-bank recirculation service component in a wholesale currency system inventory"
+  allowed_use: "One evidenced accepted fit-note batch, or an average of comparable completed batches with a common scope and reconciled denomination, workload and period coverage"
+  excluded_use: "Complete banknote life-cycle footprint, banknote manufacturing, commercial cash services, coin, digital currency, monetary policy, unrelated clearing, and transfer of figures based on currency value or system aggregates"
+  required_metadata: "Eligibility roles, geography at a study-appropriate level, reporting window, handoff scope, notes and denomination mix, fit-stock and closure basis, allocation pools, included exchanges and matched supporting datasets"
+  required_quality_disclosure: "Coverage of qualified orders and operative records, stock reconciliation, new/fit separation, measured and shared resource coverage, material gaps, sensitivity, and boundary overlap controls"
+  update_trigger: "Changes in governance, fitness or fulfillment boundary, measured workload, stock accounting, energy supply, materials, or reporting period that affect representativeness"
+data_sources:
+  - id: "unsd-cpc3-71110"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 explanatory notes, 30 June 2025, PDF p. 381, subclass 71110](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=381)"
+    used_for: "Central-bank currency services and the narrower scope of the reference service"
+  - id: "fed-board-currency-roles"
+    type: "official_guidance"
+    reference: "[Federal Reserve Board, Currency and Coin Services, The Role of the Federal Reserve, Currency, and Federal Reserve Accounting for Currency and Coin](https://www.federalreserve.gov/paymentsystems/coin_about.htm)"
+    used_for: "Issuing and operating roles, fit-note return and release, and the separate account effect"
+  - id: "fedcash-currency-service"
+    type: "official_guidance"
+    reference: "[Federal Reserve Financial Services, FedCash Services, Currency section](https://www.frbservices.org/financial-services/cash/#:~:text=The%20Federal%20Reserve%20Banks%20fill%20orders)"
+    used_for: "Actual wholesale service, depository institution recipient and fit-first policy"
+  - id: "fed-board-operations-2025"
+    type: "dataset"
+    reference: "[Federal Reserve Board, 112th Annual Report, 2025, Currency and Coin, printed p. 46 and PDF p. 52](https://www.federalreserve.gov/publications/files/2025-annual-report.pdf#page=52)"
+    used_for: "Actual 2025 national paid and returned note totals, contextual evidence only"
+  - id: "fed-board-operations-2024"
+    type: "dataset"
+    reference: "[Federal Reserve Board, 111th Annual Report, 2024, Payment System and Reserve Bank Oversight, Currency and Coin](https://www.federalreserve.gov/publications/2024-ar-payment-system-and-reserve-bank-oversight.htm)"
+    used_for: "Actual 2024 national paid and returned note totals, contextual evidence only"
+  - id: "ecb-banknote-pef-2023"
+    type: "literature"
+    reference: "[ECB, Product Environmental Footprint study of euro banknotes as a payment instrument, 2023, sections 3.2–3.5 and 4.3](https://www.ecb.europa.eu/press/pubbydate/2023/html/ecb.pefreport202312~81e945e7aa.en.html)"
+    used_for: "Process inventory screening and stage separation only, with no imported euro area factors or performance"
+  - id: "ilcd-allocation"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, General guide for Life Cycle Assessment, JRC48157, sections 7.9.2 and 7.9.3.2](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
+    used_for: "Process subdivision and physical-causality allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4254b42d4f029c95c43aa2a2f714e5b0d59112bb0998bb023f4d9bdcad7ea539"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6653"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6653
+          line: 61
+          column: 1
+        end:
+          offset: 10205
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Previously circulated Federal Reserve notes enter the Reserve Bank circulation function with verified intake and fitness records, or are represented by reconciled opening fit stock with a linked assessment cohort. An eligible depository institution has a recorded direct order. |\n| starting_condition_role | Account for the fit-note stock feeding the selected output, the attributable share of its assessment and retirement work, and fulfillment through documented release and acceptance. |\n| product_classification_scope | Central-bank fit-banknote recirculation to a depository institution within CPC 3.0 subclass 71110 |\n| recursive_input_rule | Carry the physical note and its prior stock link across the declared opening boundary. Link attributable assessment from an earlier period once. If a contracted operation has already counted the same circulation work, use its documented service inventory or the disaggregated exchanges once. |\n| upstream_dataset_requirement | Match attributable electricity, consumables, treatment and other material support to actual scope, supply region, technology and period. For a wider banknote life-cycle study attach printing and downstream burdens independently at the appropriate stage. |\n| disclosure | State the period, operator and customer roles, agreed handoff, scope of assessment and order resources, note states, exclusions, and all unassigned quantities. Keep published evidence at the level needed for environmental accounting and use protected audit records for the order link. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_gate | fitness_accounting, circulation_close | Include Reserve Bank controlled fitness accounting and the work that supplies the fit-note portion of a completed, accepted and reconciled order. End provider foreground at the agreed fulfillment handoff. Use recipient acceptance to verify delivery. Assign independent carriage and the institution's subsequent activity to other processes. | fed-board-currency-roles; fedcash-currency-service; unsd-cpc3-71110 |\n| b_stock | fitness_accounting | Trace the accepted returned notes and assessed fit stock, including opening stock. Reconcile withdrawals for all receiving outputs and closing stock by denomination and state. Include attributable assessment effects from the linked prior period and account for actual retirement waste using the shared-work rules. | fed-board-currency-roles; fedcash-currency-service; ilcd-allocation |\n| b_resources | resource_accounting | Include the physical exchanges attributable to the defined service, including shared processing and order work, materials, waste treatment and operating support. For other material energy carriers, water, wastes, emissions and equipment life-cycle contributions, add separately identified exchanges only when relevant to the study boundary and supported by operator or supplier records. | ecb-banknote-pef-2023; ilcd-allocation |\n| b_adjacent | classification and broader studies | Distinguish new-note manufacture and supply, coin, digital currency, commercial cash handling and payment clearing. Where the work is physically shared, retain each activity in the relevant allocation population before isolating the fit-note share. Treat face value and the corresponding account postings as financial reconciliation fields. | unsd-cpc3-71110; fed-board-currency-roles; fedcash-currency-service; ilcd-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 9
+              column: 1
+            end:
+              offset: 328
+              line: 9
+              column: 74
+          text: "# Central bank recirculation of fit banknotes for depository institutions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6653
+              line: 61
+              column: 1
+            end:
+              offset: 6674
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19055"
+      family: "allocation"
+      span:
+        start:
+          offset: 19055
+          line: 250
+          column: 1
+        end:
+          offset: 21264
+          line: 259
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | all included work | Use direct measurements and subdivide by assessment, order work, retirement treatment and other separately observable activities. Assign dedicated retirement and unrelated outputs separately. Only the evidenced share of combined assessment and its inseparable waste treatment enters the fit-batch inventory. | ilcd-allocation; ecb-banknote-pef-2023 |\n| a_shared | shared physical work | For each remaining shared pool, choose a measured physical driver that explains that resource. Prefer attributable workload for assessment or order work and measured energy use for shared powered operations. Use pieces handled as a driver only with evidence that the work per piece is comparable within that pool. The denominator includes all causally related work, including new notes where the pool served them, unfinished work and attributable adjustments. Track opening and closing stock so the same past work cannot be assigned twice. Keep unresolved shares explicit. | ilcd-allocation; fedcash-currency-service |\n| a_stock | fit stock supplying the order | Keep the measured assessment resource and its returned-note input linked to the stock cohort through reporting cutoffs. Where direct attribution to the released stock is unavailable, use the batch draw as a share of comparable fit pieces enabled by that cohort. Account for all other draws and the remaining stock share. Use the same link for each external resource and the related physical input once. | ilcd-allocation; fed-board-currency-roles |\n| a_transfer | delivered notes, waste and monetary fields | Treat physical fit notes as the material associated with the one circulation service and carry the movement into the receiving process once. Keep service inputs and note inventory links from bringing in the same work again. Do not infer a substitution credit for new-note production, waste recovery or retirement from counts alone. Use banknote face values, settlement amounts and fees only to reconcile the financial service record. | fed-board-currency-roles; ecb-banknote-pef-2023; ilcd-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 9
+              column: 1
+            end:
+              offset: 328
+              line: 9
+              column: 74
+          text: "# Central bank recirculation of fit banknotes for depository institutions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19055
+              line: 250
+              column: 1
+            end:
+              offset: 19095
+              line: 250
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28695"
+      family: "validation"
+      span:
+        start:
+          offset: 28695
+          line: 288
+          column: 1
+        end:
+          offset: 30313
+          line: 297
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | completed_fit_batch | Reject a service count unless one unique completed direct order has a separately documented positive fit-recirculated portion, reconciled eligible recipient acceptance and closure. Count corrected records once. | fedcash-currency-service; fed-board-currency-roles |\n| v_pieces | fit note and order ledger | Check integer note counts by denomination, fit-state and cutoff. Reconcile opening and closing balances, accepted notes, new notes separated from the fit portion, stock changes and all dispositions. Escalate unresolved differences before claiming a complete output. | fed-board-currency-roles; fedcash-currency-service |\n| v_coverage | resource quantities and overlaps | Require complete physical evidence or identify material coverage gaps. Verify attributable work, the match to the reference denominator, treatment and upstream scope, and absence of duplicate charges across stock cohorts, actors and processes. National volumes and currency amounts cannot substitute for measured resources or demonstrate an eligible order. | fed-board-operations-2025; fed-board-operations-2024; ilcd-allocation |\n| v_broader | model interpretation | When using this dataset in a wider currency model, verify that the model attaches manufacturing, separate logistics, retail use and end of life only at their own declared stages. Keep the one delivered circulation service and associated banknote movement linked without counting their burdens twice. | ecb-banknote-pef-2023; ilcd-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 9
+              column: 1
+            end:
+              offset: 328
+              line: 9
+              column: 74
+          text: "# Central bank recirculation of fit banknotes for depository institutions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28695
+              line: 288
+              column: 1
+            end:
+              offset: 28717
+              line: 288
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6653"
+      source_span:
+        start:
+          offset: 8372
+          line: 76
+          column: 1
+        end:
+          offset: 8834
+          line: 76
+          column: 463
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_6653"
+      source_span:
+        start:
+          offset: 8835
+          line: 77
+          column: 1
+        end:
+          offset: 9253
+          line: 77
+          column: 419
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6653"
+      source_span:
+        start:
+          offset: 9254
+          line: 78
+          column: 1
+        end:
+          offset: 9721
+          line: 78
+          column: 468
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_adjacent"
+      identity_kind: "explicit"
+      unit_id: "normative_6653"
+      source_span:
+        start:
+          offset: 9722
+          line: 79
+          column: 1
+        end:
+          offset: 10203
+          line: 79
+          column: 482
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_19055"
+      source_span:
+        start:
+          offset: 19168
+          line: 254
+          column: 1
+        end:
+          offset: 19551
+          line: 254
+          column: 384
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_19055"
+      source_span:
+        start:
+          offset: 19552
+          line: 255
+          column: 1
+        end:
+          offset: 20206
+          line: 255
+          column: 655
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_19055"
+      source_span:
+        start:
+          offset: 20207
+          line: 256
+          column: 1
+        end:
+          offset: 20699
+          line: 256
+          column: 493
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_19055"
+      source_span:
+        start:
+          offset: 20700
+          line: 257
+          column: 1
+        end:
+          offset: 21262
+          line: 257
+          column: 563
+    - pointer: "/validation_rules/0"
+      rule_id: "v_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_28695"
+      source_span:
+        start:
+          offset: 28790
+          line: 292
+          column: 1
+        end:
+          offset: 29088
+          line: 292
+          column: 299
+    - pointer: "/validation_rules/1"
+      rule_id: "v_pieces"
+      identity_kind: "explicit"
+      unit_id: "normative_28695"
+      source_span:
+        start:
+          offset: 29089
+          line: 293
+          column: 1
+        end:
+          offset: 29450
+          line: 293
+          column: 362
+    - pointer: "/validation_rules/2"
+      rule_id: "v_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_28695"
+      source_span:
+        start:
+          offset: 29451
+          line: 294
+          column: 1
+        end:
+          offset: 29931
+          line: 294
+          column: 481
+    - pointer: "/validation_rules/3"
+      rule_id: "v_broader"
+      identity_kind: "explicit"
+      unit_id: "normative_28695"
+      source_span:
+        start:
+          offset: 29932
+          line: 295
+          column: 1
+        end:
+          offset: 30311
+          line: 295
+          column: 380
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6653"
+      source_span:
+        start:
+          offset: 6653
+          line: 61
+          column: 1
+        end:
+          offset: 6674
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6653"
+      source_span:
+        start:
+          offset: 6702
+          line: 65
+          column: 1
+        end:
+          offset: 8299
+          line: 72
+          column: 302
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19055"
+      source_span:
+        start:
+          offset: 19055
+          line: 250
+          column: 1
+        end:
+          offset: 19095
+          line: 250
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28695"
+      source_span:
+        start:
+          offset: 28695
+          line: 288
+          column: 1
+        end:
+          offset: 28717
+          line: 288
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4254b42d4f029c95c43aa2a2f714e5b0d59112bb0998bb023f4d9bdcad7ea539"
+  generated_content_sha256: "sha256:70fbe781ae7c6664b31a3390e1dc7ee4578656f6980b1735e38f706e8024b0a9"

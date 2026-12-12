@@ -1,10 +1,894 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85527"
-  title: "Intermediation services for retail trade of chemical and pharmaceutical products"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-chemical-and-pharmaceutical-products"
+  classification_refs: "CPC 3.0 85527 chemical and pharmaceutical retail intermediation, narrower ordinary packaged household detergent route"
+  covered_products: "One paid and retained marketplace order line for one new retail pack of ordinary household laundry detergent gel with an independent professional seller and confirmed domestic UK consumer delivery"
+  excluded_products: "Platform sales as principal, direct retail, other types of goods, wholesale, product packaging and contents, product handling and use, physical fulfilment and returns"
+  representative_product: "One reconciled marketplace transaction line for a new original retail pack of ordinary household laundry detergent gel delivered by a professional retailer to a domestic household buyer"
+  production_route: "Record the merchant and ordinary retail-pack catalogue identity → match the selected pack to a paid order line → associate fulfilment, receipt, compensation and cleared settlement → reconcile any documented case and retention"
+  market_state: "The correct pack has been paid for, received and retained, with qualifying compensation, merchant payout and associated cases reconciled"
+functional_unit:
+  what: "Facilitate one paid sale line for one new originally packaged ordinary household laundry detergent gel between a professional merchant and a household buyer"
+  how_much: "1 paid and retained household detergent marketplace sale line"
+  how_well: "Verify the selected retail-pack identity and revision, independent seller role, domestic UK fulfilment, receipt and retention, and reconciled platform compensation and merchant settlement"
+  how_long_or_cycle: "From attributable catalogue and transaction work through receipt and retention confirmation and financial and case closeout, within the declared evidence window"
+  reference_flow_link: "retained_detergent_line"
+system_boundary:
+  rules:
+    - rule_id: include_marketplace_tasks
+      applies_to: "Catalogue and platform delivery"
+      rule: "Include attributable item classification, listing and identifier linkage, checkout and transaction support, reconciliation and evidenced platform review of damage, wrong packs, missing delivery or refunds. Link each activity to an actual task, order or documented shared workload."
+      source_ids:
+        - ebay-catalogue
+        - ebay-item-specifics
+        - ebay-platform-terms
+        - ebay-return-cases
+        - ghg-product-standard
+    - rule_id: separate_merchant_goods
+      applies_to: "Merchandise, fulfilment and use"
+      rule: "Separate the merchant's buying, stock, package and contents, picking and dispatch, and physical delivery, replacements and returns. Keep product use and disposal outside this assessment. A delivery or damage record may establish case status and does not move the physical activity into the platform inventory."
+      source_ids:
+        - unsd-cpc-3
+        - ebay-detergent-item
+        - ebay-platform-terms
+        - ebay-return-cases
+    - rule_id: time_platform_cases
+      applies_to: "Actual work and exception cutoff"
+      rule: "Use actual case and adjustment records to distinguish platform intake, a merchant response and a purchased support or payment step. Include only attributable platform resources through closure or documented later correction. Determine the cutoff from applicable payment, return and dispute evidence."
+      source_ids:
+        - ebay-return-cases
+        - ebay-payment-terms
+        - ebay-fee-records
+    - rule_id: check_service_coverage
+      applies_to: "Platform suppliers and sites"
+      rule: "Screen digital hosting, data transfer, equipment manufacture and retirement, site utilities, purchased support and payment, waste and direct emissions for material use. Model additional material exchanges with verified scope and prevent overlaps with supplier infrastructure, energy or support coverage."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Operating online marketplace with an eligible merchant and attributable categorisation or preparation of a versioned retail-pack listing"
+  starting_condition_role: "Start of the platform work for presenting and intermediating the eligible line, including documented shares of reusable catalogue activities"
+  product_classification_scope: "CPC 3.0 85527 narrowed to remunerated online intermediation for one original retail pack of new ordinary household laundry detergent gel"
+  recursive_input_rule: "Model proven energy, equipment, data services and other purchased platform support with compatible upstream boundaries"
+  upstream_dataset_requirement: "Match actual activity unit, period, geography and contracted scope, and resolve overlap in shared hosting, equipment and supplier services"
+  disclosure: "Declare roles, product and retail-pack scope, channel, lookup and verification periods, receipt and retention evidence, remuneration, supplier coverage and exclusions or gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Paid and retained intermediation for one packaged household detergent sale line"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Professional merchant and platform roles with applicable dated terms"
+    - "Household buyer and verified domestic UK dispatch and delivery"
+    - "Masked original order and sale line key"
+    - "Historical category and stock-keeping or pack identifier with listing revision and ordered quantity"
+    - "Paid state and received and retained pack with declared cutoff"
+    - "Attributable platform compensation and cleared merchant settlement and credits"
+    - "Case and replacement linkage and disposition with cohort dates"
+    - "Site and supplier coverage with measured workload and allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_lines
+    applies_to: "retained_detergent_line"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Reconcile original qualifying lines with cp_sale_close. Use their distinct count N for the reference denominator."
+  - id: keep_numerator_basis
+    applies_to: "Inventory rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Use actual storage GB-month, support time, kWh or purchased processing events on their recorded basis and divide attributable quantities by N. Retail volume, fees, credits and package dimensions do not measure platform resource use."
+process_map:
+  - id: maintain_pack_listing
+    name: "Maintain the packaged item's marketplace listing"
+    inclusion: "required"
+    inclusion_condition: "Eligible merchant and evidenced retail-pack listing revision"
+    role: "Provide catalogue category, identification and listing access"
+    quantitative_reference: "Resources per retained sale line"
+  - id: reconcile_sale
+    name: "Intermediate checkout and reconcile sales proceeds"
+    inclusion: "required"
+    inclusion_condition: "Paid order line is linked to merchant and marketplace records"
+    role: "Record marketplace transaction and merchant settlement"
+    quantitative_reference: "Resources per retained sale line"
+  - id: verify_closeout
+    name: "Close receipt, retention and exceptions"
+    inclusion: "required"
+    inclusion_condition: "Receipt, final retention, fee and settlement are verified"
+    role: "Resolve cases and count accepted line"
+    quantitative_reference: "1 retained household detergent sale line"
+process_inventory:
+  - id: maintain_pack_listing
+    label: "Maintain the packaged item's marketplace listing"
+    inputs:
+      product:
+        - row_id: catalogue_storage
+          role: "Purchased catalogue record storage"
+          name: "Hosted storage for versioned retail catalogue records"
+          flow_type: "product"
+          property_unit: "Stored volume over time / GB-month"
+          description: "Use actual occupied storage for eligible catalogue item records and their revisions where separately purchased. Reconcile shared media and version retention with supplier-billed coverage."
+          amount:
+            expression: "Attributable occupied catalogue storage GB-month divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_catalogue
+              source_ids:
+                - ebay-catalogue
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_sale
+    label: "Intermediate checkout and reconcile sales proceeds"
+    inputs:
+      product:
+        - row_id: merchant_payout_processing
+          role: "Purchased merchant settlement processing"
+          name: "Purchased merchant payout transfer processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Model separately supplied merchant settlement transfer activity when evidenced. A batched payout can contain several sale lines or credits. Attribute the verified settlement event across the actual recorded workload and check bundled payment coverage."
+          amount:
+            expression: "Attributable purchased payout transfer events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_payout
+              source_ids:
+                - ebay-payment-terms
+                - ebay-paid-balances
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: verify_closeout
+    label: "Close receipt, retention and exceptions"
+    inputs:
+      product:
+        - row_id: purchased_case_support
+          role: "Externally provided marketplace case support"
+          name: "Purchased marketplace case handling service"
+          flow_type: "product"
+          property_unit: "Handler time / h"
+          description: "Include actual purchased support time for the platform's cases where the service is measured on handler time. Distinguish damage or package mismatch cases linked to the eligible line from the merchant's own work."
+          amount:
+            expression: "Attributable purchased case-handling hours divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - ebay-return-cases
+                - ghg-product-standard
+            ranges: []
+        - row_id: support_electricity
+          role: "Platform case site electricity"
+          name: "Purchased grid electricity at the platform support supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use evidenced site or device consumption for attributable platform support. Exclude electricity already embedded in a purchased support service and separately identify common office loads."
+          amount:
+            expression: "Attributable platform case site electricity kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: separately_purchased_refund
+          role: "Separately purchased card refund processing"
+          name: "Purchased card refund processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use the processor's actual covered refund event. Join it to the original paid line and any credits, and exclude duplicates and events already included in a modeled payment purchase."
+          amount:
+            expression: "Attributable separately purchased card refund events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refund
+              source_ids:
+                - ebay-payment-terms
+                - ebay-fee-records
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retained_detergent_line
+          role: "Retained packaged detergent sale line"
+          name: "Paid and retained intermediation for one packaged household detergent sale line"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one retained sale line from the correct historic pack and merchant, verified receipt and retention, and cleared payment, compensation and settlement records after adjustments."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_sale_close
+              source_ids:
+                - ebay-detergent-item
+                - ebay-platform-terms
+                - ebay-fee-records
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_catalogue_work
+    applies_to: "Listing identity and no-sale activity"
+    rule: "Assign dedicated activity using the actual category and revision or pack key. Partition shared catalogue capacity by occupied data over the actual retention period and shared category review by observed task effort. Include attributable unused listings and abandoned attempts in an evidenced pool for the same channel and eligible product family. They contribute zero output. Reconcile eligible, other and residual use to each supplier or site total."
+    source_ids:
+      - ebay-catalogue
+      - ebay-item-specifics
+      - ghg-product-standard
+  - rule_id: split_case_and_settlement
+    applies_to: "Shared payment batches and service cases"
+    rule: "Record platform case intake and processing linked to the original line. Use actual agent time or measured steps for common support. Allocate one payout event across the original and credited lines it actually serves using an evidenced activity driver. Distinguish merchant, carrier and supplier case work, and reconcile coverage where the purchased service already includes energy or another payment function."
+    source_ids:
+      - ebay-payment-terms
+      - ebay-paid-balances
+      - ebay-return-cases
+      - ghg-product-standard
+  - rule_id: reconcile_final_line
+    applies_to: "Cancellation, credit, replacement and retention"
+    rule: "Count one original line only after the correct paid retail pack was received and retained and compensation and settlement were reconciled. Exclude unpaid, cancelled, returned, fully refunded, fully fee-reversed or unresolved lines from N. A documented equivalent replacement or partial credit keeps one output only where the original eligible line remains paid, retained and reconciled with earned compensation. Trace chargebacks or late credits to the original line and revise the affected cohort once."
+    source_ids:
+      - ebay-return-cases
+      - ebay-fee-records
+      - ebay-payment-terms
+  - rule_id: record_finance_separately
+    applies_to: "Fees and physical inventory"
+    rule: "Use actual retail payment, fees, rebates and payout records for commercial closure, accounting for tax and shipping charges separately. Keep prices, fee rates and product quantities out of platform resource allocation. Where necessary use causally measured activity and record any material inability to allocate. Normalize only when N is positive."
+    source_ids:
+      - ebay-fee-records
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_sale_close
+      process_id: "verify_closeout"
+      flow_role: "Retained reference line"
+      record_type: "Versioned catalogue and order, dispatch and receipt, case and finance ledgers"
+      raw_fields: "Masked party and original line keys, role and dated terms, route, catalogue category, original pack and quantity and revision, domestic dispatch and delivery, paid and retained status, actual fee, credits, payout and cutoff"
+      collection_method: "Join the chosen retail pack from the historical order to domestic delivery and verified buyer receipt and retention. Reconcile the line with cleared payment, attributable compensation and merchant settlement, including eventual adjustments. When a broader agreement supplies compensation, verify its actual paid scope and link included intermediation to the line using commercial records."
+      unit: "Item(s)"
+      frequency: "Each accepted line and later correction"
+      temporal_coverage: "Cohort and declared receipt, payment and case cutoff"
+      site_scope: "Eligible domestic marketplace channel and actual counterparties"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Masked and traceable line-level joins, role, receipt, compensation and reconciled payment and payout evidence"
+    - protocol_id: cp_catalogue
+      process_id: "maintain_pack_listing"
+      flow_role: "Occupied catalogue storage"
+      record_type: "Provider usage and item revision logs"
+      raw_fields: "Catalogue and pack key, revision and date, supplier, region, period, occupied volume and duration, byte convention and service coverage"
+      collection_method: "Reconcile actual occupied storage to the contributing pack and revision records using one identified supplier metric. Partition shared catalogue records and media by evidenced capacity and duration."
+      unit: "GB-month"
+      frequency: "Each relevant supplier interval"
+      temporal_coverage: "Listing establishment, maintenance and active retention assigned to the cohort"
+      site_scope: "Actual catalogue storage region and account"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier activity export, revision linkage and reconciled shared volumes"
+    - protocol_id: cp_payout
+      process_id: "reconcile_sale"
+      flow_role: "Purchased payout transfer"
+      record_type: "Payment supplier statement and settlement ledger"
+      raw_fields: "Masked payout, line and batch keys, actual transfer status, event and period, scope and batched or purchased coverage"
+      collection_method: "Verify supplied transfer events with reconciled merchant settlement. Deduplicate and assign the applicable share of mixed batches using documented activity scope."
+      unit: "Item(s)"
+      frequency: "Each payout batch"
+      temporal_coverage: "Eligible sales and documented later settlement work"
+      site_scope: "Contracted payout entity and matched merchant settlements"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier event definition plus batch totals and payment closure"
+    - protocol_id: cp_support
+      process_id: "verify_closeout"
+      flow_role: "Purchased marketplace support time"
+      record_type: "Supplier time report and linked cases"
+      raw_fields: "Masked case and line, marketplace or merchant role, category, handler time, period, service contract and included functions"
+      collection_method: "Join actual contracted support hours to closed and other attributable cases. Verify platform work, supplier scope and any common resource coverage."
+      unit: "h"
+      frequency: "Each completed step or evidenced supplier interval"
+      temporal_coverage: "Cohort and traced case activity including later corrections"
+      site_scope: "Actual purchased platform support teams"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Time and case records, supplier task boundary and duplicate controls"
+    - protocol_id: cp_power
+      process_id: "verify_closeout"
+      flow_role: "Platform support site electricity"
+      record_type: "Site and equipment metering with task records"
+      raw_fields: "Meter scope, region, voltage and interval, kWh, equipment power and activity time, shared use and service coverage"
+      collection_method: "Use scoped meter and equipment records and cp_work for allocation. Check separate contracted support and supplier boundaries before adding site electricity."
+      unit: "kWh"
+      frequency: "Each eligible meter interval"
+      temporal_coverage: "Cohort and attributable later case work through cutoff"
+      site_scope: "Actual marketplace support facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered electricity and reconciled allocation with scope match"
+    - protocol_id: cp_refund
+      process_id: "verify_closeout"
+      flow_role: "Separately purchased card refund"
+      record_type: "Actual processor records and linked adjustments"
+      raw_fields: "Masked credit, refund, original payment and order keys, event status, period, covered workflow and supplier"
+      collection_method: "Match contracted refund events to the original line and adjustment. Remove event duplicates and check capture, chargeback and payout coverage for overlap."
+      unit: "Item(s)"
+      frequency: "Each refund event and relevant retry"
+      temporal_coverage: "Cohort and applicable cutoff"
+      site_scope: "Actual processor and transaction entities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Processor service definition, deduplication and actual reconciliation"
+    - protocol_id: cp_work
+      process_id: "maintain_pack_listing"
+      flow_role: "Catalogue and case effort drivers"
+      record_type: "Workload, facilities, case and task logs"
+      raw_fields: "Masked catalogue and case key, event class, timeframe, site and actor, observed minutes or other activity driver, measured draw and shared resource"
+      collection_method: "Separate catalogue and platform case work from merchant and carrier tasks. Reconcile separately assigned and common work including unsuccessful attempts using the same channel and attributable period."
+      unit: "min"
+      frequency: "Each observed task or documented sample"
+      temporal_coverage: "Listing and completed or failed transaction periods including traced corrections"
+      site_scope: "Platform and purchased platform support reporting scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Logs or justified observation, documented attribution and balanced pools"
+  calculation_rules:
+    - id: count_retained
+      applies_to: "retained_detergent_line"
+      rule: "Count unique paid and retained eligible single-pack order lines after applying reconcile_final_line and verifying independently evidenced compensation and payout through cutoff."
+      inputs:
+        - cp_sale_close
+      output: "Eligible count N"
+      source_ids:
+        - ebay-detergent-item
+        - ebay-fee-records
+        - ebay-return-cases
+    - id: calc_catalogue
+      applies_to: "catalogue_storage"
+      rule: "Sum attributable occupied GB-month on a consistent provider basis and divide by N."
+      inputs:
+        - cp_catalogue
+        - cp_work
+        - N
+      output: "GB-month per retained sale line"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_payout
+      applies_to: "merchant_payout_processing"
+      rule: "Sum attributable non-overlapping payout event counts or apportioned events and divide by N."
+      inputs:
+        - cp_payout
+        - cp_sale_close
+        - N
+      output: "Payout activity events per retained sale line"
+      source_ids:
+        - ebay-payment-terms
+        - ghg-product-standard
+    - id: calc_support
+      applies_to: "purchased_case_support"
+      rule: "Sum verified purchased attributable platform handling hours and divide by N."
+      inputs:
+        - cp_support
+        - cp_work
+        - N
+      output: "Purchased hours per retained sale line"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_power
+      applies_to: "support_electricity"
+      rule: "Sum dedicated and causally allocated site kWh attributable to platform case work and divide by N."
+      inputs:
+        - cp_power
+        - cp_work
+        - N
+      output: "kWh per retained sale line"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_refund
+      applies_to: "separately_purchased_refund"
+      rule: "Sum separately covered and deduplicated attributable refund events and divide by N."
+      inputs:
+        - cp_refund
+        - cp_sale_close
+        - N
+      output: "Refund processing events per retained sale line"
+      source_ids:
+        - ebay-payment-terms
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_pack
+      applies_to: "Pack and parties"
+      requirement: "Verify the original listing revision and line match the relevant retail pack and household buyer and independent merchant criteria. Retain full participant details only in controlled records."
+      evidence: "Masked line and original listing keys, role evidence, actual domestic fulfilment, receipt and retention records"
+    - id: quality_close
+      applies_to: "Settled transaction and exception scope"
+      requirement: "Require matched order, paid state, attributable marketplace compensation and cleared settlement with actual dispositions of any case or credit. Public buyer feedback alone does not substantiate financial closure."
+      evidence: "Reconciled transaction and payment ledger, applicable terms and case links"
+    - id: quality_resources
+      applies_to: "Platform resource representativeness"
+      requirement: "Preserve actual activity data and region, scope and interval for each material input. Check assigned and residual quantities and whether any supplier covers the same activity. Gaps stay open pending appropriate evidence."
+      evidence: "Supplier or meter records, allocation reconciliation, service boundaries and matching upstream inventory"
+validation_rules:
+  - rule_id: validate_pack_line
+    applies_to: "Goods and legal roles"
+    rule: "Require a separate business seller and a domestic UK household buyer, one eligible new ordinary packaged detergent gel unit and confirmed supply under the applicable marketplace terms. Verify the actual ordered variant and exclude principal retail, mixed bundles and specialty products."
+    source_ids:
+      - unsd-cpc-3
+      - ebay-detergent-item
+      - companies-house-scotvision
+      - ebay-platform-terms
+  - rule_id: validate_paid_retention
+    applies_to: "Acceptance and closure"
+    rule: "Require the original line's cleared payment, verified receipt and retention, earned marketplace compensation and reconciled merchant settlement. Carry traceable case or credit activity with one original line. Exclude unresolved and ineligible lines from N."
+    source_ids:
+      - ebay-fee-records
+      - ebay-payment-terms
+      - ebay-paid-balances
+      - ebay-return-cases
+  - rule_id: validate_resource_records
+    applies_to: "Foreground coverage"
+    rule: "Require N greater than zero and each numerator matched to actual facility or supplier scope and units. Separate platform services, merchant goods and physical transport. Hold quantitative use if material quantities, allocation or matching exchanges remain unresolved."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and verified foreground collection, use per retained packaged detergent marketplace line with compatible market, product form, merchant and marketplace roles, channel and closeout."
+  excluded_use: "Detergent production or use, retail or physical fulfilment footprints, repackaging, specialty goods or pharmaceuticals, wholesale, or estimates from prices"
+  required_metadata: "Masked sale and listing identifiers, pack and role evidence, domestic scope, retention and settlement, service dates and resource allocation and coverage"
+  required_quality_disclosure: "Receipt and closeout completeness, actual supplier activity and custody boundaries, limited estimates and resource and identity gaps"
+  update_trigger: "Material change to product and pack scope, marketplace term or compensation, geography, support, supplier boundary, case cutoff or activity data"
+data_sources:
+  - id: "unsd-cpc-3"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 451](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451), goods subclass 35322 p. 172 and online retail subclass 62375 p. 339"
+    used_for: "Positive scope of retail intermediation, underlying goods and the class 3532 coverage in the online retail explanatory note"
+  - id: "ebay-detergent-item"
+    type: "literature"
+    reference: "[eBay UK item 127104346660, Item specifics, Seller business information and verified purchase and automated delivery entries in This item feedback](https://www.ebay.co.uk/itm/127104346660)"
+    used_for: "Actual consumer-side receipt evidence and professional seller context, with historical paid and closure particulars unverified"
+  - id: "companies-house-scotvision"
+    type: "official_guidance"
+    reference: "[Companies House, SCOTVISION LTD, company SC586983, company overview](https://find-and-update.company-information.service.gov.uk/company/SC586983)"
+    used_for: "Independent company register lookup matching seller disclosure"
+  - id: "ebay-platform-terms"
+    type: "standard"
+    reference: "[eBay UK User Agreement, §2 About eBay, §8 Fees and managed payments provisions](https://www.ebay.co.uk/help/policies/member-behavior-policies/user-agreement?id=4259)"
+    used_for: "Buyer–merchant sale contract, marketplace roles and separately applicable payment terms"
+  - id: "ebay-catalogue"
+    type: "handbook"
+    reference: "[eBay UK Listing your item with details from our catalogue, using a catalogue match and product information](https://www.ebay.co.uk/help/selling/creating-managing-listings/listings/listing-item-product-details-catalogue?id=4653)"
+    used_for: "Digital item and retail pack identity, catalogue linkage and possible resource scope"
+  - id: "ebay-item-specifics"
+    type: "handbook"
+    reference: "[eBay UK Seller Centre, Item specifics, definition and priority levels](https://www.ebay.co.uk/sellercentre/listings/item-specifics)"
+    used_for: "Category-level finding and matching from item attributes"
+  - id: "ebay-fee-records"
+    type: "handbook"
+    reference: "[eBay UK How fees and selling costs are charged, Viewing your fees and selling costs and Your order earnings](https://www.ebay.co.uk/help/selling/fees-selling-costs-charged/fees-selling-costs-charged?id=5297)"
+    used_for: "Order-linked transaction fee, credit and earnings evidence, with applicable historical terms verified per study"
+  - id: "ebay-payment-terms"
+    type: "standard"
+    reference: "[eBay UK Payments Terms of Use, Payment Entities and Additional Payments Terms for eBay Commerce UK Ltd. §2](https://pages.ebay.co.uk/payment/2.0/terms.html)"
+    used_for: "Separates merchant settlement, payment processing, refunds and chargebacks, without assigning the version to the historical order"
+  - id: "ebay-paid-balances"
+    type: "handbook"
+    reference: "[eBay UK Getting paid for items you've sold, tracking and timing of payouts](https://www.ebay.co.uk/help/selling/getting-paid/get-paid-managed-payments-seller?id=4814)"
+    used_for: "Distinguishes sent from cleared merchant payout and references seller-side evidence"
+  - id: "ebay-return-cases"
+    type: "handbook"
+    reference: "[eBay UK How to handle a return request as a seller, merchant action and Ask eBay to step in and help](https://www.ebay.co.uk/help/selling/managing-returns-refunds/handle-return-request-seller?id=4115)"
+    used_for: "Separation of merchant remedies, platform escalation and documented case disposition"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable process boundary, measurement evidence and allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e5c5ce52aa0c1f7aa826280e29a8db3f2db3635b2caa89264d94a27cdfb5cdf4"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6717"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6717
+          line: 59
+          column: 1
+        end:
+          offset: 9599
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Operating online marketplace with an eligible merchant and attributable categorisation or preparation of a versioned retail-pack listing |\n| starting_condition_role | Start of the platform work for presenting and intermediating the eligible line, including documented shares of reusable catalogue activities |\n| product_classification_scope | CPC 3.0 85527 narrowed to remunerated online intermediation for one original retail pack of new ordinary household laundry detergent gel |\n| recursive_input_rule | Model proven energy, equipment, data services and other purchased platform support with compatible upstream boundaries |\n| upstream_dataset_requirement | Match actual activity unit, period, geography and contracted scope, and resolve overlap in shared hosting, equipment and supplier services |\n| disclosure | Declare roles, product and retail-pack scope, channel, lookup and verification periods, receipt and retention evidence, remuneration, supplier coverage and exclusions or gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| include_marketplace_tasks | Catalogue and platform delivery | Include attributable item classification, listing and identifier linkage, checkout and transaction support, reconciliation and evidenced platform review of damage, wrong packs, missing delivery or refunds. Link each activity to an actual task, order or documented shared workload. | ebay-catalogue, ebay-item-specifics, ebay-platform-terms, ebay-return-cases, ghg-product-standard |\n| separate_merchant_goods | Merchandise, fulfilment and use | Separate the merchant's buying, stock, package and contents, picking and dispatch, and physical delivery, replacements and returns. Keep product use and disposal outside this assessment. A delivery or damage record may establish case status and does not move the physical activity into the platform inventory. | unsd-cpc-3, ebay-detergent-item, ebay-platform-terms, ebay-return-cases |\n| time_platform_cases | Actual work and exception cutoff | Use actual case and adjustment records to distinguish platform intake, a merchant response and a purchased support or payment step. Include only attributable platform resources through closure or documented later correction. Determine the cutoff from applicable payment, return and dispute evidence. | ebay-return-cases, ebay-payment-terms, ebay-fee-records |\n| check_service_coverage | Platform suppliers and sites | Screen digital hosting, data transfer, equipment manufacture and retirement, site utilities, purchased support and payment, waste and direct emissions for material use. Model additional material exchanges with verified scope and prevent overlaps with supplier infrastructure, energy or support coverage. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 249
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 77
+          text: "# Online marketplace intermediation for packaged household laundry detergent"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6717
+              line: 59
+              column: 1
+            end:
+              offset: 6738
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16084"
+      family: "allocation"
+      span:
+        start:
+          offset: 16084
+          line: 203
+          column: 1
+        end:
+          offset: 18436
+          line: 212
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_catalogue_work | Listing identity and no-sale activity | Assign dedicated activity using the actual category and revision or pack key. Partition shared catalogue capacity by occupied data over the actual retention period and shared category review by observed task effort. Include attributable unused listings and abandoned attempts in an evidenced pool for the same channel and eligible product family. They contribute zero output. Reconcile eligible, other and residual use to each supplier or site total. | ebay-catalogue, ebay-item-specifics, ghg-product-standard |\n| split_case_and_settlement | Shared payment batches and service cases | Record platform case intake and processing linked to the original line. Use actual agent time or measured steps for common support. Allocate one payout event across the original and credited lines it actually serves using an evidenced activity driver. Distinguish merchant, carrier and supplier case work, and reconcile coverage where the purchased service already includes energy or another payment function. | ebay-payment-terms, ebay-paid-balances, ebay-return-cases, ghg-product-standard |\n| reconcile_final_line | Cancellation, credit, replacement and retention | Count one original line only after the correct paid retail pack was received and retained and compensation and settlement were reconciled. Exclude unpaid, cancelled, returned, fully refunded, fully fee-reversed or unresolved lines from N. A documented equivalent replacement or partial credit keeps one output only where the original eligible line remains paid, retained and reconciled with earned compensation. Trace chargebacks or late credits to the original line and revise the affected cohort once. | ebay-return-cases, ebay-fee-records, ebay-payment-terms |\n| record_finance_separately | Fees and physical inventory | Use actual retail payment, fees, rebates and payout records for commercial closure, accounting for tax and shipping charges separately. Keep prices, fee rates and product quantities out of platform resource allocation. Where necessary use causally measured activity and record any material inability to allocate. Normalize only when N is positive. | ebay-fee-records, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 249
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 77
+          text: "# Online marketplace intermediation for packaged household laundry detergent"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16084
+              line: 203
+              column: 1
+            end:
+              offset: 16124
+              line: 203
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26598"
+      family: "validation"
+      span:
+        start:
+          offset: 26598
+          line: 245
+          column: 1
+        end:
+          offset: 27848
+          line: 253
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_pack_line | Goods and legal roles | Require a separate business seller and a domestic UK household buyer, one eligible new ordinary packaged detergent gel unit and confirmed supply under the applicable marketplace terms. Verify the actual ordered variant and exclude principal retail, mixed bundles and specialty products. | unsd-cpc-3, ebay-detergent-item, companies-house-scotvision, ebay-platform-terms |\n| validate_paid_retention | Acceptance and closure | Require the original line's cleared payment, verified receipt and retention, earned marketplace compensation and reconciled merchant settlement. Carry traceable case or credit activity with one original line. Exclude unresolved and ineligible lines from N. | ebay-fee-records, ebay-payment-terms, ebay-paid-balances, ebay-return-cases |\n| validate_resource_records | Foreground coverage | Require N greater than zero and each numerator matched to actual facility or supplier scope and units. Separate platform services, merchant goods and physical transport. Hold quantitative use if material quantities, allocation or matching exchanges remain unresolved. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 249
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 77
+          text: "# Online marketplace intermediation for packaged household laundry detergent"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26598
+              line: 245
+              column: 1
+            end:
+              offset: 26620
+              line: 245
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_marketplace_tasks"
+      identity_kind: "explicit"
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 7897
+          line: 74
+          column: 1
+        end:
+          offset: 8343
+          line: 74
+          column: 447
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_merchant_goods"
+      identity_kind: "explicit"
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 8344
+          line: 75
+          column: 1
+        end:
+          offset: 8791
+          line: 75
+          column: 448
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "time_platform_cases"
+      identity_kind: "explicit"
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 8792
+          line: 76
+          column: 1
+        end:
+          offset: 9210
+          line: 76
+          column: 419
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "check_service_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 9211
+          line: 77
+          column: 1
+        end:
+          offset: 9597
+          line: 77
+          column: 387
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_catalogue_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16084"
+      source_span:
+        start:
+          offset: 16197
+          line: 207
+          column: 1
+        end:
+          offset: 16777
+          line: 207
+          column: 581
+    - pointer: "/allocation_rules/1"
+      rule_id: "split_case_and_settlement"
+      identity_kind: "explicit"
+      unit_id: "normative_16084"
+      source_span:
+        start:
+          offset: 16778
+          line: 208
+          column: 1
+        end:
+          offset: 17344
+          line: 208
+          column: 567
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_final_line"
+      identity_kind: "explicit"
+      unit_id: "normative_16084"
+      source_span:
+        start:
+          offset: 17345
+          line: 209
+          column: 1
+        end:
+          offset: 17983
+          line: 209
+          column: 639
+    - pointer: "/allocation_rules/3"
+      rule_id: "record_finance_separately"
+      identity_kind: "explicit"
+      unit_id: "normative_16084"
+      source_span:
+        start:
+          offset: 17984
+          line: 210
+          column: 1
+        end:
+          offset: 18434
+          line: 210
+          column: 451
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_pack_line"
+      identity_kind: "explicit"
+      unit_id: "normative_26598"
+      source_span:
+        start:
+          offset: 26693
+          line: 249
+          column: 1
+        end:
+          offset: 27111
+          line: 249
+          column: 419
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_paid_retention"
+      identity_kind: "explicit"
+      unit_id: "normative_26598"
+      source_span:
+        start:
+          offset: 27112
+          line: 250
+          column: 1
+        end:
+          offset: 27501
+          line: 250
+          column: 390
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_records"
+      identity_kind: "explicit"
+      unit_id: "normative_26598"
+      source_span:
+        start:
+          offset: 27502
+          line: 251
+          column: 1
+        end:
+          offset: 27846
+          line: 251
+          column: 345
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 6717
+          line: 59
+          column: 1
+        end:
+          offset: 6738
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6717"
+      source_span:
+        start:
+          offset: 6766
+          line: 63
+          column: 1
+        end:
+          offset: 7824
+          line: 70
+          column: 193
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16084"
+      source_span:
+        start:
+          offset: 16084
+          line: 203
+          column: 1
+        end:
+          offset: 16124
+          line: 203
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26598"
+      source_span:
+        start:
+          offset: 26598
+          line: 245
+          column: 1
+        end:
+          offset: 26620
+          line: 245
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e5c5ce52aa0c1f7aa826280e29a8db3f2db3635b2caa89264d94a27cdfb5cdf4"
+  generated_content_sha256: "sha256:33ef71c5ed9a297b2f820159cf12efc3416c52c391d3d04f9bb577b51e504e5a"

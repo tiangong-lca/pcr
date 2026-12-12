@@ -1,10 +1,901 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85340"
-  title: "Specialized cleaning services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.specialized-cleaning-services"
+  classification_refs: "CPC 3.0 85340, Specialized cleaning services. Routine passenger-train interior turnaround cleaning is a narrower part of transportation-equipment cleaning in this subclass."
+  covered_products: "Contracted routine interior cleaning between passenger train journeys for the declared complete formation and required interior zones."
+  excluded_products: "Cleaning during journeys, overnight or periodic deep cleaning, exterior rolling-stock cleaning, tank emptying or servicing, standalone vehicle disinfection (85310), standalone upholstery or carpet cleaning (97130), station or depot building cleaning (85330 for general janitorial work), downstream waste treatment as a separate service, passenger carriage and train maintenance."
+  representative_product: "One completed and accepted routine interior cleaning turnaround for one declared passenger train formation."
+  production_route: "Attributable preparation and logistics, interior cleaning and litter removal, inspection and correction where needed, accepted handover and transfer of collected material at the declared interface."
+  market_state: "Accepted cleaning service delivered to the passenger train operator."
+functional_unit:
+  what: "Routine interior turnaround cleaning of one declared complete passenger train formation, covering all contractually specified interior zones."
+  how_much: "One cleaning job accepted for the entire declared scope of one formation in one turnaround."
+  how_well: "Conforms to the applicable quality specification, shown by inspection and customer acceptance, or by a documented customer-authorized job closeout under an acceptance system with declared audit coverage. Record criteria, sampling, deficiencies and corrective disposition. An audit covering a sample supports only that sampling scope."
+  how_long_or_cycle: "One between-journey turnaround episode from release to cleaning through documented acceptance. Link related rework and reinspections to the original job."
+  reference_flow_link: "accepted_turnaround"
+system_boundary:
+  rules:
+    - rule_id: b_jobs
+      applies_to: "turnaround_clean, mobilize"
+      rule: "Isolate routine interior turnaround jobs from other tasks in a bundle. Separate jobs under a materially reduced disruption specification, as well as overnight, periodic, en-route, exterior, tank and building work. Existing train production, ordinary passenger service operation and drive energy remain outside the cleaning foreground."
+      source_ids:
+        - unsd-cpc3-notes
+        - churchill-eurostar-award-2022
+        - eurostar-service-quality-2025-2026
+    - rule_id: b_support
+      applies_to: "turnaround_clean, mobilize"
+      rule: "Include attributable stock preparation, supplies, actual use of cleaning equipment and utilities, mobilization caused by the service, inspection, corrections, and material transfers through handover. Use a declared capital policy for dedicated and common equipment and include any attributable burden material to the study. Use a verified link for outsourced cloth laundering or subdivide on-site laundering and record its actual inputs and discharges."
+      source_ids:
+        - ghgp-product-standard-2011
+    - rule_id: b_outlets
+      applies_to: "turnaround_clean"
+      rule: "Distinguish cleaning-generated wastewater and consumed supplies from pre-existing passenger litter handled during cleaning. Inventory actual collection and handover of each stream by destination. Keep separately contracted carriage or treatment after that interface in a distinct linked activity with declared ownership and boundary. Model elementary releases only with verified substance, amount and receiving compartment. Retain an unknown route as a gap."
+      source_ids:
+        - churchill-eurostar-award-2022
+        - ghgp-product-standard-2011
+    - rule_id: b_interfaces
+      applies_to: "all processes"
+      rule: "Check utility, fleet, laundry and material-transfer interfaces for duplicate modelling by the cleaning contractor, property or rail operator, and any linked background dataset. Track electricity or fuel used solely for cleaning equipment or cleaning-only movements if observed, separately from other train or site operations."
+      source_ids:
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Existing operational passenger train released to the provider with a documented incoming condition and contract cleaning scope. Attributable consumables, equipment, supply preparation and logistics can precede release."
+  starting_condition_role: "The train and its pre-clean condition define the service context. Model the additional resources and residual transfers caused by delivering the cleaning service."
+  product_classification_scope: "Contracted routine between-journey interior cleaning of a declared passenger train formation within CPC 3.0 85340."
+  recursive_input_rule: "Include the resources attributable to the covered scope whether supplied by the provider or its customer. Split a subcontracted turnaround into auditable physical activity, or link one bounded equivalent provider dataset for that portion and omit its duplicated component records."
+  upstream_dataset_requirement: "Match the actual input, provider technology, geography, time, amount and boundary. Check coverage before using a background supply or a site-wide cleaning dataset."
+  disclosure: "Declare acceptance and material handover boundaries, shared sites and equipment, included upstream burdens, cut-offs and why each omitted or unresolved activity matters. Identify downstream treatment links separately if the study extends beyond handover."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted passenger-train interior turnaround cleaning service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Cleaning provider and recipient operator"
+    - "service geography and reporting period"
+    - "formation type and coach count"
+    - "required interior zones and tasks"
+    - "incoming condition class"
+    - "ordinary or modified service specification"
+    - "quality criteria and acceptance mechanism"
+    - "audit scope and sampling coverage"
+    - "treatment of failed or corrected jobs"
+    - "responsibility and handover points for supplies and collected material"
+    - "material shared-work drivers"
+reference_flows:
+  []
+measurement_rules:
+  - id: turnaround_count
+    applies_to: "accepted_turnaround"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Give one count to each unique eligible order and formation turnaround once the required interior scope is complete and accepted. Keep corrections under the original order. Give zero to unresolved, cancelled or finally rejected jobs and to partial results."
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared exchange property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Use the same closed cohort for assigned exchanges and accepted jobs. Track open jobs and their quantities separately until final disposition. Split resource and acceptance records when formation scope, starting condition or specifications differ materially."
+  - id: physical_units
+    applies_to: "water, electricity and material flows"
+    required_property_ref:
+      name: "Volume, energy and mass"
+      uuid: ""
+    required_unit: "L, kWh and kg"
+    rule: "Preserve raw measurements and documented conversions. Convert metered m³ to L by multiplying by 1000. Convert kWh to MJ only as required by a linked dataset, using 3.6 MJ per kWh. Convert packaged amounts with a measured net content and checked opening, closing and returned stock."
+process_map:
+  - id: mobilize
+    name: "Provide attributable service mobility"
+    inclusion: "conditional"
+    inclusion_condition: "Dedicated or shared service-related movement proven by records"
+    role: "foreground"
+    quantitative_reference: "Assigned vehicle-km"
+  - id: turnaround_clean
+    name: "Complete and hand over interior cleaning"
+    inclusion: "required"
+    inclusion_condition: "Declared eligible interior turnaround campaign with verified acceptance criteria"
+    role: "foreground"
+    quantitative_reference: "accepted_turnaround, 1 Item(s)"
+process_inventory:
+  - id: mobilize
+    label: "Provide attributable service mobility"
+    inputs:
+      product:
+        - row_id: service_van
+          role: "Cleaning service van operation"
+          name: "Cleaning service van operation"
+          flow_type: "product"
+          property_unit: "Distance / vehicle-km"
+          description: "Use only for verified service van movements caused by this service. Use the vehicle energy mix and class shown by fleet records. Reconcile the link boundary so that operation and separately reported fuel or power are counted once."
+          amount:
+            expression: "Attributable van distance per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mobility
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: turnaround_clean
+    label: "Complete and hand over interior cleaning"
+    inputs:
+      product:
+        - row_id: mains_water
+          role: "Mains water"
+          name: "Mains water"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Measure gross mains water acquired for cleaning if used, including operator-supplied volumes. Keep volumes and outgoing wastewater fates separate."
+          amount:
+            expression: "Attributable mains water supply per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: grid_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure grid supply attributable to preparation or cleaning equipment where used. Record supply and charging interfaces once and resolve unrelated use on shared meters."
+          amount:
+            expression: "Attributable grid electricity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: neutral_detergent
+          role: "Neutral hard-surface cleaning detergent"
+          name: "Neutral hard-surface cleaning detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Inventory one observed purchased formulation if this product is used. Retain supplier identity and net stock consumption for that formulation. Account for separately acquired water without counting prepared solution mass again as purchased detergent."
+          amount:
+            expression: "Attributable net mass of the verified formulation as purchased per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_consumables
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: microfiber_cloth
+          role: "Reusable microfiber cleaning cloth"
+          name: "Reusable microfiber cleaning cloth"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "If cloths are used, attribute acquisition and replacement using documented cloth use and service life. A reuse or wash cycle does not acquire a new cloth."
+          amount:
+            expression: "Attributable new cloth demand per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_consumables
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: polyethylene_liner
+          role: "Polyethylene bin liner"
+          name: "Polyethylene bin liner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the mass of new polyethylene liners actually used if evidenced. Track liner mass included in a measured outbound stream so that the same disposal is counted once."
+          amount:
+            expression: "Attributable net liner mass per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_consumables
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: cloth_laundry
+          role: "Outsourced cleaning-cloth laundering service"
+          name: "Outsourced cleaning-cloth laundering service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for verified external laundry assigned to eligible turnaround work. Define the supplied service basis as dry cloth mass and match the provider boundary before linking it."
+          amount:
+            expression: "Attributable dry mass of externally laundered cleaning cloth per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laundry
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_turnaround
+          role: "Accepted passenger-train interior turnaround cleaning service"
+          name: "Accepted passenger-train interior turnaround cleaning service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use the accepted job records for the declared train formation and specification. Link each accepted closeout to one job and retain separate disposition of nonconforming work."
+          amount:
+            expression: "1 Item(s)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - eurostar-service-quality-2025-2026
+            ranges: []
+      waste:
+        - row_id: cleaning_wastewater
+          role: "Spent interior cleaning water to sewer"
+          name: "Spent interior cleaning water to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Use for spent interior cleaning water only where the receiving sewer connection is verified. Keep toilet tank contents, laundry effluent and other destinations separate. A water acquisition volume alone does not establish a discharge volume."
+          amount:
+            expression: "Attributable measured or reconciled discharge per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: residual_litter
+          role: "Mixed residual passenger litter"
+          name: "Mixed residual passenger litter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for a verified mixed residual litter stream removed from passenger areas and transferred to the declared receiver. Keep independently separated fractions and cleaning-generated discards in their own records."
+          amount:
+            expression: "Attributable handover mass of the mixed residual litter per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_litter
+              source_ids:
+                - churchill-eurostar-award-2022
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "all processes"
+    rule: "Assign observed physical exchanges to a job or its exclusive pool before allocating shared resources. Subdivide train interiors, buildings, special cleaning work and other contracts at actual meter, stock, crew or batch boundaries. Identify one reporting owner for each physical exchange and reconcile the assigned totals across recipients."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: a_shared
+    applies_to: "all processes"
+    rule: "For each inseparable pool, choose a measured physical driver that explains use for all services sharing the pool over the same period. Examples are equipment operating time at comparable load for shared power, dry cloth mass for laundry, and observed use cycles for reusable cloths. Attribute dedicated travel legs directly and share remaining legs by a documented physical cause of the movement. Reconcile both the quantities and assignment shares to the complete pool. Retain a material pool as unresolved if its physical basis cannot be established."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: a_rework
+    applies_to: "turnaround_clean, mobilize"
+    rule: "Attach repeat attempts, corrections, reinspections and mobility to their original order. In a closed cohort, retain eligible finally failed or cancelled job burdens with zero accepted output and report them separately. Carry together open jobs and their quantities until final disposition."
+    source_ids:
+      - eurostar-service-quality-2025-2026
+      - ghgp-product-standard-2011
+  - rule_id: a_residuals
+    applies_to: "turnaround_clean"
+    rule: "Treat transferred litter and cleaning residues as waste at the declared handover unless a different status is established by actual evidence. A separated stream or collected mass alone establishes neither a marketable co-product nor a recycling credit. Assign transport and treatment once under the study's declared waste policy."
+    source_ids:
+      - churchill-eurostar-award-2022
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "turnaround_clean"
+      flow_role: "Accepted interior turnaround"
+      record_type: "Work orders, inspection and acceptance records"
+      raw_fields: "Anonymous job key, formation class and coach count, declared interior scope and condition, specification, completion, inspection or sampling coverage, responsible reviewer role, acceptance status, linked repeat and pending disposition"
+      collection_method: "Join contractor completion to recipient-authorized acceptance or approved job closeout. Verify linkage to the contract standard and sample audits, and reconcile all final outcomes and linked rework."
+      unit: "Item(s)"
+      frequency: "Each eligible job through final disposition"
+      temporal_coverage: "Complete declared cohort with failed jobs and open balances reported"
+      site_scope: "Declared operator, facilities and eligible formations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Authorized records, audit methodology, exception register and deduplicated cohort"
+    - protocol_id: cp_mobility
+      process_id: "mobilize"
+      flow_role: "Attributable service vehicle movement"
+      record_type: "Vehicle and work order logs"
+      raw_fields: "Pseudonymized leg identifier, vehicle class and propulsion, observed distance, related job or shared activity, causal driver, assigned share, returns and failed visits"
+      collection_method: "Reconcile odometer data or equivalent movement records to dedicated jobs and each shared pool, including attributable return movement."
+      unit: "vehicle-km"
+      frequency: "Each attributable movement"
+      temporal_coverage: "Matched cohort with linked preparation and return data"
+      site_scope: "Relevant service fleet and facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Vehicle log and reconciled allocation dataset"
+    - protocol_id: cp_water
+      process_id: "turnaround_clean"
+      flow_role: "Mains water and off-take by actual route"
+      record_type: "Meter, water use and handover records"
+      raw_fields: "Source, unit, openings and closings, issued volume, retained or transferred volume, measured effluent, receiving route and uncertainty"
+      collection_method: "Check meter or verified volume observations and reconcile water use, losses, remaining stock and actual destination. Record wastewater evidence separately from incoming water."
+      unit: "L"
+      frequency: "Each traceable job or batch"
+      temporal_coverage: "Cohort and stock adjustments"
+      site_scope: "Declared work areas, water supply and outlets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter readings, balance and receiver or drainage confirmation"
+    - protocol_id: cp_electricity
+      process_id: "turnaround_clean"
+      flow_role: "Cleaning equipment grid electricity"
+      record_type: "Meter and service equipment records"
+      raw_fields: "Supply, meter interface, kWh, equipment identity, measured load and use time if shared, other activities served and quantity already captured elsewhere"
+      collection_method: "Use measured supply or equipment readings. Reconcile shared circuits using recorded attributable operating loads and durations."
+      unit: "kWh"
+      frequency: "Each use or reconciled meter interval"
+      temporal_coverage: "Same jobs and metering period with stock carry where applicable"
+      site_scope: "Actual energy and charging interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter evidence and checked shared-pool calculation"
+    - protocol_id: cp_consumables
+      process_id: "turnaround_clean"
+      flow_role: "Consumables and equipment replacements"
+      record_type: "Stores, job, purchase and maintenance records"
+      raw_fields: "Exact product or part, units, net contents, opening and closing stock, issues and returns, replenishments, use cycles and attributable conditions"
+      collection_method: "Reconcile stock and issues by product. For reusable items link actual work exposure and replacement experience, with uncertainty for any lifetime estimate."
+      unit: "kg; Item(s)"
+      frequency: "Per issue or matched stock interval"
+      temporal_coverage: "Cohort, stock adjustments and recorded periods served"
+      site_scope: "Contractor and operator supply points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Product identity, traceable stock and use records"
+    - protocol_id: cp_laundry
+      process_id: "turnaround_clean"
+      flow_role: "Externally laundered cloth"
+      record_type: "Laundry batch weights and service records"
+      raw_fields: "Batch, cloth category, assigned jobs, dry mass, recipient, supply and included transport boundary"
+      collection_method: "Use measured dry mass or convert from verified batch data with documented moisture and uncertainty. Reconcile mixed batches to all jobs served."
+      unit: "kg"
+      frequency: "Each attributable batch"
+      temporal_coverage: "Matched job cohort and actual batch coverage"
+      site_scope: "Declared laundry link and job assignment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Batch receipt, dry basis and verified service boundary"
+    - protocol_id: cp_litter
+      process_id: "turnaround_clean"
+      flow_role: "Collected litter and material handover"
+      record_type: "Weighing and transfer records"
+      raw_fields: "Stream, jobs or collection batch, net mass, liner tare basis, custodians, actual receiving route, separately sorted or discarded material"
+      collection_method: "Reconcile each batch to job or pool records. Confirm the receiver and treatment evidence separately where the study includes treatment."
+      unit: "kg"
+      frequency: "Each collection and handover"
+      temporal_coverage: "Same cohort with any waste stock movements"
+      site_scope: "Actual collection points and signed receiving interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh record, transfer or receipt and reconciliation"
+  calculation_rules:
+    - id: calc_accepted_count
+      applies_to: "accepted_turnaround"
+      rule: "Set N to the sum of unique accepted jobs in a closed, comparable cohort. Count reworked jobs once when ultimately accepted. Add zero for finally rejected and cancelled jobs, and report open cases outside the closed totals. Require positive N."
+      inputs:
+        - cp_acceptance
+      output: "N in Item(s)"
+      source_ids:
+        - eurostar-service-quality-2025-2026
+    - id: calc_pool
+      applies_to: "all inventory rows"
+      rule: "Add the directly assigned exchange and that exchange's shares from eligible common pools. For each pool, multiply its measured quantity by eligible cohort driver divided by the complete pool driver. Require positive driver totals and shares across recipients that sum to one. Reconcile any stock carry to the original totals."
+      inputs:
+        - "Observed exchange totals"
+        - "direct assignments"
+        - "shared physical drivers"
+        - "stock records"
+      output: "Assigned quantity in the exchange's own unit"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_per_turnaround
+      applies_to: "all inventory rows"
+      rule: "Divide each assigned physical quantity for the closed eligible cohort, including its rework and unsuccessful-attempt burdens, by N. Preserve the numerator unit and normalization evidence. Keep accepted output fixed at one for the reference dataset."
+      inputs:
+        - N
+        - "reconciled assigned exchange quantity"
+      output: "Exchange per reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_water_balance
+      applies_to: "mains_water, cleaning_wastewater"
+      rule: "Reconcile gross acquired water and opening water stock against closing stock, verified discharges, moisture removed with solids and other documented fates. Record the measurement residual and uncertainty. Report a net consumption estimate only where actual returns and losses are supported."
+      inputs:
+        - cp_water
+        - "separately evidenced fate measurements"
+      output: "Water balance in L and identified routes"
+      source_ids:
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: q_acceptance
+      applies_to: "accepted_turnaround"
+      requirement: "Retain a traceable case-level link between described eligible work, completion and final acceptance. Identify the sampling design and coverage of audit, defects and any authorized modified scope. Retain counts and attributable burdens for finally failed or aborted jobs."
+      evidence: "Contract scope, anonymized job register, authorized acceptance and audit records"
+    - id: q_exchanges
+      applies_to: "all processes"
+      requirement: "Verify provider-specific quantities and routing, stocked materials, driver scope, allocation and background congruence. Test sensitivity to material shared burdens, estimates and sampling or stock boundaries. Keep absent, collected and unresolved evidence distinguishable."
+      evidence: "Calibrations, bills and receipts, driver records, balance and sensitivity records"
+    - id: q_comparability
+      applies_to: "all processes"
+      requirement: "Check equivalent formation and interior scope, incoming condition, applied specification, quality coverage, reporting period and waste interface. Keep any materially different work as separate datasets or disclose its separable results."
+      evidence: "Scope matrix, matched cohort and coverage statement"
+validation_rules:
+  - rule_id: v_count
+    applies_to: "accepted_turnaround"
+    rule: "Verify a positive closed eligible accepted count, one acceptance per job, full contracted interior scope within the declared formation, and documented treatment of pending and rejected work and correction without double counting. A site audit percentage, passenger satisfaction figure, invoice count or train departure count cannot replace job-level acceptance."
+    source_ids:
+      - eurostar-service-quality-2025-2026
+  - rule_id: v_scope
+    applies_to: "all processes"
+    rule: "Verify separation of dissimilar job classes, other services and ordinary passenger train operation. Reconcile contractor and operator evidence and any overlapping utilities, mobility, equipment or subcontracted service."
+    source_ids:
+      - unsd-cpc3-notes
+      - churchill-eurostar-award-2022
+      - ghgp-product-standard-2011
+  - rule_id: v_outlets
+    applies_to: "turnaround_clean"
+    rule: "Verify separate waste streams and handover interfaces. Require substantiated route and flow identity for linked treatment or elementary releases. Record unknown fate or material amounts as gaps and avoid unsupported recycling assumptions."
+    source_ids:
+      - churchill-eurostar-award-2022
+      - ghgp-product-standard-2011
+  - rule_id: v_balance
+    applies_to: "all processes"
+    rule: "Verify that each physical exchange and pool is conserved and assigned once, uses the same cohort as the accepted count, and links to compatible measurement and receiving units. Keep quantitative use provisional when material identity, amounts, allocation or acceptance remains unresolved."
+    source_ids:
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Represents one accepted interior turnaround cleaning job in a process model for a passenger train of the declared formation, scope and quality."
+  allowed_use: "Quantify equivalent outsourced routine interior turnaround services with matched formation, starting condition, specification, acceptance, site and boundary, after reviewed foreground study evidence is available."
+  excluded_use: "Proxy for all of CPC 85340, all rail fleet cleaning, passenger transport, disinfection, deep cleaning, exterior work, cleaning of station premises, servicing of toilet tanks, or waste treatment."
+  required_metadata: "Declared formation and included zones, initial condition, contract specification, cohort and acceptance, audit scope, handling of failures, materials and verified fates, allocation and source coverage."
+  required_quality_disclosure: "Actual quantities, mapping of supplier and operator inventories, uncertainty and missing exchanges, acceptance coverage, failed and pending jobs, shared activity sensitivity and the treatment interface."
+  update_trigger: "Material change in train formation, contract standard, quality verification, product or equipment route, supplier, labour and resource sharing, or waste routes."
+data_sources:
+  - id: "unsd-cpc3-notes"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Ver. 3.0 Explanatory Notes, 30 June 2025, pp. 448–449, subclasses 85310, 85330 and 85340. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Establishes the transportation-equipment cleaning inclusion in 85340 and adjacent category distinctions."
+  - id: "churchill-eurostar-award-2022"
+    type: "literature"
+    reference: "Churchill Group, Churchill Group wins train presentation and cleaning contract with Eurostar, 19 April 2022, opening paragraphs 1–4 and sustainability paragraph on material recovery. https://www.churchillservices.com/news/press-releases/churchill-group-wins-train-presentation-and-cleaning-contract-with-eurostar/"
+    used_for: "Confirms the supplier and operator, contract implementation and delivery, the distinction from other contracted cleaning activities, and the stated recovery objective. It provides no job-level acceptance, flow quantities or verified waste fate."
+  - id: "eurostar-service-quality-2025-2026"
+    type: "literature"
+    reference: "Eurostar Service Quality Performance Report 2025–2026, p. 7, §3 Cleanliness, Train cleaning and Performance, and pp. 7–8, Stations. https://cdn.sanity.io/files/1wyn2xo2/cms-production/11d979caef9ab721ba58c337dd85de84aeb55742.pdf"
+    used_for: "Confirms post-service cleaning, independent and supplier audits, and modification of the specification during major disruption. Operator criteria and performance are limited to the reported context. No individual release or resource inventory is supplied."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chs. 7–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General method support for attributable process boundaries, foreground data and physical allocation following subdivision. No service-specific coefficients."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:409e5259dd4abe5bebcffc8210e68b64e5088a62476644080a1ed535c6e4cb1a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6245"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6245
+          line: 57
+          column: 1
+        end:
+          offset: 9706
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing operational passenger train released to the provider with a documented incoming condition and contract cleaning scope. Attributable consumables, equipment, supply preparation and logistics can precede release. |\n| starting_condition_role | The train and its pre-clean condition define the service context. Model the additional resources and residual transfers caused by delivering the cleaning service. |\n| product_classification_scope | Contracted routine between-journey interior cleaning of a declared passenger train formation within CPC 3.0 85340. |\n| recursive_input_rule | Include the resources attributable to the covered scope whether supplied by the provider or its customer. Split a subcontracted turnaround into auditable physical activity, or link one bounded equivalent provider dataset for that portion and omit its duplicated component records. |\n| upstream_dataset_requirement | Match the actual input, provider technology, geography, time, amount and boundary. Check coverage before using a background supply or a site-wide cleaning dataset. |\n| disclosure | Declare acceptance and material handover boundaries, shared sites and equipment, included upstream burdens, cut-offs and why each omitted or unresolved activity matters. Identify downstream treatment links separately if the study extends beyond handover. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_jobs | turnaround_clean, mobilize | Isolate routine interior turnaround jobs from other tasks in a bundle. Separate jobs under a materially reduced disruption specification, as well as overnight, periodic, en-route, exterior, tank and building work. Existing train production, ordinary passenger service operation and drive energy remain outside the cleaning foreground. | unsd-cpc3-notes, churchill-eurostar-award-2022, eurostar-service-quality-2025-2026 |\n| b_support | turnaround_clean, mobilize | Include attributable stock preparation, supplies, actual use of cleaning equipment and utilities, mobilization caused by the service, inspection, corrections, and material transfers through handover. Use a declared capital policy for dedicated and common equipment and include any attributable burden material to the study. Use a verified link for outsourced cloth laundering or subdivide on-site laundering and record its actual inputs and discharges. | ghgp-product-standard-2011 |\n| b_outlets | turnaround_clean | Distinguish cleaning-generated wastewater and consumed supplies from pre-existing passenger litter handled during cleaning. Inventory actual collection and handover of each stream by destination. Keep separately contracted carriage or treatment after that interface in a distinct linked activity with declared ownership and boundary. Model elementary releases only with verified substance, amount and receiving compartment. Retain an unknown route as a gap. | churchill-eurostar-award-2022, ghgp-product-standard-2011 |\n| b_interfaces | all processes | Check utility, fleet, laundry and material-transfer interfaces for duplicate modelling by the cleaning contractor, property or rail operator, and any linked background dataset. Track electricity or fuel used solely for cleaning equipment or cleaning-only movements if observed, separately from other train or site operations. | ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 159
+              line: 8
+              column: 1
+            end:
+              offset: 190
+              line: 8
+              column: 32
+          text: "# Specialized cleaning services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6245
+              line: 57
+              column: 1
+            end:
+              offset: 6266
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17836"
+      family: "allocation"
+      span:
+        start:
+          offset: 17836
+          line: 256
+          column: 1
+        end:
+          offset: 19790
+          line: 265
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | all processes | Assign observed physical exchanges to a job or its exclusive pool before allocating shared resources. Subdivide train interiors, buildings, special cleaning work and other contracts at actual meter, stock, crew or batch boundaries. Identify one reporting owner for each physical exchange and reconcile the assigned totals across recipients. | ghgp-product-standard-2011 |\n| a_shared | all processes | For each inseparable pool, choose a measured physical driver that explains use for all services sharing the pool over the same period. Examples are equipment operating time at comparable load for shared power, dry cloth mass for laundry, and observed use cycles for reusable cloths. Attribute dedicated travel legs directly and share remaining legs by a documented physical cause of the movement. Reconcile both the quantities and assignment shares to the complete pool. Retain a material pool as unresolved if its physical basis cannot be established. | ghgp-product-standard-2011 |\n| a_rework | turnaround_clean, mobilize | Attach repeat attempts, corrections, reinspections and mobility to their original order. In a closed cohort, retain eligible finally failed or cancelled job burdens with zero accepted output and report them separately. Carry together open jobs and their quantities until final disposition. | eurostar-service-quality-2025-2026, ghgp-product-standard-2011 |\n| a_residuals | turnaround_clean | Treat transferred litter and cleaning residues as waste at the declared handover unless a different status is established by actual evidence. A separated stream or collected mass alone establishes neither a marketable co-product nor a recycling credit. Assign transport and treatment once under the study's declared waste policy. | churchill-eurostar-award-2022, ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 159
+              line: 8
+              column: 1
+            end:
+              offset: 190
+              line: 8
+              column: 32
+          text: "# Specialized cleaning services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17836
+              line: 256
+              column: 1
+            end:
+              offset: 17876
+              line: 256
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27941"
+      family: "validation"
+      span:
+        start:
+          offset: 27941
+          line: 298
+          column: 1
+        end:
+          offset: 29483
+          line: 307
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_count | accepted_turnaround | Verify a positive closed eligible accepted count, one acceptance per job, full contracted interior scope within the declared formation, and documented treatment of pending and rejected work and correction without double counting. A site audit percentage, passenger satisfaction figure, invoice count or train departure count cannot replace job-level acceptance. | eurostar-service-quality-2025-2026 |\n| v_scope | all processes | Verify separation of dissimilar job classes, other services and ordinary passenger train operation. Reconcile contractor and operator evidence and any overlapping utilities, mobility, equipment or subcontracted service. | unsd-cpc3-notes, churchill-eurostar-award-2022, ghgp-product-standard-2011 |\n| v_outlets | turnaround_clean | Verify separate waste streams and handover interfaces. Require substantiated route and flow identity for linked treatment or elementary releases. Record unknown fate or material amounts as gaps and avoid unsupported recycling assumptions. | churchill-eurostar-award-2022, ghgp-product-standard-2011 |\n| v_balance | all processes | Verify that each physical exchange and pool is conserved and assigned once, uses the same cohort as the accepted count, and links to compatible measurement and receiving units. Keep quantitative use provisional when material identity, amounts, allocation or acceptance remains unresolved. | ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 159
+              line: 8
+              column: 1
+            end:
+              offset: 190
+              line: 8
+              column: 32
+          text: "# Specialized cleaning services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27941
+              line: 298
+              column: 1
+            end:
+              offset: 27963
+              line: 298
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_jobs"
+      identity_kind: "explicit"
+      unit_id: "normative_6245"
+      source_span:
+        start:
+          offset: 7773
+          line: 72
+          column: 1
+        end:
+          offset: 8234
+          line: 72
+          column: 462
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_support"
+      identity_kind: "explicit"
+      unit_id: "normative_6245"
+      source_span:
+        start:
+          offset: 8235
+          line: 73
+          column: 1
+        end:
+          offset: 8761
+          line: 73
+          column: 527
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_outlets"
+      identity_kind: "explicit"
+      unit_id: "normative_6245"
+      source_span:
+        start:
+          offset: 8762
+          line: 74
+          column: 1
+        end:
+          offset: 9314
+          line: 74
+          column: 553
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_interfaces"
+      identity_kind: "explicit"
+      unit_id: "normative_6245"
+      source_span:
+        start:
+          offset: 9315
+          line: 75
+          column: 1
+        end:
+          offset: 9704
+          line: 75
+          column: 390
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17836"
+      source_span:
+        start:
+          offset: 17949
+          line: 260
+          column: 1
+        end:
+          offset: 18349
+          line: 260
+          column: 401
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17836"
+      source_span:
+        start:
+          offset: 18350
+          line: 261
+          column: 1
+        end:
+          offset: 18962
+          line: 261
+          column: 613
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_17836"
+      source_span:
+        start:
+          offset: 18963
+          line: 262
+          column: 1
+        end:
+          offset: 19361
+          line: 262
+          column: 399
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_17836"
+      source_span:
+        start:
+          offset: 19362
+          line: 263
+          column: 1
+        end:
+          offset: 19788
+          line: 263
+          column: 427
+    - pointer: "/validation_rules/0"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_27941"
+      source_span:
+        start:
+          offset: 28036
+          line: 302
+          column: 1
+        end:
+          offset: 28470
+          line: 302
+          column: 435
+    - pointer: "/validation_rules/1"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_27941"
+      source_span:
+        start:
+          offset: 28471
+          line: 303
+          column: 1
+        end:
+          offset: 28797
+          line: 303
+          column: 327
+    - pointer: "/validation_rules/2"
+      rule_id: "v_outlets"
+      identity_kind: "explicit"
+      unit_id: "normative_27941"
+      source_span:
+        start:
+          offset: 28798
+          line: 304
+          column: 1
+        end:
+          offset: 29131
+          line: 304
+          column: 334
+    - pointer: "/validation_rules/3"
+      rule_id: "v_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_27941"
+      source_span:
+        start:
+          offset: 29132
+          line: 305
+          column: 1
+        end:
+          offset: 29481
+          line: 305
+          column: 350
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6245"
+      source_span:
+        start:
+          offset: 6245
+          line: 57
+          column: 1
+        end:
+          offset: 6266
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6245"
+      source_span:
+        start:
+          offset: 6294
+          line: 61
+          column: 1
+        end:
+          offset: 7700
+          line: 68
+          column: 272
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17836"
+      source_span:
+        start:
+          offset: 17836
+          line: 256
+          column: 1
+        end:
+          offset: 17876
+          line: 256
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27941"
+      source_span:
+        start:
+          offset: 27941
+          line: 298
+          column: 1
+        end:
+          offset: 27963
+          line: 298
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:409e5259dd4abe5bebcffc8210e68b64e5088a62476644080a1ed535c6e4cb1a"
+  generated_content_sha256: "sha256:86866aabc693327d7c8f16d0310a72c95ebcf9bb0310b0e422d9f8b6c1ce736f"

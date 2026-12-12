@@ -1,10 +1,825 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81111"
-  title: "Research and development services in biological sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-biological-sciences"
+  classification_refs: "CPC 3.0 81111; narrower"
+  covered_products: "Commissioned comparison of physical morphology of archived wildcat and comparison specimens with independently produced pre-existing classification data"
+  excluded_products: "Field ecological survey; routine identification; live or new specimen collection; preparation of new specimens; molecular work; industrial biotechnology; R&D originals and licensing"
+  representative_product: "One accepted comparative research package for archived wildcat specimens"
+  production_route: "Agreed study and archive access; physical assessment with catalogued photographs or contact digitization where applicable; matched comparison; analysis, review and acceptance"
+  market_state: "Complete versioned research package accepted by the commissioner or named recipient"
+functional_unit:
+  what: "Investigate agreement between morphology and existing independent classifications for one agreed archival wildcat and comparison cohort"
+  how_much: "One complete accepted comparative research package"
+  how_well: "Traceable accession and comparator linkage, scored observations and measurements as scoped, counts and reasons for exclusions, comparative results with uncertainty and limitations, and documented recipient acceptance"
+  how_long_or_cycle: "One commissioned study from the first attributable archival work through first accepted handoff, including invalid attempts and repeats before acceptance"
+  reference_flow_link: "research_package"
+system_boundary:
+  rules:
+    - rule_id: archive_entry
+      applies_to: "archived specimens and photographs"
+      rule: "Include project-driven catalogue work, retrieval, handling, condition checks, any evidenced transport, and return to archive custody. Use existing skins, skulls and archived photographs within the agreed cohort. Historical collection and preparation precede the declared starting condition for existing holdings. Reconcile the project's physical custody and any attributable stock change or waste treatment separately."
+      source_ids:
+        - snh-wildcat-356
+        - eu-pef-2021
+    - rule_id: assess_and_match
+      applies_to: "morphology and comparison"
+      rule: "Include actual direct scoring, documented archived-image review, any scoped contact digitization, data matching, analysis, quality review and first accepted handoff. Include assessed material later judged unusable, reruns and revisions that support delivery. Record separate material supplies, carrier-specific shipments or waste exchanges only when evidenced by the project. Archived image review alone supplies no evidence of new capture or optical instrument operation."
+      source_ids:
+        - snh-wildcat-356
+        - eu-pef-2021
+    - rule_id: comparator_boundary
+      applies_to: "external classification data"
+      rule: "Link pre-existing classification data by accession or a verified crosswalk, with provenance and supplied version. Include attributable archive retrieval, permitted data export, delivery, transfer, working storage and analysis. The comparator is a data input. Prior independent research that generated the existing classifications lies outside this service starting condition. Document any new supplier-side preparation and its boundary. Genetic sample generation or analysis, field surveys and downstream management lie outside this PCR."
+      source_ids:
+        - snh-wildcat-356
+        - naturescot-wildcat-review-2019
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Agreed question and named recipient, with preserved specimens already held by an identified archive and an existing independent comparator source for the agreed cohort"
+  starting_condition_role: "Foreground commissioned research using existing archival holdings and data"
+  product_classification_scope: "Original comparative zoology within CPC 3.0 81111"
+  recursive_input_rule: "Use a bounded provider inventory for externally delivered archive access, digitization or data access. Expanded provider inventories replace the corresponding purchased-service inventory and any overlapping rows."
+  upstream_dataset_requirement: "Match the electricity interface, actual archive and equipment services, computing location, and any attributable transport, materials or waste treatment evidenced for the case. Document provenance separately from the modelled inputs."
+  disclosure: "Record the prior holdings and data cutoff, archive and provider boundaries, actual work routes, matched and excluded individuals, allocation, and gaps in supplier and acceptance evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted comparative research package for archived wildcat specimens"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Commission and recipient"
+    - "research question"
+    - archive
+    - "accession cohort and specimen forms"
+    - "inclusion and exclusion rules"
+    - "assessment routes and repeat scope"
+    - "comparator provenance"
+    - "classification basis"
+    - "version and overlap with the same individuals"
+    - "method and data versions"
+    - "uncertainty and limits"
+    - period
+    - "sites and supplier interfaces"
+    - "acceptance criteria and record"
+    - "attribution and upstream boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "research_package"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_acceptance to count one accepted package. Interim versions and pre-acceptance revisions share that package."
+  - id: reference_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared service package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Aggregate per reference flow. Retain each exchange numerator in its declared unit."
+  - id: electricity_conversion
+    applies_to: "electricity rows"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Retain the billed or measured kWh. Convert once at the same electricity interface using 1 kWh = 3.6 MJ."
+  - id: specimen_linkage
+    applies_to: "comparison cohort"
+    required_property_ref:
+      name: "Number of distinct individuals"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use one individual key across observations and the comparator index. Document repeated observations, multiple parts, missing modalities, and analysis exclusions separately from distinct individuals."
+process_map:
+  - id: archive
+    name: "Archive access and specimen custody"
+    inclusion: "required"
+    inclusion_condition: "Commissioned retrieval, condition checks and reconciliation of the study cohort and independent comparator data"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: assessment
+    name: "Physical morphology assessment"
+    inclusion: "required"
+    inclusion_condition: "Direct assessment of preserved material; archived photo review and contact digitization documented when used"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: delivery
+    name: "Matched comparison, review and handoff"
+    inclusion: "required"
+    inclusion_condition: "Cohort join, comparison, quality review and accepted delivery"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: archive
+    label: "Archive access and specimen custody"
+    inputs:
+      product:
+        - row_id: archive_power
+          role: "Archive alternating-current electricity"
+          name: "Archive alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Attribute the electricity of documented catalogue, retrieval and return sessions at the actual facility. If provided with archive access, reconcile the provider's included electricity."
+          amount:
+            expression: "Attribute measured archive intervals under cp_archive_energy and reconcile them against the parent meter."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_archive_energy
+              source_ids:
+                - snh-wildcat-356
+                - eu-pef-2021
+            ranges: []
+        - row_id: comparator_release
+          role: "Archived wildcat comparator classification data release"
+          name: "Archived wildcat comparator classification data release"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record the project-received release under its provider and version. This information exchange describes delivered access and does not substitute for activity data or a supplier inventory."
+          amount:
+            expression: "Count each distinct release supplied for the agreed cohort once using cp_comparator. Link subsets and repeated exports to the parent release."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_comparator
+              source_ids:
+                - snh-wildcat-356
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: assessment
+    label: "Physical morphology assessment"
+    inputs:
+      product:
+        - row_id: assessment_power
+          role: "Assessment-site alternating-current electricity"
+          name: "Assessment-site alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record actual scoring workstation sessions and electricity attributable to documented digitizer operation and repeats. Distinguish equipment operating electricity from shared room supply."
+          amount:
+            expression: "Apply cp_assessment_energy to non-overlapping supply intervals or a justified share of a measured common interval."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assessment_energy
+              source_ids:
+                - snh-wildcat-356
+                - eu-pef-2021
+            ranges: []
+        - row_id: digitizer_use
+          role: "Contact digitizer capital use"
+          name: "Contact digitizer capital use"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include equipment use for actual contact-based measurement of preserved skulls when that route is commissioned. Match the use-hour inventory to verified equipment and keep operating electricity traceable."
+          amount:
+            expression: "Sum attributable digitizer hours from cp_digitizer, including attributable setup, checks and repeats. Link a compatible equipment-use inventory if available."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_digitizer
+              source_ids:
+                - snh-wildcat-356
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: delivery
+    label: "Matched comparison, review and handoff"
+    inputs:
+      product:
+        - row_id: analysis_power
+          role: "Analysis and delivery alternating-current electricity"
+          name: "Analysis and delivery alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Attribute actual reconciliation, comparison, review and delivery computation, including attributable working storage. Identify any processor or storage load already included in a provider inventory."
+          amount:
+            expression: "Use cp_delivery_energy to reconcile electricity for attributable workloads, review and transfer to the recorded site or provider interface."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery_energy
+              source_ids:
+                - snh-wildcat-356
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: research_package
+          role: "Accepted comparative research package for archived wildcat specimens"
+          name: "Accepted comparative research package for archived wildcat specimens"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The commissioner receives a versioned report and evidence index covering the agreed cohort, methods, comparison and limitations. Set the reference amount after cp_acceptance verifies the agreed scope and acceptance."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - snh-wildcat-356
+                - oecd-frascati-2015
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_assignment
+    applies_to: "archive, digitization and analysis"
+    rule: "Subdivide by case and measured sessions before allocating. Assign exclusive retrieval, scoring, digitizing and analysis work directly. For a shared meter interval use measured equipment time for comparable loads, or observed power-weighted time for different loads. For a shared room support load use documented occupied space and time when representative. Reconcile project shares and unassigned loads with the metered total."
+    source_ids:
+      - eu-pef-2021
+      - snh-wildcat-356
+  - rule_id: shared_comparator
+    applies_to: "archive export, computation and working storage"
+    rule: "Assign dedicated comparator preparation directly. For shared exports or computing runs use logged job time or measured workload at matching resource use. For shared storage use observed occupied data volume multiplied by duration where that drives the represented resource. Use only drivers matched to the corresponding provider interval and disclose uncovered operations. File count, download count, classification outcome, project fee and publications do not allocate these burdens."
+    source_ids:
+      - eu-pef-2021
+      - snh-wildcat-356
+  - rule_id: one_package
+    applies_to: "equipment service, outputs and distinct commissions"
+    rule: "Reconcile the capital-use and operating electricity boundaries to avoid duplicate electricity. Keep indexed tables, report revisions and the research report within one accepted package. Assign separately commissioned services to their own scope. Where material joint work cannot be divided or attributed causally, disclose the remaining joint inventory as incomplete for this standalone unit."
+    source_ids:
+      - eu-pef-2021
+      - oecd-frascati-2015
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_archive
+      process_id: "archive"
+      flow_role: "specimen custody evidence"
+      record_type: "custody_record"
+      raw_fields: "collection and accession; individual crosswalk; part; condition; route; request and issue dates; receipt, movement and return; unmatched material; transport mode and distance if applicable; any attributable material and waste quantity and treatment destination"
+      collection_method: "Verify archive issue and return entries and reconcile parts and observations to individuals. Verify movement and material records against manifests or receiving records. Close unresolved custody exceptions or disclose them with the affected boundary."
+      unit: "Item(s)"
+      frequency: "Each specimen issue and return"
+      temporal_coverage: "From project retrieval to documented return"
+      site_scope: "Actual archive, assessment site and movement interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Archive ledger and case crosswalk"
+    - protocol_id: cp_comparator
+      process_id: "archive"
+      flow_role: "comparator release and data handling evidence"
+      record_type: "delivery_record"
+      raw_fields: "provider; source and version; release date; coverage and authorized extract; identifier match and join outcome; export job time; transfer volume; storage occupancy and duration; provider services and timestamps"
+      collection_method: "Verify that labels predate the study and are independent of its morphology scores. Record receipt and join to the same accession cohort. Reconcile provider and local workloads and document mismatches."
+      unit: "Item(s)"
+      frequency: "Each release or scoped export"
+      temporal_coverage: "Acquisition through accepted handoff"
+      site_scope: "Actual archive, provider and recipient processing interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provenance and version receipt, crosswalk audit and actual workload logs"
+    - protocol_id: cp_scoring
+      process_id: "assessment"
+      flow_role: "specimen and image observations"
+      record_type: "observation_record"
+      raw_fields: "individual and part IDs; observation source; scoring criteria and version; scorer and session; original and repeat observations; inapplicable, missing or indeterminate traits; inclusion and exclusion reasons"
+      collection_method: "Link each observation to a physical specimen or archived image and the individual. Preserve original observations, repeat evaluations and any disagreement."
+      unit: "Item(s)"
+      frequency: "Each assessment and repeat"
+      temporal_coverage: "Assessment through accepted handoff"
+      site_scope: "Actual assessment site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original observations, specimen index, image metadata and repeat review records"
+    - protocol_id: cp_digitizer
+      process_id: "assessment"
+      flow_role: "contact digitizer use"
+      record_type: "session_record"
+      raw_fields: "instrument and site; accession key; available modality; session date and attributable hours; operator checks; failed and repeated sessions; provider scope; equipment inventory boundary"
+      collection_method: "Reconcile calibrated instrument session logs and usage duration against the assessed specimens and identify equipment use and electricity already supplied."
+      unit: "h"
+      frequency: "Each documented use"
+      temporal_coverage: "Entire documented assessment including repeats"
+      site_scope: "Actual assessment or supplier facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Session register, checks, equipment coverage and provider boundary"
+    - protocol_id: cp_archive_energy
+      process_id: "archive"
+      flow_role: "metered electricity"
+      record_type: "meter_record"
+      raw_fields: "site; supply and meter IDs; interval; kWh; equipment and activity IDs; duration and load; shared driver and coverage; provider overlap"
+      collection_method: "Read site submeter or plug meter and reconcile stage assignments with the parent meter and actual logs. Disclose estimated or missing coverage explicitly."
+      unit: "kWh"
+      frequency: "Each recorded interval or campaign session"
+      temporal_coverage: "Project-attributable work through approval and custody return where required"
+      site_scope: "Actual archive and provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Readings, timestamps, calibration and meter balance"
+    - protocol_id: cp_assessment_energy
+      process_id: "assessment"
+      flow_role: "metered electricity"
+      record_type: "meter_record"
+      raw_fields: "site; supply and meter IDs; interval; kWh; equipment and activity IDs; duration and load; shared driver and coverage; provider overlap"
+      collection_method: "Read site submeter or plug meter and reconcile stage assignments with the parent meter and actual logs. Disclose estimated or missing coverage explicitly."
+      unit: "kWh"
+      frequency: "Each recorded interval or campaign session"
+      temporal_coverage: "Project-attributable work through approval and custody return where required"
+      site_scope: "Actual assessment and provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Readings, timestamps, calibration and meter balance"
+    - protocol_id: cp_delivery_energy
+      process_id: "delivery"
+      flow_role: "metered electricity"
+      record_type: "meter_record"
+      raw_fields: "site; supply and meter IDs; interval; kWh; equipment and activity IDs; duration and load; shared driver and coverage; provider overlap"
+      collection_method: "Read site submeter or plug meter and reconcile stage assignments with the parent meter and actual logs. Disclose estimated or missing coverage explicitly."
+      unit: "kWh"
+      frequency: "Each recorded interval or campaign session"
+      temporal_coverage: "Project-attributable work through approval and custody return where required"
+      site_scope: "Actual analysis, review, handoff and provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Readings, timestamps, calibration and meter balance"
+    - protocol_id: cp_acceptance
+      process_id: "delivery"
+      flow_role: "reference output"
+      record_type: "acceptance_record"
+      raw_fields: "commission; recipient; novelty and scope; cohort and exclusions; scored and compared subsets; report and evidence versions; agreement and uncertainty; recipient sign-off and date"
+      collection_method: "Verify the reported cohort and evidence index against the agreed package and record first acceptance or equivalent documented recipient acknowledgement."
+      unit: "Item(s)"
+      frequency: "At first acceptance"
+      temporal_coverage: "Through first accepted handoff"
+      site_scope: "Commissioner or authorized recipient and actual project site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned dossier and recipient acknowledgement"
+  calculation_rules:
+    - id: cohort_reconciliation
+      applies_to: "assessment and comparator matching"
+      rule: "Report assessed and independently classified individual sets, their verified intersection and each excluded or unmatched group. Use the documented matched subset as the denominator of agreement statistics. Preserve work on exclusions and repeats in the inventory totals."
+      inputs:
+        - cp_archive
+        - cp_scoring
+        - cp_digitizer
+        - cp_comparator
+        - cp_acceptance
+      output: "Cohort accounting and auditable analysis denominator"
+      source_ids:
+        - snh-wildcat-356
+    - id: attribute_and_convert
+      applies_to: "archive_power; assessment_power; analysis_power"
+      rule: "Sum directly attributable kWh plus the documented causal shares of separately measured shared intervals. Multiply by 3.6 once to obtain MJ. Assign each meter interval or supplier quantity to one set of rows only."
+      inputs:
+        - cp_archive_energy
+        - cp_assessment_energy
+        - cp_delivery_energy
+        - cp_comparator
+        - cp_digitizer
+      output: "MJ per reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Sum each distinct exchange after cohort, custody, provider and allocation reconciliation and report per reference flow for the single accepted package. Keep unverified quantities as gaps."
+      inputs:
+        - cp_archive
+        - cp_comparator
+        - cp_digitizer
+        - cp_archive_energy
+        - cp_assessment_energy
+        - cp_delivery_energy
+        - cp_acceptance
+      output: "per reference flow"
+      source_ids:
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: matched_cohort
+      applies_to: "research evidence"
+      requirement: "Preserve population and selection limits, accession-to-individual mapping, link reliability, source version, missing and damaged specimens, each modality and exclusion, and uncertainty. Treat ambiguous matches separately and report how the exclusions affect comparability."
+      evidence: "cp_archive; cp_scoring; cp_comparator; accepted report and indexed observations"
+    - id: measured_coverage
+      applies_to: "foreground and supplier scope"
+      requirement: "Declare meter coverage, calibration, attributable resource drivers, reconciled residuals, estimated quantities, treatment and supplier boundaries, identity gaps and unresolved visible exchanges. Distinguish recorded zero, verified absence and missing evidence."
+      evidence: "cp_archive_energy; cp_assessment_energy; cp_delivery_energy; cp_digitizer; cp_comparator; custody and provider records"
+    - id: comparable_scope
+      applies_to: "dataset reuse"
+      requirement: "Compare only equivalent research questions, specimen sets and forms, assessment modalities, independently sourced comparable classifications, documented coverage and uncertainty, and comparable supplier and acceptance boundaries."
+      evidence: "Agreed scope, cp_acceptance and comparison ledger"
+validation_rules:
+  - rule_id: check_delivery
+    applies_to: "research_package"
+    rule: "Verify one original, commissioned comparative zoology study, the agreed archival cohort and exactly one fully indexed and accepted report package. Check actual recipient acknowledgement. Public availability, individual files and single specimen observations are insufficient acceptance evidence."
+    source_ids:
+      - snh-wildcat-356
+      - oecd-frascati-2015
+  - rule_id: check_lineage
+    applies_to: "specimen and comparator"
+    rule: "Check accession and individual crosswalks, specimen issue and return, source independence and timestamps, version receipts, matched and missing records, exclusion reasons and evidence index. Verify that agreement compares the same individuals and disclose the effects of coverage gaps and sampling limits."
+    source_ids:
+      - snh-wildcat-356
+  - rule_id: check_resource_coverage
+    applies_to: "inventory and upstream"
+    rule: "Check the per-reference-flow basis, compatible flow identities, meter-unit conversion, peer workload allocation and mutually exclusive supplier and site scopes. Keep applicable unknown exchanges, quantities, allocation residuals and unsupported treatment routes visible as incomplete."
+    source_ids:
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "foreground_dataset"
+  downstream_use: "secondary_dataset"
+  allowed_use: "Inventory of the specified archival comparative research service, subject to matching boundaries and evidenced upstream interfaces"
+  excluded_use: "Field survey, routine identification, current population inference, generic zoology research proxy, or original comparator-production inventory"
+  required_metadata: "Commission, recipient, question, cohort and forms, archive and provider sites, comparator source and overlap, assessment scope, delivery version and acceptance, and attribution and custody boundary"
+  required_quality_disclosure: "Missing exchanges or identities, meter and supplier coverage, uncertain links, cohort exclusions, unresolved allocation and representativeness limits"
+  update_trigger: "Changes in cohort, archive, comparator version, assessment modality, allocation, supplier inventory or accepted scope"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 404, entries 81111 and 81114. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=404"
+    used_for: "Zoology within biological research and distinction from environmental sciences and industrial biotechnology"
+  - id: "snh-wildcat-356"
+    type: "literature"
+    reference: "Kilshaw, Drake, Macdonald and Kitchener, SNH Commissioned Report 356, summary and acknowledgments, §§ 1, 4, 4.1.1, 4.1.3, 4.2 and 6. The report's suggested citation is 2010 and its summary lists 2009. https://www.nature.scot/sites/default/files/2017-07/Publication%202010%20-%20SNH%20Commissioned%20Report%20356%20-%20The%20Scottish%20wildcat%20-%20A%20comparison%20of%20genetic%20and%20pelage%20characteristics.pdf"
+    used_for: "Named commission and performed assessment, archive assistance, photograph review, contact digitization, existing comparator receipt, statistical comparison and reported limits. No resource quantities or project acceptance used."
+  - id: "naturescot-wildcat-review-2019"
+    type: "official_guidance"
+    reference: "NatureScot, Wildcat in Scotland: Review of Conservation Status and Activities, p. 26, objectives 1–2 of the Species Action Framework work. https://www.nature.scot/sites/default/files/2019-02/Wildcat%20in%20Scotland%20-%20Review%20of%20conservation%20status%20and%20activities_1.pdf#page=26"
+    used_for: "Commissioner's confirmation of WildCRU's morphology comparison work and distinction from the field survey as a separate objective"
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "OECD, Frascati Manual 2015, chapter 2, §§ 2.5–2.8. https://doi.org/10.1787/9789264239012-en"
+    used_for: "Original, uncertain, systematic and transferable R&D criteria"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279, Annex I, §§ 3.2, 4.4–4.6. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "System boundary, actual electricity supply, primary data, subdivision and causal allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:44ae38397ec622fd4d720c55948beddad3db2d90bd179bd5673e2833674fc8af"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6020"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6020
+          line: 61
+          column: 1
+        end:
+          offset: 9000
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Agreed question and named recipient, with preserved specimens already held by an identified archive and an existing independent comparator source for the agreed cohort |\n| starting_condition_role | Foreground commissioned research using existing archival holdings and data |\n| product_classification_scope | Original comparative zoology within CPC 3.0 81111 |\n| recursive_input_rule | Use a bounded provider inventory for externally delivered archive access, digitization or data access. Expanded provider inventories replace the corresponding purchased-service inventory and any overlapping rows. |\n| upstream_dataset_requirement | Match the electricity interface, actual archive and equipment services, computing location, and any attributable transport, materials or waste treatment evidenced for the case. Document provenance separately from the modelled inputs. |\n| disclosure | Record the prior holdings and data cutoff, archive and provider boundaries, actual work routes, matched and excluded individuals, allocation, and gaps in supplier and acceptance evidence. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| archive_entry | archived specimens and photographs | Include project-driven catalogue work, retrieval, handling, condition checks, any evidenced transport, and return to archive custody. Use existing skins, skulls and archived photographs within the agreed cohort. Historical collection and preparation precede the declared starting condition for existing holdings. Reconcile the project's physical custody and any attributable stock change or waste treatment separately. | snh-wildcat-356; eu-pef-2021 |\n| assess_and_match | morphology and comparison | Include actual direct scoring, documented archived-image review, any scoped contact digitization, data matching, analysis, quality review and first accepted handoff. Include assessed material later judged unusable, reruns and revisions that support delivery. Record separate material supplies, carrier-specific shipments or waste exchanges only when evidenced by the project. Archived image review alone supplies no evidence of new capture or optical instrument operation. | snh-wildcat-356; eu-pef-2021 |\n| comparator_boundary | external classification data | Link pre-existing classification data by accession or a verified crosswalk, with provenance and supplied version. Include attributable archive retrieval, permitted data export, delivery, transfer, working storage and analysis. The comparator is a data input. Prior independent research that generated the existing classifications lies outside this service starting condition. Document any new supplier-side preparation and its boundary. Genetic sample generation or analysis, field surveys and downstream management lie outside this PCR. | snh-wildcat-356; naturescot-wildcat-review-2019; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 305
+              line: 9
+              column: 64
+          text: "# Comparative morphology research on archived wildcat specimens"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6020
+              line: 61
+              column: 1
+            end:
+              offset: 6041
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15271"
+      family: "allocation"
+      span:
+        start:
+          offset: 15271
+          line: 202
+          column: 1
+        end:
+          offset: 16993
+          line: 210
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_assignment | archive, digitization and analysis | Subdivide by case and measured sessions before allocating. Assign exclusive retrieval, scoring, digitizing and analysis work directly. For a shared meter interval use measured equipment time for comparable loads, or observed power-weighted time for different loads. For a shared room support load use documented occupied space and time when representative. Reconcile project shares and unassigned loads with the metered total. | eu-pef-2021; snh-wildcat-356 |\n| shared_comparator | archive export, computation and working storage | Assign dedicated comparator preparation directly. For shared exports or computing runs use logged job time or measured workload at matching resource use. For shared storage use observed occupied data volume multiplied by duration where that drives the represented resource. Use only drivers matched to the corresponding provider interval and disclose uncovered operations. File count, download count, classification outcome, project fee and publications do not allocate these burdens. | eu-pef-2021; snh-wildcat-356 |\n| one_package | equipment service, outputs and distinct commissions | Reconcile the capital-use and operating electricity boundaries to avoid duplicate electricity. Keep indexed tables, report revisions and the research report within one accepted package. Assign separately commissioned services to their own scope. Where material joint work cannot be divided or attributed causally, disclose the remaining joint inventory as incomplete for this standalone unit. | eu-pef-2021; oecd-frascati-2015 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 305
+              line: 9
+              column: 64
+          text: "# Comparative morphology research on archived wildcat specimens"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15271
+              line: 202
+              column: 1
+            end:
+              offset: 15311
+              line: 202
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25297"
+      family: "validation"
+      span:
+        start:
+          offset: 25297
+          line: 241
+          column: 1
+        end:
+          offset: 26491
+          line: 249
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_delivery | research_package | Verify one original, commissioned comparative zoology study, the agreed archival cohort and exactly one fully indexed and accepted report package. Check actual recipient acknowledgement. Public availability, individual files and single specimen observations are insufficient acceptance evidence. | snh-wildcat-356; oecd-frascati-2015 |\n| check_lineage | specimen and comparator | Check accession and individual crosswalks, specimen issue and return, source independence and timestamps, version receipts, matched and missing records, exclusion reasons and evidence index. Verify that agreement compares the same individuals and disclose the effects of coverage gaps and sampling limits. | snh-wildcat-356 |\n| check_resource_coverage | inventory and upstream | Check the per-reference-flow basis, compatible flow identities, meter-unit conversion, peer workload allocation and mutually exclusive supplier and site scopes. Keep applicable unknown exchanges, quantities, allocation residuals and unsupported treatment routes visible as incomplete. | eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 305
+              line: 9
+              column: 64
+          text: "# Comparative morphology research on archived wildcat specimens"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25297
+              line: 241
+              column: 1
+            end:
+              offset: 25319
+              line: 241
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "archive_entry"
+      identity_kind: "explicit"
+      unit_id: "normative_6020"
+      source_span:
+        start:
+          offset: 7279
+          line: 76
+          column: 1
+        end:
+          offset: 7785
+          line: 76
+          column: 507
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "assess_and_match"
+      identity_kind: "explicit"
+      unit_id: "normative_6020"
+      source_span:
+        start:
+          offset: 7786
+          line: 77
+          column: 1
+        end:
+          offset: 8340
+          line: 77
+          column: 555
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "comparator_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6020"
+      source_span:
+        start:
+          offset: 8341
+          line: 78
+          column: 1
+        end:
+          offset: 8998
+          line: 78
+          column: 658
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_15271"
+      source_span:
+        start:
+          offset: 15384
+          line: 206
+          column: 1
+        end:
+          offset: 15902
+          line: 206
+          column: 519
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_comparator"
+      identity_kind: "explicit"
+      unit_id: "normative_15271"
+      source_span:
+        start:
+          offset: 15903
+          line: 207
+          column: 1
+        end:
+          offset: 16492
+          line: 207
+          column: 590
+    - pointer: "/allocation_rules/2"
+      rule_id: "one_package"
+      identity_kind: "explicit"
+      unit_id: "normative_15271"
+      source_span:
+        start:
+          offset: 16493
+          line: 208
+          column: 1
+        end:
+          offset: 16991
+          line: 208
+          column: 499
+    - pointer: "/validation_rules/0"
+      rule_id: "check_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_25297"
+      source_span:
+        start:
+          offset: 25392
+          line: 245
+          column: 1
+        end:
+          offset: 25765
+          line: 245
+          column: 374
+    - pointer: "/validation_rules/1"
+      rule_id: "check_lineage"
+      identity_kind: "explicit"
+      unit_id: "normative_25297"
+      source_span:
+        start:
+          offset: 25766
+          line: 246
+          column: 1
+        end:
+          offset: 26135
+          line: 246
+          column: 370
+    - pointer: "/validation_rules/2"
+      rule_id: "check_resource_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_25297"
+      source_span:
+        start:
+          offset: 26136
+          line: 247
+          column: 1
+        end:
+          offset: 26489
+          line: 247
+          column: 354
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6020"
+      source_span:
+        start:
+          offset: 6020
+          line: 61
+          column: 1
+        end:
+          offset: 6041
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6020"
+      source_span:
+        start:
+          offset: 6069
+          line: 65
+          column: 1
+        end:
+          offset: 7206
+          line: 72
+          column: 205
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15271"
+      source_span:
+        start:
+          offset: 15271
+          line: 202
+          column: 1
+        end:
+          offset: 15311
+          line: 202
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25297"
+      source_span:
+        start:
+          offset: 25297
+          line: 241
+          column: 1
+        end:
+          offset: 25319
+          line: 241
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:44ae38397ec622fd4d720c55948beddad3db2d90bd179bd5673e2833674fc8af"
+  generated_content_sha256: "sha256:0217ef2ea1f4cee1071e2eb8b0db457e26537b47b10964e39a9d6aa0fbabdaa9"

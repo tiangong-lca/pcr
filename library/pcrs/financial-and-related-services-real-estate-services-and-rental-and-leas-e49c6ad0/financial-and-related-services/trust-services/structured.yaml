@@ -1,10 +1,1035 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71541"
-  title: "Trust services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.trust-services"
+  classification_refs: "This service is narrower than CPC 3.0 71541 Trust services, which includes estate and trust administration and trustee services for funds or securities. This PCR covers recurring administration of an eligible statutory royalty trust. Ordinary instructed safekeeping and custody accounting fall under 71542, and discretionary investment allocation under 71530 or the relevant pension category [unsd-cpc3-2025]."
+  covered_products: "Remunerated third-party administrative trusteeship of an existing publicly reporting U.S. non-operating statutory royalty trust for a full fiscal year, including trust accounting, distributions or authorized holds, and the required annual close and reporting."
+  excluded_products: "Formation, issuance, termination, stand-alone Delaware statutory representation, stand-alone custody or transfer agency, investment management, separately commissioned advice and sponsor or operator activities."
+  representative_product: "One completed and evidenced fiscal-year administration service for a defined trust and continuous administrative appointment."
+  production_route: "Verify mandate and opening state, maintain the fiduciary ledger, reconcile receipts and liabilities, control beneficiary distributions and cash reserves, then close and deliver mandatory reports."
+  market_state: "Contracted fiduciary administration delivered through a closed and reconciled fiscal-year reporting package."
+functional_unit:
+  what: "Administrative trusteeship of one qualifying trust through its complete fiscal-year fiduciary close and reporting cycle."
+  how_much: "One completed trust fiscal year under one continuous in-scope appointment. Count once across subaccounts, individual unitholders, notices, periodic decisions, amendments and delivery channels."
+  how_well: "Verify the effective appointment, full-period opening-to-closing reconciliation, distribution instructions and outcomes or authorized reasons for withholding or zero distribution, authorization of the closing reports, and evidence of required delivery and filing. Retain the documented status of any remaining items allowed by the mandate. A filing receipt evidences submission. Where separate approval or delivery is required, obtain the corresponding evidence."
+  how_long_or_cycle: "One complete fiscal year with declared start and end dates and time zone, including linked preparation, close, corrections and delivery. Attribute work after the end date to its originating fiscal year and account for required retention separately within that service's boundary."
+  reference_flow_link: "closed_trust_year"
+system_boundary:
+  rules:
+    - rule_id: fiduciary_execution
+      applies_to: "Trust administration"
+      rule: "Include the trustee's actual work to verify authority and entitlement records, reconcile cash receipts and outstanding liabilities, approve reserve changes, verify beneficiary eligibility at record date, authorize payments or document justified holds, and record the outcome. Trace input evidence to the sponsor or agent, and keep royalty computation, trust cash recognition, entitlement record and payment dates distinguishable."
+      source_ids:
+        - pvl-trust-agreement-2011
+        - pvl-10k-2025
+    - rule_id: close_and_retention
+      applies_to: "Reporting, delivery and archive"
+      rule: "Include trust-account close and sign-off, preparation and delivery of required filings and reports, trustee coordination of assurance or specialist work required for those products, documented corrections, security and retention over the declared required term. Count digital submission and physical delivery resources where used, including attributable activity after year-end."
+      source_ids:
+        - pvl-trust-agreement-2011
+        - pvl-10k-2025
+        - itu-l1410-2024
+    - rule_id: roles_and_vendors
+      applies_to: "Trustee, sponsor, operators, Delaware trustee and agents"
+      rule: "Exclude exploration, extraction, processing and transport of the underlying production, sponsor investment or exploitation decisions, stand-alone Delaware statutory representation, custody, advice, portfolio decisions, transfer or settlement services separately provided outside the trustee's work, and unrelated work a vendor happens to perform. Distinguish issuer administration and required trust tax information from advice to unitholders. Include only the trustee side of relevant interfaces and separately evidenced tasks needed to deliver that trustee's obligations, for example a contracted audit of the trust financial statements. A combined invoice does not establish the scope of the supplier's activity."
+      source_ids:
+        - unsd-cpc3-2025
+        - pvl-trust-agreement-2011
+        - pvl-trust-amendment-2017
+        - pvl-trust-amendment-2018
+        - pvl-10k-2025
+    - rule_id: entitlement_and_money
+      applies_to: "Trust records"
+      rule: "Use receipts, liabilities, fees, ownership interests, reserves and distributions to establish rights, obligations and reconciliation. Restrict environmental exchanges to actual resource use and releases attributable to the trustee's service. The physical output or emissions of the underlying production and capital values are excluded."
+      source_ids:
+        - pvl-10k-2025
+        - ec-pef-2021
+    - rule_id: physical_coverage
+      applies_to: "Office, ICT and suppliers"
+      rule: "Include material operational electricity, space-conditioning energy, equipment manufacture and retirement, operated and purchased IT, storage, backups and networking, required delivery and evidenced materials and waste. Trace other observed material carriers, gases, water and releases as separate exchanges. Test the materiality of infrastructure and other exclusions. Check supplier coverage for electricity, cooling, hardware, network and disposal before adding direct or upstream quantities. Quantify each resource once."
+      source_ids:
+        - ec-pef-2021
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "The administrative trustee's appointment is effective at the opening of the fiscal year. An existing trust holds a contractual royalty or net-profits interest, and opening accounts, entitlement records and outstanding obligations are identified."
+  starting_condition_role: "Record the trust's identity, authority, rights, opening balances and exceptions as evidence of the mandate and opening state."
+  product_classification_scope: "Regular fiduciary accounting, decision administration and reporting by the contracted administrative trustee of an eligible non-operating statutory royalty trust."
+  recursive_input_rule: "For a delegated in-scope task, verify the actual supplier activity, units, dates and role. Link a documented task-specific process with matched coverage. Reject circular or overlapping links and a second whole trust-year input for a component task. A separately commissioned activity outside the trustee's deliverable stays outside this boundary."
+  upstream_dataset_requirement: "Match electricity delivery, materials, equipment manufacture and retirement, hosting, data transmission, mandated supplier tasks and treatment to evidenced quantities, time, geography, technology and covered life-cycle stages."
+  disclosure: "Record scope, service and reporting dates, limits of control, outsourced and shared activity, delivery media, retention horizon, exclusions, uncertainty, and unmeasured or overlapping resources."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed fiduciary administration fiscal-year service for one non-operating statutory royalty trust"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Pseudonymous trust and appointment identifiers"
+    - "trust form and jurisdiction as well as trustee duties and authority"
+    - "financial period and time zone"
+    - "rights and cash reserve arrangement"
+    - "periodic reconciliation and reporting schedule"
+    - "delivery and closing evidence and dates"
+    - "status of distributions and authorized holds and unresolved exceptions"
+    - "relationships with the sponsor and Delaware trustee and agents"
+    - "workload bands and control frequency"
+    - "physical sites and hosting regions with the retention period."
+reference_flows:
+  []
+measurement_rules:
+  - id: count_trust_year
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Use cp_close to count distinct completed trust fiscal years with continuous administration and the prescribed close. Use the same year across all delivery formats and records. A partial appointment or an unclosed year does not count."
+  - id: electricity_basis
+    applies_to: "metered electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Preserve invoice or meter boundaries. Multiply kWh by 3.6 when converting to MJ. Reconcile dedicated, IT-only and whole-facility records before combining quantities."
+  - id: hosted_usage_basis
+    applies_to: "hosted compute and storage"
+    required_property_ref:
+      name: "Activity"
+      uuid: ""
+    required_unit: "vCPU·h or GiB·h"
+    rule: "Preserve provider definitions, workload attribution, configuration and region. Use vCPU count times matched workload hours and occupied capacity times matching duration. Identify binary and decimal units before conversion."
+process_map:
+  - id: maintain_records
+    name: "Verify authority and maintain fiduciary records"
+    inclusion: "required"
+    inclusion_condition: "Effective appointment and opening records"
+    role: "Maintain the mandate, trust accounts, rights and audit trail"
+    quantitative_reference: "One trust fiscal year"
+  - id: reconcile_cash
+    name: "Reconcile accounts and administer distributions"
+    inclusion: "required"
+    inclusion_condition: "Contractual control cycles across the full year"
+    role: "Reconcile receipts, liabilities, reserve movements and beneficiary outcomes, including zero distributions and holds"
+    quantitative_reference: "Same trust fiscal year"
+  - id: close_reporting
+    name: "Close, authorize and deliver reports"
+    inclusion: "required"
+    inclusion_condition: "Complete fiscal year with reconciled close and required delivery"
+    role: "Close the ledger, obtain requisite approvals and evidence delivery"
+    quantitative_reference: "1 completed trust fiscal year"
+  - id: support_operations
+    name: "Office, ICT and contracted support"
+    inclusion: "required"
+    inclusion_condition: "Include attributable support for the above activities"
+    role: "Meter and allocate operational and supplier resources across the service"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: maintain_records
+    label: "Verify authority and maintain fiduciary records"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_cash
+    label: "Reconcile accounts and administer distributions"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close_reporting
+    label: "Close, authorize and deliver reports"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: closed_trust_year
+          role: "Completed fiduciary administration fiscal year"
+          name: "Completed fiduciary administration fiscal-year service for one non-operating statutory royalty trust"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Record the completed trust-year once the reconciliation and close are complete and all required filing and delivery conditions are met."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_close
+              source_ids:
+                - pvl-trust-agreement-2011
+                - pvl-10k-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support_operations
+    label: "Office, ICT and contracted support"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity delivered at low voltage to the offices used for this service. Match other actual delivery voltages separately."
+          amount:
+            expression: "Add attributable measured desk and shared office electricity. Count facility electric conditioning only where covered by the meter."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: datacentre_electricity
+          role: "Trustee-operated data centre electricity"
+          name: "Medium-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Apply when the trustee operates a data centre with recorded medium-voltage delivery. Represent other actual carriers or voltages separately."
+          amount:
+            expression: "Attribute the matched facility meter total or its separate IT and facility-electric shares. Include facility overhead once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_datacentre
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: office_computer
+          role: "Desktop computer manufacture share"
+          name: "Desktop computer"
+          flow_type: "product"
+          property_unit: "Device count / item"
+          description: "For actual desktop use, link equipment manufacture for the matching model or a documented equivalent."
+          amount:
+            expression: "Divide attributable device service hours by its supported lifetime service hours. Track retirement separately if it is outside the equipment profile."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased virtual-machine compute"
+          name: "Hosted virtual-machine compute service"
+          flow_type: "product"
+          property_unit: "Compute activity / vCPU·h"
+          description: "Use for an evidenced, attributable hosted virtual-machine workload."
+          amount:
+            expression: "Sum attributable configuration vCPU counts times the matching supplied hours. Use the linked supplier profile only for covered resources."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_storage
+          role: "Purchased block storage"
+          name: "Hosted block storage service"
+          flow_type: "product"
+          property_unit: "Storage activity / GiB·h"
+          description: "Use when the declared trustee workload uses supplier block storage. Represent other types of storage separately when material."
+          amount:
+            expression: "Sum attributable occupied capacity times duration by interval, including distinct replica or backup capacity only when additional and evidenced."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: data_transmission
+          role: "Separate data transmission"
+          name: "Fixed-network data transmission service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Use for evidenced fixed-network transmission outside the scope of connected hosting or facility records."
+          amount:
+            expression: "Use measured attributable volume and the supplier's byte definition and route. Include filing and data delivery transfers once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: statutory_audit
+          role: "Dedicated financial statement audit"
+          name: "Audit of trust financial statements"
+          flow_type: "product"
+          property_unit: "Service activity / audit-hour"
+          description: "Use where the trustee engages an independent audit of the trust financial statements required for closing and reporting. Keep other work on the same fee schedule separate."
+          amount:
+            expression: "Link attributable audit hours only to a compatible supplier activity profile. Document and retain any unmet material coverage, including attributable travel, when supplier quantities or profile boundaries are missing."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_audit
+              source_ids:
+                - pvl-trust-agreement-2011
+                - pvl-10k-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: copy_paper
+          role: "Office copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the trustee consumes this paper type in its own filings or record work."
+          amount:
+            expression: "Use attributable weighed consumption or count sheets and multiply by the measured or specified sheet mass. Reconcile spoilage, stock and delivered copies."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - pvl-trust-agreement-2011
+                - ec-pef-2021
+            ranges: []
+        - row_id: letter_delivery
+          role: "Contracted ordinary letter delivery"
+          name: "Ordinary letter delivery service"
+          flow_type: "product"
+          property_unit: "Shipment count / letter"
+          description: "Apply to actual posted letters where delivery is required. Link only the supplier stages within the actual shipment scope."
+          amount:
+            expression: "Count attributable sent letters by weight band, origin, destination and delivery class. Count replacement dispatches as observed activity and track separately measured envelope and paper inputs when outside the supplier profile."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - pvl-trust-agreement-2011
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_copy_paper
+          role: "Segregated waste copy paper"
+          name: "Source-separated waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when this paper is separately collected for destruction or recovery. For other material resources, add a separate exchange for each observed input, waste stream or release. Examples of distinct routes include purchased heat, envelope manufacture, printing by a supplier, on-premises ICT devices and their end-of-life treatment. Link independent assessment or reserve reporting work only where its defined service is required for and attributable to the trustee's reporting obligation. Establish each supplier route and amount from service and physical-activity evidence. Record the coverage gap if material activity cannot be resolved. A public filing date or financial charge provides no resource estimate."
+          amount:
+            expression: "Use attributable measured collected mass and link the actual collection and treatment route. Count destruction and recovery only within observed supplier coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: attribute_direct
+    applies_to: "Identifiable resources"
+    rule: "Subdivide shared sites or suppliers where activity can be observed separately. Assign dedicated measurements or attributed supplier activities directly to the originating trust-year, including linked corrections and work after year-end. Closings, reports, communications, distributions and balances are evidence or components of one service output."
+    source_ids:
+      - pvl-trust-agreement-2011
+      - ec-pef-2021
+  - rule_id: allocate_shared
+    applies_to: "Shared office, IT and supplier resources"
+    rule: "Allocate remaining measured activity using the resource-specific driver. Use matched workspace area-time for base office supply where it reflects occupancy, metered or power-weighted device use for variable electricity, workload or reserved capacity-time for attributable IT capacity, and occupied capacity-time for storage. Use posted letter counts within matched weight and route groups or evidenced task-hours for shared supplier work where these drivers explain resource use. Include all users in the driver total and reconcile assigned, excluded and residual burdens to each pool. Disclose the basis and test material proxy or driver uncertainty."
+    source_ids:
+      - ec-pef-2021
+      - itu-l1410-2024
+  - rule_id: cohort_and_retention
+    applies_to: "Service cohorts and archived records"
+    rule: "Define comparable trust form and authority, work and reporting intensity, sites and delivery before selecting results. Count completed trust-years once. In a multi-trust cohort include closed unsuccessful full-period work of the same stratum in the numerator with zero output. Track partial, out-of-scope and open cases separately and assign late work to its originating record. Assign shared archive and backup use with measured capacity-time for the stated required retention term. Where material future usage must be estimated, document the supporting capacity, term and coverage, then reconcile the estimate with recorded activity when updating."
+    source_ids:
+      - ec-pef-2021
+      - itu-l1410-2024
+      - pvl-10k-2025
+  - rule_id: exclude_financial_drivers
+    applies_to: "Financial and governance outputs"
+    rule: "Use no fees, capital, net profit, number or value of beneficiary units, distributions or underlying production volumes as allocation keys or burden credits. A retained cash reserve or change in ownership does not create a co-product."
+    source_ids:
+      - pvl-trust-agreement-2011
+      - pvl-10k-2025
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_close
+      process_id: "close_reporting"
+      flow_role: "Service output, rights, decisions and completion"
+      record_type: "Appointment and source agreements, trust ledger, control logs, approvals and filing or delivery receipts"
+      raw_fields: "Pseudonymous trust and appointment, authority, fiscal year, time zone, opening and closing balances, receipt and expense reconciliation, reserve and eligibility decisions, computation, accounting, record and payment dates, exception disposition, report version, approval and receipt"
+      collection_method: "Compare full-period cash and entitlement records against the appointment, payment evidence and requisite decisions. Verify closing, delivery and filing of the required package under the applicable mandate. Retain authorized zero-distribution and hold records and deduplicate report versions."
+      unit: "item"
+      frequency: "Each control interval, filing or disposition and final close"
+      temporal_coverage: "Full fiscal year plus linked work through reporting close and corrections"
+      site_scope: "Administrative trustee and actual agent reporting sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Effective authority and linked control, ledger, instruction and receipt evidence"
+    - protocol_id: cp_office
+      process_id: "support_operations"
+      flow_role: "Office electricity"
+      record_type: "Meter, bill, device use and occupancy records"
+      raw_fields: "Supply and meter, geography, dates, dedicated load, shared total, office or workstation usage, applicable driver and all users"
+      collection_method: "Match meter to supply and period. Assign dedicated load and reconcile the remaining shared electricity using the selected driver."
+      unit: "kWh"
+      frequency: "Each metering interval"
+      temporal_coverage: "Fiscal-year work and linked late service work"
+      site_scope: "Actual offices and delivery points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter reconciliation and verified workload or occupancy evidence"
+    - protocol_id: cp_datacentre
+      process_id: "support_operations"
+      flow_role: "Trustee-operated data-centre electricity"
+      record_type: "Facility and IT meter plus workload or capacity records"
+      raw_fields: "Site, voltage, carrier, IT and facility total or partition, operating intervals, attributable and total workload, cooling and backup boundary"
+      collection_method: "Select total facility electricity or reconcile IT and facility overhead records across the same delivery and interval. Link the attributable primary and backup load once."
+      unit: "kWh"
+      frequency: "Each metering and workload interval"
+      temporal_coverage: "Service work plus linked late work and retention"
+      site_scope: "Actual owned or controlled computing facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched meters, supply records, scope and workload reconciliation"
+    - protocol_id: cp_assets
+      process_id: "support_operations"
+      flow_role: "Equipment manufacturing and treatment shares"
+      record_type: "Asset, use and end-of-life records"
+      raw_fields: "Equipment identity, matched profile, operating and attributable time, lifetime use, retirement route and mass where needed, profile coverage"
+      collection_method: "Match equipment profiles to actual devices and published or observed lifetime evidence. Allocate the same evidenced use share to linked manufacture and treatment, excluding covered stages from any additional row."
+      unit: "item or kg as applicable"
+      frequency: "Each use interval and retirement record"
+      temporal_coverage: "Fiscal year, linked late work, required retention and device retirement scenario"
+      site_scope: "Equipment location and treatment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset record, sensitivity to lifetime and verified treatment route"
+    - protocol_id: cp_hosting
+      process_id: "support_operations"
+      flow_role: "Hosted compute, storage and distinct network transfers"
+      record_type: "Provider usage extracts, resource metrics and scope descriptions"
+      raw_fields: "Workload key and region, CPU configuration and hours, occupied capacity, periods and replicas, transferred volume, origin and destination, retained data and supplier exclusions"
+      collection_method: "Reconcile the trust's workload against dated instances, storage and traffic. Match activity units and verify supplier coverage and distinct network and archive quantities."
+      unit: "vCPU·h, GiB·h or GB as applicable"
+      frequency: "Each provider reporting and retention interval"
+      temporal_coverage: "Service and corrections plus required retention"
+      site_scope: "Provider regions and documented network routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage record, matching unit profile and coverage reconciliation"
+    - protocol_id: cp_audit
+      process_id: "support_operations"
+      flow_role: "Mandated financial statement audit"
+      record_type: "Scope and appointment record, work logs and supplier profile"
+      raw_fields: "Engagement, trust-year, deliverable, task hours, provider sites, relevant transport or outsourced activity, covered resources"
+      collection_method: "Match logged audit activity to the required trust-year report and separate other engagements. Ask the provider for activity and environmental coverage with units suitable for linkage."
+      unit: "audit-hour"
+      frequency: "Each work record and supplier report"
+      temporal_coverage: "Work linked to the fiscal-year close, including after year-end"
+      site_scope: "Actual audit sites and attributable travel routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched deliverable, audit work records and provider scope"
+    - protocol_id: cp_delivery
+      process_id: "support_operations"
+      flow_role: "Paper, actual posted letters and segregated waste"
+      record_type: "Stock and print records, dispatch and waste measurement or supplier receipts"
+      raw_fields: "Office, paper type and sheet mass, stock and output, job and spoilage, route, actual count and weight class of mailed letters, carrier coverage, separated waste mass and treatment"
+      collection_method: "Reconcile stock and print batch records, itemize consumed or spoiled paper, match actual dispatches and record measured collected waste and treatment. Keep external bundled printing, transport and treatment coverage explicit."
+      unit: "kg or letter as applicable"
+      frequency: "Each batch, dispatch and collection interval"
+      temporal_coverage: "Reporting, corrections, archive use and disposal attributed to original period"
+      site_scope: "Actual print, dispatch and treatment sites and carrier routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage and dispatch records, mass balance and supplier scope"
+  calculation_rules:
+    - id: normalize_service
+      applies_to: "all inventory rows"
+      rule: "For each resource, sum dedicated and attributed quantities for the closed comparable full-period cohort. Include the documented work of closed unsuccessful full trust-years in the resource sum. Divide by the positive count of distinct completed qualifying trust-years, and record one reference item. For a single trust-year use its own attributable resources and evidenced completion. If completed output is zero, report activity and status without a unit result."
+      inputs:
+        - "cp_close and attributed exchanges from linked protocols"
+      output: "Exchange-specific unit per reference flow"
+      source_ids:
+        - ec-pef-2021
+        - pvl-trust-agreement-2011
+    - id: distribute_pool
+      applies_to: "office_electricity, datacentre_electricity, office_computer, hosted_compute, hosted_storage, data_transmission, statutory_audit, copy_paper, letter_delivery, waste_copy_paper"
+      rule: "For each site, provider and interval, remove separately metered dedicated activity included in the total. Multiply the remaining quantity by the trust-year's matched driver share of all users, and add the attributable dedicated quantity once. Reconcile with the original resource total. A missing or zero total driver leaves shared use unresolved unless no use is evidenced."
+      inputs:
+        - "Measured pool total"
+        - "dedicated use"
+        - "all-user driver records"
+      output: "Attributable activity before normalization"
+      source_ids:
+        - ec-pef-2021
+        - itu-l1410-2024
+    - id: office_computer_share
+      applies_to: "office_computer"
+      rule: "Divide attributed device use by total evidenced device lifetime use in the same time unit for each device. Aggregate only equivalent devices and apply the corresponding share to its actual retirement profile when modelled separately."
+      inputs:
+        - cp_assets
+        - "assigned hours"
+        - "lifetime use and retirement route"
+      output: "Fractional device manufacturing and retirement amounts before normalization"
+      source_ids:
+        - itu-l1410-2024
+        - ec-pef-2021
+    - id: close_cash_controls
+      applies_to: "closed_trust_year"
+      rule: "Reconcile opening accounts to closing accounts with evidenced receipts, expenses and distributions, and roll forward reserves separately under the applicable accounting basis. Include authorized adjustments and reasoned zero or withheld distributions in the account and status evidence. Retain computation, recognition, eligibility and payment dates individually and carry outstanding authorized obligations with their status."
+      inputs:
+        - cp_close
+        - "trust ledger and decision and payment records"
+      output: "Reconciled full-period close status and traceable exception record"
+      source_ids:
+        - pvl-trust-agreement-2011
+        - pvl-10k-2025
+    - id: convert_print_mass
+      applies_to: "copy_paper, waste_copy_paper"
+      rule: "Convert consumed sheet count using measured or specified mass per sheet if consumption was not weighed. Reconcile measured collected waste and identify different treatment destinations by route."
+      inputs:
+        - "cp_delivery and paper specification or measurements"
+      output: "kg of distinct paper product and waste exchanges before normalization"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: effective_scope
+      applies_to: "Appointment and service output"
+      requirement: "Demonstrate an effective full-period appointment, role and account continuity, decisions and evidence of the requisite closing actions and reporting. Verify exceptions and actual periods separately."
+      evidence: "Pseudonymous mandate, period and evidence ledger"
+    - id: measured_resources
+      applies_to: "Office, vendors and ICT"
+      requirement: "Prefer primary attributable site or supplier records. Justify substitutions by function, location, period and technology. Disclose unsupported material quantities, identity gaps, coverage overlaps and sensitivity to allocation choices and retention or equipment life."
+      evidence: "Meter and workload ledger, unit-process scope, missing data register and sensitivity"
+    - id: no_private_disclosure
+      applies_to: "Trust records"
+      requirement: "Keep personal identifiers, beneficiary instructions and account-level financial records with authorized custodians. Provide redacted reference keys and aggregates only where authorized."
+      evidence: "Restricted audit trail and redacted evidence index"
+validation_rules:
+  - rule_id: check_closed_service
+    applies_to: "Service reference"
+    rule: "Verify trust form, effective administrative appointment and complete fiscal-year coverage. Check consecutive ledger and entitlement records, dated and authorized distribution or hold outcomes, reconciled closing accounts, final approved reports and required filing and delivery receipts. Review remaining exceptions against the mandate. An absence of distributions requires documented authority and reconciliation."
+    source_ids:
+      - pvl-trust-agreement-2011
+      - pvl-10k-2025
+  - rule_id: check_role_separation
+    applies_to: "Process and supplier scope"
+    rule: "Verify trustee, sponsor, operator, Delaware trustee and service suppliers separately. Confirm any purchased components have matched scope and units and that production operations, stand-alone custody, advice and discretionary portfolio management are outside the reported service."
+    source_ids:
+      - unsd-cpc3-2025
+      - pvl-trust-agreement-2011
+      - pvl-trust-amendment-2017
+      - pvl-trust-amendment-2018
+      - pvl-10k-2025
+  - rule_id: check_normalization
+    applies_to: "Cohort and allocation"
+    rule: "Verify unique completed trust-year count, positive basis, comparable cohort and linked unsuccessful, partial, open and late work. Reconcile shared driver totals and document unassigned quantities. Confirm the exclusion of fees, reserves, financial exposures and physical production volumes from environmental exchanges and allocation."
+    source_ids:
+      - pvl-10k-2025
+      - ec-pef-2021
+  - rule_id: check_physical
+    applies_to: "Inventory and upstream links"
+    rule: "Verify compatible site and period activity, equipment and archive scope, regional energy, matching supplier and treatment processes and absence of duplicates. Mark material unknown quantities or unresolved overlaps as incomplete."
+    source_ids:
+      - ec-pef-2021
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Fiduciary administration input per completed fiscal year of a compatible non-operating statutory royalty trust."
+  allowed_use: "Match the trust form, jurisdiction, effective mandate, rights complexity, control and reporting workload, delivery channels and retention and resource boundaries. Retain declared uncertainty."
+  excluded_use: "Class-wide trust service average, independent custody or advisory input, portfolio or ownership footprint, environmental intensity of royalties, petroleum production or a financed-emissions proxy."
+  required_metadata: "Trust form, role and jurisdiction, service year and period closure, activity strata, handling of distribution, retention period, reporting and delivery, sites and supplier coverage, and evidence keys."
+  required_quality_disclosure: "Resource evidence and cut-offs, record coverage, allocation drivers and shared totals, status and treatment of open or unsuccessful work, uncertainties, estimated shares, omitted or unmatched suppliers, and identity gaps."
+  update_trigger: "Material change to the appointment, rights and controls, reporting or close requirement, supplier or resource scope, hosting region, delivery or retention."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), p. 390, subclasses 71530, 71541 and 71542"
+    used_for: "Trust management and administration scope and the distinction from safekeeping and discretionary portfolio allocation. The fiscal-year reference unit is defined by this PCR."
+  - id: "pvl-trust-agreement-2011"
+    type: "handbook"
+    reference: "[Executed Amended and Restated Trust Agreement for Enduro Royalty Trust, 3 November 2011, Exhibit 3.1](https://www.sec.gov/Archives/edgar/data/1520048/000095012311096544/d85587exv3w1.htm), §§3.01, 3.03–3.07 and 3.12–3.13, Article V and §§7.01–7.03"
+    used_for: "Establishes operative trustee authority, distinct statutory role, delegated services, reserves, distributions and reporting, and compensation. Read with the amendments."
+  - id: "pvl-trust-amendment-2017"
+    type: "handbook"
+    reference: "[First Amendment to Amended and Restated Trust Agreement, 6 September 2017, Exhibit 3.1](https://www.sec.gov/Archives/edgar/data/1520048/000110465917056799/a17-20623_2ex3d1.htm), §§1–2"
+    used_for: "Updates the original limited power of disposition in §3.02. The sponsor's authority over underlying property and the trustee's role regarding the trust interest remain distinct."
+  - id: "pvl-trust-amendment-2018"
+    type: "handbook"
+    reference: "[Second Amendment to Amended and Restated Trust Agreement, 14 September 2018, Exhibit 3.1](https://www.sec.gov/Archives/edgar/data/1520048/000110465918056914/a18-30044_1ex3d1.htm), preamble and §§1–2"
+    used_for: "Identifies the successor trustor, administrative trustee and Delaware trustee and connects the Enduro agreement to the renamed Permianville Royalty Trust."
+  - id: "pvl-10k-2025"
+    type: "handbook"
+    reference: "[Permianville Royalty Trust FY2025 Form 10-K, filed 23 March 2026](https://www.sec.gov/Archives/edgar/data/1520048/000110465926033412/tm269527d1_10k.htm), Items 1 and 7, Item 8 including Notes 2 and 5, Items 10, 11, 14 and 15"
+    used_for: "Evidence of delivery, roles, paid administrative fee, actual cash decisions and distributions, reporting and independent audit. The public report provides no attributable physical workload, amounts or ranges for this PCR."
+  - id: "sec-pvl-filing-2026"
+    type: "handbook"
+    reference: "[SEC EDGAR filing detail, accession 0001104659-26-033412](https://www.sec.gov/Archives/edgar/data/1520048/000110465926033412/0001104659-26-033412-index.htm)"
+    used_for: "Official filing receipt for the FY2025 report. Its acceptance timestamp evidences filing and records no separate beneficiary receipt."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, consolidated Annex I](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A02021H2279-20211230), §§3.2, 4.2 and 4.5–4.6"
+    used_for: "Service reference, life-cycle boundaries, subdivision, allocation and activity data quality. Trust-specific drivers and completion criteria are this PCR's modelling rules."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "[Recommendation ITU-T L.1410 (11/2024)](https://www.itu.int/rec/T-REC-L.1410-202411-I/en), §§7.1, 7.2.3, 7.3.3 and Annex K"
+    used_for: "ICT equipment, networks, service life-cycle inventories, operation, end-of-life and working environment. No default trust-service resource quantities are provided."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:1daeae790226284be3139f832999c600772d50f9f9e8fcc530df9c99fdb13df9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7192"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7192
+          line: 57
+          column: 1
+        end:
+          offset: 11768
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The administrative trustee's appointment is effective at the opening of the fiscal year. An existing trust holds a contractual royalty or net-profits interest, and opening accounts, entitlement records and outstanding obligations are identified. |\n| starting_condition_role | Record the trust's identity, authority, rights, opening balances and exceptions as evidence of the mandate and opening state. |\n| product_classification_scope | Regular fiduciary accounting, decision administration and reporting by the contracted administrative trustee of an eligible non-operating statutory royalty trust. |\n| recursive_input_rule | For a delegated in-scope task, verify the actual supplier activity, units, dates and role. Link a documented task-specific process with matched coverage. Reject circular or overlapping links and a second whole trust-year input for a component task. A separately commissioned activity outside the trustee's deliverable stays outside this boundary. |\n| upstream_dataset_requirement | Match electricity delivery, materials, equipment manufacture and retirement, hosting, data transmission, mandated supplier tasks and treatment to evidenced quantities, time, geography, technology and covered life-cycle stages. |\n| disclosure | Record scope, service and reporting dates, limits of control, outsourced and shared activity, delivery media, retention horizon, exclusions, uncertainty, and unmeasured or overlapping resources. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| fiduciary_execution | Trust administration | Include the trustee's actual work to verify authority and entitlement records, reconcile cash receipts and outstanding liabilities, approve reserve changes, verify beneficiary eligibility at record date, authorize payments or document justified holds, and record the outcome. Trace input evidence to the sponsor or agent, and keep royalty computation, trust cash recognition, entitlement record and payment dates distinguishable. | pvl-trust-agreement-2011, pvl-10k-2025 |\n| close_and_retention | Reporting, delivery and archive | Include trust-account close and sign-off, preparation and delivery of required filings and reports, trustee coordination of assurance or specialist work required for those products, documented corrections, security and retention over the declared required term. Count digital submission and physical delivery resources where used, including attributable activity after year-end. | pvl-trust-agreement-2011, pvl-10k-2025, itu-l1410-2024 |\n| roles_and_vendors | Trustee, sponsor, operators, Delaware trustee and agents | Exclude exploration, extraction, processing and transport of the underlying production, sponsor investment or exploitation decisions, stand-alone Delaware statutory representation, custody, advice, portfolio decisions, transfer or settlement services separately provided outside the trustee's work, and unrelated work a vendor happens to perform. Distinguish issuer administration and required trust tax information from advice to unitholders. Include only the trustee side of relevant interfaces and separately evidenced tasks needed to deliver that trustee's obligations, for example a contracted audit of the trust financial statements. A combined invoice does not establish the scope of the supplier's activity. | unsd-cpc3-2025, pvl-trust-agreement-2011, pvl-trust-amendment-2017, pvl-trust-amendment-2018, pvl-10k-2025 |\n| entitlement_and_money | Trust records | Use receipts, liabilities, fees, ownership interests, reserves and distributions to establish rights, obligations and reconciliation. Restrict environmental exchanges to actual resource use and releases attributable to the trustee's service. The physical output or emissions of the underlying production and capital values are excluded. | pvl-10k-2025, ec-pef-2021 |\n| physical_coverage | Office, ICT and suppliers | Include material operational electricity, space-conditioning energy, equipment manufacture and retirement, operated and purchased IT, storage, backups and networking, required delivery and evidenced materials and waste. Trace other observed material carriers, gases, water and releases as separate exchanges. Test the materiality of infrastructure and other exclusions. Check supplier coverage for electricity, cooling, hardware, network and disposal before adding direct or upstream quantities. Quantify each resource once. | ec-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 275
+              line: 8
+              column: 70
+          text: "# Fiduciary administration of a non-operating statutory royalty trust"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7192
+              line: 57
+              column: 1
+            end:
+              offset: 7213
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23266"
+      family: "allocation"
+      span:
+        start:
+          offset: 23266
+          line: 280
+          column: 1
+        end:
+          offset: 25679
+          line: 289
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| attribute_direct | Identifiable resources | Subdivide shared sites or suppliers where activity can be observed separately. Assign dedicated measurements or attributed supplier activities directly to the originating trust-year, including linked corrections and work after year-end. Closings, reports, communications, distributions and balances are evidence or components of one service output. | pvl-trust-agreement-2011, ec-pef-2021 |\n| allocate_shared | Shared office, IT and supplier resources | Allocate remaining measured activity using the resource-specific driver. Use matched workspace area-time for base office supply where it reflects occupancy, metered or power-weighted device use for variable electricity, workload or reserved capacity-time for attributable IT capacity, and occupied capacity-time for storage. Use posted letter counts within matched weight and route groups or evidenced task-hours for shared supplier work where these drivers explain resource use. Include all users in the driver total and reconcile assigned, excluded and residual burdens to each pool. Disclose the basis and test material proxy or driver uncertainty. | ec-pef-2021, itu-l1410-2024 |\n| cohort_and_retention | Service cohorts and archived records | Define comparable trust form and authority, work and reporting intensity, sites and delivery before selecting results. Count completed trust-years once. In a multi-trust cohort include closed unsuccessful full-period work of the same stratum in the numerator with zero output. Track partial, out-of-scope and open cases separately and assign late work to its originating record. Assign shared archive and backup use with measured capacity-time for the stated required retention term. Where material future usage must be estimated, document the supporting capacity, term and coverage, then reconcile the estimate with recorded activity when updating. | ec-pef-2021, itu-l1410-2024, pvl-10k-2025 |\n| exclude_financial_drivers | Financial and governance outputs | Use no fees, capital, net profit, number or value of beneficiary units, distributions or underlying production volumes as allocation keys or burden credits. A retained cash reserve or change in ownership does not create a co-product. | pvl-trust-agreement-2011, pvl-10k-2025, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 275
+              line: 8
+              column: 70
+          text: "# Fiduciary administration of a non-operating statutory royalty trust"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23266
+              line: 280
+              column: 1
+            end:
+              offset: 23306
+              line: 280
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35589"
+      family: "validation"
+      span:
+        start:
+          offset: 35589
+          line: 321
+          column: 1
+        end:
+          offset: 37360
+          line: 330
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_closed_service | Service reference | Verify trust form, effective administrative appointment and complete fiscal-year coverage. Check consecutive ledger and entitlement records, dated and authorized distribution or hold outcomes, reconciled closing accounts, final approved reports and required filing and delivery receipts. Review remaining exceptions against the mandate. An absence of distributions requires documented authority and reconciliation. | pvl-trust-agreement-2011, pvl-10k-2025 |\n| check_role_separation | Process and supplier scope | Verify trustee, sponsor, operator, Delaware trustee and service suppliers separately. Confirm any purchased components have matched scope and units and that production operations, stand-alone custody, advice and discretionary portfolio management are outside the reported service. | unsd-cpc3-2025, pvl-trust-agreement-2011, pvl-trust-amendment-2017, pvl-trust-amendment-2018, pvl-10k-2025 |\n| check_normalization | Cohort and allocation | Verify unique completed trust-year count, positive basis, comparable cohort and linked unsuccessful, partial, open and late work. Reconcile shared driver totals and document unassigned quantities. Confirm the exclusion of fees, reserves, financial exposures and physical production volumes from environmental exchanges and allocation. | pvl-10k-2025, ec-pef-2021 |\n| check_physical | Inventory and upstream links | Verify compatible site and period activity, equipment and archive scope, regional energy, matching supplier and treatment processes and absence of duplicates. Mark material unknown quantities or unresolved overlaps as incomplete. | ec-pef-2021, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 275
+              line: 8
+              column: 70
+          text: "# Fiduciary administration of a non-operating statutory royalty trust"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35589
+              line: 321
+              column: 1
+            end:
+              offset: 35611
+              line: 321
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "fiduciary_execution"
+      identity_kind: "explicit"
+      unit_id: "normative_7192"
+      source_span:
+        start:
+          offset: 8827
+          line: 72
+          column: 1
+        end:
+          offset: 9346
+          line: 72
+          column: 520
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "close_and_retention"
+      identity_kind: "explicit"
+      unit_id: "normative_7192"
+      source_span:
+        start:
+          offset: 9347
+          line: 73
+          column: 1
+        end:
+          offset: 9842
+          line: 73
+          column: 496
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "roles_and_vendors"
+      identity_kind: "explicit"
+      unit_id: "normative_7192"
+      source_span:
+        start:
+          offset: 9843
+          line: 74
+          column: 1
+        end:
+          offset: 10750
+          line: 74
+          column: 908
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "entitlement_and_money"
+      identity_kind: "explicit"
+      unit_id: "normative_7192"
+      source_span:
+        start:
+          offset: 10751
+          line: 75
+          column: 1
+        end:
+          offset: 11159
+          line: 75
+          column: 409
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "physical_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_7192"
+      source_span:
+        start:
+          offset: 11160
+          line: 76
+          column: 1
+        end:
+          offset: 11766
+          line: 76
+          column: 607
+    - pointer: "/allocation_rules/0"
+      rule_id: "attribute_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_23266"
+      source_span:
+        start:
+          offset: 23379
+          line: 284
+          column: 1
+        end:
+          offset: 23815
+          line: 284
+          column: 437
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_23266"
+      source_span:
+        start:
+          offset: 23816
+          line: 285
+          column: 1
+        end:
+          offset: 24562
+          line: 285
+          column: 747
+    - pointer: "/allocation_rules/2"
+      rule_id: "cohort_and_retention"
+      identity_kind: "explicit"
+      unit_id: "normative_23266"
+      source_span:
+        start:
+          offset: 24563
+          line: 286
+          column: 1
+        end:
+          offset: 25322
+          line: 286
+          column: 760
+    - pointer: "/allocation_rules/3"
+      rule_id: "exclude_financial_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_23266"
+      source_span:
+        start:
+          offset: 25323
+          line: 287
+          column: 1
+        end:
+          offset: 25677
+          line: 287
+          column: 355
+    - pointer: "/validation_rules/0"
+      rule_id: "check_closed_service"
+      identity_kind: "explicit"
+      unit_id: "normative_35589"
+      source_span:
+        start:
+          offset: 35684
+          line: 325
+          column: 1
+        end:
+          offset: 36186
+          line: 325
+          column: 503
+    - pointer: "/validation_rules/1"
+      rule_id: "check_role_separation"
+      identity_kind: "explicit"
+      unit_id: "normative_35589"
+      source_span:
+        start:
+          offset: 36187
+          line: 326
+          column: 1
+        end:
+          offset: 36633
+          line: 326
+          column: 447
+    - pointer: "/validation_rules/2"
+      rule_id: "check_normalization"
+      identity_kind: "explicit"
+      unit_id: "normative_35589"
+      source_span:
+        start:
+          offset: 36634
+          line: 327
+          column: 1
+        end:
+          offset: 37046
+          line: 327
+          column: 413
+    - pointer: "/validation_rules/3"
+      rule_id: "check_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_35589"
+      source_span:
+        start:
+          offset: 37047
+          line: 328
+          column: 1
+        end:
+          offset: 37358
+          line: 328
+          column: 312
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7192"
+      source_span:
+        start:
+          offset: 7192
+          line: 57
+          column: 1
+        end:
+          offset: 7213
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7192"
+      source_span:
+        start:
+          offset: 7241
+          line: 61
+          column: 1
+        end:
+          offset: 8754
+          line: 68
+          column: 212
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23266"
+      source_span:
+        start:
+          offset: 23266
+          line: 280
+          column: 1
+        end:
+          offset: 23306
+          line: 280
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35589"
+      source_span:
+        start:
+          offset: 35589
+          line: 321
+          column: 1
+        end:
+          offset: 35611
+          line: 321
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:1daeae790226284be3139f832999c600772d50f9f9e8fcc530df9c99fdb13df9"
+  generated_content_sha256: "sha256:b5d676318df2a5340c7b4fb841beac05c497ce0d16a341ca02cd39519c7cb90a"

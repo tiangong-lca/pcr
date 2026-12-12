@@ -1,10 +1,671 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85890"
-  title: "Intermediation services for business support service activities n.e.c., except financial intermediation"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-business-support-service-activities-n-e-c-except-financial-cb4133fc"
+  classification_refs: "CPC 3.0 85890 Intermediation services for business support service activities n.e.c., except financial intermediation, narrower scope"
+  covered_products: "Sale intermediation and operative mobile issue for one first-sale, fee-bearing admission to one U.S. live entertainment event on behalf of an independent organizer"
+  excluded_products: "Organizer's own admissions operation, agent-owned ticket inventory, resale or transfer, reservations without issue, free or no-fee distribution, standalone software or hardware supply, paper or print-at-home tickets, season or multi-event packages, bundled hospitality, transport reservations, event promotion or production, and separately supplied financial intermediation"
+  representative_product: "Completed agency sale and mobile issue of one fee-bearing primary admission ticket"
+  production_route: "Accept authorized primary inventory and publish its offer → handle availability, checkout and confirmation → issue and make the mobile credential available → reconcile the collected agent fee"
+  market_state: "Completed ticket intermediation at the first recorded point when an operative mobile admission credential is available and fee collection is confirmed"
+functional_unit:
+  what: "Complete primary mobile ticket sale intermediation for an independent organizer"
+  how_much: "1 completed intermediation for one individual ticket"
+  how_well: "Organizer authorization and first-sale provenance, completed sale, availability of the operative mobile admission credential in the designated account, and actual collection of the agent fee are documented"
+  how_long_or_cycle: "From receipt of the authorized inventory through completion, or pre-completion terminal closure for an unsuccessful attempt. Record actual activity dates and the matched offering cohort defined in section 8."
+  reference_flow_link: "completed_ticket_intermediation"
+system_boundary:
+  rules:
+    - rule_id: sb_ticket_activity
+      applies_to: "ticket_intermediation"
+      rule: "Include attributable offer setup and availability handling, transaction and confirmation processing, electronic issuance and delivery verification, associated customer support and fee reconciliation up to completion or terminal closure. Include retries and pre-completion void and reversal work."
+      source_ids:
+        - lyv-2024-10k
+        - tm-purchase-2021
+        - tm-mobile-release
+    - rule_id: sb_digital_resources
+      applies_to: "ticket_intermediation"
+      rule: "Include the agent's equipment and premises use, attributable hosting and network activity, and each material purchased component used to perform the covered service. Reconcile whether the supplier inventory includes electricity, data transfer, equipment manufacture or support. Count each contribution once."
+      source_ids:
+        - ec-pef-2021
+    - rule_id: sb_other_functions
+      applies_to: "event, customer and separate services"
+      rule: "Exclude event promotion and performance, venue entry and scanning, purchaser device use and travel, parking, merchandise, hospitality and insurance. Include only payment operations needed for the covered checkout and its pre-completion reversal. Exclude independent financial intermediation and subsequent custody or disposition of funds. Face value, proceeds remitted to the organizer, taxes, commissions and refunds are monetary records for tracing, outside the physical inventory."
+      source_ids:
+        - unsd-cpc3-85890
+        - lyv-2024-10k
+        - tm-purchase-2021
+        - alamodome-box-office
+boundary_abstraction:
+  declared_starting_condition: "The independent organizer gives the agent authority and first-sale inventory for an identified event and the declared mobile route."
+  starting_condition_role: "Admission inventory, seat or general-admission capacity, event details and purchaser order information are inputs to the service's work. Include the agent's attributable handling and the physical resources it consumes."
+  product_classification_scope: "Authorized, independent primary mobile sale intermediation for one admission with actual payment of the agent fee and an operative credential made available."
+  recursive_input_rule: "Follow one ticket or attempt through all internal handoffs once. For contracted work use the component supplier inventory on its demonstrated boundary. Use records to eliminate overlaps before linking a service dataset."
+  upstream_dataset_requirement: "Match electricity by site, supply and period. Match hosting and other purchased components by observed activity, provider boundary, region and period. Include attributable equipment, premises and other material life cycle contributions with supported backgrounds and document exclusions."
+  disclosure: "State the organizer and agent roles, ticket type and channel, the completion point, cohort and disposition counts, operating geography, hosting and network coverage, equipment treatment, exclusions and missing exchanges."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed primary mobile ticket intermediation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Agent and independent organizer with allocation of obligations"
+    - "U.S. event and type"
+    - "single-event first-sale inventory and mobile pathway"
+    - "fee payer and evidence of fee collection"
+    - "issue and access-availability evidence"
+    - "any scheduled release delay and outcome"
+    - "declared offering and reconciliation periods"
+    - "eligible ticket count and attempt outcomes"
+    - "service sites and digital supply boundary"
+    - "coverage and gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_ticket
+    applies_to: "completed_ticket_intermediation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count a distinct eligible issued ticket once with cp_ticket. Deduplicate reissues, notifications and payment retries linked to that same admission. Orders, seats offered, page views and venue scans cannot substitute for issued-ticket records."
+  - id: measure_electricity
+    applies_to: "ticketing_site_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use meter readings or integrate measured power by recorded equipment state and duration, reconciled to source meter coverage. Convert to MJ using 1 kWh = 3.6 MJ when the linked supply requires it."
+  - id: measure_hosting
+    applies_to: "ticketing_platform_hosting"
+    required_property_ref:
+      name: "Allocated instance operation time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use recorded occupied instance-hours by comparable configuration, region and operating period only where the upstream service uses the same basis. Partition unlike configurations and require provider attribution for shared or bundled resources. Use evidence of activity beyond the provisioned capacity."
+  - id: measure_payment
+    applies_to: "payment_processing"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count documented provider operations by comparable operation type consistent with the supplier inventory. Distinguish captures and pre-completion reversals and retain qualifying unsuccessful activity where the supplier evidence measures it. Currency amounts cannot measure resource use."
+process_map:
+  - id: ticket_intermediation
+    name: "Primary mobile sale and issue intermediation"
+    inclusion: "required"
+    inclusion_condition: "Agent has authority and accepts primary inventory for the covered channel"
+    role: "Offer setup, order handling, mobile issue and fee reconciliation"
+    quantitative_reference: "completed_ticket_intermediation"
+process_inventory:
+  - id: ticket_intermediation
+    label: "Primary mobile sale and issue intermediation"
+    inputs:
+      product:
+        - row_id: ticketing_site_electricity
+          role: "Agent site electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include electricity metered or attributed to covered work at the agent's actual operating sites, including any self-hosted equipment within the same measured boundary."
+          amount:
+            expression: "Divide the reconciled cohort electricity by the positive eligible ticket count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: ticketing_platform_hosting
+          role: "Managed application hosting"
+          name: "Managed ticketing application hosting service"
+          flow_type: "product"
+          property_unit: "Allocated instance operation time / h"
+          description: "Include externally supplied hosting when used and separately identified. Resolve its covered components with the provider and avoid a second electricity or network input for the same hosted activity."
+          amount:
+            expression: "Divide attributable instance-hours in each matched configuration and region by the positive eligible ticket count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: payment_processing
+          role: "Outsourced card processing"
+          name: "Electronic card transaction processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the card transaction processing service where material and acquired to fulfill covered checkout. Restrict the exchange to its verified operation scope and exclude monetary settlement values."
+          amount:
+            expression: "Divide observed attributable operations for each supplier-confirmed type by the positive eligible ticket count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_payment
+              source_ids:
+                - tm-purchase-2021
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_ticket_intermediation
+          role: "Completed primary mobile ticket intermediation"
+          name: "Completed primary mobile ticket intermediation service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the service once when the receipt and issue records establish paid fee collection and the operative mobile admission credential is available to the designated purchaser."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ticket
+              source_ids:
+                - unsd-cpc3-85890
+                - lyv-2024-10k
+                - tm-purchase-2021
+                - tm-mobile-release
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_shared
+    applies_to: "shared equipment, sites, suppliers and orders"
+    rule: "Directly measure or subdivide the route and substages first. Assign shared meter or platform loads with demonstrated physical drivers, such as measured device power by logged state and duration or equivalent-configured metered instance use. For shared checkout work, use traced order activity and eligible and ineligible ticket lines. Allocate within an order by line count only when evidence supports comparable resource use across those lines. Reconcile apportioned totals, report the driver and test sensitivity. Fee or face-value shares cannot substitute for physical attribution."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_ticket_outcomes
+    applies_to: "eligible-route attempts"
+    rule: "Retain attributable pre-completion activity for failed, voided or abandoned attempts in the matched cohort. Assign them zero completed output. A completed agency service remains counted once if the event is subsequently canceled or the fee is later refunded. Record those statuses and exclude later handling from this declared completion boundary. Organizer admission performance and separate services have their own inventory."
+    source_ids:
+      - tm-purchase-2021
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_ticket
+      process_id: "ticket_intermediation"
+      flow_role: "Attempt disposition and reference outputs"
+      record_type: "Controlled agreement, pseudonymized order, issuance and fee records"
+      raw_fields: "Organizer and delegated role, event, channel, offering window, ticket and order link keys, original issue, access and version events, fee payer and collection event, void, refund and closure statuses"
+      collection_method: "Reconcile authorized inventory and offering activity against distinct first-sale ticket and fee-settlement records, verify operative credential availability and reconcile unsuccessful or open outcomes."
+      unit: "Item(s)"
+      frequency: "Each ticket event and cohort closure"
+      temporal_coverage: "Setup through respective completion or closure, with subsequent cancellations and refunds separately flagged"
+      site_scope: "Declared agent and organizer, event and delivery channel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Agency agreement, checkout and issue event reconciliation, matched settlement, deduplication and disposition totals"
+    - protocol_id: cp_electricity
+      process_id: "ticket_intermediation"
+      flow_role: "Agent electricity"
+      record_type: "Meter and equipment activity record"
+      raw_fields: "Site and meter, interval and kWh, submeter and device state, measured power and hours if attributed, load and allocation coverage"
+      collection_method: "Reconcile site readings and supported attribution, remove supplier-covered and out-of-scope loads."
+      unit: "kWh"
+      frequency: "Meter interval and cohort reconciliation"
+      temporal_coverage: "Matching service activity window"
+      site_scope: "Actual agent premises or assigned self-hosted location"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter records, attributable workload evidence and reconciliation"
+    - protocol_id: cp_hosting
+      process_id: "ticket_intermediation"
+      flow_role: "Contracted hosting use"
+      record_type: "Provider activity, service boundary and usage record"
+      raw_fields: "Region, provider and service, configuration, occupied instance interval, eligible workload share, supplier inventory and represented components"
+      collection_method: "Match workload logs to supplier activity and modeled basis, separating noncomparable configurations and deduplicating covered components."
+      unit: "h"
+      frequency: "Provider usage interval and cohort reconciliation"
+      temporal_coverage: "Matching service activity window"
+      site_scope: "Actual hosting region and tenant boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider metering, contract and upstream coverage evidence"
+    - protocol_id: cp_payment
+      process_id: "ticket_intermediation"
+      flow_role: "Purchased card processing use"
+      record_type: "Pseudonymized provider operation and coverage records"
+      raw_fields: "Operation type and stable event key, eligible order link, date, state and supplier coverage"
+      collection_method: "Trace provider operations to checkout and pre-completion reversals, deduplicate same events, separate operation types and apportion supported mixed orders."
+      unit: "Item(s)"
+      frequency: "Each applicable operation and cohort reconciliation"
+      temporal_coverage: "Matching attempt activity through completion or closure"
+      site_scope: "Contracted provider scope and agent operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider activity record, upstream operation coverage and order reconciliation"
+  calculation_rules:
+    - id: normalize_ticket_cohort
+      applies_to: "all inventory rows"
+      rule: "Sum each attributed exchange separately for the reconciled cohort and divide by the positive number of distinct tickets meeting the completion criteria. Include documented same-route unsuccessful activity in each relevant numerator. Reject a zero denominator."
+      inputs:
+        - "Reconciled exchange totals"
+        - cp_ticket
+        - "positive eligible completion count"
+      output: "Exchange amount per reference flow"
+      source_ids:
+        - lyv-2024-10k
+        - tm-mobile-release
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_ticket_trace
+      applies_to: "Eligibility, completion and cohort"
+      requirement: "Preserve an auditable, access-controlled link from organizer authority to original ticket issue and collected agent fee. Publish only de-identified or aggregated evidence and report outcome totals and cohort completeness."
+      evidence: "Agreement, documented fee and issue links, channel-specific disposition register"
+    - id: dq_inventory_cover
+      applies_to: "All applicable exchanges"
+      requirement: "Reconcile sites, suppliers, physical attribution and upstream boundaries. Record actual time and geography, missing values, excluded components and justification for absence."
+      evidence: "Meters, operating and supplier coverage records, allocation reconciliation and gap disclosure"
+    - id: dq_representative_use
+      applies_to: "Dataset representativeness"
+      requirement: "Disclose whether a result is an individual offering or a defensible multi-offering average, including supported channel, event mix, demand and outcome variation and data limitations."
+      evidence: "Cohort definitions and counts, observed workload distributions, data sources and sensitivity"
+validation_rules:
+  - rule_id: vr_agency
+    applies_to: "completed_ticket_intermediation"
+    rule: "Verify organizer independence, agency authority, first-sale inventory provenance, U.S. single-event channel and actual fee collection. Identify the recipient account's operative credential availability from issue records. Reject an own-event or reseller route, standalone software or a fee-only record."
+    source_ids:
+      - unsd-cpc3-85890
+      - lyv-2024-10k
+      - tm-purchase-2021
+      - tm-mobile-release
+  - rule_id: vr_cohort
+    applies_to: "Ticket counts and matched inputs"
+    rule: "Reconcile distinct ticket outcomes, including failed, voided, open, completed and subsequent cancellation or refund states. Verify the division uses eligible individual tickets, includes allowable unsuccessful work once and uses a positive complete cohort denominator."
+    source_ids:
+      - tm-purchase-2021
+      - tm-mobile-release
+      - ec-pef-2021
+  - rule_id: vr_amounts
+    applies_to: "Inventory and linked suppliers"
+    rule: "Check per-exchange units, period and geography, matched upstream profiles, supplier overlap, and evidence for allocation and omitted exchanges. Flag material gaps for review and reject amounts derived from gross ticket value or unmatched public aggregates."
+    source_ids:
+      - lyv-2024-10k
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory of the agency service for one completed fee-bearing primary mobile admission ticket"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "A documented equivalent agency and single-event primary mobile route with matched organizational responsibilities, technology, geography and time coverage"
+  excluded_use: "Admission performance, attendance, event or venue operation, travel, resale, paper channels, separate software or financial services, or a proxy for the complete CPC subclass"
+  required_metadata: "Organizer and agent, event and route, cohort period and outcome criteria, primary and mobile release evidence, fee payer and collection evidence, attributed supply geography, supplier boundaries and reference basis"
+  required_quality_disclosure: "Disclose unmatched records and excluded activity, scope limitations, gaps in quantities and flow identities, allocation and upstream coverage, and observed variability and representativeness."
+  update_trigger: "Material change in agent or organizer responsibilities, route or release conditions, supplier infrastructure, measured activity or allocation, or availability of better flow identity and foreground evidence"
+data_sources:
+  - id: "unsd-cpc3-85890"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 457, subclass 85890](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=457)"
+    used_for: "General non-financial support intermediation scope and express inclusion of entertainment ticket reservation and sales."
+  - id: "lyv-2024-10k"
+    type: "literature"
+    reference: "[Live Nation Entertainment, FY 2024 Form 10-K](https://www.sec.gov/Archives/edgar/data/1335258/000133525825000028/lyv-20241231.htm), Part I Item 1 Ticketing and Part II Item 8, Note 1 Revenue Recognition and Note 12, Ticketing"
+    used_for: "Performed agency ticketing, own-event and third-party distinction, and mixed segment-wide fee and non-fee totals. These totals and recognition policy provide neither the eligible issue count nor physical performance for an individual channel."
+  - id: "san-antonio-tm-2003"
+    type: "official_guidance"
+    reference: "[City of San Antonio, Ticketmaster, L.L.C. Agreement Amendment and Extension, 18 December 2003, pp. 1–2, Background, Policy Analysis and Financial Impact](https://webapp1.sanantonio.gov/archivedagendas/docsguest/4ty5801%21.PDF#page=2)"
+    used_for: "Independent recipient's records of a supplied venue service, actual 2002 and 2003 charges and royalties across channels, and historical distinctions from projected 2004 and 2005 and venue counter sales."
+  - id: "anaheim-tm-2011"
+    type: "official_guidance"
+    reference: "[City of Anaheim Council Agenda Report, Licensed User Agreement, 25 January 2011, pp. 1–2, Discussion](https://local.anaheim.net/docs_agend/questys_pub/MG33247/AS33286/AS33289/AI34029/DO34030/DO_34030.PDF)"
+    used_for: "Retrospective evidence of actual separately supplied public-event ticketing at Anaheim Convention Center. The later proposed agreement terms are prospective."
+  - id: "alamodome-box-office"
+    type: "official_guidance"
+    reference: "[Alamodome Box Office Services](https://www.alamodome.com/events/box-office-services), FAQs on online inventory, digital ticket access and refunds"
+    used_for: "Recipient-side description of primary inventory, electronic credential access and refund handling. No matched order or life cycle inventory."
+  - id: "sofi-eras-2022"
+    type: "literature"
+    reference: "[SoFi Stadium, Taylor Swift, The Eras Tour, event release dated 4 November 2022 in the text](https://www.sofistadium.com/news/detail/taylor-swift-the-eras-tour-1), announcement of the added August 2023 show and ticket presale"
+    used_for: "Names the distinct producer and promoter and identifies the authorized Ticketmaster channel for the SoFi dates. Announcement of a sales route, without individual issue or payment records."
+  - id: "tm-eras-2022"
+    type: "literature"
+    reference: "[Ticketmaster Business, Taylor Swift, The Eras Tour Onsale Explained, 19 November 2022](https://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained/), sales-record subsection and ticket totals"
+    used_for: "Reports completed primary presale transactions on 15 November 2022. The aggregate across Ticketmaster dates supplies no mobile-issue, per-ticket fee reconciliation, or physical resource evidence."
+  - id: "tm-purchase-2021"
+    type: "standard"
+    reference: "[Ticketmaster, prior Standard Purchase Policy applicable from 1 January 2021](https://legal.ticketmaster.com/purchase-policy/prior-version-purchase-policy/), sections 3–6, 10–11 and 14"
+    used_for: "Historical U.S. agency terms with exceptions, order processing, fees, cancellation and electronic delivery distinctions. Check the actual contract and contemporaneous route before applying those distinctions."
+  - id: "tm-mobile-release"
+    type: "handbook"
+    reference: "[Ticketmaster Help, Why can't I access my mobile tickets yet?](https://help.ticketmaster.com/hc/en-us/articles/9715716761233-What-is-a-delivery-delay?language=en_US), delivery delay and verification"
+    used_for: "Timing of credential release and distinction between verification in progress and an operative credential available to the buyer. The support page supplies no ticket cohort or physical metrics."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021H2279), sections 3.2, 4.4, 4.5 and 4.6"
+    used_for: "Generic LCI boundary, data quality and allocation principles supporting the method. No ticket-specific rule or quantity is adopted from it."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:749619007b2bb582dec9599e82f60e47ab45b7b282cfa4aec7baa19101e7115d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7559"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7559
+          line: 59
+          column: 1
+        end:
+          offset: 10542
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The independent organizer gives the agent authority and first-sale inventory for an identified event and the declared mobile route. |\n| starting_condition_role | Admission inventory, seat or general-admission capacity, event details and purchaser order information are inputs to the service's work. Include the agent's attributable handling and the physical resources it consumes. |\n| product_classification_scope | Authorized, independent primary mobile sale intermediation for one admission with actual payment of the agent fee and an operative credential made available. |\n| recursive_input_rule | Follow one ticket or attempt through all internal handoffs once. For contracted work use the component supplier inventory on its demonstrated boundary. Use records to eliminate overlaps before linking a service dataset. |\n| upstream_dataset_requirement | Match electricity by site, supply and period. Match hosting and other purchased components by observed activity, provider boundary, region and period. Include attributable equipment, premises and other material life cycle contributions with supported backgrounds and document exclusions. |\n| disclosure | State the organizer and agent roles, ticket type and channel, the completion point, cohort and disposition counts, operating geography, hosting and network coverage, equipment treatment, exclusions and missing exchanges. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_ticket_activity` | ticket_intermediation | Include attributable offer setup and availability handling, transaction and confirmation processing, electronic issuance and delivery verification, associated customer support and fee reconciliation up to completion or terminal closure. Include retries and pre-completion void and reversal work. | `lyv-2024-10k`, `tm-purchase-2021`, `tm-mobile-release` |\n| `sb_digital_resources` | ticket_intermediation | Include the agent's equipment and premises use, attributable hosting and network activity, and each material purchased component used to perform the covered service. Reconcile whether the supplier inventory includes electricity, data transfer, equipment manufacture or support. Count each contribution once. | `ec-pef-2021` |\n| `sb_other_functions` | event, customer and separate services | Exclude event promotion and performance, venue entry and scanning, purchaser device use and travel, parking, merchandise, hospitality and insurance. Include only payment operations needed for the covered checkout and its pre-completion reversal. Exclude independent financial intermediation and subsequent custody or disposition of funds. Face value, proceeds remitted to the organizer, taxes, commissions and refunds are monetary records for tracing, outside the physical inventory. | `unsd-cpc3-85890`, `lyv-2024-10k`, `tm-purchase-2021`, `alamodome-box-office` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 342
+              line: 9
+              column: 79
+          text: "# Fee-bearing primary mobile ticket intermediation for third-party live events"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7559
+              line: 59
+              column: 1
+            end:
+              offset: 7580
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15182"
+      family: "allocation"
+      span:
+        start:
+          offset: 15182
+          line: 158
+          column: 1
+        end:
+          offset: 16486
+          line: 165
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_shared` | shared equipment, sites, suppliers and orders | Directly measure or subdivide the route and substages first. Assign shared meter or platform loads with demonstrated physical drivers, such as measured device power by logged state and duration or equivalent-configured metered instance use. For shared checkout work, use traced order activity and eligible and ineligible ticket lines. Allocate within an order by line count only when evidence supports comparable resource use across those lines. Reconcile apportioned totals, report the driver and test sensitivity. Fee or face-value shares cannot substitute for physical attribution. | `ec-pef-2021` |\n| `alloc_ticket_outcomes` | eligible-route attempts | Retain attributable pre-completion activity for failed, voided or abandoned attempts in the matched cohort. Assign them zero completed output. A completed agency service remains counted once if the event is subsequently canceled or the fee is later refunded. Record those statuses and exclude later handling from this declared completion boundary. Organizer admission performance and separate services have their own inventory. | `tm-purchase-2021`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 342
+              line: 9
+              column: 79
+          text: "# Fee-bearing primary mobile ticket intermediation for third-party live events"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15182
+              line: 158
+              column: 1
+            end:
+              offset: 15222
+              line: 158
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22428"
+      family: "validation"
+      span:
+        start:
+          offset: 22428
+          line: 192
+          column: 1
+        end:
+          offset: 23676
+          line: 200
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_agency` | completed_ticket_intermediation | Verify organizer independence, agency authority, first-sale inventory provenance, U.S. single-event channel and actual fee collection. Identify the recipient account's operative credential availability from issue records. Reject an own-event or reseller route, standalone software or a fee-only record. | `unsd-cpc3-85890`, `lyv-2024-10k`, `tm-purchase-2021`, `tm-mobile-release` |\n| `vr_cohort` | Ticket counts and matched inputs | Reconcile distinct ticket outcomes, including failed, voided, open, completed and subsequent cancellation or refund states. Verify the division uses eligible individual tickets, includes allowable unsuccessful work once and uses a positive complete cohort denominator. | `tm-purchase-2021`, `tm-mobile-release`, `ec-pef-2021` |\n| `vr_amounts` | Inventory and linked suppliers | Check per-exchange units, period and geography, matched upstream profiles, supplier overlap, and evidence for allocation and omitted exchanges. Flag material gaps for review and reject amounts derived from gross ticket value or unmatched public aggregates. | `lyv-2024-10k`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 342
+              line: 9
+              column: 79
+          text: "# Fee-bearing primary mobile ticket intermediation for third-party live events"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22428
+              line: 192
+              column: 1
+            end:
+              offset: 22450
+              line: 192
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_ticket_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_7559"
+      source_span:
+        start:
+          offset: 9128
+          line: 74
+          column: 1
+        end:
+          offset: 9532
+          line: 74
+          column: 405
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_digital_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7559"
+      source_span:
+        start:
+          offset: 9533
+          line: 75
+          column: 1
+        end:
+          offset: 9909
+          line: 75
+          column: 377
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_other_functions"
+      identity_kind: "explicit"
+      unit_id: "normative_7559"
+      source_span:
+        start:
+          offset: 9910
+          line: 76
+          column: 1
+        end:
+          offset: 10540
+          line: 76
+          column: 631
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_15182"
+      source_span:
+        start:
+          offset: 15295
+          line: 162
+          column: 1
+        end:
+          offset: 15964
+          line: 162
+          column: 670
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_ticket_outcomes"
+      identity_kind: "explicit"
+      unit_id: "normative_15182"
+      source_span:
+        start:
+          offset: 15965
+          line: 163
+          column: 1
+        end:
+          offset: 16484
+          line: 163
+          column: 520
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_agency"
+      identity_kind: "explicit"
+      unit_id: "normative_22428"
+      source_span:
+        start:
+          offset: 22523
+          line: 196
+          column: 1
+        end:
+          offset: 22954
+          line: 196
+          column: 432
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_22428"
+      source_span:
+        start:
+          offset: 22955
+          line: 197
+          column: 1
+        end:
+          offset: 23333
+          line: 197
+          column: 379
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_amounts"
+      identity_kind: "explicit"
+      unit_id: "normative_22428"
+      source_span:
+        start:
+          offset: 23334
+          line: 198
+          column: 1
+        end:
+          offset: 23674
+          line: 198
+          column: 341
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7559"
+      source_span:
+        start:
+          offset: 7559
+          line: 59
+          column: 1
+        end:
+          offset: 7580
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7559"
+      source_span:
+        start:
+          offset: 7608
+          line: 63
+          column: 1
+        end:
+          offset: 9055
+          line: 70
+          column: 238
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15182"
+      source_span:
+        start:
+          offset: 15182
+          line: 158
+          column: 1
+        end:
+          offset: 15222
+          line: 158
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22428"
+      source_span:
+        start:
+          offset: 22428
+          line: 192
+          column: 1
+        end:
+          offset: 22450
+          line: 192
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:749619007b2bb582dec9599e82f60e47ab45b7b282cfa4aec7baa19101e7115d"
+  generated_content_sha256: "sha256:0290a8ddb623d1bd7205cad49b05a5f67c96a5bcfe5361ec03b5b992b75ea893"

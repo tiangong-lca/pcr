@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-other-social-sciences
 title:
-  en-US: "Research and development services in other social sciences"
-  zh-CN: null
-status: scaffold
+  en-US: Research and development services in other social sciences
+  zh-CN: 其他社会科学研究与开发服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,49 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "81219"
-    title: "Research and development services in other social sciences"
-    mapping_type: exact
+    title: Research and development services in other social sciences
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: preparation_electricity
+      reason: Match the actual delivered low-voltage electricity interface, geography and supply period.
+    - row_id: modeling_electricity
+      reason: Match the actual modeling site electricity interface and exclude supplier-covered or separately counted electricity.
+    - row_id: modeling_workstation
+      reason: Verify the workstation manufacturing flow and the actual asset configuration and production boundary.
+    - row_id: hosted_projection_compute
+      reason: Verify the supplied virtual compute instance, actual region and infrastructure covered per vCPU-hour.
+    - row_id: hosted_projection_storage
+      reason: Verify the occupied storage service, actual region and replication boundary per occupied GB-hour.
+    - row_id: handoff_electricity
+      reason: Match the actual handoff site electricity interface and reconcile overlapping meter coverage.
+    - row_id: handoff_paper
+      reason: Verify the supplied uncoated office paper grade and production boundary.
+    - row_id: discarded_handoff_paper
+      reason: Verify the separately discarded paper grade, destination and treatment boundary.
+    - row_id: accepted_projection_package
+      reason: No scope-matched public exchange UUID is verified for an externally supplied and accepted original comparative cohort population projection package.
+  evidence_limitations:
+    - The April 2015 Pew report credits, documents and uses original projection calculations from the IIASA Age and Cohort Change project. CORDIS records the project collaboration. Neither verifies a signed or financial acceptance record, the exact private handoff contents, or the service terms.
+    - The example does not establish any foreground amount, environmental factor, representative range or actual resource service in the inventory cards. Require matched study records, physical quantities and supplier coverage.
+    - Use only approved aggregate observations in the foreground package. Verify provenance, disclosure controls and permissions at the declared aggregation and version. No individual-level historical records are part of this PCR.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T19:50:05Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-031.md#cpc-81219
+    code: "81219"
+    mapping_type: narrower
+    scope: One recipient-accepted original comparative demographic cohort projection contribution with an unresolved question and defined population, geotemporal and scenario scope. Includes authorized existing data preparation and model-specific handoff through the accepted version.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-031.json

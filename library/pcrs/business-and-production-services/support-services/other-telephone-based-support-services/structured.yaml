@@ -1,10 +1,857 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85929"
-  title: "Other telephone-based support services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.other-telephone-based-support-services"
+  classification_refs: "CPC 3.0 85929, narrower than the full subclass"
+  covered_products: "Live outsourced non-urgent after-hours business answering with an independently verified electronic message delivered for the same connected call"
+  excluded_products: "Unanswered or abandoned calls, transfers alone, software-only voicemail, telecommunications output, outbound work, wake-up service, sales, inquiries, orders and appointments, emergencies and clinical service"
+  representative_product: "One connected call answered by a person and matched to one verified message receipt by the subscribed client's designated function"
+  production_route: "Staff the contracted answering period → record an eligible connected live call → verify electronic message delivery and any correction → reconcile one successful handoff"
+  market_state: "Delivered and reconciled answer-and-message service, with recipient-side confirmation"
+functional_unit:
+  what: "Answer one qualifying inbound after-hours business call by a live operator and electronically deliver the message to the subscribed client's designated receiving function"
+  how_much: "One connected call with a completed live answer and one verified handoff"
+  how_well: "The same opaque call key links the eligible live answer within the agreed after-hours window to recipient-side receipt by the declared cutoff. Any material delivery discrepancy is corrected or ruled out by reconciliation."
+  how_long_or_cycle: "The active service starts at the verified live answer and ends with confirmed receipt and resolution of linked handoff discrepancies at the declared observation cutoff. Include attributable staffed capacity from the matched period."
+  reference_flow_link: "delivered_answer"
+system_boundary:
+  rules:
+    - rule_id: boundary_staffed_readiness
+      applies_to: "foreground_system_boundary"
+      rule: "Keep the provider's actual contracted after-hours staffed readiness and attributable waiting capacity in the foreground. Meter or allocate observable resource use in the same staffing period. Do not infer hours, staffing or call duration from case publicity."
+      source_ids:
+        - answerconnect-twomovers-case
+        - ghg-product-standard-2011
+    - rule_id: boundary_live_message
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual human answering, attributable message preparation, verified electronic handoff and work on linked correction or delivery retries. Require the same eligible call and valid recipient-side confirmation. Treat unsuccessful attempts and duplicate messages as assessment records and account for their actual resource use without treating them as delivered outputs."
+      source_ids:
+        - unsd-cpc-live-answering-2025
+        - answerconnect-twomovers-case
+        - ruby-broker-network-case
+    - rule_id: boundary_other_services
+      applies_to: "foreground_system_boundary"
+      rule: "Keep the client business's response or next-day callback, call transfer alone, independent carrier activity outside purchased service scope, and further customer resolution outside this foreground. Separately assess ordered sales, advice, appointments, emergency and clinical work and standalone voicemail."
+      source_ids:
+        - unsd-cpc-live-answering-2025
+        - answerconnect-twomovers-case
+        - ruby-broker-network-case
+    - rule_id: boundary_minimized_evidence
+      applies_to: "foreground_system_boundary"
+      rule: "Use provider and recipient scope attestations and non-identifying event status. Use opaque linkage keys independent of caller number, identity and message. Keep actual device and upstream resource evidence at the level needed for the inventory. Exclude call content, audio, telephone numbers, caller and recipient personal identities, precise addresses and access or emergency information."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Actual after-hours staffed capacity is available for the subscribed business, and an eligible reportable call enters the stated service window"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Independent live answering and verified electronic message delivery for one non-urgent inbound business call"
+  recursive_input_rule: "Include attributable staffed workplace, device, connection and message workspace resources once. Link measured access and provider coverage without retaining access technology or routing information. Avoid counting bundled resource loads again."
+  upstream_dataset_requirement: "Verify resource geography, date, actual energy supply and equipment coverage, and scope and units of purchased connection and message workspace services. Identify missing upstream data."
+  disclosure: "Agreed coverage and matched cohort, accepted call and handoff counts, verification cutoff, digital correction scope, device, utility and supplier coverage, allocations and missing evidence"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Verified live telephone answer with delivered electronic business message"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "External provider and existing business service eligibility"
+    - "agreed after-hours window and ordinary non-urgent call class"
+    - "opaque call key and verified human answer"
+    - "recipient-role and electronic receipt status"
+    - "duplicate and correction status and observation cutoff"
+    - "staffed cohort and covered activity period"
+    - "resource geography at an appropriate aggregation"
+    - "infrastructure and supplier coverage and allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_answer_delivery
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_handoff to verify one qualifying connected human answer and one successful electronic message delivered to the matching recipient function."
+  - id: resource_energy
+    applies_to: "ready_electricity, answering_electricity, handoff_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use actual site and period electricity. Convert documented recorded energy units where necessary. Separate measured exchange amounts from the accepted delivery denominator."
+  - id: communications_time
+    applies_to: "inbound_voice, message_workspace"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "min or h"
+    rule: "Match delivered connected minutes and measured workspace resource hours to their respective provider inventories. Round or convert only with a documented basis. Neither service unit defines the reference count."
+  - id: device_lifetime_share
+    applies_to: "headset_manufacture, workstation_manufacture"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Allocate manufacture using attributable use and justified total lifetime use for the actual device. Record operating power within its actual facility or service boundary."
+process_map:
+  - id: ready
+    name: "Maintain verified staffed after-hours capacity"
+    inclusion: "required"
+    inclusion_condition: "The eligible service's actual staffed readiness period and common resource loads are recorded"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: answer
+    name: "Answer a connected non-urgent business call"
+    inclusion: "required"
+    inclusion_condition: "Provider records confirm live answering within the agreed service scope"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: deliver
+    name: "Deliver the electronic message and reconcile receipt"
+    inclusion: "required"
+    inclusion_condition: "Actual receipt and any corrections match the same qualifying answered call"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: ready
+    label: "Maintain verified staffed after-hours capacity"
+    inputs:
+      product:
+        - row_id: ready_electricity
+          role: "Staffed readiness alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual provider workspace electricity attributable to staffed readiness, including verified waiting loads. Exclude already assigned active power from this shared load. Allocate shared readiness with an evidenced staffed workplace resource driver and an observed period."
+          amount:
+            expression: "Attributable measured staffed readiness electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ready_power
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: answer
+    label: "Answer a connected non-urgent business call"
+    inputs:
+      product:
+        - row_id: answering_electricity
+          role: "Active answering alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record provider electricity for actual active answering work. Use measured site or device records with allocation for shared loads. Reconcile overlapping workplace, readiness and purchased service amounts."
+          amount:
+            expression: "Attributable measured active answering electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_answer_power
+              source_ids: []
+            ranges: []
+        - row_id: inbound_voice
+          role: "Purchased inbound telephone connection"
+          name: "Inbound telephone voice connection service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "When purchased separately for this work, use actual measured connected voice minutes and the corresponding service inventory. Account for already covered power and infrastructure once. Record quantity and scope without dialled numbers, external addresses or access details."
+          amount:
+            expression: "Attributable delivered connection minutes per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_voice
+              source_ids: []
+            ranges: []
+        - row_id: headset_manufacture
+          role: "Operator headset manufacture share"
+          name: "Operator telephone headset"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "If used, assign the attributable manufacture share for the actual operator headset across its supported lifetime use. Document coverage independently of a supplier bundle. Operational loads are within the relevant electricity or purchased service boundary."
+          amount:
+            expression: "Attributable headset manufacture share per reference flow."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_headset
+              source_ids: []
+            ranges: []
+        - row_id: workstation_manufacture
+          role: "Operator workstation manufacture share"
+          name: "Desktop operator workstation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When a workstation is actually used, allocate its verified manufacturing inventory once across all attributable stages and supported lifetime use. Reconcile standby or support uses in the same device total."
+          amount:
+            expression: "Attributable workstation manufacture share per reference flow."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: deliver
+    label: "Deliver the electronic message and reconcile receipt"
+    inputs:
+      product:
+        - row_id: handoff_electricity
+          role: "Message handoff alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure or allocate actual provider power for message preparation, handoff confirmation and related corrections. Reconcile shared meters and purchased platform scope before including additional quantities."
+          amount:
+            expression: "Attributable measured handoff electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff_power
+              source_ids: []
+            ranges: []
+        - row_id: message_workspace
+          role: "Purchased message delivery workspace hosting"
+          name: "Electronic message workspace hosting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "If separately purchased and actually used, account for attributable hosted workspace resource hours through handoff, including the observed relevant verification and correction loads. Match capacity and compatible provider inventory. Keep only resource and coverage records."
+          amount:
+            expression: "Attributable measured delivery workspace resource hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_workspace
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_answer
+          role: "Verified live telephone answer with delivered electronic business message"
+          name: "Verified live telephone answer with delivered electronic business message"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Recognize one when the actual connected call received a human answer within the scoped service and evidence shows that its valid message reached the client's designated receiving function. Resolve linked duplicates and material handoff mismatches within the observed cutoff. A later callback is independent."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff
+              source_ids:
+                - answerconnect-twomovers-case
+                - ruby-broker-network-case
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_period
+    applies_to: "foreground_burden_allocation"
+    rule: "Separate directly measured active answering, handoff and staffed-ready loads where feasible. For the remaining shared resource, allocate to the actual contracted cohorts using demonstrated usage drivers, such as supported reserved operator-seat minutes for shared standby or occupied equipment use for shared active load. Use totals for the same metered service period."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: allocation_unsuccessful
+    applies_to: "foreground_burden_allocation"
+    rule: "Reconcile disconnected, abandoned, wrong-scope, duplicate and undelivered events and any rework separately. Include actual in-scope unsuccessful work in the contracted period resource inventory where causally attributable. Eligible successfully delivered calls alone form the accepted output denominator. Keep zero-success periods in resource reporting with no normalized output for that period."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: allocation_deduplicate
+    applies_to: "foreground_burden_allocation"
+    rule: "Count each meter, device share or supplier coverage once. Subdivide bundle coverage before estimating any residual workload. Use measured resource drivers and documented reservations. Fees and advertised staffing or call volumes do not measure usage."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_ready_power
+      process_id: "ready"
+      flow_role: "ready_electricity"
+      record_type: "Meter and aggregate staffing records"
+      raw_fields: "Site class, energy, period, actual staffed ready time and shared use driver, active loads separated"
+      collection_method: "Reconcile observed readiness and staffed capacity with measured site resource use"
+      unit: "kWh"
+      frequency: "Each measured staffing period"
+      temporal_coverage: "Actual declared coverage and readiness"
+      site_scope: "Provider workspace aggregate geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, non-identifying staffing and allocation record"
+    - protocol_id: cp_answer_power
+      process_id: "answer"
+      flow_role: "answering_electricity"
+      record_type: "Meter or bill and aggregate answering work log"
+      raw_fields: "Site class, kWh, period, actual activity and total driver, shared meter scope"
+      collection_method: "Reconcile actual active work with metered resources and deduct overlapping readiness"
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Live answering period tied to the cohort"
+      site_scope: "Actual provider operation geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter evidence and role and workload record"
+    - protocol_id: cp_voice
+      process_id: "answer"
+      flow_role: "inbound_voice"
+      record_type: "Supplier duration and boundary record"
+      raw_fields: "Service period, measured connected minutes, attributable use, included resource boundary"
+      collection_method: "Match actual delivered duration to supplier unit and approved scope using aggregate records"
+      unit: "min"
+      frequency: "Each measured or billed period"
+      temporal_coverage: "Qualifying period and connected activity"
+      site_scope: "Verified service region at aggregate level"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier scope, metered duration and allocation evidence"
+    - protocol_id: cp_headset
+      process_id: "answer"
+      flow_role: "headset_manufacture"
+      record_type: "Equipment register and use record"
+      raw_fields: "Headset asset profile, attributable device use, lifetime use and covered work"
+      collection_method: "Reconcile same-device attributable and total lifetime use and match manufacture inventory"
+      unit: "Item(s)"
+      frequency: "Each device in the period"
+      temporal_coverage: "Work window across attributable stages"
+      site_scope: "Covered operating device scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Equipment record and supported manufacture and lifetime-use evidence"
+    - protocol_id: cp_workstation
+      process_id: "answer"
+      flow_role: "workstation_manufacture"
+      record_type: "Equipment register and use record"
+      raw_fields: "Workstation scope, actual use and supported lifetime-use basis, supplier overlap"
+      collection_method: "Allocate actual attributable use using verified lifetime use for each asset once"
+      unit: "Item(s)"
+      frequency: "Each device in the period"
+      temporal_coverage: "Attributable work across all covered stages"
+      site_scope: "Actual provider workstation scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset and use record and compatible manufacturing inventory"
+    - protocol_id: cp_handoff_power
+      process_id: "deliver"
+      flow_role: "handoff_electricity"
+      record_type: "Power and delivery workload record"
+      raw_fields: "Site class, interval, kWh, attributable handoff, correction and shared use totals"
+      collection_method: "Match delivery and correction work to energy evidence and remove prior accounted shares"
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Preparation of message through handoff observation cutoff"
+      site_scope: "Covered provider operations geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, matching activity and resource coverage ledger"
+    - protocol_id: cp_workspace
+      process_id: "deliver"
+      flow_role: "message_workspace"
+      record_type: "Supplier workload and service record"
+      raw_fields: "Provider region and capacity, measured resource hours, scope and included resources"
+      collection_method: "Reconcile actual hosting activity with compatible allocated supplier inventory and other included resources"
+      unit: "h"
+      frequency: "Each applicable measured period"
+      temporal_coverage: "Handoff and correction through observation cutoff"
+      site_scope: "Verified supplier region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted resource record and documented provider boundary"
+    - protocol_id: cp_handoff
+      process_id: "deliver"
+      flow_role: "delivered_answer"
+      record_type: "Paired non-identifying activity and delivery status records"
+      raw_fields: "Opaque call key, subscribed service eligibility, live answer flag, recipient role and verified delivered status, duplication and correction outcome, cutoff status"
+      collection_method: "Match the same eligible call to verified recipient-side receipt after resolving duplicate or identified delivery errors. Use agreed cutoff."
+      unit: "Item(s)"
+      frequency: "Once per eligible closed handoff"
+      temporal_coverage: "Covered answer and electronic delivery interval"
+      site_scope: "Provider and designated receiving function records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Paired status and receipt evidence, scope confirmation and cutoff reconciliation"
+  calculation_rules:
+    - id: count_delivered_answer
+      applies_to: "delivered_answer"
+      rule: "Count one after cp_handoff confirms eligible live answer and verified electronic receipt. Group duplicates and corrections under the same opaque call key."
+      inputs:
+        - cp_handoff
+      output: "Accepted answer count in Item(s)"
+      source_ids: []
+    - id: allocate_work_period
+      applies_to: "ready_electricity, answering_electricity, inbound_voice, headset_manufacture, workstation_manufacture, handoff_electricity, message_workspace"
+      rule: "Sum measured directly assigned loads and nonoverlapping shared portions. Multiply remaining measured common use by attributable driver divided by the corresponding total driver. Use documented lifetime use for manufacture. Divide the eligible cohort amounts by its verified delivered answer count when positive. Preserve the exchange numerator unit."
+      inputs:
+        - cp_ready_power
+        - cp_answer_power
+        - cp_voice
+        - cp_headset
+        - cp_workstation
+        - cp_handoff_power
+        - cp_workspace
+        - cp_handoff
+      output: "Recorded physical or service exchange amount per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: quality_eligible_delivered
+      applies_to: "delivered_answer"
+      requirement: "Verify external service and after-hours eligibility, connected human answer and one matched recipient-side electronic message receipt. Document corrections and observation completeness."
+      evidence: "Approved scope and paired non-identifying event and receipt evidence"
+    - id: quality_cohort_reconciliation
+      applies_to: "all inventory rows"
+      requirement: "Reconcile agreed period and actual staffing, connected and unserved activity, upstream overlap and measured unit. Keep failed case and missing-resource status distinct."
+      evidence: "Measured resource and staffing records, cohort counts, allocation and supplier coverage evidence"
+    - id: quality_privacy
+      applies_to: "all inventory rows"
+      requirement: "Store only limited opaque keys, permitted scope or status and resource records. Exclude caller and recipient contact details, content or audio, precise addresses or access methods, security and urgent or clinical information."
+      evidence: "Minimized data fields and non-identifying proof of receipt and scope"
+validation_rules:
+  - rule_id: validate_live_and_received
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm one actual live answered inbound ordinary call in scope and one reconciled electronic message received by the designated client function. Online claims, queued delivery, missed calls and transfer-only events do not count. A client callback has no eligibility role."
+    source_ids:
+      - unsd-cpc-live-answering-2025
+      - answerconnect-twomovers-case
+      - ruby-broker-network-case
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify subscribed external service, actual after-hours coverage, ordinary business and message-only scope. Exclude transaction handling, advice, urgent or clinical work, and standalone communications services."
+    source_ids:
+      - unsd-cpc-live-answering-2025
+  - rule_id: validate_resource_match
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify an accepted one-item denominator and matched measured numerator units. Reconcile idle staffing, active work, failed or corrective activities and supplier scopes before reporting the footprint."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: validate_safe_reporting
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify privacy-minimized evidence and check that coverage gaps, unavailable amounts and measured absence are separately recorded. The footprint remains incomplete if a material resource or receipt proof lacks support."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Unit process or linked foreground inventory for one verified after-hours live answering and electronic message delivery service"
+  downstream_use: "Environmental modelling of comparable outsourced answering and message handoff"
+  allowed_use: "Equivalent subscribed client role, non-urgent answer and receipt scope, staffed coverage and resource allocation"
+  excluded_use: "Caller or recipient follow-up, telecom infrastructure alone, voicemail software alone, substantive customer service, urgent or clinical work, or communications or security design"
+  required_metadata: "Reference qualifier set, scope and opaque status linkage, receipt cutoff, aggregate resource geography, workload and supplier boundary and allocation"
+  required_quality_disclosure: "Actual staffed and shared coverage, unserved and corrected events, resource estimates, unsupported scope and traceable uncertainty"
+  update_trigger: "Changes in service hours, client and provider roles, delivery acceptance, supplier boundaries, device or energy use and measured activity coverage"
+data_sources:
+  - id: "unsd-cpc-live-answering-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=458), p. 458, subclasses 85921 and 85929"
+    used_for: "Telephone answering and distinctions from order taking, providing information and telemarketing"
+  - id: "answerconnect-twomovers-case"
+    type: "literature"
+    reference: "[AnswerConnect, Movers Opt for Live Answering After Hours](https://www.answerconnect.com/blog/client-stories/moving-company-opts-for-live-answering-after-hours/), opening franchise account and after-hours live answering section"
+    used_for: "Historical independent provider and subscribed recipient, live answering and actual electronic message receipt, with prior voicemail and later response treated separately"
+  - id: "ruby-broker-network-case"
+    type: "literature"
+    reference: "[Ruby, The Broker Network case study](https://assets.ruby.com/hubfs/Downloadable%20Assets/Case%20Studies/Case_Study_Broker_Network.pdf#page=2), p. 2, client statements on live overflow answering and message forwarding"
+    used_for: "Corroborates live answering, message handoff to a recipient function and separate client follow-up, without proving channel or matched after-hours call"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf#page=65), Ch. 9, tables 9.1–9.2"
+    used_for: "Resource subdivision and causal attribution of shared loads"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:48e1b8498a53f78152454a868fa1d856fa53a33f04b43bffe3d91a37f93a7357"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7043"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7043
+          line: 60
+          column: 1
+        end:
+          offset: 9943
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual after-hours staffed capacity is available for the subscribed business, and an eligible reportable call enters the stated service window |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Independent live answering and verified electronic message delivery for one non-urgent inbound business call |\n| recursive_input_rule | Include attributable staffed workplace, device, connection and message workspace resources once. Link measured access and provider coverage without retaining access technology or routing information. Avoid counting bundled resource loads again. |\n| upstream_dataset_requirement | Verify resource geography, date, actual energy supply and equipment coverage, and scope and units of purchased connection and message workspace services. Identify missing upstream data. |\n| disclosure | Agreed coverage and matched cohort, accepted call and handoff counts, verification cutoff, digital correction scope, device, utility and supplier coverage, allocations and missing evidence |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_staffed_readiness` | Keep the provider's actual contracted after-hours staffed readiness and attributable waiting capacity in the foreground. Meter or allocate observable resource use in the same staffing period. Do not infer hours, staffing or call duration from case publicity. | answerconnect-twomovers-case, ghg-product-standard-2011 |\n| `boundary_live_message` | Include actual human answering, attributable message preparation, verified electronic handoff and work on linked correction or delivery retries. Require the same eligible call and valid recipient-side confirmation. Treat unsuccessful attempts and duplicate messages as assessment records and account for their actual resource use without treating them as delivered outputs. | unsd-cpc-live-answering-2025, answerconnect-twomovers-case, ruby-broker-network-case |\n| `boundary_other_services` | Keep the client business's response or next-day callback, call transfer alone, independent carrier activity outside purchased service scope, and further customer resolution outside this foreground. Separately assess ordered sales, advice, appointments, emergency and clinical work and standalone voicemail. | unsd-cpc-live-answering-2025, answerconnect-twomovers-case, ruby-broker-network-case |\n| `boundary_minimized_evidence` | Use provider and recipient scope attestations and non-identifying event status. Use opaque linkage keys independent of caller number, identity and message. Keep actual device and upstream resource evidence at the level needed for the inventory. Exclude call content, audio, telephone numbers, caller and recipient personal identities, precise addresses and access or emergency information. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 168
+              line: 8
+              column: 1
+            end:
+              offset: 232
+              line: 8
+              column: 65
+          text: "# After-hours live business call answering with message delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7043
+              line: 60
+              column: 1
+            end:
+              offset: 7064
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17652"
+      family: "allocation"
+      span:
+        start:
+          offset: 17652
+          line: 227
+          column: 1
+        end:
+          offset: 18912
+          line: 235
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocation_period` | Separate directly measured active answering, handoff and staffed-ready loads where feasible. For the remaining shared resource, allocate to the actual contracted cohorts using demonstrated usage drivers, such as supported reserved operator-seat minutes for shared standby or occupied equipment use for shared active load. Use totals for the same metered service period. | ghg-product-standard-2011 |\n| `allocation_unsuccessful` | Reconcile disconnected, abandoned, wrong-scope, duplicate and undelivered events and any rework separately. Include actual in-scope unsuccessful work in the contracted period resource inventory where causally attributable. Eligible successfully delivered calls alone form the accepted output denominator. Keep zero-success periods in resource reporting with no normalized output for that period. | ghg-product-standard-2011 |\n| `allocation_deduplicate` | Count each meter, device share or supplier coverage once. Subdivide bundle coverage before estimating any residual workload. Use measured resource drivers and documented reservations. Fees and advertised staffing or call volumes do not measure usage. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 168
+              line: 8
+              column: 1
+            end:
+              offset: 232
+              line: 8
+              column: 65
+          text: "# After-hours live business call answering with message delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17652
+              line: 227
+              column: 1
+            end:
+              offset: 17692
+              line: 227
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25429"
+      family: "validation"
+      span:
+        start:
+          offset: 25429
+          line: 265
+          column: 1
+        end:
+          offset: 26678
+          line: 274
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_live_and_received` | Confirm one actual live answered inbound ordinary call in scope and one reconciled electronic message received by the designated client function. Online claims, queued delivery, missed calls and transfer-only events do not count. A client callback has no eligibility role. | unsd-cpc-live-answering-2025, answerconnect-twomovers-case, ruby-broker-network-case |\n| `validate_scope` | Verify subscribed external service, actual after-hours coverage, ordinary business and message-only scope. Exclude transaction handling, advice, urgent or clinical work, and standalone communications services. | unsd-cpc-live-answering-2025 |\n| `validate_resource_match` | Verify an accepted one-item denominator and matched measured numerator units. Reconcile idle staffing, active work, failed or corrective activities and supplier scopes before reporting the footprint. | ghg-product-standard-2011 |\n| `validate_safe_reporting` | Verify privacy-minimized evidence and check that coverage gaps, unavailable amounts and measured absence are separately recorded. The footprint remains incomplete if a material resource or receipt proof lacks support. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 168
+              line: 8
+              column: 1
+            end:
+              offset: 232
+              line: 8
+              column: 65
+          text: "# After-hours live business call answering with message delivery"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25429
+              line: 265
+              column: 1
+            end:
+              offset: 25451
+              line: 265
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_staffed_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 8244
+          line: 75
+          column: 1
+        end:
+          offset: 8595
+          line: 75
+          column: 352
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_live_message"
+      identity_kind: "explicit"
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 8596
+          line: 76
+          column: 1
+        end:
+          offset: 9086
+          line: 76
+          column: 491
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_other_services"
+      identity_kind: "explicit"
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 9087
+          line: 77
+          column: 1
+        end:
+          offset: 9512
+          line: 77
+          column: 426
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_minimized_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 9513
+          line: 78
+          column: 1
+        end:
+          offset: 9941
+          line: 78
+          column: 429
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_period"
+      identity_kind: "explicit"
+      unit_id: "normative_17652"
+      source_span:
+        start:
+          offset: 17746
+          line: 231
+          column: 1
+        end:
+          offset: 18169
+          line: 231
+          column: 424
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_unsuccessful"
+      identity_kind: "explicit"
+      unit_id: "normative_17652"
+      source_span:
+        start:
+          offset: 18170
+          line: 232
+          column: 1
+        end:
+          offset: 18625
+          line: 232
+          column: 456
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_deduplicate"
+      identity_kind: "explicit"
+      unit_id: "normative_17652"
+      source_span:
+        start:
+          offset: 18626
+          line: 233
+          column: 1
+        end:
+          offset: 18910
+          line: 233
+          column: 285
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_live_and_received"
+      identity_kind: "explicit"
+      unit_id: "normative_25429"
+      source_span:
+        start:
+          offset: 25505
+          line: 269
+          column: 1
+        end:
+          offset: 25899
+          line: 269
+          column: 395
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_25429"
+      source_span:
+        start:
+          offset: 25900
+          line: 270
+          column: 1
+        end:
+          offset: 26163
+          line: 270
+          column: 264
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_match"
+      identity_kind: "explicit"
+      unit_id: "normative_25429"
+      source_span:
+        start:
+          offset: 26164
+          line: 271
+          column: 1
+        end:
+          offset: 26423
+          line: 271
+          column: 260
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_safe_reporting"
+      identity_kind: "explicit"
+      unit_id: "normative_25429"
+      source_span:
+        start:
+          offset: 26424
+          line: 272
+          column: 1
+        end:
+          offset: 26676
+          line: 272
+          column: 253
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 7043
+          line: 60
+          column: 1
+        end:
+          offset: 7064
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7043"
+      source_span:
+        start:
+          offset: 7092
+          line: 64
+          column: 1
+        end:
+          offset: 8190
+          line: 71
+          column: 206
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17652"
+      source_span:
+        start:
+          offset: 17652
+          line: 227
+          column: 1
+        end:
+          offset: 17692
+          line: 227
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25429"
+      source_span:
+        start:
+          offset: 25429
+          line: 265
+          column: 1
+        end:
+          offset: 25451
+          line: 265
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:48e1b8498a53f78152454a868fa1d856fa53a33f04b43bffe3d91a37f93a7357"
+  generated_content_sha256: "sha256:876ffd3c5af5425e5df8dfa4d4a7e8747701e8ca29c21fa28622550d8fcf6b9d"

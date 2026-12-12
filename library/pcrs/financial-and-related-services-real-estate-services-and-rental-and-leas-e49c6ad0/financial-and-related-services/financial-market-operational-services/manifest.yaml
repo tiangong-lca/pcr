@@ -2,10 +2,11 @@ schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.financial-market-operational-services
 title:
   en-US: "Financial market operational services"
-  zh-CN: null
-status: scaffold
+  zh-CN: 金融市场运营服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +29,48 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71551"
     title: "Financial market operational services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: readiness_power
+      reason: Verify actual electricity supply, site, meter and period for operating readiness work.
+    - row_id: venue_operations_power
+      reason: Verify delivered electricity and separate facility, operator and supplier coverage.
+    - row_id: hosted_venue_compute
+      reason: Verify the actual provider compute service, resource class, unit, region and included physical exchanges.
+    - row_id: venue_server_manufacture
+      reason: Verify the actual operator-controlled server and its compatible life-cycle and lifetime service boundary.
+    - row_id: venue_reporting_storage
+      reason: Verify separate storage supplier, region, occupied volume-time and replication coverage.
+    - row_id: period_close_power
+      reason: Verify electricity supplier, actual site, work period and meter coverage for period reconciliation.
+    - row_id: period_close_workstation
+      reason: Match actual workstation, manufacturing scope and evidenced share of lifetime use.
+    - row_id: reconciled_venue_operating_month
+      reason: No scope-matched public exchange UUID is verified for one reconciled listed commodity futures venue reporting month.
+  evidence_limitations:
+    - The ICE Futures Europe FY2024 statutory strategic report and the matching September 2024 Brent futures entry evidence operator role and activity in a completed calendar month. The annual groupings include futures and options. The public monthly report is the operator's record and does not disclose a stand-alone internal close or attest to every account or activity within the reported series.
+    - HMRC documents recognition as of May 2024. This status evidence does not establish a particular month's actual delivery or resource scope.
+    - ICE Clear Europe is a distinct legal entity under the same group. Its annual cleared volumes including Brent futures and options cannot establish a matched monthly record or individual transaction for the venue activity.
+    - No matched component and site inventory, resource quantities, amount ranges, supplier coverage or deployment evidence was available for future foreground use. The operator's Directors' Report locates energy and carbon disclosures at UK group level. An annual company or group total cannot supply monthly venue-specific values.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:30:43Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.md#cpc-71551
+    code: "71551"
+    mapping_type: narrower
+    scope: 具资质的场所运营人，在一个有实际活动且完成场所结算报告对账的历月中，按独立可辨认的上市商品期货产品范围提供的一项运营服务。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.json

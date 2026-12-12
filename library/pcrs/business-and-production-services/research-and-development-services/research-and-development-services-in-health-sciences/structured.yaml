@@ -1,10 +1,764 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81143"
-  title: "Research and development services in health sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-health-sciences"
+  classification_refs: "CPC 3.0 81143, narrower original retrospective population health comparison for ambient heat or cold"
+  covered_products: "One separately scoped, completed, delivered and accepted original epidemiological research package comparing ambient temperature exposure and an aggregate population health outcome using authorized existing observations"
+  excluded_products: "Original health registration and observation collection, routine statistical monitoring, forecasts and alert operation, direct care, general ecology or meteorological studies, infectious-disease or biomedical research, and the whole supporting grant"
+  representative_product: "Accepted ambient-temperature and population-health epidemiological research package"
+  production_route: "Authorized research scope → prepare and verify permitted aggregate inputs → complete the comparison and document uncertainty → deliver, accept and close the work package"
+  market_state: "Distinct research service with a named provider and authorized recipient, separately identifiable work and a versioned accepted deliverable"
+functional_unit:
+  what: "Deliver completed original research on a defined relationship between ambient heat or cold and an aggregate population health outcome"
+  how_much: "One separately scoped, completed and accepted research package with a recorded deliverable version"
+  how_well: "Document the research uncertainty, temperature comparison, covered population, place and observation period, authorized aggregate basis, completed analysis, findings and limitations, and recipient acceptance"
+  how_long_or_cycle: "From package authorization and attributable preparation through delivery, acceptance and attributable closeout up to the declared inventory cut-off"
+  reference_flow_link: "accepted_temperature_health_rd"
+system_boundary:
+  rules:
+    - rule_id: boundary_aggregate
+      applies_to: "Preparation and access for aggregate inputs"
+      rule: "Include separately evidenced package-caused resource use for obtaining, preparing, checking, transferring or holding the permitted aggregate inputs. Include project-specific aggregate series preparation once across the contributing providers. Keep original observation and registration activities and routinely maintained source collections outside this research inventory. Record evidence of the allowable aggregate boundary without disclosing records or access procedures."
+      source_ids:
+        - gasparrini-temperature-health-2022
+        - ons-mortality-data-access-2022
+        - ghgp-product-standard-2011
+    - rule_id: boundary_analysis
+      applies_to: "Original comparison and reporting"
+      rule: "Include attributable analytical work, verification, uncertainty assessment, revisions, recipient handoff and closeout. Include consumed resources from unsuccessful runs and rework caused by the scoped package. Distinguish the observation coverage from the actual dates and locations of the research work."
+      source_ids:
+        - gasparrini-temperature-health-2022
+        - oecd-frascati-2015
+        - ghgp-product-standard-2011
+    - rule_id: boundary_downstream
+      applies_to: "Publication and subsequent use"
+      rule: "Keep editorial publication, formal acceptance, subsequent citation and recipient implementation as separate evidence. Include attributable delivery work within the package boundary. Exclude downstream surveillance, policy implementation, care and unrelated grant work. Treat epidemiological outcomes, estimates and uncertainty as deliverable evidence. Keep funding and access fees in the accounting record and use physical or activity records to quantify the associated services."
+      source_ids:
+        - ukhsa-research-record-2022
+        - ukhsa-health-inequalities-2025
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized, individually scoped original temperature–health comparison using existing observations with approved aggregate input scope, provider, recipient and completion criteria"
+  starting_condition_role: "Foreground begins with attributable preparation and access for the authorized package and ends at delivery, acceptance and attributable closeout within the inventory cut-off"
+  product_classification_scope: "CPC 3.0 81143 narrowed to delivered original retrospective epidemiological comparison of ambient temperature and population health using permitted aggregates"
+  recursive_input_rule: "Link inventory for a matching subcontracted research or digital service at its actual interface once. Where no matching dataset is available, disaggregate attributable operations and reconcile the supplier and research-provider boundary."
+  upstream_dataset_requirement: "Match actual type, period, region, interface and supplied unit. For reused data, distinguish project-specific preparation, workspace and retention from original data production. For hosted services, identify which operational energy, facility overhead and capital burdens the linked dataset covers."
+  disclosure: "State the authorized research scope, aggregate data roles, provider and recipient responsibilities, period and real operating locations to a permissible resolution, separate delivery and acceptance, interface attribution, boundaries, unresolved material data, and cut-off."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted ambient-temperature and population-health epidemiological research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Authorized scope and package identifier"
+    - "named provider and contributing partners and authorized recipient"
+    - "original research question and temperature comparison"
+    - "aggregate health outcome and observation coverage"
+    - "evidence of permission and permitted aggregation"
+    - "versioned completed analysis with its uncertainty and limitations"
+    - "delivery and dated version-linked acceptance"
+    - "actual supply interfaces and operating period and inventory cut-off"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "accepted_temperature_health_rd"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count 1 Item(s) using cp_acceptance for one separately scoped, completed, delivered and accepted package. Match acceptance to the actual deliverable version."
+  - id: package_basis
+    applies_to: "All inventory exchanges"
+    required_property_ref:
+      name: "Accepted package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Normalize each attributable exchange to the declared reference flow. Preserve the exchange numerator unit, actual site or supplier interface and collection interval."
+  - id: energy_basis
+    applies_to: "preparation_grid_electricity, analysis_grid_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert delivered electricity from kWh to MJ using 1 kWh = 3.6 MJ after reconciling the actual meter, workload interval and supplier inclusions."
+  - id: hosted_usage_basis
+    applies_to: "secure_workspace_use, batch_compute_use, managed_storage_use"
+    required_property_ref:
+      name: "Workload activity matched to supplier inventory"
+      uuid: ""
+    required_unit: "workspace-h, CPU-core-h, or GB·h as applicable to the row"
+    rule: "Keep each service and unit distinct. Record actual workspace or job use and evidenced retention. Match the service configuration and unit to its upstream inventory and separate shared utilization from contracted capacity."
+process_map:
+  - id: prepare_aggregate_inputs
+    name: "Authorized aggregate input preparation and access"
+    inclusion: "required"
+    inclusion_condition: "Every modeled package, with applicable preparation, transfer and workspace identified by aggregate activity evidence"
+    role: "Receive or prepare the analysis-ready aggregate series and verify the authorized input boundary"
+    quantitative_reference: "per declared reference flow"
+  - id: analyze_deliver_close
+    name: "Comparative analysis, delivery and closeout"
+    inclusion: "required"
+    inclusion_condition: "Every modeled package, including the resource use of applicable review, delivery and closeout activities"
+    role: "Complete original research, document findings and uncertainty, deliver the versioned work, verify acceptance and close the inventory"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: prepare_aggregate_inputs
+    label: "Authorized aggregate input preparation and access"
+    inputs:
+      product:
+        - row_id: preparation_grid_electricity
+          role: "Grid electricity for aggregate preparation"
+          name: "Grid electricity delivered at the aggregate preparation site"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Apply to electricity at the research provider's actual metered interface for attributable preparation and access work outside a linked supplier service."
+          amount:
+            expression: "Use the attributable interval electricity after eliminating overlap with analytics loads, submetered loads and electricity covered by a procured service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_preparation_electricity
+              source_ids:
+                - gasparrini-temperature-health-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: secure_workspace_use
+          role: "Procured managed secure research workspace use"
+          name: "Managed secure research workspace service"
+          flow_type: "product"
+          property_unit: "Active workspace time / workspace-h"
+          description: "Apply where an external provider delivers a separately evidenced managed secure workspace for access to or preparation of permitted aggregates. Use only aggregate records of workspace activity and service scope."
+          amount:
+            expression: "Sum attributable, non-duplicated active workspace hours for the matched configuration and interval. Include reserved idle time only where the inventory represents actual dedicated capacity and documents its physical attribution separately."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_workspace
+              source_ids:
+                - ons-mortality-data-access-2022
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: analyze_deliver_close
+    label: "Comparative analysis, delivery and closeout"
+    inputs:
+      product:
+        - row_id: analysis_grid_electricity
+          role: "Grid electricity for analysis and delivery"
+          name: "Grid electricity delivered at the analysis site"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Apply to the research provider's metered electricity for the actual analytical, verification, delivery and closeout work outside a linked supplier service."
+          amount:
+            expression: "Quantify attributable electricity by disjoint meter and interval, including evidenced failed or repeated work caused by the package."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_analysis_electricity
+              source_ids:
+                - gasparrini-temperature-health-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: batch_compute_use
+          role: "Separately procured batch CPU computing"
+          name: "Batch CPU computing service"
+          flow_type: "product"
+          property_unit: "Allocated CPU core time / CPU-core-h"
+          description: "Apply only for a distinct supplied batch CPU service with a compatible upstream dataset and documented use. Delimit provider energy, facility overhead and equipment coverage before linking it."
+          amount:
+            expression: "Sum the product of allocated cores and evidenced occupied hours by compatible service configuration, including attributable repeated or unsuccessful work. Keep actual and virtual core bases distinct."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_batch_compute
+              source_ids:
+                - gasparrini-temperature-health-2022
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: managed_storage_use
+          role: "Separately procured digital storage"
+          name: "Managed digital storage service"
+          flow_type: "product"
+          property_unit: "Stored data volume over time / GB·h"
+          description: "Apply to separately evidenced procured storage used during preparation, analysis and attributable retention through the cut-off, where it is outside the linked workspace or batch computing inventory."
+          amount:
+            expression: "Sum the average attributable occupied GB multiplied by hours for each matched interval. Use the supplier's stated decimal capacity basis and include replicated quantities only in accordance with its documented accounting boundary."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_temperature_health_rd
+          role: "Accepted epidemiological research package"
+          name: "Accepted ambient-temperature and population-health epidemiological research package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use a version-linked acceptance record and a separately bounded authorized comparison. Count the completed and accepted package once and consolidate revisions and publications of that same package. Record public dissemination and subsequent use separately."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - gasparrini-temperature-health-2022
+                - ukhsa-health-inequalities-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_interfaces
+    applies_to: "Shared preparation, workspace, compute, storage and equipment"
+    rule: "Separate dedicated work and remove resources already included in the linked upstream service. Attribute residual common resources with a causal physical driver on the same interface and period, such as verified workload energy, active workspace occupancy for time-related loads, or occupied capacity-time for storage. Apply shared equipment on a documented share of lifetime use. Reconcile usage by provider and interface to the corresponding measured or supplier total and disclose the driver, denominator and uncertainty."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocation_outputs
+    applies_to: "Heat and cold results, reports and separately bounded outputs"
+    rule: "Assign resources for outputs within one authorized scope to its single accepted package. For distinct accepted work packages, subdivide dedicated activities before sharing any remaining joint resource on a justified physical basis. Keep fees, funding, outcome counts, numbers of figures and counts of data records outside allocation weights. Omit credits for avoided outcomes or downstream policy use."
+    source_ids:
+      - gasparrini-temperature-health-2022
+      - ukhsa-health-inequalities-2025
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_preparation_electricity
+      process_id: "prepare_aggregate_inputs"
+      flow_role: "Electricity for incremental aggregate preparation and access"
+      record_type: "Meter and authorized aggregate activity summaries"
+      raw_fields: "Package and approved aggregate scope, actual interface and interval, kWh, preparation duty and overlap flags"
+      collection_method: "Match aggregate preparation activity to metered energy or independently supported power and time, and reconcile shared and supplier-covered loads."
+      unit: "kWh"
+      frequency: "Each compatible meter or workload interval"
+      temporal_coverage: "Authorized package preparation through delivery of analysis-ready inputs"
+      site_scope: "Actual provider metering interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Verified meter or load evidence, reconciliation and traceable workload scope"
+    - protocol_id: cp_workspace
+      process_id: "prepare_aggregate_inputs"
+      flow_role: "Managed secure research workspace"
+      record_type: "Aggregate supplier usage and service scope statement"
+      raw_fields: "Approved scope, package, provider, actual supply region at the permitted resolution, workspace configuration, aggregate active hours by period, any separately documented reservation and included services"
+      collection_method: "Reconcile attributable workspace use to provider totals and document any separate dedicated capacity and overlap with other services. Keep operational access details out of the inventory."
+      unit: "workspace-h"
+      frequency: "Each qualifying provider reporting interval"
+      temporal_coverage: "Package-specific preparation and access activity"
+      site_scope: "Actual workspace supplier boundary"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Supplier scope, time evidence and check for overlap or reserve allocation"
+    - protocol_id: cp_analysis_electricity
+      process_id: "analyze_deliver_close"
+      flow_role: "Electricity for attributable analysis and delivery"
+      record_type: "Meter and aggregate workload summaries"
+      raw_fields: "Package, report stage and interval, site electricity interface, kWh, allocated work, interval overlaps and supplier coverage"
+      collection_method: "Reconcile attributable metering or verified power and time across analysis, review, delivery and closeout. Separate supplier-covered use."
+      unit: "kWh"
+      frequency: "Each compatible meter or workload interval"
+      temporal_coverage: "Analysis through attributable closeout"
+      site_scope: "Actual provider metering interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter reconciliation, workload evidence and overlap check"
+    - protocol_id: cp_batch_compute
+      process_id: "analyze_deliver_close"
+      flow_role: "Separately supplied batch CPU activity"
+      record_type: "Aggregate workload and supplier scope summaries"
+      raw_fields: "Package, supplier, region, configuration, actual occupied hours, allocated cores, core basis, period, included energy and equipment scope"
+      collection_method: "Deduplicate attributable job activity and reconcile summary totals, including retries and failed work, to a compatible supplier inventory per core-hour."
+      unit: "CPU-core-h"
+      frequency: "Each compatible workload reporting interval"
+      temporal_coverage: "Authorized analysis, verification and revisions"
+      site_scope: "Actual batch computing supplier interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Matched physical or virtual core basis, supplier system boundary and confirmed activity"
+    - protocol_id: cp_storage
+      process_id: "analyze_deliver_close"
+      flow_role: "Separately supplied attributable storage"
+      record_type: "Aggregate occupancy and retention summaries"
+      raw_fields: "Package, supplier, region, service configuration, attributable occupied GB by period, interval hours, replication boundary and applicable retention end date"
+      collection_method: "Match actual average occupied volume and retention time to the supplier storage accounting basis, and reconcile any included or duplicate burden."
+      unit: "GB·h"
+      frequency: "Each consistent storage reporting interval"
+      temporal_coverage: "Preparatory storage through attributable retention within the cut-off"
+      site_scope: "Actual storage supplier interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Occupancy evidence, matched capacity unit and retention record"
+    - protocol_id: cp_acceptance
+      process_id: "analyze_deliver_close"
+      flow_role: "Completed, delivered and accepted research package"
+      record_type: "Authorized brief, aggregate completion record, delivery receipt and recipient acknowledgement or contract sign-off"
+      raw_fields: "Package ID, authorized question and parties, actual aggregate coverage, output ID and version, reported uncertainty and limitations, delivery and acceptance dates and evidence"
+      collection_method: "Match the authorized brief and completed work to the exact version, recipient receipt and dated acceptance. Reconcile copies, amendments and public dissemination to that same work package."
+      unit: "Item(s)"
+      frequency: "Once per accepted package"
+      temporal_coverage: "Authorization through acceptance and declared inventory closeout"
+      site_scope: "Research provider, suppliers and authorized recipient"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Version-linked authorization and acceptance, documented comparison and completed work"
+  calculation_rules:
+    - id: calc_energy
+      applies_to: "preparation_grid_electricity, analysis_grid_electricity"
+      rule: "Sum attributable electricity in kWh by disjoint meter interface and compatible intervals for each process, then multiply by 3.6 to obtain MJ. Trace any shared share to its physical driver and exclude supplier-covered amounts."
+      inputs:
+        - cp_preparation_electricity
+        - cp_analysis_electricity
+      output: "MJ per declared reference flow, separately by actual interface"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_hosted_usage
+      applies_to: "secure_workspace_use, batch_compute_use, managed_storage_use"
+      rule: "Sum disjoint attributable workspace hours. Separately sum allocated cores multiplied by occupied hours for each compatible compute configuration and average occupied GB multiplied by hours for each compatible storage interval. Reconcile actual and reserved or replicated amounts to the matched accounting boundary."
+      inputs:
+        - cp_workspace
+        - cp_batch_compute
+        - cp_storage
+      output: "workspace-h, CPU-core-h, or GB·h per declared reference flow by supplying interface"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_delivery
+      applies_to: "accepted_temperature_health_rd"
+      rule: "Count one accepted versioned package per authorized research scope using its matched completion, delivery and acceptance evidence. Match every inventory numerator to that one reference denominator."
+      inputs:
+        - cp_acceptance
+      output: "1 Item(s) per declared reference flow"
+      source_ids:
+        - gasparrini-temperature-health-2022
+        - ukhsa-health-inequalities-2025
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "Original work and acceptance"
+      requirement: "Verify the separately scoped original question, permitted aggregate basis, covered comparison and completed work, and version-linked acceptance. Distinguish observed period, period of research operations, and cut-off."
+      evidence: "Authorized scope and parties, research deliverable, and dated evidence of completed delivery and acceptance"
+    - id: dq_interface
+      applies_to: "All material services and electricity"
+      requirement: "Confirm the actual provider, region at a permitted resolution, delivered interface, unit, recording interval and allocation basis. Distinguish measured data, supported estimates and unresolved material identities or quantities."
+      evidence: "Aggregate metering, workload, supplier coverage and allocation evidence tied to the package"
+    - id: dq_disclosure
+      applies_to: "Inventory records and supporting evidence"
+      requirement: "Use authorized aggregate resource records and attestations. Exclude case-level records, identifying data, detailed access procedures and infrastructure security details from inventory evidence. Disclose health-result uncertainty separately from life-cycle inventory uncertainty."
+      evidence: "Aggregate coverage and disclosure review, system boundary and uncertainty record"
+validation_rules:
+  - rule_id: validate_reference
+    applies_to: "Scope, completion and accepted output"
+    rule: "Verify original retrospective epidemiological work on ambient heat or cold and population health, the permitted aggregate series, and one completed and accepted versioned delivery. Distinguish recipient acceptance from funder acknowledgement, editorial acceptance and later citation. Verify one Item(s) for the research package, with each inventory exchange normalized per declared reference flow."
+    source_ids:
+      - un-cpc3-health-sciences
+      - gasparrini-temperature-health-2022
+      - ukhsa-health-inequalities-2025
+      - oecd-frascati-2015
+  - rule_id: validate_attribution
+    applies_to: "Preparation, analysis and supplier activity"
+    rule: "Reconcile quantities and overlap at the actual interval and provider interface, including failed work and attributable closeout. Match electricity unit conversion and each supplied service's activity basis to its upstream inventory. Confirm that missing material data or exchange identifiers remain inconclusive and that a documented absence is evidenced."
+    source_ids:
+      - ons-mortality-data-access-2022
+      - ghgp-product-standard-2011
+  - rule_id: validate_exclusions
+    applies_to: "Source collection, funding, outcomes and downstream work"
+    rule: "Verify that original source collection, routine monitoring, forecast operation, patient care and downstream implementation remain outside the package. Check that health estimates, observed outcomes, funds and fees appear in their respective evidence records, with inventory amounts derived from actual attributable exchanges."
+    source_ids:
+      - gasparrini-temperature-health-2022
+      - ukhsa-research-record-2022
+      - ukhsa-health-inequalities-2025
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Secondary inventory dataset per accepted original ambient-temperature and population-health epidemiological research package"
+  downstream_use: "Procurement or institutional research inventory for comparable original retrospective epidemiological services"
+  allowed_use: "Compare only equivalent questions, permitted aggregate coverage, deliverable and acceptance criteria, and life-cycle boundaries"
+  excluded_use: "Health advice, epidemiological method replication, forecast operations, estimates of avoided health outcomes, patient-care footprints and proxy inventories for a whole grant"
+  required_metadata: "Authorized scope, provider and recipient, aggregate coverage, observation and operating periods, delivery and acceptance facts, supply regions and boundaries at a permitted resolution, attribution and inventory cut-off"
+  required_quality_disclosure: "Aggregate evidence coverage, source and supplier boundaries, allocation drivers, units, exclusions, unresolved material identities or amounts, and separate research and inventory uncertainty"
+  update_trigger: "Changed scope, permitted aggregate coverage, actual research activity, recipient acceptance basis, supplier footprint boundary, compute or storage configuration, or material evidence"
+data_sources:
+  - id: "un-cpc3-health-sciences"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=407), PDF p. 407, subclass 81143"
+    used_for: "Establishes the broader health-sciences subclass, which includes epidemiology and public health R&D."
+  - id: "gasparrini-temperature-health-2022"
+    type: "literature"
+    reference: "[Gasparrini et al., The Lancet Planetary Health 6(7), e557–e564, July 2022](https://researchportal.ukhsa.gov.uk/files/34660985/Gasparrini2022Small_AreaAssessmentOfTemperature_RelatedMortalityRisksInEnglandAndWalesLancetPlanetHealth.pdf#page=1), DOI 10.1016/S2542-5196(22)00138-3, pp. e557–e558 Summary and affiliations, pp. e559–e563 Results and Discussion, p. e563 Data sharing and Acknowledgments"
+    used_for: "Documents completed comparative research on heat and cold, aggregate results and uncertainty, restricted existing ONS source evidence and project funding. It supplies research boundary evidence while leaving resource quantities and contractual acceptance to foreground records."
+  - id: "ukhsa-research-record-2022"
+    type: "official_guidance"
+    reference: "[UKHSA research record for the July 2022 publication](https://researchportal.ukhsa.gov.uk/en/publications/small-area-assessment-of-temperature-related-mortality-risks-in-e/), Citation and Funding Information"
+    used_for: "Corroborates authorship, DOI, the completed output and co-funding including NIHR200909."
+  - id: "lshtm-hpru-partners-2023"
+    type: "official_guidance"
+    reference: "[LSHTM HPRU in Environmental Change and Health Annual Conference](https://www.lshtm.ac.uk/newsevents/events/hpru-in-environmental-change-and-health-annual-conference-0#funding), Funding section"
+    used_for: "Identifies the four HPRU partners and the research unit’s public-health policy remit."
+  - id: "ons-mortality-data-access-2022"
+    type: "official_guidance"
+    reference: "[ONS FOI/2022/4329, LSOA aggregated daily all-cause mortality data](https://www.ons.gov.uk/aboutus/transparencyandgovernance/freedomofinformationfoi/lsoaaggregateddailyallcausemortalitydata), 18 August 2022, request and response"
+    used_for: "Names the exact article and agreement and distinguishes restricted source records from available aggregate statistical outputs. It leaves the actual project resource footprint and access infrastructure unestablished."
+  - id: "ukhsa-health-inequalities-2025"
+    type: "official_guidance"
+    reference: "[UKHSA, Health inequalities in health protection report 2025](https://www.gov.uk/government/publications/health-inequalities-in-health-protection-report/health-inequalities-in-health-protection-report-2025#environmental-hazards), Environmental hazards / Deprivation and reference 12"
+    used_for: "Establishes later public-health use of the exact research in a separate UKHSA report."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), sections 2.5–2.20"
+    used_for: "Supports criteria for original R&D, including a defined uncertainty and systematic documented work."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), chapters 6–9 and 11"
+    used_for: "Supports the service reference unit, attributable boundary, physical allocation, primary records and separation of inventory from avoided-impact claims."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2643bce0e10dd374d06d447d4892427473d16a74ae24e02400edf99954121c9d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7823"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7823
+          line: 61
+          column: 1
+        end:
+          offset: 11198
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized, individually scoped original temperature–health comparison using existing observations with approved aggregate input scope, provider, recipient and completion criteria |\n| starting_condition_role | Foreground begins with attributable preparation and access for the authorized package and ends at delivery, acceptance and attributable closeout within the inventory cut-off |\n| product_classification_scope | CPC 3.0 81143 narrowed to delivered original retrospective epidemiological comparison of ambient temperature and population health using permitted aggregates |\n| recursive_input_rule | Link inventory for a matching subcontracted research or digital service at its actual interface once. Where no matching dataset is available, disaggregate attributable operations and reconcile the supplier and research-provider boundary. |\n| upstream_dataset_requirement | Match actual type, period, region, interface and supplied unit. For reused data, distinguish project-specific preparation, workspace and retention from original data production. For hosted services, identify which operational energy, facility overhead and capital burdens the linked dataset covers. |\n| disclosure | State the authorized research scope, aggregate data roles, provider and recipient responsibilities, period and real operating locations to a permissible resolution, separate delivery and acceptance, interface attribution, boundaries, unresolved material data, and cut-off. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_aggregate | Preparation and access for aggregate inputs | Include separately evidenced package-caused resource use for obtaining, preparing, checking, transferring or holding the permitted aggregate inputs. Include project-specific aggregate series preparation once across the contributing providers. Keep original observation and registration activities and routinely maintained source collections outside this research inventory. Record evidence of the allowable aggregate boundary without disclosing records or access procedures. | gasparrini-temperature-health-2022; ons-mortality-data-access-2022; ghgp-product-standard-2011 |\n| boundary_analysis | Original comparison and reporting | Include attributable analytical work, verification, uncertainty assessment, revisions, recipient handoff and closeout. Include consumed resources from unsuccessful runs and rework caused by the scoped package. Distinguish the observation coverage from the actual dates and locations of the research work. | gasparrini-temperature-health-2022; oecd-frascati-2015; ghgp-product-standard-2011 |\n| boundary_downstream | Publication and subsequent use | Keep editorial publication, formal acceptance, subsequent citation and recipient implementation as separate evidence. Include attributable delivery work within the package boundary. Exclude downstream surveillance, policy implementation, care and unrelated grant work. Treat epidemiological outcomes, estimates and uncertainty as deliverable evidence. Keep funding and access fees in the accounting record and use physical or activity records to quantify the associated services. | ukhsa-research-record-2022; ukhsa-health-inequalities-2025; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 9
+              column: 1
+            end:
+              offset: 292
+              line: 9
+              column: 55
+          text: "# Research and development services in health sciences"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7823
+              line: 61
+              column: 1
+            end:
+              offset: 7844
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19009"
+      family: "allocation"
+      span:
+        start:
+          offset: 19009
+          line: 197
+          column: 1
+        end:
+          offset: 20356
+          line: 204
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_interfaces | Shared preparation, workspace, compute, storage and equipment | Separate dedicated work and remove resources already included in the linked upstream service. Attribute residual common resources with a causal physical driver on the same interface and period, such as verified workload energy, active workspace occupancy for time-related loads, or occupied capacity-time for storage. Apply shared equipment on a documented share of lifetime use. Reconcile usage by provider and interface to the corresponding measured or supplier total and disclose the driver, denominator and uncertainty. | ghgp-product-standard-2011 |\n| allocation_outputs | Heat and cold results, reports and separately bounded outputs | Assign resources for outputs within one authorized scope to its single accepted package. For distinct accepted work packages, subdivide dedicated activities before sharing any remaining joint resource on a justified physical basis. Keep fees, funding, outcome counts, numbers of figures and counts of data records outside allocation weights. Omit credits for avoided outcomes or downstream policy use. | gasparrini-temperature-health-2022; ukhsa-health-inequalities-2025; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 9
+              column: 1
+            end:
+              offset: 292
+              line: 9
+              column: 55
+          text: "# Research and development services in health sciences"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19009
+              line: 197
+              column: 1
+            end:
+              offset: 19049
+              line: 197
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27902"
+      family: "validation"
+      span:
+        start:
+          offset: 27902
+          line: 233
+          column: 1
+        end:
+          offset: 29601
+          line: 241
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | Scope, completion and accepted output | Verify original retrospective epidemiological work on ambient heat or cold and population health, the permitted aggregate series, and one completed and accepted versioned delivery. Distinguish recipient acceptance from funder acknowledgement, editorial acceptance and later citation. Verify one Item(s) for the research package, with each inventory exchange normalized per declared reference flow. | un-cpc3-health-sciences; gasparrini-temperature-health-2022; ukhsa-health-inequalities-2025; oecd-frascati-2015 |\n| validate_attribution | Preparation, analysis and supplier activity | Reconcile quantities and overlap at the actual interval and provider interface, including failed work and attributable closeout. Match electricity unit conversion and each supplied service's activity basis to its upstream inventory. Confirm that missing material data or exchange identifiers remain inconclusive and that a documented absence is evidenced. | ons-mortality-data-access-2022; ghgp-product-standard-2011 |\n| validate_exclusions | Source collection, funding, outcomes and downstream work | Verify that original source collection, routine monitoring, forecast operation, patient care and downstream implementation remain outside the package. Check that health estimates, observed outcomes, funds and fees appear in their respective evidence records, with inventory amounts derived from actual attributable exchanges. | gasparrini-temperature-health-2022; ukhsa-research-record-2022; ukhsa-health-inequalities-2025; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 9
+              column: 1
+            end:
+              offset: 292
+              line: 9
+              column: 55
+          text: "# Research and development services in health sciences"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27902
+              line: 233
+              column: 1
+            end:
+              offset: 27924
+              line: 233
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_aggregate"
+      identity_kind: "explicit"
+      unit_id: "normative_7823"
+      source_span:
+        start:
+          offset: 9476
+          line: 76
+          column: 1
+        end:
+          offset: 10118
+          line: 76
+          column: 643
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_analysis"
+      identity_kind: "explicit"
+      unit_id: "normative_7823"
+      source_span:
+        start:
+          offset: 10119
+          line: 77
+          column: 1
+        end:
+          offset: 10568
+          line: 77
+          column: 450
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_downstream"
+      identity_kind: "explicit"
+      unit_id: "normative_7823"
+      source_span:
+        start:
+          offset: 10569
+          line: 78
+          column: 1
+        end:
+          offset: 11196
+          line: 78
+          column: 628
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_interfaces"
+      identity_kind: "explicit"
+      unit_id: "normative_19009"
+      source_span:
+        start:
+          offset: 19122
+          line: 201
+          column: 1
+        end:
+          offset: 19766
+          line: 201
+          column: 645
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_19009"
+      source_span:
+        start:
+          offset: 19767
+          line: 202
+          column: 1
+        end:
+          offset: 20354
+          line: 202
+          column: 588
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_27902"
+      source_span:
+        start:
+          offset: 27997
+          line: 237
+          column: 1
+        end:
+          offset: 28573
+          line: 237
+          column: 577
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_27902"
+      source_span:
+        start:
+          offset: 28574
+          line: 238
+          column: 1
+        end:
+          offset: 29063
+          line: 238
+          column: 490
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_27902"
+      source_span:
+        start:
+          offset: 29064
+          line: 239
+          column: 1
+        end:
+          offset: 29599
+          line: 239
+          column: 536
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7823"
+      source_span:
+        start:
+          offset: 7823
+          line: 61
+          column: 1
+        end:
+          offset: 7844
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7823"
+      source_span:
+        start:
+          offset: 7872
+          line: 65
+          column: 1
+        end:
+          offset: 9403
+          line: 72
+          column: 290
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19009"
+      source_span:
+        start:
+          offset: 19009
+          line: 197
+          column: 1
+        end:
+          offset: 19049
+          line: 197
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27902"
+      source_span:
+        start:
+          offset: 27902
+          line: 233
+          column: 1
+        end:
+          offset: 27924
+          line: 233
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2643bce0e10dd374d06d447d4892427473d16a74ae24e02400edf99954121c9d"
+  generated_content_sha256: "sha256:b49fde2c1528556f16a72689aa886a344272f568c51fcd9bf935f4721d586e93"

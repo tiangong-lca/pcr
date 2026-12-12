@@ -1,37 +1,86 @@
 schema_version: 1
-id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.securities-brokerage-services
+id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.securities-brokerage-services"
 title:
   en-US: "Securities brokerage services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  zh-CN: "证券经纪服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "71521"
     title: "Securities brokerage services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scientific_review: "pending"
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T16:09:26Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-014.md#cpc-71521
+    code: "71521"
+    mapping_type: narrower
+    scope: 单一正向执行佣金、完全成交的美国普通股二级市场机构客户代理母订单，在独立主经纪商承接客户方的清算、交割与托管责任后可独立证实。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-014.json
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "office_electricity"
+        reason_code: "identity_service_unavailable"
+        explanation: "Confirm the matching market, supply geography and voltage for the broker's office electricity."
+      - row_id: "execution_electricity"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify the actual execution-site power supply and applicable voltage and geography."
+      - row_id: "rack_hosting"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify a flow matching actual provider and scope for rack-hour data-center hosting."
+      - row_id: "network_transmission"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify a data-transmission flow with the same direction convention and supported GB basis."
+      - row_id: "venue_access"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify the separate execution gateway access service and port-hour basis with the supplier."
+      - row_id: "office_paper"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify the actual grade of uncoated printing paper and confirm its matching flow."
+      - row_id: "agency_execution_output"
+        reason_code: "identity_service_unavailable"
+        explanation: "Confirm a product flow specific to completed agency cash-equity execution with actual independent customer clearing."
+      - row_id: "waste_paper"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify the waste office paper flow against actual separation and treatment."
+    foreground_evidence: "The operating filing establishes actual commission-based execution-only customers and third-party clearing. The filed agreement demonstrates a qualifying give-up route. Effective signed terms and the actual common-stock order, agency execution, confirmation, independent take-up and actual customer-side settlement and paid execution commission must be linked for each studied case."
+    resource_quantity_evidence: "Obtain matched site-level electricity, hosted or purchased service and other applicable exchange quantities and supported variability for the declared order cohort. No public unit quantities or ranges are established for this route."
+  supporting_identity_note: "Native Number of items and Units of items and Item(s) were verified from retained direct-read source records. Public exchange searches required an authenticated session, and no candidate flow UUID was adopted."
+  scientific_review_focus: "Confirm the independent prime-broker take-up and customer-side settlement and separation of execution work from credit-account clearing and settlement. Review cohort reconciliation, resource attribution and actual upstream coverage."
+updated_at_utc: "2026-12-02T16:04:51.566Z"

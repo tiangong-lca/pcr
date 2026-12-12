@@ -1,37 +1,79 @@
 schema_version: 1
-id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.custody-services
+id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.custody-services"
+version: "0.1.0"
 title:
-  en-US: "Custody services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Institutional book-entry securities custody"
+  zh-CN: "机构账簿式证券托管服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "71542"
     title: "Custody services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review_status: "pending"
+  classification_review_status: "accepted"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved_flow_identities:
+    - row_id: "accepted_account_month"
+      reason: "Verify a service flow specific to an accepted book-entry custody account-month and its count basis."
+    - row_id: "office_electricity"
+      reason: "Confirm the low-voltage electricity identity matching the actual offices and regional supply."
+    - row_id: "datacentre_electricity"
+      reason: "Confirm the medium-voltage electricity identity for the actual measured grid delivery."
+    - row_id: "server_hardware"
+      reason: "Confirm the rack-server equipment flow and matching manufacture-only inventory profile."
+    - row_id: "workstation_hardware"
+      reason: "Confirm the desktop computer flow and matching manufacture-only inventory profile."
+    - row_id: "hosted_compute"
+      reason: "Confirm the regional virtual machine activity flow, supported vCPU-hour unit and service boundary."
+    - row_id: "hosted_storage"
+      reason: "Confirm the hosted block storage activity flow, supported GiB-hour unit and supplier scope."
+    - row_id: "purchased_safekeeping"
+      reason: "Confirm the depository record-maintenance flow and a matched position-day supplier unit process."
+    - row_id: "office_paper"
+      reason: "Confirm the uncoated office copy paper identity and compatible mass basis."
+    - row_id: "retired_server"
+      reason: "Confirm the discarded rack-server identity and documented treatment route."
+    - row_id: "waste_office_paper"
+      reason: "Confirm the source-separated waste office copy paper identity and treatment route."
+  unresolved_support_identities:
+    - "Exchange-specific Tiangong flow and support identities require direct verification. The generic reference count property and unit group are supported by retained public detail records in docs/reviews/cpc3-additional34-20261029/native-identity-evidence.json."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T10:08:36Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-003.md#cpc-71542
+    code: "71542"
+    mapping_type: narrower
+    scope: 第三方托管机构为现有机构客户国内簿记证券账户提供一个完整月的保管、账簿维护、指令状态和对账，至按约交付且取得客户验收的月报。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-003.json
+updated_at_utc: "2026-12-02T09:56:18.229Z"

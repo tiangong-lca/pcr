@@ -1,10 +1,859 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85124"
-  title: "Temporary staffing-to-permanent placement services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.temporary-staffing-to-permanent-placement-services"
+  classification_refs: "CPC 3.0 85124, narrower"
+  covered_products: "An employer-purchased integrated temporary trial supply and direct permanent hire service for one US private-sector accounting, clerical or administrative support vacancy"
+  excluded_products: "Direct recruitment, unrelated temporary staffing, post-hoc hires outside an original trial-to-hire order, extended staffing, payrolling, co-employment, agency transfers and the worker's client production"
+  representative_product: "One agency-payrolled office support trial that ends in a verified full-time permanent start with the same client"
+  production_route: "Authorize trial-to-hire order → source and place on agency payroll → supply and administer agreed trial → close trial and hand over to same client → confirm direct permanent start and reconcile agency service closeout"
+  market_state: "Completed integrated case with an eligible permanent start, documented agency supply and auditable inventory"
+functional_unit:
+  what: "Deliver the agreed temporary trial staffing service through one verified transition to direct permanent employment with the same private client"
+  how_much: "One completed integrated service for one eligible vacancy and one verified start"
+  how_well: "Parties document trial-to-hire intent before temporary work begins. Agency assignment and payroll records establish actual trial supply. Agency closeout and client records identify the same worker's actual direct full-time start in the specified vacancy with no agreed end date."
+  how_long_or_cycle: "From the earliest evidenced case-specific agency work under the authorized trial-to-hire order through the actual direct start. Any material contracted closeout after start is included and separately dated. Record actual trial length and timing rather than assuming a standard period."
+  reference_flow_link: "completed_conversion"
+system_boundary:
+  rules:
+    - rule_id: boundary_initial_order
+      applies_to: "eligibility and intake"
+      rule: "Establish at intake that the order is for trial supply with a possible permanent start at the same client. Reconcile the dated order, assignment and payroll evidence to one vacancy. Include intake, attributable sourcing and screening, referral and failed attempts within that same order, including evidenced early work already booked against another case system. A standing conversion clause or a late direct hire by itself establishes neither the original intention nor a qualifying case."
+      source_ids:
+        - unsd-cpc3-trial-staffing
+        - minnesota-masterson-uroplasty
+        - texas-accountemps-ryan
+        - connecticut-professional-empire
+        - aston-accounting-center
+    - rule_id: boundary_trial_admin
+      applies_to: "trial staffing phase"
+      rule: "Include the agency's assignment administration, time verification, payroll administration, agreed progress and suitability reviews, and integral client participation for the trial. Include gross labour hours and payroll status as service evidence. Inventory the work used to administer the trial. Record the worker's client task production, its equipment and materials, and routine commuting outside this boundary. If a separate temporary staffing dataset is linked, include only the traceable in-scope administration share, and reconcile the included exchange record once."
+      source_ids:
+        - unsd-cpc3-trial-staffing
+        - connecticut-professional-empire
+        - ghgp-product-standard
+    - rule_id: boundary_handoff
+      applies_to: "conversion and closeout phase"
+      rule: "Include the agency's role in the decision, commissioned checks, notifications, payroll-end reconciliation, transfer confirmation and required administrative closeout where evidenced. The employer confirms the actual direct start and employment term. Exclude unrelated onboarding, the client's future employment activity and an affiliate's separately delivered work. Record charge status as billed, settled, waived, disputed or inapplicable as evidenced, and record an unknown status explicitly. The conversion count is determined from delivery and the confirmed start."
+      source_ids:
+        - minnesota-masterson-uroplasty
+        - texas-accountemps-ryan
+        - washington-aston-norco
+        - uk-eas-transfer-case
+    - rule_id: boundary_incomplete
+      applies_to: "case completeness"
+      rule: "A rejected trial, declined offer or cancelled transfer contributes zero output. Retain attributable work on interrupted attempts within the same order if it ends in an eligible start. Keep open work and failed standalone orders identifiable in shared resource pools. Withhold a complete reference case while trial or start evidence is missing."
+      source_ids:
+        - unsd-cpc3-trial-staffing
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Authorized case-specific agency–client trial-to-hire order and contemporaneous evidence of the first attributable work"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "One completed temporary supply and permanent transition for a non-executive US private-sector office support vacancy"
+  recursive_input_rule: "Include the case's share of contemporaneous sourcing, screening, staffing administration and handoff. Existing reusable records are starting information. Trace actual prior work for this same order when it was carried over, and reconcile overlap with separately inventoried staffing and purchased services."
+  upstream_dataset_requirement: "Match actual site and interval, input technology and supplier coverage. Include material supply and treatment inventories for physical and service exchanges and subtract amounts already covered in another included process."
+  disclosure: "Original intent and amendments, phase dates and tasks, responsibilities and included supplier boundaries, case-specific pre-trial work and repeated attempts, closure evidence and commercial status, separately accounted temporary service, resource gaps and allocation"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed temporary staffing through one permanent office support hire"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Pseudonymous case and matching worker keys"
+    - "staffing agency and hiring client roles"
+    - "US work sites and vacancy category"
+    - "dated original trial-to-hire order and approved changes"
+    - "actual agency-payrolled trial start and end"
+    - "attributable agency activities and phase dates"
+    - "client confirmation of full-time direct start without a fixed end date"
+    - "linked prior work and temporary staffing coverage"
+    - "commercial closeout status"
+    - "physical resource coverage and allocation basis"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_conversion
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one verified integrated case per original trial-to-hire order, eligible vacancy, worker and permanent start using cp_case. Trial days, time sheets, offers, invoices and payroll transfers without a verified start are supporting records."
+  - id: measure_car_travel
+    applies_to: "admin_car_travel"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Multiply each included car leg's distance by the evidenced number of in-scope passengers. Use actual vehicle occupancy when converting to a matched vehicle-kilometre inventory."
+process_map:
+  - id: integrated_staffing
+    name: "Arrange, administer and close one trial-to-hire staffing case"
+    inclusion: "required"
+    inclusion_condition: "Authorized trial-to-hire order, agency-payrolled supply and verified actual permanent start with the same US client"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: integrated_staffing
+    label: "Arrange, administer and close one trial-to-hire staffing case"
+    inputs:
+      product:
+        - row_id: admin_electricity
+          role: "Office electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable electricity for agency and integral client service activities using reconciled site and meter coverage."
+          amount:
+            expression: "Attributed metered kWh per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: admin_laptop
+          role: "Administrative laptop share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the attributable production share of the laptop used for the case when material. Match operating electricity independently to its supply coverage."
+          amount:
+            expression: "Attributed device production fraction per reference flow from cp_laptop."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_staffing
+          role: "Hosted staffing software"
+          name: "Hosted staffing workflow software service"
+          flow_type: "product"
+          property_unit: "Account use over time / account-day"
+          description: "Include the purchased hosting service if it supports case workflows. The reference unit applies only to one documented supplier-defined account-day with a matching service inventory. For other measured supplier units, retain a distinct exchange and its actual unit."
+          amount:
+            expression: "Supplier-inventory-matched account-days per reference flow from cp_software."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_software
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: background_check
+          role: "Contracted background screening"
+          name: "Purchased employment background screening report"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include a job-related background report purchased by the agency for the trial or handoff where actually required and supplied. Record order and fulfilment metadata and omit personal contents."
+          amount:
+            expression: "Count actual matched purchased reports per reference flow from cp_screening."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_screening
+              source_ids:
+                - texas-accountemps-ryan
+                - ghgp-product-standard
+            ranges: []
+        - row_id: admin_paper
+          role: "Printing paper"
+          name: "Office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include office printing paper demonstrably consumed in case administration. Track its actual grade and mass."
+          amount:
+            expression: "Attributable paper mass per reference flow from cp_paper."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: admin_car_travel
+          role: "Passenger car travel"
+          name: "Passenger car transport"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include evidenced trips for agency intake, assessments or service handoff where material. Record completed legs and their shared purpose."
+          amount:
+            expression: "Attributable passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_conversion
+          role: "Completed integrated service"
+          name: "Completed temporary staffing through one permanent office support hire"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one integrated service when the original order, actual trial and client-confirmed direct permanent start reconcile."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_case
+              source_ids:
+                - unsd-cpc3-trial-staffing
+                - minnesota-masterson-uroplasty
+                - texas-accountemps-ryan
+                - washington-aston-norco
+            ranges: []
+      waste:
+        - row_id: discarded_paper
+          role: "Discarded office paper"
+          name: "Waste office printing paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include the attributable mass of discarded printing paper by observed handling and treatment route. Preserve secure-handling and actual treatment evidence."
+          amount:
+            expression: "Attributable discarded paper mass per reference flow from cp_paper."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_phase_work
+    applies_to: "all inventory rows"
+    rule: "Subdivide directly recorded case work by phase first. Keep separate tags for trial staffing administration and conversion work. Attribute linked early work and unsuccessful rounds that served the same qualifying order. Treat the transferred employee, billed trial hours, payroll movement and charge as non-output records for this reference case."
+    source_ids:
+      - unsd-cpc3-trial-staffing
+      - connecticut-professional-empire
+      - ghgp-product-standard
+  - rule_id: allocate_shared_admin
+    applies_to: "shared exchanges"
+    rule: "Subdivide by participant, resource, supplier, site and time before using a causal driver for residual use. Use matching attended equipment time, documented transaction workload or another demonstrated physical driver. Include all actual users of the same pool in its denominator, even when their staffing orders are open, failed or outside this PCR. Disclose residuals, causal rationale and material driver sensitivity."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: deduplicate_trial_and_transfer
+    applies_to: "overlapping exchanges and billing"
+    rule: "Match meter, supplier, travel or equipment coverage to the same phase and exchange. When hourly staffing charges and a conversion invoice cover overlapping administration, attribute the actual exchange once. If trial staffing is a separately inventoried service, use either the traceable included trial administration data or its distinctly documented component from that inventory. Keep responsibility and excluded scope visible. Use measured activity for allocation and keep fees, wages and charge outcomes in the financial ledger."
+    source_ids:
+      - connecticut-professional-empire
+      - uk-eas-transfer-case
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "integrated_staffing"
+      flow_role: "completed_conversion"
+      record_type: "Staffing delivery and hire ledger"
+      raw_fields: "pseudonymous worker, order, vacancy and organization links, original terms and authorized changes, dated early work references, agency payroll status and trial time records, hiring decision, last agency-supplied day, actual client start and employment term, in-scope activities, linked aborted attempts, temporary and conversion charge statuses and overlap"
+      collection_method: "Match contemporaneous order to agency assignment, payroll and closeout. Match the same trial worker and vacancy to independent client start confirmation, without exporting identifiable records. Verify contract and time scope of separately accounted activities."
+      unit: "Item(s)"
+      frequency: "each case and dated stage"
+      temporal_coverage: "earliest attributable authorized work through actual start and separately tagged contracted closeout"
+      site_scope: "agency and same US private client's participating sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original terms, trial time and payroll evidence, agency handoff record, client actual start and documented coverage and closeout status"
+    - protocol_id: cp_electricity
+      process_id: "integrated_staffing"
+      flow_role: "admin_electricity"
+      record_type: "Meter and work records"
+      raw_fields: "site and interval, meter hierarchy, gross kWh, covered desks or equipment, phase and applicable driver totals"
+      collection_method: "Partition nested meters and remove quantities accounted for by suppliers or other included processes. Allocate the residual by matched workload over its metering interval."
+      unit: "kWh"
+      frequency: "each site and interval"
+      temporal_coverage: "actual included case work by phase"
+      site_scope: "documented supply sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter records, resource boundary and reconciled driver pool"
+    - protocol_id: cp_laptop
+      process_id: "integrated_staffing"
+      flow_role: "admin_laptop"
+      record_type: "Asset and usage register"
+      raw_fields: "device, matched production inventory, usage by phase, total lifetime use or reconciled period production share and period use"
+      collection_method: "Identify the attributable device production share from asset and matched resource-use records."
+      unit: "Item(s)"
+      frequency: "per asset and allocation period"
+      temporal_coverage: "actual case use and matching device period"
+      site_scope: "sites using the devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "accountable asset records, usage driver and production coverage"
+    - protocol_id: cp_software
+      process_id: "integrated_staffing"
+      flow_role: "hosted_staffing"
+      record_type: "Supplier and tenant workload records"
+      raw_fields: "supplier service, measurement unit and unit definition, timeframe, region, included hosting resources and matching account workload by phase"
+      collection_method: "Resolve the measured tenant account-day and included supplier inventory. Allocate the purchased coverage by matched workload and reconcile overlap."
+      unit: "account-day"
+      frequency: "each in-scope supplier interval"
+      temporal_coverage: "phase-specific workload during each supplier interval"
+      site_scope: "service region and covered infrastructure"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched unit and scope documentation, activity and total use records"
+    - protocol_id: cp_screening
+      process_id: "integrated_staffing"
+      flow_role: "background_check"
+      record_type: "Purchase and fulfilment records"
+      raw_fields: "pseudonymous order, report identifier, supplied scope and stage, verified delivery and supplier boundary"
+      collection_method: "Match each actually delivered purchased report to the trial-to-hire order and reconcile bundled claims."
+      unit: "Item(s)"
+      frequency: "each actual report"
+      temporal_coverage: "applicable screening or handoff stage"
+      site_scope: "ordering site and supplier scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "redacted purchase and fulfilment match"
+    - protocol_id: cp_paper
+      process_id: "integrated_staffing"
+      flow_role: "admin_paper, discarded_paper"
+      record_type: "Supply, printing and waste records"
+      raw_fields: "site, period, paper grade, mass or sheet count and grammage, waste weight, observed disposal route, attributable workload and total"
+      collection_method: "Reconcile paper consumption and discard separately. Use measured masses or documented sheet area and grammage for consumption. Verify discard mass, destination and material retained in files."
+      unit: "kg"
+      frequency: "each site and collection period"
+      temporal_coverage: "periods covering included work and its waste"
+      site_scope: "actual use and waste collection sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "purchase and use records, weight basis, waste route and allocation reconciliation"
+    - protocol_id: cp_travel
+      process_id: "integrated_staffing"
+      flow_role: "admin_car_travel"
+      record_type: "Trip records"
+      raw_fields: "unique leg key, phase, purpose, date, distance basis, eligible passengers and relevant occupancy, vehicle and duplicate claims"
+      collection_method: "Link actual completed legs to commissioned tasks. Remove coincident duplicate claims and allocate mixed purposes on an evidenced basis."
+      unit: "pkm"
+      frequency: "each completed included leg"
+      temporal_coverage: "actual included business trips by case phase"
+      site_scope: "evidenced travel routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "travel log, distance and occupancy evidence, and matched reimbursement coverage"
+  calculation_rules:
+    - id: attribute_metered_use
+      applies_to: "admin_electricity"
+      rule: "Sum dedicated kWh plus each reconciled residual pool multiplied by its case share of the same site's driver over the same interval. Remove nested measurements and supplier-covered amounts of the same exchange before summing. Divide measured watt-hours by 1000 to obtain kWh."
+      inputs:
+        - cp_electricity
+      output: "Attributed electricity per reference flow in kWh"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_asset_and_software
+      applies_to: "admin_laptop, hosted_staffing"
+      rule: "Multiply each matched device production inventory by the case share of its lifetime use, or its documented period production share by the case share of use within that period. Multiply matching purchased account-days by the case workload divided by total workload in the same service scope and interval. Reconcile double coverage between supplier and local inventories."
+      inputs:
+        - cp_laptop
+        - cp_software
+      output: "Exchange amounts per reference flow in Item(s) or account-day respectively"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_paper_and_waste
+      applies_to: "admin_paper, discarded_paper"
+      rule: "Sum directly measured mass and the case share of measured residual pools for use and discard separately. For unweighed sheets used, multiply count by actual sheet area in square metres and grammage in grams per square metre, then divide grams by 1000. Use evidenced discard mass and actual treatment coverage."
+      inputs:
+        - cp_paper
+      output: "Attributed use and discard per reference flow in kg"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_travel
+      applies_to: "admin_car_travel"
+      rule: "Multiply each completed included leg's distance in km by its included passengers and documented case-purpose share, then sum unique legs. Keep vehicle occupancy and supply scope for matching vehicle inventories."
+      inputs:
+        - cp_travel
+      output: "Attributable passenger distance per reference flow in pkm"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_case
+      applies_to: "all inventory rows"
+      rule: "Count the qualified case from cp_case. Sum the in-scope exchange quantities over all phases, with one total per physical exchange and unit. Divide by one eligible reference output for this case. Link background screening to the delivered report count. Zero-output and unresolved cases cannot yield a per-conversion dataset."
+      inputs:
+        - cp_case
+        - cp_screening
+        - "phase-tagged attributed exchange quantities"
+      output: "Amount of each exchange per reference flow"
+      source_ids:
+        - unsd-cpc3-trial-staffing
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_case
+      applies_to: "completed_conversion"
+      requirement: "Independently reconcile the authorized initial order, payroll and trial activity, agency handoff and actually commenced permanent employment. Verify early work, trial dates, direct start, contract term and party identities before accepting the case."
+      evidence: "cp_case and controlled client and agency records"
+    - id: quality_exchange
+      applies_to: "all inventory rows"
+      requirement: "Verify which material inputs and wastes actually occurred, the activity coverage, period, location, technology, unit and provenance, and all overlaps. For missing material quantities, report availability and completeness gaps. Assign zero only from documented absence and withhold default values or ranges lacking case evidence."
+      evidence: "measured quantities, matched service and supplier inventories, coverage table, pool and exclusion evidence"
+    - id: quality_privacy
+      applies_to: "all inventory rows"
+      requirement: "Share only pseudonymous links and activity totals. Keep original assignment, payroll, screening and client employment files under controlled access."
+      evidence: "controlled evidence register and redacted joins"
+validation_rules:
+  - rule_id: validate_trial_route
+    applies_to: "applicability"
+    rule: "Require original evidence of the case-specific intent for potential permanent hiring, actual temporary agency supply with the worker on the agency payroll and the same client supervising the trial. Confirm the covered vacancy and distinguish any subsequent client affiliate or second agency. Decline classification from a fee clause, generic staffing agreement or subsequent employment alone."
+    source_ids:
+      - unsd-cpc3-trial-staffing
+      - minnesota-masterson-uroplasty
+      - texas-accountemps-ryan
+      - connecticut-professional-empire
+      - washington-aston-norco
+  - rule_id: validate_count
+    applies_to: "completed_conversion"
+    rule: "Require 1 Item(s) for the linked eligible case. Check original order, documented agency contribution, actual trial end, and independently confirmed permanent full-time direct start without a fixed end date. Use one unique output across in-house and provider records. Assign zero completed output to a trial with documented non-hire and keep unverified outcomes pending. Check commercial status and investigate any conflict with evidence of actual delivery."
+    source_ids:
+      - unsd-cpc3-trial-staffing
+      - minnesota-masterson-uroplasty
+      - texas-accountemps-ryan
+      - washington-aston-norco
+      - uk-eas-transfer-case
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Verify phase coverage, prior work links, measured exchange types and units, actual quantities, positive matched pool denominators and excluded client task production. Trace overlap across linked staffing, handoff, supplier, meter and reimbursement records. Flag any unverified material amount or sole use of fees or pay as physical evidence."
+    source_ids:
+      - connecticut-professional-empire
+      - ghgp-product-standard
+  - rule_id: validate_evidence_privacy
+    applies_to: "shared evidence"
+    rule: "Require pseudonymous case links and reproducible activity totals and keep personal records within controlled access. Verify case eligibility from actual contemporaneous documents and disclosed coverage. Historical examples establish service routes and evidence needs."
+    source_ids:
+      - texas-accountemps-ryan
+      - washington-aston-norco
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Purchased integrated temporary-to-permanent staffing service case"
+  downstream_use: "Background service input when the US office vacancy, trial and conversion terms, time, phase activities and resource coverage are comparable"
+  allowed_use: "One verified completed case with documented original intent, trial supply, direct permanent start and full material resource coverage"
+  excluded_use: "Generic temporary labour or direct placement, average staffing market, impacts of the worker's productive activity, employment after hire and estimates based solely on a fee or wage"
+  required_metadata: "Parties and work sites, vacancy type, actual time scope by phase, original order and subsequent changes, actual start evidence, treatment of prior work, staffing ledger boundaries, supplier scope and allocation"
+  required_quality_disclosure: "Scope and location, evidence boundaries, trial duration, data and resource gaps, workload and sensitivity, exclusions and coverage reconciliation"
+  update_trigger: "Changes to trial purpose, role, employer or agency payroll relation, service administration, resource technology, data coverage, contract closeout work or geographic context"
+data_sources:
+  - id: "unsd-cpc3-trial-staffing"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, printed p. 446, subclass 85124, with adjacent staffing classes on pp. 445–447. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=446"
+    used_for: "Trial employment with a permanent-work expectation, agency payroll until client hiring decision, optional supporting services and distinction from adjacent categories."
+  - id: "minnesota-masterson-uroplasty"
+    type: "literature"
+    reference: "Minnesota Court of Appeals, A08-1606, 11 August 2009, pp. 2–3, Facts. https://www.mn.gov/web/prod/static/lawlib/live/archive/ctapun/0908/opa081606-0811.pdf#page=2"
+    used_for: "Named supplier and client, office support assignment explicitly conducted on a temp-to-hire basis, notice of permanent hiring and actual transfer to client payroll. Full case records and physical inventory are undisclosed."
+  - id: "texas-accountemps-ryan"
+    type: "literature"
+    reference: "Texas Fourteenth Court of Appeals, majority opinion, No. 14-16-00181-CV, 16 November 2017, pp. 2–4, “The Parties’ Agreement” and “Temporary Placement to Permanent Placement.” https://law.justia.com/cases/texas/fourteenth-court-of-appeals/2017/14-16-00181-cv.html"
+    used_for: "Actual agreed accounting staffing, acknowledged terms and trial time sheets, conversion letter and direct permanent employment with Ryan Construction Services. Complete original trial terms, payment and physical inventory are undisclosed."
+  - id: "connecticut-professional-empire"
+    type: "literature"
+    reference: "Connecticut Superior Court, Professional Employment Temporaries, Inc. v. Empire Paving, Inc., No. CV-01-0458733 S, 13 December 2002, memorandum pp. 16118–16120 and judgment p. 16124. https://hallapproved.com/ct/cases/superior-court/2002/3338383/"
+    used_for: "Actual trial supply and full-time permanent hire after four weeks, employer-approved time records and separately accounted staffing invoices and conversion fee. Judgment does not establish fee receipt or case-specific trial intent at intake."
+  - id: "washington-aston-norco"
+    type: "literature"
+    reference: "US District Court, Western District of Washington at Seattle, C25-2028RSM, docket 16, 2 June 2026, pp. 1–2 and 4. https://docs.justia.com/cases/federal/district-courts/washington/wawdce/2%3A2025cv02028/353806/16"
+    used_for: "Documents Norco's description of the Aston Carter temp-to-hire arrangement and trial-to-direct employment sequence. The ruling records that Norco was Aston Carter's client and later became the worker's direct employer. Full staffing terms, occupation, schedule and charge data remain unverified."
+  - id: "aston-accounting-center"
+    type: "literature"
+    reference: "Aston Carter, “Finance and Accounting Support to Build Out a Shared Services Center,” “Our Solution” and “Results.” https://www.astoncarter.com/insights/case-studies/accounting-and-finance-support-to-build-out-a-shared-services-center"
+    used_for: "Supplier's account of actual change to a contract-to-permanent staffing approach and aggregate full-time conversions for an unnamed client in Florida. Individual starts, terms and inventory are undisclosed."
+  - id: "uk-eas-transfer-case"
+    type: "official_guidance"
+    reference: "UK Employment Agency Standards Inspectorate, Annual Report 2020–2021, PDF p. 12, “Case study 2.” https://assets.publishing.service.gov.uk/media/62a3708e8fa8f503921c160c/eas-annual-report-2020-2021.pdf#page=12"
+    used_for: "Observed direct employment after temporary supply and an invoiced conversion charge later withdrawn after regulatory inquiry. The report supplies no evidence of receipt or of a qualifying US case."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/product-standard"
+    used_for: "Boundary, data collection, subdivision and allocation principles. Physical quantities depend on observed case data."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c582047c53450c7218850bf4bc684b72fa15185b07214765f3e25bfb50153dbb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7642"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7642
+          line: 58
+          column: 1
+        end:
+          offset: 11607
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized case-specific agency–client trial-to-hire order and contemporaneous evidence of the first attributable work |\n| starting_condition_role | foreground_start |\n| product_classification_scope | One completed temporary supply and permanent transition for a non-executive US private-sector office support vacancy |\n| recursive_input_rule | Include the case's share of contemporaneous sourcing, screening, staffing administration and handoff. Existing reusable records are starting information. Trace actual prior work for this same order when it was carried over, and reconcile overlap with separately inventoried staffing and purchased services. |\n| upstream_dataset_requirement | Match actual site and interval, input technology and supplier coverage. Include material supply and treatment inventories for physical and service exchanges and subtract amounts already covered in another included process. |\n| disclosure | Original intent and amendments, phase dates and tasks, responsibilities and included supplier boundaries, case-specific pre-trial work and repeated attempts, closure evidence and commercial status, separately accounted temporary service, resource gaps and allocation |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_initial_order` | eligibility and intake | Establish at intake that the order is for trial supply with a possible permanent start at the same client. Reconcile the dated order, assignment and payroll evidence to one vacancy. Include intake, attributable sourcing and screening, referral and failed attempts within that same order, including evidenced early work already booked against another case system. A standing conversion clause or a late direct hire by itself establishes neither the original intention nor a qualifying case. | `unsd-cpc3-trial-staffing` `minnesota-masterson-uroplasty` `texas-accountemps-ryan` `connecticut-professional-empire` `aston-accounting-center` |\n| `boundary_trial_admin` | trial staffing phase | Include the agency's assignment administration, time verification, payroll administration, agreed progress and suitability reviews, and integral client participation for the trial. Include gross labour hours and payroll status as service evidence. Inventory the work used to administer the trial. Record the worker's client task production, its equipment and materials, and routine commuting outside this boundary. If a separate temporary staffing dataset is linked, include only the traceable in-scope administration share, and reconcile the included exchange record once. | `unsd-cpc3-trial-staffing` `connecticut-professional-empire` `ghgp-product-standard` |\n| `boundary_handoff` | conversion and closeout phase | Include the agency's role in the decision, commissioned checks, notifications, payroll-end reconciliation, transfer confirmation and required administrative closeout where evidenced. The employer confirms the actual direct start and employment term. Exclude unrelated onboarding, the client's future employment activity and an affiliate's separately delivered work. Record charge status as billed, settled, waived, disputed or inapplicable as evidenced, and record an unknown status explicitly. The conversion count is determined from delivery and the confirmed start. | `minnesota-masterson-uroplasty` `texas-accountemps-ryan` `washington-aston-norco` `uk-eas-transfer-case` |\n| `boundary_incomplete` | case completeness | A rejected trial, declined offer or cancelled transfer contributes zero output. Retain attributable work on interrupted attempts within the same order if it ends in an eligible start. Keep open work and failed standalone orders identifiable in shared resource pools. Withhold a complete reference case while trial or start evidence is missing. | `unsd-cpc3-trial-staffing` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 180
+              line: 8
+              column: 1
+            end:
+              offset: 242
+              line: 8
+              column: 63
+          text: "# Temporary staffing through one permanent office support hire"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7642
+              line: 58
+              column: 1
+            end:
+              offset: 7663
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18141"
+      family: "allocation"
+      span:
+        start:
+          offset: 18141
+          line: 220
+          column: 1
+        end:
+          offset: 19924
+          line: 228
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_phase_work` | all inventory rows | Subdivide directly recorded case work by phase first. Keep separate tags for trial staffing administration and conversion work. Attribute linked early work and unsuccessful rounds that served the same qualifying order. Treat the transferred employee, billed trial hours, payroll movement and charge as non-output records for this reference case. | `unsd-cpc3-trial-staffing` `connecticut-professional-empire` `ghgp-product-standard` |\n| `allocate_shared_admin` | shared exchanges | Subdivide by participant, resource, supplier, site and time before using a causal driver for residual use. Use matching attended equipment time, documented transaction workload or another demonstrated physical driver. Include all actual users of the same pool in its denominator, even when their staffing orders are open, failed or outside this PCR. Disclose residuals, causal rationale and material driver sensitivity. | `ghgp-product-standard` |\n| `deduplicate_trial_and_transfer` | overlapping exchanges and billing | Match meter, supplier, travel or equipment coverage to the same phase and exchange. When hourly staffing charges and a conversion invoice cover overlapping administration, attribute the actual exchange once. If trial staffing is a separately inventoried service, use either the traceable included trial administration data or its distinctly documented component from that inventory. Keep responsibility and excluded scope visible. Use measured activity for allocation and keep fees, wages and charge outcomes in the financial ledger. | `connecticut-professional-empire` `uk-eas-transfer-case` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 180
+              line: 8
+              column: 1
+            end:
+              offset: 242
+              line: 8
+              column: 63
+          text: "# Temporary staffing through one permanent office support hire"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18141
+              line: 220
+              column: 1
+            end:
+              offset: 18181
+              line: 220
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28378"
+      family: "validation"
+      span:
+        start:
+          offset: 28378
+          line: 260
+          column: 1
+        end:
+          offset: 30540
+          line: 269
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_trial_route` | applicability | Require original evidence of the case-specific intent for potential permanent hiring, actual temporary agency supply with the worker on the agency payroll and the same client supervising the trial. Confirm the covered vacancy and distinguish any subsequent client affiliate or second agency. Decline classification from a fee clause, generic staffing agreement or subsequent employment alone. | `unsd-cpc3-trial-staffing` `minnesota-masterson-uroplasty` `texas-accountemps-ryan` `connecticut-professional-empire` `washington-aston-norco` |\n| `validate_count` | completed_conversion | Require 1 Item(s) for the linked eligible case. Check original order, documented agency contribution, actual trial end, and independently confirmed permanent full-time direct start without a fixed end date. Use one unique output across in-house and provider records. Assign zero completed output to a trial with documented non-hire and keep unverified outcomes pending. Check commercial status and investigate any conflict with evidence of actual delivery. | `unsd-cpc3-trial-staffing` `minnesota-masterson-uroplasty` `texas-accountemps-ryan` `washington-aston-norco` `uk-eas-transfer-case` |\n| `validate_inventory` | all inventory rows | Verify phase coverage, prior work links, measured exchange types and units, actual quantities, positive matched pool denominators and excluded client task production. Trace overlap across linked staffing, handoff, supplier, meter and reimbursement records. Flag any unverified material amount or sole use of fees or pay as physical evidence. | `connecticut-professional-empire` `ghgp-product-standard` |\n| `validate_evidence_privacy` | shared evidence | Require pseudonymous case links and reproducible activity totals and keep personal records within controlled access. Verify case eligibility from actual contemporaneous documents and disclosed coverage. Historical examples establish service routes and evidence needs. | `texas-accountemps-ryan` `washington-aston-norco` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 180
+              line: 8
+              column: 1
+            end:
+              offset: 242
+              line: 8
+              column: 63
+          text: "# Temporary staffing through one permanent office support hire"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28378
+              line: 260
+              column: 1
+            end:
+              offset: 28400
+              line: 260
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_initial_order"
+      identity_kind: "explicit"
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 9023
+          line: 73
+          column: 1
+        end:
+          offset: 9714
+          line: 73
+          column: 692
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_trial_admin"
+      identity_kind: "explicit"
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 9715
+          line: 74
+          column: 1
+        end:
+          offset: 10427
+          line: 74
+          column: 713
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 10428
+          line: 75
+          column: 1
+        end:
+          offset: 11160
+          line: 75
+          column: 733
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_incomplete"
+      identity_kind: "explicit"
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 11161
+          line: 76
+          column: 1
+        end:
+          offset: 11605
+          line: 76
+          column: 445
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_phase_work"
+      identity_kind: "explicit"
+      unit_id: "normative_18141"
+      source_span:
+        start:
+          offset: 18254
+          line: 224
+          column: 1
+        end:
+          offset: 18735
+          line: 224
+          column: 482
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_admin"
+      identity_kind: "explicit"
+      unit_id: "normative_18141"
+      source_span:
+        start:
+          offset: 18736
+          line: 225
+          column: 1
+        end:
+          offset: 19230
+          line: 225
+          column: 495
+    - pointer: "/allocation_rules/2"
+      rule_id: "deduplicate_trial_and_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_18141"
+      source_span:
+        start:
+          offset: 19231
+          line: 226
+          column: 1
+        end:
+          offset: 19922
+          line: 226
+          column: 692
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_trial_route"
+      identity_kind: "explicit"
+      unit_id: "normative_28378"
+      source_span:
+        start:
+          offset: 28473
+          line: 264
+          column: 1
+        end:
+          offset: 29055
+          line: 264
+          column: 583
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_count"
+      identity_kind: "explicit"
+      unit_id: "normative_28378"
+      source_span:
+        start:
+          offset: 29056
+          line: 265
+          column: 1
+        end:
+          offset: 29692
+          line: 265
+          column: 637
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_28378"
+      source_span:
+        start:
+          offset: 29693
+          line: 266
+          column: 1
+        end:
+          offset: 30142
+          line: 266
+          column: 450
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_evidence_privacy"
+      identity_kind: "explicit"
+      unit_id: "normative_28378"
+      source_span:
+        start:
+          offset: 30143
+          line: 267
+          column: 1
+        end:
+          offset: 30538
+          line: 267
+          column: 396
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 7642
+          line: 58
+          column: 1
+        end:
+          offset: 7663
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7642"
+      source_span:
+        start:
+          offset: 7691
+          line: 62
+          column: 1
+        end:
+          offset: 8950
+          line: 69
+          column: 284
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18141"
+      source_span:
+        start:
+          offset: 18141
+          line: 220
+          column: 1
+        end:
+          offset: 18181
+          line: 220
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28378"
+      source_span:
+        start:
+          offset: 28378
+          line: 260
+          column: 1
+        end:
+          offset: 28400
+          line: 260
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c582047c53450c7218850bf4bc684b72fa15185b07214765f3e25bfb50153dbb"
+  generated_content_sha256: "sha256:d8a2460f8e5200b6609869ddf0588391d90afa0831df3c4c53fd376b5955c314"

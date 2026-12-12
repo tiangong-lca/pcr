@@ -1,10 +1,820 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81221"
-  title: "Research and development services in arts (arts, history of arts, performing arts, music)"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-arts-arts-history-of-arts-performing-arts-music"
+  classification_refs: "CPC 3.0 81221 Research and development services in arts, narrower coverage"
+  covered_products: "One original critical score research package for a defined existing musical work with evidence-backed variant decisions, explanatory apparatus and documented scholarly handoff and acceptance"
+  excluded_products: "Ordinary archives and copying, general history, translation alone, new composition, performance, recording, mechanical editing, production typesetting, rights licensing, printing, reissues and distribution"
+  representative_product: "An accepted original scholarly opera score edition comparing an autograph and a corrected manuscript, issued with a matching critical commentary"
+  production_route: "Establish authorized musical questions → obtain the relevant historical sources → compare variants and document editorial reasoning → verify the matched score and commentary → hand over the versioned package for scholarly acceptance"
+  market_state: "Original findings embodied in a matched critical score and commentary at the accepted revision, available to the authorized recipient"
+functional_unit:
+  what: "Deliver one original musicological research package for a defined existing work, comprising the critical score and the explanatory apparatus that documents the evidence and treatment of variants"
+  how_much: "1 authorized and accepted critical musical edition research package"
+  how_well: "Identify the historical sources, trace consequential decisions and alternatives to their evidence, document unresolved readings, and show that the authorized recipient accepted the matched score and apparatus"
+  how_long_or_cycle: "From attributable study setup and source retrieval through comparison, revision and acceptance of the versioned research package, including verified attributable earlier work and corrections within the declared window"
+  reference_flow_link: "accepted_edition"
+system_boundary:
+  rules:
+    - rule_id: research_boundary
+      applies_to: "Research workflow"
+      rule: "Include research-specific retrieval and consultation, critical comparison of relevant historical score sources, interpretation and uncertainty documentation, and scholarly preparation and correction of the accepted score and companion apparatus. Include only support tied to these activities."
+      source_ids:
+        - giger-2012-research
+        - ricordi-foscari
+        - uchicago-foscari
+        - ghg-product-standard
+    - rule_id: exclude_follow_on
+      applies_to: "Other publication and cultural processes"
+      rule: "Separate archival accession and routine preservation, general catalogue work, textual translation as a separate service, new composition, performance, recording, routine production typesetting, printing, reissue, rights administration and market distribution. Interpretive changes and scholarly checking required before acceptance belong to the research stage."
+      source_ids:
+        - unsd-cpc-3
+        - neh-verdi-award
+        - ricordi-foscari
+    - rule_id: materiality_and_overlap
+      applies_to: "Actual resources and background supplies"
+      rule: "Screen research-specific transport by mode, worksite utilities, paper proofs, storage, data transfer, hardware production and end of life, archive retrieval and digitization, research-only audio resources, waste and direct emissions for material use. Include actual separate exchanges where applicable. Check purchased services for embedded energy, equipment, archival handling and transport before adding another exchange."
+      source_ids:
+        - ghg-product-standard
+    - rule_id: acceptance_window
+      applies_to: "Accepted scope and timing"
+      rule: "Use authorized research and documented acceptance dates with a declared closeout cutoff. Attribute earlier reused research and linked corrections only when evidenced. Separate other titles and study scores under the same award, and record late corrections with the original package version and period."
+      source_ids:
+        - giger-2012-research
+        - neh-verdi-award
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Documented original musicological question, authorized scholarly scope and access to relevant historical score sources"
+  starting_condition_role: "Start of accountable research preparation, with earlier substantively reused work included only to its evidenced attributable extent"
+  product_classification_scope: "CPC 3.0 research and development in arts narrowed to original musicology producing a critical score and explanatory apparatus"
+  recursive_input_rule: "Include attributable archive inputs, travel, workspace energy, equipment and purchased digital services with consistent upstream boundaries"
+  upstream_dataset_requirement: "Match measured service or physical unit, geography, technology, period, supplier scope and equipment or energy coverage"
+  disclosure: "Declare work and evidence scope, actual research sites, source custody, reused activity, handoff and acceptance proof, excluded stages, resource gaps and allocation evidence"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted original critical score edition research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Work scope and defined musicological questions"
+    - "Authorizing institution and accountable research provider with recipient role"
+    - "Historical source and variant evidence identifiers"
+    - "Matched score and apparatus versions with status"
+    - "Verified delivery and authorized scientific or editorial acceptance evidence"
+    - "Research dates with cutoff and reused study contributions"
+    - "Archive and research sites with support modes and supplier boundaries"
+    - "Allocation drivers and unresolved evidence limitations"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_edition
+    applies_to: "accepted_edition"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count the unique accepted research package version once with cp_acceptance. Use the eligible package count N as the common reference denominator."
+  - id: preserve_activity_units
+    applies_to: "Inventory rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Preserve each exchange numerator's measured or supplier-reported activity unit and divide its attributable amount by N. Pages, grants, prices and copies do not determine the reference denominator."
+process_map:
+  - id: consult_sources
+    name: "Retrieve and consult historical sources"
+    inclusion: "required"
+    inclusion_condition: "Authorized research relies on identified score evidence"
+    role: "Establish and compare source availability and provenance"
+    quantitative_reference: "Resources per accepted edition"
+  - id: resolve_variants
+    name: "Compare variants and prepare scholarly apparatus"
+    inclusion: "required"
+    inclusion_condition: "Original research decisions are tied to the consulted sources"
+    role: "Produce versioned score and explanatory apparatus"
+    quantitative_reference: "Resources per accepted edition"
+  - id: accept_edition
+    name: "Hand over and close scholarly acceptance"
+    inclusion: "required"
+    inclusion_condition: "The authorized recipient accepts the matched scholarly package"
+    role: "Deliver and document the counted research output"
+    quantitative_reference: "1 accepted edition package"
+process_inventory:
+  - id: consult_sources
+    label: "Retrieve and consult historical sources"
+    inputs:
+      product:
+        - row_id: archival_reproduction
+          role: "Archival digital reproduction"
+          name: "Archive scan delivery service for one source image"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record a separately purchased archival image delivered for the verified research request. Identify the image type and archive service boundary, and exclude copies already included in a single documented archive service."
+          amount:
+            expression: "Attributable delivered archival source images divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_archive
+              source_ids:
+                - giger-2012-research
+                - ghg-product-standard
+            ranges: []
+        - row_id: archive_rail
+          role: "Archive visit by rail"
+          name: "Passenger rail transport for research archive visits"
+          flow_type: "product"
+          property_unit: "Transport activity / passenger-km"
+          description: "Include a rail journey segment actually undertaken for source consultation when evidenced. Reconcile passenger count, traveled distance and other purposes before attributing the segment."
+          amount:
+            expression: "Attributable rail passenger-km divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_rail
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: resolve_variants
+    label: "Compare variants and prepare scholarly apparatus"
+    inputs:
+      product:
+        - row_id: research_electricity
+          role: "Research workspace electricity"
+          name: "Purchased grid electricity at the research workspace supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include purchased grid electricity used in source comparison, scholarly notation work and closeout. Reconcile actual office or institution electricity data and equipment duty against any purchased service coverage."
+          amount:
+            expression: "Attributable research workspace electricity in kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_storage
+          role: "Purchased research data storage"
+          name: "Managed digital object storage service"
+          flow_type: "product"
+          property_unit: "Stored volume over time / GB-month"
+          description: "Include purchased managed storage actually used for research source images, intermediate comparisons and research version records. Match the supplier's occupied-capacity and time conventions. If a different activity basis applies, use a matching exchange in its actual activity unit while retaining N as the reference denominator."
+          amount:
+            expression: "Attributable managed storage GB-month divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: accept_edition
+    label: "Hand over and close scholarly acceptance"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_edition
+          role: "Accepted critical edition research package"
+          name: "Accepted original critical score edition research package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one authorized, accepted, version-linked research package with its critical score and apparatus. Record distinct document identifiers together and retain the source and variant links in protected evidence."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - neh-verdi-award
+                - uchicago-foscari
+                - ricordi-foscari
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: dedicate_then_partition
+    applies_to: "Archives and shared researcher resources"
+    rule: "Isolate direct edition resources using linked requests, trips, metered projects or dedicated devices. Allocate jointly used archive sessions by attributable observed time or recorded services, travel by documented itinerary and visit purposes, shared equipment by measured draw and duty, and storage by supplier-matched occupied volume and duration. Reconcile direct, allocated and unassigned quantities to each total."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: isolate_reused_research
+    applies_to: "Earlier research and multi-title programs"
+    rule: "Trace prior studies and common source retrieval to the edition when actual research records identify their contribution. Include the attributable upstream share once, using activity evidence such as the effort or storage directly serving each research question. Separate independent manuscripts, titles, publications and ordinary acquisition or preservation. Record uncertainty or hold quantitative use if material shared work cannot be traced or partitioned."
+    source_ids:
+      - giger-2012-research
+      - neh-verdi-award
+      - ghg-product-standard
+  - rule_id: deduplicate_acceptance
+    applies_to: "Editions, parts and corrections"
+    rule: "Link the critical score and apparatus into one accepted package even when registered or transmitted separately. Do not count formats, copies, corrections or reissues as new research. If independent later research is claimed as a distinct output, require a new authorized question, separate original work and separate acceptance, and reconcile shared effort. Unaccepted attempts yield zero output. Allocate attributable revision and rework to the original case under the declared cutoff."
+    source_ids:
+      - neh-verdi-award
+      - uchicago-foscari
+      - ricordi-foscari
+      - ghg-product-standard
+  - rule_id: preserve_causal_basis
+    applies_to: "Payments and incomplete evidence"
+    rule: "Use funding and fees to document authority or receipts when relevant. Use observed activity or physical measures for attribution. Exclude grant amounts, rights fees and book prices from allocation and exchange quantities. Page or copy counts may quantify a specific purchased activity only if the supplier records it on that exact basis. A cohort with no accepted package cannot be normalized."
+    source_ids:
+      - neh-verdi-award
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "accept_edition"
+      flow_role: "Accepted research edition"
+      record_type: "Authorization, scholarly change log, paired deliverables and acceptance"
+      raw_fields: "Masked project, provider and recipient keys, work and question scope, evidence and variant record identifiers, score and apparatus version identifiers, delivery and acceptance dates, authorized reviewer, open exceptions or corrections"
+      collection_method: "Join authorized scope to the record of original source decisions and matched revision of the critical score and critical apparatus. Verify actual handoff and authorized acceptance, or a documented equivalent that identifies the exact accepted version."
+      unit: "Item(s)"
+      frequency: "Each delivery and accepted revision"
+      temporal_coverage: "Attributable research window through the declared acceptance cutoff"
+      site_scope: "Accountable provider, contributing sites and authorized recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked versions, evidence pointers, resolved review state and acceptance basis"
+    - protocol_id: cp_archive
+      process_id: "consult_sources"
+      flow_role: "Purchased archival reproduction"
+      record_type: "Archive request and delivery records"
+      raw_fields: "Archive and source key, purpose, order and delivery key, images accepted, specification, scope and any shared use"
+      collection_method: "Join the request and actual deliveries to the selected study. Reconcile separately purchased image counts and scope, and isolate shared deliveries using actual usage or attributable service measures."
+      unit: "Item(s)"
+      frequency: "Each archive delivery"
+      temporal_coverage: "Research retrieval and authorized corrections"
+      site_scope: "Actual contributing archive and digitization supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier service and delivered image records, linked research requirement"
+    - protocol_id: cp_rail
+      process_id: "consult_sources"
+      flow_role: "Research rail travel"
+      record_type: "Ticket and itinerary plus visit records"
+      raw_fields: "Archive and trip key, transport mode, occupancy, traveled segment distance, research purpose and joint travel basis"
+      collection_method: "Confirm travel actually undertaken and calculate passenger-distance by segment. Assign only the research visit share, with a documented basis for shared trips."
+      unit: "passenger-km"
+      frequency: "Each rail segment"
+      temporal_coverage: "Research retrieval and attributable review visits"
+      site_scope: "Rail modes and regions serving research sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed itineraries, distance sources and allocation basis"
+    - protocol_id: cp_power
+      process_id: "resolve_variants"
+      flow_role: "Research workspace electricity"
+      record_type: "Facilities, submeter and equipment logs"
+      raw_fields: "Meter and site, region, voltage, usage interval, kWh, measured device draw, duty duration and shared pool"
+      collection_method: "Reconcile dedicated or assigned workspace and equipment consumption to the observed meter interval. Use recorded workload and power to separate other projects and post-acceptance operations."
+      unit: "kWh"
+      frequency: "Each applicable meter interval"
+      temporal_coverage: "Research window including attributable earlier work and revisions"
+      site_scope: "Actual contributing workspaces and equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched measurement, meter scope and disclosed residual loads"
+    - protocol_id: cp_storage
+      process_id: "resolve_variants"
+      flow_role: "Managed digital storage"
+      record_type: "Supplier usage and project storage logs"
+      raw_fields: "Provider region, inventory scope, project or object group, occupied volume and duration, GB convention and included infrastructure"
+      collection_method: "Reconcile actual project-occupied storage volume and time to records on one provider basis, including evidenced shared or reused records. Check that billed capacity and measured occupancy have not been mixed."
+      unit: "GB-month"
+      frequency: "Each provider interval"
+      temporal_coverage: "Attributable work through the declared cutoff"
+      site_scope: "Actual contributing storage provider sites and accounts"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier scope and usage exports, object attribution and storage basis"
+    - protocol_id: cp_work
+      process_id: "resolve_variants"
+      flow_role: "Research pool and reuse attribution"
+      record_type: "Research and archive work logs, evidence registers and version links"
+      raw_fields: "Masked activity, research question, title and site, staff role, actual time, resource pool, direct or shared state and retained results"
+      collection_method: "Link original and earlier work to evidence used in the accepted package. Confirm overlap among editions and publications and reconcile time or activity counters to the appropriate physical or supplier pools."
+      unit: "h"
+      frequency: "Each task or representative evidenced interval"
+      temporal_coverage: "Earlier attributable activity and the named research window"
+      site_scope: "Actual study team, contributing archives and external support"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched evidence and version links, observed work and complete pool balances"
+  calculation_rules:
+    - id: count_accepted
+      applies_to: "accepted_edition"
+      rule: "Count distinct authorized version-linked packages meeting cp_acceptance after reconciling reissues and corrections. Use a positive N for normalization."
+      inputs:
+        - cp_acceptance
+      output: "Eligible count N"
+      source_ids:
+        - neh-verdi-award
+        - ricordi-foscari
+    - id: calc_archive
+      applies_to: "archival_reproduction"
+      rule: "Sum sourced and deduplicated attributable images delivered on the verified supplier basis and divide by N."
+      inputs:
+        - cp_archive
+        - cp_work
+        - N
+      output: "Delivered source images per accepted package"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_rail
+      applies_to: "archive_rail"
+      rule: "For each attributable segment multiply confirmed passenger count by actual kilometers and the documented research share. Sum and divide by N."
+      inputs:
+        - cp_rail
+        - cp_work
+        - N
+      output: "Rail passenger-km per accepted package"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_power
+      applies_to: "research_electricity"
+      rule: "Sum attributable workspace kWh by actual meter period and divide by N. Verify equipment and shared allocations against the measured total."
+      inputs:
+        - cp_power
+        - cp_work
+        - N
+      output: "kWh per accepted package"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_storage
+      applies_to: "hosted_storage"
+      rule: "Sum verified attributable occupied GB-month on one consistent supplier measurement basis and divide by N."
+      inputs:
+        - cp_storage
+        - cp_work
+        - N
+      output: "GB-month per accepted package"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_research
+      applies_to: "Original research and acceptance"
+      requirement: "Verify the original question, source comparison, editorial rationale and acceptance of the matched research package. Identify missing or uncertain source evidence separately. Retain any restricted source contents and individual details outside the dataset."
+      evidence: "Authorized scope, reproducible source and variant locators, version and acceptance receipt"
+    - id: quality_resource
+      applies_to: "Activity, sites and supplier coverage"
+      requirement: "Document the source, unit, period, geography, representativeness and scope of each material resource quantity, including an assessment of further resources and overlaps. Mark unavailable quantities and exchange matches as gaps."
+      evidence: "Meter, itinerary, supplier data and task records, dependency and allocation reconciliation"
+    - id: quality_reuse
+      applies_to: "Earlier and shared activities"
+      requirement: "Substantiate the attributable scope of retained prior work, any cross-title shared activity, the selection of the study period and its closeout. Record unresolved material use and exclude unmatched results from quantitative application."
+      evidence: "Research activity and allocation records, cross-project links and documented disclosure"
+validation_rules:
+  - rule_id: validate_originality
+    applies_to: "Scientific scope"
+    rule: "Confirm an original musicological question, comparative assessment of historical sources and traceable interpretation and uncertainties in the linked score and critical apparatus. Exclude mere copying, editing a fixed text or issuing a study score."
+    source_ids:
+      - unsd-cpc-3
+      - giger-2012-research
+      - ricordi-foscari
+  - rule_id: validate_accepted_package
+    applies_to: "Recipient and counting"
+    rule: "Require authorized version-specific acceptance of the delivered package. Distinguish authorization, product dispatch and publication from the evidence used for individual acceptance. Require one score-and-commentary package record and a positive N."
+    source_ids:
+      - neh-verdi-award
+      - uchicago-foscari
+      - ricordi-foscari
+  - rule_id: validate_inventory
+    applies_to: "Lifecycle inventory"
+    rule: "Match each numerator to collected or supplier evidence and the single reference denominator. Reconcile shared, prior and current tasks and screen omitted or overlapping inputs. Exclude follow-on publication and performance and hold quantitative use where material amounts or exchange identities remain unresolved."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and verified foreground collection, use per original accepted score research package in a study with comparable question scope, source access, period, region and research delivery."
+  excluded_use: "General humanities work, historical archive services, finished printed book manufacture, music performance or recording, copy-based footprint or estimation from prices"
+  required_metadata: "Study authority and scope, evidence and version identifiers, recipient acceptance, sites, research and reuse periods, supplier boundaries and allocation methods"
+  required_quality_disclosure: "Research and acceptance coverage, resource completeness, retrospective evidence and allocation limits, exclusions and remaining evidence gaps"
+  update_trigger: "Change to research scope or reviewed edition, new accepted research version, material correction in data or attribution, or change of access mode, suppliers, facility or technology"
+data_sources:
+  - id: "unsd-cpc-3"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 409, subclasses 81221–81223](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=409)"
+    used_for: "Music research under arts R&D and adjacent historical and literary scopes"
+  - id: "neh-verdi-award"
+    type: "official_guidance"
+    reference: "[NEH RQ-230523-15, Period of Performance and the two 2017 Series I Vol. 6 Associated Products entries for the score and critical commentary](https://awardsearch.neh.gov/AwardDetail.aspx?gn=RQ-230523-15)"
+    used_for: "Award recipient and multi-output scope, exact ISBN and published identity, copy dispatch and separation from reissued study scores"
+  - id: "uchicago-foscari"
+    type: "literature"
+    reference: "[University of Chicago Press, I due Foscari, Andreas Giger, © 2017, publisher description and Series I listing](https://press.uchicago.edu/ucp/books/book/chicago/I/bo24961758.html)"
+    used_for: "Issued package with critical score and commentary, sources and original musicological comparison"
+  - id: "ricordi-foscari"
+    type: "literature"
+    reference: "[Ricordi, Giuseppe Verdi: I due Foscari, edited by Andreas Giger (2017), NR 140167 score and commentary, source comparison description](https://www.ricordi.com/en-US/Critical-Editions/Verdi-Giuseppe-Critical-Editions/Verdi-Giuseppe-WGV/Verdi-I-due-Foscari.aspx)"
+    used_for: "Co-publisher's original record of paired score and commentary and substantive decisions from primary score sources"
+  - id: "giger-2012-research"
+    type: "literature"
+    reference: "[Andreas Giger, Notes on Verdi's I due Foscari, Cambridge Opera Journal 24(1), pp. 99–126, 2012, abstract and first source note](https://doi.org/10.1017/S0954586712000110)"
+    used_for: "Earlier documented identification of manuscript correction layers during preparation, without exact resource attribution"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable process boundary, evidence collection, subdivision and causal allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:63595133cea8aa83fb9c7404aca535430d5ae048bb3fd132a3debee685213487"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7080"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7080
+          line: 59
+          column: 1
+        end:
+          offset: 10050
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented original musicological question, authorized scholarly scope and access to relevant historical score sources |\n| starting_condition_role | Start of accountable research preparation, with earlier substantively reused work included only to its evidenced attributable extent |\n| product_classification_scope | CPC 3.0 research and development in arts narrowed to original musicology producing a critical score and explanatory apparatus |\n| recursive_input_rule | Include attributable archive inputs, travel, workspace energy, equipment and purchased digital services with consistent upstream boundaries |\n| upstream_dataset_requirement | Match measured service or physical unit, geography, technology, period, supplier scope and equipment or energy coverage |\n| disclosure | Declare work and evidence scope, actual research sites, source custody, reused activity, handoff and acceptance proof, excluded stages, resource gaps and allocation evidence |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| research_boundary | Research workflow | Include research-specific retrieval and consultation, critical comparison of relevant historical score sources, interpretation and uncertainty documentation, and scholarly preparation and correction of the accepted score and companion apparatus. Include only support tied to these activities. | giger-2012-research, ricordi-foscari, uchicago-foscari, ghg-product-standard |\n| exclude_follow_on | Other publication and cultural processes | Separate archival accession and routine preservation, general catalogue work, textual translation as a separate service, new composition, performance, recording, routine production typesetting, printing, reissue, rights administration and market distribution. Interpretive changes and scholarly checking required before acceptance belong to the research stage. | unsd-cpc-3, neh-verdi-award, ricordi-foscari |\n| materiality_and_overlap | Actual resources and background supplies | Screen research-specific transport by mode, worksite utilities, paper proofs, storage, data transfer, hardware production and end of life, archive retrieval and digitization, research-only audio resources, waste and direct emissions for material use. Include actual separate exchanges where applicable. Check purchased services for embedded energy, equipment, archival handling and transport before adding another exchange. | ghg-product-standard |\n| acceptance_window | Accepted scope and timing | Use authorized research and documented acceptance dates with a declared closeout cutoff. Attribute earlier reused research and linked corrections only when evidenced. Separate other titles and study scores under the same award, and record late corrections with the original package version and period. | giger-2012-research, neh-verdi-award, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 270
+              line: 9
+              column: 1
+            end:
+              offset: 332
+              line: 9
+              column: 63
+          text: "# Original musicological research for a critical score edition"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7080
+              line: 59
+              column: 1
+            end:
+              offset: 7101
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15616"
+      family: "allocation"
+      span:
+        start:
+          offset: 15616
+          line: 184
+          column: 1
+        end:
+          offset: 17962
+          line: 193
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| dedicate_then_partition | Archives and shared researcher resources | Isolate direct edition resources using linked requests, trips, metered projects or dedicated devices. Allocate jointly used archive sessions by attributable observed time or recorded services, travel by documented itinerary and visit purposes, shared equipment by measured draw and duty, and storage by supplier-matched occupied volume and duration. Reconcile direct, allocated and unassigned quantities to each total. | ghg-product-standard |\n| isolate_reused_research | Earlier research and multi-title programs | Trace prior studies and common source retrieval to the edition when actual research records identify their contribution. Include the attributable upstream share once, using activity evidence such as the effort or storage directly serving each research question. Separate independent manuscripts, titles, publications and ordinary acquisition or preservation. Record uncertainty or hold quantitative use if material shared work cannot be traced or partitioned. | giger-2012-research, neh-verdi-award, ghg-product-standard |\n| deduplicate_acceptance | Editions, parts and corrections | Link the critical score and apparatus into one accepted package even when registered or transmitted separately. Do not count formats, copies, corrections or reissues as new research. If independent later research is claimed as a distinct output, require a new authorized question, separate original work and separate acceptance, and reconcile shared effort. Unaccepted attempts yield zero output. Allocate attributable revision and rework to the original case under the declared cutoff. | neh-verdi-award, uchicago-foscari, ricordi-foscari, ghg-product-standard |\n| preserve_causal_basis | Payments and incomplete evidence | Use funding and fees to document authority or receipts when relevant. Use observed activity or physical measures for attribution. Exclude grant amounts, rights fees and book prices from allocation and exchange quantities. Page or copy counts may quantify a specific purchased activity only if the supplier records it on that exact basis. A cohort with no accepted package cannot be normalized. | neh-verdi-award, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 270
+              line: 9
+              column: 1
+            end:
+              offset: 332
+              line: 9
+              column: 63
+          text: "# Original musicological research for a critical score edition"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15616
+              line: 184
+              column: 1
+            end:
+              offset: 15656
+              line: 184
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25238"
+      family: "validation"
+      span:
+        start:
+          offset: 25238
+          line: 224
+          column: 1
+        end:
+          offset: 26423
+          line: 232
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_originality | Scientific scope | Confirm an original musicological question, comparative assessment of historical sources and traceable interpretation and uncertainties in the linked score and critical apparatus. Exclude mere copying, editing a fixed text or issuing a study score. | unsd-cpc-3, giger-2012-research, ricordi-foscari |\n| validate_accepted_package | Recipient and counting | Require authorized version-specific acceptance of the delivered package. Distinguish authorization, product dispatch and publication from the evidence used for individual acceptance. Require one score-and-commentary package record and a positive N. | neh-verdi-award, uchicago-foscari, ricordi-foscari |\n| validate_inventory | Lifecycle inventory | Match each numerator to collected or supplier evidence and the single reference denominator. Reconcile shared, prior and current tasks and screen omitted or overlapping inputs. Exclude follow-on publication and performance and hold quantitative use where material amounts or exchange identities remain unresolved. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 270
+              line: 9
+              column: 1
+            end:
+              offset: 332
+              line: 9
+              column: 63
+          text: "# Original musicological research for a critical score edition"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25238
+              line: 224
+              column: 1
+            end:
+              offset: 25260
+              line: 224
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "research_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 8223
+          line: 74
+          column: 1
+        end:
+          offset: 8638
+          line: 74
+          column: 416
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "exclude_follow_on"
+      identity_kind: "explicit"
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 8639
+          line: 75
+          column: 1
+        end:
+          offset: 9113
+          line: 75
+          column: 475
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "materiality_and_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 9114
+          line: 76
+          column: 1
+        end:
+          offset: 9633
+          line: 76
+          column: 520
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "acceptance_window"
+      identity_kind: "explicit"
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 9634
+          line: 77
+          column: 1
+        end:
+          offset: 10048
+          line: 77
+          column: 415
+    - pointer: "/allocation_rules/0"
+      rule_id: "dedicate_then_partition"
+      identity_kind: "explicit"
+      unit_id: "normative_15616"
+      source_span:
+        start:
+          offset: 15729
+          line: 188
+          column: 1
+        end:
+          offset: 16243
+          line: 188
+          column: 515
+    - pointer: "/allocation_rules/1"
+      rule_id: "isolate_reused_research"
+      identity_kind: "explicit"
+      unit_id: "normative_15616"
+      source_span:
+        start:
+          offset: 16244
+          line: 189
+          column: 1
+        end:
+          offset: 16838
+          line: 189
+          column: 595
+    - pointer: "/allocation_rules/2"
+      rule_id: "deduplicate_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_15616"
+      source_span:
+        start:
+          offset: 16839
+          line: 190
+          column: 1
+        end:
+          offset: 17463
+          line: 190
+          column: 625
+    - pointer: "/allocation_rules/3"
+      rule_id: "preserve_causal_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_15616"
+      source_span:
+        start:
+          offset: 17464
+          line: 191
+          column: 1
+        end:
+          offset: 17960
+          line: 191
+          column: 497
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_originality"
+      identity_kind: "explicit"
+      unit_id: "normative_25238"
+      source_span:
+        start:
+          offset: 25333
+          line: 228
+          column: 1
+        end:
+          offset: 25678
+          line: 228
+          column: 346
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_accepted_package"
+      identity_kind: "explicit"
+      unit_id: "normative_25238"
+      source_span:
+        start:
+          offset: 25679
+          line: 229
+          column: 1
+        end:
+          offset: 26037
+          line: 229
+          column: 359
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_25238"
+      source_span:
+        start:
+          offset: 26038
+          line: 230
+          column: 1
+        end:
+          offset: 26421
+          line: 230
+          column: 384
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 7080
+          line: 59
+          column: 1
+        end:
+          offset: 7101
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 7129
+          line: 63
+          column: 1
+        end:
+          offset: 8150
+          line: 70
+          column: 191
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15616"
+      source_span:
+        start:
+          offset: 15616
+          line: 184
+          column: 1
+        end:
+          offset: 15656
+          line: 184
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25238"
+      source_span:
+        start:
+          offset: 25238
+          line: 224
+          column: 1
+        end:
+          offset: 25260
+          line: 224
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:63595133cea8aa83fb9c7404aca535430d5ae048bb3fd132a3debee685213487"
+  generated_content_sha256: "sha256:0b534659a11d5fd902ffc7918ae10d77db8a1d741d858c3ab5912c2d3cfd41c6"

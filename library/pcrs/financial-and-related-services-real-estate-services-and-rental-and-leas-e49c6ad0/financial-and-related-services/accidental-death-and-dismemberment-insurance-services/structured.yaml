@@ -1,10 +1,892 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71321"
-  title: "Accidental death and dismemberment insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.accidental-death-and-dismemberment-insurance-services"
+  classification_refs: "CPC 3.0 71321 Accidental death and dismemberment insurance services, narrower scope"
+  covered_products: "An elapsed and reconciled interval of direct accident-only AD&D cover actually supplied by a risk-bearing insurer to an enrolled employer group"
+  excluded_products: "General life, health, dental, broad disability, travel, transport, workers’ compensation, employer liability, self-funded or administration-only benefits, brokerage, supplementary extensions that cannot be isolated and reinsurance"
+  representative_product: "One reconciled employer group accident-only AD&D protection interval with confirmed in-force participation and carrier assumption"
+  production_route: "Verify effective risk acceptance and covered group → administer cover and attributable document contacts → reconcile the elapsed period with the sponsor"
+  market_state: "Actual coverage elapsed with a matched close and disclosed claim observation status"
+functional_unit:
+  what: "Deliver and reconcile one reporting interval of actually active direct employer group accident-only AD&D cover"
+  how_much: "One agreed elapsed reporting interval for a single effective policy scope, employer sponsor, direct risk-bearing carrier and enrolled group"
+  how_well: "Match versioned policy and carrier assumption, aggregate in-force coverage, changes, report and documented reconciliation. Record claims status and the cut-off for related work."
+  how_long_or_cycle: "Set start, end and time zone for the observed reporting period and date the close and follow-up cut-off. Include attributable prior activation, elapsed service and actual close."
+  reference_flow_link: "reconciled_group_add_interval"
+system_boundary:
+  rules:
+    - rule_id: sb_activation
+      applies_to: "group_activation"
+      rule: "Include insurer-side authorization records, eligible group setup and actual enrollment processing needed for effective protection. Keep carrier risk assumption separate from employer welfare-plan and independent administrative roles. Assign setup to the activity and intervals it actually serves."
+      source_ids:
+        - unsd-cpc3-71321
+        - paed-add-2006
+        - nmd-add-2011
+    - rule_id: sb_active_cover
+      applies_to: "active_cover_administration"
+      rule: "Include maintaining in-force group records, reconciling group changes, preparing regular carrier reports and any attributable administrative work actually done for eligible claim contacts. Exclude medical, incident and judicial activities."
+      source_ids:
+        - paed-add-2006
+        - nmd-add-2011
+        - almd-add-2013
+    - rule_id: sb_close
+      applies_to: "interval_reconciliation"
+      rule: "Match activation or ongoing coverage to an elapsed report, verify changes and record a sponsor and carrier reconciliation with a clear observation cut-off. Attribute actual later work back to the same insured interval and disclose it separately if outside the cut-off."
+      source_ids:
+        - almd-add-2013
+        - ec-pef-2021
+    - rule_id: sb_financial_evidence
+      applies_to: "all processes"
+      rule: "Use premium and benefit records solely as optional evidence about roles, active service or status. Physical inventory uses actual administrative loads and supplied work, regardless of any financial amount or outcome."
+      source_ids:
+        - paed-add-2006
+        - nmd-add-2011
+        - almd-add-2013
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The sponsor and carrier have an identifiable issued accident-only group policy, a defined participant group and an effective arrangement that the carrier actually assumes."
+  starting_condition_role: "Include the insurer's attributable setup and verification activities before the first observed activation when related to this service. Sponsor employment and independent policyholder activities provide boundary evidence."
+  product_classification_scope: "Direct risk-bearing accident-only employer group AD&D protection with an elapsed and reconciled reporting interval"
+  recursive_input_rule: "Match the insurer and suppliers to the work actually done for the period. Trace external records or services by verified scope and count embedded resources once. Treat separate products and reinsurance as outside the modeled product."
+  upstream_dataset_requirement: "Verify covered workload, region, period, unit and suppliers’ embedded electricity, equipment, network, computation, storage and facilities before adding separately modeled resources."
+  disclosure: "State policy and group scope, role evidence, active aggregate participation, effective and observed dates, reconciliation, claim cut-off and status, supplier scope, allocation and gaps. Use controlled links and aggregate reporting."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled direct employer group accident-only AD&D coverage interval"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Pseudonymous sponsor and direct insurer roles"
+    - "policy scope and version"
+    - "covered group and eligible participant classes"
+    - "actual aggregate enrollment and changes"
+    - "effective dates and carrier risk assumption"
+    - "elapsed nonoverlapping interval and time zone"
+    - "matching report and reconciliation"
+    - "claim observation status and cut-off"
+    - "attributable work sites and periods"
+    - "physical inventory and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_protection_interval
+    applies_to: "reconciled_group_add_interval"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_interval_close to count a single documented reporting close with actual in-force exposure and verified carrier assumption."
+  - id: measure_site_power
+    applies_to: "activation_power, coverage_power, close_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use measured or physically attributed electricity for actual sites and times. Convert 1 kWh to 3.6 MJ where required by linked data and reconcile metering and embedded coverage."
+  - id: measure_record_storage
+    applies_to: "coverage_record_storage"
+    required_property_ref:
+      name: "Occupied data volume over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Sum occupied decimal GB multiplied by elapsed hours for eligible records. Check actual included replication and distinguish occupancy from transfer or capacity."
+  - id: measure_supplied_work
+    applies_to: "enrollment_feed_processing, delegated_claim_contact"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count documented provider jobs on compatible delivery units. Identify actual duplicate logs or billing. Work counts are inventory numerators separate from the insured interval."
+process_map:
+  - id: group_activation
+    name: "Direct insurer activation and eligible group setup"
+    inclusion: "required"
+    inclusion_condition: "Include actual activities needed for scoped enrollment or continuity. Where initial setup predates the period, include only its attributable share."
+    role: "Establish effective policy, assumption and enrolled group evidence"
+    quantitative_reference: "Actual coverage and compatible setup records"
+  - id: active_cover_administration
+    name: "In-force coverage and attributable claims administration"
+    inclusion: "required"
+    inclusion_condition: "Include actual in-scope maintenance, reporting and any observed insurer-side document processing"
+    role: "Administer active coverage, record movements and any eligible claim contact work"
+    quantitative_reference: "Dated aggregate coverage and activity records"
+  - id: interval_reconciliation
+    name: "Elapsed interval reconciliation and handoff"
+    inclusion: "required"
+    inclusion_condition: "Require period completion, documented reconciliation and declared claim observation cut-off"
+    role: "Confirm the scope actually delivered and record close"
+    quantitative_reference: "reconciled_group_add_interval"
+process_inventory:
+  - id: group_activation
+    label: "Direct insurer activation and eligible group setup"
+    inputs:
+      product:
+        - row_id: activation_power
+          role: "Group activation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed site electricity for insurer-side contract and group activation work."
+          amount:
+            expression: "Sum measured or physically attributed electricity for work actually assigned to the period."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_activation_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: enrollment_feed_processing
+          role: "Hosted group enrollment batch processing"
+          name: "Hosted group enrollment batch processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include separately supplied processing of enrollment feeds for the eligible policy and group."
+          amount:
+            expression: "Count eligible batches executed on the supplier's compatible processing unit. Verified reprocessing represents work only."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_enrollment_feed
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: active_cover_administration
+    label: "In-force coverage and attributable claims administration"
+    inputs:
+      product:
+        - row_id: coverage_power
+          role: "Active group coverage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed electricity for in-force coverage, reporting and attributable carrier-side administrative contacts."
+          amount:
+            expression: "Sum measured energy for the eligible workload and remove overlapping supplier or premises coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_coverage_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: coverage_record_storage
+          role: "Hosted active coverage record storage"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Occupied data volume over time / GB·h"
+          description: "Include actual scoped storage that is physically separate from included processing coverage."
+          amount:
+            expression: "Sum compatible occupied volume-time and account for provider-covered replication once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_coverage_record_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: delegated_claim_contact
+          role: "Delegated insurer-side claim document contact"
+          name: "Delegated AD&D claim document contact service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include completed separately supplied document contact work that can be attributed to the carrier's actual obligation for this group."
+          amount:
+            expression: "Count documented completed contacts in a matched supplier unit. Use controlled activity identifiers to remove duplicated insurer entries."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delegated_contact
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: interval_reconciliation
+    label: "Elapsed interval reconciliation and handoff"
+    inputs:
+      product:
+        - row_id: close_power
+          role: "Group interval reconciliation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include verified supply for actual period reconciliation and sponsor handoff."
+          amount:
+            expression: "Sum attributable measured power after reconciling overlap with equipment, earlier stages and purchased services."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_close_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: close_workstation
+          role: "Attributed coverage reconciliation workstation"
+          name: "Desktop workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the attributable manufacture of a workstation actually used for insurer-side close work outside existing supply coverage."
+          amount:
+            expression: "Multiply device count by eligible active hours divided by evidenced positive lifetime active hours. Record operating electricity separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_close_workstation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reconciled_group_add_interval
+          role: "Reconciled insured group accident-only AD&D coverage interval"
+          name: "Reconciled direct employer group accident-only AD&D coverage interval"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one elapsed reporting interval when agreed coverage, actual enrollment and carrier assumption are matched to the close."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_interval_close
+              source_ids:
+                - paed-add-2006
+                - nmd-add-2011
+                - almd-add-2013
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_policy_scope
+    applies_to: "Multiproduct carrier or employer programme"
+    rule: "Subdivide by actual policy, enrolled group, time window and operating task before allocation. Keep the employer's general benefits work, bundled products and optional additions apart. Count setup once or divide its documented share over the periods supported."
+    source_ids:
+      - paed-add-2006
+      - nmd-add-2011
+      - ec-pef-2021
+  - rule_id: alloc_physical_basis
+    applies_to: "Shared equipment, facility and supplier inputs"
+    rule: "Allocate the measured shared exchange by matched physical drivers such as metered power, identified active hours, occupied space-time or occupied volume-time. Use compatible positive totals and reconcile remaining uses to the measured total. Premium, insured benefit and claim values are not physical drivers."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_claim_contact
+    applies_to: "Delegated or internal work and work after interval close"
+    rule: "Link documented work to the effective insurer, scoped policy and original period. Check insurer and third-party records for duplicate work entries. Preserve the earlier output count and separately report later work outside the modeled cut-off."
+    source_ids:
+      - paed-add-2006
+      - almd-add-2013
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_activation_power
+      process_id: "group_activation"
+      flow_role: "activation_power"
+      record_type: "Meter and activation work records"
+      raw_fields: "Site, meter scope, kWh, period, verified activation work"
+      collection_method: "Match actual readings or measured use shares to activation and remove shared or previously counted work."
+      unit: "kWh"
+      frequency: "Each eligible metered segment"
+      temporal_coverage: "Actual attributable setup"
+      site_scope: "Insurer activation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated meter readings and matched work"
+    - protocol_id: cp_enrollment_feed
+      process_id: "group_activation"
+      flow_role: "enrollment_feed_processing"
+      record_type: "Supplier batch usage records"
+      raw_fields: "Restricted batch key, unit, policy scope, task version, region, dates and included functions"
+      collection_method: "Match eligible delivered batches and identify corrections, repeated billing and bundled payroll or health administration."
+      unit: "Item(s)"
+      frequency: "Each actual batch"
+      temporal_coverage: "Attributable setup or enrollment changes handled as activation work"
+      site_scope: "Actual hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage and execution metadata"
+    - protocol_id: cp_coverage_power
+      process_id: "active_cover_administration"
+      flow_role: "coverage_power"
+      record_type: "Meter and task records"
+      raw_fields: "Supply site, kWh, meter scope, dates, report work and coverage boundaries"
+      collection_method: "Match actual readings or observed use share to eligible administration and reconcile overlaps."
+      unit: "kWh"
+      frequency: "Each covered meter segment"
+      temporal_coverage: "Observed administration through the work cut-off"
+      site_scope: "Insurer administration sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Readings and linked work records"
+    - protocol_id: cp_coverage_record_storage
+      process_id: "active_cover_administration"
+      flow_role: "coverage_record_storage"
+      record_type: "Supplier storage usage log"
+      raw_fields: "Scope, region, occupied decimal GB, duration, tier and included replication"
+      collection_method: "Link occupied volumes and periods to covered records and compare existing processing and hosting coverage."
+      unit: "GB·h"
+      frequency: "Each metered segment"
+      temporal_coverage: "Actual storage for the covered work through cut-off"
+      site_scope: "Actual hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier occupancy and replication evidence"
+    - protocol_id: cp_delegated_contact
+      process_id: "active_cover_administration"
+      flow_role: "delegated_claim_contact"
+      record_type: "Supplier delivery and activity records"
+      raw_fields: "Restricted contact key, task, actual delivery, unit, policy scope, dates, role and coverage"
+      collection_method: "Match assigned work and receipt references to the eligible carrier and period. Use aggregate status without personal records."
+      unit: "Item(s)"
+      frequency: "Each delivered attributable contact"
+      temporal_coverage: "Actual eligible work through the cut-off"
+      site_scope: "Actual supplier service sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Assignment, delivery and verified role coverage"
+    - protocol_id: cp_close_power
+      process_id: "interval_reconciliation"
+      flow_role: "close_power"
+      record_type: "Meter and close task records"
+      raw_fields: "Supply site, dates, meter coverage, kWh, matched work and embedded supply"
+      collection_method: "Match electricity to actual reconciliation and check for overlapping supply scopes."
+      unit: "kWh"
+      frequency: "Each covered meter segment"
+      temporal_coverage: "Actual period close and handoff"
+      site_scope: "Insurer reconciliation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated metering and close task coverage"
+    - protocol_id: cp_close_workstation
+      process_id: "interval_reconciliation"
+      flow_role: "close_workstation"
+      record_type: "Asset and device use records"
+      raw_fields: "Device key, configuration, actual active hours, lifetime active hours and included manufacture"
+      collection_method: "Verify the used device and manufacturing coverage, then allocate by compatible active hours."
+      unit: "Item(s)"
+      frequency: "Each device used"
+      temporal_coverage: "Actual reconciliation and handoff workload"
+      site_scope: "Actual device site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset, usage and lifetime evidence"
+    - protocol_id: cp_interval_close
+      process_id: "interval_reconciliation"
+      flow_role: "reconciled_group_add_interval"
+      record_type: "Versioned policy, in-force group record and matched close"
+      raw_fields: "Restricted sponsor, carrier, policy and group keys, effective and report dates, aggregate cohort, close and claim status"
+      collection_method: "Reconcile verified coverage and changes with the sponsor and carrier close. Record actual cut-offs and claim status without identifiable data."
+      unit: "Item(s)"
+      frequency: "Once per qualifying interval"
+      temporal_coverage: "Elapsed effective window and verified close, with stated work cut-off"
+      site_scope: "Actual insurer sites and sponsor handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched policy, live aggregate enrollment, claimed coverage dates supported by records, close and status evidence"
+  calculation_rules:
+    - id: calc_interval_count
+      applies_to: "reconciled_group_add_interval"
+      rule: "Count one when effective carrier assumption, aggregate in-force group records, elapsed scope and matched reconciliation are verified. Documented zero reported claims can qualify. Missing claim status remains a gap. No count for an unverified coverage or close."
+      inputs:
+        - "cp_interval_close and matching restricted evidence"
+      output: "Reconciled protection interval count in Item(s)"
+      source_ids:
+        - paed-add-2006
+        - nmd-add-2011
+        - almd-add-2013
+    - id: calc_physical_share
+      applies_to: "Shared physical exchanges"
+      rule: "Multiply a verified physical quantity by recorded attributable use divided by compatible positive total use. Base workstation share on actual relevant hours over documented lifetime active hours. Check that allocated uses sum to the measured source total."
+      inputs:
+        - "Verified resource quantities and physical use records"
+      output: "Physical quantities in their respective units"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_inventory_basis
+      applies_to: "All inventory cards"
+      rule: "Sum compatible attributable quantities without overlap and divide by a verified positive reconciled interval count. For one qualifying interval the denominator is 1 Item(s). Keep each original exchange unit as the numerator."
+      inputs:
+        - "Deduplicated quantities and qualifying closed interval count"
+      output: "Quantities per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_risk_roles
+      applies_to: "Group accident policy and parties"
+      requirement: "Verify independent employer and direct carrier roles, eligible accident-only scope and actual carrier assumption. Separate administration-only contracts and verify any carrier switch promptly against effective coverage records."
+      evidence: "Authorized policy metadata, role records and assumption evidence"
+    - id: dq_effective_group
+      applies_to: "Actual covered population and elapsed time"
+      requirement: "Verify aggregate active participation, effective dates, sponsor and carrier group identity and changes. Reconcile opening, changes and closing records without identifiable enrollment details."
+      evidence: "Dated aggregate enrollment and in-force reports within controlled access"
+    - id: dq_close_and_status
+      applies_to: "Period reconciliation and work cut-off"
+      requirement: "Require matching report and reconciliation, record elapsed scope and distinguish explicitly reported zero claims, recorded claim handling, open work and unknown status. Scope eligibility does not require a paid claim."
+      evidence: "Matched aggregate reports, close records and status evidence"
+    - id: dq_footprint
+      applies_to: "Inventory completeness and information handling"
+      requirement: "Use actual site, workload, supplier and quantity records. Disclose unverified or overlapping coverage. Preserve aggregate amounts and restricted references without identifiable insurance or medical details."
+      evidence: "Meter, supplier and asset evidence plus restricted study coverage records"
+validation_rules:
+  - rule_id: val_direct_product
+    applies_to: "Applicability"
+    rule: "Require separate accident-only cover actually assumed by the direct insurer for an enrolled employer group. Verify policy scope and distinguish funder, administrator, risk carrier and employer."
+    source_ids:
+      - unsd-cpc3-71321
+      - paed-add-2006
+      - nmd-add-2011
+  - rule_id: val_elapsed_close
+    applies_to: "Reference service"
+    rule: "Match effective scope, observed active group, nonoverlapping reporting interval, dated reconciliation and claim work cut-off. Neither a claim decision nor a financial transaction can replace these matched records."
+    source_ids:
+      - paed-add-2006
+      - nmd-add-2011
+      - almd-add-2013
+  - rule_id: val_claim_observation
+    applies_to: "Claims work and renewal"
+    rule: "Document actual supplier work and status, separate known zero from missing evidence and link later qualifying work to the original carrier and interval. A policy renewal or carrier succession does not establish completion by itself."
+    source_ids:
+      - paed-add-2006
+      - almd-add-2013
+  - rule_id: val_inventory
+    applies_to: "Units and evidence"
+    rule: "Require finite nonnegative amounts, compatible units, a positive verified interval count for normalization and nonoverlapping resource coverage. Identify missing material data and unresolved exchange identifiers."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory for one reconciled direct employer group accident-only AD&D coverage interval"
+  downstream_use: "Model a carrier's physical resource footprint for documented in-force protection and bounded attributable work"
+  allowed_use: "Compare services after checking duration, active aggregate group, policy scope, claims observation and inventory boundaries"
+  excluded_use: "Benefit decisions or insurance advice, forecasts of losses, clinical outcomes, personal insurance records, employer operations, underlying healthcare, other insurance and reinsurance"
+  required_metadata: "Policy group, carrier and sponsor role references, coverage scope and version, aggregate active cohort, elapsed dates, close, claim status and cut-off, sites, supplier limits and attribution"
+  required_quality_disclosure: "Coverage, uncertainty, baseline and scope changes, physical attribution, actual external services, unknown status and unresolved identities"
+  update_trigger: "Changes to carrier, policy scope, enrollment, elapsed reporting window, close, claim cut-off, operating sites or material resources"
+data_sources:
+  - id: "unsd-cpc3-71321"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 explanatory notes, 30 June 2025, PDF p. 385](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=385)"
+    used_for: "Locates accident-specific death and dismemberment underwriting and adjacent insurance classes."
+  - id: "paed-add-2006"
+    type: "official_guidance"
+    reference: "[U.S. District Court, E.D. Pennsylvania, Civil Action 05-4570, D.E. 18, pp. 1–2 and n. 1](https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_05-cv-04570/pdf/USCOURTS-paed-2_05-cv-04570-0.pdf#page=1)"
+    used_for: "Joint stipulated background about existing group AD&D, Prudential's funding and administration and actual claim handling."
+  - id: "nmd-add-2011"
+    type: "official_guidance"
+    reference: "[U.S. District Court, D. New Mexico, Civil 10-0933, D.E. 43, pp. 2–5, especially pp. 3–4](https://www.govinfo.gov/content/pkg/USCOURTS-nmd-1_10-cv-00933/pdf/USCOURTS-nmd-1_10-cv-00933-1.pdf#page=3)"
+    used_for: "Independent evidence of insurer-funded group accident protection and actual participation separate from employer plan administration."
+  - id: "almd-add-2013"
+    type: "official_guidance"
+    reference: "[U.S. District Court, M.D. Alabama, 3:13-cv-234, D.E. 44, pp. 3–7 and 10](https://www.govinfo.gov/content/pkg/USCOURTS-almd-3_13-cv-00234/pdf/USCOURTS-almd-3_13-cv-00234-0.pdf#page=3)"
+    used_for: "Documents separate employer group accident cover, required premiums, claim administration and historical carrier changes with limited linkage to individual intervals."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, sections 3–4](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Supports choosing the functional unit, the inventory boundary and physical allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:44cedc0d5ae93aeafd87bac39d288f4fdcc52fd69de4aae8bffa2f80c092a342"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8176"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8176
+          line: 63
+          column: 1
+        end:
+          offset: 11076
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The sponsor and carrier have an identifiable issued accident-only group policy, a defined participant group and an effective arrangement that the carrier actually assumes. |\n| starting_condition_role | Include the insurer's attributable setup and verification activities before the first observed activation when related to this service. Sponsor employment and independent policyholder activities provide boundary evidence. |\n| product_classification_scope | Direct risk-bearing accident-only employer group AD&D protection with an elapsed and reconciled reporting interval |\n| recursive_input_rule | Match the insurer and suppliers to the work actually done for the period. Trace external records or services by verified scope and count embedded resources once. Treat separate products and reinsurance as outside the modeled product. |\n| upstream_dataset_requirement | Verify covered workload, region, period, unit and suppliers’ embedded electricity, equipment, network, computation, storage and facilities before adding separately modeled resources. |\n| disclosure | State policy and group scope, role evidence, active aggregate participation, effective and observed dates, reconciliation, claim cut-off and status, supplier scope, allocation and gaps. Use controlled links and aggregate reporting. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_activation` | group_activation | Include insurer-side authorization records, eligible group setup and actual enrollment processing needed for effective protection. Keep carrier risk assumption separate from employer welfare-plan and independent administrative roles. Assign setup to the activity and intervals it actually serves. | `unsd-cpc3-71321`, `paed-add-2006`, `nmd-add-2011` |\n| `sb_active_cover` | active_cover_administration | Include maintaining in-force group records, reconciling group changes, preparing regular carrier reports and any attributable administrative work actually done for eligible claim contacts. Exclude medical, incident and judicial activities. | `paed-add-2006`, `nmd-add-2011`, `almd-add-2013` |\n| `sb_close` | interval_reconciliation | Match activation or ongoing coverage to an elapsed report, verify changes and record a sponsor and carrier reconciliation with a clear observation cut-off. Attribute actual later work back to the same insured interval and disclose it separately if outside the cut-off. | `almd-add-2013`, `ec-pef-2021` |\n| `sb_financial_evidence` | all processes | Use premium and benefit records solely as optional evidence about roles, active service or status. Physical inventory uses actual administrative loads and supplied work, regardless of any financial amount or outcome. | `paed-add-2006`, `nmd-add-2011`, `almd-add-2013`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 284
+              line: 9
+              column: 1
+            end:
+              offset: 339
+              line: 9
+              column: 56
+          text: "# Accidental death and dismemberment insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8176
+              line: 63
+              column: 1
+            end:
+              offset: 8197
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19036"
+      family: "allocation"
+      span:
+        start:
+          offset: 19036
+          line: 237
+          column: 1
+        end:
+          offset: 20316
+          line: 245
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_policy_scope` | Multiproduct carrier or employer programme | Subdivide by actual policy, enrolled group, time window and operating task before allocation. Keep the employer's general benefits work, bundled products and optional additions apart. Count setup once or divide its documented share over the periods supported. | `paed-add-2006`, `nmd-add-2011`, `ec-pef-2021` |\n| `alloc_physical_basis` | Shared equipment, facility and supplier inputs | Allocate the measured shared exchange by matched physical drivers such as metered power, identified active hours, occupied space-time or occupied volume-time. Use compatible positive totals and reconcile remaining uses to the measured total. Premium, insured benefit and claim values are not physical drivers. | `ec-pef-2021` |\n| `alloc_claim_contact` | Delegated or internal work and work after interval close | Link documented work to the effective insurer, scoped policy and original period. Check insurer and third-party records for duplicate work entries. Preserve the earlier output count and separately report later work outside the modeled cut-off. | `paed-add-2006`, `almd-add-2013`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 284
+              line: 9
+              column: 1
+            end:
+              offset: 339
+              line: 9
+              column: 56
+          text: "# Accidental death and dismemberment insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19036
+              line: 237
+              column: 1
+            end:
+              offset: 19076
+              line: 237
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27541"
+      family: "validation"
+      span:
+        start:
+          offset: 27541
+          line: 277
+          column: 1
+        end:
+          offset: 28834
+          line: 286
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_direct_product` | Applicability | Require separate accident-only cover actually assumed by the direct insurer for an enrolled employer group. Verify policy scope and distinguish funder, administrator, risk carrier and employer. | `unsd-cpc3-71321`, `paed-add-2006`, `nmd-add-2011` |\n| `val_elapsed_close` | Reference service | Match effective scope, observed active group, nonoverlapping reporting interval, dated reconciliation and claim work cut-off. Neither a claim decision nor a financial transaction can replace these matched records. | `paed-add-2006`, `nmd-add-2011`, `almd-add-2013` |\n| `val_claim_observation` | Claims work and renewal | Document actual supplier work and status, separate known zero from missing evidence and link later qualifying work to the original carrier and interval. A policy renewal or carrier succession does not establish completion by itself. | `paed-add-2006`, `almd-add-2013` |\n| `val_inventory` | Units and evidence | Require finite nonnegative amounts, compatible units, a positive verified interval count for normalization and nonoverlapping resource coverage. Identify missing material data and unresolved exchange identifiers. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 284
+              line: 9
+              column: 1
+            end:
+              offset: 339
+              line: 9
+              column: 56
+          text: "# Accidental death and dismemberment insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27541
+              line: 277
+              column: 1
+            end:
+              offset: 27563
+              line: 277
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_activation"
+      identity_kind: "explicit"
+      unit_id: "normative_8176"
+      source_span:
+        start:
+          offset: 9665
+          line: 78
+          column: 1
+        end:
+          offset: 10055
+          line: 78
+          column: 391
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_active_cover"
+      identity_kind: "explicit"
+      unit_id: "normative_8176"
+      source_span:
+        start:
+          offset: 10056
+          line: 79
+          column: 1
+        end:
+          offset: 10400
+          line: 79
+          column: 345
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_close"
+      identity_kind: "explicit"
+      unit_id: "normative_8176"
+      source_span:
+        start:
+          offset: 10401
+          line: 80
+          column: 1
+        end:
+          offset: 10745
+          line: 80
+          column: 345
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_financial_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_8176"
+      source_span:
+        start:
+          offset: 10746
+          line: 81
+          column: 1
+        end:
+          offset: 11074
+          line: 81
+          column: 329
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_policy_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_19036"
+      source_span:
+        start:
+          offset: 19149
+          line: 241
+          column: 1
+        end:
+          offset: 19529
+          line: 241
+          column: 381
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_physical_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_19036"
+      source_span:
+        start:
+          offset: 19530
+          line: 242
+          column: 1
+        end:
+          offset: 19933
+          line: 242
+          column: 404
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_claim_contact"
+      identity_kind: "explicit"
+      unit_id: "normative_19036"
+      source_span:
+        start:
+          offset: 19934
+          line: 243
+          column: 1
+        end:
+          offset: 20314
+          line: 243
+          column: 381
+    - pointer: "/validation_rules/0"
+      rule_id: "val_direct_product"
+      identity_kind: "explicit"
+      unit_id: "normative_27541"
+      source_span:
+        start:
+          offset: 27636
+          line: 281
+          column: 1
+        end:
+          offset: 27925
+          line: 281
+          column: 290
+    - pointer: "/validation_rules/1"
+      rule_id: "val_elapsed_close"
+      identity_kind: "explicit"
+      unit_id: "normative_27541"
+      source_span:
+        start:
+          offset: 27926
+          line: 282
+          column: 1
+        end:
+          offset: 28236
+          line: 282
+          column: 311
+    - pointer: "/validation_rules/2"
+      rule_id: "val_claim_observation"
+      identity_kind: "explicit"
+      unit_id: "normative_27541"
+      source_span:
+        start:
+          offset: 28237
+          line: 283
+          column: 1
+        end:
+          offset: 28560
+          line: 283
+          column: 324
+    - pointer: "/validation_rules/3"
+      rule_id: "val_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_27541"
+      source_span:
+        start:
+          offset: 28561
+          line: 284
+          column: 1
+        end:
+          offset: 28832
+          line: 284
+          column: 272
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8176"
+      source_span:
+        start:
+          offset: 8176
+          line: 63
+          column: 1
+        end:
+          offset: 8197
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8176"
+      source_span:
+        start:
+          offset: 8225
+          line: 67
+          column: 1
+        end:
+          offset: 9592
+          line: 74
+          column: 249
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19036"
+      source_span:
+        start:
+          offset: 19036
+          line: 237
+          column: 1
+        end:
+          offset: 19076
+          line: 237
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27541"
+      source_span:
+        start:
+          offset: 27541
+          line: 277
+          column: 1
+        end:
+          offset: 27563
+          line: 277
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:44cedc0d5ae93aeafd87bac39d288f4fdcc52fd69de4aae8bffa2f80c092a342"
+  generated_content_sha256: "sha256:b4894e180416cf46903e55c8218055a6fc81fd39e5a5b8a497c49890d4de7bbd"

@@ -1,10 +1,791 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71512"
-  title: "Corporate finance and venture capital services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.corporate-finance-and-venture-capital-services"
+  classification_refs: "CPC 3.0 71512, narrower than the full subclass"
+  covered_products: "Fully funded and reconciled own-account cash subscriptions for newly issued preferred shares by one corporate venture principal into one early-stage private issuer round"
+  excluded_products: "Secondary share purchases, separately managed pooled investment, advice, placement, underwriting, debt, conversions, incomplete commitments, portfolio management and issuer operations"
+  representative_product: "One fully funded and reconciled corporate-principal primary Series A preferred share subscription"
+  production_route: "Attributable deal analysis and diligence → subscription approval and closing coordination → verify receipt of own-account funds and issuance of new shares → reconcile ownership and close"
+  market_state: "Completed funded primary subscription with the issuing party and resulting principal ownership reconciled"
+functional_unit:
+  what: "Complete one corporate principal's own-account cash subscription for newly issued preferred shares in one early-stage financing round of one separate private issuer"
+  how_much: "One fully funded and reconciled subscription for the principal–issuer–round combination"
+  how_well: "Authorized subscription terms, evidence of cleared cash received by the issuer, and a share issuance and holder record reconcile for the same principal, issuer and round"
+  how_long_or_cycle: "From first recorded work attributable to this opportunity to the documented reconciliation of completed payment and share issuance"
+  reference_flow_link: "funded_subscription"
+system_boundary:
+  rules:
+    - rule_id: boundary_principal
+      applies_to: "foreground_system_boundary"
+      rule: "Include the principal's actual opportunity-specific evaluation, diligence, coordination, approval, payment execution and confirmation, and new share and holder reconciliation. Start at the first attributable work and stop when funding and the resulting issuance are reconciled. Retain same-case rework and intermediate payments within that window."
+      source_ids:
+        - unsd-cpc-venture-2025
+        - intel-proxy-venture-2026
+    - rule_id: boundary_ownership
+      applies_to: "foreground_system_boundary"
+      rule: "Confirm the actual source of funds and bearer of equity exposure. An internal corporate investment team can act for an identified corporate principal. An independent manager's separately pooled capital, fee-based arrangements and third-party co-investor business remain outside the output."
+      source_ids:
+        - unsd-cpc-venture-2025
+        - intel-proxy-venture-2026
+        - intel-capital-retention-2025
+    - rule_id: boundary_overlap
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual upstream support attributable to the principal's delivery. For a shared data room or legal engagement, reconcile operator, billed or metered share and work covered before including it. The remainder, separate issuer production or general fundraising and other principals' activities remain outside this inventory."
+      source_ids: []
+    - rule_id: boundary_later
+      applies_to: "foreground_system_boundary"
+      rule: "Disclose later portfolio monitoring, governance, follow-on funding and divestment separately. Leave the issuer's use of proceeds, physical operations, product inventories and financed emissions to their respective assessments."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "A due diligence or closing activity is first attributable to an identified planned own-account primary preferred equity subscription, with work and parties linked to the declared round"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "One verified own-account corporate venture capital subscription from first attributable work through reconciliation of cleared cash and newly issued shares"
+  recursive_input_rule: "Record attributable third-party hosting, legal and settlement processing as distinct upstream services when used. Where a supplier inventory already includes another purchased activity, count the shared part once. The shareholding and the funded issuer's product system do not recursively enter the inventory."
+  upstream_dataset_requirement: "Geographically applicable electricity, equipment manufacture and contracted service inventories for actual attributable use. Record market, site, technology and recency gaps with their effect on completeness."
+  disclosure: "Activity sites and period, direct and purchased work, allocation shares and denominators, eligibility evidence coverage and cutoffs, excluded post-reconciliation activities, and material supplier or inventory gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fully funded own-account corporate venture capital subscription"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Pseudonymous funding principal key and own-account status"
+    - "separate private issuer key"
+    - "early-stage round key and instrument class"
+    - "new issue and cash subscription status"
+    - "covered activity window and locations"
+    - "cleared receipt and share issuance reconciliation status"
+    - "direct and supplier activity coverage"
+    - "allocation basis and gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: subscription_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_close to count one only when this principal's full agreed cash payment and the issuance of all subscribed new shares are reconciled. A partial, unverified or unfunded case supplies no accepted reference amount."
+  - id: physical_numerators
+    applies_to: "diligence_electricity, closing_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use the measured bill or metered energy with its site and period; convert units with a traceable factor when necessary. Retain the exchange numerator and use the accepted reference flow as denominator."
+  - id: service_numerators
+    applies_to: "legal_review, data_room_hosting, settlement_processing"
+    required_property_ref:
+      name: "Time or number of items"
+      uuid: ""
+    required_unit: "h or Item(s)"
+    rule: "Match each service activity, recorded unit and supplier inventory. Use provider-side hosted workspace hours for the hosting row and settled processing events for the settlement row. Retain the accepted reference denominator."
+process_map:
+  - id: diligence
+    name: "Attributable subscription evaluation and diligence"
+    inclusion: "required"
+    inclusion_condition: "Work connected to the declared principal, issuer and round"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Approve, fund and reconcile one new-share subscription"
+    inclusion: "required"
+    inclusion_condition: "The declared principal's own-account cleared funding and resulting share issuance are verified"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: diligence
+    label: "Attributable subscription evaluation and diligence"
+    inputs:
+      product:
+        - row_id: diligence_electricity
+          role: "Due diligence alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for electricity attributable to the principal's deal work, including its actual office and device use where covered by the same meter. Identify supply region and voltage and record shared office allocation. Electricity already covered by a purchased supplier service stays in that supplier inventory."
+          amount:
+            expression: "Attributable metered or bill-reconciled electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_diligence_energy
+              source_ids: []
+            ranges: []
+        - row_id: laptop_share
+          role: "Allocated laptop manufacture"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When a company laptop is used, record its attributable share of manufacture over observed or justified service life using actual use. Count it once over the complete activity window and include the relevant closing use in that share. Operational electricity is recorded at the applicable stage."
+          amount:
+            expression: "Allocated device manufacturing share per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids: []
+            ranges: []
+        - row_id: data_room_hosting
+          role: "Hosted transaction data room"
+          name: "Transaction data room hosting"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include the attributable virtual workspace hosting when actually used and not included in another service inventory. Reconcile the period and resource scope of the provider's allocated hosting inventory. Retain separately observed user-side electricity and any incremental networks outside the supplier scope."
+          amount:
+            expression: "Attributable provider-hosted workspace hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosting
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Approve, fund and reconcile one new-share subscription"
+    inputs:
+      product:
+        - row_id: closing_electricity
+          role: "Closing alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for the actual power attributable to the principal's internal approval, funding confirmation and ownership reconciliation. Where electricity is from a meter shared with diligence, reconcile both stage shares to the same measured total."
+          amount:
+            expression: "Attributable metered or bill-reconciled electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_closing_energy
+              source_ids: []
+            ranges: []
+        - row_id: legal_review
+          role: "External legal review"
+          name: "Equity subscription legal review"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include external legal review hours specifically attributable to this principal's subscription. Include covered diligence time once here if the same engagement provided it. Resolve any overlap with another party's legal activity or an integrated supplier boundary before assigning a share."
+          amount:
+            expression: "Attributable delivered legal review hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_legal
+              source_ids: []
+            ranges: []
+        - row_id: settlement_processing
+          role: "Electronic funds transfer processing"
+          name: "Electronic funds transfer processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When an attributable provider processing service is used, link actual settled transfer events to that provider inventory, accounting for any separately evidenced reprocessing burden. The transfer event describes the processing service and the cash confirms eligibility."
+          amount:
+            expression: "Attributable settled transfer processing events per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_settlement
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: funded_subscription
+          role: "Fully funded own-account corporate venture capital subscription"
+          name: "Fully funded own-account corporate venture capital subscription"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Accept an output only after the principal's own-account cash payment is received in full for the declared subscription and all resulting new preferred shares are issued and reconciled to that principal's holding."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_close
+              source_ids:
+                - intel-proxy-venture-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign directly attributable measurements to the one subscription first. Subdivide the remaining shared resource by meter or traceable causal use. Use actual attributable equipment time, occupied office resource time or metered workspace use where the driver represents resource consumption. Match the numerator and driver period and document total driver amounts, unmet coverage and any proxy uncertainty."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocation_supplier
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign only the verified attributable portion of shared supplier work and confirm against other cost centers or parties and existing supplier inventories. Use one common ledger of included activities when a provider bundle spans diligence and close. Track later portfolio work and unrelated or unsuccessful opportunities separately."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocation_no_financial_split
+    applies_to: "foreground_burden_allocation"
+    rule: "Subscription cash, share quantity, equity percentage, fees and valuation are eligibility or commercial context. They do not allocate the physical footprint. The one accepted delivery is the reference output. Retain any evidenced independent physical co-output and its documented allocation."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_diligence_energy
+      process_id: "diligence"
+      flow_role: "diligence_electricity"
+      record_type: "Meter or utility record and allocation log"
+      raw_fields: "Site, meter, period, kWh, case driver and total driver, use covered"
+      collection_method: "Read submeter or reconcile billed power to auditable case usage"
+      unit: "kWh"
+      frequency: "Each measured or billed period used"
+      temporal_coverage: "Attributable diligence period"
+      site_scope: "Principal sites and documented scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, driver and electricity supply records"
+    - protocol_id: cp_laptop
+      process_id: "diligence"
+      flow_role: "laptop_share"
+      record_type: "Equipment register and use log"
+      raw_fields: "Device type and configuration, actual subscription use, lifetime-use basis, activities covered"
+      collection_method: "Compare recorded use with justified lifetime-use budget for the same equipment"
+      unit: "Item(s)"
+      frequency: "Each attributable device and case"
+      temporal_coverage: "Declared case window"
+      site_scope: "Principal equipment used in diligence or close"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset provenance, usage log, lifetime evidence and matching manufacture dataset"
+    - protocol_id: cp_hosting
+      process_id: "diligence"
+      flow_role: "data_room_hosting"
+      record_type: "Supplier activity and service record"
+      raw_fields: "Hosted room key, actual scoped hours, region, attributable and total use, provider inventory coverage"
+      collection_method: "Reconcile actual scoped hosting use and remove overlap with bundled services"
+      unit: "h"
+      frequency: "Each attributable hosting period"
+      temporal_coverage: "Declared case window only"
+      site_scope: "Supplier hosting regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Resource metering or provider report and service boundary"
+    - protocol_id: cp_closing_energy
+      process_id: "close"
+      flow_role: "closing_electricity"
+      record_type: "Meter or utility record and allocation log"
+      raw_fields: "Site, meter, period, kWh, case driver and total driver, prior allocated share"
+      collection_method: "Read submeter or reconcile billed power to traceable closing use and other stage shares"
+      unit: "kWh"
+      frequency: "Each measured or billed period used"
+      temporal_coverage: "Approval through reconciliation"
+      site_scope: "Principal sites and documented scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, matching use records and supply details"
+    - protocol_id: cp_legal
+      process_id: "close"
+      flow_role: "legal_review"
+      record_type: "Delivered legal work logs"
+      raw_fields: "Engagement scope, attributable review hours by task and stage, supplier coverage and location"
+      collection_method: "Match completed work to this subscription and reconcile shared packages by actual work"
+      unit: "h"
+      frequency: "Each attributable completed task"
+      temporal_coverage: "Declared case window only"
+      site_scope: "Engaged provider work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted work record and compatible supplier inventory"
+    - protocol_id: cp_settlement
+      process_id: "close"
+      flow_role: "settlement_processing"
+      record_type: "Provider settlement confirmations"
+      raw_fields: "Transfer key, completed status, provider route, reused or bundled coverage, linked subscription"
+      collection_method: "Match settled processing events to payment confirmation and provider scope"
+      unit: "Item(s)"
+      frequency: "Each settled transfer event"
+      temporal_coverage: "Payments for the declared subscription"
+      site_scope: "Identified provider and applicable route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted confirmations and compatible provider service inventory"
+    - protocol_id: cp_close
+      process_id: "close"
+      flow_role: "funded_subscription"
+      record_type: "Matched executed subscription, cash settlement and share issuance records"
+      raw_fields: "Case, funding principal, issuer and round keys, funding source and holder, primary instrument, authorized obligation, cleared receipt and issuance status and dates"
+      collection_method: "Compare authorized terms to issuer receipt of cleared cash and issuance and holder records. Reconcile funding and equity ownership for the same principal, issuer and round."
+      unit: "Item(s)"
+      frequency: "Once per claimed qualifying subscription"
+      temporal_coverage: "From first attributable work through confirmed reconciliation"
+      site_scope: "Corporate principal and separate issuer record scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted executed terms, approval, payment and receipt references, new issuance and reconciled holder evidence"
+  calculation_rules:
+    - id: close_count
+      applies_to: "funded_subscription"
+      rule: "Count one accepted unit for the declared principal–issuer–round after cp_close is satisfied. Combine all cleared payments and new shares for that subscription without adding reference units."
+      inputs:
+        - cp_close
+      output: "Accepted subscription count in Item(s)"
+      source_ids: []
+    - id: allocated_use
+      applies_to: "diligence_electricity, laptop_share, data_room_hosting, closing_electricity, legal_review, settlement_processing"
+      rule: "Sum directly measured amounts plus disjoint attributable shares. For a shared record multiply the measured amount by the verified case driver divided by the corresponding total driver for the same period. For device manufacture apply the recorded case-use share to the equipment over its justified total lifetime use. Divide the resulting amount by the accepted subscription count for the declared case."
+      inputs:
+        - cp_diligence_energy
+        - cp_laptop
+        - cp_hosting
+        - cp_closing_energy
+        - cp_legal
+        - cp_settlement
+        - cp_close
+      output: "Each physical or service exchange in its own unit per reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: quality_eligibility
+      applies_to: "funded_subscription"
+      requirement: "Independently reconcile the same own-account principal, issuer, round, full agreed cash and newly issued preferred equity. Redact names, accounts, exact commercial amounts and private records from published metadata while preserving auditable restricted provenance."
+      evidence: "Authorized redacted reconciliation and stable private references with access control"
+    - id: quality_coverage
+      applies_to: "all inventory rows"
+      requirement: "Assess the actual sites, timeframe, metered resources and third-party work. Document each absent or unmeasured material item and resulting limitations. Public disclosure and fees cannot supply physical quantities."
+      evidence: "Site records, supplier coverage and overlap reconciliation, actual measurement or justified estimate and uncertainty"
+    - id: quality_upstream
+      applies_to: "all inventory rows"
+      requirement: "Verify provider service basis and compatible electricity and equipment inventory. Mark incomplete upstream coverage and retain provider, technology and temporal representativeness limitations."
+      evidence: "Source identity, unit conversion and dataset coverage records"
+validation_rules:
+  - rule_id: validate_completed
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require proof of full cleared funding and recognized new issuance for the same authorized own-account corporate principal, separate private issuer, early round and preferred instrument. Reject signatures alone, secondary holdings, pooled fund contributions, pending amounts or missing issuance evidence as countable output."
+    source_ids:
+      - unsd-cpc-venture-2025
+      - intel-proxy-venture-2026
+  - rule_id: validate_reference
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm that the unique reference product output is one Item(s). Scope and disclose every numerator unit separately; reconcile joint meters, device lifetime allocation, service bundles and counts of settled transfer events to the accepted denominator."
+    source_ids: []
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm that the delivery boundary ends at reconciliation. Exclude later holdings management and the issuer's business activities. Distinguish documented absence from unavailable evidence and withhold a complete footprint claim if a material activity or compatible upstream inventory is unresolved."
+    source_ids: []
+  - rule_id: validate_confidentiality
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check that disclosed keys and provenance preserve the eligibility audit without exposing private financial terms, counterparties, bank records or details of other investors."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Unit process or linked foreground model for one fully funded own-account primary corporate venture preferred equity subscription at the verified reconciliation stage"
+  downstream_use: "Inventory modelling of the principal's own delivery work and attributable purchased inputs"
+  allowed_use: "Use within the same instrument, stage, cash funding and reconciliation boundary and comparable technological and geographic conditions"
+  excluded_use: "Portfolio, secondary transactions, intermediary delivery, issuer or financed emissions studies, monetary quantities as emission proxies and investment decisions"
+  required_metadata: "Reference flow qualifiers, dates and geography at permitted aggregation, scoped process coverage, actual allocation basis and primary funding and issuance status"
+  required_quality_disclosure: "Report source representativeness, supplier boundaries and exclusions, unresolved inventory coverage, confidentiality restrictions and whether material gaps prevent full coverage."
+  update_trigger: "Changes in instrument, funding entity role, workflow boundary, supplier or region, or new evidence of material resource use or scope error"
+data_sources:
+  - id: "unsd-cpc-venture-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=389), pp. 388–389, subclass 71512"
+    used_for: "Classification boundary, including broader financing and own-account investment activities"
+  - id: "intel-proxy-venture-2026"
+    type: "literature"
+    reference: "[Intel Corporation, revised 2026 Proxy Statement filed with the SEC, 23 March 2026](https://www.sec.gov/Archives/edgar/data/50863/000005086326000066/intc-20260323.htm), p. 31, Related Party Transactions, Item 404(a), January 2026 Series A preferred stock financing entry"
+    used_for: "Historical corporate venture transaction, distinction of prior subscriptions and post-investment shareholding; no operational activity rates or underlying closing records"
+  - id: "intel-capital-retention-2025"
+    type: "literature"
+    reference: "[Intel Q1 2025 earnings call prepared remarks, 24 April 2025](https://download.intel.com/newsroom/2025/corporate/67s2p/Intel-Q12025-Earnings-Call-Comments.pdf#page=3), p. 3, CEO balance-sheet discussion"
+    used_for: "Corporate venture unit retained within Intel, superseding its planned separation"
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf#page=65), Ch. 9, tables 9.1–9.2"
+    used_for: "Subdivision of shared activities, priority for physical relationships and consistent allocation documentation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e21a0e7d8e7e32819713077d9f1ea8b660db9930c00f828f20c07037c1554e54"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6528"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6528
+          line: 59
+          column: 1
+        end:
+          offset: 9364
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A due diligence or closing activity is first attributable to an identified planned own-account primary preferred equity subscription, with work and parties linked to the declared round |\n| starting_condition_role | foreground_start |\n| product_classification_scope | One verified own-account corporate venture capital subscription from first attributable work through reconciliation of cleared cash and newly issued shares |\n| recursive_input_rule | Record attributable third-party hosting, legal and settlement processing as distinct upstream services when used. Where a supplier inventory already includes another purchased activity, count the shared part once. The shareholding and the funded issuer's product system do not recursively enter the inventory. |\n| upstream_dataset_requirement | Geographically applicable electricity, equipment manufacture and contracted service inventories for actual attributable use. Record market, site, technology and recency gaps with their effect on completeness. |\n| disclosure | Activity sites and period, direct and purchased work, allocation shares and denominators, eligibility evidence coverage and cutoffs, excluded post-reconciliation activities, and material supplier or inventory gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_principal` | Include the principal's actual opportunity-specific evaluation, diligence, coordination, approval, payment execution and confirmation, and new share and holder reconciliation. Start at the first attributable work and stop when funding and the resulting issuance are reconciled. Retain same-case rework and intermediate payments within that window. | unsd-cpc-venture-2025, intel-proxy-venture-2026 |\n| `boundary_ownership` | Confirm the actual source of funds and bearer of equity exposure. An internal corporate investment team can act for an identified corporate principal. An independent manager's separately pooled capital, fee-based arrangements and third-party co-investor business remain outside the output. | unsd-cpc-venture-2025, intel-proxy-venture-2026, intel-capital-retention-2025 |\n| `boundary_overlap` | Include actual upstream support attributable to the principal's delivery. For a shared data room or legal engagement, reconcile operator, billed or metered share and work covered before including it. The remainder, separate issuer production or general fundraising and other principals' activities remain outside this inventory. |  |\n| `boundary_later` | Disclose later portfolio monitoring, governance, follow-on funding and divestment separately. Leave the issuer's use of proceeds, physical operations, product inventories and financed emissions to their respective assessments. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 53
+          text: "# Own-account corporate venture capital subscription"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6528
+              line: 59
+              column: 1
+            end:
+              offset: 6549
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16062"
+      family: "allocation"
+      span:
+        start:
+          offset: 16062
+          line: 205
+          column: 1
+        end:
+          offset: 17339
+          line: 213
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocation_direct` | Assign directly attributable measurements to the one subscription first. Subdivide the remaining shared resource by meter or traceable causal use. Use actual attributable equipment time, occupied office resource time or metered workspace use where the driver represents resource consumption. Match the numerator and driver period and document total driver amounts, unmet coverage and any proxy uncertainty. | ghg-protocol-product-2011 |\n| `allocation_supplier` | Assign only the verified attributable portion of shared supplier work and confirm against other cost centers or parties and existing supplier inventories. Use one common ledger of included activities when a provider bundle spans diligence and close. Track later portfolio work and unrelated or unsuccessful opportunities separately. | ghg-protocol-product-2011 |\n| `allocation_no_financial_split` | Subscription cash, share quantity, equity percentage, fees and valuation are eligibility or commercial context. They do not allocate the physical footprint. The one accepted delivery is the reference output. Retain any evidenced independent physical co-output and its documented allocation. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 53
+          text: "# Own-account corporate venture capital subscription"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16062
+              line: 205
+              column: 1
+            end:
+              offset: 16102
+              line: 205
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23540"
+      family: "validation"
+      span:
+        start:
+          offset: 23540
+          line: 242
+          column: 1
+        end:
+          offset: 24837
+          line: 251
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_completed` | Require proof of full cleared funding and recognized new issuance for the same authorized own-account corporate principal, separate private issuer, early round and preferred instrument. Reject signatures alone, secondary holdings, pooled fund contributions, pending amounts or missing issuance evidence as countable output. | unsd-cpc-venture-2025, intel-proxy-venture-2026 |\n| `validate_reference` | Confirm that the unique reference product output is one `Item(s)`. Scope and disclose every numerator unit separately; reconcile joint meters, device lifetime allocation, service bundles and counts of settled transfer events to the accepted denominator. |  |\n| `validate_scope` | Confirm that the delivery boundary ends at reconciliation. Exclude later holdings management and the issuer's business activities. Distinguish documented absence from unavailable evidence and withhold a complete footprint claim if a material activity or compatible upstream inventory is unresolved. |  |\n| `validate_confidentiality` | Check that disclosed keys and provenance preserve the eligibility audit without exposing private financial terms, counterparties, bank records or details of other investors. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 53
+          text: "# Own-account corporate venture capital subscription"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23540
+              line: 242
+              column: 1
+            end:
+              offset: 23562
+              line: 242
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_principal"
+      identity_kind: "explicit"
+      unit_id: "normative_6528"
+      source_span:
+        start:
+          offset: 7931
+          line: 74
+          column: 1
+        end:
+          offset: 8355
+          line: 74
+          column: 425
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_ownership"
+      identity_kind: "explicit"
+      unit_id: "normative_6528"
+      source_span:
+        start:
+          offset: 8356
+          line: 75
+          column: 1
+        end:
+          offset: 8752
+          line: 75
+          column: 397
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_6528"
+      source_span:
+        start:
+          offset: 8753
+          line: 76
+          column: 1
+        end:
+          offset: 9109
+          line: 76
+          column: 357
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_later"
+      identity_kind: "explicit"
+      unit_id: "normative_6528"
+      source_span:
+        start:
+          offset: 9110
+          line: 77
+          column: 1
+        end:
+          offset: 9362
+          line: 77
+          column: 253
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_16062"
+      source_span:
+        start:
+          offset: 16156
+          line: 209
+          column: 1
+        end:
+          offset: 16616
+          line: 209
+          column: 461
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_16062"
+      source_span:
+        start:
+          offset: 16617
+          line: 210
+          column: 1
+        end:
+          offset: 17005
+          line: 210
+          column: 389
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_no_financial_split"
+      identity_kind: "explicit"
+      unit_id: "normative_16062"
+      source_span:
+        start:
+          offset: 17006
+          line: 211
+          column: 1
+        end:
+          offset: 17337
+          line: 211
+          column: 332
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_completed"
+      identity_kind: "explicit"
+      unit_id: "normative_23540"
+      source_span:
+        start:
+          offset: 23616
+          line: 246
+          column: 1
+        end:
+          offset: 24016
+          line: 246
+          column: 401
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_23540"
+      source_span:
+        start:
+          offset: 24017
+          line: 247
+          column: 1
+        end:
+          offset: 24300
+          line: 247
+          column: 284
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23540"
+      source_span:
+        start:
+          offset: 24301
+          line: 248
+          column: 1
+        end:
+          offset: 24625
+          line: 248
+          column: 325
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_confidentiality"
+      identity_kind: "explicit"
+      unit_id: "normative_23540"
+      source_span:
+        start:
+          offset: 24626
+          line: 249
+          column: 1
+        end:
+          offset: 24835
+          line: 249
+          column: 210
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6528"
+      source_span:
+        start:
+          offset: 6528
+          line: 59
+          column: 1
+        end:
+          offset: 6549
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6528"
+      source_span:
+        start:
+          offset: 6577
+          line: 63
+          column: 1
+        end:
+          offset: 7877
+          line: 70
+          column: 231
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16062"
+      source_span:
+        start:
+          offset: 16062
+          line: 205
+          column: 1
+        end:
+          offset: 16102
+          line: 205
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23540"
+      source_span:
+        start:
+          offset: 23540
+          line: 242
+          column: 1
+        end:
+          offset: 23562
+          line: 242
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e21a0e7d8e7e32819713077d9f1ea8b660db9930c00f828f20c07037c1554e54"
+  generated_content_sha256: "sha256:d9b8337a3abd303452fb1dcca126cf14bff3eb4a047af6c87be4520d0b91cc99"

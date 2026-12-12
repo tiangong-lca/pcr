@@ -1,10 +1,836 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71511"
-  title: "Mergers and acquisition services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.mergers-and-acquisition-services"
+  classification_refs: "CPC 3.0 71511 Mergers and acquisition services (narrower)"
+  covered_products: "One external buyer-side engagement to arrange a specific corporate merger or acquisition, with accepted service, a written fairness opinion and verified deal closing"
+  excluded_products: "Advice-only or opinion-only work, seller-side advice, independent escrow/custody/settlement, separate appraisal/valuation, capital raising or securities placement/underwriting, standalone legal drafting, post-close integration and property operations"
+  representative_product: "One buyer's accepted external engagement to arrange a corporate merger and deliver a written fairness opinion, with verified closing"
+  production_route: "Mandate and arrangement → transaction analysis and written opinion → buyer acceptance and verified closing"
+  market_state: "Delivered advisory service with a verified deal closing and documented client acceptance"
+functional_unit:
+  what: "Supply one buyer with one identified external adviser's substantive arranging work and agreed written fairness opinion for one corporate transaction"
+  how_much: "One accepted engagement meeting both the opinion-delivery and transaction-closing gates"
+  how_well: "Match the commissioned arranging role, identified transaction/version, opinion scope and actual signed deliverable, buyer acceptance record and effective closing evidence"
+  how_long_or_cycle: "From documented assignment-specific work through both buyer acceptance of the agreed work and effective transaction closing. End at the later milestone. Include qualifying earlier work and documented rework on the same engagement."
+  reference_flow_link: "accepted_engagement"
+system_boundary:
+  rules:
+    - rule_id: boundary_arrange
+      applies_to: "commissioned work"
+      rule: "Include mandate setup, review of candidate structure and terms, buyer-side negotiation support, diligence review, financial analysis, opinion preparation and delivery, coordination through the later of actual acceptance and effective deal closing. Include pre-letter work only with evidence linking the authorized work to the same engagement. Include used adviser-side resources for each stage even where the document handed over is digital."
+      source_ids:
+        - unsd-cpc3-mergers-2025
+        - sec-maa-colonial-proxy-2013
+        - sec-maa-merger-close-2013
+    - rule_id: boundary_roles
+      applies_to: "related mandates"
+      rule: "Separate the buyer adviser's delivered arranging work from seller adviser, escrow/custody and settlement, standalone valuation/appraisal and legal work, loan arrangement, securities issuance/placement/underwriting, post-close integration and operation of acquired assets. If a supplier serves both sides or includes other services, isolate only resources used for this mandate and reconcile overlapping records. The transaction parties' internal work and environmental effects of ownership transfer are outside this adviser-service output."
+      source_ids:
+        - unsd-cpc3-mergers-2025
+        - sec-maa-colonial-proxy-2013
+    - rule_id: boundary_rework
+      applies_to: "abandoned steps and mandates"
+      rule: "Attribute abandoned structures, superseded versions, repeated reviews and other rework on the same closed engagement, including unsuccessful steps that helped produce the accepted deliverable. Separate unrelated bids, lead generation, and terminated or failed deals. A terminated mandate yields zero eligible completed outputs and its direct work stays separately recorded. Any shared support attributed to eligible work requires a documented causal share."
+      source_ids:
+        - ghg-protocol-product-2011
+    - rule_id: boundary_resources
+      applies_to: "foreground and upstream"
+      rule: "Screen actual offices, utilities, working devices, travel, digital hosting, network delivery, materials and wastes. Model only the attributable adviser activity and actual commissioned supplier shares with traceable evidence. Transaction consideration, securities, estimated synergies, professional fees and expense reimbursement are context. Collect the activity records underlying relevant expenses."
+      source_ids:
+        - ghg-protocol-product-2011
+        - sec-maa-colonial-proxy-2013
+boundary_abstraction:
+  declared_starting_condition: "Buyer authorizes the adviser to arrange a specific transaction with identifiable parties and deliverables"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "One closed, accepted buyer-side external arranging engagement with written fairness opinion"
+  recursive_input_rule: "Include adviser-purchased inputs attributable to the mandate. Include attributable purchased hosting or transport via a supplier inventory or evidenced resource decomposition once. Deal counterparties' operations and supplied documents are context for the service."
+  upstream_dataset_requirement: "Match electricity to consumption site and supply characteristics. Link actual equipment production, transport, hosting, materials and waste treatment as applicable and disclose unverified quantities or upstream coverage."
+  disclosure: "Record adviser, provider and client responsibility boundaries, accepted scope, deal milestone, early work attribution, rework, cutoffs, exclusions and physical coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed buyer-side merger arranging engagement with written fairness opinion"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "engagement and transaction identifiers"
+    - "buyer/adviser/counterparty and roles"
+    - "commissioned arranging scope and evidence of actual arranging"
+    - "start and any linked early work"
+    - "delivered opinion date/version/subject/recipient"
+    - "actual buyer acceptance record and date"
+    - "effective transaction closing date and evidence"
+    - "cutoff and eligible rework"
+    - "adviser and provider sites and periods"
+    - "outsourced scope and excluded mandates"
+reference_flows:
+  []
+measurement_rules:
+  - id: engagement_count
+    applies_to: "accepted_engagement"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Verify one accepted engagement with cp_completion. Term sheets, drafts, separate company and partnership closing instruments, and fee milestones add no outputs."
+  - id: electricity_energy
+    applies_to: "arrange_electricity, opinion_electricity, close_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Verify delivery point and electricity identity. Convert metered kWh to MJ using 1 kWh = 3.6 MJ."
+  - id: transport_distance
+    applies_to: "adviser_air_travel"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "person*km"
+    rule: "Use documented traveller segments and class. Preserve mode and distance convention from the matched transport dataset. Separate actual ground journeys as applicable."
+process_map:
+  - id: arrange
+    name: "Scope and arrange buyer transaction"
+    inclusion: "required"
+    inclusion_condition: "Authorized mandate, term review, deal structuring and negotiation support attributable to the engagement"
+    role: "foreground preparation"
+    quantitative_reference: "per declared reference flow"
+  - id: opinion
+    name: "Analyse and deliver written fairness opinion"
+    inclusion: "required"
+    inclusion_condition: "Adviser analyses, review, revision and complete written opinion handoff, with actual supplier inputs where used"
+    role: "foreground production"
+    quantitative_reference: "per declared reference flow"
+  - id: close
+    name: "Verify accepted scope and closed transaction"
+    inclusion: "required"
+    inclusion_condition: "Reconcile buyer acceptance and effective closing, including any actual completion support within the cutoff, then record one eligible output"
+    role: "foreground delivery"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: arrange
+    label: "Scope and arrange buyer transaction"
+    inputs:
+      product:
+        - row_id: arrange_electricity
+          role: "Office alternating-current electricity"
+          name: "Office alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Attribute electricity used for briefing, term review, meetings and arrangement at the actual consumption site. Record region, voltage and delivery point before selecting an upstream supply."
+          amount:
+            expression: "Attributable exchange amount per declared reference flow from cp_arrange_energy."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_arrange_energy
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: adviser_air_travel
+          role: "Economy-class air passenger transport"
+          name: "Economy-class air passenger transport"
+          flow_type: "product"
+          property_unit: "Passenger distance / person*km"
+          description: "Apply only to documented flown economy-class segments attributable to the adviser mandate. Other classes and ground transport require separate specific exchanges for actual journeys."
+          amount:
+            expression: "Attributable exchange amount per declared reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: opinion
+    label: "Analyse and deliver written fairness opinion"
+    inputs:
+      product:
+        - row_id: opinion_electricity
+          role: "Office alternating-current electricity"
+          name: "Office alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Attribute electricity for in-house financial analysis, document preparation and review. Reconcile shared office electricity and separate supplier electricity already included in hosted services."
+          amount:
+            expression: "Attributable exchange amount per declared reference flow from cp_opinion_energy."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_opinion_energy
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: laptop_share
+          role: "Adviser laptop computer"
+          name: "Adviser laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Conditional on actual laptop use. Record the attributable manufacturing share of each configured laptop across all covered stages in this row. Direct operating electricity is assessed separately unless included in the supplier inventory."
+          amount:
+            expression: "Attributable exchange amount per declared reference flow from cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: hosted_storage
+          role: "Managed deal-room data storage service"
+          name: "Managed deal-room data storage service"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB*h"
+          description: "Conditional on purchased storage used for analysis or controlled delivery. Collect attributable capacity-time and reconcile region, redundancy and covered infrastructure with the supplier. Other material service functions require a separate scope and activity record."
+          amount:
+            expression: "Attributable exchange amount per declared reference flow from cp_hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Verify accepted scope and closed transaction"
+    inputs:
+      product:
+        - row_id: close_electricity
+          role: "Office alternating-current electricity"
+          name: "Office alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record actual adviser-side activity for in-scope closing and acceptance coordination or verification. Reconcile handoff with the opinion stage. A closing date alone establishes no electricity demand."
+          amount:
+            expression: "Attributable exchange amount per declared reference flow from cp_close_energy."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_close_energy
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_engagement
+          role: "Completed buyer-side merger arranging engagement with written fairness opinion"
+          name: "Completed buyer-side merger arranging engagement with written fairness opinion"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the agreed and accepted engagement after the written opinion is delivered and the transaction closes. The buyer receives one service output with its linked deliverables and milestones."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - sec-maa-colonial-proxy-2013
+                - sec-maa-merger-close-2013
+            ranges:
+              - role: allowed_range
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "per declared reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ghg-protocol-product-2011
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_resources
+    applies_to: "shared facility, equipment and service exchanges"
+    rule: "Subdivide by task or meter first. Reconcile shared electricity with meter intervals and evidenced device draw and use or suitable occupancy basis for shared facilities. Allocate hosted capacity using the provider's evidenced activity basis. For laptop manufacture use recorded project utilization against supported total lifetime use or allocate only the already attributed period share, with a persistent asset ledger. Reconcile all shares to their source totals and keep cumulative asset shares at or below one. Document rationale, material gaps and sensitivity."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocate_mandates
+    applies_to: "one or multiple engagements"
+    rule: "The opinion and closing support are parts of one eligible output. Allocate shared physical activity across distinct mandates by an evidenced causal driver such as device activity or verified staff time for comparable tasks. Include rework directly attributable to this engagement. If a material common burden cannot be apportioned on a supported basis, disclose and review it before claiming complete coverage. Share consideration, transaction price, fee structure, internal hours alone and alleged avoided impacts do not represent physical exchanges."
+    source_ids:
+      - ghg-protocol-product-2011
+      - sec-maa-colonial-proxy-2013
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_completion
+      process_id: "close"
+      flow_role: "accepted_engagement"
+      record_type: "Engagement milestone record"
+      raw_fields: "mandate and deal ID, buyer/adviser roles, evidence of arranging activity, assigned deliverables, version and delivery date, acceptance evidence and date, closing evidence and date, cutoff"
+      collection_method: "Match the mandate, actual work, issued opinion, client acceptance and effective closing. Reconcile component closings and repeated deliverables to one record."
+      unit: "Item(s)"
+      frequency: "each mandate at both gates"
+      temporal_coverage: "authorized start through later of acceptance and closing"
+      site_scope: "adviser and buyer evidence"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "engagement letter/work order, term-sheet or negotiation records, signed opinion, acceptance and closing evidence"
+    - protocol_id: cp_arrange_energy
+      process_id: "arrange"
+      flow_role: "arrange_electricity"
+      record_type: "Meter and task ledger"
+      raw_fields: "meter/site, region, voltage, period, measured kWh, measured device draw, use or occupancy, stage tags, supplier overlaps"
+      collection_method: "Match intervals to task logs or apportion common totals using a supported causal driver. Reconcile all allocations to the metered period and remove duplicate provider shares."
+      unit: "MJ"
+      frequency: "each measured interval"
+      temporal_coverage: "term review and negotiation support, including attributable rework through cutoff"
+      site_scope: "actual adviser offices and facilities"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "readings, facility/occupancy records, calculation and scope reconciliation"
+    - protocol_id: cp_opinion_energy
+      process_id: "opinion"
+      flow_role: "opinion_electricity"
+      record_type: "Meter and task ledger"
+      raw_fields: "meter/site, region, voltage, period, measured kWh, measured device draw, use or occupancy, stage tags, supplier overlaps"
+      collection_method: "Match intervals to task logs or apportion common totals using a supported causal driver. Reconcile all allocations to the metered period and remove duplicate provider shares."
+      unit: "MJ"
+      frequency: "each measured interval"
+      temporal_coverage: "financial analysis, review and delivery, including attributable rework through cutoff"
+      site_scope: "actual adviser offices and facilities"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "readings, facility/occupancy records, calculation and scope reconciliation"
+    - protocol_id: cp_close_energy
+      process_id: "close"
+      flow_role: "close_electricity"
+      record_type: "Meter and task ledger"
+      raw_fields: "meter/site, region, voltage, period, measured kWh, measured device draw, use or occupancy, stage tags, supplier overlaps"
+      collection_method: "Match intervals to task logs or apportion common totals using a supported causal driver. Reconcile all allocations to the metered period and remove duplicate provider shares."
+      unit: "MJ"
+      frequency: "each measured interval"
+      temporal_coverage: "actual engagement acceptance and closing support, including attributable rework through cutoff"
+      site_scope: "actual adviser offices and facilities"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "readings, facility/occupancy records, calculation and scope reconciliation"
+    - protocol_id: cp_asset
+      process_id: "opinion"
+      flow_role: "laptop_share"
+      record_type: "Asset-use and manufacturing ledger"
+      raw_fields: "asset ID and configuration, adviser time by task, cumulative lifetime/service denominator or attributable period share, prior shares, upstream manufacturing record"
+      collection_method: "Reconcile attributable use against supported asset denominator; include other stage use once in the ledger. Disclose uncertainty and revise estimates with actual information."
+      unit: "Item(s)"
+      frequency: "each asset and project cutoff"
+      temporal_coverage: "attributable usage over all included stages"
+      site_scope: "adviser-controlled assets"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "asset and use logs, manufacturing inventory, share reconciliation"
+    - protocol_id: cp_air
+      process_id: "arrange"
+      flow_role: "adviser_air_travel"
+      record_type: "Journey and traveller ledger"
+      raw_fields: "route, flown segments, itinerary class, actual travellers, distance convention, purpose, shared-trip fraction"
+      collection_method: "Match flown journeys to mandate and allocate multi-purpose segments by documented causal share. Record separately any changes and unused tickets with no travelled distance."
+      unit: "person*km"
+      frequency: "each journey"
+      temporal_coverage: "qualifying journeys through cutoff"
+      site_scope: "actual adviser itineraries"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "itinerary plus evidence of flown segment, task record, matching mode and class"
+    - protocol_id: cp_hosting
+      process_id: "opinion"
+      flow_role: "hosted_storage"
+      record_type: "Supplier storage activity"
+      raw_fields: "provider, location, provisioned capacity, storage use/time, redundancy, delivery cutoff, power/equipment/network coverage"
+      collection_method: "Reconcile actual attributable supplier storage activity to supplier inventory units. Include other in-scope hosted activity once with separate evidence and exchanges where distinct."
+      unit: "GB*h"
+      frequency: "each provider period"
+      temporal_coverage: "attributable usage through cutoff"
+      site_scope: "supplying data centres"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "provider activity export, versioned inventory and boundary reconciliation"
+    - protocol_id: cp_other
+      process_id: "close"
+      flow_role: "actual additional exchanges"
+      record_type: "Material exchange and site screen"
+      raw_fields: "resource or release identity, supplier, site, measured amount and unit, date, stage, driver, waste treatment or receiving compartment, missing evidence"
+      collection_method: "Review purchase, meter, device, travel, network and waste records. Retain a separate collection record for every material exchange and reconcile supplier overlap."
+      unit: "actual specific exchange unit"
+      frequency: "each transaction or measurement interval"
+      temporal_coverage: "attributable full engagement through cutoff"
+      site_scope: "included adviser and supplier sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "primary record, reconciliation and data-gap log"
+  calculation_rules:
+    - id: calculate_count
+      applies_to: "accepted_engagement and inventory"
+      rule: "Reference output is 1 Item(s). Assign actual attributable totals to one engagement. For a homogeneous set with matching scope and gates, divide each attributable total by the number of verified eligible engagements. An ineligible mandate contributes no reference output."
+      inputs:
+        - cp_completion
+        - "attributable totals"
+      output: "exchange amount per declared reference flow"
+      source_ids:
+        - sec-maa-colonial-proxy-2013
+        - sec-maa-merger-close-2013
+    - id: calculate_energy
+      applies_to: "electricity rows"
+      rule: "MJ = attributable measured kWh × 3.6. Preserve the declared output basis."
+      inputs:
+        - cp_arrange_energy
+        - cp_opinion_energy
+        - cp_close_energy
+      output: "MJ per declared reference flow"
+      source_ids: []
+    - id: calculate_asset
+      applies_to: "laptop_share"
+      rule: "Multiply the matching production inventory by attributable use over total supported asset use. If only a period is observed, subdivide the documented manufacturing share already assigned to that period. Record the period and cumulative fractions."
+      inputs:
+        - cp_asset
+      output: "Item(s) share per declared reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: calculate_transport
+      applies_to: "adviser_air_travel"
+      rule: "Sum actual segment distance × adviser passengers × attributable trip fraction for each matching air service profile. Retain class and distance convention."
+      inputs:
+        - cp_air
+      output: "person*km per declared reference flow"
+      source_ids: []
+    - id: calculate_hosting
+      applies_to: "hosted_storage"
+      rule: "Sum actual attributable storage capacity × time using the supplier's documented basis, then match the inventory unit and scope. Capacity-time alone gives no energy estimate."
+      inputs:
+        - cp_hosting
+      output: "GB*h per declared reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: quality_milestones
+      applies_to: "accepted_engagement"
+      requirement: "Reconcile actual arranging, signed opinion handoff, buyer acceptance and effective closing for the same mandate. Distinguish records of opinion delivery, payment terms, and final sign-off."
+      evidence: "cp_completion, sec-maa-colonial-proxy-2013, sec-maa-merger-close-2013"
+    - id: quality_activity
+      applies_to: "foreground exchanges"
+      requirement: "Retain completeness and uncertainty review, task/period attribution, supplier boundaries, anchored identifiers and actual measured/recorded amounts. Generic offers, fees, closing date and published valuations supply no physical quantities."
+      evidence: "cp_arrange_energy, cp_opinion_energy, cp_close_energy, cp_asset, cp_air, cp_hosting, cp_other"
+    - id: quality_representativeness
+      applies_to: "datasets and substitutes"
+      requirement: "Match facility and supplier geography, dates, technology and scope. Document unresolved identities, missing data, reviewable substitutions and sensitivity. A material gap blocks a complete cradle-to-gate claim."
+      evidence: "ghg-protocol-product-2011"
+validation_rules:
+  - rule_id: validate_eligible
+    applies_to: "accepted_engagement"
+    rule: "Require arranging evidence and one accepted buyer-side engagement whose actual written opinion and deal closing are verified. Reject changes of denominator to fees, currencies, documents, legal vehicles, proposed deals or opinion-only work."
+    source_ids:
+      - unsd-cpc3-mergers-2025
+      - sec-maa-colonial-proxy-2013
+      - sec-maa-merger-close-2013
+  - rule_id: validate_boundary
+    applies_to: "all processes"
+    rule: "Reconcile responsibility, cutoff and related mandates, shared supplier activities, abandoned steps and later operations. Prevent overlap with seller adviser, independent escrow, legal, appraisal, financing, underwriting and property operations."
+    source_ids:
+      - unsd-cpc3-mergers-2025
+      - sec-maa-colonial-proxy-2013
+  - rule_id: validate_inventory
+    applies_to: "all exchanges"
+    rule: "Check site- and scope-matched exchange identity, evidence, unit, normalized amount and nonoverlapping resource coverage. Review unknown and materially missing activity explicitly. Reject fee-derived quantities, unsupported defaults, and cumulative allocation above the source total."
+    source_ids:
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "buyer_merger_arranging_service_production"
+  downstream_use: "component unit process for the declared buyer-side external adviser"
+  allowed_use: "Product LCA of the identified arranging engagement or an equivalent scoped service with evidenced representativeness"
+  excluded_use: "Financial, legal or voting advice, whole-deal footprint, acquired-asset operations or financed emissions, and comparisons based only on deal count, fee or value"
+  required_metadata: "Reference qualifiers, written-opinion and closing evidence, bounded client acceptance, activities and sites, attribution and provider coverage"
+  required_quality_disclosure: "Physical data and identity gaps, comparability limits, known and assumed supplier coverage, rework and allocation sensitivity"
+  update_trigger: "New mandate, deliverable or buyer, material scope or supplier change, revised acceptance or closing evidence, corrected measured activity or allocations"
+data_sources:
+  - id: "unsd-cpc3-mergers-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes, June 30, 2025, printed pp. 388–389 and 391, subclasses 71511, 71512 and 71591. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Arranging boundary versus related consultancy and arranging corporate financing."
+  - id: "sec-maa-colonial-proxy-2013"
+    type: "official_guidance"
+    reference: "MAA and Colonial Properties Trust definitive joint proxy statement/prospectus dated August 23, 2013, Form 424(b)(3). Background of the Mergers pp. 82–83, 87–88; Opinion of MAA's Financial Advisor pp. 98–104; Opinion of Colonial's Financial Advisor p. 104; Annex F pp. F-1–F-2. https://www.sec.gov/Archives/edgar/data/912595/000119312513345326/d570290d424b3.htm"
+    used_for: "Registrants' historical evidence of actual arranging work and retention, board receipt and use, opinion scope and fee milestones. Use compensation terms for milestone context and verify inventory and final settlement separately."
+  - id: "sec-maa-merger-close-2013"
+    type: "official_guidance"
+    reference: "MAA and Mid-America Apartments, L.P., Form 8-K, report date October 1, 2013, signed October 2, Item 2.01. https://www.sec.gov/Archives/edgar/data/1581776/000119312513388921/d604528d8k.htm"
+    used_for: "Registrants' evidence of effective completion of the parent merger on October 1, with linked partnership merger."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), Chapters 6–9, unit of analysis, boundary, data collection and allocation. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Supports direct physical attribution and subdivision before allocation and reporting of data quality. Provides no default service quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:315b18d98d68dd3b36bb1270ea25c2f8c247b5ea1aa36669b4a9b9b46f259631"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7498"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7498
+          line: 59
+          column: 1
+        end:
+          offset: 10957
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Buyer authorizes the adviser to arrange a specific transaction with identifiable parties and deliverables |\n| starting_condition_role | foreground_start |\n| product_classification_scope | One closed, accepted buyer-side external arranging engagement with written fairness opinion |\n| recursive_input_rule | Include adviser-purchased inputs attributable to the mandate. Include attributable purchased hosting or transport via a supplier inventory or evidenced resource decomposition once. Deal counterparties' operations and supplied documents are context for the service. |\n| upstream_dataset_requirement | Match electricity to consumption site and supply characteristics. Link actual equipment production, transport, hosting, materials and waste treatment as applicable and disclose unverified quantities or upstream coverage. |\n| disclosure | Record adviser, provider and client responsibility boundaries, accepted scope, deal milestone, early work attribution, rework, cutoffs, exclusions and physical coverage. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_arrange` | commissioned work | Include mandate setup, review of candidate structure and terms, buyer-side negotiation support, diligence review, financial analysis, opinion preparation and delivery, coordination through the later of actual acceptance and effective deal closing. Include pre-letter work only with evidence linking the authorized work to the same engagement. Include used adviser-side resources for each stage even where the document handed over is digital. | unsd-cpc3-mergers-2025, sec-maa-colonial-proxy-2013, sec-maa-merger-close-2013 |\n| `boundary_roles` | related mandates | Separate the buyer adviser's delivered arranging work from seller adviser, escrow/custody and settlement, standalone valuation/appraisal and legal work, loan arrangement, securities issuance/placement/underwriting, post-close integration and operation of acquired assets. If a supplier serves both sides or includes other services, isolate only resources used for this mandate and reconcile overlapping records. The transaction parties' internal work and environmental effects of ownership transfer are outside this adviser-service output. | unsd-cpc3-mergers-2025, sec-maa-colonial-proxy-2013 |\n| `boundary_rework` | abandoned steps and mandates | Attribute abandoned structures, superseded versions, repeated reviews and other rework on the same closed engagement, including unsuccessful steps that helped produce the accepted deliverable. Separate unrelated bids, lead generation, and terminated or failed deals. A terminated mandate yields zero eligible completed outputs and its direct work stays separately recorded. Any shared support attributed to eligible work requires a documented causal share. | ghg-protocol-product-2011 |\n| `boundary_resources` | foreground and upstream | Screen actual offices, utilities, working devices, travel, digital hosting, network delivery, materials and wastes. Model only the attributable adviser activity and actual commissioned supplier shares with traceable evidence. Transaction consideration, securities, estimated synergies, professional fees and expense reimbursement are context. Collect the activity records underlying relevant expenses. | ghg-protocol-product-2011, sec-maa-colonial-proxy-2013 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 60
+          text: "# Buyer-side merger arranging and fairness opinion services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7498
+              line: 59
+              column: 1
+            end:
+              offset: 7519
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18458"
+      family: "allocation"
+      span:
+        start:
+          offset: 18458
+          line: 227
+          column: 1
+        end:
+          offset: 19908
+          line: 234
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_resources` | shared facility, equipment and service exchanges | Subdivide by task or meter first. Reconcile shared electricity with meter intervals and evidenced device draw and use or suitable occupancy basis for shared facilities. Allocate hosted capacity using the provider's evidenced activity basis. For laptop manufacture use recorded project utilization against supported total lifetime use or allocate only the already attributed period share, with a persistent asset ledger. Reconcile all shares to their source totals and keep cumulative asset shares at or below one. Document rationale, material gaps and sensitivity. | ghg-protocol-product-2011 |\n| `allocate_mandates` | one or multiple engagements | The opinion and closing support are parts of one eligible output. Allocate shared physical activity across distinct mandates by an evidenced causal driver such as device activity or verified staff time for comparable tasks. Include rework directly attributable to this engagement. If a material common burden cannot be apportioned on a supported basis, disclose and review it before claiming complete coverage. Share consideration, transaction price, fee structure, internal hours alone and alleged avoided impacts do not represent physical exchanges. | ghg-protocol-product-2011, sec-maa-colonial-proxy-2013 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 60
+          text: "# Buyer-side merger arranging and fairness opinion services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18458
+              line: 227
+              column: 1
+            end:
+              offset: 18498
+              line: 227
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28146"
+      family: "validation"
+      span:
+        start:
+          offset: 28146
+          line: 267
+          column: 1
+        end:
+          offset: 29307
+          line: 275
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible` | accepted_engagement | Require arranging evidence and one accepted buyer-side engagement whose actual written opinion and deal closing are verified. Reject changes of denominator to fees, currencies, documents, legal vehicles, proposed deals or opinion-only work. | unsd-cpc3-mergers-2025, sec-maa-colonial-proxy-2013, sec-maa-merger-close-2013 |\n| `validate_boundary` | all processes | Reconcile responsibility, cutoff and related mandates, shared supplier activities, abandoned steps and later operations. Prevent overlap with seller adviser, independent escrow, legal, appraisal, financing, underwriting and property operations. | unsd-cpc3-mergers-2025, sec-maa-colonial-proxy-2013 |\n| `validate_inventory` | all exchanges | Check site- and scope-matched exchange identity, evidence, unit, normalized amount and nonoverlapping resource coverage. Review unknown and materially missing activity explicitly. Reject fee-derived quantities, unsupported defaults, and cumulative allocation above the source total. | ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 60
+          text: "# Buyer-side merger arranging and fairness opinion services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28146
+              line: 267
+              column: 1
+            end:
+              offset: 28168
+              line: 267
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_arrange"
+      identity_kind: "explicit"
+      unit_id: "normative_7498"
+      source_span:
+        start:
+          offset: 8700
+          line: 74
+          column: 1
+        end:
+          offset: 9267
+          line: 74
+          column: 568
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_7498"
+      source_span:
+        start:
+          offset: 9268
+          line: 75
+          column: 1
+        end:
+          offset: 9903
+          line: 75
+          column: 636
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_7498"
+      source_span:
+        start:
+          offset: 9904
+          line: 76
+          column: 1
+        end:
+          offset: 10443
+          line: 76
+          column: 540
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7498"
+      source_span:
+        start:
+          offset: 10444
+          line: 77
+          column: 1
+        end:
+          offset: 10955
+          line: 77
+          column: 512
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_18458"
+      source_span:
+        start:
+          offset: 18571
+          line: 231
+          column: 1
+        end:
+          offset: 19241
+          line: 231
+          column: 671
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_mandates"
+      identity_kind: "explicit"
+      unit_id: "normative_18458"
+      source_span:
+        start:
+          offset: 19242
+          line: 232
+          column: 1
+        end:
+          offset: 19906
+          line: 232
+          column: 665
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible"
+      identity_kind: "explicit"
+      unit_id: "normative_28146"
+      source_span:
+        start:
+          offset: 28241
+          line: 271
+          column: 1
+        end:
+          offset: 28610
+          line: 271
+          column: 370
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_28146"
+      source_span:
+        start:
+          offset: 28611
+          line: 272
+          column: 1
+        end:
+          offset: 28951
+          line: 272
+          column: 341
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_28146"
+      source_span:
+        start:
+          offset: 28952
+          line: 273
+          column: 1
+        end:
+          offset: 29305
+          line: 273
+          column: 354
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7498"
+      source_span:
+        start:
+          offset: 7498
+          line: 59
+          column: 1
+        end:
+          offset: 7519
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7498"
+      source_span:
+        start:
+          offset: 7547
+          line: 63
+          column: 1
+        end:
+          offset: 8627
+          line: 70
+          column: 187
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18458"
+      source_span:
+        start:
+          offset: 18458
+          line: 227
+          column: 1
+        end:
+          offset: 18498
+          line: 227
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28146"
+      source_span:
+        start:
+          offset: 28146
+          line: 267
+          column: 1
+        end:
+          offset: 28168
+          line: 267
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:315b18d98d68dd3b36bb1270ea25c2f8c247b5ea1aa36669b4a9b9b46f259631"
+  generated_content_sha256: "sha256:86cb90547fa03362c50086c3e9988839dcdff7890c21ae294f23980264f21116"

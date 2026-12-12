@@ -1,11 +1,12 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.deposit-services-to-business-and-institutional-depositors
 title:
-  en-US: "Deposit services to business and institutional depositors"
-  zh-CN: null
-status: scaffold
+  en-US: "Analyzed demand-deposit account service for local government institutions"
+  zh-CN: "地方政府机构月度计费分析活期存款账户服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+version: "0.1.0"
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +29,39 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71121"
     title: "Deposit services to business and institutional depositors"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T16:42:15Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-017.md#cpc-71121
+    code: "71121"
+    mapping_type: narrower
+    scope: 一家美国州或地方公共机构的一个实际商业银行活期账户月，涵盖账务维护、账单和存款余额分析以及适用的收费及收益抵扣对账。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-017.json
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: closed_account_month
+      reason: "Verify a Tiangong product exchange UUID for one local-government analyzed demand-deposit account-month. The generic count property and unit group only establish measurement."
+    - row_id: operating_electricity
+      reason: "Confirm actual power-supply geography, voltage and matched Tiangong flow for each operator site or host. A China-specific grid supply flow cannot stand in for an unverified site."
+    - row_id: statement_paper
+      reason: "Where provider-side paper delivery is evidenced, verify the actual paper grade and its matched exchange UUID."
+    - row_id: discarded_statement_paper
+      reason: "Where provider-side waste paper is evidenced, verify its actual waste grade, treatment handoff and matched exchange UUID."
+  evidence_limitations:
+    - "Clear Creek Exhibit 6-7 compares a modeled earnings-rate spread and does not publish a reconciled individual bank account-month."
+    - "Orange County Y24-1111 Attachment A, bank-statement folios 23–24, supports a single actual monthly analysis and reimbursement arithmetic. The available document text establishes the analyzed result and scheduled invoice, with actual payment, exact posting cutoff, separate ledger evidence and contemporaneous account terms still to be verified for a study."
+    - "No actual provider electricity, workload, server and network assets, cooling, or materials inventory was available for the public case. A complete studied service requires supplier and site records plus scoped exchange identity verification."
+  unresolved_range_evidence:
+    - "No period-matched physical quantities or intensity ranges were verified. Derive a physical range only from traceable operator records with the same scope and denominator."

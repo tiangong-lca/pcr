@@ -1,37 +1,72 @@
 schema_version: 1
-id: pcr.business-and-production-services.legal-and-accounting-services.individual-tax-preparation-and-planning-services
+id: "pcr.business-and-production-services.legal-and-accounting-services.individual-tax-preparation-and-planning-services"
 title:
   en-US: "Individual tax preparation and planning services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  zh-CN: "个人纳税申报准备与筹划服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
+version: "0.1.0"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "82320"
     title: "Individual tax preparation and planning services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved_flow_identities:
+    - row_id: "office_grid_power"
+      reason: "Confirm actual grid and supply interface before assigning a verified electricity flow UUID."
+    - row_id: "work_laptop"
+      reason: "Confirm actual asset configuration and verified equipment flow UUID."
+    - row_id: "hosted_compute"
+      reason: "Confirm the hosted virtual CPU service identity, activity unit and supply boundary."
+    - row_id: "outbound_filing_transaction"
+      reason: "Confirm the contracted gateway transaction flow identity and scope."
+    - row_id: "copy_paper"
+      reason: "Confirm an uncoated copy-paper product flow for the actual paper grade."
+    - row_id: "completed_return_service"
+      reason: "No verified Tiangong product flow UUID for the reference service."
+    - row_id: "shredded_paper"
+      reason: "Confirm the shredded copy-paper waste identity at the actual treatment boundary."
+  evidence_limitations:
+    - "The US federal forms, IRS provider guidance and gateway status documentation support the route and evidence gates. The Fowler opinion supports attempt reconciliation only. None establish the contracted wage-earner cohort's inventory, process duration, completion rate or universal legal filing date."
+    - "Live Tiangong product-flow lookup requires an authenticated session. Inventory names remain semantic candidates. The item property and unit group use repository-retained native identity evidence."
+    - "Case-specific acceptance, preparation, review and authorization records, actual treatment and provider and supplier resource measurements remain requirements for a foreground dataset."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T09:54:52Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-003.md#cpc-82320
+    code: "82320"
+    mapping_type: narrower
+    scope: 美国受托方为一个辖区和税年的工薪所得个人准备一份原始报税表，取得授权、完成电子提交，在机关接受并交付结果后计一次服务。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-003.json
+updated_at_utc: "2026-12-02T09:49:46.192Z"

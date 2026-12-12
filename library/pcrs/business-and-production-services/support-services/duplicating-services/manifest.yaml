@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.duplicating-services
 title:
-  en-US: "Duplicating services"
-  zh-CN: null
-status: scaffold
+  en-US: "Commercial photocopying of existing paper documents"
+  zh-CN: "现有纸质文件的商业复印服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,51 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85932"
     title: "Duplicating services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_review:
+    status: accepted
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: accepted_copy_job
+      reason: "Verify a native service exchange scoped to one accepted commercial paper-to-paper photocopying job. The retained native evidence confirms only the count property and unit group."
+    - row_id: copy_paper
+      reason: "Match each measured copier paper grade and supply to a native flow."
+    - row_id: copy_electricity
+      reason: "Match the provider's actual regional electricity supply and voltage to the native flow."
+    - row_id: black_toner
+      reason: "Verify the actual black dry toner cartridge and contents and shell scope for a native flow."
+    - row_id: cyan_toner
+      reason: "Verify the actual cyan dry toner cartridge and contents and shell scope for a native flow."
+    - row_id: magenta_toner
+      reason: "Verify the actual magenta dry toner cartridge and contents and shell scope for a native flow."
+    - row_id: yellow_toner
+      reason: "Verify the actual yellow dry toner cartridge and contents and shell scope for a native flow."
+    - row_id: copier_share
+      reason: "Match actual photocopier equipment manufacture and service coverage to a native flow."
+    - row_id: copy_paper_waste
+      reason: "Match observed paper spoilage and its applicable waste treatment to a native waste flow."
+    - row_id: spent_cartridge
+      reason: "Verify actual spent cartridge waste and treatment scope before selecting a native waste flow."
+  evidence_limitations:
+    - "GAO B-290901 records the commercial copying of existing client-provided physical documents, the first returned copy and subsequent completed copies. It addresses disputed procurement and payment and does not establish technical acceptance or foreground amounts."
+    - "Federal district court records document a separate charged copying component and actual delivered paper copies. They do not verify each job's input medium, quality acceptance, sheets per billed copy, or inventory quantities."
+    - "No defensible activity ranges or defaults are established for paper, electricity, consumables, equipment or waste. Establish actual acceptance and all material exchange identities, quantities, units, coverage and waste routes with records for the study job before dataset release."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T19:15:13Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-028.md#cpc-85932
+    code: "85932"
+    mapping_type: narrower
+    scope: One commercial paper-to-paper reproduction job on existing physical originals supplied by client, verified with the defined physical copy specifications, appropriate checks and accepted handover. Internal scanning incidental to paper reproduction stays within the scope.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-028.json

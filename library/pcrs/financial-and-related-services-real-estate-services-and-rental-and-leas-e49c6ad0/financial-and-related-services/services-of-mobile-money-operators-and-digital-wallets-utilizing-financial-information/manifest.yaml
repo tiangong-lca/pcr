@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.services-of-mobile-money-operators-and-digital-wallets-utilizing-financial-information
 title:
-  en-US: "Services of mobile money operators and digital wallets utilizing financial information"
-  zh-CN: null
-status: scaffold
+  en-US: UK domestic personal transfers between funded e-money wallets
+  zh-CN: 英国境内电子货币钱包余额个人转账
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,57 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71594"
-    title: "Services of mobile money operators and digital wallets utilizing financial information"
-    mapping_type: exact
+    title: Services of mobile money operators and digital wallets utilizing financial information
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: wallet_transfer_output
+      reason: A flow identity specifically for the completed internal wallet balance service remains unverified. The generic item property and unit group establish only its measurement unit.
+    - row_id: intake_electricity
+      reason: Match the actual electricity supply region and voltage at the intake boundary.
+    - row_id: ledger_electricity
+      reason: Match the actual electricity supply region and voltage at the ledger boundary.
+    - row_id: support_electricity
+      reason: Match the actual support electricity supply region, voltage and meter boundary.
+    - row_id: hosted_vcpu
+      reason: Verify the actual supplier, region and delivered virtual CPU configuration and upstream coverage.
+    - row_id: server_manufacture
+      reason: Match the actual server configuration, inventory basis and covered life-cycle stages.
+    - row_id: cooling_mains_water
+      reason: Verify actual cooling water source and supply identity where applicable.
+    - row_id: backup_diesel
+      reason: Verify actual generator fuel specification and regional supply identity where applicable.
+    - row_id: spent_ups_battery
+      reason: Verify actual spent lead-acid battery type, waste identity and treatment route where applicable.
+    - completion_requirement_id: dq_coverage
+      reason: Confirm any other material atomic input, direct emission or waste by actual equipment, supply, route and compartment evidence.
+  unresolved_foreground_evidence:
+    - Public operator sources establish the commercial route. Restricted two-sided ledger records, route flags and completion and availability data are required for a particular operating case.
+    - No route-specific metering, workload, infrastructure, supplier inventory or attributable resource observations were provided.
+  unresolved_range_evidence:
+    - No compatible observed ranges are available for scoped physical and hosting exchanges. Use representative case records and supported uncertainty or envelopes where applicable.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T12:38:40Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-006.md#cpc-71594
+    code: "71594"
+    mapping_type: narrower
+    scope: 一家持牌电子货币营运方在英国境内，通过同一账本从已存在且仅用既有英镑余额出资的个人钱包向另一已存在的个人钱包完成一次 GBP 转账。收款实得可用余额。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-006.json

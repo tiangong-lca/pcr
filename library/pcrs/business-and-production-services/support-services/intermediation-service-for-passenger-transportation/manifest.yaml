@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-service-for-passenger-transportation
 title:
-  en-US: "Intermediation service for passenger transportation"
-  zh-CN: null
-status: scaffold
+  en-US: "Independent online booking of one domestic rail e-ticket in Great Britain"
+  zh-CN: "大不列颠境内单张铁路电子客票的独立在线预订中介服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: "0.1.0"
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,51 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85610"
     title: "Intermediation service for passenger transportation"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "Separately compensated digital retail intermediation for one passenger's single direct scheduled domestic GB rail leg with one separately contracting train company. A PDF e-ticket is issued and the order is financially reconciled."
+  classification_review:
+    status: accepted
+    scope: "The subclass includes purchase and reservation intermediation across passenger transport modes. This PCR covers the defined independent digital single-ticket GB rail route only."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: issued_booking
+      reason: "The scoped intermediation product exchange is unverified. The native count property and unit group do not establish a product-flow UUID."
+    - row_id: office_electricity
+      reason: "Verify the actual supply, applicable voltage, site and corresponding electricity exchange."
+    - row_id: hosted_compute
+      reason: "Verify the supplier compute instance type, usage basis and matching exchange."
+    - row_id: cdn_delivery
+      reason: "Verify the paid CDN transfer boundary, actual usage and matching exchange."
+    - row_id: card_sale_processing
+      reason: "Verify processor service scope, purchase-event billing basis and matching exchange."
+    - row_id: card_refund_processing
+      reason: "Verify processor refund service scope and distinct usage basis before selecting an exchange."
+  unresolved_evidence:
+    - "The ORR reports actual low-value Anytime Single test purchases and observed Trainline mandatory booking fees, and Trainline reports commercial transactions and documents PDF issue. Public sources do not join a specific eligible e-ticket, reservation when required, and settlement to one order."
+    - "No independently verified site- or workload-level activity quantities, exchange ranges or matched background inventories for the eligible cohort were identified. Collect scoped operator, supplier and meter records before quantitative use."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T16:10:26Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-014.md#cpc-85610
+    code: "85610"
+    mapping_type: narrower
+    scope: 一单由持证独立铁路零售商代办的、有佣金或订票费、已签发 PDF 并完成对账的大不列颠单人单段直达标准等级铁路电子客票。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-014.json

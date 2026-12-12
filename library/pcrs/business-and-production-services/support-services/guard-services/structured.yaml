@@ -1,10 +1,686 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85250"
-  title: "Guard services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.guard-services"
+  classification_refs: "CPC 3.0 85250, narrower"
+  covered_products: "One accepted elapsed interval of contracted unarmed guarding of an indoor exhibition"
+  excluded_products: "Reception, visitor screening, armed, mobile, patrol or animal-assisted services, policing, electronic systems and consulting"
+  representative_product: "One completed and verified contract service reporting interval supported by recipient acceptance"
+  production_route: "Authorised service scope → actual delivered guarding interval → receipt confirmation and aggregate environmental reconciliation"
+  market_state: "Historical or study-period performance with elapsed scope and verified recipient acceptance"
+functional_unit:
+  what: "Deliver one accepted reporting interval of contracted unarmed indoor exhibition guarding"
+  how_much: "One unique recorded and accepted covered service interval"
+  how_well: "Match actual unarmed indoor exhibition service and elapsed boundary to a recipient acceptance record under a de-identified contract and interval linkage"
+  how_long_or_cycle: "Include the accepted elapsed reporting interval and attributable preparation or reconciliation. Declare only the permitted coarse aggregate service-duration class and relevant reporting-period scope."
+  reference_flow_link: "accepted_indoor_guarding_interval"
+system_boundary:
+  rules:
+    - rule_id: boundary_delivered_guarding
+      applies_to: "provide_contracted_indoor_guarding"
+      rule: "Include attributable administrative preparation and actual service provision, confirmed as external unarmed indoor exhibition guarding. Require the recipient's matching acceptance. Exclude reception, screening, other security service types and exhibition operations."
+      source_ids:
+        - unsd-cpc3-guard-services
+        - house-oig-historical-guarding-2019
+        - gao-contracted-guarding-2011
+        - ghgp-product-standard
+    - rule_id: boundary_accounting_window
+      applies_to: "provide_contracted_indoor_guarding"
+      rule: "Close the boundary at the reconciled elapsed interval. Use only aggregate scope and acceptance status from matched custodians. Isolate incomplete or excluded functions. Count corrections and shared preparation once across nonoverlapping accepted intervals."
+      source_ids:
+        - house-oig-historical-guarding-2019
+        - gao-contracted-guarding-2011
+        - ghgp-product-standard
+    - rule_id: boundary_ordinary_resources
+      applies_to: "provide_contracted_indoor_guarding"
+      rule: "Attribute building electricity, ordinary work clothing, laundering, ordinary work-related transport and any other material physical resources only where measured and linked. Screen consumables, waste and direct releases. Include shared premises only to the extent supported by a compatible physical driver. Exclude attendee activities and general exhibition loads."
+      source_ids:
+        - ghgp-product-standard
+    - rule_id: boundary_public_extract
+      applies_to: "provide_contracted_indoor_guarding"
+      rule: "Confine the study extract to aggregate environmental activity, anonymous acceptance, coarse elapsed duration and supplier scope. Retain underlying operational and personal records with their original custodians, outside the inventory. Fees and payroll are documentary context only."
+      source_ids:
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "An external guarding service has been accepted for delivery within an agreed unarmed indoor exhibition scope"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Actually delivered and accepted unarmed protective presence for an indoor exhibition over one elapsed reporting interval"
+  recursive_input_rule: "Include attributable provider, recipient and supplier physical resource shares under one output. Isolate other functions, their resources and the general exhibition inventory."
+  upstream_dataset_requirement: "Use compatible supply, ordinary clothing, purchased laundry, transport and other material datasets matched to actual attributable use and a disclosure-safe geographic basis. Avoid overlap across bundled inputs and upstream inventories."
+  disclosure: "Disclose the anonymous role and eligibility record, coarse duration class, accepted status, scoped environmental quantities, material omissions and resource allocation. Keep venue, operations and personal details outside the study extracts."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted contracted unarmed indoor exhibition guarding interval"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "anonymous provider and recipient agreement linkage"
+    - "confirmed unarmed indoor exhibition service"
+    - "coarse elapsed duration class"
+    - "actual delivery and recipient acceptance"
+    - "resolved mixed-service boundary"
+    - "nonoverlap and reporting cutoff status"
+    - "compatible environmental geography and supplier scope"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_guarding_interval
+    applies_to: "accepted_indoor_guarding_interval"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one elapsed accepted interval with cp_acceptance. Count a reporting interval as a service unit. A repeat record, partial attestation or reconciliation entry creates no further units. Exclude planned, unresolved or overlapping service and suppress any operational detail from the study extracts."
+process_map:
+  - id: provide_contracted_indoor_guarding
+    name: "Provide and reconcile a contracted indoor exhibition guarding interval"
+    inclusion: "required"
+    inclusion_condition: "Actual external unarmed indoor exhibition service and anonymous matched acceptance for the same elapsed interval"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: provide_contracted_indoor_guarding
+    label: "Provide and reconcile a contracted indoor exhibition guarding interval"
+    inputs:
+      product:
+        - row_id: guarding_building_electricity
+          role: "Attributable building electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include only measured electricity attributable to providing the covered service. Verify the building and supplier boundary using a non-identifying environmental aggregate. Exclude general exhibition demand and separately modelled electricity."
+          amount:
+            expression: "Attributable measured electricity from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: guarding_ordinary_work_shirt
+          role: "Ordinary work shirt manufacture share"
+          name: "Ordinary textile work shirt"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include ordinary textiles only where work clothing is supplied for this service and measured allocation of its manufacturing share is supported. Match the actual textile product class. Treat ordinary garments of different material or product scope separately when material."
+          amount:
+            expression: "Attributable ordinary garment manufacturing share from cp_clothing."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clothing
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: guarding_ordinary_laundry
+          role: "Ordinary work clothing laundering"
+          name: "Purchased ordinary textile laundering service"
+          flow_type: "product"
+          property_unit: "Textile mass serviced / kg"
+          description: "Use only where attributable ordinary clothes laundering is actually supplied and its inventory is compatible per kg of textiles processed. Verify water, energy, consumables and transport coverage before adding independent inputs."
+          amount:
+            expression: "Measured attributable textile mass laundered from cp_laundry."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laundry
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: guarding_passenger_transport
+          role: "Ordinary work-related passenger transport"
+          name: "Purchased ordinary passenger transport service"
+          flow_type: "product"
+          property_unit: "Passenger transport activity / person-km"
+          description: "Use actual aggregated purchased ordinary work travel where attributable to delivering the studied service and separate from general commuting. Use an anonymised transport mode class and compatible service inventory. Exclude operational movements and retain no trip- or site-level information."
+          amount:
+            expression: "Attributable aggregate passenger transport activity from cp_transport."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transport
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_indoor_guarding_interval
+          role: "Accepted contracted interval delivered"
+          name: "Accepted contracted unarmed indoor exhibition guarding interval"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count one elapsed and accepted external unarmed indoor safeguarding interval from matched anonymous provider and recipient records and coarse duration scope."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - unsd-cpc3-guard-services
+                - house-oig-historical-guarding-2019
+                - gao-contracted-guarding-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_guarding_resources
+    applies_to: "provide_contracted_indoor_guarding"
+    rule: "Separate actual safeguarding, shared administrative work and other supplied functions by documented service scope. Attribute measured ordinary environmental resources directly where possible. Count each attributable share only once and treat broader exhibition or related contracts separately."
+    source_ids:
+      - ghgp-product-standard
+      - house-oig-historical-guarding-2019
+      - gao-contracted-guarding-2011
+  - rule_id: allocate_ordinary_resource_shares
+    applies_to: "provide_contracted_indoor_guarding"
+    rule: "Use an evidenced aggregate physical driver for the same component and observed interval, such as metered premises use or a verified ordinary laundry mass fraction. Require a reconciled positive full total and verify the covered share lies within it. Use only disclosure-safe aggregate evidence of use. Keep contract fees and personnel counts out of the physical allocation."
+    source_ids:
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "provide_contracted_indoor_guarding"
+      flow_role: "accepted_indoor_guarding_interval"
+      record_type: "Anonymous provider and recipient status attestations"
+      raw_fields: "non-identifying interval linkage, covered service type, external delivery, elapsed coarse duration class, recipient acceptance, bundled exclusions and nonoverlap confirmation, reconciled cutoff status"
+      collection_method: "Use custodian attestations of actual external guarding within scope, elapsed accounted interval and matched acceptance. Match coarse reporting boundaries and confirm resolution of scope differences in the custodians' records. Use only aggregate or anonymous status in the study."
+      unit: "Item(s)"
+      frequency: "each accepted nonoverlapping reporting interval"
+      temporal_coverage: "elapsed reporting scope through reconciliation"
+      site_scope: "anonymous provider and recipient roles only"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "matched approved scope, actual provision and acceptance attestations"
+    - protocol_id: cp_electricity
+      process_id: "provide_contracted_indoor_guarding"
+      flow_role: "guarding_building_electricity"
+      record_type: "Aggregated meter and allocation statement"
+      raw_fields: "safe energy supply region, observed aggregate kWh, matched resource boundary, reconciled attributable and total resource measures, supply overlap"
+      collection_method: "Use aggregate metered supply for the attributable activity. Check compatible period and scope and ensure the attributable share is supported by physical evidence. Reconcile duplicate energy coverage and export only aggregate measures."
+      unit: "kWh"
+      frequency: "each compatible aggregate meter period"
+      temporal_coverage: "observed attributable ordinary energy use in scope"
+      site_scope: "environmental supply geography suitable for anonymous reporting"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "aggregate meter statement, covered and total boundary confirmation and supplier scope"
+    - protocol_id: cp_clothing
+      process_id: "provide_contracted_indoor_guarding"
+      flow_role: "guarding_ordinary_work_shirt"
+      record_type: "Aggregate ordinary clothing and use records"
+      raw_fields: "ordinary textile product class, aggregate actual use and evidenced lifetime-use share, manufacturing inventory coverage"
+      collection_method: "Match the textile product to a compatible manufacturing dataset and use documented aggregate use and compatible total lifetime use. Keep garment treatment and separately supplied services distinct."
+      unit: "Item(s)"
+      frequency: "each ordinary garment class and compatible use interval"
+      temporal_coverage: "observed use attributable to accepted service"
+      site_scope: "anonymised textile product and supply region"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "compatible product and supported ordinary-use share and manufacturing coverage"
+    - protocol_id: cp_laundry
+      process_id: "provide_contracted_indoor_guarding"
+      flow_role: "guarding_ordinary_laundry"
+      record_type: "Aggregated ordinary laundering records and supplier inventory"
+      raw_fields: "observed eligible textile mass, compatible supplier unit and covered water, energy, consumables and transport, shared-load fraction where applicable"
+      collection_method: "Match actual service mass to the compatible provider inventory. For shared loads use a documented physical allocation and screen additional material resources for overlap."
+      unit: "kg"
+      frequency: "each compatible aggregate laundry reporting window"
+      temporal_coverage: "observed ordinary textile laundering within scope"
+      site_scope: "non-identifying supplier scope and broad supply region"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "aggregate mass statement and supplier scope or overlap evidence"
+    - protocol_id: cp_transport
+      process_id: "provide_contracted_indoor_guarding"
+      flow_role: "guarding_passenger_transport"
+      record_type: "Aggregated ordinary transport activity and upstream evidence"
+      raw_fields: "compatible ordinary mode class, aggregate attributable person-km, geographic dataset class and provider coverage"
+      collection_method: "Use an attributable non-identifying aggregate passenger distance and a compatible service inventory. Verify coverage excluding general commuting, individually identifying travel data and operational movements."
+      unit: "person-km"
+      frequency: "each compatible aggregate service reporting window"
+      temporal_coverage: "actual aggregate in-scope ordinary work-related travel"
+      site_scope: "compatible broadly aggregated transport geography"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "authorised aggregate activity and service-unit and boundary match"
+  calculation_rules:
+    - id: reconcile_accepted_guarding_output
+      applies_to: "accepted_indoor_guarding_interval"
+      rule: "Count one elapsed, accepted and unique qualifying service interval. Match actual delivery, resolved service scope and recipient acceptance from the same interval. Exclude partial, planned or unresolved scope and overlapping records."
+      inputs:
+        - cp_acceptance
+      output: "accepted service interval count in Item(s)"
+      source_ids:
+        - unsd-cpc3-guard-services
+        - house-oig-historical-guarding-2019
+        - gao-contracted-guarding-2011
+    - id: attribute_ordinary_guarding_resources
+      applies_to: "all input rows"
+      rule: "Add actual directly attributable quantities and compatible shared fractions by exchange. Each shared amount equals the recorded pool quantity times the eligible physical driver divided by its reconciled positive total. Use only aggregate physical amounts and avoid duplicate supplier coverage."
+      inputs:
+        - cp_electricity
+        - cp_clothing
+        - cp_laundry
+        - "cp_transport and matched physical allocation evidence"
+      output: "attributable amount for each compatible exchange"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_guarding_inventory
+      applies_to: "all inventory rows"
+      rule: "For one interval report each attributable quantity per declared reference flow. For comparable intervals only, sum like quantities from nonoverlapping scope and divide by the positive count of unique accepted intervals. Retain separate duration classes where they differ and disclose missing activity."
+      inputs:
+        - "cp_acceptance and scoped aggregate activities"
+      output: "amount per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_guarding_acceptance
+      applies_to: "accepted_indoor_guarding_interval"
+      requirement: "Verify an accepted elapsed service and scope evidence and protect all identifying or operational data. Disclose unavailable acceptance or duration evidence as unresolved and do not count it."
+      evidence: "cp_acceptance independent matched anonymous attestations"
+    - id: quality_ordinary_resources
+      applies_to: "all inventory rows"
+      requirement: "Match physical or purchased-service units, compatible period and supplier scope and disclose material gaps. Distinguish observed absence, documented exclusion and unavailable data. No imputation from fees, staffing or visitor numbers."
+      evidence: "aggregate physical measures, boundary evidence and matched supplier inventories"
+    - id: quality_comparable_guarding_scope
+      applies_to: "provide_contracted_indoor_guarding"
+      requirement: "Compare compatible elapsed duration classes, included ordinary activities, outsourcing and environmental resource boundaries. Protect anonymity when disclosing variation and limit comparisons when resource scope differs."
+      evidence: "comparable coarse-period and supplier metadata without identifying details"
+validation_rules:
+  - rule_id: validate_guarding_service
+    applies_to: "provide_contracted_indoor_guarding"
+    rule: "Verify a separately evidenced contracted unarmed indoor exhibition guarding service. Reject screening, reception-only, armed, animal-assisted, patrol or mobile services, policing, surveillance systems, consulting and inseparable bundled services as output."
+    source_ids:
+      - unsd-cpc3-guard-services
+      - house-oig-historical-guarding-2019
+      - gao-contracted-guarding-2011
+  - rule_id: validate_guarding_interval
+    applies_to: "accepted_indoor_guarding_interval"
+    rule: "Require exactly 1 Item(s) for a unique matched elapsed and accepted service interval with a coarse duration class. Reject duplicate, unresolved and future intervals. Omit location and operational records from all study fields."
+    source_ids:
+      - house-oig-historical-guarding-2019
+      - gao-contracted-guarding-2011
+      - ghgp-product-standard
+  - rule_id: validate_guarding_inventory
+    applies_to: "all inventory rows"
+    rule: "Check concrete physical numerator units, a positive unique accepted interval denominator and compatible physical drivers. Reject duplicate resources or monetary proxies and retain only anonymised, aggregate environmental evidence."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Service inventory for one accepted external unarmed indoor exhibition guarding interval"
+  downstream_use: "background_dataset"
+  allowed_use: "Environmental modelling of a comparable accepted external guarding service using safe aggregated measurements"
+  excluded_use: "Security operations, assessment or staffing design, procedures, excluded service types, venue identification or individual records"
+  required_metadata: "Reference scope, anonymised custody and acceptance, coarse duration class, environmental and supplier boundary and physical allocation"
+  required_quality_disclosure: "Evidence and comparability limits, resource and geographic aggregation, material coverage gaps and nonoverlap assessment"
+  update_trigger: "Change in accepted service scope or duration class, relevant resource coverage or supplier and allocation boundary"
+data_sources:
+  - id: "unsd-cpc3-guard-services"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, subclass 85250, p. 448. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=448"
+    used_for: "Provision of protective services through hired personnel and scope of guard services."
+  - id: "house-oig-historical-guarding-2019"
+    type: "literature"
+    reference: "U.S. House of Representatives oversight hearing, Inspector General statement, 18 September 2019, CHRG-116hhrg38520, PDF p. 28, printed p. 24, extracted lines 814–815. https://www.govinfo.gov/content/pkg/CHRG-116hhrg38520/pdf/CHRG-116hhrg38520.pdf#page=28"
+    used_for: "Historical confirmation of an actually performed external unarmed indoor exhibition guarding function. No use of operational or individual evidence in this PCR."
+  - id: "gao-contracted-guarding-2011"
+    type: "literature"
+    reference: "U.S. Government Accountability Office, GAO-11-601, PDF p. 28, printed p. 24, lines 1219–1222 of the extracted PDF. https://www.gao.gov/assets/gao-11-601.pdf#page=28"
+    used_for: "Independent historical corroboration of actual contracted interior collection safeguarding. The hearing confirms the unarmed subtype. Study interval acceptance and environmental quantities need separate records."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional unit, activity boundary, physical data and compatible allocation. No case-specific resource amounts or ranges."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3c66dbbb4291e2504943c2c2a2977095c28f52c6f6ed4b5cab8cefa35e9057ba"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4849"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4849
+          line: 55
+          column: 1
+        end:
+          offset: 7806
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An external guarding service has been accepted for delivery within an agreed unarmed indoor exhibition scope |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Actually delivered and accepted unarmed protective presence for an indoor exhibition over one elapsed reporting interval |\n| recursive_input_rule | Include attributable provider, recipient and supplier physical resource shares under one output. Isolate other functions, their resources and the general exhibition inventory. |\n| upstream_dataset_requirement | Use compatible supply, ordinary clothing, purchased laundry, transport and other material datasets matched to actual attributable use and a disclosure-safe geographic basis. Avoid overlap across bundled inputs and upstream inventories. |\n| disclosure | Disclose the anonymous role and eligibility record, coarse duration class, accepted status, scoped environmental quantities, material omissions and resource allocation. Keep venue, operations and personal details outside the study extracts. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_delivered_guarding` | provide_contracted_indoor_guarding | Include attributable administrative preparation and actual service provision, confirmed as external unarmed indoor exhibition guarding. Require the recipient's matching acceptance. Exclude reception, screening, other security service types and exhibition operations. | `unsd-cpc3-guard-services` `house-oig-historical-guarding-2019` `gao-contracted-guarding-2011` `ghgp-product-standard` |\n| `boundary_accounting_window` | provide_contracted_indoor_guarding | Close the boundary at the reconciled elapsed interval. Use only aggregate scope and acceptance status from matched custodians. Isolate incomplete or excluded functions. Count corrections and shared preparation once across nonoverlapping accepted intervals. | `house-oig-historical-guarding-2019` `gao-contracted-guarding-2011` `ghgp-product-standard` |\n| `boundary_ordinary_resources` | provide_contracted_indoor_guarding | Attribute building electricity, ordinary work clothing, laundering, ordinary work-related transport and any other material physical resources only where measured and linked. Screen consumables, waste and direct releases. Include shared premises only to the extent supported by a compatible physical driver. Exclude attendee activities and general exhibition loads. | `ghgp-product-standard` |\n| `boundary_public_extract` | provide_contracted_indoor_guarding | Confine the study extract to aggregate environmental activity, anonymous acceptance, coarse elapsed duration and supplier scope. Retain underlying operational and personal records with their original custodians, outside the inventory. Fees and payroll are documentary context only. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 144
+              line: 8
+              column: 1
+            end:
+              offset: 212
+              line: 8
+              column: 69
+          text: "# Accepted interval of contracted unarmed indoor exhibition guarding"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4849
+              line: 55
+              column: 1
+            end:
+              offset: 4870
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_12935"
+      family: "allocation"
+      span:
+        start:
+          offset: 12935
+          line: 178
+          column: 1
+        end:
+          offset: 13990
+          line: 185
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_guarding_resources` | provide_contracted_indoor_guarding | Separate actual safeguarding, shared administrative work and other supplied functions by documented service scope. Attribute measured ordinary environmental resources directly where possible. Count each attributable share only once and treat broader exhibition or related contracts separately. | `ghgp-product-standard` `house-oig-historical-guarding-2019` `gao-contracted-guarding-2011` |\n| `allocate_ordinary_resource_shares` | provide_contracted_indoor_guarding | Use an evidenced aggregate physical driver for the same component and observed interval, such as metered premises use or a verified ordinary laundry mass fraction. Require a reconciled positive full total and verify the covered share lies within it. Use only disclosure-safe aggregate evidence of use. Keep contract fees and personnel counts out of the physical allocation. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 144
+              line: 8
+              column: 1
+            end:
+              offset: 212
+              line: 8
+              column: 69
+          text: "# Accepted interval of contracted unarmed indoor exhibition guarding"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 12935
+              line: 178
+              column: 1
+            end:
+              offset: 12975
+              line: 178
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21027"
+      family: "validation"
+      span:
+        start:
+          offset: 21027
+          line: 213
+          column: 1
+        end:
+          offset: 22254
+          line: 221
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_guarding_service` | provide_contracted_indoor_guarding | Verify a separately evidenced contracted unarmed indoor exhibition guarding service. Reject screening, reception-only, armed, animal-assisted, patrol or mobile services, policing, surveillance systems, consulting and inseparable bundled services as output. | `unsd-cpc3-guard-services` `house-oig-historical-guarding-2019` `gao-contracted-guarding-2011` |\n| `validate_guarding_interval` | accepted_indoor_guarding_interval | Require exactly 1 Item(s) for a unique matched elapsed and accepted service interval with a coarse duration class. Reject duplicate, unresolved and future intervals. Omit location and operational records from all study fields. | `house-oig-historical-guarding-2019` `gao-contracted-guarding-2011` `ghgp-product-standard` |\n| `validate_guarding_inventory` | all inventory rows | Check concrete physical numerator units, a positive unique accepted interval denominator and compatible physical drivers. Reject duplicate resources or monetary proxies and retain only anonymised, aggregate environmental evidence. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 144
+              line: 8
+              column: 1
+            end:
+              offset: 212
+              line: 8
+              column: 69
+          text: "# Accepted interval of contracted unarmed indoor exhibition guarding"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21027
+              line: 213
+              column: 1
+            end:
+              offset: 21049
+              line: 213
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_delivered_guarding"
+      identity_kind: "explicit"
+      unit_id: "normative_4849"
+      source_span:
+        start:
+          offset: 6080
+          line: 70
+          column: 1
+        end:
+          offset: 6540
+          line: 70
+          column: 461
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_accounting_window"
+      identity_kind: "explicit"
+      unit_id: "normative_4849"
+      source_span:
+        start:
+          offset: 6541
+          line: 71
+          column: 1
+        end:
+          offset: 6963
+          line: 71
+          column: 423
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_ordinary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_4849"
+      source_span:
+        start:
+          offset: 6964
+          line: 72
+          column: 1
+        end:
+          offset: 7427
+          line: 72
+          column: 464
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_public_extract"
+      identity_kind: "explicit"
+      unit_id: "normative_4849"
+      source_span:
+        start:
+          offset: 7428
+          line: 73
+          column: 1
+        end:
+          offset: 7804
+          line: 73
+          column: 377
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_guarding_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_12935"
+      source_span:
+        start:
+          offset: 13048
+          line: 182
+          column: 1
+        end:
+          offset: 13509
+          line: 182
+          column: 462
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_ordinary_resource_shares"
+      identity_kind: "explicit"
+      unit_id: "normative_12935"
+      source_span:
+        start:
+          offset: 13510
+          line: 183
+          column: 1
+        end:
+          offset: 13988
+          line: 183
+          column: 479
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_guarding_service"
+      identity_kind: "explicit"
+      unit_id: "normative_21027"
+      source_span:
+        start:
+          offset: 21122
+          line: 217
+          column: 1
+        end:
+          offset: 21546
+          line: 217
+          column: 425
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_guarding_interval"
+      identity_kind: "explicit"
+      unit_id: "normative_21027"
+      source_span:
+        start:
+          offset: 21547
+          line: 218
+          column: 1
+        end:
+          offset: 21938
+          line: 218
+          column: 392
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_guarding_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_21027"
+      source_span:
+        start:
+          offset: 21939
+          line: 219
+          column: 1
+        end:
+          offset: 22252
+          line: 219
+          column: 314
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4849"
+      source_span:
+        start:
+          offset: 4849
+          line: 55
+          column: 1
+        end:
+          offset: 4870
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4849"
+      source_span:
+        start:
+          offset: 4898
+          line: 59
+          column: 1
+        end:
+          offset: 6007
+          line: 66
+          column: 258
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_12935"
+      source_span:
+        start:
+          offset: 12935
+          line: 178
+          column: 1
+        end:
+          offset: 12975
+          line: 178
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21027"
+      source_span:
+        start:
+          offset: 21027
+          line: 213
+          column: 1
+        end:
+          offset: 21049
+          line: 213
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3c66dbbb4291e2504943c2c2a2977095c28f52c6f6ed4b5cab8cefa35e9057ba"
+  generated_content_sha256: "sha256:c089d7f375f3995fcf8f7a6baaffcc274908b4eedf8a334578bd70ec04918bcc"

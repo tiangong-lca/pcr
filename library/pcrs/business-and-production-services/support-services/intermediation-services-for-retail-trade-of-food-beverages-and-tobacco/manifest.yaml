@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-food-beverages-and-tobacco
 title:
-  en-US: "Intermediation services for retail trade of food, beverages and tobacco"
-  zh-CN: null
-status: scaffold
+  en-US: Marketplace intermediation for prepacked sweet-biscuit retail orders
+  zh-CN: 预包装甜饼干零售订单的平台撮合服务
+status: candidate
+version: 0.1.0
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,43 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85522"
-    title: "Intermediation services for retail trade of food, beverages and tobacco"
-    mapping_type: exact
+    title: Intermediation services for retail trade of food, beverages and tobacco
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: catalogue_electricity
+      reason: Confirm actual provider site and supply geography and voltage, then match an electricity exchange.
+    - row_id: service_hosting
+      reason: Require observed provider computing resource basis and matching hosted marketplace service inventory.
+    - row_id: checkout_electricity
+      reason: Confirm actual checkout infrastructure energy and supply region and voltage.
+    - row_id: payment_processing
+      reason: Verify separately purchased checkout processing service scope, route, unit and exchange.
+    - row_id: support_electricity
+      reason: Confirm actual intermediary after-order workload and supply region and voltage.
+    - row_id: support_workstation
+      reason: Confirm actual support workstation and compatible equipment manufacture flow and dataset.
+    - row_id: retained_line
+      reason: No verified exchange UUID for this specific completed retail intermediation service. The native item property and unit group establish its measurement basis.
+  evidence_limitations:
+    - Exact-item verified buyer feedback establishes public delivery evidence, and a separate exact-item buyer comment describes product use. The listing does not expose destination, order and payout records, the actual historical fee, return and reversal closure, or attributable physical activity quantities.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T20:41:34Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-036.md#cpc-85522
+    code: "85522"
+    mapping_type: narrower
+    scope: 由独立专业零售商供应家庭客户的一条常温预包装普通甜饼干实际经国内平台付费撮合、已独立收货且关账后保留的零售中介订单行。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-036.json

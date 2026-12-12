@@ -1,10 +1,703 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71139"
-  title: "Other credit-granting services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-credit-granting-services"
+  classification_refs: "CPC 3.0 71139, narrower"
+  covered_products: "Initial origination, funding and cleared merchant payout under a fixed installment agreement for one identified US online consumer retail sale"
+  excluded_products: "General-purpose consumer loans, card and post-purchase credit, standalone settlement, guarantees and matching alone, business credit, ongoing servicing and later receivable sales, and the purchased product"
+  representative_product: "One funded, cleared and reconciled checkout installment financing transaction for one confirmed retail sale"
+  production_route: "Receive sale-specific checkout request → confirm terms, underwriting and agreement → record merchant confirmation, funding and capture → reconcile cleared payout and eligible adjustments"
+  market_state: "Initially funded and cleared for the linked sale, with an eligible retained financing event verified at the declared cutoff"
+functional_unit:
+  what: "Deliver the initial funding and cleared merchant payout for one purchase-specific, fixed-installment retail financing transaction"
+  how_much: "One qualifying sale and origination pair on one declared checkout route"
+  how_well: "The original lender's agreement, funding and merchant confirmation or capture trace to the same sale as the cleared payout line, with an eligible positive financed portion retained after evidenced adjustments by cutoff"
+  how_long_or_cycle: "From the sale-specific financing request through origination, merchant payout clearance and initial reconciliation. Declare a closeout cutoff at or after initial reconciliation, with the time zone and consistent cutoff rule for the cohort. Account for linked funding and settlement adjustments recorded through it. The installment term describes the contract and is outside the period of modeled ongoing service."
+  reference_flow_link: "funded_retail_sale"
+system_boundary:
+  rules:
+    - rule_id: boundary_origination
+      applies_to: "checkout_financing"
+      rule: "Include sale-specific checkout integration activity, necessary origination screening and contract processing, merchant confirmation or capture, original funding, and clearance and reconciliation of the financing-linked merchant payout. Include the original lender's activity and the incremental work by platform, processor and merchant that performs these stages. Exclude standalone sales and payment processing unrelated to the financing and general acquisition or marketing."
+      source_ids:
+        - affirm-fy2025-form10k
+        - affirm-shopify-2025-form8k
+        - shopify-pillow-cube-2021
+        - shopify-installment-payouts
+    - rule_id: boundary_adjustments
+      applies_to: "checkout_financing"
+      rule: "Reconcile documented capture failures, retries, settlement corrections and returns that affect initial delivery through the declared cutoff. A fully reversed transaction yields no counted output even after an earlier payout; retain actual attributable effort in the studied route cohort. Keep an eligible partly refunded transaction as one count only when the retained financed portion and both sides of the adjustment reconcile. Hold pending or unresolved cases out of the count and disclose them. A completed or early repayment alone does not reverse the initial financed sale. Disclose known later status changes separately and exclude subsequent collection, delinquency handling and receivable transfers from the modeled delivery."
+      source_ids:
+        - shopify-installment-payouts
+        - shopify-installment-faq
+        - affirm-fy2025-form10k
+        - ghgp-product-standard
+    - rule_id: boundary_resources
+      applies_to: "checkout_financing"
+      rule: "Include attributable facilities, equipment, computing and network activity across roles. Screen additional material resources and wastes, including storage, equipment disposal, other energy or consumables and evidenced elementary releases. Record each separately with its verified unit and supplier coverage. Financial ledger entries, principal, fees, net payouts, rebates and refunds are control evidence; they have no physical exchange quantities. Exclude ordinary consumer device use, travel or acquisition of the purchased item."
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "One identified online merchant sale and associated purchase-specific financing request recorded at checkout"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Initial provision of fixed-installment consumer sales financing for one confirmed retail order through cleared payout and initial reconciliation"
+  recursive_input_rule: "Split delegated checkout credit processing and settlement legs into their attributable activities or matched purchased service inputs. Treat the same financing arranged across lender, platform and settlement processor as one service. A later receivable purchase does not create a foreground financing input or a second counted output."
+  upstream_dataset_requirement: "Match actual electricity, equipment manufacture, hosting, network and any additional material exchange by unit, technology, region, time and coverage. Require quantitative activity and boundary evidence before linking a purchased service inventory."
+  disclosure: "State the original lender, merchant, route and delegate roles, observation window, payout and reconciliation dates, cutoff and adjustment rules, failure or rework treatment, supplier coverage, exclusions and uncertainty. This is a partial service inventory ending at initial delivery and reconciliation."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Funded and reconciled online retail installment financing transaction"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "pseudonymous sale and origination key"
+    - "US checkout route and merchant entity"
+    - "original lender and delegated roles"
+    - "fixed schedule class"
+    - "funding and capture status and dates"
+    - "cleared payout and reconciliation dates"
+    - "adjustment state and cutoff"
+    - "funded and retained sale linkage"
+    - "operations and supplier regions"
+    - "covered activities and exclusions"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_funded_retail_sale
+    applies_to: "funded_retail_sale"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one eligible joined sale and origination key using cp_completion. Exclude duplicate entries, installment payments and separate payout lines from the output count. Verify cutoff eligibility, including the retained financing and reconciliation after any included adjustments."
+process_map:
+  - id: checkout_financing
+    name: "Originate and reconcile purchase-specific installment financing"
+    inclusion: "required"
+    inclusion_condition: "Confirm financing at checkout, fund the purchase and reconcile the linked cleared merchant payout and applicable adjustments by cutoff"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: checkout_financing
+    label: "Originate and reconcile purchase-specific installment financing"
+    inputs:
+      product:
+        - row_id: operating_electricity
+          role: "Electricity for covered operations"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include grid power for attributable work and self-operated systems where electricity is outside a modeled supplier inventory. Separate supplies by technology, region and actual metering boundary."
+          amount:
+            expression: "Attributable metered or calculated grid electricity from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_manufacture
+          role: "Laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include when directly or jointly used in covered work and manufacture is outside supplied inventories. Use separate exchanges for other device types and count device operation through its electricity supply once."
+          amount:
+            expression: "Attributable manufacture-only inventory share from cp_laptop."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted compute instance service"
+          name: "Hosted virtual compute instance service"
+          flow_type: "product"
+          property_unit: "Instance service time / instance-hour"
+          description: "Use for actual external hosted computing when a matched inventory uses an instance-hour for the documented instance class and hosting region. Match and distinguish other vendor units and separately metered components as applicable. Include self-operated systems through their actual physical exchanges."
+          amount:
+            expression: "Attributable instance service time from cp_compute."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: network_service
+          role: "Network data transport service"
+          name: "Network data transport service"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Use for attributable provider-side data transport outside the included hosting supply if a matching inventory uses a documented data-volume basis. Define the measured boundary and endpoint to deduplicate transfers. Use separately verified exchanges where the actual supplier inventory has a different reference unit."
+          amount:
+            expression: "Attributable transferred data volume from cp_network."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_network
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: funded_retail_sale
+          role: "Funded and reconciled retail sale financing"
+          name: "Funded and reconciled online retail installment financing transaction"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Require the original lender's funding record and cleared merchant payout on the same joined sale and origination key. Confirm one fixed installment agreement for the financing and evaluate its status through the cutoff."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - shopify-pillow-cube-2021
+                - affirm-fy2025-form10k
+                - shopify-installment-payouts
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: exclusive_service_inventory
+    applies_to: "checkout_financing"
+    rule: "Attribute direct activity by transaction and stage. Separate installment origination, payout and initial adjustments from card settlements, retail fulfillment, separately sold services and ongoing servicing. Reconcile a common register of nested meter and supplier coverage so one delegated activity is included only once. A pass-through charge, lender's principal or platform fee creates no additional exchange or co-product."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+      - affirm-fy2025-form10k
+  - rule_id: shared_service_inventory
+    applies_to: "checkout_financing"
+    rule: "For each shared physical resource use a measured driver representing actual resource use over the same scope and interval, for example machine time per instance class or metered network volume on the covered link. Validate the driver before use. Retain attributable in-route failed, canceled and reversed work in the applicable route cohort inventory; use only eligible completed outputs in the denominator. Do not use financed principal, merchandise value, fees or installment count to apportion a physical resource."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_completion
+      process_id: "checkout_financing"
+      flow_role: "funded_retail_sale"
+      record_type: "Restricted merchant, lender and processor records"
+      raw_fields: "pseudonymous join key, declared route and roles, fixed schedule class, agreement and original funding status and date, captured order version, cleared payout line and currency, reconciled deductions, linked reversals or adjustments, reconciliation and cutoff timestamps"
+      collection_method: "Join agreement, funding and merchant-confirmed sale to its payout line and cleared deposit or clearing confirmation. Reconcile funded and other tender components, gross-to-net amounts and any batch deductions separately. Match adjustments on the merchant and contract records through cutoff."
+      unit: "Item(s)"
+      frequency: "per sale, funding, payout and linked adjustment"
+      temporal_coverage: "request through verified clearance and initial reconciliation, with declared adjustment cutoff"
+      site_scope: "original lender, checkout processor, merchant and delegated payout provider"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "access-controlled ledger correlation, agreement version, clearance evidence and reconciliation status"
+    - protocol_id: cp_electricity
+      process_id: "checkout_financing"
+      flow_role: "operating_electricity"
+      record_type: "Meters, work logs and supplier coverage records"
+      raw_fields: "supply, geography, site or endpoint, interval, measured kWh or measured operating power and duration by state, activity and shared totals, overlapping supplier boundaries"
+      collection_method: "Match measurements by site and stage. Reconcile nested and facility meters. Apply documented activity shares to uncovered shared electricity."
+      unit: "kWh"
+      frequency: "each meter and activity interval"
+      temporal_coverage: "covered operations through cutoff"
+      site_scope: "provider and incremental merchant sites and self-operated systems"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter evidence, time match and coverage reconciliation"
+    - protocol_id: cp_laptop
+      process_id: "checkout_financing"
+      flow_role: "laptop_manufacture"
+      record_type: "Asset register, use logs and manufacturing inventory"
+      raw_fields: "actual model, attributable and total use, lifetime use estimate and basis, use site and manufacture coverage"
+      collection_method: "Match covered use to the actual equipment and justify the lifetime-use denominator. Apply the nonoverlapping share to a manufacture-only inventory."
+      unit: "Item(s)"
+      frequency: "per asset and use interval"
+      temporal_coverage: "actual covered device use through cutoff"
+      site_scope: "sites of included participants"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "equipment use record, lifetime documentation and matched manufacturing inventory"
+    - protocol_id: cp_compute
+      process_id: "checkout_financing"
+      flow_role: "hosted_compute"
+      record_type: "Supplier telemetry and inventory"
+      raw_fields: "hosting region, instance class, covered instance-hours, matched activity and total use, interval, includes electricity, equipment, storage or network"
+      collection_method: "Match workloads associated with covered stages to supplier logs and quantities, deduplicate overlapping tenant records and reconcile components covered by the linked inventory."
+      unit: "instance-hour"
+      frequency: "per workload and supplier interval"
+      temporal_coverage: "covered usage through cutoff"
+      site_scope: "external hosting system and region"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "matching unit, supplier boundary and metered usage"
+    - protocol_id: cp_network
+      process_id: "checkout_financing"
+      flow_role: "network_service"
+      record_type: "Measured data traffic and supplier inventory"
+      raw_fields: "link and measured endpoint, region, interval, covered volume and total, unit conversion convention, route workload and hosting overlap"
+      collection_method: "Attribute measured GB using the supplier's declared byte conversion. Reconcile sender and receiver logs for the same link; do not add them together. Require a supplier inventory that covers that link and unit."
+      unit: "GB"
+      frequency: "per traffic and supplier interval"
+      temporal_coverage: "covered usage through cutoff"
+      site_scope: "participating provider links outside the hosting boundary"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "measured link records, unit convention and coverage cross-check"
+  calculation_rules:
+    - id: reconcile_output
+      applies_to: "funded_retail_sale"
+      rule: "Count one eligible joined sale and origination key by cutoff, once clearance is verified. Reconcile the original funded portion, any non-financing tender, fees and other payout deductions, corrections and reversals with the recorded currency and payout batch. Confirm that partial returns preserve a positive financed portion of the same sale in both the contract and settlement records."
+      inputs:
+        - cp_completion
+      output: "eligible count in Item(s)"
+      source_ids:
+        - affirm-fy2025-form10k
+        - shopify-installment-payouts
+        - shopify-installment-faq
+    - id: attribute_resources
+      applies_to: "operating_electricity, laptop_manufacture, hosted_compute, network_service"
+      rule: "Sum directly assigned quantities and nonoverlapping shared quantities multiplied by covered driver use divided by positive total driver use for each component and interval. For manufacturing use the documented attributable laptop lifetime-use share. Retain actual in-scope failed and reworked activity once."
+      inputs:
+        - cp_electricity
+        - cp_laptop
+        - cp_compute
+        - cp_network
+        - "covered driver use and total use"
+      output: "attributable quantity by exchange"
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+    - id: normalize_resources
+      applies_to: "all inventory rows"
+      rule: "Use the attributed quantity for one qualified sale. For a declared homogeneous cohort retain all eligible stage and in-route failed work and divide each nonoverlapping exchange total by the positive count of eligible unique sales. Where route-level failed and fully reversed work supports more than one sale, share it across the accepted outputs of that route once."
+      inputs:
+        - cp_completion
+        - "attributable and shared quantities"
+        - "cohort count"
+      output: "amount per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_join
+      applies_to: "funded_retail_sale"
+      requirement: "Require a joined original agreement, disbursement, capture, linked settlement and evidence of clearing and adjustments. Preserve protected verification references and publish only redacted linkage and status, route and coverage metadata. Report separately any cutoff exceptions or later known changes."
+      evidence: "cp_completion and independently usable restricted verification locators"
+    - id: quality_inventory
+      applies_to: "all inventory rows"
+      requirement: "Match recorded activities and supplied inventories to route, participating role, region, unit, time and coverage. Distinguish verified absence, justified exclusion and unknown resource or activity quantities. Unresolved material quantities, supplier overlap or unapportioned activity prevent a complete inventory result."
+      evidence: "collection records, supplier inventories, coverage register and allocation evidence"
+    - id: quality_comparison
+      applies_to: "checkout_financing"
+      requirement: "Compare only like checkout routes with comparable origination, payout, failure and refund treatment, shared-work allocation, regions, cutoff, and upstream coverage. Declare plan and workflow mix without using financial values as footprint proxies."
+      evidence: "disclosed dataset scope, cohort and stage records"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "checkout_financing"
+    rule: "Require one identifiable online consumer retail sale in the United States, the original lender and a fixed purchase-specific installment agreement made at checkout. Reject general-purpose, revolving or post-purchase credit and inseparable sale or payment bundles."
+    source_ids:
+      - unsd-cpc3-sales-finance
+      - shopify-pillow-cube-2021
+      - affirm-fy2025-form10k
+  - rule_id: validate_completion
+    applies_to: "funded_retail_sale"
+    rule: "Require exactly 1 Item(s) on the accepted reference row, verified original funding and matching cleared merchant payout, and resolved funding or settlement corrections through cutoff. Reject an approval, authorization, uncaptured order, unsettled payout, unknown material status, full reversal or duplicate key as an output. Confirm any retained financed portion and adjustments before counting one partially refunded sale."
+    source_ids:
+      - affirm-fy2025-form10k
+      - shopify-installment-payouts
+      - shopify-installment-faq
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Confirm documented attribution across parties and suppliers. Reject double-counted stages, nested meters, duplicated supplier coverage and money-based quantities. Require correct numerator units, positive cohort denominator and disclosure of gaps, allocation and included failed work."
+    source_ids:
+      - itu-ict-lca-2024
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Initial purchase-specific online retail installment financing service inventory"
+  downstream_use: "background_dataset"
+  allowed_use: "Model a purchased US online retail installment origination and matched merchant payout service with comparable delivery, cutoff and upstream coverage"
+  excluded_use: "Whole loan-life servicing, portfolio or financed emissions, purchased goods, standalone payment clearing, card credit, profitability, underwriting and consumer choice assessments"
+  required_metadata: "Reference qualifiers, route, dates, original lender, participating roles, clearing and adjustment cutoff, outcome mix, uncertainty and physical supplier scope"
+  required_quality_disclosure: "Missing physical or coverage evidence, treatment of failed and reversed transactions, limits of shared allocation and comparisons, and material changes after cutoff"
+  update_trigger: "Changes to checkout and origination route, initial settlement and adjustment responsibility or timing, shared physical infrastructure or supplier coverage"
+data_sources:
+  - id: "unsd-cpc3-sales-finance"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 382–383, subclasses 71133, 71134 and 71139. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=383"
+    used_for: "Sales financing classification and adjacent credit categories."
+  - id: "shopify-pillow-cube-2021"
+    type: "literature"
+    reference: "Shopify, Pillow Cube case study, 24 May 2021, sections on sales, upfront merchant payment and integrated checkout. https://www.shopify.com/blog/shop-pay-installments-pillow-cube"
+    used_for: "Actual named merchant use of the Affirm-backed checkout route, with installment sales and upfront merchant payment described. No individual settlement proof or environmental quantities."
+  - id: "affirm-shopify-2025-form8k"
+    type: "literature"
+    reference: "Affirm Holdings, Form 8-K of 14 February 2025, Item 1.01 and Exhibit 99.1. https://www.sec.gov/Archives/edgar/data/1820953/000182095325000017/afrm-20250214.htm"
+    used_for: "Identifies the participating companies and merchant installment program. The exhibit reports prior use in the US."
+  - id: "affirm-fy2025-form10k"
+    type: "literature"
+    reference: "Affirm Holdings, FY2025 Form 10-K, Item 7 pp. 62–63 and Note 3 pp. 102–103. https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/afrm-20250630.htm"
+    used_for: "Actual partner-funded and direct originations, subsequent receivable purchases, merchant-confirmed transaction fees and separate card-network activity. Individual sale-level roles and terms must be verified."
+  - id: "cfpb-pay-in-four-2025"
+    type: "literature"
+    reference: "CFPB, Consumer Use of Buy Now, Pay Later and Other Unsecured Debt, January 2025, pp. 8–9 and Table 1, and pp. 17–18 on merchant partnerships and other credit. https://files.consumerfinance.gov/f/documents/cfpb_BNPL_Report_2025_01.pdf"
+    used_for: "Historical actual US pay-in-four applications and originations from six firms, including Affirm. It does not identify the route or original lender for a particular order."
+  - id: "shopify-installment-payouts"
+    type: "handbook"
+    reference: "Shopify Help Center, Getting paid for orders placed using Shop Pay Installments, sections on payouts, payout transactions and refunds. https://help.shopify.com/en/manual/payments/shop-pay-installments/getting-paid"
+    used_for: "Capture and merchant payouts, batch payout records and refund reconciliation. Uses current instructions only as evidence of relevant record types; historical terms and timing require actual records."
+  - id: "shopify-installment-faq"
+    type: "handbook"
+    reference: "Shopify Help Center, Shop Pay Installments FAQ, sections on getting paid and returns. https://help.shopify.com/en/manual/payments/shop-pay-installments/faq"
+    used_for: "Merchant settlement and the possible effects of returns on the linked financing. Apply the mechanism evidenced for the studied transaction."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Boundary, primary data and allocation by subdivision and measured physical relationships. No sales-financing environmental factor."
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), Part I, section 7 and Annex E. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Equipment and infrastructure operation, ICT service inventories and allocation. No provider-specific quantities or factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:82c70b64c65a502b876a682dffc9f3437886cdf91a4904a029fe4154ed6052b1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6323"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6323
+          line: 55
+          column: 1
+        end:
+          offset: 9969
+          line: 74
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One identified online merchant sale and associated purchase-specific financing request recorded at checkout |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Initial provision of fixed-installment consumer sales financing for one confirmed retail order through cleared payout and initial reconciliation |\n| recursive_input_rule | Split delegated checkout credit processing and settlement legs into their attributable activities or matched purchased service inputs. Treat the same financing arranged across lender, platform and settlement processor as one service. A later receivable purchase does not create a foreground financing input or a second counted output. |\n| upstream_dataset_requirement | Match actual electricity, equipment manufacture, hosting, network and any additional material exchange by unit, technology, region, time and coverage. Require quantitative activity and boundary evidence before linking a purchased service inventory. |\n| disclosure | State the original lender, merchant, route and delegate roles, observation window, payout and reconciliation dates, cutoff and adjustment rules, failure or rework treatment, supplier coverage, exclusions and uncertainty. This is a partial service inventory ending at initial delivery and reconciliation. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_origination` | checkout_financing | Include sale-specific checkout integration activity, necessary origination screening and contract processing, merchant confirmation or capture, original funding, and clearance and reconciliation of the financing-linked merchant payout. Include the original lender's activity and the incremental work by platform, processor and merchant that performs these stages. Exclude standalone sales and payment processing unrelated to the financing and general acquisition or marketing. | `affirm-fy2025-form10k` `affirm-shopify-2025-form8k` `shopify-pillow-cube-2021` `shopify-installment-payouts` |\n| `boundary_adjustments` | checkout_financing | Reconcile documented capture failures, retries, settlement corrections and returns that affect initial delivery through the declared cutoff. A fully reversed transaction yields no counted output even after an earlier payout; retain actual attributable effort in the studied route cohort. Keep an eligible partly refunded transaction as one count only when the retained financed portion and both sides of the adjustment reconcile. Hold pending or unresolved cases out of the count and disclose them. A completed or early repayment alone does not reverse the initial financed sale. Disclose known later status changes separately and exclude subsequent collection, delinquency handling and receivable transfers from the modeled delivery. | `shopify-installment-payouts` `shopify-installment-faq` `affirm-fy2025-form10k` `ghgp-product-standard` |\n| `boundary_resources` | checkout_financing | Include attributable facilities, equipment, computing and network activity across roles. Screen additional material resources and wastes, including storage, equipment disposal, other energy or consumables and evidenced elementary releases. Record each separately with its verified unit and supplier coverage. Financial ledger entries, principal, fees, net payouts, rebates and refunds are control evidence; they have no physical exchange quantities. Exclude ordinary consumer device use, travel or acquisition of the purchased item. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 289
+              line: 8
+              column: 68
+          text: "# Purchase-specific installment financing at online retail checkout"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6323
+              line: 55
+              column: 1
+            end:
+              offset: 6344
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15180"
+      family: "allocation"
+      span:
+        start:
+          offset: 15180
+          line: 177
+          column: 1
+        end:
+          offset: 16464
+          line: 184
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `exclusive_service_inventory` | checkout_financing | Attribute direct activity by transaction and stage. Separate installment origination, payout and initial adjustments from card settlements, retail fulfillment, separately sold services and ongoing servicing. Reconcile a common register of nested meter and supplier coverage so one delegated activity is included only once. A pass-through charge, lender's principal or platform fee creates no additional exchange or co-product. | `ghgp-product-standard` `itu-ict-lca-2024` `affirm-fy2025-form10k` |\n| `shared_service_inventory` | checkout_financing | For each shared physical resource use a measured driver representing actual resource use over the same scope and interval, for example machine time per instance class or metered network volume on the covered link. Validate the driver before use. Retain attributable in-route failed, canceled and reversed work in the applicable route cohort inventory; use only eligible completed outputs in the denominator. Do not use financed principal, merchandise value, fees or installment count to apportion a physical resource. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 289
+              line: 8
+              column: 68
+          text: "# Purchase-specific installment financing at online retail checkout"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15180
+              line: 177
+              column: 1
+            end:
+              offset: 15220
+              line: 177
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23580"
+      family: "validation"
+      span:
+        start:
+          offset: 23580
+          line: 212
+          column: 1
+        end:
+          offset: 24996
+          line: 220
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | checkout_financing | Require one identifiable online consumer retail sale in the United States, the original lender and a fixed purchase-specific installment agreement made at checkout. Reject general-purpose, revolving or post-purchase credit and inseparable sale or payment bundles. | `unsd-cpc3-sales-finance` `shopify-pillow-cube-2021` `affirm-fy2025-form10k` |\n| `validate_completion` | funded_retail_sale | Require exactly 1 Item(s) on the accepted reference row, verified original funding and matching cleared merchant payout, and resolved funding or settlement corrections through cutoff. Reject an approval, authorization, uncaptured order, unsettled payout, unknown material status, full reversal or duplicate key as an output. Confirm any retained financed portion and adjustments before counting one partially refunded sale. | `affirm-fy2025-form10k` `shopify-installment-payouts` `shopify-installment-faq` |\n| `validate_inventory` | all inventory rows | Confirm documented attribution across parties and suppliers. Reject double-counted stages, nested meters, duplicated supplier coverage and money-based quantities. Require correct numerator units, positive cohort denominator and disclosure of gaps, allocation and included failed work. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 289
+              line: 8
+              column: 68
+          text: "# Purchase-specific installment financing at online retail checkout"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23580
+              line: 212
+              column: 1
+            end:
+              offset: 23602
+              line: 212
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_origination"
+      identity_kind: "explicit"
+      unit_id: "normative_6323"
+      source_span:
+        start:
+          offset: 7812
+          line: 70
+          column: 1
+        end:
+          offset: 8450
+          line: 70
+          column: 639
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_adjustments"
+      identity_kind: "explicit"
+      unit_id: "normative_6323"
+      source_span:
+        start:
+          offset: 8451
+          line: 71
+          column: 1
+        end:
+          offset: 9341
+          line: 71
+          column: 891
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6323"
+      source_span:
+        start:
+          offset: 9342
+          line: 72
+          column: 1
+        end:
+          offset: 9967
+          line: 72
+          column: 626
+    - pointer: "/allocation_rules/0"
+      rule_id: "exclusive_service_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_15180"
+      source_span:
+        start:
+          offset: 15293
+          line: 181
+          column: 1
+        end:
+          offset: 15845
+          line: 181
+          column: 553
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_service_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_15180"
+      source_span:
+        start:
+          offset: 15846
+          line: 182
+          column: 1
+        end:
+          offset: 16462
+          line: 182
+          column: 617
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23580"
+      source_span:
+        start:
+          offset: 23675
+          line: 216
+          column: 1
+        end:
+          offset: 24061
+          line: 216
+          column: 387
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_23580"
+      source_span:
+        start:
+          offset: 24062
+          line: 217
+          column: 1
+        end:
+          offset: 24616
+          line: 217
+          column: 555
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23580"
+      source_span:
+        start:
+          offset: 24617
+          line: 218
+          column: 1
+        end:
+          offset: 24994
+          line: 218
+          column: 378
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6323"
+      source_span:
+        start:
+          offset: 6323
+          line: 55
+          column: 1
+        end:
+          offset: 6344
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6323"
+      source_span:
+        start:
+          offset: 6372
+          line: 59
+          column: 1
+        end:
+          offset: 7739
+          line: 66
+          column: 321
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15180"
+      source_span:
+        start:
+          offset: 15180
+          line: 177
+          column: 1
+        end:
+          offset: 15220
+          line: 177
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23580"
+      source_span:
+        start:
+          offset: 23580
+          line: 212
+          column: 1
+        end:
+          offset: 23602
+          line: 212
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:82c70b64c65a502b876a682dffc9f3437886cdf91a4904a029fe4154ed6052b1"
+  generated_content_sha256: "sha256:0865ba25fb9b8b6a8438bde7c31d60ecceb657a760ec66a86a604df95112bde8"

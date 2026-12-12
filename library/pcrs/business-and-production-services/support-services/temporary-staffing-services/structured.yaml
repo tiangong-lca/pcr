@@ -1,10 +1,723 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85122"
-  title: "Temporary staffing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.temporary-staffing-services"
+  classification_refs: "CPC 3.0 85122, narrower"
+  covered_products: "Onsite temporary U.S. accounts payable clerical labour supplied by the worker's staffing-agency employer under client direction"
+  excluded_products: "Individual contractor placement, extended payrolling and co-employment, internal or permanent hiring, outsourced accounts payable deliverables, management assignments, and unworked or unaccepted time"
+  representative_product: "One accepted hour of actual temporary accounts payable clerical work supplied to a client under its direct supervision"
+  production_route: "Confirm temporary client need and agency employment → supply onsite clerical work → reconcile actual work time and client approval"
+  market_state: "External staffing service performed and accepted for the defined temporary client assignment"
+functional_unit:
+  what: "Provide client-supervised accounts payable clerical time by a temporary employee employed and paid by the agency"
+  how_much: "One accepted employee-hour of actual eligible work at the authorized client workplace, represented as one service unit"
+  how_well: "Verify the agency employer and payroll, temporary authorized duties and work location, direct client supervision, actual eligible elapsed time and client approval tied to the same time record."
+  how_long_or_cycle: "Exactly 3,600 seconds of qualifying worked time for one employee within the documented study period. Reconcile actual work, client approval and eligible corrections at the declared closeout, which can follow performance."
+  reference_flow_link: "accepted_staffing_hour"
+system_boundary:
+  rules:
+    - rule_id: bound_staffing_service
+      applies_to: "foreground_system_boundary"
+      rule: "Include agency assignment setup and support, performed client-directed accounts payable clerical work, and documented time verification and corrections. Include applicable resources under the provider and client scopes that actually support the supplied time. Exclude client-only operations, payments to suppliers, underlying procurements, unrelated recruiter activity and post-conversion employment."
+      source_ids:
+        - unsd-cpc3-temporary-staffing
+        - pve-finance-memo-feb2024
+        - everett-officeteam-2017
+        - ghgp-product-standard
+    - rule_id: reconcile_worked_time
+      applies_to: "foreground_system_boundary"
+      rule: "Match actual duties, worker and assignment through coded time records and the client's accepted version. Exclude canceled, unworked, idle standby, leave, breaks without work and unrelated duties from output even when financially compensated. Keep rejected or unverified intervals pending or excluded and count corrections only once."
+      source_ids:
+        - pve-finance-memo-feb2024
+        - everett-officeteam-2017
+        - bipm-si-time
+    - rule_id: retain_related_resource_use
+      applies_to: "foreground_system_boundary"
+      rule: "Record material resources for preparation, unaccepted work and canceled assignments separately. Include only work that served the counted assignment for a single-assignment study. For a representative closed cohort include comparable unsuccessful work once in the applicable resource pool."
+      source_ids:
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Approved temporary accounts payable coverage need with a defined client workplace and authorized agency assignment"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Client-supervised temporary onsite clerical labour supplied by a separate agency employer to cover a limited-term accounts payable need"
+  recursive_input_rule: "Treat the client's existing accounts payable operation as the starting condition. Include agency work directly needed to staff the assignment and the attributable share of actual client workplace resources used by the supplied labour. Match supplier coverage once."
+  upstream_dataset_requirement: "Match actual office electricity, used equipment, purchased services, consumables and treatment to measured units, supply geography, period and provider boundary."
+  disclosure: "Declare party roles, temporary scope, accepted time and corrections, office mode and region, incremental agency or client work, supplier and resource coverage, and unresolved quantities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "One employee-hour of client-accepted temporary onsite accounts payable clerical staffing"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "coded client and agency employer"
+    - "coded temporary assignment and employee"
+    - "temporary coverage need and accounts payable duties"
+    - "authorized workplace and study period"
+    - "actual time and exclusions"
+    - "customer approval and corrections"
+    - "regular or overtime status"
+    - "attributable resource and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_accepted_elapsed_time
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Elapsed employee work time"
+      uuid: ""
+    required_unit: "s and h"
+    rule: "Use cp_time to reconcile physical elapsed time to client acceptance. One hour equals 60 minutes or 3,600 seconds. Combine accepted fractions in the period before normalization and keep their precision. Each eligible accepted overtime or regular second contributes one second."
+  - id: separate_time_from_payment
+    applies_to: "accepted_staffing_hour"
+    required_property_ref:
+      name: "Elapsed employee work time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Keep measured time, approved time, scheduled time, payroll amounts and invoice quantities distinct. Reject wage or service fee substitutions and payroll weightings such as premium multipliers. Track timing and reason for corrections in the same work record."
+process_map:
+  - id: temporary_ap_staffing
+    name: "Supply and reconcile temporary accounts payable staffing time"
+    inclusion: "required"
+    inclusion_condition: "Agency-employed worker under direct client supervision with actual accepted onsite hours"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: temporary_ap_staffing
+    label: "Supply and reconcile temporary accounts payable staffing time"
+    inputs:
+      product:
+        - row_id: work_electricity
+          role: "Attributable workplace electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include dedicated metered work electricity and the attributable portion of actual shared loads. Reconcile agency, client and covered supplier electricity."
+          amount:
+            expression: "Attributed measured electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: workstation_production
+          role: "Desktop computer production share"
+          name: "Desktop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include when an actual desktop computer is used and material. Record other actual devices separately and keep operation in electricity or matched supplier coverage."
+          amount:
+            expression: "Attributed desktop production fraction per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_timesheet
+          role: "Hosted timekeeping service"
+          name: "Hosted timekeeping service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include actual material external timekeeping service in service-hours when the supplier defines and supports that unit for the measured workload. Track included infrastructure, electricity and network and separately record other purchased support."
+          amount:
+            expression: "Attributed verified supplier service-hours per reference flow from cp_supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_paper
+          role: "Office printer paper used"
+          name: "Office printer paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual attributable printer paper consumed by the assignment or directly related staffing support."
+          amount:
+            expression: "Attributed consumed paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_staffing_hour
+          role: "Accepted staffing time"
+          name: "One employee-hour of client-accepted temporary onsite accounts payable clerical staffing"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use actual in-scope elapsed time as reconciled with the employing agency and the client's approval. One Item(s) is a service unit defined by exactly 3,600 seconds of accepted employee work. Preserve fractional units from the sum of verified seconds. The native count property and unit group support this service-unit representation. A native exchange and direct elapsed-time property and group still require verification."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_time
+              source_ids:
+                - unsd-cpc3-temporary-staffing
+                - pve-finance-memo-feb2024
+                - everett-officeteam-2017
+                - bipm-si-time
+            ranges: []
+      waste:
+        - row_id: office_paper_waste
+          role: "Separately collected office paper waste"
+          name: "Separately collected waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual paper waste attributable to the work and separately delivered for documented treatment. Treat other waste and equipment end-of-life separately where material."
+          amount:
+            expression: "Attributed waste office paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_provider_and_client
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide agency support and the actual supplied client work before allocating. Assign dedicated energy, equipment, consumables and purchased support directly. Allocate residual shared loads using measured equipment activity, comparable occupied workspace time or a matched service workload. Include all users in each same-period denominator and reconcile residuals."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: deduplicate_support_and_time
+    applies_to: "foreground_burden_allocation"
+    rule: "Match client, agency and supplier records so the same device operation, hosted component or resource exchange is counted once. Split concurrent work for separate tasks where supported. Exclude overlap, replacement copies and superseded hours from the accepted time denominator."
+    source_ids:
+      - everett-officeteam-2017
+      - ghgp-product-standard
+  - rule_id: separate_financial_records
+    applies_to: "foreground_burden_allocation"
+    rule: "Treat payroll, overtime premiums, invoice adjustments and conversion as commercial records. Allocate physical exchanges by measured drivers and reconcile regular and overtime work using its actual duration. Neither separate financial lines nor client payment transactions form co-products of staffing."
+    source_ids:
+      - pve-finance-memo-feb2024
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_time
+      process_id: "temporary_ap_staffing"
+      flow_role: "accepted_staffing_hour"
+      record_type: "Assignment, worked time and approval record"
+      raw_fields: "coded agency, client and worker, assignment and duties, dated actual time intervals or worked duration and original unit, nonwork periods, authorization, approval and correction lineage, overtime flags and separate payroll evidence"
+      collection_method: "Match agency employment and payroll to authorized assignment, actual elapsed work and client acceptance of the same approved record. Resolve deductions, corrections, disallowed duties and overlaps before converting to seconds."
+      unit: "s"
+      frequency: "each work interval and approval or correction"
+      temporal_coverage: "actual temporary assignment and reconciled client approval cycle"
+      site_scope: "confirmed client workplace, reported by region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "employer and payroll confirmation, time records, client verification and matched final approval"
+    - protocol_id: cp_electricity
+      process_id: "temporary_ap_staffing"
+      flow_role: "work_electricity"
+      record_type: "Meter and work time records"
+      raw_fields: "supply, region and voltage, kWh, meter and interval, direct loads and shared matched driver totals"
+      collection_method: "Match metered and relevant measured activity. Deduct nested meters and covered suppliers, then allocate each residual by its associated physical workload."
+      unit: "kWh"
+      frequency: "per meter and work period"
+      temporal_coverage: "actual attributable workplace and agency support"
+      site_scope: "client and agency regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "actual meter records, workload, overlap and totals"
+    - protocol_id: cp_assets
+      process_id: "temporary_ap_staffing"
+      flow_role: "workstation_production"
+      record_type: "Equipment, production and use records"
+      raw_fields: "model or equipment type, matching life and production scope, actual use and pool totals, supplier overlap"
+      collection_method: "Match the real device and supplier inventory. Allocate the equipment over evidenced usage and reconcile all other uses."
+      unit: "Item(s)"
+      frequency: "each equipment and period"
+      temporal_coverage: "relevant use interval and lifecycle basis"
+      site_scope: "device usage and supply regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset ledger, measured use and supported life"
+    - protocol_id: cp_supplier
+      process_id: "temporary_ap_staffing"
+      flow_role: "hosted_timesheet"
+      record_type: "Provider supply scope and usage"
+      raw_fields: "confirmed service type and verified hour unit, actual and total workload, time, electricity, networks and equipment coverage"
+      collection_method: "Match measured usage to supplier units and included resources. Record other support in its own units and check for overlaps."
+      unit: "h"
+      frequency: "each covered supplier period"
+      temporal_coverage: "actual staffing and time verification use"
+      site_scope: "included supplier regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "actual verified service hours and supplier boundaries"
+    - protocol_id: cp_materials
+      process_id: "temporary_ap_staffing"
+      flow_role: "office_paper, office_paper_waste"
+      record_type: "Consumption and treatment records"
+      raw_fields: "grade, issue amounts, measured mass, use scope and recorded treatment route"
+      collection_method: "Match use to assignment or support. Use measured or documented unit mass and reconcile separated waste and treatment."
+      unit: "kg"
+      frequency: "each issue and waste transfer"
+      temporal_coverage: "actual use and associated treatment"
+      site_scope: "included work and receiving treatment regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "use, mass and treatment evidence"
+  calculation_rules:
+    - id: sum_accepted_hours
+      applies_to: "accepted_staffing_hour"
+      rule: "Convert actual elapsed times to seconds with documented unit factors and sum accepted eligible non-overlapping seconds. Divide the total by 3,600 to obtain elapsed employee hours and the equivalent fractional service-unit quantity. Apply confirmed corrections to the original interval once. Keep rejected, canceled, disputed and unverified time outside the denominator and apply the same elapsed treatment to regular and overtime seconds."
+      inputs:
+        - cp_time
+      output: "accepted employee hours and corresponding service units without whole-unit rounding"
+      source_ids:
+        - everett-officeteam-2017
+        - bipm-si-time
+    - id: attribute_workplace_resources
+      applies_to: "work_electricity, workstation_production, hosted_timesheet, office_paper, office_paper_waste"
+      rule: "Add verified direct quantities to each matched shared quantity multiplied by the assignment's causal driver share of the same positive total. Match payer and supplier coverages and reconcile the same resource once."
+      inputs:
+        - cp_electricity
+        - cp_assets
+        - cp_supplier
+        - cp_materials
+      output: "attributed quantities in exchange-specific units"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_by_accepted_work_time
+      applies_to: "all inventory rows"
+      rule: "Divide each scope-matched attributed exchange quantity by the positive service-unit quantity calculated from accepted elapsed time. Align calculation period and coverage and preserve each exchange's numerator unit. Retain incurred resources separately when there are zero accepted hours."
+      inputs:
+        - cp_time
+        - "attributable exchange quantities"
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_accepted_work
+      applies_to: "accepted_staffing_hour"
+      requirement: "Verify distinct agency employment and client supervision, a temporary accounts payable role, actual performance and client-approved elapsed time. Reconcile payroll and invoice data separately. Public payments, schedules and assignment letters alone cannot establish a specific approved hour."
+      evidence: "cp_time, agency and client assignment and time records"
+    - id: quality_measured_inputs
+      applies_to: "all inventory rows"
+      requirement: "Require actual resource data or a documented causal allocation. Disclose unavailable measurements, supported exclusions and scope differences. Prevent duplicate counts and test important driver sensitivities."
+      evidence: "cp_electricity, cp_assets, cp_supplier, cp_materials and matched resource pools"
+    - id: quality_coded_evidence
+      applies_to: "all inventory rows"
+      requirement: "Keep reversible source links with authorized custodians. Report pseudonymous assignment and approved time totals without identities, payroll values, security details or accounts payable contents."
+      evidence: "controlled cross-references and aggregate inventory"
+validation_rules:
+  - rule_id: validate_temporary_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify that the agency employs and pays the worker and the client directly supervises temporary accounts payable clerical work at its workplace. Exclude long-term payrolling, subcontracted accounting delivery, independent contractors, co-employment, internal and permanent roles."
+    source_ids:
+      - unsd-cpc3-temporary-staffing
+      - pve-finance-memo-feb2024
+  - rule_id: validate_hours
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the reference output 1 Item(s) represents exactly 3,600 accepted in-scope employee-seconds. Recompute the period service-unit quantity by dividing the eligible seconds by 3,600 without whole-unit rounding. Check overlap, correction lineage and nonworked time. Keep wage or invoice multipliers outside the output."
+    source_ids:
+      - everett-officeteam-2017
+      - bipm-si-time
+  - rule_id: validate_quantities
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify actual material exchanges, compatible units, positive denominator and matched resource coverage. Disclose missing material inventory, unknown supplier boundaries and unallocated pools before claiming completeness."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Agency-supplied, client-accepted temporary onsite accounts payable clerical work per actual employee-hour"
+  downstream_use: "Comparable temporary clerical service input for the same employer and client roles, workplace and resource scope"
+  allowed_use: "Actual agreed temporary accounts payable assignment hours verified against approved worked time and attributed inputs"
+  excluded_use: "General labour footprint, employee hiring or extended payroll management, outsourced accounting deliverables and money-based footprints"
+  required_metadata: "Coded employer, worker and client role, assignment and temporary need, approved hours and corrections, geography, workplace and supplier scope, and actual resource drivers"
+  required_quality_disclosure: "Accepted and excluded time, resource and supplier gaps, overlap checks, allocation sensitivity and work time versus financial record differences"
+  update_trigger: "Change in authorized role or employment model, work location, time approval or correction, equipment, electricity or support coverage"
+data_sources:
+  - id: "unsd-cpc3-temporary-staffing"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, printed pp. 446–447, subclasses 85121–85125. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=446"
+    used_for: "Staffing provider employment and payroll, temporary assignment and client supervision, and adjacent employment service categories."
+  - id: "pve-finance-memo-feb2024"
+    type: "literature"
+    reference: "City of Palos Verdes Estates, City Council agenda item 6, 27 February 2024 staff memorandum, PDF pp. 1–3, Background and Discussion. https://pvestates.granicus.com/MetaViewer.php?clip_id=2025&meta_id=95383&view_id=1#page=2"
+    used_for: "Actual staff augmentation by an agency-provided AP clerk and separate agency overtime pay and client billing. The different management and conversion activities, and conflicting date labels in the mixed tables, preclude inference of actual AP hours or term."
+  - id: "pve-ap-payment-oct2024"
+    type: "literature"
+    reference: "City of Palos Verdes Estates, 22 October 2024 check register, PDF p. 7, printed p. 3, Robert Half International AP support entry. https://pvestates.granicus.com/MetaViewer.php?clip_id=2147&meta_id=101232&view_id=1#page=7"
+    used_for: "Separate paid AP support entry. No signed hours, worker identity or continuity with the February record."
+  - id: "pve-ap-payment-jan2025"
+    type: "literature"
+    reference: "City of Palos Verdes Estates, 28 January 2025 check register, PDF p. 8, Robert Half International AP support entry. https://pvestates.granicus.com/MetaViewer.php?clip_id=2181&meta_id=102721&view_id=1#page=8"
+    used_for: "Another paid AP support entry. Provides no individual time approval or confirmed relationship to a prior assignment."
+  - id: "everett-officeteam-2017"
+    type: "literature"
+    reference: "City of Everett, OfficeTeam temporary clerical assignment letter, 4 January 2017, Time Sheet and Terms of Payment. https://lfportal.everettwa.gov/WebLink/DocView.aspx?dbid=0&id=489635&repo=Everett"
+    used_for: "Separate government-client assignment shows the agency's payroll and client verification and approval of time. Supplies no terms, provider resources or hours for the Palos Verdes Estates assignment."
+  - id: "bipm-si-time"
+    type: "standard"
+    reference: "BIPM, The International System of Units (SI Brochure), 9th ed., section 4 and Table 8. https://doi.org/10.59161/AUEZ1291"
+    used_for: "Hour symbol and exact conversion to minutes and seconds. Supplies no native exchange identity."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional basis, inventory boundary, actual resource data and physical allocation. No case values."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c115a066e3bcb2c45017a83e01981b5f08454d05a54aee7ae260d359a092c3c3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5800"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5800
+          line: 56
+          column: 1
+        end:
+          offset: 8322
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Approved temporary accounts payable coverage need with a defined client workplace and authorized agency assignment |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Client-supervised temporary onsite clerical labour supplied by a separate agency employer to cover a limited-term accounts payable need |\n| recursive_input_rule | Treat the client's existing accounts payable operation as the starting condition. Include agency work directly needed to staff the assignment and the attributable share of actual client workplace resources used by the supplied labour. Match supplier coverage once. |\n| upstream_dataset_requirement | Match actual office electricity, used equipment, purchased services, consumables and treatment to measured units, supply geography, period and provider boundary. |\n| disclosure | Declare party roles, temporary scope, accepted time and corrections, office mode and region, incremental agency or client work, supplier and resource coverage, and unresolved quantities. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `bound_staffing_service` | Include agency assignment setup and support, performed client-directed accounts payable clerical work, and documented time verification and corrections. Include applicable resources under the provider and client scopes that actually support the supplied time. Exclude client-only operations, payments to suppliers, underlying procurements, unrelated recruiter activity and post-conversion employment. | `unsd-cpc3-temporary-staffing` `pve-finance-memo-feb2024` `everett-officeteam-2017` `ghgp-product-standard` |\n| `reconcile_worked_time` | Match actual duties, worker and assignment through coded time records and the client's accepted version. Exclude canceled, unworked, idle standby, leave, breaks without work and unrelated duties from output even when financially compensated. Keep rejected or unverified intervals pending or excluded and count corrections only once. | `pve-finance-memo-feb2024` `everett-officeteam-2017` `bipm-si-time` |\n| `retain_related_resource_use` | Record material resources for preparation, unaccepted work and canceled assignments separately. Include only work that served the counted assignment for a single-assignment study. For a representative closed cohort include comparable unsuccessful work once in the applicable resource pool. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 157
+              line: 8
+              column: 1
+            end:
+              offset: 222
+              line: 8
+              column: 66
+          text: "# Temporary accounts payable clerk staffing at a client workplace"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5800
+              line: 56
+              column: 1
+            end:
+              offset: 5821
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_13842"
+      family: "allocation"
+      span:
+        start:
+          offset: 13842
+          line: 187
+          column: 1
+        end:
+          offset: 15124
+          line: 195
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocate_provider_and_client` | Subdivide agency support and the actual supplied client work before allocating. Assign dedicated energy, equipment, consumables and purchased support directly. Allocate residual shared loads using measured equipment activity, comparable occupied workspace time or a matched service workload. Include all users in each same-period denominator and reconcile residuals. | `ghgp-product-standard` |\n| `deduplicate_support_and_time` | Match client, agency and supplier records so the same device operation, hosted component or resource exchange is counted once. Split concurrent work for separate tasks where supported. Exclude overlap, replacement copies and superseded hours from the accepted time denominator. | `everett-officeteam-2017` `ghgp-product-standard` |\n| `separate_financial_records` | Treat payroll, overtime premiums, invoice adjustments and conversion as commercial records. Allocate physical exchanges by measured drivers and reconcile regular and overtime work using its actual duration. Neither separate financial lines nor client payment transactions form co-products of staffing. | `pve-finance-memo-feb2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 157
+              line: 8
+              column: 1
+            end:
+              offset: 222
+              line: 8
+              column: 66
+          text: "# Temporary accounts payable clerk staffing at a client workplace"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 13842
+              line: 187
+              column: 1
+            end:
+              offset: 13882
+              line: 187
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21275"
+      family: "validation"
+      span:
+        start:
+          offset: 21275
+          line: 223
+          column: 1
+        end:
+          offset: 22386
+          line: 231
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_temporary_scope` | Verify that the agency employs and pays the worker and the client directly supervises temporary accounts payable clerical work at its workplace. Exclude long-term payrolling, subcontracted accounting delivery, independent contractors, co-employment, internal and permanent roles. | `unsd-cpc3-temporary-staffing` `pve-finance-memo-feb2024` |\n| `validate_hours` | Verify the reference output 1 Item(s) represents exactly 3,600 accepted in-scope employee-seconds. Recompute the period service-unit quantity by dividing the eligible seconds by 3,600 without whole-unit rounding. Check overlap, correction lineage and nonworked time. Keep wage or invoice multipliers outside the output. | `everett-officeteam-2017` `bipm-si-time` |\n| `validate_quantities` | Verify actual material exchanges, compatible units, positive denominator and matched resource coverage. Disclose missing material inventory, unknown supplier boundaries and unallocated pools before claiming completeness. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 157
+              line: 8
+              column: 1
+            end:
+              offset: 222
+              line: 8
+              column: 66
+          text: "# Temporary accounts payable clerk staffing at a client workplace"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21275
+              line: 223
+              column: 1
+            end:
+              offset: 21297
+              line: 223
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_staffing_service"
+      identity_kind: "explicit"
+      unit_id: "normative_5800"
+      source_span:
+        start:
+          offset: 6994
+          line: 71
+          column: 1
+        end:
+          offset: 7535
+          line: 71
+          column: 542
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "reconcile_worked_time"
+      identity_kind: "explicit"
+      unit_id: "normative_5800"
+      source_span:
+        start:
+          offset: 7536
+          line: 72
+          column: 1
+        end:
+          offset: 7968
+          line: 72
+          column: 433
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "retain_related_resource_use"
+      identity_kind: "explicit"
+      unit_id: "normative_5800"
+      source_span:
+        start:
+          offset: 7969
+          line: 73
+          column: 1
+        end:
+          offset: 8320
+          line: 73
+          column: 352
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_provider_and_client"
+      identity_kind: "explicit"
+      unit_id: "normative_13842"
+      source_span:
+        start:
+          offset: 13936
+          line: 191
+          column: 1
+        end:
+          offset: 14365
+          line: 191
+          column: 430
+    - pointer: "/allocation_rules/1"
+      rule_id: "deduplicate_support_and_time"
+      identity_kind: "explicit"
+      unit_id: "normative_13842"
+      source_span:
+        start:
+          offset: 14366
+          line: 192
+          column: 1
+        end:
+          offset: 14732
+          line: 192
+          column: 367
+    - pointer: "/allocation_rules/2"
+      rule_id: "separate_financial_records"
+      identity_kind: "explicit"
+      unit_id: "normative_13842"
+      source_span:
+        start:
+          offset: 14733
+          line: 193
+          column: 1
+        end:
+          offset: 15122
+          line: 193
+          column: 390
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_temporary_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_21275"
+      source_span:
+        start:
+          offset: 21351
+          line: 227
+          column: 1
+        end:
+          offset: 21723
+          line: 227
+          column: 373
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_hours"
+      identity_kind: "explicit"
+      unit_id: "normative_21275"
+      source_span:
+        start:
+          offset: 21724
+          line: 228
+          column: 1
+        end:
+          offset: 22109
+          line: 228
+          column: 386
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_quantities"
+      identity_kind: "explicit"
+      unit_id: "normative_21275"
+      source_span:
+        start:
+          offset: 22110
+          line: 229
+          column: 1
+        end:
+          offset: 22384
+          line: 229
+          column: 275
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5800"
+      source_span:
+        start:
+          offset: 5800
+          line: 56
+          column: 1
+        end:
+          offset: 5821
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5800"
+      source_span:
+        start:
+          offset: 5849
+          line: 60
+          column: 1
+        end:
+          offset: 6940
+          line: 67
+          column: 204
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_13842"
+      source_span:
+        start:
+          offset: 13842
+          line: 187
+          column: 1
+        end:
+          offset: 13882
+          line: 187
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21275"
+      source_span:
+        start:
+          offset: 21275
+          line: 223
+          column: 1
+        end:
+          offset: 21297
+          line: 223
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c115a066e3bcb2c45017a83e01981b5f08454d05a54aee7ae260d359a092c3c3"
+  generated_content_sha256: "sha256:831383aaaf51980b008544f438f56db03e2d77e22a2c8d64aeebc98152034de0"

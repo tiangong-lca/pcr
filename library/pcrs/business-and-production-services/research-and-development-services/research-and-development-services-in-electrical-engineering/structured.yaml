@@ -1,10 +1,839 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81123"
-  title: "Research and development services in electrical engineering"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-electrical-engineering"
+  classification_refs: "CPC 3.0 81123, narrower coverage"
+  covered_products: "Commissioned laboratory research on the interaction and stability of multiple residential PV inverters with autonomous Volt/VAR control, delivered as an accepted evidence package"
+  excluded_products: "Sensor and electronic readout R&D, routine conformity testing, standard engineering implementation, field deployment, grid operation, manufacture or sale of the inverter, and own-account R&D originals"
+  representative_product: "Accepted laboratory PV inverter stability research package"
+  production_route: "Document the commissioned research question and baseline → prepare and run comparative laboratory trials → analyse power-system responses and deliver evidence → reconcile equipment and treatments"
+  market_state: "One versioned evidence package accepted by the named commissioning recipient"
+functional_unit:
+  what: "Deliver laboratory evidence and analysis on an unresolved Volt/VAR interaction and stability question for multiple PV inverters at a represented distribution connection"
+  how_much: "One accepted research package"
+  how_well: "Agreed baseline, scenarios and coverage, verified configuration and measurement traceability, findings with uncertainty and limitations, and documented recipient acceptance of the package"
+  how_long_or_cycle: "One authorized campaign through acceptance, including associated experimental equipment disposition recorded at inventory closeout"
+  reference_flow_link: "accepted_stability_package"
+system_boundary:
+  rules:
+    - rule_id: boundary_experiment
+      applies_to: "commissioning through closeout"
+      rule: "Include attributable scoping, setup, baseline and experimental runs, failed or aborted runs, repeats, troubleshooting, analytical work, handoff and campaign-caused disposition. Record negative and inconclusive results separately from invalid runs. Separate and exclude work on field operation, stand-alone compliance and subsequent manufacture or deployment."
+      source_ids:
+        - unsd-cpc3-81123
+        - oecd-frascati-2015
+        - cec-epc-14-079
+    - rule_id: boundary_lab_resources
+      applies_to: "equipment, electricity and facilities"
+      rule: "Record actual site import and material ancillary support for the campaign. Track simulator setpoints, internal power transfers and energy recirculation in test records. Enter electricity output only where a directional record shows physical export across the defined foreground boundary. Scope purchased lab work and supplier stocks to prevent overlap with internal meters and asset records."
+      source_ids:
+        - cec-epc-14-079
+        - ghgp-product-standard-2011
+    - rule_id: boundary_assets_and_treatment
+      applies_to: "test articles and equipment"
+      rule: "Record dedicated equipment production or an evidenced reuse share, including recipient-supplied items where used. Reconcile retained, returned, transferred and discarded articles. Include actual transport and treatment caused by campaign discard. Disclose unknown destinations and exclude later deployment, normal service life and hypothetical downstream effects."
+      source_ids:
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized commission with named recipient, unresolved system question, starting inverter and control versions, available specimens and laboratory responsibilities recorded"
+  starting_condition_role: "Start of attributable foreground campaign records, with documented upstream supply and treatment inventory"
+  product_classification_scope: "CPC 3.0 81123 limited to commissioned laboratory research on side-by-side PV inverter Volt/VAR interaction and stability"
+  recursive_input_rule: "For purchased research of the same category, link one scope-matched supplier inventory or expand its primary activity in the purchasing campaign. Reconcile any shared resources at the service boundary once."
+  upstream_dataset_requirement: "Match delivered electricity region and interface, physical test articles and asset configurations, relevant supplier coverage and actual waste treatment routes"
+  disclosure: "State campaign and supplier boundaries, site and period, failed and repeated work, technical coverage and uncertainty, equipment disposition, cutoff and inventory gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted laboratory PV inverter stability research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Commission and named recipient"
+    - "campaign ID and accepted package version"
+    - "original baseline and unresolved interaction question"
+    - "inverter and control versions plus represented distribution conditions"
+    - "agreed trials and coverage"
+    - "including deviations"
+    - "measurement indicators"
+    - "sites and dates"
+    - "findings and uncertainty"
+    - "acceptance evidence"
+    - "asset responsibility"
+    - "supplier scope and inventory cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Record 1 item per accepted campaign using cp_acceptance. Use the same campaign identifier for run, resource and acceptance records."
+  - id: campaign_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Campaign package count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use per declared reference flow for each exchange and collection result. Keep the numerator in its own physical unit."
+  - id: electrical_energy
+    applies_to: "electricity inputs and external export"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve the measured direction, interval and physical supply interface. Convert 1 kWh to 3.6 MJ. Keep instantaneous power and reactive power as performance evidence."
+process_map:
+  - id: power_lab
+    name: "Plan, prepare and run comparative power laboratory trials"
+    inclusion: "required"
+    inclusion_condition: "All eligible campaigns, including failed, repeated and aborted trials"
+    role: "Experiment and attributable lab support"
+    quantitative_reference: "per declared reference flow"
+  - id: evidence_closeout
+    name: "Analyse findings, hand over evidence and reconcile assets"
+    inclusion: "required"
+    inclusion_condition: "All eligible campaigns, with physical disposition conditional on actual movements"
+    role: "Evidence package and inventory closeout"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: power_lab
+    label: "Plan, prepare and run comparative power laboratory trials"
+    inputs:
+      product:
+        - row_id: lab_grid_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record grid import at the actual lab boundary attributable to bench equipment and relevant facility support. Use integrated active electricity readings for the campaign, including setup and unsuccessful trials."
+          amount:
+            expression: "Attributable measured import and non-overlapping shared import from cp_lab_electricity, per declared reference flow. Apply electrical_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lab_electricity
+              source_ids:
+                - ghgp-product-standard-2011
+                - nist-si-energy
+            ranges: []
+        - row_id: pv_inverter
+          role: "Residential photovoltaic inverter"
+          name: "Residential photovoltaic inverter"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Record the physical test inverter by serial number, model and control version. For a dedicated article without further use, account for its attributable build or supply. For a loaned or reusable article, document ownership, expected or observed reuse and the supported campaign share. Keep components already included in the unit's build within that same inventory."
+          amount:
+            expression: "Traceable dedicated count or supported equipment-use share from cp_asset, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - cec-epc-14-079
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: ac_grid_simulator
+          role: "Alternating-current grid simulator"
+          name: "Alternating-current grid simulator"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Record the embodied share of a distinct laboratory grid simulator where used, with its configuration and screened upstream inventory. Use booking and asset records for this share. Meter operating electricity separately."
+          amount:
+            expression: "Supported attributable equipment-use share from cp_asset, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - cec-epc-14-079
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: dc_pv_simulator
+          role: "Direct-current photovoltaic array simulator"
+          name: "Direct-current photovoltaic array simulator"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Record the embodied share of a distinct laboratory PV array simulator where used. If the grid and PV simulation functions are part of one indivisible purchased equipment unit, use the one matching assembly inventory and avoid a second equipment charge."
+          amount:
+            expression: "Supported attributable equipment-use share from cp_asset, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - cec-epc-14-079
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: lab_grid_export
+          role: "Exported grid alternating-current electricity"
+          name: "Exported grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Conditional on measured physical delivery beyond the foreground system. Do not net export against import or infer export from internal regeneration or simulated PV generation. Disclose the receiving interface and apply allocation_outputs if export is an independently valuable output."
+          amount:
+            expression: "Separately measured attributable export from cp_lab_electricity, per declared reference flow. Apply electrical_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lab_electricity
+              source_ids:
+                - ghgp-product-standard-2011
+                - nist-si-energy
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: evidence_closeout
+    label: "Analyse findings, hand over evidence and reconcile assets"
+    inputs:
+      product:
+        - row_id: analysis_grid_electricity
+          role: "Grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record attributable grid electricity for analysis, reporting and handoff. Keep any workload-based estimate traceable to measured draw and actual workload intervals. Reconcile lab and office periods to prevent overlaps even when the research team uses the same workstation or site."
+          amount:
+            expression: "Attributable import measured or calculated from measurements in cp_analysis_electricity, per declared reference flow. Apply electrical_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_analysis_electricity
+              source_ids:
+                - ghgp-product-standard-2011
+                - nist-si-energy
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_stability_package
+          role: "Accepted laboratory PV inverter stability research package"
+          name: "Accepted laboratory PV inverter stability research package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Verify one accepted version against the commissioning record. The evidence package combines the baseline, agreed scenarios, run index and measurement records or controlled-access locators, results, uncertainties and limitations for the same campaign."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - cec-epc-14-079
+                - oecd-frascati-2015
+            ranges: []
+      waste:
+        - row_id: discarded_pv_inverter
+          role: "Discarded residential photovoltaic inverter"
+          name: "Discarded residential photovoltaic inverter"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional on actual campaign-caused discard. Identify the remaining assembly and its receiving route. Reconcile any separately removed components with the waste receipt and the inventory for the rest of the unit."
+          amount:
+            expression: "Traceable net mass by actual treatment route from cp_disposition, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_disposition
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: discarded_control_board
+          role: "Discarded populated inverter control printed circuit board"
+          name: "Discarded populated inverter control printed circuit board"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional on an inverter control board actually removed, weighed and sent to treatment as a separate waste stream. If retained on the discarded inverter, its mass is part of the inverter waste. Document boards reused as spares as retained stock or transfer."
+          amount:
+            expression: "Traceable net mass by actual treatment route from cp_disposition, per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_disposition
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_dedicated
+    applies_to: "dedicated work and purchased services"
+    rule: "Directly assign campaign-specific resources and failed, aborted or repeated work on its question. Identify distinct out-of-scope work orders before allocating shared lab or analysis loads. Preserve the ledger of a campaign without an accepted package. Reassign any activity only if project evidence links it to the accepted package's research work."
+    source_ids:
+      - oecd-frascati-2015
+      - ghgp-product-standard-2011
+  - rule_id: allocation_shared
+    applies_to: "shared circuits, room support and assets"
+    rule: "Prefer metered subdivision. Allocate variable residual energy using a supported causal load contribution over matched intervals, and use conditioned bench area-time for a demonstrably stable room base load. Reconcile other users and idle load. For embodied equipment use matched campaign and service-life equipment-use hours, or the same evidenced physical driver in the campaign and service-life totals where use hours are inappropriate. Document basis and sensitivity."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocation_outputs
+    applies_to: "evidence, transferred equipment and actual export"
+    rule: "Treat data, findings and their supporting documentation as one service output. Record equipment returned or reused as asset disposition. If equipment is independently supplied as a valuable product or export is an independently valuable output, subdivide its activities and justify any residual physical allocation before reporting a service-only dataset. Keep measured discard and treatment, and exclude credits for future grid improvements, avoided inverter manufacture and hypothetical recycling substitution."
+    source_ids:
+      - oecd-frascati-2015
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_trial
+      process_id: "power_lab"
+      flow_role: "Research question, test coverage and run attribution"
+      record_type: "Commission, approved plan and run log"
+      raw_fields: "Campaign and run ID, prior baseline, configuration and control version, represented grid conditions, measured indicator and time, calibration reference, outcome category, repeat or deviation reason"
+      collection_method: "Join each run and meter interval to the campaign. Preserve baseline comparison, measured response and each attempted condition, and record data loss or invalid runs separately from technically negative findings."
+      unit: "record"
+      frequency: "At each planned and attempted run"
+      temporal_coverage: "Technical baseline through experimental freeze"
+      site_scope: "Laboratory and relevant supplier test sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Approved plan, reproducible run index, raw traces, calibration and deviation ledger"
+    - protocol_id: cp_lab_electricity
+      process_id: "power_lab"
+      flow_role: "Lab site electricity import and any actual external export"
+      record_type: "Directional meter and facility ledger"
+      raw_fields: "Meter and boundary ID, directional cumulative or interval readings, timestamps and scale, interface and grid region, occupied intervals, bench and facility state, overlapping or idle loads"
+      collection_method: "Obtain matched active-energy readings at the supply interface and available bench submeters, including setup, idle attributable to the campaign and all attempted runs. Separate the facility residual and match export to an external receiving interface."
+      unit: "kWh"
+      frequency: "Each run and corresponding meter interval"
+      temporal_coverage: "Authorized setup through final lab activity"
+      site_scope: "Each supply boundary and associated lab meter"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter calibration, direction checks, interval reconciliation, bookings and supplier boundary"
+    - protocol_id: cp_asset
+      process_id: "power_lab"
+      flow_role: "Dedicated and reusable electrical hardware"
+      record_type: "Asset, procurement and use ledger"
+      raw_fields: "Asset or serial ID, configuration and embedded parts, ownership and supplier scope, dedicated count, campaign-use hours, service-life use and evidence, disposition state"
+      collection_method: "Link purchases and loans to run and booking records. Reconcile integrated assets with separately supplied units, and document observed or supported lifetime use for equipment shared across campaigns."
+      unit: "item"
+      frequency: "At receipt, each use interval and closeout"
+      temporal_coverage: "Campaign preparation through asset reconciliation, with service-life evidence"
+      site_scope: "Actual lab assets and in-scope supplier assets"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Serial and asset reconciliation, supplier coverage, supported utilization and lifespan"
+    - protocol_id: cp_analysis_electricity
+      process_id: "evidence_closeout"
+      flow_role: "Analysis, compilation and handoff electricity"
+      record_type: "Meter and workload record"
+      raw_fields: "Site, meter and time boundary, workstation or job ID, load and active time, actual electricity readings, overlaps with lab and supplier work"
+      collection_method: "Use dedicated measurements or documented measured power and matching workload times to estimate separable consumption. Reconcile with shared meter records and disclose measured and estimated portions."
+      unit: "kWh"
+      frequency: "Each attributable analysis and handoff interval"
+      temporal_coverage: "Analysis start through handoff and inventory closeout"
+      site_scope: "Actual analysis and documentation sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter data, workload evidence and overlap reconciliation"
+    - protocol_id: cp_acceptance
+      process_id: "evidence_closeout"
+      flow_role: "Accepted research package"
+      record_type: "Commission, project and acceptance record"
+      raw_fields: "Commission and campaign ID, recipient, agreed scope and coverage, package version and contents, accepted deviations, result and uncertainty, acceptance date and evidence ID"
+      collection_method: "Match the delivered package and trace index to the recipient's recorded acceptance against the agreed scope. Keep null or inconclusive findings with accepted limitations and preserve version history for deduplication."
+      unit: "item"
+      frequency: "Once per accepted package"
+      temporal_coverage: "Original commission through acceptance"
+      site_scope: "Provider and named recipient"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Recorded acceptance and matching versioned deliverable with run index"
+    - protocol_id: cp_disposition
+      process_id: "evidence_closeout"
+      flow_role: "Test articles reused or discarded"
+      record_type: "Asset closeout and waste transfer record"
+      raw_fields: "Asset or serial ID, retained or returned status, component removals and separate stream identity, net mass, recipient and site, actual shipment and treatment route"
+      collection_method: "Reconcile receipt and asset records with returns, stock transfers and actual waste weigh tickets. Trace waste handlers and disclose any route still unverified."
+      unit: "kg"
+      frequency: "Each movement and final reconciliation"
+      temporal_coverage: "Through attributable reuse transfer or waste-route evidence and declared cutoff"
+      site_scope: "Each lab and actual receiving organization or treatment site"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Weigh records, receipt identifiers, transport and treatment records"
+  calculation_rules:
+    - id: calc_energy
+      applies_to: "lab_grid_electricity, analysis_grid_electricity, lab_grid_export"
+      rule: "Sum qualifying direct readings and separately supported, non-overlapping allocated or workload-derived amounts by stage, interface and direction. Multiply each electrical-energy total by 3.6 MJ/kWh. Reconcile facility totals and do not offset exports."
+      inputs:
+        - cp_lab_electricity
+        - cp_analysis_electricity
+        - cp_trial
+      output: "MJ per declared reference flow, by exchange"
+      source_ids:
+        - nist-si-energy
+        - ghgp-product-standard-2011
+    - id: calc_assets
+      applies_to: "pv_inverter, ac_grid_simulator, dc_pv_simulator"
+      rule: "For a dedicated item assign its documented attributable count. For a reusable item divide qualified campaign-use hours by supported lifetime-use hours on the same basis. If hours are unsuitable, use the same justified causal physical measure for both numerator and denominator. Apply the resulting share to the item's production inventory. Sum compatible shares by asset type after removing duplicate assembled components."
+      inputs:
+        - cp_asset
+        - cp_trial
+        - cp_disposition
+      output: "Attributable item-equivalents per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_discard
+      applies_to: "discarded_pv_inverter, discarded_control_board"
+      rule: "Sum traceable net masses by physical stream and actual route. Include an installed board in the inverter mass and count a separately routed board only in its separate stream. Match collection, transport and treatment once to each actual stream."
+      inputs:
+        - cp_asset
+        - cp_disposition
+      output: "kg per declared reference flow, by waste stream"
+      source_ids:
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: dq_trial_integrity
+      applies_to: "research work and delivery"
+      requirement: "Establish the original technical uncertainty and five R&D criteria. Retain measured voltage and reactive-power responses, scenario and version metadata, calibration, repeated and failed runs, invalid data and explanatory limits. Disclose what conditions remain untested."
+      evidence: "Commission, research plan, run logs and traces, acceptance and version record"
+    - id: dq_resource_closure
+      applies_to: "resource inventory"
+      requirement: "Reconcile raw readings across identical site, interface, direction and time boundaries. Trace supplier overlaps, shared loads, asset lifetimes and final disposition. Document estimates and coverage limits and assess sensitivity of material allocations. Keep material unknowns open pending evidence."
+      evidence: "Meter, bookings, supplier, asset, transfer and treatment records"
+    - id: dq_performance_vs_inventory
+      applies_to: "performance indicators and activity records"
+      requirement: "Treat rated power, voltage response, reactive power and simulated generation as technical evidence. Use actual physical activity with documented measurement or justified estimation for inventory. Contract value and potential future hosting capacity give no environmental inventory factors."
+      evidence: "Engineering evidence, physical resource records and assumption register"
+validation_rules:
+  - rule_id: validate_service_scope
+    applies_to: "commission and delivery"
+    rule: "Confirm an external commissioned, non-routine power-system interaction question and a named recipient with acceptance of one uniquely versioned and scoped package. A public work report or a conforming test alone leaves acceptance or research qualification unverified."
+    source_ids:
+      - unsd-cpc3-81123
+      - oecd-frascati-2015
+      - cec-epc-14-079
+  - rule_id: validate_campaign_basis
+    applies_to: "reference flow and all exchanges"
+    rule: "Require 1 item with a unique accepted package ID. Link each resource ledger to that package and retain failed, aborted and repeated trial consumption. A campaign without acceptance has no eligible normalization basis under this PCR."
+    source_ids:
+      - oecd-frascati-2015
+      - ghgp-product-standard-2011
+  - rule_id: validate_energy_and_coverage
+    applies_to: "lab and analysis"
+    rule: "Reconcile import, internal transfers and any actual export to their own meter boundaries. Verify conversion and ensure supplier coverage, metered values and shared shares do not overlap. Identify unmeasured material resources as gaps."
+    source_ids:
+      - cec-epc-14-079
+      - ghgp-product-standard-2011
+      - nist-si-energy
+  - rule_id: validate_assets_and_treatment
+    applies_to: "equipment and waste"
+    rule: "Trace dedicated and reusable items, allocation denominators, transfers and measured waste to actual records. Check no installed board is counted twice and no future performance benefit is used as an inventory credit. Mark material unresolved quantities or routes as inconclusive."
+    source_ids:
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Service life-cycle inventory per accepted laboratory PV inverter stability research package"
+  downstream_use: "Secondary dataset or background input for comparable commissioned laboratory power-system research"
+  allowed_use: "Compare campaigns only with equivalent objectives, represented grid conditions, agreed coverage, acceptance criteria and inventory boundary"
+  excluded_use: "Product certification, sale or manufacture of inverters, power generation, grid operations or projected benefits of implementing research findings"
+  required_metadata: "Commission and package acceptance, research baseline and uncertainty, sites and times, inverter control versions and represented grid conditions, planned and actual trial coverage, supplier scope, asset treatment and cutoff"
+  required_quality_disclosure: "Measured and estimated quantities, missing or excluded activities, allocation and sensitivity, data representativeness, evidence quality and technical comparability limits"
+  update_trigger: "Change in research question, trial or facility route, acceptance boundary, equipment responsibility, energy interface or waste treatment route"
+data_sources:
+  - id: "unsd-cpc3-81123"
+    type: "official_guidance"
+    reference: "[UNSD, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=405), printed page 405 and [subclass 81400, printed page 410](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=410)"
+    used_for: "81123 includes photovoltaic power systems and electrical systems R&D. The adjacent 81124 note covers electronic devices, instrumentation and sensors. Subclass 81400 distinguishes own-account originals intended for sale without a contract or known buyer."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), paragraphs 2.5–2.20, 2.47–2.50 and 2.112–2.113"
+    used_for: "Five R&D criteria, treatment of prototyping and distinction from routine testing."
+  - id: "cec-epc-14-079"
+    type: "literature"
+    reference: "[Ghatikar et al., Assessing Communications and Control of Smart Inverters and Consumer Devices to Enable More Residential Solar Energy](https://www.energy.ca.gov/sites/default/files/2023-05/CEC-500-2023-032.pdf), CEC-500-2023-032, May 2023, contract EPC-14-079, title page, preface, chapters 1 and 3, and Table 11"
+    used_for: "Primary contract-report evidence for EPRI-led work prepared for CEC and actual side-by-side inverter laboratory evaluations of a system interaction question. The report supplies test conditions and findings, with no standalone laboratory acceptance or environmental activity dataset."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), chapters 6–9 and 11"
+    used_for: "Boundary, primary activity records, process subdivision, physical allocation, and disclosure of uncertainties and exclusions for attributional modelling."
+  - id: "nist-si-energy"
+    type: "official_guidance"
+    reference: "[NIST Guide to the SI, SP 811, appendix B.9](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9), Energy section"
+    used_for: "Exact kilowatt-hour to megajoule conversion."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c73857eedf2b2f7f7b3a18c4be9114b8137fca5e986b91555610f53832fdce93"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6217"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6217
+          line: 60
+          column: 1
+        end:
+          offset: 8922
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized commission with named recipient, unresolved system question, starting inverter and control versions, available specimens and laboratory responsibilities recorded |\n| starting_condition_role | Start of attributable foreground campaign records, with documented upstream supply and treatment inventory |\n| product_classification_scope | CPC 3.0 81123 limited to commissioned laboratory research on side-by-side PV inverter Volt/VAR interaction and stability |\n| recursive_input_rule | For purchased research of the same category, link one scope-matched supplier inventory or expand its primary activity in the purchasing campaign. Reconcile any shared resources at the service boundary once. |\n| upstream_dataset_requirement | Match delivered electricity region and interface, physical test articles and asset configurations, relevant supplier coverage and actual waste treatment routes |\n| disclosure | State campaign and supplier boundaries, site and period, failed and repeated work, technical coverage and uncertainty, equipment disposition, cutoff and inventory gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_experiment | commissioning through closeout | Include attributable scoping, setup, baseline and experimental runs, failed or aborted runs, repeats, troubleshooting, analytical work, handoff and campaign-caused disposition. Record negative and inconclusive results separately from invalid runs. Separate and exclude work on field operation, stand-alone compliance and subsequent manufacture or deployment. | unsd-cpc3-81123; oecd-frascati-2015; cec-epc-14-079 |\n| boundary_lab_resources | equipment, electricity and facilities | Record actual site import and material ancillary support for the campaign. Track simulator setpoints, internal power transfers and energy recirculation in test records. Enter electricity output only where a directional record shows physical export across the defined foreground boundary. Scope purchased lab work and supplier stocks to prevent overlap with internal meters and asset records. | cec-epc-14-079; ghgp-product-standard-2011 |\n| boundary_assets_and_treatment | test articles and equipment | Record dedicated equipment production or an evidenced reuse share, including recipient-supplied items where used. Reconcile retained, returned, transferred and discarded articles. Include actual transport and treatment caused by campaign discard. Disclose unknown destinations and exclude later deployment, normal service life and hypothetical downstream effects. | ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 62
+          text: "# Research and development services in electrical engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6217
+              line: 60
+              column: 1
+            end:
+              offset: 6238
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19007"
+      family: "allocation"
+      span:
+        start:
+          offset: 19007
+          line: 261
+          column: 1
+        end:
+          offset: 20792
+          line: 269
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_dedicated | dedicated work and purchased services | Directly assign campaign-specific resources and failed, aborted or repeated work on its question. Identify distinct out-of-scope work orders before allocating shared lab or analysis loads. Preserve the ledger of a campaign without an accepted package. Reassign any activity only if project evidence links it to the accepted package's research work. | oecd-frascati-2015; ghgp-product-standard-2011 |\n| allocation_shared | shared circuits, room support and assets | Prefer metered subdivision. Allocate variable residual energy using a supported causal load contribution over matched intervals, and use conditioned bench area-time for a demonstrably stable room base load. Reconcile other users and idle load. For embodied equipment use matched campaign and service-life equipment-use hours, or the same evidenced physical driver in the campaign and service-life totals where use hours are inappropriate. Document basis and sensitivity. | ghgp-product-standard-2011 |\n| allocation_outputs | evidence, transferred equipment and actual export | Treat data, findings and their supporting documentation as one service output. Record equipment returned or reused as asset disposition. If equipment is independently supplied as a valuable product or export is an independently valuable output, subdivide its activities and justify any residual physical allocation before reporting a service-only dataset. Keep measured discard and treatment, and exclude credits for future grid improvements, avoided inverter manufacture and hypothetical recycling substitution. | oecd-frascati-2015; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 62
+          text: "# Research and development services in electrical engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19007
+              line: 261
+              column: 1
+            end:
+              offset: 19047
+              line: 261
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28759"
+      family: "validation"
+      span:
+        start:
+          offset: 28759
+          line: 298
+          column: 1
+        end:
+          offset: 30296
+          line: 307
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_service_scope | commission and delivery | Confirm an external commissioned, non-routine power-system interaction question and a named recipient with acceptance of one uniquely versioned and scoped package. A public work report or a conforming test alone leaves acceptance or research qualification unverified. | unsd-cpc3-81123; oecd-frascati-2015; cec-epc-14-079 |\n| validate_campaign_basis | reference flow and all exchanges | Require 1 item with a unique accepted package ID. Link each resource ledger to that package and retain failed, aborted and repeated trial consumption. A campaign without acceptance has no eligible normalization basis under this PCR. | oecd-frascati-2015; ghgp-product-standard-2011 |\n| validate_energy_and_coverage | lab and analysis | Reconcile import, internal transfers and any actual export to their own meter boundaries. Verify conversion and ensure supplier coverage, metered values and shared shares do not overlap. Identify unmeasured material resources as gaps. | cec-epc-14-079; ghgp-product-standard-2011; nist-si-energy |\n| validate_assets_and_treatment | equipment and waste | Trace dedicated and reusable items, allocation denominators, transfers and measured waste to actual records. Check no installed board is counted twice and no future performance benefit is used as an inventory credit. Mark material unresolved quantities or routes as inconclusive. | ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 62
+          text: "# Research and development services in electrical engineering"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28759
+              line: 298
+              column: 1
+            end:
+              offset: 28781
+              line: 298
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_experiment"
+      identity_kind: "explicit"
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 7484
+          line: 75
+          column: 1
+        end:
+          offset: 7955
+          line: 75
+          column: 472
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_lab_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 7956
+          line: 76
+          column: 1
+        end:
+          offset: 8461
+          line: 76
+          column: 506
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_assets_and_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 8462
+          line: 77
+          column: 1
+        end:
+          offset: 8920
+          line: 77
+          column: 459
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_dedicated"
+      identity_kind: "explicit"
+      unit_id: "normative_19007"
+      source_span:
+        start:
+          offset: 19120
+          line: 265
+          column: 1
+        end:
+          offset: 19584
+          line: 265
+          column: 465
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_19007"
+      source_span:
+        start:
+          offset: 19585
+          line: 266
+          column: 1
+        end:
+          offset: 20151
+          line: 266
+          column: 567
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_19007"
+      source_span:
+        start:
+          offset: 20152
+          line: 267
+          column: 1
+        end:
+          offset: 20790
+          line: 267
+          column: 639
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_28759"
+      source_span:
+        start:
+          offset: 28854
+          line: 302
+          column: 1
+        end:
+          offset: 29230
+          line: 302
+          column: 377
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_campaign_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_28759"
+      source_span:
+        start:
+          offset: 29231
+          line: 303
+          column: 1
+        end:
+          offset: 29577
+          line: 303
+          column: 347
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_energy_and_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_28759"
+      source_span:
+        start:
+          offset: 29578
+          line: 304
+          column: 1
+        end:
+          offset: 29927
+          line: 304
+          column: 350
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_assets_and_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_28759"
+      source_span:
+        start:
+          offset: 29928
+          line: 305
+          column: 1
+        end:
+          offset: 30294
+          line: 305
+          column: 367
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 6217
+          line: 60
+          column: 1
+        end:
+          offset: 6238
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 6266
+          line: 64
+          column: 1
+        end:
+          offset: 7411
+          line: 71
+          column: 185
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19007"
+      source_span:
+        start:
+          offset: 19007
+          line: 261
+          column: 1
+        end:
+          offset: 19047
+          line: 261
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28759"
+      source_span:
+        start:
+          offset: 28759
+          line: 298
+          column: 1
+        end:
+          offset: 28781
+          line: 298
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c73857eedf2b2f7f7b3a18c4be9114b8137fca5e986b91555610f53832fdce93"
+  generated_content_sha256: "sha256:82a5759087065dd68b6aed5542ac3373b45c60f38066841e720f62e7d435c8f4"

@@ -1,10 +1,1060 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71336"
-  title: "Credit and surety insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.credit-and-surety-insurance-services"
+  classification_refs: "CPC 3.0 71336 (narrower)"
+  covered_products: "Independently issued US public construction labor and material payment undertaking for one named contract, with attributable servicing through documented closure"
+  excluded_products: "Bid and performance bonds, insolvency and trade credit coverage, broader loan or financial guarantees, standalone brokerage or reinsurance, and the bonded construction work"
+  representative_product: "One effectively issued payment bond service, including capacity and risk review and administration through closure"
+  production_route: "Case intake, underwriting decision, execution and lodging, amendments and monitoring, with claim processing and closure where incurred"
+  market_state: "Effective instrument delivered for an identified contract, with a recorded discharge and reconciled claim status"
+functional_unit:
+  what: "Underwrite, issue and service one labor and material payment undertaking for an identified US public construction contract"
+  how_much: "One effectively issued payment bond tracked to documented closure"
+  how_well: "Match the executed instrument and delivery record, identify covered work and payment obligations, and reconcile the applicable notice and suit periods and material open matters"
+  how_long_or_cycle: "From the first attributable underwriting task on the submission to documented discharge and closure of any attributable claims handling"
+  reference_flow_link: "payment_bond_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_underwriting
+      applies_to: "foreground_system_boundary"
+      rule: "Include application intake, eligibility and contractor credit and capability review, review of the named contract and obligation, and the surety's own decision and approval work. Include actually attempted in-scope applications that are declined or withdrawn in the attributable cohort effort. Capture the actual work and evidence, including any effort shared with other instruments. The SBA program rules identify typical subject matter for a surety's review and provide no case facts or SBA involvement for Walla Walla."
+      source_ids:
+        - unsd-cpc3-surety
+        - sba-surety-servicing
+        - ww-payment-bond-2024
+    - rule_id: boundary_issue
+      applies_to: "foreground_system_boundary"
+      rule: "Include execution, signing authority checks, transmitting or lodging the bond, recording of effective terms and servicing of authorized changes affecting the payment obligation. Keep distinct payment and performance files even when delivered in one packet. Contractor bidding and construction, county procurement and construction oversight, and suppliers' production and delivery are outside the surety service."
+      source_ids:
+        - ww-payment-bond-2024
+        - ww-performance-bond-2024
+        - ww-execution-minutes-2024
+    - rule_id: boundary_tail
+      applies_to: "foreground_system_boundary"
+      rule: "Follow the actual terms and law applicable to the contract. Document the date the contractor ceased work, the obligee's formal acceptance where relevant, applicable notices and claim or suit periods, any pending proceeding and the documented discharge. In the Washington case the payment instrument states a one-year suit limit measured from the principal's cessation of work, subject to controlling law. RCW 39.08.030(1)(a) addresses filing written notice within thirty days after completion and affirmative acceptance, and RCW 39.08.065 can require earlier supplier notice. Keep these separate and do not derive a date from the award, signature or authorization to execute."
+      source_ids:
+        - ww-payment-bond-2024
+        - wa-contractors-bond-2024
+        - ww-project-status-2025
+    - rule_id: boundary_claims
+      applies_to: "foreground_system_boundary"
+      rule: "When claims arise, include attributable notice intake, investigation of the covered obligation and eligibility, decision, correspondence, dispute handling, settlement administration and closure. Include supporting recovery or indemnity administration attributable to the specific payment claim until the surety's file is closed. Track independently purchased counsel through its evidenced service once. Verify actual disposition including dismissal, rejection, settlement or payment. In separate Philadelphia litigation a subcontractor made a payment-bond claim arising from a public construction contract. The sureties moved to compel arbitration and the court granted that request. This establishes a possible pathway for the service inventory. Determine any Walla Walla claim, payment or closure from records specific to its own contract."
+      source_ids:
+        - ww-payment-bond-2024
+        - wa-contractors-bond-2024
+        - goldner-payment-claim-2023
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Screen workplace and remote working energy, facilities, refrigerant losses, water, owned IT, outsourced hosting, networking, paper, postage, necessary travel, waste and purchased specialist work. Include materially attributable operating and upstream activities with one specific exchange per row. Keep premiums, fees, penal sums, collateral, claim transfers and indemnity or recovery cash as financial records. Include the resources used to administer the transactions."
+      source_ids:
+        - ghgp-product
+        - ww-payment-bond-2024
+boundary_abstraction:
+  declared_starting_condition: "The surety or its delegated supplier starts attributable risk review on a contractor submission for a named eligible public construction contract."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "The surety's issuance and servicing of a labor and material payment instrument for an identified US public construction contract"
+  recursive_input_rule: "Include outside services procured to deliver the undertaking once through evidenced supplier activities. The principal's underlying contract, materials and wages describe the secured obligation."
+  upstream_dataset_requirement: "Match actual locations, years, technologies, material grades and supplier boundaries for operating resources and relevant downstream waste treatment."
+  disclosure: "Declare intake and follow-up cutoffs, operating and supplier geographies, issued and unsuccessful case mix, closure and claim disposition, use of shared processing, missing inventories and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Issued US public construction labor and material payment bond service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "surety and principal and public obligee"
+    - "governing jurisdiction and claimant eligibility"
+    - "named public contract and covered labor and materials"
+    - "original payment instrument key and version and effective dates"
+    - "currency and penal-sum band"
+    - "covered changes and related instruments"
+    - "work cessation and final acceptance and applicable filing and suit milestones"
+    - "claim and closure status and evidence cutoff"
+    - "operating and supplier geographies"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_payment_bond
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one item under bond_count for the unique payment undertaking verified through cp_bond and cp_close. Keep a paired performance instrument outside the count even where its serial number is identical."
+  - id: quantity_basis
+    applies_to: "operating exchanges"
+    required_property_ref:
+      name: "Observed physical or supplier activity property"
+      uuid: ""
+    required_unit: "Documented unit"
+    rule: "Use actual physical quantities or documented supplier activity. Keep time, currency, liability and risk descriptors in the operating or financial evidence appropriate to their purpose."
+process_map:
+  - id: underwriting
+    name: "Screen and underwrite the submission"
+    inclusion: "required"
+    inclusion_condition: "Track substantive risk review and decision work for all attempted eligible-route cases"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: issue
+    name: "Execute and lodge the payment instrument"
+    inclusion: "required"
+    inclusion_condition: "Track completed execution, delivery and effective instrument separately from paired bonds"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: service
+    name: "Service and close the payment undertaking"
+    inclusion: "required"
+    inclusion_condition: "Track changes, status, applicable time limits and reconciled closure"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: claims
+    name: "Handle a payment bond claim"
+    inclusion: "conditional"
+    inclusion_condition: "Include where the declared cohort records material claim handling"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Supply operating resources and manage waste"
+    inclusion: "required"
+    inclusion_condition: "Trace actual workplace and supplier resources and waste without duplication"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: underwriting
+    label: "Screen and underwrite the submission"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: issue
+    label: "Execute and lodge the payment instrument"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: service
+    label: "Service and close the payment undertaking"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: payment_bond_service
+          role: "Issued and serviced payment bond"
+          name: "Issued US public construction labor and material payment bond service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The reference output represents one effectively issued payment undertaking through evidenced closure. The count is the same with or without a claim when both paths meet the closure test."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bond
+              source_ids:
+                - ww-payment-bond-2024
+                - ww-execution-minutes-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: claims
+    label: "Handle a payment bond claim"
+    inputs:
+      product:
+        - row_id: claim_counsel
+          role: "Purchased legal casework for a payment claim"
+          name: "External legal casework service for payment bond claims"
+          flow_type: "product"
+          property_unit: "Service duration / h"
+          description: "Use actual billed task hours when external counsel performs payment-claim work. Reconcile the supplier service's coverage and exclude unrelated matters and transfer amounts."
+          amount:
+            expression: "Attributable recorded h per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_counsel
+              source_ids:
+                - goldner-payment-claim-2023
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Supply operating resources and manage waste"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Purchased workplace electricity"
+          name: "Grid electricity delivered to surety offices"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use imported meter or utility energy for the actual site and interval. Separate hosted systems where the vendor already includes electricity."
+          amount:
+            expression: "Attributable recorded kWh per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: office_water
+          role: "Workplace tap water supply"
+          name: "Tap water delivered to surety offices"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use delivered volume at the applicable premises where attributable consumption is observed."
+          amount:
+            expression: "Attributable recorded m3 per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: office_paper
+          role: "Office copy paper consumption"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile actual consumption with supplies issued. Convert sheet counts only with the observed sheet area and grammage."
+          amount:
+            expression: "Attributable recorded kg per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased hosted virtual-machine computing"
+          name: "Hosted virtual-machine computing service"
+          flow_type: "product"
+          property_unit: "Compute time / vCPU-hour"
+          description: "Use metered vCPU-hours only where this is an actual procured service and unit. Carry its included hardware and electricity once through the supplier inventory."
+          amount:
+            expression: "Attributable recorded vCPU-hour per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: postal_letter
+          role: "Purchased domestic letter delivery"
+          name: "Domestic postal letter delivery service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the actual letters dispatched for issuance or servicing and document the delivery service class. A letter adds workload, with no change to the bond count."
+          amount:
+            expression: "Attributable recorded item per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_post
+              source_ids:
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_paper
+          role: "Separately collected office paper waste"
+          name: "Waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the mass of the actual separated stream and its confirmed handling route."
+          amount:
+            expression: "Attributable recorded kg per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_paper
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: discarded_computer
+          role: "Discarded desktop computer"
+          name: "Discarded desktop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Link actual handoff for disposal with asset use and the observed downstream route. Record continued use and legitimate reuse separately from waste."
+          amount:
+            expression: "Attributable recorded kg per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_computer
+              source_ids:
+                - ghgp-product
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign logged tasks and traced resource consumption directly to the payment undertaking first. Attribute separate performance-only assessment, issuance, default response and construction completion work to the performance route. Match the payment and performance instrument keys to avoid double attribution of shared casework."
+    source_ids:
+      - ww-payment-bond-2024
+      - ww-performance-bond-2024
+      - ghgp-product
+  - rule_id: assign_shared
+    applies_to: "foreground_burden_allocation"
+    rule: "Allocate indivisible work shared across the pair, other bonds or other products using evidenced causal activity such as instrument-specific processing minutes or measured application use. Match facility allocations to actual seat-hours or equipment loads and supplier allocations to actual metered or recorded usage. For each pool use the in-scope driver divided by the total driver covering all users of that pool. Reconcile the total, report sensitivity to materially different supported drivers, and leave unresolved pools explicit."
+    source_ids:
+      - ghgp-product
+  - rule_id: reconcile_boundary
+    applies_to: "foreground_burden_allocation"
+    rule: "Include dedicated supplier activity once. Remove electricity, hardware, logistics or waste treatment already represented inside a purchased service. Preserve evidence of bundled premiums, fees, collateral and claims in the financial account; neither receipts nor penal sums are resource allocation drivers or co-products."
+    source_ids:
+      - ww-payment-bond-2024
+      - ghgp-product
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_casework
+      process_id: "underwriting"
+      flow_role: "attributable service work"
+      record_type: "intake register and task history"
+      raw_fields: "original case key, contract, attempted route, application date, decision, paired instrument, task type, status, staff time, site, supplier and activity date"
+      collection_method: "Join case and task records across intake, issuance, servicing and claims. Distinguish direct payment work, other products and shared tasks. Reconcile attempted submissions that never led to an issue."
+      unit: "min"
+      frequency: "each task and reporting cutoff"
+      temporal_coverage: "intake window with follow-up through cutoff"
+      site_scope: "surety and delegated operating sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed or controlled case records and auditable time evidence"
+    - protocol_id: cp_bond
+      process_id: "service"
+      flow_role: "payment_bond_service"
+      record_type: "issued bond register, signed instrument and delivery records"
+      raw_fields: "original surety/principal/obligee/contract/payment instrument key, versions, scope, penal sum and currency, signature and effective dates, delivery and amendments, separately paired instrument, closure link"
+      collection_method: "Match executed bond and authority record to the surety issue register and delivery, then join cp_close using the original payment key. Preserve amendments and cures to the same obligation as versions."
+      unit: "item"
+      frequency: "once at issuance and at each material change"
+      temporal_coverage: "case intake through documented discharge"
+      site_scope: "surety and obligee records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "authorized original and versioned ledger plus delivery evidence"
+    - protocol_id: cp_close
+      process_id: "service"
+      flow_role: "discharge and claim-period evidence"
+      record_type: "contract and closeout evidence, legal milestones and surety status log"
+      raw_fields: "original payment key, cessation date, applicable law and terms, affirmative acceptance, applicable notices, filing and suit periods, dates and status, discharge or release and evidence cutoff"
+      collection_method: "Match documented dates to source records and determine which periods apply to the specific instrument and claimant. Confirm documented expiry or discharge, reconcile the final claim register and track subsequent corrections."
+      unit: "event"
+      frequency: "each material milestone and cutoff"
+      temporal_coverage: "effective issue through final closure"
+      site_scope: "surety, obligee and authorized case records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "authenticated acceptance and cessation evidence, versioned closeout and claims reconciliation"
+    - protocol_id: cp_claims
+      process_id: "claims"
+      flow_role: "conditional payment claim work"
+      record_type: "notices, claim case log, decisions and disposition records"
+      raw_fields: "original payment key, pseudonymous claim key, type, dates, evidence of covered work and notice, internal time, specialist service, status, disposition and applicable settlement or recovery ledger"
+      collection_method: "Reconcile notices and investigations to disposition even for denied matters. Trace material contingent tasks through final case closure. Record financial receipts and payments separately from work quantities."
+      unit: "event or task minute"
+      frequency: "per notice, task, decision and disposition"
+      temporal_coverage: "actual claim and follow-up through closure"
+      site_scope: "surety and specialist sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "claim log and authorized decision, invoice and closeout records"
+    - protocol_id: cp_counsel
+      process_id: "claims"
+      flow_role: "claim_counsel"
+      record_type: "supplier task billing and legal engagement"
+      raw_fields: "claim key, task, work date, service hours, location and exclusions"
+      collection_method: "Reconcile actual payment-bond tasks and billed hours to the supplier scope. Separate other representations and cash transfers."
+      unit: "h"
+      frequency: "per task and billing interval"
+      temporal_coverage: "observed claims until closure"
+      site_scope: "actual legal service sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched engagement and itemized activity records"
+    - protocol_id: cp_electricity
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "meter, landlord or supplier statement"
+      raw_fields: "site, interval, imported kWh, meter boundary and applicable driver"
+      collection_method: "Match import to actual sites and work intervals and exclude supplier-included loads already represented."
+      unit: "kWh"
+      frequency: "each metering or billing interval"
+      temporal_coverage: "observed cohort activity"
+      site_scope: "actual office or remote premises"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter or invoice and substantiated allocation"
+    - protocol_id: cp_water
+      process_id: "support"
+      flow_role: "office_water"
+      record_type: "building water meter or water supplier statement"
+      raw_fields: "site, period, supplied volume, driver and actual served area"
+      collection_method: "Match supplied volume with usage records or evidenced physical allocation to the actual site and work."
+      unit: "m3"
+      frequency: "each metering or billing interval"
+      temporal_coverage: "observed cohort activity"
+      site_scope: "actual supplied premises"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supply meter or invoice with driver evidence"
+    - protocol_id: cp_paper
+      process_id: "support"
+      flow_role: "office_paper"
+      record_type: "consumption records or issue and stock reconciliation"
+      raw_fields: "site, interval, grade, quantity, sheet area and grammage where needed"
+      collection_method: "Match actual consumption or reconcile inventory changes. Convert to mass with actual specifications if necessary."
+      unit: "kg"
+      frequency: "each issue or stock reconciliation interval"
+      temporal_coverage: "observed cohort activity"
+      site_scope: "actual workplace use"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "usage and specification evidence"
+    - protocol_id: cp_compute
+      process_id: "support"
+      flow_role: "hosted_compute"
+      record_type: "supplier agreement and workload meter"
+      raw_fields: "service, environment, region, usage interval, vCPU-hours and covered activities"
+      collection_method: "Match metered resource use to surety workloads and verify included hardware and electricity."
+      unit: "vCPU-hour"
+      frequency: "each usage interval"
+      temporal_coverage: "observed cohort activity"
+      site_scope: "actual supplier regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "contract, usage records and compatible service inventory"
+    - protocol_id: cp_post
+      process_id: "support"
+      flow_role: "postal_letter"
+      record_type: "dispatch and carrier register"
+      raw_fields: "sending site, case or batch key, date, number of letters, service class"
+      collection_method: "Count actual eligible dispatches and attribute shared mailing batches using linked item records."
+      unit: "item"
+      frequency: "each dispatch"
+      temporal_coverage: "observed issue, administration and claims activity"
+      site_scope: "actual sending sites and carrier region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dispatch and carrier records"
+    - protocol_id: cp_waste_paper
+      process_id: "support"
+      flow_role: "waste_paper"
+      record_type: "separated waste weights and custody record"
+      raw_fields: "site, mass, collection dates, segregation and treatment route"
+      collection_method: "Match separate handed-off mass to site and cohort and verify downstream routing."
+      unit: "kg"
+      frequency: "each handoff"
+      temporal_coverage: "cohort activity and observed treatment lag"
+      site_scope: "actual waste handoff sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured weights and handling evidence"
+    - protocol_id: cp_computer
+      process_id: "support"
+      flow_role: "discarded_computer"
+      record_type: "equipment inventory and disposal handoff"
+      raw_fields: "asset key, equipment class, service life and use, date, mass and treatment route"
+      collection_method: "Join an actual waste handoff to asset history and allocate using substantiated use. Record transfer for reuse separately."
+      unit: "kg"
+      frequency: "each retirement"
+      temporal_coverage: "observed service life and end-of-life handoff"
+      site_scope: "actual equipment and handoff sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset history, measured or attested mass and verified disposition"
+  calculation_rules:
+    - id: bond_count
+      applies_to: "payment_bond_service"
+      rule: "Define the intake cohort by first substantive review within a stated window. Set D to the number of distinct original in-scope payment undertakings with verified effect, delivery and closure by the declared cutoff. Preserve the original payment key across corresponding copies, amendments and replacement documents that continue the same obligation. An unissued, void from inception, duplicated, performance-only or unresolved case contributes no item. If material issued work has unresolved closure, retain provisional activity and withhold a complete result. Require D greater than zero."
+      inputs:
+        - cp_casework
+        - cp_bond
+        - cp_close
+        - cp_claims
+      output: "D payment bond items"
+      source_ids:
+        - ww-payment-bond-2024
+        - ww-performance-bond-2024
+        - wa-contractors-bond-2024
+    - id: shared_pool
+      applies_to: "shared operating resources"
+      rule: "Compute each documented in-scope pool share as the target activity driver divided by the total matching driver for that pool, site and period. Multiply by the pool's measured or supplier-evidenced quantity. Confirm that allocation exhausts the pool, including work attributable to other instruments and routes."
+      inputs:
+        - cp_casework
+        - cp_counsel
+        - cp_electricity
+        - cp_water
+        - cp_compute
+      output: "attributable share of each physical or supplier exchange"
+      source_ids:
+        - ghgp-product
+    - id: cohort_inventory
+      applies_to: "operating and supplier exchanges"
+      rule: "For each exchange divide its evidenced direct total plus the attributable shared amounts by the same positive D. Capture work on declined and withdrawn submissions in the attempted payment route, and record work through cutoff on pending or reopened cases. Extend or correct the cohort if later evidence changes the count or materially changes the numerator. Keep contingent claim work visible separately within the resource totals and disclose the actual claim mix."
+      inputs:
+        - cp_casework
+        - cp_bond
+        - cp_close
+        - cp_claims
+        - shared_pool
+      output: "quantity of each exchange per reference item"
+      source_ids:
+        - ghgp-product
+        - ww-payment-bond-2024
+  data_quality_requirements:
+    - id: dq_bond
+      applies_to: "issuance and distinct instrument"
+      requirement: "Verify authority, signatures, covered obligations and contract, effective dates, delivery, paired instruments, amendments and primary record version."
+      evidence: "signed instrument, issuance and delivery records, public authority record where applicable"
+    - id: dq_close
+      applies_to: "closure and claims"
+      requirement: "Record cessation, applicable affirmative acceptance, statutory and instrument-specific periods, and actual disposition. Establish a no-claim closure from reconciled evidence. Treat an open file or missing material tail as incomplete."
+      evidence: "governing bond and law, acceptance and status records, dated claim register and disposition"
+    - id: dq_inventory
+      applies_to: "operating resources"
+      requirement: "Provide time, place, technology, amount, unit, sourcing, allocation driver, site or supplier scope and uncertainty. Document actual absence separately from unknown or omitted activity. A historical bond form establishes no operating quantity, range, premium or measured activity."
+      evidence: "actual meters, contracts, time records, bills, task logs and material or waste evidence"
+    - id: dq_privacy
+      applies_to: "underwriting and claims evidence"
+      requirement: "Use protected case and claimant keys in auditable authorized records. Release aggregated study data at a suitable level without exposing restricted financial or claim data."
+      evidence: "approved access and provenance records"
+validation_rules:
+  - rule_id: validate_instrument
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify one original effective labor and material payment bond from the named surety on a public construction contract with the recorded principal and public obligee. Match the signed and delivered instrument and authorized changes. An award, blank form or separately issued performance bond fails the identity check."
+    source_ids:
+      - ww-payment-bond-2024
+      - ww-performance-bond-2024
+      - ww-award-minutes-2024
+      - ww-execution-minutes-2024
+  - rule_id: validate_close
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile work cessation, relevant affirmative acceptance, governing notice and suit periods, any claims and their actual disposition, and the documented discharge. Require evidence of a claim-free closure or documented disposition of all in-scope claims before accepting a complete result. Keep a reported or paid claim from another contract outside the calculation."
+    source_ids:
+      - ww-payment-bond-2024
+      - wa-contractors-bond-2024
+      - goldner-payment-claim-2023
+  - rule_id: validate_count
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile D, the attempted route roster, paired bonds, amendments, work through cutoff and any later correction. Match resource totals to the same cohort. A nonpositive D, missing material closure or unresolved material numerator prevents a complete result."
+    source_ids:
+      - ww-payment-bond-2024
+      - ww-performance-bond-2024
+      - ghgp-product
+  - rule_id: validate_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check each material resource identity, quantity, unit, provenance, geographic and temporal setting, supplier boundary and actual physical allocation driver. Reject duplicate charges, unsupported zeros and money used as a surrogate for resources."
+    source_ids:
+      - ghgp-product
+  - rule_id: validate_comparison
+    applies_to: "foreground_dataset_conformance"
+    rule: "Compare only cohorts with compatible scope of protection, contract and penal-sum band, governing terms, claim mix, closure basis, optional tail and operator technology. Exclude broad credit or surety averages and construction impacts from this service comparison."
+    source_ids:
+      - unsd-cpc3-surety
+      - ww-payment-bond-2024
+      - ghgp-product
+published_dataset_profile:
+  dataset_role: "Attributional life cycle operating inventory for one issued US public construction labor and material payment undertaking through verified closure"
+  downstream_use: "Independently evidenced payment-bond service input for a compatible public construction contract and study boundary"
+  allowed_use: "Surety operation modelling with matched protection, contract and jurisdiction, size band, claims mix and cutoff"
+  excluded_use: "Legal entitlement or claim valuation, capital deployment, financed or insured emissions, whole-credit or surety class averages, construction, bid, performance, trade credit or reinsurance"
+  required_metadata: "Surety, principal, public obligee, project and jurisdiction, coverage and valid instrument key, currency and penal-sum band, cohort, D, effective dates, actual claim and closure status, geographies and supplier boundaries"
+  required_quality_disclosure: "Active and pending files at cutoff, claim pathway and workload coverage, physical allocation drivers and sensitivity, missing exchange identities or amounts and background dataset compatibility"
+  update_trigger: "Changes to obligation, instrument identity, work or legal milestones, claim disposition, available evidence, organization locations or suppliers and allocation drivers"
+data_sources:
+  - id: "unsd-cpc3-surety"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, printed pp. 386–387, subclass 71336](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=386)"
+    used_for: "Broader classification scope and rationale for the narrow contractual payment undertaking"
+  - id: "ww-payment-bond-2024"
+    type: "standard"
+    reference: "[Walla Walla County September 16, 2024 agenda backup, physical p. 134](https://cms7files.revize.com/wallawallacounty/document_center/commissioners/agendas/2024/Backup/Monday%2C%20September%2016%2C%202024%20Agenda%20Backup%20Information.pdf#page=134)"
+    used_for: "Signed payment undertaking 30129464 for contract TA-7708, parties, signature date, coverage, penal sum and separate cessation-based suit clause"
+  - id: "ww-performance-bond-2024"
+    type: "standard"
+    reference: "[Walla Walla County September 16, 2024 agenda backup, physical p. 131](https://cms7files.revize.com/wallawallacounty/document_center/commissioners/agendas/2024/Backup/Monday%2C%20September%2016%2C%202024%20Agenda%20Backup%20Information.pdf#page=131)"
+    used_for: "Separate signed performance undertaking sharing the same number and penal sum, with distinct obligation and action terms"
+  - id: "ww-award-minutes-2024"
+    type: "dataset"
+    reference: "[Walla Walla County Commissioners signed minutes, week of September 9, 2024, p. 5](https://cms7files.revize.com/wallawallacounty/document_center/commissioners/Minutes/2024%20Minutes/Week%20of%20September%209%2C%202024%20-%20Signed%20Minutes.pdf#page=5)"
+    used_for: "County's actual project award to Hamilton"
+  - id: "ww-execution-minutes-2024"
+    type: "dataset"
+    reference: "[Walla Walla County Commissioners signed minutes, week of September 16, 2024, pp. 5–6](https://cms7files.revize.com/wallawallacounty/document_center/commissioners/Minutes/2024%20Minutes/Week%20of%20September%2016%2C%202024%20-%20Signed%20Minutes.pdf#page=5)"
+    used_for: "Unanimous motion approving execution of the named construction contract on September 16 and signatures authenticating the minutes"
+  - id: "ww-project-status-2025"
+    type: "dataset"
+    reference: "[Walla Walla County Public Works report of July 23, 2025, July 28 meeting backup, physical p. 127](https://cms7files.revize.com/wallawallacounty/document_center/commissioners/agendas/2025/Backup/Monday%2C%20July%2028%2C%202025%20Agenda%20Backup%20Information.pdf#page=127)"
+    used_for: "County engineering report lists the named works under projects completed in 2025. Actual cessation, formal acceptance and surety discharge require distinct evidence."
+  - id: "wa-contractors-bond-2024"
+    type: "standard"
+    reference: "[Washington 2024 Revised Code archive, chapter 39.08, sections .010, .030(1)(a) and .065](https://lawfilesext.leg.wa.gov/Law/RCWArchive/2024/RCW%20%2039%20.%2008%20%20CHAPTER.htm)"
+    used_for: "Public payment undertaking scope, completion and affirmative acceptance as a statutory notice anchor, and distinct supplier notices where applicable"
+  - id: "sba-surety-servicing"
+    type: "standard"
+    reference: "[2024 Code of Federal Regulations, title 13, part 115, §§115.15(a), 115.16(b) and 115.17, Surety Bond Guarantee program](https://www.govinfo.gov/content/pkg/CFR-2024-title13-vol1/pdf/CFR-2024-title13-vol1-part115.pdf#page=8)"
+    used_for: "Example of underwriting credit, capacity and character, and distinction between payment loss and servicing work in that program"
+  - id: "goldner-payment-claim-2023"
+    type: "standard"
+    reference: "[Herman Goldner Company Inc. v. NORESCO, LLC, et al., E.D. Pa. No. 22-5047, Doc. 12, pp. 2–3 and 8](https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_22-cv-05047/pdf/USCOURTS-paed-2_22-cv-05047-0.pdf#page=2)"
+    used_for: "Example of an actual separate public construction payment-bond claim and associated procedural work. The decision addresses arbitration, with no determination of bond payment."
+  - id: "ghgp-product"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 6–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Functional reference, inventory boundary, collection, physical attribution and allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:bb99453c05e7ac2925252ea9fe5c81ff22b1937ecd5d5bfd4af20204166aa893"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6438"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6438
+          line: 56
+          column: 1
+        end:
+          offset: 10966
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The surety or its delegated supplier starts attributable risk review on a contractor submission for a named eligible public construction contract. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | The surety's issuance and servicing of a labor and material payment instrument for an identified US public construction contract |\n| recursive_input_rule | Include outside services procured to deliver the undertaking once through evidenced supplier activities. The principal's underlying contract, materials and wages describe the secured obligation. |\n| upstream_dataset_requirement | Match actual locations, years, technologies, material grades and supplier boundaries for operating resources and relevant downstream waste treatment. |\n| disclosure | Declare intake and follow-up cutoffs, operating and supplier geographies, issued and unsuccessful case mix, closure and claim disposition, use of shared processing, missing inventories and uncertainty. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_underwriting` | Include application intake, eligibility and contractor credit and capability review, review of the named contract and obligation, and the surety's own decision and approval work. Include actually attempted in-scope applications that are declined or withdrawn in the attributable cohort effort. Capture the actual work and evidence, including any effort shared with other instruments. The SBA program rules identify typical subject matter for a surety's review and provide no case facts or SBA involvement for Walla Walla. | unsd-cpc3-surety; sba-surety-servicing; ww-payment-bond-2024 |\n| `boundary_issue` | Include execution, signing authority checks, transmitting or lodging the bond, recording of effective terms and servicing of authorized changes affecting the payment obligation. Keep distinct payment and performance files even when delivered in one packet. Contractor bidding and construction, county procurement and construction oversight, and suppliers' production and delivery are outside the surety service. | ww-payment-bond-2024; ww-performance-bond-2024; ww-execution-minutes-2024 |\n| `boundary_tail` | Follow the actual terms and law applicable to the contract. Document the date the contractor ceased work, the obligee's formal acceptance where relevant, applicable notices and claim or suit periods, any pending proceeding and the documented discharge. In the Washington case the payment instrument states a one-year suit limit measured from the principal's cessation of work, subject to controlling law. RCW 39.08.030(1)(a) addresses filing written notice within thirty days after completion and affirmative acceptance, and RCW 39.08.065 can require earlier supplier notice. Keep these separate and do not derive a date from the award, signature or authorization to execute. | ww-payment-bond-2024; wa-contractors-bond-2024; ww-project-status-2025 |\n| `boundary_claims` | When claims arise, include attributable notice intake, investigation of the covered obligation and eligibility, decision, correspondence, dispute handling, settlement administration and closure. Include supporting recovery or indemnity administration attributable to the specific payment claim until the surety's file is closed. Track independently purchased counsel through its evidenced service once. Verify actual disposition including dismissal, rejection, settlement or payment. In separate Philadelphia litigation a subcontractor made a payment-bond claim arising from a public construction contract. The sureties moved to compel arbitration and the court granted that request. This establishes a possible pathway for the service inventory. Determine any Walla Walla claim, payment or closure from records specific to its own contract. | ww-payment-bond-2024; wa-contractors-bond-2024; goldner-payment-claim-2023 |\n| `boundary_resources` | Screen workplace and remote working energy, facilities, refrigerant losses, water, owned IT, outsourced hosting, networking, paper, postage, necessary travel, waste and purchased specialist work. Include materially attributable operating and upstream activities with one specific exchange per row. Keep premiums, fees, penal sums, collateral, claim transfers and indemnity or recovery cash as financial records. Include the resources used to administer the transactions. | ghgp-product; ww-payment-bond-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 266
+              line: 8
+              column: 39
+          text: "# Credit and surety insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6438
+              line: 56
+              column: 1
+            end:
+              offset: 6459
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18987"
+      family: "allocation"
+      span:
+        start:
+          offset: 18987
+          line: 259
+          column: 1
+        end:
+          offset: 20453
+          line: 267
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `assign_direct` | Assign logged tasks and traced resource consumption directly to the payment undertaking first. Attribute separate performance-only assessment, issuance, default response and construction completion work to the performance route. Match the payment and performance instrument keys to avoid double attribution of shared casework. | ww-payment-bond-2024; ww-performance-bond-2024; ghgp-product |\n| `assign_shared` | Allocate indivisible work shared across the pair, other bonds or other products using evidenced causal activity such as instrument-specific processing minutes or measured application use. Match facility allocations to actual seat-hours or equipment loads and supplier allocations to actual metered or recorded usage. For each pool use the in-scope driver divided by the total driver covering all users of that pool. Reconcile the total, report sensitivity to materially different supported drivers, and leave unresolved pools explicit. | ghgp-product |\n| `reconcile_boundary` | Include dedicated supplier activity once. Remove electricity, hardware, logistics or waste treatment already represented inside a purchased service. Preserve evidence of bundled premiums, fees, collateral and claims in the financial account; neither receipts nor penal sums are resource allocation drivers or co-products. | ww-payment-bond-2024; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 266
+              line: 8
+              column: 39
+          text: "# Credit and surety insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18987
+              line: 259
+              column: 1
+            end:
+              offset: 19027
+              line: 259
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30757"
+      family: "validation"
+      span:
+        start:
+          offset: 30757
+          line: 303
+          column: 1
+        end:
+          offset: 32725
+          line: 313
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_instrument` | Verify one original effective labor and material payment bond from the named surety on a public construction contract with the recorded principal and public obligee. Match the signed and delivered instrument and authorized changes. An award, blank form or separately issued performance bond fails the identity check. | ww-payment-bond-2024; ww-performance-bond-2024; ww-award-minutes-2024; ww-execution-minutes-2024 |\n| `validate_close` | Reconcile work cessation, relevant affirmative acceptance, governing notice and suit periods, any claims and their actual disposition, and the documented discharge. Require evidence of a claim-free closure or documented disposition of all in-scope claims before accepting a complete result. Keep a reported or paid claim from another contract outside the calculation. | ww-payment-bond-2024; wa-contractors-bond-2024; goldner-payment-claim-2023 |\n| `validate_count` | Reconcile D, the attempted route roster, paired bonds, amendments, work through cutoff and any later correction. Match resource totals to the same cohort. A nonpositive D, missing material closure or unresolved material numerator prevents a complete result. | ww-payment-bond-2024; ww-performance-bond-2024; ghgp-product |\n| `validate_inventory` | Check each material resource identity, quantity, unit, provenance, geographic and temporal setting, supplier boundary and actual physical allocation driver. Reject duplicate charges, unsupported zeros and money used as a surrogate for resources. | ghgp-product |\n| `validate_comparison` | Compare only cohorts with compatible scope of protection, contract and penal-sum band, governing terms, claim mix, closure basis, optional tail and operator technology. Exclude broad credit or surety averages and construction impacts from this service comparison. | unsd-cpc3-surety; ww-payment-bond-2024; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 266
+              line: 8
+              column: 39
+          text: "# Credit and surety insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30757
+              line: 303
+              column: 1
+            end:
+              offset: 30779
+              line: 303
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_underwriting"
+      identity_kind: "explicit"
+      unit_id: "normative_6438"
+      source_span:
+        start:
+          offset: 7590
+          line: 71
+          column: 1
+        end:
+          offset: 8204
+          line: 71
+          column: 615
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_issue"
+      identity_kind: "explicit"
+      unit_id: "normative_6438"
+      source_span:
+        start:
+          offset: 8205
+          line: 72
+          column: 1
+        end:
+          offset: 8715
+          line: 72
+          column: 511
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_tail"
+      identity_kind: "explicit"
+      unit_id: "normative_6438"
+      source_span:
+        start:
+          offset: 8716
+          line: 73
+          column: 1
+        end:
+          offset: 9486
+          line: 73
+          column: 771
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_6438"
+      source_span:
+        start:
+          offset: 9487
+          line: 74
+          column: 1
+        end:
+          offset: 10429
+          line: 74
+          column: 943
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6438"
+      source_span:
+        start:
+          offset: 10430
+          line: 75
+          column: 1
+        end:
+          offset: 10964
+          line: 75
+          column: 535
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_18987"
+      source_span:
+        start:
+          offset: 19081
+          line: 263
+          column: 1
+        end:
+          offset: 19492
+          line: 263
+          column: 412
+    - pointer: "/allocation_rules/1"
+      rule_id: "assign_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_18987"
+      source_span:
+        start:
+          offset: 19493
+          line: 264
+          column: 1
+        end:
+          offset: 20065
+          line: 264
+          column: 573
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_18987"
+      source_span:
+        start:
+          offset: 20066
+          line: 265
+          column: 1
+        end:
+          offset: 20451
+          line: 265
+          column: 386
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_instrument"
+      identity_kind: "explicit"
+      unit_id: "normative_30757"
+      source_span:
+        start:
+          offset: 30833
+          line: 307
+          column: 1
+        end:
+          offset: 31276
+          line: 307
+          column: 444
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_close"
+      identity_kind: "explicit"
+      unit_id: "normative_30757"
+      source_span:
+        start:
+          offset: 31277
+          line: 308
+          column: 1
+        end:
+          offset: 31744
+          line: 308
+          column: 468
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_count"
+      identity_kind: "explicit"
+      unit_id: "normative_30757"
+      source_span:
+        start:
+          offset: 31745
+          line: 309
+          column: 1
+        end:
+          offset: 32088
+          line: 309
+          column: 344
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_30757"
+      source_span:
+        start:
+          offset: 32089
+          line: 310
+          column: 1
+        end:
+          offset: 32376
+          line: 310
+          column: 288
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_30757"
+      source_span:
+        start:
+          offset: 32377
+          line: 311
+          column: 1
+        end:
+          offset: 32723
+          line: 311
+          column: 347
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6438"
+      source_span:
+        start:
+          offset: 6438
+          line: 56
+          column: 1
+        end:
+          offset: 6459
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6438"
+      source_span:
+        start:
+          offset: 6487
+          line: 60
+          column: 1
+        end:
+          offset: 7536
+          line: 67
+          column: 219
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18987"
+      source_span:
+        start:
+          offset: 18987
+          line: 259
+          column: 1
+        end:
+          offset: 19027
+          line: 259
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30757"
+      source_span:
+        start:
+          offset: 30757
+          line: 303
+          column: 1
+        end:
+          offset: 30779
+          line: 303
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:bb99453c05e7ac2925252ea9fe5c81ff22b1937ecd5d5bfd4af20204166aa893"
+  generated_content_sha256: "sha256:26838d1abe25f5729cc667bd53997273c0668d59e0492836792b7768b8a5008b"

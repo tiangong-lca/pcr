@@ -1,10 +1,776 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81133"
-  title: "Research and development services in nanotechnology"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-nanotechnology"
+  classification_refs: "CPC 3.0 81133, narrower scope within nanometrology R&D"
+  covered_products: "Externally commissioned original interlaboratory reproducibility research on nanoscale step-height dimensional references"
+  excluded_products: "Routine calibration and conformity tests, macroscopic measurement research, instrument engineering, material R&D, specimen or device manufacture, unrelated or biological research, and own-account R&D originals"
+  representative_product: "Accepted nanoscale step-height comparison research package"
+  production_route: "Define the unresolved comparison and assign responsibilities → collect comparable independent laboratory results → assess reproducibility and uncertainty → review, deliver and reconcile the inventory"
+  market_state: "Final version accepted by the named external recipient with traceable coverage and limitations"
+functional_unit:
+  what: "A versioned research package delivering original comparative evidence on reproducibility of a nanoscale step-height reference"
+  how_much: "One accepted package for one independently scoped comparison commission"
+  how_well: "Agreed laboratory and reference coverage, traceable observations, a recheckable analysis, uncertainty and deviations, and documented recipient acceptance"
+  how_long_or_cycle: "One authorisation-to-acceptance project cycle with attributable inventory closeout"
+  reference_flow_link: "accepted_comparison_package"
+system_boundary:
+  rules:
+    - rule_id: boundary_comparison
+      applies_to: "Authorisation through attributable closeout"
+      rule: "Include scope definition, reference distribution and return where attributable, actual participating laboratories' data acquisition, retries within scope, reconciliation, uncertainty analysis, review, delivery and directly attributable closeout. Retain activity attributable to failed or excluded observations under the accepted scope."
+      source_ids:
+        - nist-namt-2002
+        - euramet-sib61-2017
+        - ghgp-product-standard-2011
+    - rule_id: boundary_resources
+      applies_to: "Research resources and supplier coverage"
+      rule: "Include the attributable supply of specimens, instrument and compute assets, purchased laboratory or computing services and actual electricity and material exchanges, plus any project-caused waste collection and treatment. Use either attributable underlying resources or a matched supplier result for a given activity."
+      source_ids:
+        - ghgp-product-standard-2011
+    - rule_id: boundary_downstream
+      applies_to: "Research package and downstream use"
+      rule: "Stop the service at evidenced handoff and acceptance. Include directly attributable inventory closeout, such as actual return or disposition. Exclude later calibration, instrument or product manufacture, subsequent operational use, and any anticipated savings from using the research."
+      source_ids:
+        - nist-namt-2002
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorised request for a defined nanoscale step-height reproducibility comparison with a named external recipient, known laboratory roles and agreed reference and evidence coverage"
+  starting_condition_role: "Starting point of attributable foreground research, linked to upstream supply and treatment inventories"
+  product_classification_scope: "CPC 3.0 81133, limited to externally commissioned empirical interlaboratory research on nanoscale step-height references"
+  recursive_input_rule: "For separately purchased in-scope research or laboratory contributions, use the matching supplier inventory or its attributable physical activities. Reconcile supplier participation records with the project ledger before aggregating."
+  upstream_dataset_requirement: "Match actual electricity at each site, laboratory instrument and specimen supply, analysis equipment, separately procured services, transport and actual treatment route where relevant."
+  disclosure: "Report lab and supplier coverage, meter and asset attribution, excluded activities, unknown quantities, downtime or repeated work included, and the difference between scientific reproducibility and inventory uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted nanoscale step-height comparison research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Commission identifier and authorised scope"
+    - "provider and independent laboratory roles and named external recipient"
+    - "unresolved research question and intended reference"
+    - "feature scale and measurand and units and uncertainty convention"
+    - "laboratory participation and observation coverage"
+    - "evidence access and deviations and limits"
+    - "package version and acceptance and inventory cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count 1 Item(s) when cp_acceptance links the scoped commission, accepted version and evidence of recipient acceptance."
+  - id: inventory_basis
+    applies_to: "All inventory rows"
+    required_property_ref:
+      name: "Accepted package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Record each exchange per reference flow, defined as one accepted research package for both activity stages. Keep each exchange's own numerator unit."
+  - id: electricity_energy
+    applies_to: "laboratory_grid_electricity; analysis_grid_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve site and meter intervals. Convert attributable delivered electricity using 1 kWh = 3.6 MJ."
+  - id: comparison_length
+    applies_to: "Research results"
+    required_property_ref:
+      name: "Length and associated uncertainty"
+      uuid: ""
+    required_unit: "declared length unit"
+    rule: "Retain original units and convert comparable lengths and associated uncertainties together. Record the uncertainty convention and coverage factor where available. Keep dimensional results, image count and measurement variability in the research evidence."
+process_map:
+  - id: compare_laboratories
+    name: "Coordinate and perform laboratory comparison"
+    inclusion: "required"
+    inclusion_condition: "Every eligible commission"
+    role: "Assign references and evidence scope, record actual participating sites and reconcile comparison observations"
+    quantitative_reference: "per reference flow"
+  - id: assess_and_deliver
+    name: "Analyse, review and deliver the research package"
+    inclusion: "required"
+    inclusion_condition: "Every eligible commission"
+    role: "Reconcile results, uncertainty, review, acceptance, and project-attributable closeout"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: compare_laboratories
+    label: "Coordinate and perform laboratory comparison"
+    inputs:
+      product:
+        - row_id: laboratory_grid_electricity
+          role: "Delivered grid electricity for comparison laboratories"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable metered laboratory electricity for the comparison, including shared support loads where evidenced and material, with repeat and unused runs inside the authorised scope. Reconcile against any supplier inventory and the analysis electricity row."
+          amount:
+            expression: "Convert attributable delivered laboratory electricity recorded in cp_lab_meter from kWh to MJ, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_lab_meter
+              source_ids:
+                - ghgp-product-standard-2011
+                - nist-si-energy
+            ranges: []
+        - row_id: step_height_specimen
+          role: "Silicon step-height reference specimen"
+          name: "Silicon step-height reference specimen"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include an already available silicon step-height specimen where the comparison uses one. Preserve actual supply, ownership, use share and disposition. Retain separate records for each participating site's assigned specimen. Apply the evidenced share of supplying a reusable specimen. Record the full share only when the specimen is dedicated to this scope and lacks further useful service."
+          amount:
+            expression: "Use evidenced attributable specimen equivalents from cp_specimen, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_specimen
+              source_ids:
+                - nist-namt-2002
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: comparison_microscope
+          role: "Atomic force microscope for dimensional observations"
+          name: "Atomic force microscope"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the share of producing the instrument used for attributable comparison observations when modelling the instrument separately from a supplier service. Use instrument-use hours on a consistent evidenced lifetime-use basis. Instrument operating electricity stays in its own row."
+          amount:
+            expression: "Use evidenced attributable instrument equivalents from cp_instrument, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_instrument
+              source_ids:
+                - nist-step-height-2004
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: assess_and_deliver
+    label: "Analyse, review and deliver the research package"
+    inputs:
+      product:
+        - row_id: analysis_grid_electricity
+          role: "Delivered grid electricity for analysis and handoff"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable electricity for checking, analysis, repeat computation, review and delivery at actual sites. A common meter may cover laboratory and analysis work. Reconcile using an evidenced split or record its total on one row with the other coverage disclosed. Exclude supplier electricity already included in a matched service inventory."
+          amount:
+            expression: "Convert attributable delivered analysis electricity recorded in cp_analysis_meter from kWh to MJ, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis_meter
+              source_ids:
+                - ghgp-product-standard-2011
+                - nist-si-energy
+            ranges: []
+        - row_id: analysis_workstation
+          role: "Research analysis workstation"
+          name: "Desktop computer workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the production share of an actual workstation used for research analysis. Use recorded project workload time and consistent lifetime workload time for the same asset. Reconcile workstation and vendor coverage and account for the supply of the asset separately from its electricity."
+          amount:
+            expression: "Use evidenced attributable workstation equivalents from cp_workstation, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_comparison_package
+          role: "Accepted nanoscale step-height comparison research package"
+          name: "Accepted nanoscale step-height comparison research package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use one scope-bearing accepted package that links the comparison report, accessible records or access arrangement, versioned analysis evidence, limitations and dated acceptance by the named recipient. A publication or announcement alone does not create the foreground output."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - oecd-frascati-2015
+                - nist-step-height-2004
+                - euramet-sib61-2017
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "Project and supplier work"
+    rule: "Subdivide by commission, laboratory, stage, asset, and meter or workload where records allow. Reconcile common meters and separately purchased services. Attribute in-scope failed and repeated work to the accepted package."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocation_shared
+    applies_to: "Shared instruments, specimens, analysis assets and common loads"
+    rule: "Use a causal physical driver, such as instrument hours, specimen uses or metered workload time, with the same scope and period in numerator and denominator. Use actual project use over a supported lifetime use denominator for reusable asset production, track remaining life and test material shared-load sensitivity. Record costs as transaction evidence only."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocation_outputs
+    applies_to: "Mixed commissions and separately supplied outputs"
+    rule: "Subdivide separate delivery scopes and trace each independently supplied material output. Treat report, analysis and comparison records delivered together as one output. Allocate inseparable burdens by documented causal physical relationships where supported and disclose and test any justified fallback. Do not credit potential improvements in downstream calibration or manufacturing."
+    source_ids:
+      - nist-namt-2002
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_comparison
+      process_id: "compare_laboratories"
+      flow_role: "Research coverage and observations"
+      record_type: "Commission specification and observation register"
+      raw_fields: "Question; role, site and specimen identifiers; observation and version identifiers; measurand, value, unit and uncertainty; repeats, exclusions and deviations; declared comparison design"
+      collection_method: "Link each included and excluded observation to laboratory, specimen and research version. Preserve qualified access to the reported analysis and document whether absolute agreement is assessable."
+      unit: "record"
+      frequency: "Each observation set and scope change"
+      temporal_coverage: "Authorisation through accepted version"
+      site_scope: "Actual participating laboratories"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scope record, observation coverage matrix and provenance, uncertainty and deviation records"
+    - protocol_id: cp_lab_meter
+      process_id: "compare_laboratories"
+      flow_role: "Attributable comparison laboratory electricity"
+      record_type: "Laboratory meter and time records"
+      raw_fields: "Site, grid interface, meter hierarchy, interval, kWh, source and included loads; project and total equipment hours; repeats; overlapping supplier and analysis scope"
+      collection_method: "Use dedicated meters or derive attributable shared load from measured totals and evidenced use. Where necessary, estimate from measured operating power and matching hours with uncertainty. Reconcile total and avoid overlap with billed supplier inventory."
+      unit: "kWh"
+      frequency: "Each attributable meter interval"
+      temporal_coverage: "Laboratory preparation through last comparison and attributable closeout"
+      site_scope: "Actual laboratory sites and their supply interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked power or meter records, operating logs, allocation denominator and overlap reconciliation"
+    - protocol_id: cp_specimen
+      process_id: "compare_laboratories"
+      flow_role: "Step-height specimen supply share"
+      record_type: "Procurement, custody and use records"
+      raw_fields: "Specimen identifier, type, site and supplier inventory scope; ownership, project uses, evidenced total lifetime uses, return or disposition"
+      collection_method: "Join actual observed use to custody and acquisition records. Distinguish dedicated from shared supply and reconcile any supplier coverage."
+      unit: "specimen-use"
+      frequency: "Each use or transfer and at closeout"
+      temporal_coverage: "Comparison work and separately evidenced lifetime basis"
+      site_scope: "Specimen supplier and actual laboratory custodians"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Procurement or loan record, use log, useful life basis and disposition"
+    - protocol_id: cp_instrument
+      process_id: "compare_laboratories"
+      flow_role: "Microscope production share"
+      record_type: "Asset and use registers"
+      raw_fields: "Instrument identifier and site, production dataset coverage, actual project operating hours, evidenced total lifetime operating hours, ownership and supplier overlap"
+      collection_method: "Join actual instrument hours to asset records. Include repeated comparison work and use comparable operating hours for the lifetime basis. Reconcile vendor service coverage."
+      unit: "instrument-hour"
+      frequency: "Each attributable use interval"
+      temporal_coverage: "Comparison work and separately evidenced lifetime basis"
+      site_scope: "Each actual instrument and laboratory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Instrument activity log and asset useful life and coverage evidence"
+    - protocol_id: cp_analysis_meter
+      process_id: "assess_and_deliver"
+      flow_role: "Attributable analysis and handoff electricity"
+      record_type: "Site meter and workload records"
+      raw_fields: "Location, supply interface, meter hierarchy, interval and kWh; project and total workload hours; reruns; covered laboratory and supplier loads"
+      collection_method: "Use attributed metering or measured power with matching use time. Compare site totals and account for overlap with comparison or purchased service electricity once."
+      unit: "kWh"
+      frequency: "Each attributable meter or compute interval"
+      temporal_coverage: "First analysis through attributable delivery and closeout"
+      site_scope: "Actual analysis and handoff sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and workload records, reproducible allocation and overlap reconciliation"
+    - protocol_id: cp_workstation
+      process_id: "assess_and_deliver"
+      flow_role: "Workstation production share"
+      record_type: "Asset and workload records"
+      raw_fields: "Asset identity and site, ownership, project workload hours, supported lifetime workload hours and service boundary"
+      collection_method: "Identify the actual workstation in the asset register and reconcile scopes. Retain the same workload-hour basis for project and lifetime use."
+      unit: "workstation-hour"
+      frequency: "Each attributable work interval"
+      temporal_coverage: "Analysis and handoff work and separately evidenced lifetime basis"
+      site_scope: "Actual analysis site and asset owner"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Workload log, asset record and useful life basis"
+    - protocol_id: cp_acceptance
+      process_id: "assess_and_deliver"
+      flow_role: "Accepted scoped output"
+      record_type: "Delivery and recipient acceptance records"
+      raw_fields: "Commission, provider and recipient; accepted version and linked files or hashes; laboratory and measurand coverage; analysis access and checks; uncertainty, deviations and limitations; acceptance date and cutoff"
+      collection_method: "Review versioned handoff evidence and reproduce or independently recheck material findings to the agreed extent. Link the accepted deliverable to dated evidence from the named recipient and reconcile its inventory cutoff."
+      unit: "Item(s)"
+      frequency: "Each accepted package once"
+      temporal_coverage: "Authorisation through acceptance and attributable inventory closeout"
+      site_scope: "Provider and named external recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Version index, reproducibility or recheck record, acceptance and closeout ledger"
+  calculation_rules:
+    - id: calc_electricity
+      applies_to: "laboratory_grid_electricity; analysis_grid_electricity"
+      rule: "Sum attributable kWh by site and distinct meter scope. Subtract separately recorded electricity within a broader meter before allocating residual loads. Multiply by 3.6 MJ/kWh. Reconcile the stages and suppliers."
+      inputs:
+        - cp_lab_meter
+        - cp_analysis_meter
+      output: "MJ per reference flow by matched site supply"
+      source_ids:
+        - ghgp-product-standard-2011
+        - nist-si-energy
+    - id: calc_assets
+      applies_to: "step_height_specimen; comparison_microscope; analysis_workstation"
+      rule: "For each reusable asset, apply project use divided by supported lifetime use to the matching production inventory. Use specimen uses, instrument hours or workstation hours as appropriate and match each numerator to its denominator. Apply the full attributable share for a dedicated asset only when no further useful service is evidenced."
+      inputs:
+        - cp_specimen
+        - cp_instrument
+        - cp_workstation
+      output: "Attributable asset equivalents in Item(s) per reference flow, by asset type"
+      source_ids:
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: quality_comparison
+      applies_to: "Research evidence"
+      requirement: "Establish the unresolved nanoscale comparison, observation provenance, comparable quantities and uncertainty conventions. Retain deviations, exclusions and limits on agreement and reproducibility."
+      evidence: "Authorised scope, laboratory and observation index, uncertainty records and independent recheck"
+    - id: quality_delivery
+      applies_to: "Counted service output"
+      requirement: "Uniquely link a package and accepted version to the named external recipient, including scoped contents, date and limits."
+      evidence: "Delivery receipt, dated recipient acceptance, package version manifest and inventory closeout"
+    - id: quality_inventory
+      applies_to: "Actual foreground resources"
+      requirement: "Verify that supplier and actual site records cover the attributable stages without overlap. Disclose uncertainty in asset utilisation and shared loads, and quantify material gaps before releasing a complete dataset."
+      evidence: "Physical records, supplier scope and treatment statements, duplicate check, allocation and sensitivity calculations"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "Research purpose and roles"
+    rule: "Verify that the question is original nanoscale step-height reproducibility research and that the declared laboratories actually participated in the empirical comparison. Reject routine certificates, unrelated awards and macroscopic research as the covered package."
+    source_ids:
+      - unsd-cpc3-81133
+      - oecd-frascati-2015
+      - nist-namt-2002
+  - rule_id: validate_output
+    applies_to: "Reference flow and evidence"
+    rule: "Verify the one accepted version and traceable external recipient evidence. Confirm laboratory, specimen and observation coverage, the recheckable analysis and its uncertainty and deviations. Distinguish publication from recipient acceptance and scientific results from service count."
+    source_ids:
+      - nist-namt-2002
+      - nist-step-height-2004
+      - euramet-sib61-2017
+  - rule_id: validate_inventory
+    applies_to: "Actual resources and upstream matching"
+    rule: "Reconcile physical records to all attributable stages, the accepted output denominator and the supplier boundary. Verify meter conversions, asset shares, scoped flow identities, actual transport and treatment routes where relevant, and any material omissions. Do not insert technical measurement results, assumed reductions or public project observations as inventory quantities. Treat unresolved material exchanges as incomplete."
+    source_ids:
+      - ghgp-product-standard-2011
+      - nist-si-energy
+published_dataset_profile:
+  dataset_role: "Foreground service process for one independently scoped and accepted research package"
+  downstream_use: "Input for an LCA needing the attributable burden of commissioned comparative nanometrology research"
+  allowed_use: "Comparable commissioned reference research after checking scale, scope, laboratory and supplier coverage and recipient evidence"
+  excluded_use: "Routine calibration certificate or authority on absolute accuracy, physical reference manufacturing, later user activity, other nano R&D, or downstream avoided impacts"
+  required_metadata: "Commission, provider, laboratory roles and sites, nominated recipient, version, acceptance and cutoff, reference and uncertainty qualifiers, asset and electricity allocation drivers, and supplier coverage"
+  required_quality_disclosure: "Material data gaps, supported estimates, study and inventory uncertainty, disposition, meter and supplier reconciliation, and limits on representativeness"
+  update_trigger: "Change to comparison scope or site and supplier coverage, accepted deliverable, meter and asset attribution or the inventory cutoff"
+data_sources:
+  - id: "unsd-cpc3-81133"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=406), printed p. 406, subclass 81133"
+    used_for: "Classification of nanometrology R&D and distinction from industrial biotechnology."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), chapter 2, paragraphs 2.5–2.20"
+    used_for: "Criteria for original qualifying research and transferable or reproducible results."
+  - id: "nist-namt-2002"
+    type: "literature"
+    reference: "[NISTIR 6850, National Advanced Manufacturing Testbed final project report, January 2002](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821672#page=13), section 4.1.2, printed pp. 13–15, Tables I–II, and sections 5–6, p. 42"
+    used_for: "Actual comparison participants, submitted and analysed images, specimen use and limits on the interpretation of reproducibility."
+  - id: "nist-step-height-2004"
+    type: "literature"
+    reference: "[Orji, Dixson, Fu and Vorburger, Traceable Pico-Meter Level Step Height Metrology, Wear 257(12), 2004](https://www.nist.gov/publications/traceable-pico-meter-level-step-height-metrology), author abstract"
+    used_for: "Actual industry comparison and reporting of experimental reproducibility and limitations."
+  - id: "euramet-sib61-2017"
+    type: "literature"
+    reference: "[EURAMET SIB61 CRYSTAL, Final Publishable JRP Report, V1.0, April 2017](https://www.euramet.org/download?tx_eurametfiles_download%5Baction%5D=download&tx_eurametfiles_download%5Bcontroller%5D=File&tx_eurametfiles_download%5Bfiles%5D=32305&tx_eurametfiles_download%5Bidentifier%5D=%252Fdocs%252FEMRP%252FJRP%252FJRP_Summaries_2012%252FSI_Broader_Scope_JRPs%252FSIB61_Final_Publishable_JRP_Report.pdf#page=11), cover and sections 3.5–3.6, pp. 10–11"
+    used_for: "Programme contract identifier and coordinator, contributions from different laboratories, and reported step-height measurement uncertainty evidence."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), chapters 6–9 and 11"
+    used_for: "Service boundary, life-cycle resource collection, allocation, supplier coverage and uncertainty."
+  - id: "nist-si-energy"
+    type: "official_guidance"
+    reference: "[NIST Guide for the Use of the International System of Units, SP 811, Appendix B.9](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9), energy section"
+    used_for: "Conversion from kWh to MJ."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:a21ce31b7e2a022ac1354898fb06a78f952da7a11f5a649c60b90a9539417630"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7495"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7495
+          line: 63
+          column: 1
+        end:
+          offset: 10156
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorised request for a defined nanoscale step-height reproducibility comparison with a named external recipient, known laboratory roles and agreed reference and evidence coverage |\n| starting_condition_role | Starting point of attributable foreground research, linked to upstream supply and treatment inventories |\n| product_classification_scope | CPC 3.0 81133, limited to externally commissioned empirical interlaboratory research on nanoscale step-height references |\n| recursive_input_rule | For separately purchased in-scope research or laboratory contributions, use the matching supplier inventory or its attributable physical activities. Reconcile supplier participation records with the project ledger before aggregating. |\n| upstream_dataset_requirement | Match actual electricity at each site, laboratory instrument and specimen supply, analysis equipment, separately procured services, transport and actual treatment route where relevant. |\n| disclosure | Report lab and supplier coverage, meter and asset attribution, excluded activities, unknown quantities, downtime or repeated work included, and the difference between scientific reproducibility and inventory uncertainty. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_comparison | Authorisation through attributable closeout | Include scope definition, reference distribution and return where attributable, actual participating laboratories' data acquisition, retries within scope, reconciliation, uncertainty analysis, review, delivery and directly attributable closeout. Retain activity attributable to failed or excluded observations under the accepted scope. | nist-namt-2002; euramet-sib61-2017; ghgp-product-standard-2011 |\n| boundary_resources | Research resources and supplier coverage | Include the attributable supply of specimens, instrument and compute assets, purchased laboratory or computing services and actual electricity and material exchanges, plus any project-caused waste collection and treatment. Use either attributable underlying resources or a matched supplier result for a given activity. | ghgp-product-standard-2011 |\n| boundary_downstream | Research package and downstream use | Stop the service at evidenced handoff and acceptance. Include directly attributable inventory closeout, such as actual return or disposition. Exclude later calibration, instrument or product manufacture, subsequent operational use, and any anticipated savings from using the research. | nist-namt-2002; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 237
+              line: 9
+              column: 1
+            end:
+              offset: 290
+              line: 9
+              column: 54
+          text: "# Research and development services in nanotechnology"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7495
+              line: 63
+              column: 1
+            end:
+              offset: 7516
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17495"
+      family: "allocation"
+      span:
+        start:
+          offset: 17495
+          line: 199
+          column: 1
+        end:
+          offset: 18899
+          line: 207
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | Project and supplier work | Subdivide by commission, laboratory, stage, asset, and meter or workload where records allow. Reconcile common meters and separately purchased services. Attribute in-scope failed and repeated work to the accepted package. | ghgp-product-standard-2011 |\n| allocation_shared | Shared instruments, specimens, analysis assets and common loads | Use a causal physical driver, such as instrument hours, specimen uses or metered workload time, with the same scope and period in numerator and denominator. Use actual project use over a supported lifetime use denominator for reusable asset production, track remaining life and test material shared-load sensitivity. Record costs as transaction evidence only. | ghgp-product-standard-2011 |\n| allocation_outputs | Mixed commissions and separately supplied outputs | Subdivide separate delivery scopes and trace each independently supplied material output. Treat report, analysis and comparison records delivered together as one output. Allocate inseparable burdens by documented causal physical relationships where supported and disclose and test any justified fallback. Do not credit potential improvements in downstream calibration or manufacturing. | nist-namt-2002; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 237
+              line: 9
+              column: 1
+            end:
+              offset: 290
+              line: 9
+              column: 54
+          text: "# Research and development services in nanotechnology"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17495
+              line: 199
+              column: 1
+            end:
+              offset: 17535
+              line: 199
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26503"
+      family: "validation"
+      span:
+        start:
+          offset: 26503
+          line: 236
+          column: 1
+        end:
+          offset: 27906
+          line: 244
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | Research purpose and roles | Verify that the question is original nanoscale step-height reproducibility research and that the declared laboratories actually participated in the empirical comparison. Reject routine certificates, unrelated awards and macroscopic research as the covered package. | unsd-cpc3-81133; oecd-frascati-2015; nist-namt-2002 |\n| validate_output | Reference flow and evidence | Verify the one accepted version and traceable external recipient evidence. Confirm laboratory, specimen and observation coverage, the recheckable analysis and its uncertainty and deviations. Distinguish publication from recipient acceptance and scientific results from service count. | nist-namt-2002; nist-step-height-2004; euramet-sib61-2017 |\n| validate_inventory | Actual resources and upstream matching | Reconcile physical records to all attributable stages, the accepted output denominator and the supplier boundary. Verify meter conversions, asset shares, scoped flow identities, actual transport and treatment routes where relevant, and any material omissions. Do not insert technical measurement results, assumed reductions or public project observations as inventory quantities. Treat unresolved material exchanges as incomplete. | ghgp-product-standard-2011; nist-si-energy |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 237
+              line: 9
+              column: 1
+            end:
+              offset: 290
+              line: 9
+              column: 54
+          text: "# Research and development services in nanotechnology"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26503
+              line: 236
+              column: 1
+            end:
+              offset: 26525
+              line: 236
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_7495"
+      source_span:
+        start:
+          offset: 8872
+          line: 78
+          column: 1
+        end:
+          offset: 9344
+          line: 78
+          column: 473
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7495"
+      source_span:
+        start:
+          offset: 9345
+          line: 79
+          column: 1
+        end:
+          offset: 9760
+          line: 79
+          column: 416
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_downstream"
+      identity_kind: "explicit"
+      unit_id: "normative_7495"
+      source_span:
+        start:
+          offset: 9761
+          line: 80
+          column: 1
+        end:
+          offset: 10154
+          line: 80
+          column: 394
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17495"
+      source_span:
+        start:
+          offset: 17608
+          line: 203
+          column: 1
+        end:
+          offset: 17910
+          line: 203
+          column: 303
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17495"
+      source_span:
+        start:
+          offset: 17911
+          line: 204
+          column: 1
+        end:
+          offset: 18389
+          line: 204
+          column: 479
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_17495"
+      source_span:
+        start:
+          offset: 18390
+          line: 205
+          column: 1
+        end:
+          offset: 18897
+          line: 205
+          column: 508
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26503"
+      source_span:
+        start:
+          offset: 26598
+          line: 240
+          column: 1
+        end:
+          offset: 26966
+          line: 240
+          column: 369
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_26503"
+      source_span:
+        start:
+          offset: 26967
+          line: 241
+          column: 1
+        end:
+          offset: 27362
+          line: 241
+          column: 396
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_26503"
+      source_span:
+        start:
+          offset: 27363
+          line: 242
+          column: 1
+        end:
+          offset: 27904
+          line: 242
+          column: 542
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7495"
+      source_span:
+        start:
+          offset: 7495
+          line: 63
+          column: 1
+        end:
+          offset: 7516
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7495"
+      source_span:
+        start:
+          offset: 7544
+          line: 67
+          column: 1
+        end:
+          offset: 8799
+          line: 74
+          column: 238
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17495"
+      source_span:
+        start:
+          offset: 17495
+          line: 199
+          column: 1
+        end:
+          offset: 17535
+          line: 199
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26503"
+      source_span:
+        start:
+          offset: 26503
+          line: 236
+          column: 1
+        end:
+          offset: 26525
+          line: 236
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:a21ce31b7e2a022ac1354898fb06a78f952da7a11f5a649c60b90a9539417630"
+  generated_content_sha256: "sha256:d6ffb06f84cf3ca58234edd63d47b7733faa4821537132be871890cce4db5d6b"

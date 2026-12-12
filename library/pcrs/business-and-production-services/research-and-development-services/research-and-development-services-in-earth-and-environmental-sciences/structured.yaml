@@ -1,10 +1,1114 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81114"
-  title: "Research and development services in earth and environmental sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-earth-and-environmental-sciences"
+  classification_refs: "CPC 3.0 81114 (narrower scope)"
+  covered_products: "Commissioned field-to-model research comparing naturally occurring groundwater regimes in English coastal dune wetlands"
+  excluded_products: "Independent surveys and testing, advisory and engineering services, interventions, other research routes and own-account R&D originals"
+  representative_product: "Commissioned dune wetland groundwater research service"
+  production_route: "Scope the uncertainty and collate site evidence → investigate and monitor → check evidence and compare conceptual models → deliver for acceptance and reconcile instrument disposition"
+  market_state: "One research service accepted under an identified commission"
+functional_unit:
+  what: "Investigate one agreed comparative groundwater question across the declared dune wetland systems and deliver the methods, evidence and conceptual interpretation"
+  how_much: "1 accepted campaign package"
+  how_well: "Meet the agreed coverage and evidence-quality criteria. Deliver traceable records or controlled data references, site models, evidence checks, the comparative interpretation and documented limitations."
+  how_long_or_cycle: "From authorized campaign planning through recipient acceptance, with reconciliation of attributable retrieval, return and waste routing. Declare the monitoring dates and the historical evidence period separately."
+  reference_flow_link: "groundwater_service"
+system_boundary:
+  rules:
+    - rule_id: include_hydrology_cycle
+      applies_to: "Campaign activities"
+      rule: "Include question definition, site and historical evidence review, reconnaissance, leveling and passive measurements, deployment and checks, data preparation, model evaluation and delivery. Include attributable unsuccessful visits, damaged sensors, repeat measurements and revisions within the accepted campaign, with retrieval and waste routing where attributable."
+      source_ids:
+        - natural-england-dune-hydrology-2014
+        - eu-pef-2021
+    - rule_id: separate_mixed_tasks
+      applies_to: "Mixed field and analytical work"
+      rule: "Separate standalone botanical work and site management advice by task, travel leg and work record. Include any necessary co-located ecological observation only to the extent that the groundwater work uses it. Apply the shared-trip rule when the same journey supports both."
+      source_ids:
+        - natural-england-dune-hydrology-2014
+        - oecd-frascati-2015
+    - rule_id: retain_existing_boundaries
+      applies_to: "Reused observations and facilities"
+      rule: "Distinguish previously collected observations from current commissioning-period measuring or digitization. Record inherited monitoring hardware and responsibility for new upkeep. Inventory actual incremental reuse work and the attributable share of used physical assets, and disclose historical generation outside the campaign, unless new work was contracted or performed for this research."
+      source_ids:
+        - natural-england-dune-hydrology-2014
+        - eu-pef-2021
+    - rule_id: separate_natural_water
+      applies_to: "Hydrological observations"
+      rule: "Treat rainfall, in-situ groundwater level, natural recharge and inundation as research observations. The passive observation route has no groundwater withdrawal exchange from water-level measurement. Screen any actual ancillary abstraction, sample removal, discharges or physical site disturbance separately. A materially different active pumping or drilling route requires separate applicability review."
+      source_ids:
+        - natural-england-dune-hydrology-2014
+    - rule_id: limit_downstream
+      applies_to: "Use of results"
+      rule: "Exclude future management actions, abstraction decisions, drainage alterations, remediation and future condition monitoring undertaken outside the declared campaign. Do not claim avoided ecological damage or water-use credits from recommendations."
+      source_ids:
+        - natural-england-dune-commission-2014
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Authorization defines the question, comparator, geographic scope, expected handoff and what wells, instruments, maps and records are already available"
+  starting_condition_role: "Entry point for foreground attribution and review of reused infrastructure and evidence"
+  product_classification_scope: "Narrow scope of earth and environmental science R&D within CPC 3.0 81114"
+  recursive_input_rule: "Link purchased field, survey or computing work at its evidenced interface, or expand its exchanges once. Reuse of an existing dataset is identified separately from additional contracted data generation."
+  upstream_dataset_requirement: "Match the vehicle, equipment, battery, power supply and waste treatment to actual technology, geography, time and supplier coverage. Record overlap and remaining gaps at each interface."
+  disclosure: "Contract scope, campaign dates, station coverage, inherited assets and data, shared allocation, excluded work, model and evidence limits, waste and equipment routing"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Commissioned dune wetland groundwater research service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Commission details with recipient and work-package identifiers"
+    - "research question and comparator"
+    - "sites and measurement points"
+    - "dates and coverage for new versus shared versus historical data"
+    - "observed and inferred status by site"
+    - "vertical datum and time conventions"
+    - "monitoring protocol and model evidence criteria"
+    - "package version and recipient acceptance reference"
+    - "boundaries for resource use and supplier work and instrument disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_package
+    applies_to: "Reference output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one package upon acceptance of the scoped campaign as evidenced by cp_acceptance. One package may contain multiple site reports and annexes. Record incomplete handoff or nonacceptance without calculating a per-service result."
+  - id: campaign_basis
+    applies_to: "All inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Normalize each exchange per declared reference flow, retaining its own physical unit in the numerator. Visits, sample counts, site count and deployment days remain activity data."
+  - id: elevation_datum
+    applies_to: "Water-level series and terrain"
+    required_property_ref:
+      name: "Length"
+      uuid: ""
+    required_unit: "m"
+    rule: "Preserve the signed measurement-point elevation, depth direction and vertical datum. Convert depths or corrected pressure heads to elevations on the same datum before comparing levels or inundation."
+  - id: electricity_unit
+    applies_to: "Electricity exchange rows"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert attributed meter kWh at the same supply interface using 1 kWh = 3.6 MJ."
+process_map:
+  - id: desk_scope
+    name: "Research scoping and evidence collation"
+    inclusion: "required"
+    inclusion_condition: "All covered campaigns"
+    role: "Research plan, site evidence and data provenance"
+    quantitative_reference: "per declared reference flow"
+  - id: field_observation
+    name: "Comparative field investigation and passive monitoring"
+    inclusion: "required"
+    inclusion_condition: "Direct or documented coordinated field investigation, with actual monitoring effort by site"
+    role: "Reconnaissance, surveying, deployment, readings, visits and site checks"
+    quantitative_reference: "per declared reference flow"
+  - id: model_delivery
+    name: "Groundwater interpretation, checks and delivery"
+    inclusion: "required"
+    inclusion_condition: "All covered campaigns"
+    role: "Time-series checks, site models, comparison and acceptance"
+    quantitative_reference: "per declared reference flow"
+  - id: equipment_closeout
+    name: "Instrument disposition and waste handoff"
+    inclusion: "required"
+    inclusion_condition: "Reconcile the fate of equipment used in the campaign and consumables when used"
+    role: "Recovery, redeployment, return, retention or documented treatment"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: desk_scope
+    label: "Research scoping and evidence collation"
+    inputs:
+      product:
+        - row_id: desk_electricity
+          role: "Desk-study workstation electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use electricity attributable to map preparation, archive review and the agreed study plan at the actual supply interface."
+          amount:
+            expression: "Metered or allocated electricity converted to MJ per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_desk_energy
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: field_observation
+    label: "Comparative field investigation and passive monitoring"
+    inputs:
+      product:
+        - row_id: field_car
+          role: "Field visit by passenger car"
+          name: "Passenger car operation"
+          flow_type: "product"
+          property_unit: "Distance / km"
+          description: "Record documented passenger car use for reconnaissance, survey, checks, retrieval and return. For another actual vehicle class or travel mode add its own exchange. Match vehicle-km to the vehicle operation inventory; expand fuel and tailpipe exchanges only if replacing overlapping vehicle operation coverage."
+          amount:
+            expression: "Attributable vehicle-km per declared reference flow, after reconciling shared trip legs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - natural-england-dune-hydrology-2014
+                - eu-pef-2021
+            ranges: []
+        - row_id: dipwell
+          role: "Shared observation dipwell"
+          name: "Groundwater observation dipwell"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the attributable use of the actual passive observation installation, including its evidenced well materials and installation stage in the linked asset coverage where material. Record the construction type, casing, screen and cap if present. If disaggregating, list each actual material and installation activity separately and replace the overlapping assembly inventory."
+          amount:
+            expression: "Attributable share of observation dipwell asset per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deployment
+              source_ids:
+                - natural-england-dune-hydrology-2014
+                - eu-pef-2021
+            ranges: []
+        - row_id: submerged_logger
+          role: "Submerged pressure measurement"
+          name: "Non-vented groundwater pressure transducer logger"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the serial-numbered logger suspended in a dipwell or piezometer. Include its embedded battery only within the asset inventory when supplied as part of the device."
+          amount:
+            expression: "Attributable share of submerged logger asset per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deployment
+              source_ids:
+                - natural-england-dune-hydrology-2014
+                - eu-pef-2021
+            ranges: []
+        - row_id: barometric_logger
+          role: "Atmospheric correction measurement"
+          name: "Barometric pressure logger"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the actual atmospheric logger used to compensate non-vented water-level sensors. Reconcile shared coverage for multiple sensors or campaigns by a documented physical attribution."
+          amount:
+            expression: "Attributable share of barometric logger asset per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deployment
+              source_ids:
+                - natural-england-dune-hydrology-2014
+                - eu-pef-2021
+            ranges: []
+        - row_id: terrain_receiver
+          role: "Survey of station elevations"
+          name: "Differential GNSS survey receiver"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include attributable deployment of the survey receiver used to locate wells and establish elevations or the documented share of the relevant supplier activity. Supplier survey charges supply no physical quantity by themselves."
+          amount:
+            expression: "Attributable share of GNSS receiver asset per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_instrument_use
+              source_ids:
+                - natural-england-dune-hydrology-2014
+                - eu-pef-2021
+            ranges: []
+        - row_id: dip_meter
+          role: "Manual water-level checks"
+          name: "Flat-tape electric water level meter"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include attributable use for manual water-level readings and checks of automatic readings. Meter length and reading tolerance belong to the instrument record."
+          amount:
+            expression: "Attributable share of manual meter asset per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_instrument_use
+              source_ids:
+                - natural-england-dune-hydrology-2014
+                - eu-pef-2021
+            ranges: []
+        - row_id: rain_gauge
+          role: "Co-located rainfall observation"
+          name: "Field rain gauge"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include when new local rainfall observations support interpretation of recharge. Reusing archived rainfall records does not require allocation of a newly deployed rain gauge."
+          amount:
+            expression: "Attributable share of the field rain gauge asset per declared reference flow when deployed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deployment
+              source_ids:
+                - natural-england-dune-hydrology-2014
+                - eu-pef-2021
+            ranges: []
+        - row_id: moisture_profiler
+          role: "Co-located soil moisture observation"
+          name: "Soil moisture profile probe"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include when monitoring across soil depths is carried out to distinguish shallow wetting from recharge. Identify any separate data logger or access tube as its own asset when material and outside the probe inventory."
+          amount:
+            expression: "Attributable share of the soil moisture profile probe per declared reference flow when deployed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deployment
+              source_ids:
+                - natural-england-dune-hydrology-2014
+                - eu-pef-2021
+            ranges: []
+        - row_id: alkaline_cell
+          role: "Separately issued portable-instrument cell"
+          name: "AA alkaline primary cell"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use only when issue records identify this replaceable cell type. Identify any different chemistry or size as an independent exchange. A sealed or integrated cell already in the instrument inventory is not a separate issue."
+          amount:
+            expression: "Actual net issues for this battery type per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_battery
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: model_delivery
+    label: "Groundwater interpretation, checks and delivery"
+    inputs:
+      product:
+        - row_id: model_electricity
+          role: "Hydrology data processing electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include actual processing for pressure correction, datum correction, GIS comparison, model evaluation and report delivery. Account for separately hosted computing using its supplier coverage or expanded exchanges without counting the same operations again."
+          amount:
+            expression: "Metered or allocated supply converted to MJ per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_model_energy
+              source_ids:
+                - natural-england-dune-hydrology-2014
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: groundwater_service
+          role: "Accepted groundwater research campaign"
+          name: "Commissioned dune wetland groundwater research service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Declare the one complete versioned package accepted for the scoped groundwater investigation by the recipient."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - natural-england-dune-commission-2014
+                - natural-england-dune-hydrology-2014
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: equipment_closeout
+    label: "Instrument disposition and waste handoff"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_depth_logger
+          role: "Retired water-level logger"
+          name: "Waste water-level pressure logger"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the actual retired device only when it enters a waste route attributable to the campaign. Check whether a sealed cell travels with the device and whether linked asset inventory already includes its treatment. Maintain any reusable device as an asset during return or redeployment."
+          amount:
+            expression: "Documented attributed net mass delivered to treatment per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_disposition
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: spent_alkaline_cell
+          role: "Separately collected spent AA alkaline cell"
+          name: "Waste AA alkaline primary cell"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record this waste only when this cell type has an actual separate collection and handoff. Track the stored and returned quantities separately."
+          amount:
+            expression: "Documented attributed net mass delivered to treatment per declared reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_disposition
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: attribute_field_travel
+    applies_to: "Shared field trips"
+    rule: "Assign dedicated and documented incremental legs directly to the work that required them. For inseparable legs use a physical driver tied to trip demand, such as logged task-specific on-site effort when it represents why the trip took place. Reconcile all task shares and unallocated km against actual route km and test a plausible alternate attribution when material. Unsupported shares remain unresolved. Petrol or fares documented as expenditures cannot substitute for measured distances or fuel quantities."
+    source_ids:
+      - natural-england-dune-hydrology-2014
+      - eu-pef-2021
+  - rule_id: attribute_asset_use
+    applies_to: "Wells, passive loggers and survey instruments"
+    rule: "Subdivide identifiable consumables, repairs and use before allocating shared asset supply. Apply the share of committed deployment days for continuously stationed equipment or logged use hours for portable devices relative to evidenced comparable lifetime service in the same unit. Include attributable failed monitoring and reserved deployment where the asset was unavailable to other tasks. Split shared use before summing and disclose the service life evidence and sensitivity. Device battery-life or pressure-accuracy specifications do not establish the project use or lifetime denominator."
+    source_ids:
+      - natural-england-dune-hydrology-2014
+      - eu-pef-2021
+  - rule_id: attribute_shared_energy
+    applies_to: "Shared processing and charging"
+    rule: "Use a separate submeter or logged jobs and observed operating-state power against meter totals. Reconcile desk study, modeling, instrument charging when it occurs, other projects and unresolved shares at the measured supply point. Use the covering provider inventory or its expanded resource data once. Document the unmeasured share and uncertainty where coverage is incomplete."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: preserve_service_bundle
+    applies_to: "Deliverables, research records and reusable assets"
+    rule: "Keep models, tables, authorized datasets and annexes within the single accepted service package. Handoffs within the supplier team are internal. If an independently ordered service or product is transferred, subdivide its activities and review unresolved common burdens before declaring the standard one-output profile. Route actual retired instruments as waste and do not credit hypothetical material substitution or avoided wetland impacts."
+    source_ids:
+      - natural-england-dune-commission-2014
+      - natural-england-dune-hydrology-2014
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "model_delivery"
+      flow_role: "groundwater_service"
+      record_type: "Commission and acceptance record"
+      raw_fields: "Commission, recipient, campaign and scope change IDs, package ID and version, required components, dates, deviations, criteria, recipient outcome and approval authority"
+      collection_method: "Match the controlled order and approved changes to the final delivered documents, data references and signed approval or equivalent auditable acceptance."
+      unit: "Item(s)"
+      frequency: "Once per scoped campaign"
+      temporal_coverage: "Authorization through acceptance"
+      site_scope: "Commission and recipient"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Versioned receipt and package index"
+    - protocol_id: cp_desk_energy
+      process_id: "desk_scope"
+      flow_role: "desk_electricity"
+      record_type: "Power meter or allocation log"
+      raw_fields: "Meter ID, kWh, time window and supply point, job ID, duration, measured operating-state power when shared, overlap with modeling meter"
+      collection_method: "Read the submeter or reconcile evidenced job-level demand to the main meter and the modeling ledger."
+      unit: "kWh"
+      frequency: "Each metered interval or job"
+      temporal_coverage: "Campaign preparation and desk review"
+      site_scope: "Actual office/processing supply point"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter record, site supply data and shared-load reconciliation"
+    - protocol_id: cp_trip
+      process_id: "field_observation"
+      flow_role: "field_car"
+      record_type: "Journey and task ledger"
+      raw_fields: "Journey and leg IDs, date, origin and destination, route km, vehicle type, occupancy, work-package IDs, canceled or repeated purpose, dedicated and shared sections"
+      collection_method: "Reconcile an odometer or validated route log to field activities and identify any parallel provider transport. Separate directly assignable legs and document the physical driver for shared legs."
+      unit: "km"
+      frequency: "Each actual leg"
+      temporal_coverage: "Mobilization through recovery or agreed handoff"
+      site_scope: "All actual origins, routes and field destinations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Journey logs, dated work orders and whole-trip reconciliation"
+    - protocol_id: cp_deployment
+      process_id: "field_observation"
+      flow_role: "dipwell; submerged_logger; barometric_logger; rain_gauge; moisture_profiler"
+      record_type: "Installation and due-care register"
+      raw_fields: "Serial or well ID, design and actual supply contents, campaign and shared users, deployment start and end, failed or idle intervals, inspection, repair and replacement, use denominator and end-of-life coverage"
+      collection_method: "Cross-check deployment and retrieval logs, installation material records, paired logger IDs and equipment history. Compare attributable days with evidenced lifetime deployment days and record missing values."
+      unit: "days and Item(s)"
+      frequency: "Each installation, move, service visit, retrieval or retirement"
+      temporal_coverage: "From deployment preparation to return, retention or retirement"
+      site_scope: "Study and any shared monitoring stations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Installation notes, dated asset records, service logs and documented life denominator"
+    - protocol_id: cp_instrument_use
+      process_id: "field_observation"
+      flow_role: "terrain_receiver; dip_meter"
+      record_type: "Portable instrument log"
+      raw_fields: "Serial ID, user, purpose, sites, calibration state, start/end, committed use hours, repair, use denominator and overlapping supplier coverage"
+      collection_method: "Link check-out and in-field use logs to actual readings, calibrations and lifetime comparable-use records."
+      unit: "h and Item(s)"
+      frequency: "Each use period"
+      temporal_coverage: "Survey preparation through completion of field checks"
+      site_scope: "All field teams and suppliers delivering scoped readings"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Equipment register, calibration and job records"
+    - protocol_id: cp_battery
+      process_id: "field_observation"
+      flow_role: "alkaline_cell"
+      record_type: "Consumable issue and return ledger"
+      raw_fields: "Equipment and serial ID, chemistry, size, date, issue count, unused returns, disposition and supplier contents"
+      collection_method: "Reconcile dated issue and return records with actual battery replacements and supplier packaging. Identify any cells included in asset supply."
+      unit: "Item(s)"
+      frequency: "Each issue or return"
+      temporal_coverage: "Deployment preparation through retrieval"
+      site_scope: "Campaign equipment and stock locations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Issue log, product specification and supplier coverage"
+    - protocol_id: cp_levels
+      process_id: "field_observation"
+      flow_role: "hydrological_evidence"
+      record_type: "Station, calibration and raw time-series records"
+      raw_fields: "Station and sensor serial ID, coordinates, reference point and vertical datum, timestamps and time zone, intervals, manual depths, water and atmospheric pressures, dry/saturated or failed periods, offsets, calibration and historical provenance"
+      collection_method: "Audit raw files, datum ties, spatial representativeness and clock alignment of barometric measurements, manual check readings and historical record provenance. Keep field, archive, corrected and inferred data distinguishable."
+      unit: "m, Pa, time"
+      frequency: "Each visit, logged interval and source import"
+      temporal_coverage: "Declared monitoring window and separately dated archival series"
+      site_scope: "All in-scope observation points and reference pressure station"
+      aggregation_rule: "By site, station, time window and observation class, with records linked to the campaign"
+      quality_evidence: "Sensor and site metadata, raw and corrected files, clock and datum checks, coverage flags"
+    - protocol_id: cp_model_energy
+      process_id: "model_delivery"
+      flow_role: "model_electricity"
+      record_type: "Compute and delivery electricity log"
+      raw_fields: "IDs of jobs and meters, site and supply interface, kWh, operating time and measured equipment load, overlap with field and desk work, hosted scope"
+      collection_method: "Reconcile local meters and job allocation, and match supplier-supplied activity evidence to the scoped computations and access period."
+      unit: "kWh"
+      frequency: "Each metered interval or job"
+      temporal_coverage: "Data handling through accepted handoff"
+      site_scope: "Actual workstation or hosting facilities"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Meter, compute and provider coverage record"
+    - protocol_id: cp_model_evidence
+      process_id: "model_delivery"
+      flow_role: "conceptual_model_checks"
+      record_type: "Site evidence and version log"
+      raw_fields: "Research question, site and model version, hypotheses, predicted patterns, supporting and conflicting observations, missing intervals, usable time/site coverage, plausibility checks, reviewer and change record"
+      collection_method: "Cross-link site geology and topography, corrected series, manual water levels, rainfall or land cover used, and explicit alternative explanations. Record comparison limits and how the reviewer treated conflicting evidence."
+      unit: "Evidence IDs and physical units of the original records"
+      frequency: "Each model revision and delivery"
+      temporal_coverage: "Desk interpretation through recipient handoff"
+      site_scope: "Each declared comparison system"
+      aggregation_rule: "Relation of site observations, inferences and unresolved tests to the single accepted campaign"
+      quality_evidence: "Reproducible evidence index, versions and documented review"
+    - protocol_id: cp_disposition
+      process_id: "equipment_closeout"
+      flow_role: "retired_depth_logger; spent_alkaline_cell"
+      record_type: "Asset closeout and waste receipt"
+      raw_fields: "Device and collection IDs, chemistry when applicable, actual retrieval or transfer date, physical status, net kg by waste type, holder, destination and included treatment activities"
+      collection_method: "Reconcile retrieval and return records with weights and actual treatment receipts. Verify any retained equipment, spent cells in devices and allocation across user campaigns."
+      unit: "kg"
+      frequency: "Each handoff, retrieval or retention decision"
+      temporal_coverage: "Instrument assignment through documented closure or outstanding status"
+      site_scope: "Study, storage and receiving facilities"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Itemized closeout ledger and receiving facility records"
+  calculation_rules:
+    - id: campaign_totals
+      applies_to: "All inventory exchanges"
+      rule: "Sum directly recorded and evidenced allocated amounts for each distinct exchange over the declared campaign. Use the totals per reference flow after one package is accepted. Aborted, duplicate and reworked activities attributable to the campaign still consume resources."
+      inputs:
+        - "Stage records"
+        - "boundary reconciliation"
+        - cp_acceptance
+      output: "Exchange quantity per accepted service"
+      source_ids:
+        - eu-pef-2021
+    - id: field_kilometres
+      applies_to: "field_car"
+      rule: "For each actual leg multiply vehicle km by its verified campaign share. Sum dedicated and allocated legs once. Reconcile the allocation with route totals and exclude overlapping supplier transport from any second inventory."
+      inputs:
+        - cp_trip
+      output: "Attributed vehicle km per declared reference flow"
+      source_ids:
+        - natural-england-dune-hydrology-2014
+        - eu-pef-2021
+    - id: asset_share
+      applies_to: "dipwell; submerged_logger; barometric_logger; terrain_receiver; dip_meter; rain_gauge; moisture_profiler"
+      rule: "For each serial number or well divide attributable committed deployment days or comparable use hours by the verified lifetime activity in the same unit. Multiply this dimensionless fraction by the installed asset count and sum compatible asset rows separately. Unknown denominators are unresolved. Reconcile a shared barometer across campaigns before summing."
+      inputs:
+        - cp_deployment
+        - cp_instrument_use
+      output: "Attributed asset equivalents in Item(s) per declared reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: energy_mj
+      applies_to: "desk_electricity; model_electricity"
+      rule: "Multiply assigned kWh by 3.6 to obtain MJ after supply reconciliation."
+      inputs:
+        - cp_desk_energy
+        - cp_model_energy
+      output: "MJ per declared reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: correct_groundwater_head
+      applies_to: "Tracked groundwater series"
+      rule: "For a non-vented sensor, subtract time-aligned atmospheric pressure from absolute submerged pressure. For raw pressure in Pa divide the difference by water density times gravitational acceleration in consistent SI units, documenting the density and gravity basis or the verified manufacturer conversion. Add head to the surveyed sensor elevation. For manual readings subtract depth below the marked measuring point from that point’s surveyed elevation. Preserve the common datum, offsets, timestamps and gap flags, and check coincident manual and logger readings."
+      inputs:
+        - cp_levels
+      output: "Water-level elevations in m on the stated datum, with time and quality flags"
+      source_ids:
+        - natural-england-dune-hydrology-2014
+    - id: reconcile_device_fate
+      applies_to: "retired_depth_logger; spent_alkaline_cell"
+      rule: "Reconcile asset and battery issue counts with retrieved, reusable, retained, lost and discarded counts. Where discarded, use documented net masses and verified attribution and treatment boundaries. Resolve or disclose discrepancies. Never count an integrated spent cell in two waste flows."
+      inputs:
+        - cp_deployment
+        - cp_battery
+        - cp_disposition
+      output: "Attributed kg by waste type per declared reference flow"
+      source_ids:
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: trace_monitoring_coverage
+      applies_to: "All observation systems"
+      requirement: "Record planned, deployed, recovered, missing and invalid intervals, and preserve gaps from outages, dry wells, inaccessible stations, sensor drift or unknown well location or elevation. Distinguish a verified zero or measured absence, no observation, rejected reading and modeled value. Show usable coverage against the planned interval and declare any infilling method and its decision impact."
+      evidence: "Station history, manual checks, calibration records and flagged time series"
+    - id: verify_conceptual_models
+      applies_to: "Groundwater hypotheses and comparison"
+      requirement: "Map observed groundwater, geological and topographic constraints to each model version. Evaluate consistency with available heads, directions, seasonal or event timing and possible boundaries, and record alternative explanations and contradictory data. Distinguish measurement-supported checks, data used to construct the model and independent checking when available, and inference-only sites. Use comparable evidence windows and metrics to draw contrasts, or state the limits. An accepted inconclusive result does not establish a validated predictive model."
+      evidence: "Versioned site models and evidence matrix, comparison audit and documented review"
+    - id: qualify_inventory
+      applies_to: "Actual exchanges and asset shares"
+      requirement: "Verify delivered work, the exact exchange identity, property and unit, purchased-work and equipment contents, geographic and temporal matching, and overlap between suppliers and foreground. Disclose incomplete quantity evidence, treatment links or asset life. Hourly consultant fees, license fees and zero-cost sharing do not measure physical flows."
+      evidence: "Dated inventories, meters, route logs, equipment ledger, supplier boundary statements and waste records"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "Study eligibility"
+    rule: "Confirm an agreed novel and uncertain groundwater question with a systematic planned field-to-model comparison across the declared dune wetland systems. Check that standalone vegetation, compliance, routine surveying, consultancy and engineering tasks are separated."
+    source_ids:
+      - unsd-cpc3-earth-environment-2025
+      - oecd-frascati-2015
+      - natural-england-dune-hydrology-2014
+  - rule_id: validate_reference
+    applies_to: "Commission and output"
+    rule: "Check exactly one accepted package and version per declared campaign and a traceable recipient decision against the agreed evidence criteria. A publicly available report alone establishes neither acceptance of the modeled boundary nor the inventory quantities."
+    source_ids:
+      - natural-england-dune-commission-2014
+      - natural-england-dune-hydrology-2014
+  - rule_id: validate_field_inference
+    applies_to: "Field observations, archives and models"
+    rule: "Verify point and time alignment, datum, reference and manual checks and appropriate correction of pressure records when used. Each compared site must identify the evidence basis, gaps, competing explanations and limits of the interpretation. Flag unsupported predictive, causal or observed claims and undisclosed gaps."
+    source_ids:
+      - natural-england-dune-hydrology-2014
+  - rule_id: validate_physical_account
+    applies_to: "Vehicles, assets, energy and disposition"
+    rule: "Check actual vehicle and routing evidence, whole-trip and meter balances, asset shares and documented lifetime bases, and separation of battery and equipment waste. Reconcile foreground rows with supplier inventories. Mark evidence gaps as unresolved and unsupported zeros as incomplete. A groundwater observation or a research recommendation does not provide an elementary exchange or credit."
+    source_ids:
+      - natural-england-dune-hydrology-2014
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "Inventory of one accepted comparative groundwater research service campaign"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "As a scope-matched commissioned R&D input. Compare only packages with compatible research function, observation coverage, landscape, evidence requirements, primary and historical data mix and boundary choices."
+  excluded_use: "Generic ecology, monitoring, consultation, remediation or engineering dataset, unit of groundwater supplied, universal per-site factor, validated groundwater forecast or avoided-impact claim"
+  required_metadata: "Commission and acceptance IDs, site and station inventory, monitoring period, datum, field and study scope, evidence classifications, instrument ledger, shared resource reconciliation and linked supplier coverage"
+  required_quality_disclosure: "Observation gaps and evidence limitations, restricted data access, inadequate or unknown assets or quantities, inferred sites, source vintages, uncertainty of shared trips and energy, and downstream comparability limits"
+  update_trigger: "Material change in commission or site set, monitoring window or method, verification criteria, outsourced coverage, transport, equipment or disposition"
+data_sources:
+  - id: "unsd-cpc3-earth-environment-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, printed p. 404, subclass 81114. Adjacent boundaries pp. 405–406 (81121, 81125, 81131), 407 (81152), 426–427 (83411, 83421) and 434–435 (83931). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=404"
+    used_for: "Classification and separation of commissioned hydrological research from adjacent services"
+  - id: "natural-england-dune-commission-2014"
+    type: "official_guidance"
+    reference: "Natural England, NECR153 publication record, 14 August 2014, memorandum-of-agreement description and report and annex index. https://publications.naturalengland.org.uk/publication/5447757800144896"
+    used_for: "Actual recipient, institutional providers, commissioned work and delivery"
+  - id: "natural-england-dune-hydrology-2014"
+    type: "literature"
+    reference: "Stratford et al., Natural England Commissioned Report NECR153, 2014. Foreword (PDF p. 3); Executive Summary, Hydrological investigation (PDF pp. 8–9); §1 and Table 1 (PDF pp. 16–20); §§3.2.1–3.2.7 and Fig. 2 (PDF pp. 32–34); §6.2 and Figs. 15–16 (PDF pp. 70–73); §6.3 (PDF p. 74); §8 (PDF p. 76) and Appendix 8 (PDF p. 98). https://publications.naturalengland.org.uk/file/5658059917492224"
+    used_for: "Research question and tasks, shared field work, surveying and pressure measurement, co-located observations, provenance and conceptual-model limits. Historical examples do not establish new campaign LCI quantities."
+  - id: "oecd-frascati-2015"
+    type: "official_guidance"
+    reference: "OECD Frascati Manual 2015, Chapter 2, §§2.5–2.8 and 2.13–2.20 (R&D concept and criteria). https://doi.org/10.1787/9789264239012-en"
+    used_for: "Novelty, uncertainty, systematic work and evidence transfer"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279, Annex I §§4.4 and 4.5–4.6. https://environment.ec.europa.eu/publications/recommendation-use-environmental-footprint-methods_en"
+    used_for: "Evidence for supply, logistics and data quality; subdivision and physical attribution principles applied to the campaign"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:94bbb8fa1251f8656d3ad6757b6c29376f7236116b48f38b62d43e360ddfeb3d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6868"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6868
+          line: 61
+          column: 1
+        end:
+          offset: 10279
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorization defines the question, comparator, geographic scope, expected handoff and what wells, instruments, maps and records are already available |\n| starting_condition_role | Entry point for foreground attribution and review of reused infrastructure and evidence |\n| product_classification_scope | Narrow scope of earth and environmental science R&D within CPC 3.0 81114 |\n| recursive_input_rule | Link purchased field, survey or computing work at its evidenced interface, or expand its exchanges once. Reuse of an existing dataset is identified separately from additional contracted data generation. |\n| upstream_dataset_requirement | Match the vehicle, equipment, battery, power supply and waste treatment to actual technology, geography, time and supplier coverage. Record overlap and remaining gaps at each interface. |\n| disclosure | Contract scope, campaign dates, station coverage, inherited assets and data, shared allocation, excluded work, model and evidence limits, waste and equipment routing |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| include_hydrology_cycle | Campaign activities | Include question definition, site and historical evidence review, reconnaissance, leveling and passive measurements, deployment and checks, data preparation, model evaluation and delivery. Include attributable unsuccessful visits, damaged sensors, repeat measurements and revisions within the accepted campaign, with retrieval and waste routing where attributable. | natural-england-dune-hydrology-2014; eu-pef-2021 |\n| separate_mixed_tasks | Mixed field and analytical work | Separate standalone botanical work and site management advice by task, travel leg and work record. Include any necessary co-located ecological observation only to the extent that the groundwater work uses it. Apply the shared-trip rule when the same journey supports both. | natural-england-dune-hydrology-2014; oecd-frascati-2015 |\n| retain_existing_boundaries | Reused observations and facilities | Distinguish previously collected observations from current commissioning-period measuring or digitization. Record inherited monitoring hardware and responsibility for new upkeep. Inventory actual incremental reuse work and the attributable share of used physical assets, and disclose historical generation outside the campaign, unless new work was contracted or performed for this research. | natural-england-dune-hydrology-2014; eu-pef-2021 |\n| separate_natural_water | Hydrological observations | Treat rainfall, in-situ groundwater level, natural recharge and inundation as research observations. The passive observation route has no groundwater withdrawal exchange from water-level measurement. Screen any actual ancillary abstraction, sample removal, discharges or physical site disturbance separately. A materially different active pumping or drilling route requires separate applicability review. | natural-england-dune-hydrology-2014 |\n| limit_downstream | Use of results | Exclude future management actions, abstraction decisions, drainage alterations, remediation and future condition monitoring undertaken outside the declared campaign. Do not claim avoided ecological damage or water-use credits from recommendations. | natural-england-dune-commission-2014; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 72
+          text: "# Commissioned research on groundwater regimes in English dune wetlands"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6868
+              line: 61
+              column: 1
+            end:
+              offset: 6889
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24416"
+      family: "allocation"
+      span:
+        start:
+          offset: 24416
+          line: 377
+          column: 1
+        end:
+          offset: 26933
+          line: 386
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| attribute_field_travel | Shared field trips | Assign dedicated and documented incremental legs directly to the work that required them. For inseparable legs use a physical driver tied to trip demand, such as logged task-specific on-site effort when it represents why the trip took place. Reconcile all task shares and unallocated km against actual route km and test a plausible alternate attribution when material. Unsupported shares remain unresolved. Petrol or fares documented as expenditures cannot substitute for measured distances or fuel quantities. | natural-england-dune-hydrology-2014; eu-pef-2021 |\n| attribute_asset_use | Wells, passive loggers and survey instruments | Subdivide identifiable consumables, repairs and use before allocating shared asset supply. Apply the share of committed deployment days for continuously stationed equipment or logged use hours for portable devices relative to evidenced comparable lifetime service in the same unit. Include attributable failed monitoring and reserved deployment where the asset was unavailable to other tasks. Split shared use before summing and disclose the service life evidence and sensitivity. Device battery-life or pressure-accuracy specifications do not establish the project use or lifetime denominator. | natural-england-dune-hydrology-2014; eu-pef-2021 |\n| attribute_shared_energy | Shared processing and charging | Use a separate submeter or logged jobs and observed operating-state power against meter totals. Reconcile desk study, modeling, instrument charging when it occurs, other projects and unresolved shares at the measured supply point. Use the covering provider inventory or its expanded resource data once. Document the unmeasured share and uncertainty where coverage is incomplete. | eu-pef-2021 |\n| preserve_service_bundle | Deliverables, research records and reusable assets | Keep models, tables, authorized datasets and annexes within the single accepted service package. Handoffs within the supplier team are internal. If an independently ordered service or product is transferred, subdivide its activities and review unresolved common burdens before declaring the standard one-output profile. Route actual retired instruments as waste and do not credit hypothetical material substitution or avoided wetland impacts. | natural-england-dune-commission-2014; natural-england-dune-hydrology-2014; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 72
+          text: "# Commissioned research on groundwater regimes in English dune wetlands"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24416
+              line: 377
+              column: 1
+            end:
+              offset: 24456
+              line: 377
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39068"
+      family: "validation"
+      span:
+        start:
+          offset: 39068
+          line: 422
+          column: 1
+        end:
+          offset: 40900
+          line: 431
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | Study eligibility | Confirm an agreed novel and uncertain groundwater question with a systematic planned field-to-model comparison across the declared dune wetland systems. Check that standalone vegetation, compliance, routine surveying, consultancy and engineering tasks are separated. | unsd-cpc3-earth-environment-2025; oecd-frascati-2015; natural-england-dune-hydrology-2014 |\n| validate_reference | Commission and output | Check exactly one accepted package and version per declared campaign and a traceable recipient decision against the agreed evidence criteria. A publicly available report alone establishes neither acceptance of the modeled boundary nor the inventory quantities. | natural-england-dune-commission-2014; natural-england-dune-hydrology-2014 |\n| validate_field_inference | Field observations, archives and models | Verify point and time alignment, datum, reference and manual checks and appropriate correction of pressure records when used. Each compared site must identify the evidence basis, gaps, competing explanations and limits of the interpretation. Flag unsupported predictive, causal or observed claims and undisclosed gaps. | natural-england-dune-hydrology-2014 |\n| validate_physical_account | Vehicles, assets, energy and disposition | Check actual vehicle and routing evidence, whole-trip and meter balances, asset shares and documented lifetime bases, and separation of battery and equipment waste. Reconcile foreground rows with supplier inventories. Mark evidence gaps as unresolved and unsupported zeros as incomplete. A groundwater observation or a research recommendation does not provide an elementary exchange or credit. | natural-england-dune-hydrology-2014; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 72
+          text: "# Commissioned research on groundwater regimes in English dune wetlands"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39068
+              line: 422
+              column: 1
+            end:
+              offset: 39090
+              line: 422
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_hydrology_cycle"
+      identity_kind: "explicit"
+      unit_id: "normative_6868"
+      source_span:
+        start:
+          offset: 8066
+          line: 76
+          column: 1
+        end:
+          offset: 8533
+          line: 76
+          column: 468
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_mixed_tasks"
+      identity_kind: "explicit"
+      unit_id: "normative_6868"
+      source_span:
+        start:
+          offset: 8534
+          line: 77
+          column: 1
+        end:
+          offset: 8925
+          line: 77
+          column: 392
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "retain_existing_boundaries"
+      identity_kind: "explicit"
+      unit_id: "normative_6868"
+      source_span:
+        start:
+          offset: 8926
+          line: 78
+          column: 1
+        end:
+          offset: 9437
+          line: 78
+          column: 512
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "separate_natural_water"
+      identity_kind: "explicit"
+      unit_id: "normative_6868"
+      source_span:
+        start:
+          offset: 9438
+          line: 79
+          column: 1
+        end:
+          offset: 9937
+          line: 79
+          column: 500
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "limit_downstream"
+      identity_kind: "explicit"
+      unit_id: "normative_6868"
+      source_span:
+        start:
+          offset: 9938
+          line: 80
+          column: 1
+        end:
+          offset: 10277
+          line: 80
+          column: 340
+    - pointer: "/allocation_rules/0"
+      rule_id: "attribute_field_travel"
+      identity_kind: "explicit"
+      unit_id: "normative_24416"
+      source_span:
+        start:
+          offset: 24529
+          line: 381
+          column: 1
+        end:
+          offset: 25140
+          line: 381
+          column: 612
+    - pointer: "/allocation_rules/1"
+      rule_id: "attribute_asset_use"
+      identity_kind: "explicit"
+      unit_id: "normative_24416"
+      source_span:
+        start:
+          offset: 25141
+          line: 382
+          column: 1
+        end:
+          offset: 25860
+          line: 382
+          column: 720
+    - pointer: "/allocation_rules/2"
+      rule_id: "attribute_shared_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_24416"
+      source_span:
+        start:
+          offset: 25861
+          line: 383
+          column: 1
+        end:
+          offset: 26316
+          line: 383
+          column: 456
+    - pointer: "/allocation_rules/3"
+      rule_id: "preserve_service_bundle"
+      identity_kind: "explicit"
+      unit_id: "normative_24416"
+      source_span:
+        start:
+          offset: 26317
+          line: 384
+          column: 1
+        end:
+          offset: 26931
+          line: 384
+          column: 615
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_39068"
+      source_span:
+        start:
+          offset: 39163
+          line: 426
+          column: 1
+        end:
+          offset: 39562
+          line: 426
+          column: 400
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_39068"
+      source_span:
+        start:
+          offset: 39563
+          line: 427
+          column: 1
+        end:
+          offset: 39948
+          line: 427
+          column: 386
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_field_inference"
+      identity_kind: "explicit"
+      unit_id: "normative_39068"
+      source_span:
+        start:
+          offset: 39949
+          line: 428
+          column: 1
+        end:
+          offset: 40378
+          line: 428
+          column: 430
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_physical_account"
+      identity_kind: "explicit"
+      unit_id: "normative_39068"
+      source_span:
+        start:
+          offset: 40379
+          line: 429
+          column: 1
+        end:
+          offset: 40898
+          line: 429
+          column: 520
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6868"
+      source_span:
+        start:
+          offset: 6868
+          line: 61
+          column: 1
+        end:
+          offset: 6889
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6868"
+      source_span:
+        start:
+          offset: 6917
+          line: 65
+          column: 1
+        end:
+          offset: 7993
+          line: 72
+          column: 183
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24416"
+      source_span:
+        start:
+          offset: 24416
+          line: 377
+          column: 1
+        end:
+          offset: 24456
+          line: 377
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39068"
+      source_span:
+        start:
+          offset: 39068
+          line: 422
+          column: 1
+        end:
+          offset: 39090
+          line: 422
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:94bbb8fa1251f8656d3ad6757b6c29376f7236116b48f38b62d43e360ddfeb3d"
+  generated_content_sha256: "sha256:a627a00a68046f96879ad86a5a5772e085bd1292dddcfacf998429bbd8f283d6"

@@ -1,10 +1,841 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85522"
-  title: "Intermediation services for retail trade of food, beverages and tobacco"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-food-beverages-and-tobacco"
+  classification_refs: "CPC 3.0 85522, narrower than the full subclass"
+  covered_products: "Paid marketplace intermediation of a retained domestic order line of new shelf-stable prepacked sweet biscuits sold by a professional retailer to a household customer"
+  excluded_products: "Merchant own sale and physical distribution, food production or use, wholesale, cross-border or private sales, prepared meals, stand-alone advertising and food advice"
+  representative_product: "One eligible order line with verified item receipt and reconciled payment, marketplace consideration, payout and retention"
+  production_route: "Publish and support a scoped offer → connect the counterparties and process paid checkout → reconcile receipt, any attributable issues and final retained line"
+  market_state: "Delivered and retained paid order line with applicable marketplace service completion evidenced"
+functional_unit:
+  what: "Provide one paid domestic marketplace connection service for a household order line of prepacked shelf-stable sweet biscuits"
+  how_much: "One paid and retained order line of one declared listing and pack variant, regardless of units in the line"
+  how_well: "Verify business seller and household roles, matching listing and buyer order, actual receipt, marketplace fee or settlement evidence and reconciled final retention"
+  how_long_or_cycle: "From first attributable offer preparation or connection activity through the documented delivery, settlement and closure of the line after its applicable correction or return period"
+  reference_flow_link: "retained_line"
+system_boundary:
+  rules:
+    - rule_id: boundary_marketplace
+      applies_to: "foreground_system_boundary"
+      rule: "Include the marketplace's attributable catalogue display and update, listing and order connection, paid checkout, transaction and payout reconciliation, and support through retained closure when performed. Keep sale by the retailer and the underlying goods identity separate."
+      source_ids:
+        - unsd-cpc-biscuit-intermediation-2025
+        - ebay-uk-marketplace-agreement
+        - ebay-2025-connection-service
+    - rule_id: boundary_product_information
+      applies_to: "foreground_system_boundary"
+      rule: "Account for platform work on verified pack or listing condition updates, and actual packaging damage, lot, date, cancellation, refund or return messages and corrections. Require evidence that the intermediary performed the work and reconcile it to the order line. Separate product suitability and related advice and the seller's own service."
+      source_ids:
+        - ebay-uk-biscuit-listing-393043646958
+        - ebay-uk-marketplace-agreement
+    - rule_id: boundary_retained_receipt
+      applies_to: "foreground_system_boundary"
+      rule: "Close at the reconciled paid and retained status after verified receipt and the applicable correction or return period. Match the platform and merchant records and verify compensation, credits and payout. A first-person comment can corroborate receipt of its exact item but cannot establish settlement, absence of later changes or domestic destination."
+      source_ids:
+        - ebay-uk-biscuit-listing-393043646958
+        - ebay-uk-business-fees
+        - ebay-2025-connection-service
+    - rule_id: boundary_disjoint_services
+      applies_to: "foreground_system_boundary"
+      rule: "Keep goods production, retailer inventory and packing, fulfilment, carrier operations, purchaser use and food waste outside the marketplace service. Include only attributable marketplace administration of such cases and deduplicate any bundled provider work. Separately scoped advertising, shipping and merchant activities have their own inventories."
+      source_ids:
+        - unsd-cpc-biscuit-intermediation-2025
+        - ebay-uk-marketplace-agreement
+        - ebay-2025-connection-service
+boundary_abstraction:
+  declared_starting_condition: "First documented offer presentation, catalogue update or connection activity attributable or allocable to the specific line"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Paid marketplace intermediation for one retained domestic household order line of prepacked sweet biscuits"
+  recursive_input_rule: "Count attributable listing, checkout, payment processing and case coordination resources once. Purchased workload inventory ends where provider coverage ends. Merchant inventory, goods, transport and its physical packaging remain separate systems."
+  upstream_dataset_requirement: "Verify applicable supply geography and voltage, equipment manufacture and purchased hosting or processing units, supplier scope and time. Report unavailable or duplicated coverage."
+  disclosure: "Product and pack variant, professional retailer and consumer roles, domestic geography, dated receipt and settlement and retention, intermediary work period and actual after-order support, allocation and evidence gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed retained sweet-biscuit retail intermediation order line"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Marketplace and exact offer item and variant"
+    - "professional retailer and household consumer role"
+    - "domestic origin and destination status"
+    - "item class and pack description and condition"
+    - "dated order and receipt evidence"
+    - "settlement and retained closure status"
+    - "documented packaging or lot or date issues and rework status"
+    - "activity scope and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_closed_line
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count a paid retained line using cp_closed_line only when exact variant, receipt and settlement reconcile. Where a partial adjustment occurred document what was retained, its settlement and issue closure."
+  - id: physical_energy
+    applies_to: "catalogue_electricity, checkout_electricity, support_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record actual electricity with a matched supply geography, site and period. Convert energy units with a documented factor while preserving the accepted line denominator."
+  - id: service_and_equipment_units
+    applies_to: "service_hosting, payment_processing, support_workstation"
+    required_property_ref:
+      name: "Time or number of items"
+      uuid: ""
+    required_unit: "h or Item(s)"
+    rule: "Measure hosted resource hours and processing events on their actual service bases. A workstation manufacturing share uses attributable use over documented lifetime use."
+process_map:
+  - id: catalogue
+    name: "Maintain and present the eligible offer"
+    inclusion: "required"
+    inclusion_condition: "Attributable listing and detail activities are identified"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: connect
+    name: "Connect counterparties and support paid checkout"
+    inclusion: "required"
+    inclusion_condition: "The declared order line is paid and attributable operations are recorded"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Reconcile receipt, support and retained closure"
+    inclusion: "required"
+    inclusion_condition: "Receipt, settlement and closure records are matched"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: catalogue
+    label: "Maintain and present the eligible offer"
+    inputs:
+      product:
+        - row_id: catalogue_electricity
+          role: "Catalogue alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for actual platform catalogue, content maintenance and listing presentation power. Relate shared platform periods to the scoped listing and reconcile allocation across other lines and services."
+          amount:
+            expression: "Attributable measured catalogue electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_catalogue_power
+              source_ids: []
+            ranges: []
+        - row_id: service_hosting
+          role: "Purchased marketplace computing hosting"
+          name: "Marketplace server hosting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "When marketplace hosting is purchased, record actual attributable compute-resource use across covered work. Identify supplier region, service resource profile, data storage and network boundaries. Reconcile included energy and equipment with any direct platform quantities."
+          amount:
+            expression: "Attributable hosted compute-resource hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosting
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: connect
+    label: "Connect counterparties and support paid checkout"
+    inputs:
+      product:
+        - row_id: checkout_electricity
+          role: "Connection and checkout alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record attributable electricity for actual basket, listing-to-order connection and paid checkout activity. Shared basket or backend events require a matched resource driver and recorded split across lines and services."
+          amount:
+            expression: "Attributable measured checkout electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_checkout_power
+              source_ids: []
+            ranges: []
+        - row_id: payment_processing
+          role: "Purchased electronic payment processing"
+          name: "Checkout electronic payment processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include separately purchased processing only when it supports the actual paid line and a compatible supplier profile exists. Reconcile processing, documented correction or reprocessing, and the scope of included infrastructure. The payment record confirms the transaction and its monetary amount has no inventory quantity role."
+          amount:
+            expression: "Attributable delivered payment processing events per reference flow."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_payment
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Reconcile receipt, support and retained closure"
+    inputs:
+      product:
+        - row_id: support_electricity
+          role: "Closure and support alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for actual marketplace power for receipt and case checking, records and any attributable corrections or support. Preserve operator, stage and supplier boundaries. Exclude electricity already covered by another counted site or platform service."
+          amount:
+            expression: "Attributable measured closure and support electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_close_power
+              source_ids: []
+            ranges: []
+        - row_id: support_workstation
+          role: "Marketplace support workstation manufacture share"
+          name: "Desktop support workstation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When a workstation is used for eligible support, include its verified manufacture share once using actual attributable use and supported lifetime use. Account for operational power within its actual meter scope."
+          amount:
+            expression: "Attributable workstation manufacturing share per reference flow."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retained_line
+          role: "Completed retained sweet-biscuit retail intermediation order line"
+          name: "Completed retained sweet-biscuit retail intermediation order line"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the line after verifying its declared domestic retail route, receipt of the eligible product, reconciled marketplace consideration and merchant payout, and closure with retained goods. Obtain the exact line and any adjustments affecting its final status."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_closed_line
+              source_ids:
+                - ebay-uk-biscuit-listing-393043646958
+                - ebay-2025-connection-service
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_first
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign actual line-specific activity directly. Subdivide mixed workloads by listing, checkout or support where feasible. Keep unrelated listings and orders, advertising, merchant activity and carrier work in the common totals wherever they also use a shared resource."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: resource_drivers
+    applies_to: "foreground_burden_allocation"
+    rule: "Allocate remaining shared resources using actual compute, occupancy or measured workload drivers. Record the numerator, denominator and matching period. For multi-line checkout verify the burden associated with the eligible line and document other lines, unsuccessful events and retry work. Financial amounts, goods mass and retail margin do not allocate physical work."
+    source_ids:
+      - ghg-product-standard-2011
+      - ebay-2025-connection-service
+  - rule_id: deduplicate
+    applies_to: "foreground_burden_allocation"
+    rule: "Reconcile provider bundles and actual listing, checkout and support event coverage before scoring extra inputs. Count each retained line only once, even if multiple payments or adjustments are documented. Track material unsuccessfully retained lines and related work separately."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_catalogue_power
+      process_id: "catalogue"
+      flow_role: "catalogue_electricity"
+      record_type: "Meter and content activity records"
+      raw_fields: "Site, supply, period, measured kWh, activity and total usage driver"
+      collection_method: "Match measured power to scoped listing work and separately identify shared resource use"
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Actual attributable catalogue activity period"
+      site_scope: "Identified marketplace sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, supply proof and attributable activity log"
+    - protocol_id: cp_hosting
+      process_id: "catalogue"
+      flow_role: "service_hosting"
+      record_type: "Provider workload and boundary records"
+      raw_fields: "Provider region, workload hours, capacity profile, scope and shared use"
+      collection_method: "Match actual attributable resource hours to the supplier inventory and reconcile bundle overlap"
+      unit: "h"
+      frequency: "Each billed or measured workload period"
+      temporal_coverage: "In-scope activity window"
+      site_scope: "Actual provider regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier measurement and compatible resource boundary"
+    - protocol_id: cp_checkout_power
+      process_id: "connect"
+      flow_role: "checkout_electricity"
+      record_type: "Power and checkout records"
+      raw_fields: "Meter, supply, period, kWh, line workload and corresponding total, previous allocations"
+      collection_method: "Reconcile line and batch work with attributable metered resources and separate supplier scopes"
+      unit: "kWh"
+      frequency: "Each measured or billed interval"
+      temporal_coverage: "Basket and checkout activity period"
+      site_scope: "Covered marketplace processing locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter records and line activities with matched allocation driver"
+    - protocol_id: cp_payment
+      process_id: "connect"
+      flow_role: "payment_processing"
+      record_type: "Processing contract and completion events"
+      raw_fields: "Processing role, route, line key, event status, adjustments and bundled scope"
+      collection_method: "Match delivered provider events to the paid line and reconcile eligible separate coverage and distinct events"
+      unit: "Item(s)"
+      frequency: "Each attributable completed event"
+      temporal_coverage: "Paid line and related adjustment period"
+      site_scope: "Identified provider service coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted processing confirmation and matching supplier inventory"
+    - protocol_id: cp_close_power
+      process_id: "close"
+      flow_role: "support_electricity"
+      record_type: "Meter, bill and case activity records"
+      raw_fields: "Site, supply, kWh, period, receipt and support activity, common totals"
+      collection_method: "Verify actual line support and closure work, attributing shared power without repeating prior assignments"
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Receipt and any support through closure"
+      site_scope: "Actual platform support sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Site metering and traceable issue or closure work evidence"
+    - protocol_id: cp_workstation
+      process_id: "close"
+      flow_role: "support_workstation"
+      record_type: "Equipment register and actual use log"
+      raw_fields: "Configuration, assigned use, lifetime usage, work and location"
+      collection_method: "Match attributable use with verified total lifetime-use basis and compatible manufacture"
+      unit: "Item(s)"
+      frequency: "Each covered device and line"
+      temporal_coverage: "In-scope support activities"
+      site_scope: "Actual operator equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset, activity and lifespan evidence and linked manufacture inventory"
+    - protocol_id: cp_closed_line
+      process_id: "close"
+      flow_role: "retained_line"
+      record_type: "Matched dated order, receipt and settlement records"
+      raw_fields: "Order and line keys, listing and variant, roles, domestic route, receipt, compensation and payout references, correction and final return state"
+      collection_method: "Match approved domestic and product scope to independent receipt and reconciled dated settlement and closure. Retain only approved redacted evidence."
+      unit: "Item(s)"
+      frequency: "Once per qualifying retained line"
+      temporal_coverage: "Offer activity through final line closure"
+      site_scope: "Marketplace, merchant and recipient records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matching dated order, receipt, retained compensation and payout, credit and retention records"
+  calculation_rules:
+    - id: count_retained
+      applies_to: "retained_line"
+      rule: "Count one once cp_closed_line confirms the eligible receipt, paid service and retained status. Linked remediation, replacement and pack quantities do not increase the accepted line count."
+      inputs:
+        - cp_closed_line
+      output: "Accepted count in Item(s)"
+      source_ids: []
+    - id: physical_resource_share
+      applies_to: "catalogue_electricity, service_hosting, checkout_electricity, payment_processing, support_electricity, support_workstation"
+      rule: "Sum measured direct amounts and disjoint shared portions. For each common resource multiply the measured total by scoped driver usage divided by corresponding total measured driver usage. Apply the supported lifetime-use denominator to manufacture. Divide totals by retained eligible line count and preserve numerator units."
+      inputs:
+        - cp_catalogue_power
+        - cp_hosting
+        - cp_checkout_power
+        - cp_payment
+        - cp_close_power
+        - cp_workstation
+        - cp_closed_line
+      output: "Each recorded exchange per reference flow in its original unit"
+      source_ids:
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: quality_exact_line
+      applies_to: "retained_line"
+      requirement: "Match the exact item and eligible variant, order line and counterparties, domestic route, physical receipt and reconciled final retention and marketplace settlement. Keep consumer identity, address and payment information out of public evidence."
+      evidence: "Redacted dated order and receipt records, scope and closure evidence"
+    - id: quality_food_metadata
+      applies_to: "retained_line"
+      requirement: "Retain only available product pack or condition data and actual intermediary cases about packaging, lot or dates. Mark unavailable records without deriving safety, health or product suitability findings."
+      evidence: "Listing revision, matched product record and redacted case trail"
+    - id: quality_coverage
+      applies_to: "all inventory rows"
+      requirement: "Validate actual resource quantity, unit, geography, period and inclusion boundaries. Document materially missing activity, estimated shares and upstream coverage separately from verified absence."
+      evidence: "Measured, supplier or approved allocation records and documented limitations"
+validation_rules:
+  - rule_id: validate_eligible
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require one domestic business-to-household marketplace line with verified eligible prepacked biscuits, actual receipt, net retained goods and reconciled commercial service and payout. Check intermediary and retailer roles and reject unclosed or fully reversed lines as accepted outputs."
+    source_ids:
+      - unsd-cpc-biscuit-intermediation-2025
+      - ebay-uk-marketplace-agreement
+      - ebay-uk-business-fees
+  - rule_id: validate_exact_evidence
+    applies_to: "foreground_dataset_conformance"
+    rule: "Bind evidence to this item, variant and line. Keep merchant-specific item feedback distinct from other sales and shared reviews. Do not infer country of receipt, settlement, fee or retention from public listing data or published terms."
+    source_ids:
+      - ebay-uk-biscuit-listing-393043646958
+      - ebay-uk-business-fees
+  - rule_id: validate_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Validate one Item(s) as the denominator and distinct physical or supplier service units as numerators. Check disjoint provider boundaries and keep goods, stock, physical packaging, logistics and consumer flows in separate inventories."
+    source_ids:
+      - ghg-product-standard-2011
+      - ebay-2025-connection-service
+  - rule_id: validate_limits
+    applies_to: "foreground_dataset_conformance"
+    rule: "Distinguish measured, affected, missing and out-of-scope resources and note any omitted intermediary rework. Withhold a complete footprint claim where material amounts or upstream scope remain unresolved."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Unit process or linked foreground model for one concluded paid domestic marketplace intermediation line for prepacked sweet biscuits"
+  downstream_use: "Environmental inventory of a comparably scoped marketplace connection and closure service"
+  allowed_use: "Equivalent professional retail route, product and pack class, geographic setting and retention boundary, with compatible operator and supplier coverage"
+  excluded_use: "Goods manufacture, food characteristics or safety assessment, product suitability, physical sale and fulfilment, household consumption and waste, or unrelated platform lines"
+  required_metadata: "Matched reference qualifiers, dated condition and order scope, actual receipt and closure, role boundaries and operations, upstream source and resource allocations"
+  required_quality_disclosure: "Actual and estimated usage, seller and supplier exclusions, case coverage, missing closure evidence or amounts, and limits on completeness"
+  update_trigger: "Change in product or pack scope, seller or platform role, payment or returns handling, delivery and closure, allocation or evidence coverage"
+data_sources:
+  - id: "unsd-cpc-biscuit-intermediation-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451), p. 451 subclass 85522, p. 334 subclass 62325, p. 104 subclass 23420"
+    used_for: "Distinct marketplace service, Internet bakery-product retail trade and underlying sweet biscuits"
+  - id: "ebay-uk-biscuit-listing-393043646958"
+    type: "dataset"
+    reference: "[eBay UK item 393043646958](https://www.ebay.co.uk/itm/393043646958), title and item specifics, seller business CRN and Seller Feedback under This item"
+    used_for: "Exact prepacked product, registered retailer and verified same-item receipt evidence, with no transaction ledger or buyer location"
+  - id: "uk-retailer-12736901"
+    type: "official_guidance"
+    reference: "[UK Companies House, TRI BROTHERS ENTERPRISE UK LTD, 12736901](https://find-and-update.company-information.service.gov.uk/company/12736901), overview and Nature of business"
+    used_for: "Registry identity and mail order or Internet retail activity"
+  - id: "uk-manufacturer-sc063233"
+    type: "official_guidance"
+    reference: "[UK Companies House, WALKER'S SHORTBREAD LTD, SC063233](https://find-and-update.company-information.service.gov.uk/company/SC063233), overview and Nature of business"
+    used_for: "Separate manufacturer and biscuit production activity"
+  - id: "ebay-uk-marketplace-agreement"
+    type: "official_guidance"
+    reference: "[eBay UK User Agreement](https://www.ebay.co.uk/help/policies/member-behaviour-policies/user-agreement?id=4259), About eBay"
+    used_for: "Buyer, seller and intermediary roles"
+  - id: "ebay-uk-business-fees"
+    type: "official_guidance"
+    reference: "[eBay UK Fees for business sellers](https://www.ebay.co.uk/help/selling/fees-credits-invoices/store-selling-fees?id=4809), Final value fees"
+    used_for: "Current marketplace fee and payout distinctions, without an evidenced historic charge"
+  - id: "ebay-2025-connection-service"
+    type: "literature"
+    reference: "[eBay Inc., FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/ebay-20251231.htm), Note 1, Revenue recognition and Marketplace revenues"
+    used_for: "Distinct connection, shipping and advertising obligations and recognition at payment"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf#page=65), Ch. 9, tables 9.1–9.2"
+    used_for: "Subdivision and verified causal resource allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:59c5166949b58ff23616ee931925910bb7d3714a952eaa4d6b9121c668e2b816"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7428"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7428
+          line: 61
+          column: 1
+        end:
+          offset: 10455
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First documented offer presentation, catalogue update or connection activity attributable or allocable to the specific line |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Paid marketplace intermediation for one retained domestic household order line of prepacked sweet biscuits |\n| recursive_input_rule | Count attributable listing, checkout, payment processing and case coordination resources once. Purchased workload inventory ends where provider coverage ends. Merchant inventory, goods, transport and its physical packaging remain separate systems. |\n| upstream_dataset_requirement | Verify applicable supply geography and voltage, equipment manufacture and purchased hosting or processing units, supplier scope and time. Report unavailable or duplicated coverage. |\n| disclosure | Product and pack variant, professional retailer and consumer roles, domestic geography, dated receipt and settlement and retention, intermediary work period and actual after-order support, allocation and evidence gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_marketplace` | Include the marketplace's attributable catalogue display and update, listing and order connection, paid checkout, transaction and payout reconciliation, and support through retained closure when performed. Keep sale by the retailer and the underlying goods identity separate. | unsd-cpc-biscuit-intermediation-2025, ebay-uk-marketplace-agreement, ebay-2025-connection-service |\n| `boundary_product_information` | Account for platform work on verified pack or listing condition updates, and actual packaging damage, lot, date, cancellation, refund or return messages and corrections. Require evidence that the intermediary performed the work and reconcile it to the order line. Separate product suitability and related advice and the seller's own service. | ebay-uk-biscuit-listing-393043646958, ebay-uk-marketplace-agreement |\n| `boundary_retained_receipt` | Close at the reconciled paid and retained status after verified receipt and the applicable correction or return period. Match the platform and merchant records and verify compensation, credits and payout. A first-person comment can corroborate receipt of its exact item but cannot establish settlement, absence of later changes or domestic destination. | ebay-uk-biscuit-listing-393043646958, ebay-uk-business-fees, ebay-2025-connection-service |\n| `boundary_disjoint_services` | Keep goods production, retailer inventory and packing, fulfilment, carrier operations, purchaser use and food waste outside the marketplace service. Include only attributable marketplace administration of such cases and deduplicate any bundled provider work. Separately scoped advertising, shipping and merchant activities have their own inventories. | unsd-cpc-biscuit-intermediation-2025, ebay-uk-marketplace-agreement, ebay-2025-connection-service |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 200
+              line: 8
+              column: 1
+            end:
+              offset: 270
+              line: 8
+              column: 71
+          text: "# Marketplace intermediation for prepacked sweet-biscuit retail orders"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7428
+              line: 61
+              column: 1
+            end:
+              offset: 7449
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17363"
+      family: "allocation"
+      span:
+        start:
+          offset: 17363
+          line: 214
+          column: 1
+        end:
+          offset: 18530
+          line: 222
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `direct_first` | Assign actual line-specific activity directly. Subdivide mixed workloads by listing, checkout or support where feasible. Keep unrelated listings and orders, advertising, merchant activity and carrier work in the common totals wherever they also use a shared resource. | ghg-product-standard-2011 |\n| `resource_drivers` | Allocate remaining shared resources using actual compute, occupancy or measured workload drivers. Record the numerator, denominator and matching period. For multi-line checkout verify the burden associated with the eligible line and document other lines, unsuccessful events and retry work. Financial amounts, goods mass and retail margin do not allocate physical work. | ghg-product-standard-2011, ebay-2025-connection-service |\n| `deduplicate` | Reconcile provider bundles and actual listing, checkout and support event coverage before scoring extra inputs. Count each retained line only once, even if multiple payments or adjustments are documented. Track material unsuccessfully retained lines and related work separately. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 200
+              line: 8
+              column: 1
+            end:
+              offset: 270
+              line: 8
+              column: 71
+          text: "# Marketplace intermediation for prepacked sweet-biscuit retail orders"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17363
+              line: 214
+              column: 1
+            end:
+              offset: 17403
+              line: 214
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24501"
+      family: "validation"
+      span:
+        start:
+          offset: 24501
+          line: 251
+          column: 1
+        end:
+          offset: 25866
+          line: 260
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_eligible` | Require one domestic business-to-household marketplace line with verified eligible prepacked biscuits, actual receipt, net retained goods and reconciled commercial service and payout. Check intermediary and retailer roles and reject unclosed or fully reversed lines as accepted outputs. | unsd-cpc-biscuit-intermediation-2025, ebay-uk-marketplace-agreement, ebay-uk-business-fees |\n| `validate_exact_evidence` | Bind evidence to this item, variant and line. Keep merchant-specific item feedback distinct from other sales and shared reviews. Do not infer country of receipt, settlement, fee or retention from public listing data or published terms. | ebay-uk-biscuit-listing-393043646958, ebay-uk-business-fees |\n| `validate_inventory` | Validate one Item(s) as the denominator and distinct physical or supplier service units as numerators. Check disjoint provider boundaries and keep goods, stock, physical packaging, logistics and consumer flows in separate inventories. | ghg-product-standard-2011, ebay-2025-connection-service |\n| `validate_limits` | Distinguish measured, affected, missing and out-of-scope resources and note any omitted intermediary rework. Withhold a complete footprint claim where material amounts or upstream scope remain unresolved. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 200
+              line: 8
+              column: 1
+            end:
+              offset: 270
+              line: 8
+              column: 71
+          text: "# Marketplace intermediation for prepacked sweet-biscuit retail orders"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24501
+              line: 251
+              column: 1
+            end:
+              offset: 24523
+              line: 251
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_marketplace"
+      identity_kind: "explicit"
+      unit_id: "normative_7428"
+      source_span:
+        start:
+          offset: 8635
+          line: 76
+          column: 1
+        end:
+          offset: 9039
+          line: 76
+          column: 405
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_product_information"
+      identity_kind: "explicit"
+      unit_id: "normative_7428"
+      source_span:
+        start:
+          offset: 9040
+          line: 77
+          column: 1
+        end:
+          offset: 9488
+          line: 77
+          column: 449
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_retained_receipt"
+      identity_kind: "explicit"
+      unit_id: "normative_7428"
+      source_span:
+        start:
+          offset: 9489
+          line: 78
+          column: 1
+        end:
+          offset: 9967
+          line: 78
+          column: 479
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_disjoint_services"
+      identity_kind: "explicit"
+      unit_id: "normative_7428"
+      source_span:
+        start:
+          offset: 9968
+          line: 79
+          column: 1
+        end:
+          offset: 10453
+          line: 79
+          column: 486
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_17363"
+      source_span:
+        start:
+          offset: 17457
+          line: 218
+          column: 1
+        end:
+          offset: 17773
+          line: 218
+          column: 317
+    - pointer: "/allocation_rules/1"
+      rule_id: "resource_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_17363"
+      source_span:
+        start:
+          offset: 17774
+          line: 219
+          column: 1
+        end:
+          offset: 18226
+          line: 219
+          column: 453
+    - pointer: "/allocation_rules/2"
+      rule_id: "deduplicate"
+      identity_kind: "explicit"
+      unit_id: "normative_17363"
+      source_span:
+        start:
+          offset: 18227
+          line: 220
+          column: 1
+        end:
+          offset: 18528
+          line: 220
+          column: 302
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible"
+      identity_kind: "explicit"
+      unit_id: "normative_24501"
+      source_span:
+        start:
+          offset: 24577
+          line: 255
+          column: 1
+        end:
+          offset: 24982
+          line: 255
+          column: 406
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_exact_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_24501"
+      source_span:
+        start:
+          offset: 24983
+          line: 256
+          column: 1
+        end:
+          offset: 25312
+          line: 256
+          column: 330
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_24501"
+      source_span:
+        start:
+          offset: 25313
+          line: 257
+          column: 1
+        end:
+          offset: 25632
+          line: 257
+          column: 320
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_24501"
+      source_span:
+        start:
+          offset: 25633
+          line: 258
+          column: 1
+        end:
+          offset: 25864
+          line: 258
+          column: 232
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7428"
+      source_span:
+        start:
+          offset: 7428
+          line: 61
+          column: 1
+        end:
+          offset: 7449
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7428"
+      source_span:
+        start:
+          offset: 7477
+          line: 65
+          column: 1
+        end:
+          offset: 8581
+          line: 72
+          column: 235
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17363"
+      source_span:
+        start:
+          offset: 17363
+          line: 214
+          column: 1
+        end:
+          offset: 17403
+          line: 214
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24501"
+      source_span:
+        start:
+          offset: 24501
+          line: 251
+          column: 1
+        end:
+          offset: 24523
+          line: 251
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:59c5166949b58ff23616ee931925910bb7d3714a952eaa4d6b9121c668e2b816"
+  generated_content_sha256: "sha256:ddb3187037c341ba58a86adfc3f8358fafe0775adad673beb6a1d93feafd6e1d"

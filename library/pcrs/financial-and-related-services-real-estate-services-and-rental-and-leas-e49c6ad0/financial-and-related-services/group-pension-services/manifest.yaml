@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.group-pension-services
 title:
-  en-US: "Group pension services"
-  zh-CN: null
-status: scaffold
+  en-US: "Group defined benefit pension buy-in coverage"
+  zh-CN: "团体确定给付养老金买入保险保障"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +28,61 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71313"
     title: "Group pension services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  identity_evidence:
+    evidence_kind: historical_authenticated_direct_read
+    evidence_ref: docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json
+    source_sha256: a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145
+    fresh_remote_verification: false
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    semantic_basis: "The counted item is one reconciled full calendar month of one trustee-held group buy-in tranche. Item(s) verifies count support only."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: reconciled_buy_in_month
+        reason_code: lookup_unavailable
+        explanation: "Verify a product flow for in-force group defined benefit pension buy-in coverage on the reconciled trustee-held tranche-month basis."
+      - row_id: office_electricity
+        reason_code: lookup_unavailable
+        explanation: "Match the actual electricity supply connection, voltage and deliverable regional product."
+      - row_id: data_centre_electricity
+        reason_code: lookup_unavailable
+        explanation: "Check actual metering boundary, geographic electricity supply and voltage."
+      - row_id: rented_compute
+        reason_code: lookup_unavailable
+        explanation: "Verify the purchased virtual compute technology, configuration, coverage, geography and activity unit."
+      - row_id: rented_storage
+        reason_code: lookup_unavailable
+        explanation: "Verify the purchased block storage class, redundancy, coverage, geography and compatible capacity-time unit."
+      - row_id: server_hardware
+        reason_code: lookup_unavailable
+        explanation: "Verify the actual server model or justified equivalent and its compatible manufacturing and device count scope."
+      - row_id: discarded_server
+        reason_code: lookup_unavailable
+        explanation: "Verify the observed server waste identity, measured mass and treatment stream before linking."
+  unresolved_inventory_support: "Obtain actual insurer and supplier cohort, activity and resource records, verify numerator properties and units, and substantiate any quantitative ranges. The public case has no such inventory records."
+  review_scope: "Proposed narrower CPC 3.0 71313 reference for UK occupational defined benefit group buy-in tranches held by trustees with both in-payment and deferred benefits at placement. This methodology covers the reconciled full operating month. Independent scientific and classification review is pending."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T14:21:05Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-011.md#cpc-71313
+    code: "71313"
+    mapping_type: narrower
+    scope: 英国职业设定受益养老金计划受托人持有的独立团体整体年金承保批次，承保建立时兼有已领取和递延权益。按保险人向受托人承担并完成核对的一整月保障交付计一次。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-011.json

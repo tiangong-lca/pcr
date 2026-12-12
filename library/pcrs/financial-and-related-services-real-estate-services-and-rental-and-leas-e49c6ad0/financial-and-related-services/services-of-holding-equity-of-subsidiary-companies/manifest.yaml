@@ -1,11 +1,12 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.services-of-holding-equity-of-subsidiary-companies
 title:
-  en-US: "Services of holding equity of subsidiary companies"
-  zh-CN: null
-status: scaffold
+  en-US: "Annual pure holding of a controlling subsidiary equity interest"
+  zh-CN: "子公司控股权益的年度纯持有服务"
+version: "0.1.0"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -22,16 +23,47 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71701"
     title: "Services of holding equity of subsidiary companies"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending_independent_review
+  semantic_boundary:
+    classification_scope: "Proposed narrower CPC 3.0 71701, one nontrading entity's own-account maintenance of an existing direct controlling subsidiary interest for a completed standalone audited 12-month year, with an identified operating company and no active subsidiary management."
+  unresolved_flow_identities:
+    - row_id: holding_cycle_output
+      selected_flow: "Completed annual cycle of pure holding of one controlling subsidiary equity interest"
+      reason: "No verified native product flow for the entity-specific completed one-subsidiary holding-cycle basis."
+    - row_id: standalone_audit
+      selected_flow: "Statutory audit of standalone annual financial statements"
+      reason: "The actual supplier engagement unit and compatible inventory need direct confirmation."
+    - row_id: holding_electricity
+      selected_flow: "Alternating current"
+      reason: "Actual work location, supply geography and voltage determine the compatible electricity inventory."
+  unresolved_evidence:
+    - "Public evidence establishes the workflow and statutory audit delivery route. A foreground inventory requires matched site, task, invoice and vendor physical-resource or unit-inventory data."
+    - "No service-cycle quantitative range or environmental intensity is supported by the worked filing example."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T12:12:31Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-004.md#cpc-71701
+    code: "71701"
+    mapping_type: narrower
+    scope: One nontrading holder, one named direct controlling equity interest linked to documented operating activity and one continuous 12-month cycle with a signed standalone closeout and audit.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-004.json

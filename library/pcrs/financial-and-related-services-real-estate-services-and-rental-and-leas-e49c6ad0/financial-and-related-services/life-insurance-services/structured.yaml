@@ -1,10 +1,955 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71311"
-  title: "Life insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.life-insurance-services"
+  classification_refs: "CPC 3.0 71311 (narrower candidate)"
+  covered_products: "UK direct online retail single-life, individually underwritten fixed-term level life protection with the same-benefit terminal-illness acceleration"
+  excluded_products: "Group and joint-life, whole-life, changing-benefit, savings or maturity cover, separate accidental-death and critical-illness products, activated pre-inception cover, additional contractual protection, pensions, reinsurance, standalone investment and intermediation"
+  representative_product: "One in-force single-life policy-day equivalent of the declared level-benefit term stratum"
+  production_route: "Insurer underwriting and issue, in-force maintenance, expiry or other closure, and handling notified death or terminal-illness claims"
+  market_state: "Actual in-force direct insurance cover confirmed by the insurer's contract and dated status records"
+functional_unit:
+  what: "Underwrite and provide the specified level-benefit term life protection for one covered life under one policy"
+  how_much: "One in-force policy-day equivalent, calculated from the observed exposure of the declared stratum"
+  how_well: "The issued terms and schedule establish the eligible benefit, selected level cover, one insured life and effective dates"
+  how_long_or_cycle: "One UK local calendar day equivalent of evidenced coverage of a living insured person, with evidenced intraday changes apportioned by covered fractions"
+  reference_flow_link: "life_cover_day"
+system_boundary:
+  rules:
+    - rule_id: boundary_underwrite
+      applies_to: "foreground_system_boundary"
+      rule: "Include insurer screening, underwriting and issue work for the eligible stratum. Capture applications that are declined, withdrawn, or pending as well as issued cases in the observed workload. Include a procured underwriting examination where documented. Distinguish the UK digital distributor's own output from the insurer's work, including where the insurer serves the distributor under a separate arrangement."
+      source_ids:
+        - aviva-life-plan-direct
+        - aviva-direct-distribution
+    - rule_id: boundary_service
+      applies_to: "foreground_system_boundary"
+      rule: "Include insurer policy records, binding and communication, premium collection administration, policy changes, cancellation, lapse and expiry processing. Use mutually exclusive exposure intervals within one policy and split them at effective stratum or coverage changes. Treat any reinstatement as evidenced coverage and track a separate policy independently. Preserve contract termination and administrative status as distinct from the covered-life exposure cutoff."
+      source_ids:
+        - aviva-life-plan-terms
+        - aviva-life-plan-servicing
+    - rule_id: boundary_claim
+      applies_to: "foreground_system_boundary"
+      rule: "Include notification, proof and beneficiary entitlement checks, assessment and settlement administration, and closure for eligible claim workloads. Include pending, declined, withdrawn and reopened claims and earlier cover periods with work performed within the reporting period. Keep post-death handling as observed insurer workload. For terminal-illness acceleration while the insured life is living, use the documented effective cover end under the applicable terms. The diagnosis and report dates describe the claim and alone establish no cover end."
+      source_ids:
+        - aviva-life-plan-terms
+        - aviva-life-plan-claims
+        - aviva-life-claims-observed
+    - rule_id: boundary_transfers
+      applies_to: "foreground_system_boundary"
+      rule: "Record premiums, refunds and claim payments as financial transfers outside the environmental inventory while retaining attributable processing work. Exclude reserve balances, insured values, financed assets, the insured person's underlying medical treatment and estates or beneficiary spending. Exclude production of reinsurance, pensions, standalone intermediation, investments and non-contractual wellbeing services. Document purchased support directly used for insurer delivery and identify shared interfaces before allocation."
+      source_ids:
+        - aviva-life-plan-terms
+        - aviva-direct-distribution
+        - aviva-life-plan-direct
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Screen actual handling sites, remote work, shared policy systems, hosting, communication, facilities and supplier resources through retirement or treatment as attributable. Include material exchanges individually on physical or documented service bases. Report unsupported activities as data gaps. Group reporting establishes example record types, with no stratum activity quantities."
+      source_ids:
+        - aviva-operations-reporting
+boundary_abstraction:
+  declared_starting_condition: "Eligible applications enter the insurer's underwriting queue after separate distribution or introduction. Link in-force operations to the issued schedule and effective cover records."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Direct insurer output for the declared single-life level fixed-term protection stratum"
+  recursive_input_rule: "Count bought insurer-delivery support once under its actual function, contract and provider boundary. Record separately supplied services and do not recurse into nominal cover, reinsurance or financed assets."
+  upstream_dataset_requirement: "Actual utility, building and IT supply and maintenance, communications, and any insurer-procured examination or claims evidence service. Disclose uncovered upstream and end-of-life burdens."
+  disclosure: "State organizational and supplier boundaries, product editions, cover strata, period and status rules, claims workload and lag, shared costs or resources, screened exclusions and unresolved data."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "In-force single-life level term protection policy-day equivalent"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "insurer and applicable terms edition"
+    - "UK direct online retail channel"
+    - "single-life individually underwritten contract"
+    - "level benefit amount and currency or declared band with actual limits and distribution"
+    - "contractual term or declared term band with actual limits and distribution"
+    - "elapsed policy duration mix"
+    - "insured risk or underwriting mix in aggregates"
+    - "effective contractual status and evidence and timing precision for the exposure cutoff"
+    - "death and terminal-illness triggers"
+    - "reporting period and UK local date convention"
+    - "actual claims workload and backlog"
+    - "geography and resource allocation boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: covered_day_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Sum evidenced eligible exposure fractions by distinct policy and day using cp_exposure, with one item for a full UK local day. Use documented effective-date conventions for contractual dates and separately preserve the evidence and precision of death timing."
+  - id: operational_quantities
+    applies_to: "office_electricity, office_gas, office_water"
+    required_property_ref:
+      name: "Recorded physical property"
+      uuid: ""
+    required_unit: "Source physical unit"
+    rule: "Preserve metered quantities and trace any conversion to its supplier factor. Billing amounts and reported emissions are separate from the physical exchanges."
+process_map:
+  - id: underwrite
+    name: "Underwrite applications and issue cover"
+    inclusion: "required"
+    inclusion_condition: "Insurer delivery workload for the stratum, including work on applications that do not result in issue"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: administer
+    name: "Maintain and close the in-force policy book"
+    inclusion: "required"
+    inclusion_condition: "Insurer maintains the eligible policy book and processes actual transactions and closures"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: claims
+    name: "Handle death or accelerated terminal-illness claims"
+    inclusion: "conditional"
+    inclusion_condition: "Claim work occurred for the stratum in the period, including work on unresolved, unsuccessful or earlier claims"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Provide attributable insurer operating resources"
+    inclusion: "required"
+    inclusion_condition: "Direct and shared operating resources identified for underwriting, maintenance or claims"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: underwrite
+    label: "Underwrite applications and issue cover"
+    inputs:
+      product:
+        - row_id: underwriting_exam
+          role: "Insurer-procured underwriting medical examination"
+          name: "Insurer-procured underwriting medical examination service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record one examination service when the insurer commissions and receives it for assessment. Link appointment completion and the supplier contract to the application. Inventory a distinct procured test separately where it is outside the examination service coverage."
+          amount:
+            expression: "Attributed recorded examination services per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_exam
+              source_ids:
+                - aviva-life-plan-direct
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: administer
+    label: "Maintain and close the in-force policy book"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: life_cover_day
+          role: "Delivered level-term protection exposure"
+          name: "In-force single-life level term protection policy-day equivalent"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the issue and status ledger together with covered-life event evidence to establish exposure. Count evidenced coverage of the living insured person whether or not claim work occurred, under the declared stratum and day convention."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_exposure
+              source_ids:
+                - aviva-life-plan-terms
+                - aviva-life-plan-servicing
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: claims
+    label: "Handle death or accelerated terminal-illness claims"
+    inputs:
+      product:
+        - row_id: consultant_report
+          role: "Insurer-procured treating consultant report"
+          name: "Insurer-procured treating consultant report service for a life claim"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record a completed treating consultant report when requested and purchased by the insurer for one case. Use supplier evidence to distinguish a report from a separately supplied examination and avoid double counting."
+          amount:
+            expression: "Attributed received reports per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_reports
+              source_ids:
+                - aviva-life-plan-terms
+                - aviva-life-plan-claims
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Provide attributable insurer operating resources"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Purchased office grid electricity"
+          name: "UK grid electricity supplied to insurer workplaces"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute actual purchased electricity for insurer workplaces and their equipment. Separate procurement attributes from physical kWh and reconcile purchased power, local generation and electricity already included by suppliers."
+          amount:
+            expression: "Attributed metered electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - aviva-operations-reporting
+            ranges: []
+        - row_id: office_gas
+          role: "Purchased workplace natural gas"
+          name: "Natural gas supplied to insurer workplaces"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include only reconciled natural gas use of workplaces that serve in-scope insurer work. Use actual supplier energy records or documented metered-volume conversion. Do not add internal heat as another purchased input."
+          amount:
+            expression: "Attributed supplier-recorded fuel energy per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas
+              source_ids:
+                - aviva-operations-reporting
+            ranges: []
+        - row_id: office_water
+          role: "Purchased workplace tap water"
+          name: "Tap water supplied to insurer workplaces"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include actual metered or supplier-recorded tap-water intake for the in-scope workplace share. Treat wastewater as a separate measured or evidenced exchange. For each collected setting, add separate rows for material observed suppliers or physical exchanges outside these examples. Check hosting and telecommunications records, equipment stock and retirement, office materials and treatment records, and combustion emissions if there is on-site fuel use. Treat acquisitions, emissions and wastes as distinct exchanges and reconcile double counting against the selected background boundaries."
+          amount:
+            expression: "Attributed recorded tap water per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - aviva-operations-reporting
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_trace
+    applies_to: "foreground_burden_allocation"
+    rule: "Trace jointly recorded work to the insurer's underwriting, servicing and claims queues by case, policy or documented workload identifier. Assign a rejected, withdrawn or pending application to the requested eligible stratum when known. Use evidenced queue effort to attribute unresolved mixed application work and report the residual. Use the reporting period as the activity basis and include work incurred even where the output policy never starts or has since closed."
+    source_ids:
+      - aviva-life-plan-terms
+      - aviva-life-plan-claims
+      - aviva-direct-distribution
+  - rule_id: allocation_shared
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide where possible. For each remaining shared pool, use a causal measured driver such as metered IT energy or measured workload use for IT, and recorded occupancy or handling time for supported workplace use. Validate that the denominator covers all comparable uses of the pool, including services outside the stratum. Report quantities, shares, unexplained residuals and sensitivity to uncertain workload shares."
+    source_ids:
+      - aviva-operations-reporting
+  - rule_id: allocation_claims
+    applies_to: "foreground_burden_allocation"
+    rule: "Charge all actual insurer claims workload to the supported strata by linked work or evidenced handling effort. Do not use benefit payout, paid-claim counts, premium or aggregate acceptance rates as shares of resource use. Retain the observable backlog, late reports and prior-cover casework."
+    source_ids:
+      - aviva-life-plan-terms
+      - aviva-life-plan-claims
+      - aviva-life-claims-observed
+  - rule_id: allocation_no_financial_credits
+    applies_to: "foreground_burden_allocation"
+    rule: "Keep payment administration in the insurer's delivery work. Benefit cash, premiums, refunds, the insured amount, reserves and investments carry no co-product credit or allocation denominator. Identify intermediation and other distinct group services at the functional handoff and reconcile shared service or supplier burdens once."
+    source_ids:
+      - aviva-life-plan-terms
+      - aviva-direct-distribution
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_exposure
+      process_id: "administer"
+      flow_role: "life_cover_day"
+      record_type: "issued schedule, effective policy status history and verified covered-life event records"
+      raw_fields: "pseudonymous policy key; product edition and channel; one life flag; cover amount, currency and effective term; status effective intervals; amendments, lapses and reinstatements; death event with source and timing precision; claim acceptance date; effective contractual end and cause, including terminal-illness acceleration; administrative close date; recorded and effective times of corrections"
+      collection_method: "Check death evidence against the insured-life link and record its date or time at the available precision. Keep the accepted-claim date, contractual end and administrative close distinct from exposure cutoff. Apply exposure_total to the dated interval ledger. For date-only events use a documented contractual or record convention only where it establishes the relevant boundary. Preserve any fraction that cannot be verified as unresolved."
+      unit: "item"
+      frequency: "effective event, reconcile monthly and at period close"
+      temporal_coverage: "opening book, transactions in period, closing book and corrections"
+      site_scope: "eligible insurer book"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "versioned status ledger, verified event provenance and precision, contract date convention and opening-to-closing interval reconciliation"
+    - protocol_id: cp_intake
+      process_id: "underwrite"
+      flow_role: "underwriting workload"
+      record_type: "application queue and issuance ledger"
+      raw_fields: "pseudonymous application key; requested stratum; activity timestamp; handler or system effort; disposition; resulting policy key if issued"
+      collection_method: "Join intake and work logs, retain every disposition, distinguish underwriting from introduction, and reconcile booked work to case logs by activity date."
+      unit: "case and recorded work minutes"
+      frequency: "event, reconcile monthly"
+      temporal_coverage: "opening work in progress to closing work in progress, by activity date"
+      site_scope: "insurer underwriting queues and contracted tasks"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "event ledger and issue to policy reconciliation"
+    - protocol_id: cp_service
+      process_id: "administer"
+      flow_role: "policy maintenance and closure workload"
+      record_type: "servicing and status event ledger"
+      raw_fields: "pseudonymous policy key; task and date; work time; premium administration event; change, expiry, lapse, cancellation or other exit"
+      collection_method: "Join online, phone and back office events and trace effective status separately from task time. Aggregate work by activity date and qualifying policy stratum."
+      unit: "task and recorded work minutes"
+      frequency: "event, reconcile monthly"
+      temporal_coverage: "reporting period and opening or closing unresolved tasks"
+      site_scope: "insurer servicing queues and contracted tasks"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "unique transaction identifiers, status history and workload reconciliation"
+    - protocol_id: cp_claims
+      process_id: "claims"
+      flow_role: "case workload and outcome mix"
+      record_type: "claim register, task logs and decision or settlement log"
+      raw_fields: "pseudonymous case and policy keys; event, notification, decision and activity dates; death or terminal illness; work time; state, outcome, reopening and backlog flags"
+      collection_method: "Join claim intake, verification, decision, payment processing and closure activities to the stratum documented for the event under assessment. For disputed coverage, use the documented case assignment for work only and retain unresolved links separately. Keep all dispositions and work performed after the insured person's death or effective coverage end, by actual activity date. Reconcile opening cases, new and reopened cases, closed cases and ending backlog."
+      unit: "case and recorded work minutes"
+      frequency: "event, reconcile monthly and at period close"
+      temporal_coverage: "work date in reporting period, with original cover/event dates and later backlog updates retained across periods"
+      site_scope: "insurer claims queues and contracted tasks"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "de-duplicated case histories and dated workload, opening/closing and late-report reconciliation"
+    - protocol_id: cp_exam
+      process_id: "underwrite"
+      flow_role: "underwriting_exam"
+      record_type: "supplier completed-order register"
+      raw_fields: "application key; examination type; delivery date; supplier boundary; delivered count"
+      collection_method: "Join fulfilled insurer commissions to the underwriting queue. Reconcile reports and tests included by the examination supplier."
+      unit: "item"
+      frequency: "each completed order"
+      temporal_coverage: "reporting period by service delivery date"
+      site_scope: "insurer-procured examinations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "fulfilled order, invoice and case link"
+    - protocol_id: cp_reports
+      process_id: "claims"
+      flow_role: "consultant_report"
+      record_type: "supplier report receipt log"
+      raw_fields: "claim key; report type; receipt date; supplier boundary; delivered count"
+      collection_method: "Join reports received through claims to their order and case, including unsettled cases, and exclude duplicate invoice lines and copies of the same report."
+      unit: "item"
+      frequency: "receipt"
+      temporal_coverage: "reporting period by service receipt date"
+      site_scope: "insurer-procured treating consultant reports"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matching request, receipt and case link"
+    - protocol_id: cp_electricity
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "meter and utility or landlord records"
+      raw_fields: "site and meter; reading interval; imported kWh; included uses; attribution activity"
+      collection_method: "Reconcile meter and billing periods to supported tasks. Match dedicated circuits first and allocate shared use from evidenced work or occupancy."
+      unit: "kWh"
+      frequency: "meter and bill interval"
+      temporal_coverage: "reporting period"
+      site_scope: "insurer delivery sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter or supplier records, coverage and allocation ledger"
+    - protocol_id: cp_gas
+      process_id: "support"
+      flow_role: "office_gas"
+      record_type: "meter and gas supplier records"
+      raw_fields: "site and meter; interval; gas kWh or metered volume and supplier conversion; included uses; attribution activity"
+      collection_method: "Use reconciled supplier energy or convert metered volume using the stated supplier basis, then apportion qualifying use."
+      unit: "kWh"
+      frequency: "meter and bill interval"
+      temporal_coverage: "reporting period"
+      site_scope: "insurer delivery sites actually using natural gas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier bill, consumption basis and allocation ledger"
+    - protocol_id: cp_water
+      process_id: "support"
+      flow_role: "office_water"
+      record_type: "meter, water supplier or landlord records"
+      raw_fields: "site and meter; interval; tap water volume; included uses; attribution activity"
+      collection_method: "Reconcile measured water quantities and assign site shares based on observed users or eligible activities."
+      unit: "m3"
+      frequency: "meter and bill interval"
+      temporal_coverage: "reporting period"
+      site_scope: "insurer delivery sites receiving tap water"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter or supplier records and allocation ledger"
+  calculation_rules:
+    - id: exposure_total
+      applies_to: "life_cover_day"
+      rule: "D is the sum of evidenced fractions over distinct policy-day records in the same period and stratum. The numerator of each fraction is eligible contract time while the insured person is alive, bounded by the earlier of evidenced death and effective contractual cover end. A pending or rejected claim and later administrative closure cannot extend exposure past evidenced death. Divide proved eligible time by the actual length of that UK local day. Clip to the observation period and use non-overlapping intervals that include their start and exclude their end. Reconcile duplicate or conflicting history before summing, preserve gaps, and split reclassified time once at the evidenced change. For death known only by date, count earlier eligible time supported by records, leave any unresolved fraction on that date unassigned, and exclude later dates. For less precise or conflicting event evidence, count only the verified portions and flag affected D as incomplete when the uncertainty changes exposure. Do not impute midnight, a full or half day, or numerical bounds without supporting evidence. A distinct policy has its own interval."
+      inputs:
+        - cp_exposure
+      output: "D covered policy-day equivalents"
+      source_ids:
+        - aviva-life-plan-terms
+    - id: period_normalization
+      applies_to: "foreground inventory"
+      rule: "For each actual input or elementary exchange, sum directly traced quantities and the quantity of each shared pool times its eligible activity share. Use positive, reconciled D for the same stratum and period to normalize that attributable total. Retain observed workload and report the numerator and denominator coverage even when uncertain cutoff evidence prevents a complete per-day point estimate."
+      inputs:
+        - cp_exposure
+        - cp_intake
+        - cp_service
+        - cp_claims
+        - cp_exam
+        - cp_reports
+        - cp_electricity
+        - cp_gas
+        - cp_water
+      output: "each exchange amount per reference flow"
+      source_ids:
+        - aviva-operations-reporting
+    - id: claims_workload
+      applies_to: "claims"
+      rule: "Report case counts by trigger and state and retain workload performed in the period. For observed workload intensity, divide dated claims work minutes by positive, reconciled D for the same period and stratum. For the claims share of insurer handling, divide claims minutes by the sum of underwriting, servicing and claims handling minutes when those records provide comparable and complete measures of effort. Reconcile opening pending plus new and reopened cases with closures and ending pending. Claim workload intensity is a period descriptor; it does not estimate the probability of a claim or lifetime workload."
+      inputs:
+        - cp_intake
+        - cp_service
+        - cp_claims
+        - cp_exposure
+      output: "workload minutes per reference flow, unique case/status totals and observed claims handling share"
+      source_ids:
+        - aviva-life-plan-terms
+        - aviva-life-plan-claims
+        - aviva-life-claims-observed
+  data_quality_requirements:
+    - id: dq_exposure
+      applies_to: "reference and denominator"
+      requirement: "Audit the policy status, evidence of death and contractual cover end separately against the versioned schedule and linked event records. Keep prior values, correction source, recorded date and retroactive effective date. Rebuild affected intervals, strata and period denominators with a versioned reconciliation, keeping claims work tied to its actual activity dates. Retain unresolved portions and disclose when they prevent a complete result."
+      evidence: "authorized pseudonymized versioned interval ledger, contract records, event provenance and correction reconciliation"
+    - id: dq_casework
+      applies_to: "application, servicing and claims workloads"
+      requirement: "Report source coverage, duplicate resolution and unresolved joins. Preserve all case outcomes and pre-period claim events with in-period work. Disclose activity shifts and closing backlog, and test representativeness across observed periods if work is sparse or materially lags cover."
+      evidence: "complete queue extracts, work logs, backlog bridge, activity-to-stratum crosswalk and period comparison"
+    - id: dq_resource
+      applies_to: "applied quantities and suppliers"
+      requirement: "Use site physical records and functional supplier records. Document time, geography, driver and non-overlap, with residual or missing shares. An unverified exchange stays unresolved, while a supported absence may be zero."
+      evidence: "protected meter, invoice, usage, asset and waste records plus allocation ledger"
+    - id: dq_privacy
+      applies_to: "data handling"
+      requirement: "Export qualifying aggregate descriptors and activity totals. Keep policy, medical and claimant identifiers and case records in access-controlled source systems."
+      evidence: "documented aggregation, provenance and access controls"
+validation_rules:
+  - rule_id: validate_product
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check the issuing entity, channel, one insured life, individually underwritten level term, terms edition, benefit, duration, single terminal payment and excluded add-ons against the issue and status evidence. Require a declared cover stratum before normalization."
+    source_ids:
+      - aviva-life-plan-terms
+      - aviva-life-plan-direct
+      - aviva-direct-distribution
+  - rule_id: validate_exposure
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile covered policy-day fractions and positive D against the effective contract, the sole covered life's verified event timing and the reporting cutoffs. Reject any exposure after evidenced death or an earlier effective contractual end, duplicate or conflicting intervals, and unverified reinstatement. For living-person terminal-illness acceleration verify the documented effective cover end separately from diagnosis, notice and administrative processing. Check unresolved timing and retroactive corrections against historical records and require a complete cutoff basis for a complete period point estimate."
+    source_ids:
+      - aviva-life-plan-terms
+      - aviva-life-plan-servicing
+      - aviva-life-plan-claims
+  - rule_id: validate_workload
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile intake and servicing work and the full claims backlog bridge. Detect selection by successful issue, paid claim, or case closure. Preserve the unpaid, denied, reopened and unresolved casework, true observed zero with complete records, and unknown amounts when coverage is incomplete."
+    source_ids:
+      - aviva-life-plan-terms
+      - aviva-life-plan-claims
+      - aviva-life-claims-observed
+  - rule_id: validate_resources
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify physical quantities and actual denominators, supplier boundaries and shared-pool totals. Require material pathways and unresolved gaps to be documented. Reject pooled published claims or corporate consumption as stratum inputs and financial transfers as physical inventory or environmental offsets."
+    source_ids:
+      - aviva-operations-reporting
+      - aviva-life-claims-observed
+  - rule_id: validate_use
+    applies_to: "foreground_dataset_conformance"
+    rule: "Use the per-day result within the declared cover and operating stratum. Require separate equivalence evidence for comparisons or time extrapolation and publish no verified Tiangong reference product identity until a matching service record is established."
+    source_ids:
+      - unsd-cpc3-life
+      - aviva-life-plan-terms
+published_dataset_profile:
+  dataset_role: "Observed-period attributional insurer-delivery inventory per equivalent day of covered single-life level term protection"
+  downstream_use: "Insurance operations inventory for the declared term, benefit and workload stratum"
+  allowed_use: "Operations modelling with matched product conditions, channel, observed-period workload and stated upstream coverage"
+  excluded_use: "Price, insured value or payout proxy, lifetime or forecast claim modelling without evidence, all-life-insurance generalization, financed-emissions or reinsurance accounting, loss or health benefits"
+  required_metadata: "Terms edition, underwriting and product strata, insurer and channel, date convention, contractual-end and actual exposure cutoff method with timing precision and correction policy, D, activities and outcomes including end backlog, included facilities and services, and approved reference product identity for linked export"
+  required_quality_disclosure: "Source record coverage, actual versus estimated quantities, unmatched cases, activity lag, shared allocation drivers, unverified identities and gaps, sensitivity and other limits to comparison"
+  update_trigger: "Change in product terms or coverage status convention, provider or channel split, underlying reporting period or workload, suppliers or allocation, or verified flow identity"
+data_sources:
+  - id: "unsd-cpc3-life"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 384, subclass 71311](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=384)"
+    used_for: "Life underwriting boundary, broader individual/group and protection/savings scope, and accidental-death exclusion"
+  - id: "aviva-life-plan-terms"
+    type: "standard"
+    reference: "[Aviva Life Insurance Plan Policy Conditions, DA03011 05/2023, pp. 1–4 and 6](https://static.aviva.io/content/dam/document-library/adviser/individualprotection/da03011c.pdf)"
+    used_for: "Schedule, level cover, benefit and terminal-illness terms, protection closure, changes, claims proof, premium and cancellation administration"
+  - id: "aviva-life-plan-direct"
+    type: "extension_guidance"
+    reference: "[Aviva Life Insurance Plan UK direct product page, Important documents and Life insurance FAQs](https://www.aviva.co.uk/insurance/life-products/life-insurance/)"
+    used_for: "Direct route, single-life selection, individual assessment and possible medical examination, no savings, treatment of non-contractual wellbeing services"
+  - id: "aviva-direct-distribution"
+    type: "standard"
+    reference: "[Aviva About our services and costs, GN14004 10/2026, sections 1–5 and provider names](https://static.aviva.io/content/dam/document-library/adviser/general/gn14004c.pdf)"
+    used_for: "Legal entities and distinct sale, underwriting, commission and shared customer-contact functions"
+  - id: "aviva-life-plan-servicing"
+    type: "extension_guidance"
+    reference: "[Aviva Managing your life insurance policy, Update your details, Change or review your cover and Thinking of leaving us](https://www.aviva.co.uk/help-and-support/managing-your-policy/life-insurance/)"
+    used_for: "Servicing routes, changes and cancellation workflow"
+  - id: "aviva-life-plan-claims"
+    type: "extension_guidance"
+    reference: "[Aviva Contact us about your life insurance, Manage your policy or make a claim](https://www.aviva.co.uk/help-and-support/life-cover-and-protection/life-insurance/)"
+    used_for: "Death and terminal-illness notice inputs, online and phone initiation, insurer service channels"
+  - id: "aviva-life-claims-observed"
+    type: "dataset"
+    reference: "[Aviva Paying out when you need it, Life cover claims and footnote 1, 2025 claims](https://www.aviva.co.uk/insurance/life-products/life-insurance/knowledge-centre/paying-out-when-you-need-it/)"
+    used_for: "Real claims and unfavorable outcomes across a broader portfolio. No term/single-life/channel denominator, rate or default imported."
+  - id: "aviva-operations-reporting"
+    type: "handbook"
+    reference: "[Aviva plc Reporting Criteria 2025, pp. 4, 6–8, operational data sources and scope](https://static.aviva.io/content/dam/aviva-corporate/documents/investors/pdfs/reports/2025/reporting-criteria-2025.pdf)"
+    used_for: "Actual environmental data record types and reporting boundaries. Group consumption is not an insurer stratum quantity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4db09ff8c07672fe0b9da9c6ab3063aaca9af0657b71a4b59e2d9d8bd61dfaf9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5769"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5769
+          line: 56
+          column: 1
+        end:
+          offset: 9726
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Eligible applications enter the insurer's underwriting queue after separate distribution or introduction. Link in-force operations to the issued schedule and effective cover records. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Direct insurer output for the declared single-life level fixed-term protection stratum |\n| recursive_input_rule | Count bought insurer-delivery support once under its actual function, contract and provider boundary. Record separately supplied services and do not recurse into nominal cover, reinsurance or financed assets. |\n| upstream_dataset_requirement | Actual utility, building and IT supply and maintenance, communications, and any insurer-procured examination or claims evidence service. Disclose uncovered upstream and end-of-life burdens. |\n| disclosure | State organizational and supplier boundaries, product editions, cover strata, period and status rules, claims workload and lag, shared costs or resources, screened exclusions and unresolved data. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_underwrite` | Include insurer screening, underwriting and issue work for the eligible stratum. Capture applications that are declined, withdrawn, or pending as well as issued cases in the observed workload. Include a procured underwriting examination where documented. Distinguish the UK digital distributor's own output from the insurer's work, including where the insurer serves the distributor under a separate arrangement. | aviva-life-plan-direct; aviva-direct-distribution |\n| `boundary_service` | Include insurer policy records, binding and communication, premium collection administration, policy changes, cancellation, lapse and expiry processing. Use mutually exclusive exposure intervals within one policy and split them at effective stratum or coverage changes. Treat any reinstatement as evidenced coverage and track a separate policy independently. Preserve contract termination and administrative status as distinct from the covered-life exposure cutoff. | aviva-life-plan-terms; aviva-life-plan-servicing |\n| `boundary_claim` | Include notification, proof and beneficiary entitlement checks, assessment and settlement administration, and closure for eligible claim workloads. Include pending, declined, withdrawn and reopened claims and earlier cover periods with work performed within the reporting period. Keep post-death handling as observed insurer workload. For terminal-illness acceleration while the insured life is living, use the documented effective cover end under the applicable terms. The diagnosis and report dates describe the claim and alone establish no cover end. | aviva-life-plan-terms; aviva-life-plan-claims; aviva-life-claims-observed |\n| `boundary_transfers` | Record premiums, refunds and claim payments as financial transfers outside the environmental inventory while retaining attributable processing work. Exclude reserve balances, insured values, financed assets, the insured person's underlying medical treatment and estates or beneficiary spending. Exclude production of reinsurance, pensions, standalone intermediation, investments and non-contractual wellbeing services. Document purchased support directly used for insurer delivery and identify shared interfaces before allocation. | aviva-life-plan-terms; aviva-direct-distribution; aviva-life-plan-direct |\n| `boundary_resources` | Screen actual handling sites, remote work, shared policy systems, hosting, communication, facilities and supplier resources through retirement or treatment as attributable. Include material exchanges individually on physical or documented service bases. Report unsupported activities as data gaps. Group reporting establishes example record types, with no stratum activity quantities. | aviva-operations-reporting |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 215
+              line: 8
+              column: 1
+            end:
+              offset: 240
+              line: 8
+              column: 26
+          text: "# Life insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5769
+              line: 56
+              column: 1
+            end:
+              offset: 5790
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15966"
+      family: "allocation"
+      span:
+        start:
+          offset: 15966
+          line: 204
+          column: 1
+        end:
+          offset: 17923
+          line: 213
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocation_trace` | Trace jointly recorded work to the insurer's underwriting, servicing and claims queues by case, policy or documented workload identifier. Assign a rejected, withdrawn or pending application to the requested eligible stratum when known. Use evidenced queue effort to attribute unresolved mixed application work and report the residual. Use the reporting period as the activity basis and include work incurred even where the output policy never starts or has since closed. | aviva-life-plan-terms; aviva-life-plan-claims; aviva-direct-distribution |\n| `allocation_shared` | Subdivide where possible. For each remaining shared pool, use a causal measured driver such as metered IT energy or measured workload use for IT, and recorded occupancy or handling time for supported workplace use. Validate that the denominator covers all comparable uses of the pool, including services outside the stratum. Report quantities, shares, unexplained residuals and sensitivity to uncertain workload shares. | aviva-operations-reporting |\n| `allocation_claims` | Charge all actual insurer claims workload to the supported strata by linked work or evidenced handling effort. Do not use benefit payout, paid-claim counts, premium or aggregate acceptance rates as shares of resource use. Retain the observable backlog, late reports and prior-cover casework. | aviva-life-plan-terms; aviva-life-plan-claims; aviva-life-claims-observed |\n| `allocation_no_financial_credits` | Keep payment administration in the insurer's delivery work. Benefit cash, premiums, refunds, the insured amount, reserves and investments carry no co-product credit or allocation denominator. Identify intermediation and other distinct group services at the functional handoff and reconcile shared service or supplier burdens once. | aviva-life-plan-terms; aviva-direct-distribution |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 215
+              line: 8
+              column: 1
+            end:
+              offset: 240
+              line: 8
+              column: 26
+          text: "# Life insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15966
+              line: 204
+              column: 1
+            end:
+              offset: 16006
+              line: 204
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29013"
+      family: "validation"
+      span:
+        start:
+          offset: 29013
+          line: 246
+          column: 1
+        end:
+          offset: 31273
+          line: 256
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_product` | Check the issuing entity, channel, one insured life, individually underwritten level term, terms edition, benefit, duration, single terminal payment and excluded add-ons against the issue and status evidence. Require a declared cover stratum before normalization. | aviva-life-plan-terms; aviva-life-plan-direct; aviva-direct-distribution |\n| `validate_exposure` | Reconcile covered policy-day fractions and positive D against the effective contract, the sole covered life's verified event timing and the reporting cutoffs. Reject any exposure after evidenced death or an earlier effective contractual end, duplicate or conflicting intervals, and unverified reinstatement. For living-person terminal-illness acceleration verify the documented effective cover end separately from diagnosis, notice and administrative processing. Check unresolved timing and retroactive corrections against historical records and require a complete cutoff basis for a complete period point estimate. | aviva-life-plan-terms; aviva-life-plan-servicing; aviva-life-plan-claims |\n| `validate_workload` | Reconcile intake and servicing work and the full claims backlog bridge. Detect selection by successful issue, paid claim, or case closure. Preserve the unpaid, denied, reopened and unresolved casework, true observed zero with complete records, and unknown amounts when coverage is incomplete. | aviva-life-plan-terms; aviva-life-plan-claims; aviva-life-claims-observed |\n| `validate_resources` | Verify physical quantities and actual denominators, supplier boundaries and shared-pool totals. Require material pathways and unresolved gaps to be documented. Reject pooled published claims or corporate consumption as stratum inputs and financial transfers as physical inventory or environmental offsets. | aviva-operations-reporting; aviva-life-claims-observed |\n| `validate_use` | Use the per-day result within the declared cover and operating stratum. Require separate equivalence evidence for comparisons or time extrapolation and publish no verified Tiangong reference product identity until a matching service record is established. | unsd-cpc3-life; aviva-life-plan-terms |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 215
+              line: 8
+              column: 1
+            end:
+              offset: 240
+              line: 8
+              column: 26
+          text: "# Life insurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29013
+              line: 246
+              column: 1
+            end:
+              offset: 29035
+              line: 246
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_underwrite"
+      identity_kind: "explicit"
+      unit_id: "normative_5769"
+      source_span:
+        start:
+          offset: 6963
+          line: 71
+          column: 1
+        end:
+          offset: 7455
+          line: 71
+          column: 493
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_service"
+      identity_kind: "explicit"
+      unit_id: "normative_5769"
+      source_span:
+        start:
+          offset: 7456
+          line: 72
+          column: 1
+        end:
+          offset: 7997
+          line: 72
+          column: 542
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_5769"
+      source_span:
+        start:
+          offset: 7998
+          line: 73
+          column: 1
+        end:
+          offset: 8650
+          line: 73
+          column: 653
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_5769"
+      source_span:
+        start:
+          offset: 8651
+          line: 74
+          column: 1
+        end:
+          offset: 9283
+          line: 74
+          column: 633
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_5769"
+      source_span:
+        start:
+          offset: 9284
+          line: 75
+          column: 1
+        end:
+          offset: 9724
+          line: 75
+          column: 441
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_trace"
+      identity_kind: "explicit"
+      unit_id: "normative_15966"
+      source_span:
+        start:
+          offset: 16060
+          line: 208
+          column: 1
+        end:
+          offset: 16630
+          line: 208
+          column: 571
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_15966"
+      source_span:
+        start:
+          offset: 16631
+          line: 209
+          column: 1
+        end:
+          offset: 17105
+          line: 209
+          column: 475
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_15966"
+      source_span:
+        start:
+          offset: 17106
+          line: 210
+          column: 1
+        end:
+          offset: 17499
+          line: 210
+          column: 394
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_no_financial_credits"
+      identity_kind: "explicit"
+      unit_id: "normative_15966"
+      source_span:
+        start:
+          offset: 17500
+          line: 211
+          column: 1
+        end:
+          offset: 17921
+          line: 211
+          column: 422
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_product"
+      identity_kind: "explicit"
+      unit_id: "normative_29013"
+      source_span:
+        start:
+          offset: 29089
+          line: 250
+          column: 1
+        end:
+          offset: 29452
+          line: 250
+          column: 364
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_exposure"
+      identity_kind: "explicit"
+      unit_id: "normative_29013"
+      source_span:
+        start:
+          offset: 29453
+          line: 251
+          column: 1
+        end:
+          offset: 30169
+          line: 251
+          column: 717
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_workload"
+      identity_kind: "explicit"
+      unit_id: "normative_29013"
+      source_span:
+        start:
+          offset: 30170
+          line: 252
+          column: 1
+        end:
+          offset: 30564
+          line: 252
+          column: 395
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_29013"
+      source_span:
+        start:
+          offset: 30565
+          line: 253
+          column: 1
+        end:
+          offset: 30954
+          line: 253
+          column: 390
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_use"
+      identity_kind: "explicit"
+      unit_id: "normative_29013"
+      source_span:
+        start:
+          offset: 30955
+          line: 254
+          column: 1
+        end:
+          offset: 31271
+          line: 254
+          column: 317
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5769"
+      source_span:
+        start:
+          offset: 5769
+          line: 56
+          column: 1
+        end:
+          offset: 5790
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5769"
+      source_span:
+        start:
+          offset: 5818
+          line: 60
+          column: 1
+        end:
+          offset: 6909
+          line: 67
+          column: 213
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15966"
+      source_span:
+        start:
+          offset: 15966
+          line: 204
+          column: 1
+        end:
+          offset: 16006
+          line: 204
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29013"
+      source_span:
+        start:
+          offset: 29013
+          line: 246
+          column: 1
+        end:
+          offset: 29035
+          line: 246
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4db09ff8c07672fe0b9da9c6ab3063aaca9af0657b71a4b59e2d9d8bd61dfaf9"
+  generated_content_sha256: "sha256:73b68d7e94e471f8fbed343eda0933b1bf3077497b20750cf4ab51f3aa9e97d6"

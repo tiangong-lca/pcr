@@ -1,10 +1,884 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81144"
-  title: "Research and development services in medical biotechnology"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-medical-biotechnology"
+  classification_refs: "CPC 3.0 81144 Research and development services in medical biotechnology, narrower scope"
+  covered_products: "Original diagnostics research comparing evidence from an authorized pre-existing cohort of records for rare noninfectious inherited conditions, with a versioned assessment accepted by a designated recipient"
+  excluded_products: "Routine diagnosis and care, generation of new evidence, laboratory work, tool development, public health or allied-health research and standalone literature review"
+  representative_product: "One accepted existing-record cohort comparison assessment with a versioned report and a disclosure-safe evidence index"
+  production_route: "Define the research question and approved data coverage → compare the existing-record evidence at cohort level → check and deliver the versioned assessment"
+  market_state: "Research assessment delivered and accepted for its documented research purpose"
+functional_unit:
+  what: "Produce an original cohort-level assessment of a defined diagnostic evidence question using authorized prior records and deliver it with a disclosure-safe evidence index"
+  how_much: "1 accepted assessment package for one separately identified prior-record comparison scope"
+  how_well: "Record authorized cohort coverage, question and comparison scope, outcome category, uncertainty, limitations and the recipient's acceptance of the matched report version"
+  how_long_or_cycle: "From the provider's commencement of scoped research through documented acceptance. Record the original record coverage period, actual research work interval and acceptance date separately."
+  reference_flow_link: "accepted_existing_record_assessment"
+system_boundary:
+  rules:
+    - rule_id: sb_intake
+      applies_to: "record_scope"
+      rule: "Include provider work to define the comparison, document permissions and reconcile the coverage of the authorized pre-existing record set. Exclude original recording and prior clinical and research operations."
+      source_ids:
+        - unsd-cpc3-81144
+        - tan-2020-e1508-record
+        - ec-pef-2021
+    - rule_id: sb_comparison
+      applies_to: "cohort_assessment"
+      rule: "Include research-specific work and review attributable to the existing-record comparison, including necessary rework. Separate research tasks involving new evidence, literature-only work and routine clinical or library operations. Use actual records to distinguish roles and resources in a composite study."
+      source_ids:
+        - tan-2020-e1508-record
+        - ec-pef-2021
+    - rule_id: sb_delivery
+      applies_to: "assessment_delivery"
+      rule: "Include provider-side preparation, corrections, permitted transfer and verification through documented acceptance of the version. Exclude publisher operations, subsequent clinical uses and unrelated work. Distinguish any separately required later retention."
+      source_ids:
+        - tan-2020-e1508-wiley
+        - tan-2020-e1508-record
+        - ec-pef-2021
+    - rule_id: sb_physical
+      applies_to: "all phases"
+      rule: "Use cohort and record counts only as coverage evidence. Keep support amounts, fees and study findings out of the physical exchange inventory. Measure actual administrative and digital resources at their supply locations and matched units."
+      source_ids:
+        - tan-2020-e1508-record
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A defined research question and a previously collected cohort of clinical research records authorized for this comparison purpose."
+  starting_condition_role: "Treat original records and their earlier production as pre-existing. Include the provider's incremental study scoping, permissions documentation, authorized use and physical resources."
+  product_classification_scope: "Original prior-record-only cohort comparison within medical biotechnology diagnostics research through acceptance of the matched assessment"
+  recursive_input_rule: "Use one study scope identifier across provider and contributing service entities. Recognize purchased components once and reconcile their underlying resources with the study inventory."
+  upstream_dataset_requirement: "Match each dataset to the actual technology, coverage, region, period, unit and supplier role. Document power, equipment, facilities, computing, transfer and replication already included by a supplier."
+  disclosure: "State purpose and authorization coverage, prior record period, study scope and version, actual performing sites and period, supplier boundaries and material gaps. Identify any distinct retention obligations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted prior-record medical biotechnology diagnostic evidence assessment"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Research scope and original question"
+    - "provider and designated recipient"
+    - "cohort definition and covered period"
+    - "prior record source category and coverage"
+    - "approval and permitted purpose"
+    - "comparison scope and aggregate outcome category"
+    - "accepted version and dated evidence"
+    - "outcome limitations and disclosure controls"
+    - "actual work period and sites"
+    - "inventory and supplier boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_accepted_assessment
+    applies_to: "accepted_existing_record_assessment"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_acceptance to count an assessment once when the scope and delivered version are matched to documented recipient acceptance. Later copies or revisions for the same scope do not create new output."
+  - id: measure_electricity
+    applies_to: "intake_electricity, analysis_electricity, delivery_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Measure or physically attribute delivered electricity by actual site and phase. Convert 1 kWh to 3.6 MJ where the linked dataset requires it. Reconcile device, site and supplier coverage."
+  - id: measure_compute
+    applies_to: "hosted_study_compute"
+    required_property_ref:
+      name: "Virtual processor time"
+      uuid: ""
+    required_unit: "vCPU·h"
+    rule: "Sum eligible allocated virtual processor quantities multiplied by logged running hours. Match the supplier's service unit and boundary. Job counts and fees alone cannot quantify this exchange."
+  - id: measure_storage
+    applies_to: "hosted_study_storage"
+    required_property_ref:
+      name: "Occupied data volume over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Sum actual occupied decimal GB multiplied by elapsed hours in the measured period. Reconcile replication and supplied workspace coverage. Allocated capacity alone does not quantify occupation."
+process_map:
+  - id: record_scope
+    name: "Scope and authorized record coverage"
+    inclusion: "required"
+    inclusion_condition: "From the beginning of the approved research scope"
+    role: "Establish approved purpose and document the prior record envelope"
+    quantitative_reference: "Scope, authorization and coverage records linked to the study"
+  - id: cohort_assessment
+    name: "Cohort comparison and evidence review"
+    inclusion: "required"
+    inclusion_condition: "Through the comparison, checks and attributable corrections"
+    role: "Complete the original assessment and document aggregate evidence coverage"
+    quantitative_reference: "Dated work and review records linked to the comparison"
+  - id: assessment_delivery
+    name: "Assessment preparation and receipt"
+    inclusion: "required"
+    inclusion_condition: "Through recipient acceptance of the matching version"
+    role: "Review, deliver and document acceptance of the assessment"
+    quantitative_reference: "accepted_existing_record_assessment"
+process_inventory:
+  - id: record_scope
+    label: "Scope and authorized record coverage"
+    inputs:
+      product:
+        - row_id: intake_electricity
+          role: "Preparation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity attributable to research scoping and preparation of authorization and coverage records."
+          amount:
+            expression: "Sum metered or physically attributed eligible preparation electricity by site."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_research_workspace
+          role: "Covered hosted research workspace"
+          name: "Hosted research workspace service"
+          flow_type: "product"
+          property_unit: "Workspace use over time / workspace·day"
+          description: "Include a separately supplied hosted workspace when actually provided on a compatible workspace-day basis for the authorized study."
+          amount:
+            expression: "Sum attributable active workspace-days on the matching provider unit and remove duplicate and bundled coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted_workspace
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cohort_assessment
+    label: "Cohort comparison and evidence review"
+    inputs:
+      product:
+        - row_id: analysis_electricity
+          role: "Assessment electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity used at performing sites for assessment and evidence review outside linked supplier coverage."
+          amount:
+            expression: "Sum eligible metered or physically attributed quantities at each site and reconcile device readings with facility coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: study_workstation
+          role: "Attributed assessment workstation"
+          name: "Desktop workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the attributable manufacture share of an actual desktop workstation used by the research team when outside a linked service boundary."
+          amount:
+            expression: "Multiply each workstation count by eligible active hours divided by evidenced positive lifetime active hours. Account for operating electricity separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_study_workstation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_study_compute
+          role: "Hosted study compute"
+          name: "Hosted virtual compute instance service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU·h"
+          description: "Include separately supplied virtual compute for the covered study when evidenced and outside any linked workspace supply."
+          amount:
+            expression: "Sum eligible allocated virtual processors multiplied by logged runtime in hours, by region and matched instance type."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted_compute
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_study_storage
+          role: "Hosted study object storage"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Occupied data volume over time / GB·h"
+          description: "Include actually occupied hosted object storage used by the assessment and supplied outside the linked workspace or compute coverage."
+          amount:
+            expression: "Sum verified occupied volume-time by region and interval and account for included replicas once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: assessment_delivery
+    label: "Assessment preparation and receipt"
+    inputs:
+      product:
+        - row_id: delivery_electricity
+          role: "Delivery electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity used by the provider for review, versioned handoff and corrections through acceptance."
+          amount:
+            expression: "Sum metered or physically attributed electricity actually used for eligible delivery activity and reconcile all supplier or phase overlap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_delivery_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_existing_record_assessment
+          role: "Accepted prior-record research assessment"
+          name: "Accepted prior-record medical biotechnology diagnostic evidence assessment"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one matched versioned assessment package at dated recipient acceptance for its defined research purpose."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - tan-2020-e1508-record
+                - tan-2020-e1508-wiley
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_scope
+    applies_to: "Dedicated study work"
+    rule: "Assign direct tasks, attributable repeat work and report revisions to the same assessment scope. Subdivide the separately identifiable prior-record comparison, additional-data investigations and literature review by activity before allocating shared resources."
+    source_ids:
+      - tan-2020-e1508-record
+      - ec-pef-2021
+  - rule_id: alloc_resources
+    applies_to: "Shared physical exchanges"
+    rule: "Use a causal physical driver matched to the asset, service and period, such as measured electricity, eligible active device-hours, measured compute time or occupied volume-time. Reconcile allocations to the source total. Support payments, record counts and result direction do not measure physical burden."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_suppliers
+    applies_to: "Shared provider and supplier facilities"
+    rule: "Document what the study used and what a linked upstream dataset supplies. Remove duplicate direct or bundled resources. If the prior-record contribution or material resources cannot be partitioned, disclose the unresolved scope and withhold a complete inventory claim."
+    source_ids:
+      - tan-2020-e1508-record
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake_power
+      process_id: "record_scope"
+      flow_role: "intake_electricity"
+      record_type: "Meter and activity ledger"
+      raw_fields: "Site, voltage interface, meter boundary, interval, kWh and supported study share"
+      collection_method: "Match actual readings or measured device usage to eligible work and reconcile site and phase overlap."
+      unit: "kWh"
+      frequency: "Each applicable interval"
+      temporal_coverage: "Scope definition and coverage preparation"
+      site_scope: "Actual preparation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter evidence and dated activity coverage"
+    - protocol_id: cp_hosted_workspace
+      process_id: "record_scope"
+      flow_role: "hosted_research_workspace"
+      record_type: "Provider workspace usage ledger"
+      raw_fields: "Scope key, workspace key, service unit, region, active days and included resources"
+      collection_method: "Verify active workspace days attributable to the research and match the supplier unit without collecting workspace contents."
+      unit: "workspace·day"
+      frequency: "Each eligible workspace day"
+      temporal_coverage: "Actual in-scope provision through delivery"
+      site_scope: "Actual supplier region and provider users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage confirmation and supplier boundary"
+    - protocol_id: cp_analysis_power
+      process_id: "cohort_assessment"
+      flow_role: "analysis_electricity"
+      record_type: "Meter and equipment activity record"
+      raw_fields: "Site, interval, meter and supply scope, kWh, eligible work share and supplier coverage"
+      collection_method: "Isolate the physically attributed study share and reconcile device, site and supplier records."
+      unit: "kWh"
+      frequency: "Each covered interval"
+      temporal_coverage: "Actual comparison and verification period"
+      site_scope: "Actual performing sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured device evidence and reconciled ledger"
+    - protocol_id: cp_study_workstation
+      process_id: "cohort_assessment"
+      flow_role: "study_workstation"
+      record_type: "Verified asset and usage record"
+      raw_fields: "Asset identifier and configuration, eligible active hours, lifetime active hours and included supply"
+      collection_method: "Verify the actual device and align eligible activity with an evidenced and compatible total active life."
+      unit: "Item(s)"
+      frequency: "Each relevant device"
+      temporal_coverage: "Use attributable to the comparison"
+      site_scope: "Actual workstation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset history, active-life evidence and usage records"
+    - protocol_id: cp_hosted_compute
+      process_id: "cohort_assessment"
+      flow_role: "hosted_study_compute"
+      record_type: "Supplier workload ledger"
+      raw_fields: "Research scope key, instance type, region, allocated virtual processor count, hours and covered infrastructure"
+      collection_method: "Check workload metadata against supplier usage and identify study-attributable runtime and overlaps."
+      unit: "vCPU·h"
+      frequency: "Each eligible workload period"
+      temporal_coverage: "Cover actual comparison and attributable corrections"
+      site_scope: "Actual hosted region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage and workload scope evidence"
+    - protocol_id: cp_hosted_storage
+      process_id: "cohort_assessment"
+      flow_role: "hosted_study_storage"
+      record_type: "Supplier occupancy record"
+      raw_fields: "Study key, region, service tier, occupied GB, elapsed hours, replication and included services"
+      collection_method: "Match actual occupied-volume intervals to eligible study work and reconcile supplier-included copies."
+      unit: "GB·h"
+      frequency: "Each measured occupancy period"
+      temporal_coverage: "Attributable study storage through acceptance"
+      site_scope: "Actual hosted region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage logs and documented replication boundary"
+    - protocol_id: cp_delivery_power
+      process_id: "assessment_delivery"
+      flow_role: "delivery_electricity"
+      record_type: "Meter and delivery activity ledger"
+      raw_fields: "Site, interval, supply interface, metered kWh and attributable work"
+      collection_method: "Reconcile provider handoff activity with physically evidenced electricity and exclude duplicate shares."
+      unit: "kWh"
+      frequency: "Each applicable interval"
+      temporal_coverage: "Report preparation and delivery corrections through acceptance"
+      site_scope: "Actual provider delivery sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter records and matching handoff activity"
+    - protocol_id: cp_acceptance
+      process_id: "assessment_delivery"
+      flow_role: "accepted_existing_record_assessment"
+      record_type: "Purpose, scope and acceptance record"
+      raw_fields: "Study key, provider, designated recipient, approved purpose, authorized prior record coverage, identifiable comparison, report version, outcome category and acceptance date"
+      collection_method: "Match the accepted version and recipient evidence to the prior-record contribution and authorized purpose. Record only approved coverage metadata and links."
+      unit: "Item(s)"
+      frequency: "Once per accepted scope"
+      temporal_coverage: "Scoped research initiation through acceptance"
+      site_scope: "Research provider and designated recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched version, receipt, acceptance and privacy-safe coverage proof"
+  calculation_rules:
+    - id: calc_accepted_count
+      applies_to: "accepted_existing_record_assessment"
+      rule: "Count each separately scoped and accepted report package once using the eligible purpose and accepted version. A composite publication supplies at most one count for the identified comparison, with its separate scope and matched receipt verified."
+      inputs:
+        - "cp_acceptance and matched accepted scope evidence"
+      output: "Accepted package count in Item(s)"
+      source_ids:
+        - tan-2020-e1508-record
+        - tan-2020-e1508-wiley
+    - id: calc_shared_resource
+      applies_to: "Shared resources"
+      rule: "Multiply a measured total by the eligible physical driver divided by the positive total driver on the same resource and interval. Check that shares are between zero and one and reconcile the parts to the measured total."
+      inputs:
+        - "Meter or supplier records and matched allocation driver"
+      output: "Attributed quantity in its exchange unit"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_reference_inventory
+      applies_to: "All inventory rows"
+      rule: "Resolve shared and overlapping services before summing each compatible exchange. Divide attributed quantities by the positive matching accepted aggregate assessment count. For one accepted scope the denominator is 1 Item(s). Retain each exchange's numerator unit."
+      inputs:
+        - "Reconciled exchange totals and the verified accepted assessment count"
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_purpose
+      applies_to: "Authorized existing records"
+      requirement: "Verify permitted cohort coverage, record provenance and approved purpose for this comparison. Keep evidence free of individual records and underlying techniques."
+      evidence: "Approved scope, authorization references and compatible coverage summary"
+    - id: dq_assessment
+      applies_to: "Defined original comparison"
+      requirement: "Identify the completed cohort comparison and separate it from literature review or use of newly produced evidence. Preserve aggregate outcome category, uncertainty and limits without clinical particulars."
+      evidence: "Versioned assessment, approved aggregate coverage metadata and role evidence"
+    - id: dq_receipt
+      applies_to: "Delivered scope"
+      requirement: "Match the performing and receiving roles, approved purpose, accepted scope and version. Identify journal acceptance or actual commissioned recipient acceptance separately."
+      evidence: "Dated recipient record and accepted version with scope linkage"
+    - id: dq_inventory
+      applies_to: "Physical quantities"
+      requirement: "Verify performing sites, time period, supplier and allocation coverage and actual resource evidence. Report material gaps."
+      evidence: "Utility, asset, work and supplier records"
+validation_rules:
+  - rule_id: val_scope
+    applies_to: "Eligible prior-record research"
+    rule: "Require an original and completed prior-record cohort comparison within medical biotechnology diagnostics research for rare noninfectious inherited conditions. Verify that additional-data investigations and literature-only tasks have been separated."
+    source_ids:
+      - unsd-cpc3-81144
+      - tan-2020-e1508-record
+      - oecd-frascati-2015
+  - rule_id: val_acceptance
+    applies_to: "Version and receiving role"
+    rule: "Require a dated acceptance that identifies or verifiably covers the declared prior-record assessment, the designated recipient and the version. Grants, author approval and general publication do not by themselves establish commissioned acceptance."
+    source_ids:
+      - tan-2020-e1508-record
+      - tan-2020-e1508-wiley
+  - rule_id: val_disclosure
+    applies_to: "Research and coverage evidence"
+    rule: "Use authorized aggregate scope, period and coverage evidence only. Hold back person-level data, underlying study techniques, executable procedures, and clinical outcomes or decision guidance from the life-cycle package."
+    source_ids:
+      - tan-2020-e1508-record
+  - rule_id: val_inventory
+    applies_to: "Physical quantities and completeness"
+    rule: "Require finite nonnegative quantities, matching units and a positive accepted count before normalization. Verify physical attribution and supply boundaries. Disallow completeness if material activities, quantities or exchange identities remain unresolved."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory of producing one accepted prior-record cohort comparison assessment in medical biotechnology diagnostics research"
+  downstream_use: "Model a scope-matched research service with compatible authorized coverage, resources and performing roles"
+  allowed_use: "Compare physical resource burdens of similarly bounded prior-record research assessments at equivalent scope and quality"
+  excluded_use: "Clinical decisions, diagnostic or laboratory guidance, individual outcomes, generation of new evidence, public health programs, and the wider publication or research program footprint"
+  required_metadata: "Reference qualifiers, approved purpose, aggregate scope and coverage, accepted version and date, role boundaries, work dates and sites, physical quantities and linked evidence"
+  required_quality_disclosure: "Authorization and evidence limits, scope exclusions, uncertainty, supplier and allocation coverage, unresolved exchanges and distinct retention requirements"
+  update_trigger: "Change in accepted scope, cohort window, permitted purpose, recipient, version, performing sites, supplier scope or material inventory"
+data_sources:
+  - id: "unsd-cpc3-81144"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, p. 407](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=407)"
+    used_for: "Includes diagnostics research in 81144 and distinguishes adjacent medical and public health research classes."
+  - id: "tan-2020-e1508-record"
+    type: "literature"
+    reference: "[Tan et al., e1508, Minerva Access version of record, PDF pp. 2–3, 5–6 and 18](https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/aab8c9c0-64ed-5409-ac17-15a151cb6436/content#page=2)"
+    used_for: "Supports the completed existing-record comparison, consent and scope boundary, publication acceptance dates, contributors, research collaboration and funding disclosures."
+  - id: "tan-2020-e1508-wiley"
+    type: "literature"
+    reference: "[Wiley, Tan et al. 2020, e1508, DOI 10.1002/mgg3.1508](https://onlinelibrary.wiley.com/doi/10.1002/mgg3.1508)"
+    used_for: "Establishes first publication of the matched article version and distinguishes its original prior-record contribution from separate work."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD, Frascati Manual 2015, chapter 2](https://doi.org/10.1787/9789264239012-en)"
+    used_for: "Supports treatment of original systematic research as distinct from routine service."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 3 and 4](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Supports the functional unit, inventory boundary and physical allocation principles. Supplies no study-specific amounts."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:aa5333572c4fe186a507cc843bcd1b9985eddd3a85ef829b218861f1e47bfabe"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7517"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7517
+          line: 61
+          column: 1
+        end:
+          offset: 10271
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A defined research question and a previously collected cohort of clinical research records authorized for this comparison purpose. |\n| starting_condition_role | Treat original records and their earlier production as pre-existing. Include the provider's incremental study scoping, permissions documentation, authorized use and physical resources. |\n| product_classification_scope | Original prior-record-only cohort comparison within medical biotechnology diagnostics research through acceptance of the matched assessment |\n| recursive_input_rule | Use one study scope identifier across provider and contributing service entities. Recognize purchased components once and reconcile their underlying resources with the study inventory. |\n| upstream_dataset_requirement | Match each dataset to the actual technology, coverage, region, period, unit and supplier role. Document power, equipment, facilities, computing, transfer and replication already included by a supplier. |\n| disclosure | State purpose and authorization coverage, prior record period, study scope and version, actual performing sites and period, supplier boundaries and material gaps. Identify any distinct retention obligations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_intake` | record_scope | Include provider work to define the comparison, document permissions and reconcile the coverage of the authorized pre-existing record set. Exclude original recording and prior clinical and research operations. | `unsd-cpc3-81144`, `tan-2020-e1508-record`, `ec-pef-2021` |\n| `sb_comparison` | cohort_assessment | Include research-specific work and review attributable to the existing-record comparison, including necessary rework. Separate research tasks involving new evidence, literature-only work and routine clinical or library operations. Use actual records to distinguish roles and resources in a composite study. | `tan-2020-e1508-record`, `ec-pef-2021` |\n| `sb_delivery` | assessment_delivery | Include provider-side preparation, corrections, permitted transfer and verification through documented acceptance of the version. Exclude publisher operations, subsequent clinical uses and unrelated work. Distinguish any separately required later retention. | `tan-2020-e1508-wiley`, `tan-2020-e1508-record`, `ec-pef-2021` |\n| `sb_physical` | all phases | Use cohort and record counts only as coverage evidence. Keep support amounts, fees and study findings out of the physical exchange inventory. Measure actual administrative and digital resources at their supply locations and matched units. | `tan-2020-e1508-record`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 322
+              line: 9
+              column: 79
+          text: "# Prior-record cohort comparison in medical biotechnology diagnostics research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7517
+              line: 61
+              column: 1
+            end:
+              offset: 7538
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18102"
+      family: "allocation"
+      span:
+        start:
+          offset: 18102
+          line: 235
+          column: 1
+        end:
+          offset: 19311
+          line: 243
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_scope` | Dedicated study work | Assign direct tasks, attributable repeat work and report revisions to the same assessment scope. Subdivide the separately identifiable prior-record comparison, additional-data investigations and literature review by activity before allocating shared resources. | `tan-2020-e1508-record`, `ec-pef-2021` |\n| `alloc_resources` | Shared physical exchanges | Use a causal physical driver matched to the asset, service and period, such as measured electricity, eligible active device-hours, measured compute time or occupied volume-time. Reconcile allocations to the source total. Support payments, record counts and result direction do not measure physical burden. | `ec-pef-2021` |\n| `alloc_suppliers` | Shared provider and supplier facilities | Document what the study used and what a linked upstream dataset supplies. Remove duplicate direct or bundled resources. If the prior-record contribution or material resources cannot be partitioned, disclose the unresolved scope and withhold a complete inventory claim. | `tan-2020-e1508-record`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 322
+              line: 9
+              column: 79
+          text: "# Prior-record cohort comparison in medical biotechnology diagnostics research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18102
+              line: 235
+              column: 1
+            end:
+              offset: 18142
+              line: 235
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26316"
+      family: "validation"
+      span:
+        start:
+          offset: 26316
+          line: 275
+          column: 1
+        end:
+          offset: 27765
+          line: 284
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | Eligible prior-record research | Require an original and completed prior-record cohort comparison within medical biotechnology diagnostics research for rare noninfectious inherited conditions. Verify that additional-data investigations and literature-only tasks have been separated. | `unsd-cpc3-81144`, `tan-2020-e1508-record`, `oecd-frascati-2015` |\n| `val_acceptance` | Version and receiving role | Require a dated acceptance that identifies or verifiably covers the declared prior-record assessment, the designated recipient and the version. Grants, author approval and general publication do not by themselves establish commissioned acceptance. | `tan-2020-e1508-record`, `tan-2020-e1508-wiley` |\n| `val_disclosure` | Research and coverage evidence | Use authorized aggregate scope, period and coverage evidence only. Hold back person-level data, underlying study techniques, executable procedures, and clinical outcomes or decision guidance from the life-cycle package. | `tan-2020-e1508-record` |\n| `val_inventory` | Physical quantities and completeness | Require finite nonnegative quantities, matching units and a positive accepted count before normalization. Verify physical attribution and supply boundaries. Disallow completeness if material activities, quantities or exchange identities remain unresolved. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 322
+              line: 9
+              column: 79
+          text: "# Prior-record cohort comparison in medical biotechnology diagnostics research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26316
+              line: 275
+              column: 1
+            end:
+              offset: 26338
+              line: 275
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7517"
+      source_span:
+        start:
+          offset: 8899
+          line: 76
+          column: 1
+        end:
+          offset: 9201
+          line: 76
+          column: 303
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_7517"
+      source_span:
+        start:
+          offset: 9202
+          line: 77
+          column: 1
+        end:
+          offset: 9591
+          line: 77
+          column: 390
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_7517"
+      source_span:
+        start:
+          offset: 9592
+          line: 78
+          column: 1
+        end:
+          offset: 9956
+          line: 78
+          column: 365
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_7517"
+      source_span:
+        start:
+          offset: 9957
+          line: 79
+          column: 1
+        end:
+          offset: 10269
+          line: 79
+          column: 313
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_18102"
+      source_span:
+        start:
+          offset: 18215
+          line: 239
+          column: 1
+        end:
+          offset: 18559
+          line: 239
+          column: 345
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_18102"
+      source_span:
+        start:
+          offset: 18560
+          line: 240
+          column: 1
+        end:
+          offset: 18933
+          line: 240
+          column: 374
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_suppliers"
+      identity_kind: "explicit"
+      unit_id: "normative_18102"
+      source_span:
+        start:
+          offset: 18934
+          line: 241
+          column: 1
+        end:
+          offset: 19309
+          line: 241
+          column: 376
+    - pointer: "/validation_rules/0"
+      rule_id: "val_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26316"
+      source_span:
+        start:
+          offset: 26411
+          line: 279
+          column: 1
+        end:
+          offset: 26778
+          line: 279
+          column: 368
+    - pointer: "/validation_rules/1"
+      rule_id: "val_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_26316"
+      source_span:
+        start:
+          offset: 26779
+          line: 280
+          column: 1
+        end:
+          offset: 27128
+          line: 280
+          column: 350
+    - pointer: "/validation_rules/2"
+      rule_id: "val_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_26316"
+      source_span:
+        start:
+          offset: 27129
+          line: 281
+          column: 1
+        end:
+          offset: 27430
+          line: 281
+          column: 302
+    - pointer: "/validation_rules/3"
+      rule_id: "val_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_26316"
+      source_span:
+        start:
+          offset: 27431
+          line: 282
+          column: 1
+        end:
+          offset: 27763
+          line: 282
+          column: 333
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7517"
+      source_span:
+        start:
+          offset: 7517
+          line: 61
+          column: 1
+        end:
+          offset: 7538
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7517"
+      source_span:
+        start:
+          offset: 7566
+          line: 65
+          column: 1
+        end:
+          offset: 8826
+          line: 72
+          column: 225
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18102"
+      source_span:
+        start:
+          offset: 18102
+          line: 235
+          column: 1
+        end:
+          offset: 18142
+          line: 235
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26316"
+      source_span:
+        start:
+          offset: 26316
+          line: 275
+          column: 1
+        end:
+          offset: 26338
+          line: 275
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:aa5333572c4fe186a507cc843bcd1b9985eddd3a85ef829b218861f1e47bfabe"
+  generated_content_sha256: "sha256:ef0b9050e96f6cea8898db7b4930795ab0fd8e61af70e720fe0b3ac8a4c0bc71"

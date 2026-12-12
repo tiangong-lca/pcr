@@ -1,10 +1,721 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71133"
-  title: "Personal non-mortgage loan services for non-business purposes"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.personal-non-mortgage-loan-services-for-non-business-purposes"
+  classification_refs: "CPC 3.0 71133, narrower"
+  covered_products: "Original, reconciled UK fixed-term unsecured personal consolidation loan with actual lender-direct payment of at least one existing consumer debt"
+  excluded_products: "Mortgages and other secured credit, business and ambiguous use, revolving credit, card lending, merchant credit, borrower-only disbursement, referral, existing facility renewal or transfer, separate servicing and investment"
+  representative_product: "One completed and reconciled origination with a lender-direct creditor payment under a unique original unsecured personal agreement"
+  production_route: "Accept application into origination record → establish issued agreement → execute and confirm disbursements → reconcile closeout and record handover"
+  market_state: "New lender-originated advance actually disbursed and reconciled for personal debt consolidation"
+functional_unit:
+  what: "Originate and complete funding and origination reconciliation of one UK fixed-term unsecured personal debt consolidation loan with lender-direct payment to an earlier consumer creditor"
+  how_much: "One completed origination under one unique executed loan agreement"
+  how_well: "Match the original signed fixed-term agreement, unsecured and consumer purpose terms, executed disbursements and recipient posting or equivalent confirmed receipt, and reconciled closeout."
+  how_long_or_cycle: "From recorded application intake to reconciled funding closeout and handover. Include eligible corrections tied to origination and segregate distinct servicing."
+  reference_flow_link: "completed_origination"
+system_boundary:
+  rules:
+    - rule_id: include_originator_activity
+      applies_to: "foreground_system_boundary"
+      rule: "Include the originating lender's actual intake and agreement work, issue, execution of in-scope payments, confirmation, reconciled funding closeout and closely associated handover. Include actual work of contractors for these stages where attributable. External creditor receipt establishes completion. Include only evidenced settlement-support activity obtained by the originator, with explicit supplier coverage."
+      source_ids:
+        - fos-natwest-consolidation
+        - fos-halifax-consolidation
+        - ghgp-product-standard
+    - rule_id: separate_receipt_and_servicing
+      applies_to: "foreground_system_boundary"
+      rule: "Recognize creditor receipt using matched applied-payment or equivalent records. Track properly evidenced same-agreement payments to the borrower without adding outputs. Keep borrower-initiated payments, operation of old credit accounts, subsequent scheduled repayments and loan servicing, complaint handling, portfolio transfers, principal and interest outside the physical boundary."
+      source_ids:
+        - fos-natwest-consolidation
+        - fos-halifax-consolidation
+        - ghgp-product-standard
+    - rule_id: trace_closeout_and_retry
+      applies_to: "foreground_system_boundary"
+      rule: "Link retries, reissues and origination-related returns or corrections to the original instrument. Count completed cases only after final material funding differences are resolved through the declared closeout cutoff. Fully reversed, canceled, unfunded and materially unresolved cases have zero qualifying outputs. Retain actual comparable unsuccessful work in the relevant closed cohort resource pool once. When a material correction becomes known after the cutoff, link it to the earlier agreement and disclose any impact on a revised reconciliation and count."
+      source_ids:
+        - fos-natwest-consolidation
+        - fos-halifax-consolidation
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Lender intake record for an intended UK fixed-term unsecured personal consolidation loan and at least one identified earlier consumer debt to be paid directly by the lender"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Actual originating lender's fixed-term unsecured UK personal debt consolidation loan issued with direct settlement of at least one existing consumer debt, through reconciled origination closeout"
+  recursive_input_rule: "Treat existing debts and facilities as starting conditions. Follow actual origination, disbursement and reconciliation resources, including integral purchased support where measured."
+  upstream_dataset_requirement: "Match actual energy, device production or end of life, hosted workloads, purchased payment support, materials and treatment by physical unit, geography, period and coverage."
+  disclosure: "State origination start and closeout, coded roles, recipient route, actual correction and reconciliation status, observation window, equipment and supplier coverage, and the split from subsequent servicing."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled origination of one UK fixed-term unsecured personal debt consolidation loan with lender-direct settlement"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "coded originator and agreement"
+    - "originating lender and consumer roles"
+    - "fixed term and no security"
+    - "existing consumer debt purpose"
+    - "lender-direct recipient and applied payment evidence"
+    - "any accompanying borrower payment"
+    - "reconciled closeout and correction state"
+    - "study period and covered operating region"
+    - "activity and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_origination
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count 1 Item(s) per unique eligible executed agreement with confirmed disbursements and reconciled closeout using cp_origination. Instructions, tranches, recipients, reversals and reissues do not add outputs."
+  - id: measure_resources
+    applies_to: "foreground resources"
+    required_property_ref:
+      name: "Property supported by each actual exchange"
+      uuid: ""
+    required_unit: "Matched native unit"
+    rule: "Collect original resource units and documented conversions. Keep supplier service-hours distinct from staff time and electricity. Financial amounts serve reconciliation only and never measure the reference flow or a physical exchange."
+process_map:
+  - id: personal_consolidation_origination
+    name: "Originate, fund and reconcile an unsecured personal consolidation loan"
+    inclusion: "required"
+    inclusion_condition: "Matched original fixed-term agreement, executed and confirmed lender-direct settlement of existing consumer debt, and reconciled closeout"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: personal_consolidation_origination
+    label: "Originate, fund and reconcile an unsecured personal consolidation loan"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Attributable grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual measured workplace and endpoint electricity attributable to the origination stages and reconcile overlapping meters and supplier coverage."
+          amount:
+            expression: "Attributed metered electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_production
+          role: "Attributed laptop production"
+          name: "Laptop computer production"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include a production share of actual lender equipment used for this scope. Trace equipment treatment separately where evidenced."
+          amount:
+            expression: "Attributed production-equivalent laptop quantity per reference flow from cp_devices."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_devices
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_computing
+          role: "Purchased hosted computing workload"
+          name: "Hosted computing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include an actual attributable hosted workload where the supplier documents a compatible service-hour and the energy, equipment and network coverage."
+          amount:
+            expression: "Attributed measured supplier service-hours per reference flow from cp_supplier, using the supplier's verified workload unit."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_paper
+          role: "Attributed office paper"
+          name: "Office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual mass of paper consumed in originating and reconciling qualifying work. Distinguish use from general procurement."
+          amount:
+            expression: "Attributed paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_origination
+          role: "Reconciled personal consolidation loan origination"
+          name: "Reconciled origination of one UK fixed-term unsecured personal debt consolidation loan with lender-direct settlement"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the unique eligible executed agreement with confirmed qualifying creditor payment and completed funding reconciliation. Trace all related payment and correction records to that agreement."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_origination
+              source_ids:
+                - unsd-cpc3-personal-nonmortgage
+                - fos-natwest-consolidation
+                - fos-halifax-consolidation
+            ranges: []
+      waste:
+        - row_id: office_paper_waste
+          role: "Separately collected office paper waste"
+          name: "Separately collected office paper waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include attributable separately collected paper waste with actual transfer and treatment evidence. Identify any other actual waste and its route separately."
+          amount:
+            expression: "Attributed paper waste mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_originator_work
+    applies_to: "foreground_burden_allocation"
+    rule: "First assign measured direct activity to the matching origination stage. Subdivide separate acquisition, servicing or portfolio functions and unrelated products. For unavoidable shared pools use measured workload, device time, work time or area-time linked causally to the specific exchange. Reconcile the disjoint assigned shares to the measured total and disclose the residual."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: deduplicate_counterparty_activity
+    applies_to: "foreground_burden_allocation"
+    rule: "Reconcile office electricity, device use and external supplier coverage. Treat confirmed creditor legs, borrower deposits and closeout documents as features of one output. Attribute only verified integral external work obtained by the originating lender and exclude ordinary operation of creditor accounts. Do not allocate physical exchanges by principal, fees, balance, interest or payment value."
+    source_ids:
+      - fos-natwest-consolidation
+      - fos-halifax-consolidation
+      - ghgp-product-standard
+  - rule_id: align_pool_and_outputs
+    applies_to: "foreground_burden_allocation"
+    rule: "Use the same origination route and resource coverage for the pool and its completed agreements. Retain comparable closed unsuccessful work and origination corrections in that pool once. Where activities or stages cross reporting periods, link them by agreement and reconcile any lag before aggregating."
+    source_ids:
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_origination
+      process_id: "personal_consolidation_origination"
+      flow_role: "completed_origination"
+      record_type: "Origination file, executed agreement and linked funding and closeout records"
+      raw_fields: "Coded lender and instrument, consumer purpose and security terms, fixed term and issue state, matched executed payment instructions and references, recipient and party roles, recipient status, borrower deposit if any, returns, corrections, reconciliation state and cutoff"
+      collection_method: "Match the executed terms and payment instructions to the lender's actual disbursement, creditor application or equivalent confirmed receipt. Verify all required disbursement legs and final status. Keep identities and monetary amounts outside the model. Deduplicate by originating lender and agreement."
+      unit: "Item(s)"
+      frequency: "Each origination and closeout change"
+      temporal_coverage: "Application intake through origination closeout and declared correction cutoff"
+      site_scope: "UK lending scope and evidenced originator operating regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Executed agreement, linked payment instructions and execution and receipt or posting records, reconciled closeout and archived correction evidence"
+    - protocol_id: cp_electricity
+      process_id: "personal_consolidation_origination"
+      flow_role: "office_electricity"
+      record_type: "Metered electricity and work records"
+      raw_fields: "Grid region and voltage, reading interval, observed kWh, dedicated loads, disjoint pooled workloads, supplier coverage"
+      collection_method: "Link meter readings to recorded origination activities. Subtract already measured subloads as required before allocating the remaining pool by a verified resource driver."
+      unit: "kWh"
+      frequency: "Each meter or activity period"
+      temporal_coverage: "Actual attributable origination activity dates"
+      site_scope: "Included operating and remote-work regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter readings, coverage map, work log and balanced allocation"
+    - protocol_id: cp_devices
+      process_id: "personal_consolidation_origination"
+      flow_role: "laptop_production"
+      record_type: "Device inventory and usage record"
+      raw_fields: "Device category, actual eligible use and total matched use, production coverage, evidenced life and treatment coverage"
+      collection_method: "Match device production data and allocate a documented share over eligible service-life use. Reconcile recorded asset shares and separately documented treatment with supplier assets."
+      unit: "Item(s)"
+      frequency: "Each asset and allocation period"
+      temporal_coverage: "Eligible origination work and evidenced device life"
+      site_scope: "Actual device use and supply regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset and use records, service-life evidence and balanced equipment allocation"
+    - protocol_id: cp_supplier
+      process_id: "personal_consolidation_origination"
+      flow_role: "hosted_computing"
+      record_type: "Supplier workload and coverage record"
+      raw_fields: "Actual attributable and pool service-hours, supplier region, workload definition, electricity, hardware and network boundaries"
+      collection_method: "Match the reported workload to the supplier unit and period. For other material purchased support, collect its own compatible physical activity units. Check the service boundary and overlap with on-site resources."
+      unit: "h"
+      frequency: "Each supplier reporting period"
+      temporal_coverage: "Actual contracted activity for origination"
+      site_scope: "Included supplier and workload operating regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier activity data with a documented workload unit, boundary and overlap check"
+    - protocol_id: cp_materials
+      process_id: "personal_consolidation_origination"
+      flow_role: "office_paper, office_paper_waste"
+      record_type: "Materials issue and waste transfer record"
+      raw_fields: "Paper grade, issue and applied quantity, measured mass, collection and treatment route"
+      collection_method: "Link actual consumption and separately tracked waste to eligible work. Use measured mass or verified unit mass and reconcile treatment coverage."
+      unit: "kg"
+      frequency: "Each materials issue and waste transfer"
+      temporal_coverage: "Actual consumption and waste transfer periods"
+      site_scope: "Included sites and treatment regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Issue records, mass evidence, waste transfer and treatment records"
+  calculation_rules:
+    - id: count_reconciled_originations
+      applies_to: "completed_origination"
+      rule: "Count one per unique originating lender and executed agreement when unsecured fixed-term personal use, at least one received lender-direct payment and complete qualifying closeout are verified. Retain reversals, returns and retry lineage. Count zero for a fully reversed or materially unresolved advance."
+      inputs:
+        - cp_origination
+      output: "Eligible origination count in Item(s)"
+      source_ids:
+        - fos-natwest-consolidation
+        - fos-halifax-consolidation
+    - id: attribute_physical_activity
+      applies_to: "office_electricity, laptop_production, hosted_computing, office_paper, office_paper_waste"
+      rule: "Add directly traced quantities and the assigned remaining pool quantity. Compute the pool share using the eligible measured driver divided by the positive matched total driver. For device production use eligible utilization over evidenced lifetime utilization, and verify the total attributed fraction stays within the documented asset coverage."
+      inputs:
+        - cp_electricity
+        - cp_devices
+        - cp_supplier
+        - cp_materials
+      output: "Attributable physical exchanges in their own units"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_per_origination
+      applies_to: "all inventory flows"
+      rule: "Divide eligible attributable quantities by the positive count of completed originations of the same period, route and resource pool. For a single completed origination and directly traced work apply the observed physical totals. Reconcile and disclose actual unsuccessful work where included and report the separate material data gaps."
+      inputs:
+        - cp_origination
+        - "attributable physical exchanges"
+      output: "Inventory exchange quantities per reference flow in their own units"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_executed_origination
+      applies_to: "completed_origination"
+      requirement: "Verify independently identifiable actual originator, signed terms, scope and executed payment with right recipient, origination closeout and correction status. Distinguish same-originator settlement, unrelated creditor receipt and later borrower payment. Hold cases with unclear terms or incomplete material funding reconciliation."
+      evidence: "cp_origination, signed terms, matched ledger and creditor receipt or posting, reconciled settlement state"
+    - id: quality_physical_dataset
+      applies_to: "all inventory flows"
+      requirement: "Use matched time, geography, coverage, physical measurements and supplier definitions. Distinguish documented absence from unmeasured or inaccessible data. Disclose material gaps and sensitivity to shared-pool drivers."
+      evidence: "cp_electricity, cp_devices, cp_supplier, cp_materials and shared resource reconciliation"
+    - id: quality_temporal_privacy
+      applies_to: "all inventory flows"
+      requirement: "Retain traceability through coded IDs and linked closeout and correction dates. Use actual activity periods and coarse geographic coverage. Preserve restricted record lineage without publishing borrower details, account identifiers or financial values."
+      evidence: "cp_origination and dated activity-pool and allocation records"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the original UK fixed-term unsecured agreement, existing consumer debt purpose, lender origination role and confirmed lender-direct payment. Exclude business use, revolving or secured credit, referrals, cases with borrower-only payment and repayment or transfer of an already originated facility."
+    source_ids:
+      - unsd-cpc3-personal-nonmortgage
+      - fos-natwest-consolidation
+      - fos-halifax-consolidation
+  - rule_id: validate_reference
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify that 1 Item(s) represents one eligible unique completed origination. Reconcile creditor and accompanying borrower payments and corrections with final settlement records, and reject duplicated, canceled, fully reversed, unfunded or materially unresolved cases."
+    source_ids:
+      - fos-natwest-consolidation
+      - fos-halifax-consolidation
+  - rule_id: validate_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require a positive matched denominator, evidenced attributable activities and no double counting across origination, suppliers and separate servicing. Require compatible physical units, defensible allocation and explicit material gap and zero-use evidence."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Background service for one completed reconciled UK fixed-term unsecured consumer debt consolidation origination with lender-direct settlement"
+  downstream_use: "Apply when lender role, instrument and payment route, origination period and operating and supplier coverage are comparable."
+  allowed_use: "Actually supplied eligible origination with confirmed creditor application, signed terms and documented funding closeout"
+  excluded_use: "Mortgage or wider finance footprint, brokerage, borrower-only settlement, servicing through maturity, transfer and investment, monetary inventory proxy"
+  required_metadata: "Coded lender and agreement, consumer purpose and fixed-term unsecured scope, actual payment routes, stage and geography coverage, closeout cutoff and correction state, supplier boundary and allocation"
+  required_quality_disclosure: "Evidence and gap status, route and denominator reconciliation, corrections and pool membership, original and supplier unit definitions, overlap and sensitivity, any physical exclusions"
+  update_trigger: "Changes to lender role or contract and payment route, origination closeout rules, geography, collection or supplier system coverage or material exchange drivers"
+data_sources:
+  - id: "unsd-cpc3-personal-nonmortgage"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 382–383, subclasses 71132, 71133, 71134, 71139 and 71151. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=382"
+    used_for: "Defines the broader non-mortgage personal class and adjacent excluded lending services."
+  - id: "fos-natwest-consolidation"
+    type: "literature"
+    reference: "UK Financial Ombudsman Service, DRN-4676292, p. 1, “What happened”. https://www.financial-ombudsman.org.uk/decision/DRN-4676292.pdf#page=1"
+    used_for: "Records actual fixed-term personal origination and NatWest's direct payments to several earlier lenders. No full executed security terms, reconciled study file or physical resource quantities supplied."
+  - id: "fos-halifax-consolidation"
+    type: "literature"
+    reference: "UK Financial Ombudsman Service, DRN-5698257, pp. 1–2, “What happened” and the payment recount on p. 2. https://www.financial-ombudsman.org.uk/decision/DRN-5698257.pdf#page=1"
+    used_for: "Records a separate Bank of Scotland fixed-sum origination through Halifax, lender-direct settlement of its own older consumer balance, deposit to borrower and separate later borrower payment. No complete original terms or physical study records supplied."
+  - id: "natwest-unsecured-product"
+    type: "literature"
+    reference: "NatWest, Debt Consolidation, official product description, unsecured personal consolidation description. https://www.natwest.com/loans/debt-consolidation.html"
+    used_for: "Corroborates the unsecured personal mechanism as currently offered independently of the historical case terms."
+  - id: "halifax-unsecured-product"
+    type: "literature"
+    reference: "Halifax, Debt Consolidation Loans, official product description and unsecured loan FAQ. https://www.halifax.co.uk/loans/what-you-can-borrow-for/debt-consolidation.html"
+    used_for: "Corroborates the current unsecured personal mechanism and lender role, independently of historical cases."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "World Resources Institute and World Business Council for Sustainable Development, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Unit of analysis, inventory boundary, data quality and allocation by physical relationship. Supplies no foreground case quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:af78374b5ef24267ffa8fd39b83c64bb58c5cd5d6a9a28d4c8d6fc0fab8a7dd9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6201"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6201
+          line: 56
+          column: 1
+        end:
+          offset: 9178
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Lender intake record for an intended UK fixed-term unsecured personal consolidation loan and at least one identified earlier consumer debt to be paid directly by the lender |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Actual originating lender's fixed-term unsecured UK personal debt consolidation loan issued with direct settlement of at least one existing consumer debt, through reconciled origination closeout |\n| recursive_input_rule | Treat existing debts and facilities as starting conditions. Follow actual origination, disbursement and reconciliation resources, including integral purchased support where measured. |\n| upstream_dataset_requirement | Match actual energy, device production or end of life, hosted workloads, purchased payment support, materials and treatment by physical unit, geography, period and coverage. |\n| disclosure | State origination start and closeout, coded roles, recipient route, actual correction and reconciliation status, observation window, equipment and supplier coverage, and the split from subsequent servicing. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `include_originator_activity` | Include the originating lender's actual intake and agreement work, issue, execution of in-scope payments, confirmation, reconciled funding closeout and closely associated handover. Include actual work of contractors for these stages where attributable. External creditor receipt establishes completion. Include only evidenced settlement-support activity obtained by the originator, with explicit supplier coverage. | `fos-natwest-consolidation` `fos-halifax-consolidation` `ghgp-product-standard` |\n| `separate_receipt_and_servicing` | Recognize creditor receipt using matched applied-payment or equivalent records. Track properly evidenced same-agreement payments to the borrower without adding outputs. Keep borrower-initiated payments, operation of old credit accounts, subsequent scheduled repayments and loan servicing, complaint handling, portfolio transfers, principal and interest outside the physical boundary. | `fos-natwest-consolidation` `fos-halifax-consolidation` `ghgp-product-standard` |\n| `trace_closeout_and_retry` | Link retries, reissues and origination-related returns or corrections to the original instrument. Count completed cases only after final material funding differences are resolved through the declared closeout cutoff. Fully reversed, canceled, unfunded and materially unresolved cases have zero qualifying outputs. Retain actual comparable unsuccessful work in the relevant closed cohort resource pool once. When a material correction becomes known after the cutoff, link it to the earlier agreement and disclose any impact on a revised reconciliation and count. | `fos-natwest-consolidation` `fos-halifax-consolidation` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 8
+              column: 1
+            end:
+              offset: 317
+              line: 8
+              column: 65
+          text: "# Origination of a UK unsecured personal debt consolidation loan"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6201
+              line: 56
+              column: 1
+            end:
+              offset: 6222
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14698"
+      family: "allocation"
+      span:
+        start:
+          offset: 14698
+          line: 187
+          column: 1
+        end:
+          offset: 16115
+          line: 195
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `subdivide_originator_work` | First assign measured direct activity to the matching origination stage. Subdivide separate acquisition, servicing or portfolio functions and unrelated products. For unavoidable shared pools use measured workload, device time, work time or area-time linked causally to the specific exchange. Reconcile the disjoint assigned shares to the measured total and disclose the residual. | `ghgp-product-standard` |\n| `deduplicate_counterparty_activity` | Reconcile office electricity, device use and external supplier coverage. Treat confirmed creditor legs, borrower deposits and closeout documents as features of one output. Attribute only verified integral external work obtained by the originating lender and exclude ordinary operation of creditor accounts. Do not allocate physical exchanges by principal, fees, balance, interest or payment value. | `fos-natwest-consolidation` `fos-halifax-consolidation` `ghgp-product-standard` |\n| `align_pool_and_outputs` | Use the same origination route and resource coverage for the pool and its completed agreements. Retain comparable closed unsuccessful work and origination corrections in that pool once. Where activities or stages cross reporting periods, link them by agreement and reconcile any lag before aggregating. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 8
+              column: 1
+            end:
+              offset: 317
+              line: 8
+              column: 65
+          text: "# Origination of a UK unsecured personal debt consolidation loan"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14698
+              line: 187
+              column: 1
+            end:
+              offset: 14738
+              line: 187
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23247"
+      family: "validation"
+      span:
+        start:
+          offset: 23247
+          line: 223
+          column: 1
+        end:
+          offset: 24404
+          line: 231
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_scope` | Verify the original UK fixed-term unsecured agreement, existing consumer debt purpose, lender origination role and confirmed lender-direct payment. Exclude business use, revolving or secured credit, referrals, cases with borrower-only payment and repayment or transfer of an already originated facility. | `unsd-cpc3-personal-nonmortgage` `fos-natwest-consolidation` `fos-halifax-consolidation` |\n| `validate_reference` | Verify that 1 Item(s) represents one eligible unique completed origination. Reconcile creditor and accompanying borrower payments and corrections with final settlement records, and reject duplicated, canceled, fully reversed, unfunded or materially unresolved cases. | `fos-natwest-consolidation` `fos-halifax-consolidation` |\n| `validate_inventory` | Require a positive matched denominator, evidenced attributable activities and no double counting across origination, suppliers and separate servicing. Require compatible physical units, defensible allocation and explicit material gap and zero-use evidence. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 8
+              column: 1
+            end:
+              offset: 317
+              line: 8
+              column: 65
+          text: "# Origination of a UK unsecured personal debt consolidation loan"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23247
+              line: 223
+              column: 1
+            end:
+              offset: 23269
+              line: 223
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_originator_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_6201"
+      source_span:
+        start:
+          offset: 7462
+          line: 71
+          column: 1
+        end:
+          offset: 7994
+          line: 71
+          column: 533
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_receipt_and_servicing"
+      identity_kind: "explicit"
+      unit_id: "normative_6201"
+      source_span:
+        start:
+          offset: 7995
+          line: 72
+          column: 1
+        end:
+          offset: 8499
+          line: 72
+          column: 505
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "trace_closeout_and_retry"
+      identity_kind: "explicit"
+      unit_id: "normative_6201"
+      source_span:
+        start:
+          offset: 8500
+          line: 73
+          column: 1
+        end:
+          offset: 9176
+          line: 73
+          column: 677
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_originator_work"
+      identity_kind: "explicit"
+      unit_id: "normative_14698"
+      source_span:
+        start:
+          offset: 14792
+          line: 191
+          column: 1
+        end:
+          offset: 15231
+          line: 191
+          column: 440
+    - pointer: "/allocation_rules/1"
+      rule_id: "deduplicate_counterparty_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_14698"
+      source_span:
+        start:
+          offset: 15232
+          line: 192
+          column: 1
+        end:
+          offset: 15753
+          line: 192
+          column: 522
+    - pointer: "/allocation_rules/2"
+      rule_id: "align_pool_and_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_14698"
+      source_span:
+        start:
+          offset: 15754
+          line: 193
+          column: 1
+        end:
+          offset: 16113
+          line: 193
+          column: 360
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23247"
+      source_span:
+        start:
+          offset: 23323
+          line: 227
+          column: 1
+        end:
+          offset: 23740
+          line: 227
+          column: 418
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_23247"
+      source_span:
+        start:
+          offset: 23741
+          line: 228
+          column: 1
+        end:
+          offset: 24092
+          line: 228
+          column: 352
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23247"
+      source_span:
+        start:
+          offset: 24093
+          line: 229
+          column: 1
+        end:
+          offset: 24402
+          line: 229
+          column: 310
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6201"
+      source_span:
+        start:
+          offset: 6201
+          line: 56
+          column: 1
+        end:
+          offset: 6222
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6201"
+      source_span:
+        start:
+          offset: 6250
+          line: 60
+          column: 1
+        end:
+          offset: 7408
+          line: 67
+          column: 224
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14698"
+      source_span:
+        start:
+          offset: 14698
+          line: 187
+          column: 1
+        end:
+          offset: 14738
+          line: 187
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23247"
+      source_span:
+        start:
+          offset: 23247
+          line: 223
+          column: 1
+        end:
+          offset: 23269
+          line: 223
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:af78374b5ef24267ffa8fd39b83c64bb58c5cd5d6a9a28d4c8d6fc0fab8a7dd9"
+  generated_content_sha256: "sha256:4313d7afa75b89c55875fc6a3e822faeaf394c842a15aae1e2a98c2a85fdd83c"

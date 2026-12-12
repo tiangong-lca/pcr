@@ -1,10 +1,858 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85620"
-  title: "Intermediation service for accommodation"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-service-for-accommodation"
+  classification_refs: "CPC 3.0 85620 Intermediation service for accommodation, narrower scope"
+  covered_products: "Digital fee-based placement of one 1–27-night reservation of one whole US accommodation for a US-based traveller, with independent host, verified guest check-in and reconciled payment and booking closeout"
+  excluded_products: "Host's supply or management of the property, shared rooms or beds, 28-night or longer reservations, stays spanning multiple accommodation units, timeshare exchange, offline agencies, advertisement or referral alone, transport or travel packages, tours, and separately supplied payment, insurance or other ancillary services"
+  representative_product: "One successful, independently hosted whole-accommodation booking with an identifiable intermediary fee, verified check-in and reconciled payout"
+  production_route: "Online search and match → reservation confirmation → booking-related collection → verified guest check-in → matched host payout and bounded booking support closeout"
+  market_state: "Completed intermediation with an identifiable fee, host payout matched to the same reservation, and booking-related adjustments and any support or refund cases resolved under the declared observation rule"
+functional_unit:
+  what: "Arrange one independently provided short whole-accommodation booking and reconcile the fee and host payout for the verified stay commencement"
+  how_much: "1 qualifying completed booking intermediation"
+  how_well: "The traveller and the independent host have a confirmed arrangement for one whole unit and one short stay, the traveller actually checks in, and the fee, payout and booking resolution status reconcile"
+  how_long_or_cycle: "One booking from attributable search or request through actual check-in, including payment and booking-related follow-up through the declared observation cutoff. Airbnb's FY2024 accounting completion event was check-in. The payout and support window is a study control."
+  reference_flow_link: "completed_booking"
+system_boundary:
+  rules:
+    - rule_id: distinguish_provider
+      applies_to: "booking and accommodation roles"
+      rule: "Verify the intermediary's fee mandate, one US whole accommodation and a US-based traveller. Verify that the independent host controls access to the accommodation and bears responsibility for the stay, even when the platform is merchant of record. Exclude platform-operated lodging, package suppliers without a separable accommodation placement, lead-only advertising, timeshare, offline channels, and property management of the host's accommodation."
+      source_ids:
+        - unsd-cpc-85620
+        - unsd-cpc-adjacent
+        - airbnb-2024-10k
+        - foresta-airbnb-2024
+        - airbnb-entire-home-2018
+    - rule_id: evidence_completion
+      applies_to: "booking processing and cutoff"
+      rule: "Include listing and matching work, confirmation, booking-linked payment administration, check-in verification, host settlement and actual booking-related support, amendments, reversals and refunds through the declared observation cutoff. Identify the cohort by actual check-in when eligible and preserve cross-period activity. Use the booked stay end and applicable rules to set an explicit, justified observation cutoff, disclose the lag and reconcile all linked open cases. Check-in is Airbnb's disclosed FY2024 accounting trigger. The observation cutoff and reconciled closeout are study requirements."
+      source_ids:
+        - airbnb-2024-10k
+    - rule_id: keep_financial_role
+      applies_to: "payments and remedies"
+      rule: "Use actual booking and settlement records to distinguish the booking fee from rental proceeds, lodging taxes, cleaning charges, pass-through funds, credits, refunds and chargeback amounts. Include resources consumed in booking-related processing and resolution. Keep monetary balances and payouts outside the physical inventory and independently supplied financial or insurance outputs outside the booking product."
+      source_ids:
+        - airbnb-2024-10k
+    - rule_id: physical_boundary
+      applies_to: "lodging and platform resources"
+      rule: "Include attributable operating electricity and relevant hosted compute, data storage, outsourced payment processing and customer support where used. Assess material network use, dedicated or allocated ICT equipment, cooling, maintenance, direct releases and equipment treatment where applicable. Assign property construction, lodging utilities, cleaning, laundry, guest travel and property waste to the respective host or travel systems."
+      source_ids:
+        - airbnb-2024-10k
+        - ec-pef-2021
+    - rule_id: avoid_overlap
+      applies_to: "provider supplies"
+      rule: "Add purchased hosting, communications, payments and support with documented boundaries. When a supplier inventory already covers power, cooling, network use or equipment, avoid adding the same resource again. Record incremental, evidenced resources separately if outside the supplier boundary. Trace the intermediary's merchant and support operations without treating guest or host cash transfers as supply."
+      source_ids:
+        - airbnb-2024-10k
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The intermediary's listing, search or request work serves a potential eligible whole-unit reservation."
+  starting_condition_role: "Foreground entry gate for match and booking work. Trace failed and unconverted effort to the eligible service pool whenever evidenced."
+  product_classification_scope: "The service of bringing a US-based traveller and an independent US lodging provider together for a short whole-unit reservation in return for a platform fee."
+  recursive_input_rule: "Add a purchased service in the same classification only for a distinct evidenced booking task with a separate supply boundary. Refer inseparable or overlapping supply routes to scope review."
+  upstream_dataset_requirement: "Match actual service location, technology, unit and period, and reconcile provider workload, facility electricity, infrastructure and other covered exchanges before linking background inventories."
+  disclosure: "Identify the intermediary and host roles, channel, transaction and count gates, observation cutoff, sites and external providers, physical inventories, overlaps and material exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed online whole-accommodation booking intermediation"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Platform and channel"
+    - "traveller US base and lodging geography"
+    - "independent host and date-effective roles"
+    - "masked reservation key and replacement links"
+    - "whole unit and reserved nights"
+    - "verified check-in event"
+    - "separately identified fee and payer"
+    - "payout and final status"
+    - "study cohort period and observation cutoff"
+    - "contributing resource locations and supplier coverage"
+    - "allocation and missing evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_bookings
+    applies_to: "completed_booking"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use cp_booking to deduplicate reservation and amendment records and count one item per eligible completed underlying booking. Use the same count for all foreground normalization. Nights, prices, guests and transaction counts are outside the output denominator."
+  - id: preserve_exchange_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Exchange-specific"
+      uuid: ""
+    required_unit: "Recorded exchange unit"
+    rule: "Record each physical quantity or supplier activity in its own unit. Match measured or rented cloud capacity, time window and service boundary to the upstream inventory. Preserve distinct processor event types and count only on a consistent, documented basis."
+process_map:
+  - id: arrange_booking
+    name: "Arrange and reconcile a short accommodation booking"
+    inclusion: "required"
+    inclusion_condition: "Eligible independent-host reservation with completed check-in and reconciled fee and payout"
+    role: "Listing and matching, booking and payment administration, attributable exception and closeout work"
+    quantitative_reference: "1 item"
+process_inventory:
+  - id: arrange_booking
+    label: "Arrange and reconcile a short accommodation booking"
+    inputs:
+      product:
+        - row_id: platform_electricity
+          role: "Platform-site electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record low-voltage electricity purchased by contributing platform-controlled facilities where the attributable workload is evidenced. Match the meter boundary and supply region."
+          amount:
+            expression: "Reconciled attributable platform-site electricity divided by the qualifying completed booking count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - airbnb-2024-10k
+                - ec-pef-2021
+            ranges: []
+        - row_id: booking_compute
+          role: "Hosted virtual processor service"
+          name: "Hosted virtual processor service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU-hour"
+          description: "When purchased on this basis, link virtual processor time to eligible matching, booking and linked administration workload. Distinguish provisioned from executed processor time."
+          amount:
+            expression: "Attributable virtual processor hours divided by the qualifying completed booking count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - airbnb-2024-10k
+                - ec-pef-2021
+            ranges: []
+        - row_id: booking_storage
+          role: "Hosted object storage service"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Storage capacity over time / GB-month"
+          description: "Apply where the platform purchases separately metered object storage for the eligible workload. Match storage type and retention period and reconcile coverage of shared or replicated storage with the provider."
+          amount:
+            expression: "Attributable object storage capacity over time divided by the qualifying completed booking count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - airbnb-2024-10k
+                - ec-pef-2021
+            ranges: []
+        - row_id: payment_processing
+          role: "Purchased booking payment processing"
+          name: "Merchant payment transaction processing service"
+          flow_type: "product"
+          property_unit: "Number of items / event"
+          description: "Count the purchased provider's booking payment processing events, classed by the actual supplier service and metering basis. Record authorization, capture, disbursement and reversals separately as activity classes and use class-specific upstream data when materially different."
+          amount:
+            expression: "Attributable processor events by documented class divided by the qualifying completed booking count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_payment
+              source_ids:
+                - airbnb-2024-10k
+                - ec-pef-2021
+            ranges: []
+        - row_id: purchased_support
+          role: "Outsourced booking support service"
+          name: "Outsourced contact-centre support service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "When a supplier provides separate contact-centre work, measure attributable agent handling time, including eligible exception work. A matched supplier dataset can cover its workplace and communications resources."
+          amount:
+            expression: "Attributable support agent minutes divided by the qualifying completed booking count"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - airbnb-2024-10k
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_booking
+          role: "Completed booking intermediation"
+          name: "Completed online whole-accommodation booking intermediation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "The booking intermediary delivers the arrangement for one eligible check-in, with the matched fee, payout and case status verified at the study cutoff. The guest's accommodation is a separate host output. Review other material exchanges individually with actual records. Use separate verified rows for any purchased network service, equipment supply and end-of-life treatment, or specific direct releases at platform-controlled sites. Separate numerator units and service boundaries. Where a single payment class represents a distinct supply, record the scoped service and linked quantities separately. Use an explicit documented gap where a supplier scope or activity record is missing."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_booking
+              source_ids:
+                - unsd-cpc-85620
+                - airbnb-2024-10k
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_by_activity
+    applies_to: "platform and supplier resource pools"
+    rule: "Subdivide by actual traced work or dedicated records first. For shared supply use comparable measured equipment draw and duty, virtual processor time, stored capacity over time, homogeneous processor events by class or support handling time as appropriate to each pool. Reconcile assigned shares, other services and idle or unidentified capacity to the actual totals. Justify and test any idle allocation and disclose material unresolved differences."
+    source_ids:
+      - ec-pef-2021
+      - airbnb-2024-10k
+  - rule_id: retain_failed_work
+    applies_to: "abandoned, cancelled and retry activity"
+    rule: "Include measured work for abandoned searches, failed and cancelled requests, no-shows, retries, payout failures and booking-related support where attributable to the comparable eligible work pool. Link amendments and rebookings to the underlying attempt. Failed work contributes resources and zero items. Where attribution is ambiguous, use an evidenced workload driver and disclose the unmatched residual."
+    source_ids:
+      - ec-pef-2021
+      - airbnb-2024-10k
+  - rule_id: recognize_once
+    applies_to: "completed and disputed bookings"
+    rule: "Count at most one item for the same underlying placement. Count after actual check-in and reconciliation of identifiable earned commission and host payout, with any booking case resolved as of the declared observation cutoff. Partial adjustments can qualify when the actual check-in remains verified and the earned brokerage fee and payout reconcile. Pre-arrival cancellations, no-shows, fully reversed booking fees, penalty-only transactions and open or unverified cases earn no item under this study rule. Track late corrections against the same cohort."
+    source_ids:
+      - airbnb-2024-10k
+  - rule_id: reconcile_nonbooking_outputs
+    applies_to: "independent markets and comparability"
+    rule: "Assign resources for advertising, experiences, insurance, host services and other distinct products to their own pools. Include both host-paid and traveller-paid components of the same eligible fee in the accounting reconciliation, with one output item. Booking value, lodging receipts and fees provide no physical allocation factor. If a material joint burden is unresolved, disclose the gap and test its significance before dataset use."
+    source_ids:
+      - ec-pef-2021
+      - airbnb-2024-10k
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_booking
+      process_id: "arrange_booking"
+      flow_role: "eligible arrangement, fee, payout and closeout"
+      record_type: "reservation, listing, terms, eligibility, event, payment, payout and case records"
+      raw_fields: "masked booking and underlying/replacement keys, roles, US traveller base and lodging geography, whole-unit type and nights, terms version, booking and check-in evidence/times, payout keys, fee payer and split, refund and case status/times"
+      collection_method: "Match records by stable keys and currency, verify actual check-in with service-side or counterpart event evidence, separate money types, and deduplicate amendments and replacements. Where a payment is batched, reconcile this booking to the batch constituent entry."
+      unit: "item"
+      frequency: "each request, state change and reconciliation"
+      temporal_coverage: "attributable intake to observation cutoff, grouped by actual check-in period for eligible completions"
+      site_scope: "contributing platform channels and actual service locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "redacted event proof, independently reconcilable financial and case history, status totals"
+    - protocol_id: cp_work
+      process_id: "arrange_booking"
+      flow_role: "attributable work and allocation drivers"
+      record_type: "activity traces, device measurements and queue time logs"
+      raw_fields: "activity or task key, phase, service family, site or tenant, duration, resource metric, idle or missing state"
+      collection_method: "Join eligible operations and failed attempts to workloads, record uninferred coverage, verify the physical driver against available site and supplier totals, and retain allocated and unmatched shares."
+      unit: "min"
+      frequency: "each observation or documented sampling interval"
+      temporal_coverage: "match resource periods and the booking cohort including follow-up"
+      site_scope: "actual contributing teams, facility locations and external providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "event and workload totals, sampling basis and meter/usage reconciliation"
+    - protocol_id: cp_power
+      process_id: "arrange_booking"
+      flow_role: "platform-site electricity"
+      record_type: "site bills, meters and load and work records"
+      raw_fields: "site, meter boundary, interval, kWh, supplier/grid, equipment draw by state and time, idle share"
+      collection_method: "Prefer dedicated meters. Allocate shared loads with measured draw and observed duty where available. Reconcile summed direct, shared and unapportioned power."
+      unit: "kWh"
+      frequency: "each meter and reporting interval"
+      temporal_coverage: "match cp_booking and cp_work, including activity crossing period boundaries"
+      site_scope: "platform-controlled contributing sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "bills, meter logs and actual use or allocation evidence"
+    - protocol_id: cp_compute
+      process_id: "arrange_booking"
+      flow_role: "hosted processor service"
+      record_type: "provider billing and workloads"
+      raw_fields: "tenant, region, service, identified workload, capacity or executed processor usage, time, idle, provider basis"
+      collection_method: "Join booking workload and provider records. Reconcile virtual processor time on a consistent contractual basis and partition shared capacity using workload traces."
+      unit: "vCPU-hour"
+      frequency: "each usage interval, reconcile by billing cycle"
+      temporal_coverage: "match eligible booking and failed-work cohorts"
+      site_scope: "actual cloud suppliers, accounts and serving regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "utilization and billing agreement, declared resource inclusions"
+    - protocol_id: cp_storage
+      process_id: "arrange_booking"
+      flow_role: "hosted object storage service"
+      record_type: "provider metering and booking data retention records"
+      raw_fields: "storage class, tenant, location, attributed bytes and observation intervals, retention, replicas, capacity-unit definition"
+      collection_method: "Integrate traceable stored capacity over provider time intervals, distinguishing shared and replicated stores and reconciling to billed GB-month on the supplier basis."
+      unit: "GB-month"
+      frequency: "each usage interval, reconcile by billing cycle"
+      temporal_coverage: "matched workload including storage effects through the study cutoff"
+      site_scope: "actual storage suppliers, accounts and regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider meter and retention records with overlap check against hosting supply"
+    - protocol_id: cp_payment
+      process_id: "arrange_booking"
+      flow_role: "purchased payment processing"
+      record_type: "processor event and settlement logs"
+      raw_fields: "provider and service scope, associated booking key, de-identified event key, type, state, timestamps, retries and batched payout links"
+      collection_method: "Trace events to booking activity. Deduplicate duplicated log entries, include actual retried work, split by event class and reconcile with processor totals. Classify supplier and platform responsibilities."
+      unit: "event"
+      frequency: "each recorded event, reconcile by billing cycle"
+      temporal_coverage: "from payment handling to accounted settlement and exception cutoff"
+      site_scope: "actual processor accounts and processing geography where known"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched event lineage, provider counts/service definition, scope overlap check"
+    - protocol_id: cp_support
+      process_id: "arrange_booking"
+      flow_role: "purchased support handling"
+      record_type: "provider activity report and platform case log"
+      raw_fields: "de-identified case key, booking link, site, channel, duration, retry/status, supplier scope"
+      collection_method: "Attribute active handling time, including actual exception work and handoffs, and reconcile handling and idle time against supplier reports. Link work with cp_work where there is shared in-house activity."
+      unit: "min"
+      frequency: "each case interaction, reconcile by reporting interval"
+      temporal_coverage: "through the declared observation cutoff"
+      site_scope: "actual outsourced contact-centre sites and teams"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated support logs, supplier records and coverage of direct and shared work"
+  calculation_rules:
+    - id: calc_count
+      applies_to: "completed_booking"
+      rule: "Count distinct eligible underlying reservation keys after check-in, fee, payout and case-status reconciliation. Use one count N for the reporting cohort. Resolve duplicates, alternatives, refunds and reversals under recognize_once."
+      inputs:
+        - cp_booking
+      output: "qualifying completed booking count N in item"
+      source_ids:
+        - airbnb-2024-10k
+    - id: calc_power
+      applies_to: "platform_electricity"
+      rule: "Sum evidenced direct and allocated kWh for the same cohort including attributable failed work, then divide by N."
+      inputs:
+        - cp_power
+        - cp_work
+        - cp_booking
+        - N
+      output: "kWh per qualifying booking"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_compute
+      applies_to: "booking_compute"
+      rule: "Sum evidenced direct and allocated processor time on one verified provider basis, including attributable failed work, then divide by N."
+      inputs:
+        - cp_compute
+        - cp_work
+        - cp_booking
+        - N
+      output: "vCPU-hour per qualifying booking"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_storage
+      applies_to: "booking_storage"
+      rule: "Sum the cohort's evidenced direct and allocated capacity over time, including retained eligible failure records, then divide by N."
+      inputs:
+        - cp_storage
+        - cp_work
+        - cp_booking
+        - N
+      output: "GB-month per qualifying booking"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_payment
+      applies_to: "payment_processing"
+      rule: "Sum evidenced processor events separately by homogeneous supplier event class including actual retry and reversal work, then divide each class by N."
+      inputs:
+        - cp_payment
+        - cp_booking
+        - N
+      output: "events by class per qualifying booking"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_support
+      applies_to: "purchased_support"
+      rule: "Sum evidenced direct and allocated agent handling time for qualifying work and attributable failures, then divide by N."
+      inputs:
+        - cp_support
+        - cp_work
+        - cp_booking
+        - N
+      output: "min per qualifying booking"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_booking
+      applies_to: "eligible reference"
+      requirement: "Retain a trace from the underlying reservation to actual check-in, fee, payout and closed booking cases. Use privacy-preserving keys in published outputs."
+      evidence: "Redacted event, financial and case records with a matching audit trail"
+    - id: dq_period
+      applies_to: "cohort, sites and observation"
+      requirement: "Match counted bookings to attributable activity, including activity outside the check-in period. Disclose deferred, unmatched, open, cancelled and late-adjusted cases and assess their effect on representativeness."
+      evidence: "Count reconciliation, stated observation rule, case status and dated workload evidence"
+    - id: dq_supplier
+      applies_to: "activity and supply coverage"
+      requirement: "Use records representative of actual site, supplier, period and technology. Report recorded zero and evidenced non-use separately from missing data. Identify material unresolved flows, supplier data and amount or range evidence."
+      evidence: "Meters, supplier data, a service boundary match and coverage statement"
+validation_rules:
+  - rule_id: check_scope
+    applies_to: "roles and product"
+    rule: "Verify a US-based traveller, one US whole accommodation, a 1–27-night reservation, independent host, and distinct intermediary fee and broker role. If the platform supplies lodging, assign it to the separate supply. Require terms applicable to the studied booking."
+    source_ids:
+      - unsd-cpc-85620
+      - airbnb-2024-10k
+  - rule_id: check_eligible_count
+    applies_to: "paid booking output"
+    rule: "Require positive evidence of actual check-in, fee and matched host payout, and a resolved or absent booking case through the stated cutoff. Reconcile cancellations, no-shows, replacements, partial adjustments and reversals against distinct underlying bookings. Coarse metrics such as gross booked nights, Airbnb's Nights and Experiences Booked net of period cancellations, and gross booking value cannot reconstruct N. With zero or unverified N, withhold a normalized dataset."
+    source_ids:
+      - airbnb-2024-10k
+  - rule_id: check_cutoff
+    applies_to: "timing and selection bias"
+    rule: "Verify that the observation cutoff and cohort maturity capture material cross-period payout and support work. Identify omissions, censored cases and material late adjustments and assess sensitivity to the observation cutoff. Reconcile unresolved activity by cohort before reporting a complete result."
+    source_ids:
+      - airbnb-2024-10k
+      - ec-pef-2021
+  - rule_id: check_inventory
+    applies_to: "physical inventory and overlap"
+    rule: "Require each material exchange to retain consistent unit, supplier, location and collection evidence at the common cohort denominator. Reconcile shared resources and failure work and prevent double counting with supplier inventories. Keep host property use, guest travel and money outside the intermediary inventory. If material records, exchange identity or upstream scope cannot be evidenced, treat the study as incomplete."
+    source_ids:
+      - airbnb-2024-10k
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset after provider-specific collection and applicable review"
+  downstream_use: "Represent the intermediation attributable to one completed short whole-accommodation booking with an independent host"
+  allowed_use: "Comparable US booking route with separately identifiable remuneration, aligned observation and resource scopes, and the same completion basis"
+  excluded_use: "Lodging per room-night or guest-night, stays or experiences as a whole, property management, price or commission forecasting, and a whole-CPC-subclass average"
+  required_metadata: "Service and lodging geographies, participant roles, channel and applicable terms, cohort and cutoff, actual count and reconciliation, physical inventory scope, suppliers and background data"
+  required_quality_disclosure: "Coverage, failed and unsettled counts, late adjustments, allocation drivers and sensitivity, site and supplier evidence, unresolved exchange identities and quantity gaps"
+  update_trigger: "Change to participant or payment roles, booking or completion logic, observation practice, geographic or resource mix, supplier scopes or inventory coverage"
+data_sources:
+  - id: "unsd-cpc-85620"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 452, subclass 85620](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=452)"
+    used_for: "Covers fee or commission-based matching of lodging providers and clients, both digital and offline, and other accommodation reservation and exchange services."
+  - id: "unsd-cpc-adjacent"
+    type: "official_guidance"
+    reference: "UNSD CPC 3.0 Explanatory Notes, 30 June 2025, [group 631, PDF p. 354](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=354) and [subclass 85961, PDF p. 460](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=460)"
+    used_for: "Visitor accommodation and the assembling of package tours define distinct outputs."
+  - id: "airbnb-2024-10k"
+    type: "literature"
+    reference: "[Airbnb FY2024 Form 10-K, Item 7 pp. 35–36 and 39–40, and Note 2 pp. 57–59](https://www.sec.gov/Archives/edgar/data/1559720/000155972025000010/abnb-20241231.htm)"
+    used_for: "Actual check-in and financial operating model, agency and merchant roles, support, supplier and payment activities. Aggregated disclosures establish neither the eligible cohort count nor per-booking inventory."
+  - id: "foresta-airbnb-2024"
+    type: "official_guidance"
+    reference: "[Foresta v. Airbnb, E.D. Pa., No. 2:23-cv-01379-JFM, Doc. 20, 29 January 2024, pp. 2–3 and 8–10](https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_23-cv-01379/pdf/USCOURTS-paed-2_23-cv-01379-0.pdf#page=3)"
+    used_for: "Historical operating evidence of a paid one-night Pennsylvania apartment reservation, previous paid stays and separate intermediary fees and payment handling. The jurisdiction and arbitration record does not establish eligible closeout for this booking."
+  - id: "airbnb-entire-home-2018"
+    type: "literature"
+    reference: "[Airbnb, How Pioneering Hosts Created 10 Years of Firsts on Airbnb, 13 August 2018, The First Entire Home](https://news.airbnb.com/how-pioneering-hosts-created-10-years-of-firsts-on-airbnb)"
+    used_for: "First-person account of hosting real guests in a whole home in San Diego. The published account does not establish dates, fees or reconciliation for eligible reservations."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, §§ 4.2 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Activity inventory, direct assignment and physical allocation methodology. Platform and supplier-specific drivers require measured evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:fc7f8f1c62a2da89e79e298cd1d564ad4eec220dda3c53b3c22da901413e4548"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6736"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6736
+          line: 59
+          column: 1
+        end:
+          offset: 10817
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The intermediary's listing, search or request work serves a potential eligible whole-unit reservation. |\n| starting_condition_role | Foreground entry gate for match and booking work. Trace failed and unconverted effort to the eligible service pool whenever evidenced. |\n| product_classification_scope | The service of bringing a US-based traveller and an independent US lodging provider together for a short whole-unit reservation in return for a platform fee. |\n| recursive_input_rule | Add a purchased service in the same classification only for a distinct evidenced booking task with a separate supply boundary. Refer inseparable or overlapping supply routes to scope review. |\n| upstream_dataset_requirement | Match actual service location, technology, unit and period, and reconcile provider workload, facility electricity, infrastructure and other covered exchanges before linking background inventories. |\n| disclosure | Identify the intermediary and host roles, channel, transaction and count gates, observation cutoff, sites and external providers, physical inventories, overlaps and material exclusions. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| distinguish_provider | booking and accommodation roles | Verify the intermediary's fee mandate, one US whole accommodation and a US-based traveller. Verify that the independent host controls access to the accommodation and bears responsibility for the stay, even when the platform is merchant of record. Exclude platform-operated lodging, package suppliers without a separable accommodation placement, lead-only advertising, timeshare, offline channels, and property management of the host's accommodation. | unsd-cpc-85620, unsd-cpc-adjacent, airbnb-2024-10k, foresta-airbnb-2024, airbnb-entire-home-2018 |\n| evidence_completion | booking processing and cutoff | Include listing and matching work, confirmation, booking-linked payment administration, check-in verification, host settlement and actual booking-related support, amendments, reversals and refunds through the declared observation cutoff. Identify the cohort by actual check-in when eligible and preserve cross-period activity. Use the booked stay end and applicable rules to set an explicit, justified observation cutoff, disclose the lag and reconcile all linked open cases. Check-in is Airbnb's disclosed FY2024 accounting trigger. The observation cutoff and reconciled closeout are study requirements. | airbnb-2024-10k |\n| keep_financial_role | payments and remedies | Use actual booking and settlement records to distinguish the booking fee from rental proceeds, lodging taxes, cleaning charges, pass-through funds, credits, refunds and chargeback amounts. Include resources consumed in booking-related processing and resolution. Keep monetary balances and payouts outside the physical inventory and independently supplied financial or insurance outputs outside the booking product. | airbnb-2024-10k |\n| physical_boundary | lodging and platform resources | Include attributable operating electricity and relevant hosted compute, data storage, outsourced payment processing and customer support where used. Assess material network use, dedicated or allocated ICT equipment, cooling, maintenance, direct releases and equipment treatment where applicable. Assign property construction, lodging utilities, cleaning, laundry, guest travel and property waste to the respective host or travel systems. | airbnb-2024-10k, ec-pef-2021 |\n| avoid_overlap | provider supplies | Add purchased hosting, communications, payments and support with documented boundaries. When a supplier inventory already covers power, cooling, network use or equipment, avoid adding the same resource again. Record incremental, evidenced resources separately if outside the supplier boundary. Trace the intermediary's merchant and support operations without treating guest or host cash transfers as supply. | airbnb-2024-10k, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 9
+              column: 1
+            end:
+              offset: 286
+              line: 9
+              column: 78
+          text: "# Online booking intermediation for one short whole-accommodation reservation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6736
+              line: 59
+              column: 1
+            end:
+              offset: 6757
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16847"
+      family: "allocation"
+      span:
+        start:
+          offset: 16847
+          line: 190
+          column: 1
+        end:
+          offset: 19188
+          line: 199
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_by_activity | platform and supplier resource pools | Subdivide by actual traced work or dedicated records first. For shared supply use comparable measured equipment draw and duty, virtual processor time, stored capacity over time, homogeneous processor events by class or support handling time as appropriate to each pool. Reconcile assigned shares, other services and idle or unidentified capacity to the actual totals. Justify and test any idle allocation and disclose material unresolved differences. | ec-pef-2021, airbnb-2024-10k |\n| retain_failed_work | abandoned, cancelled and retry activity | Include measured work for abandoned searches, failed and cancelled requests, no-shows, retries, payout failures and booking-related support where attributable to the comparable eligible work pool. Link amendments and rebookings to the underlying attempt. Failed work contributes resources and zero items. Where attribution is ambiguous, use an evidenced workload driver and disclose the unmatched residual. | ec-pef-2021, airbnb-2024-10k |\n| recognize_once | completed and disputed bookings | Count at most one item for the same underlying placement. Count after actual check-in and reconciliation of identifiable earned commission and host payout, with any booking case resolved as of the declared observation cutoff. Partial adjustments can qualify when the actual check-in remains verified and the earned brokerage fee and payout reconcile. Pre-arrival cancellations, no-shows, fully reversed booking fees, penalty-only transactions and open or unverified cases earn no item under this study rule. Track late corrections against the same cohort. | airbnb-2024-10k |\n| reconcile_nonbooking_outputs | independent markets and comparability | Assign resources for advertising, experiences, insurance, host services and other distinct products to their own pools. Include both host-paid and traveller-paid components of the same eligible fee in the accounting reconciliation, with one output item. Booking value, lodging receipts and fees provide no physical allocation factor. If a material joint burden is unresolved, disclose the gap and test its significance before dataset use. | ec-pef-2021, airbnb-2024-10k |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 9
+              column: 1
+            end:
+              offset: 286
+              line: 9
+              column: 78
+          text: "# Online booking intermediation for one short whole-accommodation reservation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16847
+              line: 190
+              column: 1
+            end:
+              offset: 16887
+              line: 190
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27441"
+      family: "validation"
+      span:
+        start:
+          offset: 27441
+          line: 232
+          column: 1
+        end:
+          offset: 29309
+          line: 241
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| check_scope | roles and product | Verify a US-based traveller, one US whole accommodation, a 1–27-night reservation, independent host, and distinct intermediary fee and broker role. If the platform supplies lodging, assign it to the separate supply. Require terms applicable to the studied booking. | unsd-cpc-85620, airbnb-2024-10k |\n| check_eligible_count | paid booking output | Require positive evidence of actual check-in, fee and matched host payout, and a resolved or absent booking case through the stated cutoff. Reconcile cancellations, no-shows, replacements, partial adjustments and reversals against distinct underlying bookings. Coarse metrics such as gross booked nights, Airbnb's Nights and Experiences Booked net of period cancellations, and gross booking value cannot reconstruct N. With zero or unverified N, withhold a normalized dataset. | airbnb-2024-10k |\n| check_cutoff | timing and selection bias | Verify that the observation cutoff and cohort maturity capture material cross-period payout and support work. Identify omissions, censored cases and material late adjustments and assess sensitivity to the observation cutoff. Reconcile unresolved activity by cohort before reporting a complete result. | airbnb-2024-10k, ec-pef-2021 |\n| check_inventory | physical inventory and overlap | Require each material exchange to retain consistent unit, supplier, location and collection evidence at the common cohort denominator. Reconcile shared resources and failure work and prevent double counting with supplier inventories. Keep host property use, guest travel and money outside the intermediary inventory. If material records, exchange identity or upstream scope cannot be evidenced, treat the study as incomplete. | airbnb-2024-10k, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 9
+              column: 1
+            end:
+              offset: 286
+              line: 9
+              column: 78
+          text: "# Online booking intermediation for one short whole-accommodation reservation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27441
+              line: 232
+              column: 1
+            end:
+              offset: 27463
+              line: 232
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "distinguish_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_6736"
+      source_span:
+        start:
+          offset: 8037
+          line: 74
+          column: 1
+        end:
+          offset: 8646
+          line: 74
+          column: 610
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "evidence_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_6736"
+      source_span:
+        start:
+          offset: 8647
+          line: 75
+          column: 1
+        end:
+          offset: 9327
+          line: 75
+          column: 681
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "keep_financial_role"
+      identity_kind: "explicit"
+      unit_id: "normative_6736"
+      source_span:
+        start:
+          offset: 9328
+          line: 76
+          column: 1
+        end:
+          offset: 9810
+          line: 76
+          column: 483
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "physical_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6736"
+      source_span:
+        start:
+          offset: 9811
+          line: 77
+          column: 1
+        end:
+          offset: 10336
+          line: 77
+          column: 526
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "avoid_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_6736"
+      source_span:
+        start:
+          offset: 10337
+          line: 78
+          column: 1
+        end:
+          offset: 10815
+          line: 78
+          column: 479
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_by_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_16847"
+      source_span:
+        start:
+          offset: 16960
+          line: 194
+          column: 1
+        end:
+          offset: 17507
+          line: 194
+          column: 548
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_failed_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16847"
+      source_span:
+        start:
+          offset: 17508
+          line: 195
+          column: 1
+        end:
+          offset: 18012
+          line: 195
+          column: 505
+    - pointer: "/allocation_rules/2"
+      rule_id: "recognize_once"
+      identity_kind: "explicit"
+      unit_id: "normative_16847"
+      source_span:
+        start:
+          offset: 18013
+          line: 196
+          column: 1
+        end:
+          offset: 18641
+          line: 196
+          column: 629
+    - pointer: "/allocation_rules/3"
+      rule_id: "reconcile_nonbooking_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_16847"
+      source_span:
+        start:
+          offset: 18642
+          line: 197
+          column: 1
+        end:
+          offset: 19186
+          line: 197
+          column: 545
+    - pointer: "/validation_rules/0"
+      rule_id: "check_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_27441"
+      source_span:
+        start:
+          offset: 27536
+          line: 236
+          column: 1
+        end:
+          offset: 27872
+          line: 236
+          column: 337
+    - pointer: "/validation_rules/1"
+      rule_id: "check_eligible_count"
+      identity_kind: "explicit"
+      unit_id: "normative_27441"
+      source_span:
+        start:
+          offset: 27873
+          line: 237
+          column: 1
+        end:
+          offset: 28416
+          line: 237
+          column: 544
+    - pointer: "/validation_rules/2"
+      rule_id: "check_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_27441"
+      source_span:
+        start:
+          offset: 28417
+          line: 238
+          column: 1
+        end:
+          offset: 28795
+          line: 238
+          column: 379
+    - pointer: "/validation_rules/3"
+      rule_id: "check_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_27441"
+      source_span:
+        start:
+          offset: 28796
+          line: 239
+          column: 1
+        end:
+          offset: 29307
+          line: 239
+          column: 512
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6736"
+      source_span:
+        start:
+          offset: 6736
+          line: 59
+          column: 1
+        end:
+          offset: 6757
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6736"
+      source_span:
+        start:
+          offset: 6785
+          line: 63
+          column: 1
+        end:
+          offset: 7964
+          line: 70
+          column: 203
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16847"
+      source_span:
+        start:
+          offset: 16847
+          line: 190
+          column: 1
+        end:
+          offset: 16887
+          line: 190
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27441"
+      source_span:
+        start:
+          offset: 27441
+          line: 232
+          column: 1
+        end:
+          offset: 27463
+          line: 232
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:fc7f8f1c62a2da89e79e298cd1d564ad4eec220dda3c53b3c22da901413e4548"
+  generated_content_sha256: "sha256:3eb1da454b96db4996460c01e5bb17d2454b55d7a33eb7b4eae9e5bbd65b53c2"

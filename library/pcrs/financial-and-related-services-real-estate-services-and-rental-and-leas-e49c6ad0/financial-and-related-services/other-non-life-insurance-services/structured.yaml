@@ -1,10 +1,686 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71339"
-  title: "Other non-life insurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-non-life-insurance-services"
+  classification_refs: "Narrower than CPC 3.0 71339 Other non-life insurance services. The subclass includes legal expenses underwriting alongside mortgage, fidelity, title and other non-life risks. This PCR limits scope to direct ATE underwriting for a single known civil dispute."
+  covered_products: "Effective direct ATE insurance cover for defined disbursements or adverse costs from pursuing or defending one identified, pre-existing civil dispute."
+  excluded_products: "Before-the-event cover, inseparable packages, other non-life underwriting, general liability, reinsurance, and separately supplied civil representation, brokerage or adjustment."
+  representative_product: "One delivered direct ATE legal expenses policy for one known civil dispute, over its evidenced effective interval with separately disclosed claims follow-up."
+  production_route: "Screen and bind the identified risk, administer effective cover and documented changes, then handle any policy-related claim through a disclosed observation cutoff."
+  market_state: "The insurer's commitment has become effective for the documented policyholder and identified dispute under an evidenced policy schedule and wording."
+functional_unit:
+  what: "Direct case-specific ATE insurance cover granted by a risk-bearing insurer to a policyholder for specified legal expenses related to one known civil dispute."
+  how_much: "1 delivered eligible policy for one identified dispute. Endorsements, changes in litigation stage, premium instalments and claims against the same contract generate no additional policy count."
+  how_well: "Identified insurer bears the expense risk within the evidenced covered cost heads, conditions, limits, excess and exclusions."
+  how_long_or_cycle: "The actual effective cover interval, from commencement to the evidenced expiry or earlier termination, with separately disclosed contract-attributable placement work and claims follow-up through a common cutoff."
+  reference_flow_link: "delivered_ate_policy"
+system_boundary:
+  rules:
+    - rule_id: verify_direct_ate_scope
+      applies_to: "ate_delivery"
+      rule: "Verify the party that accepted the risk, the policyholder, the identified known dispute, and cover in force under the actual schedule, wording and endorsements. Include the insurer's attributable intake, screening, binding, changes, servicing, expiry and records work. Count the known dispute as risk context and exclude its prior causes and the cost of creating the legal dispute from the insurance inventory."
+      source_ids:
+        - unsd-cpc3-71339
+        - fos-legal-expenses
+        - fos-drn4560389
+    - rule_id: track_linked_claim_work
+      applies_to: "ate_claim_handling"
+      rule: "Where there is actual work, trace notification, review, decisions, transfers, recoveries, refusals, withdrawals, complaints, reopenings and file closure to the originating policy through the declared cutoff. Use matched maturity for comparisons and disclose material work expected beyond cutoff. Keep in-force policies with no claim in the policy denominator and document any later observed work separately."
+      source_ids:
+        - fos-drn4560389
+        - fos-legal-expenses
+        - ghg-product-2011
+    - rule_id: separate_procurement_and_indemnity
+      applies_to: "ate_claim_handling"
+      rule: "Maintain separate records for premiums, reserves, indemnity including direct payments on the insured's behalf, adverse costs, recoveries and compensation. Attribute actual processing activity. Include a supplier opinion only for an evidenced commission and accepted work for the insurer or its appointed handler to evaluate the risk or coverage. A payment for work commissioned by the insured or the insured's representative does not establish such a commission. Exclude the insured's separate litigation, medical care and the opponent's legal service."
+      source_ids:
+        - fos-drn4560389
+        - fos-legal-expenses
+    - rule_id: account_supplier_functions_once
+      applies_to: "ate_delivery, ate_claim_handling"
+      rule: "Map documented duties to each party before inventory. Attribute a solicitor's placement work performed for the insurer and its subsequent policy-related submissions only where the function and resource share are evidenced. Keep civil representation separate, including when the same solicitor performs both functions. Reconcile outsourced assessment, hosting and premises datasets to avoid overlapping electricity, infrastructure or travel."
+      source_ids:
+        - unsd-cpc3-71339
+        - fos-drn4560389
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "One civil dispute is already known and identified when the direct insurer's case-specific ATE cover becomes effective."
+  starting_condition_role: "The known dispute identifies the risk and evidences initial scope. Include attributable intake, risk screening and binding workload preceding the effective interval."
+  product_classification_scope: "Direct underwriting and delivery of ATE cover for specified legal expenses of the declared civil dispute."
+  recursive_input_rule: "Link procured service and resource inputs only for the actual attributable stage or function. Include an overlapping burden through one record."
+  upstream_dataset_requirement: "Match actual supplier role, delivery boundary, geography, period, technology and exchange unit. Establish actual coverage of equipment, energy, travel and disposal; disclose missing material supplier coverage."
+  disclosure: "Declare scope, effective dates and stages, follow-up cutoff, open claims, shared resource drivers, supplier boundaries, and separated claim money and activity ledgers."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered direct ATE legal expenses policy for one known civil dispute"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - direct_insurer_and_policyholder_role
+    - jurisdiction_and_dispute_class
+    - known_dispute_key_and_policy_key
+    - wording_schedule_and_endorsements
+    - covered_cost_heads_limits_excess_and_exclusions
+    - effective_start_and_end
+    - claim_cutoff_and_open_cases
+    - cohort_definition_and_N
+    - distribution_and_handling_responsibility
+    - allocation_and_supplier_gaps
+reference_flows:
+  []
+measurement_rules:
+  - id: count_effective_policy
+    applies_to: "delivered_ate_policy"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Deduplicate by insurer, policy and case. Count once when there is an evidenced effective interval for the case-specific contract. Track policy days, claims, premium and coverage limit in separate fields."
+  - id: retain_physical_units
+    applies_to: "ate_delivery, ate_claim_handling"
+    required_property_ref:
+      name: "Native property of each attributable exchange"
+      uuid: ""
+    required_unit: "Compatible native unit"
+    rule: "Preserve meter electricity, device supply, contracted storage usage and delivered opinions in their respective documented units. Record compatible conversions before normalization by the same eligible policy count."
+process_map:
+  - id: ate_delivery
+    name: "Screen, bind and administer case-specific ATE cover"
+    inclusion: "required"
+    inclusion_condition: "Documented delivery by the risk-bearing insurer or a supplier acting within an evidenced delegation."
+    role: "Foreground insurer service from placement through cover administration and attributable retention"
+    quantitative_reference: "delivered_ate_policy"
+  - id: ate_claim_handling
+    name: "Handle actual claims against case-specific ATE cover"
+    inclusion: "conditional"
+    inclusion_condition: "Document an actual policy-linked notification, coverage review, transaction or continuing claims duty before the follow-up cutoff."
+    role: "Attributable conditional activity including documented supplier handling"
+    quantitative_reference: "delivered_ate_policy"
+process_inventory:
+  - id: ate_delivery
+    label: "Screen, bind and administer case-specific ATE cover"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office electricity delivered at the meter"
+          name: "Office electricity delivered at the meter"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute office power to actual work at the relevant meter. Use the same meter population when allocating shared electricity and remove any amount represented by a premises service dataset."
+          amount:
+            expression: "Divide attributable metered kWh by the count of eligible policies. Use the actual supply geography and voltage."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: hosted_storage
+          role: "Hosted object storage for electronic case files"
+          name: "Hosted object storage for electronic case files"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB-month"
+          description: "Represent a separately procured object storage service where provider records identify capacity-time, geography, configuration and scope of operation. Use separate rows for distinct material service types. Link provider operation and capital coverage only once."
+          amount:
+            expression: "Divide attributable metered storage capacity-time for the evidenced service configuration by the count of eligible policies. Disclose GB or GiB and the provider's time convention."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: office_laptop
+          role: "Laptop supplied to the insurer"
+          name: "Laptop supplied to the insurer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Represent the attributable production and delivery of a documented laptop. Allocate lifetime use by the device's actual work share, retaining device supply, operation and disposal as separate boundaries."
+          amount:
+            expression: "Divide the sum of attributable lifetime-use shares of delivered laptops by the count of eligible policies."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_ate_policy
+          role: "Delivered ATE policy for one known dispute"
+          name: "Delivered direct ATE legal expenses policy for one known civil dispute"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The insurer has delivered the counted service once cover took effect for the recorded dispute. Record the policy from the effective-cover register and attribute the actual workload and relevant claims tail to that policy."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fos-drn4560389
+                - fos-legal-expenses
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: ate_claim_handling
+    label: "Handle actual claims against case-specific ATE cover"
+    inputs:
+      product:
+        - row_id: insurer_risk_opinion
+          role: "Commissioned independent legal opinion for coverage assessment"
+          name: "Insurer-commissioned independent legal opinion for coverage assessment"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record each delivered independent opinion commissioned by the insurer or its appointed handler for its own coverage assessment. Verify the mandate and actual handoff. The report expense paid under the historical policy is evidence of the claims-payment route and does not establish this inventory row."
+          amount:
+            expression: "Divide the verified count of delivered commissioned opinions attributable to the cohort by the same eligible policy count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fos-legal-expenses
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: trace_direct_then_allocate
+    applies_to: "ate_delivery, ate_claim_handling"
+    rule: "Trace work and resource quantities to the policy and responsible party first. For each shared pool, allocate by attributable screening or claims work time, measured provider usage, or matched device lifetime work share over the same period and full user population as the underlying quantity. Include documented unsuccessful applications in shared screening workload and allocate their attributable share across delivered policies in the serving pool. Reconcile shares to the whole pool and test material driver sensitivity."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: preserve_nonpaying_work
+    applies_to: "ate_claim_handling"
+    rule: "Retain attributed work for declined, withdrawn and open cases. Pool no-claim and claimed policies only with comparable scope or explicitly disclose their mix. Coverage amount, premium and indemnity are money fields. They form neither physical allocation weights nor co-products of the service."
+    source_ids:
+      - fos-drn4560389
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_policy
+      process_id: "ate_delivery"
+      flow_role: "Effective-cover gate and policy cohort"
+      record_type: "Bound policy register, schedule and amendments"
+      raw_fields: "Pseudonymous policy and case keys, known-dispute evidence, jurisdiction, insurer, covered cost heads, conditions, effective dates, stages and status"
+      collection_method: "Reconcile the policy register with effective contract evidence and match each accepted unique policy to its known case."
+      unit: "Item(s), calendar dates"
+      frequency: "At binding, change, termination and cohort extract"
+      temporal_coverage: "Defined effective-date cohort, with verified cover intervals"
+      site_scope: "Risk-bearing insurer and evidenced delegated issuer"
+      aggregation_rule: "Count unique eligible policies as N. Count changes and premiums separately."
+      quality_evidence: "Redacted schedule and wording, status history and deduplication trace."
+    - protocol_id: cp_resources
+      process_id: "ate_delivery"
+      flow_role: "Operational input records"
+      record_type: "Meter invoices, provider telemetry, work logs and asset register"
+      raw_fields: "Supplier and site, meter or object storage identifiers, activity dates, quantities, pool totals, staff time, device lifetime use and service scope"
+      collection_method: "Reconcile metered quantities and device supply to records. Assign and allocate same-period resource use by documented function, reconciling supplier scope and avoiding overlaps."
+      unit: "kWh, GB-month or compatible capacity-time, h, Item(s)"
+      frequency: "Billing, work or usage period and per asset event"
+      temporal_coverage: "Attributable pre-bind, cover administration and record retention periods"
+      site_scope: "Actual insurer sites and procurement providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter bills, provider usage and service-boundary statement, asset and work-use records, shared pool reconciliation."
+    - protocol_id: cp_claim
+      process_id: "ate_claim_handling"
+      flow_role: "Policy-linked administration and commissions"
+      record_type: "Claim ledger, work logs, supplier order and accepted deliverable, financial postings"
+      raw_fields: "Linked policy and claim keys, notice and status history, staff time, decision, work order assigner and purpose, acceptance, supplier scope, payment and recovery fields, open or reopen date"
+      collection_method: "Match events to the original policy and record actual work. Test direct commission and accepted delivery separately from indemnity. Capture in-house claim power and other supporting resources using the resource method and count them once by function."
+      unit: "h for work, Item(s) for opinions, currency only for financial records"
+      frequency: "At notification, status, commission, handoff and cutoff"
+      temporal_coverage: "Actual claim events through the declared follow-up cutoff"
+      site_scope: "Responsible insurer, delegated handler and commissioned supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted mandate and accepted work, linked work records, open-case schedule and separate verified financial postings."
+  calculation_rules:
+    - id: calculate_cohort
+      applies_to: "delivered_ate_policy"
+      rule: "N is the number of unique eligible policies with an evidenced effective interval for one identified dispute. Divide inventory totals only when N is positive."
+      inputs:
+        - "Deduplicated eligible policy register and documented effective intervals"
+      output: "N in Item(s)"
+      source_ids:
+        - fos-legal-expenses
+        - ghg-product-2011
+    - id: normalize_activity
+      applies_to: "ate_delivery, ate_claim_handling"
+      rule: "For each actual exchange, add directly traced quantities and nonoverlapping shared amounts, then divide by N. For each shared pool multiply its quantity by the cohort driver divided by the same-period total driver. Keep each numerator in its own compatible unit."
+      inputs:
+        - "Traced observations"
+        - "pool quantities"
+        - "eligible share drivers"
+        - "supplier coverage and N"
+      output: "Quantity of each exchange per delivered policy"
+      source_ids:
+        - ghg-product-2011
+    - id: normalize_opinions
+      applies_to: "insurer_risk_opinion"
+      rule: "Count qualifying commissioned opinions once by order and accepted deliverable. Divide the matched count by N."
+      inputs:
+        - "Commission records"
+        - "delivery evidence"
+        - "policy links and N"
+      output: "Accepted opinions per delivered policy"
+      source_ids:
+        - fos-legal-expenses
+        - ghg-product-2011
+  data_quality_requirements:
+    - id: assure_scope_and_tail
+      applies_to: "ate_delivery, ate_claim_handling"
+      requirement: "Preserve proof of the effective interval, known dispute, contractual scope and insurer responsibility. Reconcile any no-claim, open, refused or withdrawn case, and disclose follow-up maturity."
+      evidence: "Redacted policy register, case key, schedule and status histories with cutoff."
+    - id: assure_roles_and_quantities
+      applies_to: "ate_delivery, ate_claim_handling"
+      requirement: "Keep procurement purpose, indemnity postings and actual activity data distinct. Document record provenance, affected site and period, shared pool and supplier scope. Withhold a completeness claim if a material amount or exchange identity remains unsupported."
+      evidence: "Licensed or redacted service records, telemetry, asset use, supplier support, separate financial ledger and unresolved-gap register."
+validation_rules:
+  - rule_id: validate_effective_policy
+    applies_to: "delivered_ate_policy"
+    rule: "Require positive N, one known dispute per counted policy, identified direct insurer, confirmed effective interval and material cost heads. Exclude quotes, adverse cost awards, payments and case-stage changes from the policy count."
+    source_ids:
+      - unsd-cpc3-71339
+      - fos-legal-expenses
+  - rule_id: validate_claim_role_and_cutoff
+    applies_to: "ate_claim_handling"
+    rule: "Trace workload to the policy and declared cutoff. Require evidence that the insurer or its handler commissioned and accepted each linked opinion. Separate awards, actual payment confirmations and the expense records to which reimbursements relate. Disclose evolving, declined or open outcomes and any unobserved tail."
+    source_ids:
+      - fos-drn4560389
+      - fos-legal-expenses
+  - rule_id: validate_inventory_coverage
+    applies_to: "ate_delivery, ate_claim_handling"
+    rule: "Check actual denominator and resource units, geography, supplier overlap, workload allocation, open stages and material identity or quantity gaps. Treat verified absence separately from unknown values."
+    source_ids:
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "Attributional inventory for one delivered case-specific direct ATE legal expenses policy."
+  downstream_use: "Model a matching insurer service with comparable jurisdiction, dispute profile, coverage, effective duration, follow-up maturity, delivery route and supplier coverage."
+  allowed_use: "Attributable insurance operations and corresponding evidenced upstream inputs for the declared cohort."
+  excluded_use: "Full legal proceedings or medical activity, general liability and other insurance cover, monetary coverage as an inventory factor, portfolio insurance-associated emissions, and legal or insurance eligibility determinations."
+  required_metadata: "Insurer role, jurisdiction, stage and type of dispute, covered cost heads, conditions, effective dates, cohort size, follow-up cutoff, supplier responsibilities and allocation drivers."
+  required_quality_disclosure: "Claim mix and unresolved tail, payment and procurement boundary, site and supplier coverage, allocation sensitivity, and unresolved identities or material amounts."
+  update_trigger: "Material change in wording, effective duration, dispute or delivery mix, workflow or supplier scope, follow-up evidence or native flow binding."
+data_sources:
+  - id: "unsd-cpc3-71339"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 387, subclass 71339. See also 71335, group 714, 71610, 71620 and 82120. [Official explanatory notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=387)"
+    used_for: "Broader underwriting class and adjacent insurance, adjustment, brokerage and civil representation products."
+  - id: "fos-drn4560389"
+    type: "official_guidance"
+    reference: "UK Financial Ombudsman Service, decision DRN4560389, pp. 1–2, background on issued cover, the paid report and refused adverse costs, p. 3 on solicitor roles, and pp. 6–7, final findings and decision with response deadline 18 August 2017. [Final decision](https://www.financial-ombudsman.org.uk/decision/DRN4560389.pdf)"
+    used_for: "Actual cover, policyholder and insurer roles, the report payment, the distinction between insurer placement and independent legal representation, and decision and evidence limits."
+  - id: "fos-legal-expenses"
+    type: "official_guidance"
+    reference: "UK Financial Ombudsman Service, Legal expenses insurance, sections After the event policies, Pre-existing events, Reasonable prospects of success and Handling a claim poorly. [Official guidance](https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/complaints-deal/insurance/legal-expenses-insurance)"
+    used_for: "Case-specific risk selection, notice duties, prospective cover distinction and insurer versus solicitor roles in claims and commissioned opinions."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, October 2011, chapters 6–9 and 13. [Product Standard](https://ghgprotocol.org/product-standard)"
+    used_for: "Attributable process boundary, primary data, allocation and quality disclosure."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:427027d8831e924e1972e882578ea34f206fb852d50c0ec54b81d0c47ca95926"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7233"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7233
+          line: 58
+          column: 1
+        end:
+          offset: 10720
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One civil dispute is already known and identified when the direct insurer's case-specific ATE cover becomes effective. |\n| starting_condition_role | The known dispute identifies the risk and evidences initial scope. Include attributable intake, risk screening and binding workload preceding the effective interval. |\n| product_classification_scope | Direct underwriting and delivery of ATE cover for specified legal expenses of the declared civil dispute. |\n| recursive_input_rule | Link procured service and resource inputs only for the actual attributable stage or function. Include an overlapping burden through one record. |\n| upstream_dataset_requirement | Match actual supplier role, delivery boundary, geography, period, technology and exchange unit. Establish actual coverage of equipment, energy, travel and disposal; disclose missing material supplier coverage. |\n| disclosure | Declare scope, effective dates and stages, follow-up cutoff, open claims, shared resource drivers, supplier boundaries, and separated claim money and activity ledgers. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_direct_ate_scope | ate_delivery | Verify the party that accepted the risk, the policyholder, the identified known dispute, and cover in force under the actual schedule, wording and endorsements. Include the insurer's attributable intake, screening, binding, changes, servicing, expiry and records work. Count the known dispute as risk context and exclude its prior causes and the cost of creating the legal dispute from the insurance inventory. | unsd-cpc3-71339, fos-legal-expenses, fos-drn4560389 |\n| track_linked_claim_work | ate_claim_handling | Where there is actual work, trace notification, review, decisions, transfers, recoveries, refusals, withdrawals, complaints, reopenings and file closure to the originating policy through the declared cutoff. Use matched maturity for comparisons and disclose material work expected beyond cutoff. Keep in-force policies with no claim in the policy denominator and document any later observed work separately. | fos-drn4560389, fos-legal-expenses, ghg-product-2011 |\n| separate_procurement_and_indemnity | ate_claim_handling | Maintain separate records for premiums, reserves, indemnity including direct payments on the insured's behalf, adverse costs, recoveries and compensation. Attribute actual processing activity. Include a supplier opinion only for an evidenced commission and accepted work for the insurer or its appointed handler to evaluate the risk or coverage. A payment for work commissioned by the insured or the insured's representative does not establish such a commission. Exclude the insured's separate litigation, medical care and the opponent's legal service. | fos-drn4560389, fos-legal-expenses |\n| account_supplier_functions_once | ate_delivery, ate_claim_handling | Map documented duties to each party before inventory. Attribute a solicitor's placement work performed for the insurer and its subsequent policy-related submissions only where the function and resource share are evidenced. Keep civil representation separate, including when the same solicitor performs both functions. Reconcile outsourced assessment, hosting and premises datasets to avoid overlapping electricity, infrastructure or travel. | unsd-cpc3-71339, fos-drn4560389, ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 295
+              line: 8
+              column: 71
+          text: "# After-the-event legal expenses insurance for one known civil dispute"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7233
+              line: 58
+              column: 1
+            end:
+              offset: 7254
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16349"
+      family: "allocation"
+      span:
+        start:
+          offset: 16349
+          line: 175
+          column: 1
+        end:
+          offset: 17455
+          line: 182
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_direct_then_allocate | ate_delivery, ate_claim_handling | Trace work and resource quantities to the policy and responsible party first. For each shared pool, allocate by attributable screening or claims work time, measured provider usage, or matched device lifetime work share over the same period and full user population as the underlying quantity. Include documented unsuccessful applications in shared screening workload and allocate their attributable share across delivered policies in the serving pool. Reconcile shares to the whole pool and test material driver sensitivity. | ghg-product-2011 |\n| preserve_nonpaying_work | ate_claim_handling | Retain attributed work for declined, withdrawn and open cases. Pool no-claim and claimed policies only with comparable scope or explicitly disclose their mix. Coverage amount, premium and indemnity are money fields. They form neither physical allocation weights nor co-products of the service. | fos-drn4560389, ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 295
+              line: 8
+              column: 71
+          text: "# After-the-event legal expenses insurance for one known civil dispute"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16349
+              line: 175
+              column: 1
+            end:
+              offset: 16389
+              line: 175
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22542"
+      family: "validation"
+      span:
+        start:
+          offset: 22542
+          line: 207
+          column: 1
+        end:
+          offset: 23665
+          line: 215
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_effective_policy | delivered_ate_policy | Require positive N, one known dispute per counted policy, identified direct insurer, confirmed effective interval and material cost heads. Exclude quotes, adverse cost awards, payments and case-stage changes from the policy count. | unsd-cpc3-71339, fos-legal-expenses |\n| validate_claim_role_and_cutoff | ate_claim_handling | Trace workload to the policy and declared cutoff. Require evidence that the insurer or its handler commissioned and accepted each linked opinion. Separate awards, actual payment confirmations and the expense records to which reimbursements relate. Disclose evolving, declined or open outcomes and any unobserved tail. | fos-drn4560389, fos-legal-expenses |\n| validate_inventory_coverage | ate_delivery, ate_claim_handling | Check actual denominator and resource units, geography, supplier overlap, workload allocation, open stages and material identity or quantity gaps. Treat verified absence separately from unknown values. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 295
+              line: 8
+              column: 71
+          text: "# After-the-event legal expenses insurance for one known civil dispute"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22542
+              line: 207
+              column: 1
+            end:
+              offset: 22564
+              line: 207
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "verify_direct_ate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7233"
+      source_span:
+        start:
+          offset: 8477
+          line: 73
+          column: 1
+        end:
+          offset: 8986
+          line: 73
+          column: 510
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "track_linked_claim_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7233"
+      source_span:
+        start:
+          offset: 8987
+          line: 74
+          column: 1
+        end:
+          offset: 9500
+          line: 74
+          column: 514
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_procurement_and_indemnity"
+      identity_kind: "explicit"
+      unit_id: "normative_7233"
+      source_span:
+        start:
+          offset: 9501
+          line: 75
+          column: 1
+        end:
+          offset: 10152
+          line: 75
+          column: 652
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "account_supplier_functions_once"
+      identity_kind: "explicit"
+      unit_id: "normative_7233"
+      source_span:
+        start:
+          offset: 10153
+          line: 76
+          column: 1
+        end:
+          offset: 10718
+          line: 76
+          column: 566
+    - pointer: "/allocation_rules/0"
+      rule_id: "trace_direct_then_allocate"
+      identity_kind: "explicit"
+      unit_id: "normative_16349"
+      source_span:
+        start:
+          offset: 16462
+          line: 179
+          column: 1
+        end:
+          offset: 17073
+          line: 179
+          column: 612
+    - pointer: "/allocation_rules/1"
+      rule_id: "preserve_nonpaying_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16349"
+      source_span:
+        start:
+          offset: 17074
+          line: 180
+          column: 1
+        end:
+          offset: 17453
+          line: 180
+          column: 380
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_effective_policy"
+      identity_kind: "explicit"
+      unit_id: "normative_22542"
+      source_span:
+        start:
+          offset: 22637
+          line: 211
+          column: 1
+        end:
+          offset: 22960
+          line: 211
+          column: 324
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_claim_role_and_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_22542"
+      source_span:
+        start:
+          offset: 22961
+          line: 212
+          column: 1
+        end:
+          offset: 23373
+          line: 212
+          column: 413
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_22542"
+      source_span:
+        start:
+          offset: 23374
+          line: 213
+          column: 1
+        end:
+          offset: 23663
+          line: 213
+          column: 290
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7233"
+      source_span:
+        start:
+          offset: 7233
+          line: 58
+          column: 1
+        end:
+          offset: 7254
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7233"
+      source_span:
+        start:
+          offset: 7282
+          line: 62
+          column: 1
+        end:
+          offset: 8404
+          line: 69
+          column: 185
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16349"
+      source_span:
+        start:
+          offset: 16349
+          line: 175
+          column: 1
+        end:
+          offset: 16389
+          line: 175
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22542"
+      source_span:
+        start:
+          offset: 22542
+          line: 207
+          column: 1
+        end:
+          offset: 22564
+          line: 207
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:427027d8831e924e1972e882578ea34f206fb852d50c0ec54b81d0c47ca95926"
+  generated_content_sha256: "sha256:d7b05d3ca88268cc0e4990b9d48fa6c900da37964a30c7262de101b1f6c55f35"

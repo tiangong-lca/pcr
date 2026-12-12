@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-electrical-engineering
 title:
-  en-US: "Research and development services in electrical engineering"
-  zh-CN: null
-status: scaffold
+  en-US: Research and development services in electrical engineering
+  zh-CN: 电气工程研究与开发服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,46 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "81123"
-    title: "Research and development services in electrical engineering"
-    mapping_type: exact
+    title: Research and development services in electrical engineering
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: lab_grid_electricity
+      reason: Identify the actual site grid and delivered interface before selecting a verified electricity product flow.
+    - row_id: pv_inverter
+      reason: Verify a matching product flow for the residential photovoltaic inverter under test after establishing its supplied configuration and scope.
+    - row_id: ac_grid_simulator
+      reason: No configuration-matched native product identity verified for the distinct laboratory grid simulator.
+    - row_id: dc_pv_simulator
+      reason: No configuration-matched native product identity verified for the distinct direct-current photovoltaic array simulator.
+    - row_id: lab_grid_export
+      reason: Establish physical external delivery and identify its receiving grid and voltage interface before selecting a product flow.
+    - row_id: analysis_grid_electricity
+      reason: Identify the actual analysis site grid and delivered interface before selecting a verified electricity product flow.
+    - row_id: accepted_stability_package
+      reason: No verified native reference product flow for a commissioned and accepted PV inverter stability evidence package.
+    - row_id: discarded_pv_inverter
+      reason: Identify actual treatment boundary and receiving route for the discarded photovoltaic inverter.
+    - row_id: discarded_control_board
+      reason: Identify the actual separated waste stream and its treatment boundary before selecting a native waste flow.
+  evidence_limitations:
+    - CEC-500-2023-032, EPC-14-079 identifies CEC as the recipient and records actual power-system laboratory research. The public report neither demonstrates formal acceptance of the separately scoped laboratory evidence package nor provides a foreground life-cycle inventory.
+    - Require campaign-specific acceptance, calibration, metering, supplier scope and primary coverage, evidence for equipment use shares and lifetime, and verified disposition. No source establishes representative environmental quantities for this service.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T12:11:17Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-004.md#cpc-81123
+    code: "81123"
+    mapping_type: narrower
+    scope: One commissioned and recipient-accepted laboratory evidence package for side-by-side autonomous Volt/VAR operation and stability of residential PV inverters on a represented distribution connection under defined perturbations.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-004.json

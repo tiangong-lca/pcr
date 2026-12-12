@@ -1,10 +1,1023 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71542"
-  title: "Custody services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.custody-services"
+  classification_refs: "Proposed narrower relation to CPC 3.0 71542 Custody services. The notes also cover other safekeeping, safe deposit, trustee/fiduciary/custody contracts and custody audit confirmations. Distinguish the trustee role in 71541, portfolio decisions in 71530 and computer-based clearing and settlement in 71523 [unsd-cpc3-2025]."
+  covered_products: "Contracted third-party custody of an institutional portfolio of domestic book-entry securities for a full calendar month, including ongoing position accounting, reconciliation and an accepted electronic statement."
+  excluded_products: "Physical securities or safe deposit, foreign subcustody, standalone confirmations, trustee and issuer functions, portfolio management, brokerage, market infrastructure clearing and settlement, and separately provided cash management."
+  representative_product: "One accepted month-end custody service for one defined client securities account and its dedicated book-entry portfolio."
+  production_route: "Maintain the client ledger under mandate, capture authorized movements and resulting status, reconcile to depository records, and issue an accepted statement."
+  market_state: "Contracted monthly custody service completed and accepted."
+functional_unit:
+  what: "Third-party safekeeping, position accounting, reconciliation and electronic month-end statement service for an institutional book-entry securities account."
+  how_much: "One accepted account-month for one stable client account and its defined portfolio. Count the account-month once across positions, transactions, linked cash records, statement pages, versions and depository subaccounts."
+  how_well: "Require an effective custody mandate, evidence of full-month ledger coverage and documented reconciliation, a traceable version of the delivered statement, and accepted status under the contract supported by a dated client acknowledgment or other documented contractual acceptance event. Open breaks may remain only if explicitly identified, tracked and permitted by the contract at acceptance."
+  how_long_or_cycle: "Full calendar month in the declared account time zone. Include linked month-end reconciliation, statement delivery and corrections through acceptance even when they occur after the month ends. Keep the service month and delivery or acceptance dates separate."
+  reference_flow_link: "accepted_account_month"
+system_boundary:
+  rules:
+    - rule_id: custody_work
+      applies_to: "Custodian services"
+      rule: "Include maintaining opening and current positions, required controls and reconciliation against available depository records during the month, investigating and recording breaks, maintaining custody audit records, and issuing the approved statement. Include attributable retries, correction work and linked late activity. A month with no movements can still use safekeeping, storage and control resources."
+      source_ids:
+        - usbank-apollo-custody-2019
+        - dtc-settlement-guide
+    - rule_id: settlement_interface
+      applies_to: "Custodian and the depository or settlement system"
+      rule: "Include actual custodian effort to check and route authorized instructions, receive status and reconcile or account for movements. Identify posting of income or linked cash movements only to the extent used in contracted custody records. The depository's custody and records activity may be a distinct purchased input. Exclude separately identifiable market clearing, netting and final transfer, issuer distribution and payment execution, and client or manager decision-making and independent verification. Where an external bundle cannot be separated, disclose the coverage gap and do not claim a complete in-scope supply model."
+      source_ids:
+        - usbank-apollo-custody-2019
+        - dtc-settlement-guide
+        - unsd-cpc3-2025
+    - rule_id: physical_resources
+      applies_to: "Custodian and contracted support"
+      rule: "Include material office and IT operations, site electricity and any separate space-conditioning supply, cooling, operated and purchased compute and storage, network, backup and recovery capacity, ICT manufacture and end-of-life shares, and observed physical materials, wastes and on-site releases. Include measurable retention required by the mandate and trace attributable support after statement close. Disclose evidence for any cut-off, including materially relevant capital or facility infrastructure."
+      source_ids:
+        - ec-pef-2021
+        - itu-l1410-2024
+    - rule_id: financial_records
+      applies_to: "Ledger, statement and service invoices"
+      rule: "Treat holdings, settlement amounts, fees, market values, dividends, collateral and financial account balances as descriptors or evidence only. Use neither the value of assets nor estimated emissions attributable to ownership of those assets as a physical exchange, burden credit or allocation driver."
+      source_ids:
+        - unsd-cpc3-2025
+        - ec-pef-2021
+    - rule_id: coverage_once
+      applies_to: "Inventory boundary"
+      rule: "Record the resource owner, site, provider and covered activities for each direct and supplier record. Retain separately measured foreground resources and add only the supplier portions outside those records. Use either matched IT electricity plus an identified facility overhead or a facility-total share covering both. A supplier process including hardware, cooling, network or end-of-life displaces separate rows covering the same resources."
+      source_ids:
+        - itu-l1410-2024
+        - iso-pue-2026
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The in-scope client account is already under a documented custody mandate and its opening book-entry positions and any unresolved breaks carry into the declared calendar month."
+  starting_condition_role: "Opening positions, mandate and carried breaks establish responsibility and evidence of the ledger opening. The financial assets and account balances are outside the physical inventory."
+  product_classification_scope: "Instruction-based, domestic book-entry institutional safekeeping, recordkeeping, reconciliation and accepted monthly reporting by a third-party custodian."
+  recursive_input_rule: "If the custodian purchases a defined depository safekeeping or records service necessary for the in-scope account, link its attributable unit process with service and resource coverage verified. Do not substitute a full custody account-month for that component or attach the depository's unrelated clearing and settlement activity."
+  upstream_dataset_requirement: "Link energy supply and other observed materials, treatment, hardware life-cycle shares and externally supplied compute, storage, network or custody components using compatible units, regional and temporal scope and explicit coverage."
+  disclosure: "State account and timing boundary, operating sites, hosted and depository portions, settlement interface split, retention and late work, materiality, and the basis and uncertainty of supplier estimates or exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted institutional book-entry securities custody account-month service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Custodian and custody market"
+    - "depository and client-account segregation arrangement"
+    - "reporting currency where applicable"
+    - "security classes and comparable position or activity bands"
+    - "full month"
+    - "time zone and statement acceptance evidence"
+    - "settlement interface and any contracted depository activity included"
+    - "exceptions and retained records"
+    - "office sites"
+    - "hosting regions and delivery mode"
+    - "account cohort"
+    - "workload and status counts."
+reference_flows:
+  []
+measurement_rules:
+  - id: month_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Use cp_months to count unique accepted client account and service-month pairs. Retries, subledger splits, amended statements and omnibus registrations supply activity or control evidence and cannot increase the count. Do not prorate partial months into this reference."
+  - id: energy_units
+    applies_to: "metered electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Retain metered energy by site and period. Where needed convert kWh to MJ by multiplying by 3.6. Keep IT-only kWh separate from facility-total kWh until the measurement and allocation boundaries have been reconciled."
+  - id: hosting_units
+    applies_to: "purchased virtual compute and storage"
+    required_property_ref:
+      name: "Workload activity"
+      uuid: ""
+    required_unit: "vCPU-hour or GiB-hour as applicable"
+    rule: "Preserve provider definitions, region, configuration and covered workload. For storage, sum average occupied GiB multiplied by the hours in each observed interval. Retain the supplier's decimal or binary size distinction and convert only with documented compatible definitions."
+process_map:
+  - id: maintain_ledger
+    name: "Maintain custody ledger and records"
+    inclusion: "required"
+    inclusion_condition: "Covered book-entry portfolio under mandate for the full month"
+    role: "Keep holdings identifiable, record confirmed movements and preserve auditable custody records"
+    quantitative_reference: "One client account and service month"
+  - id: reconcile_positions
+    name: "Reconcile positions and investigate exceptions"
+    inclusion: "required"
+    inclusion_condition: "Custody control run for the account"
+    role: "Match positions and movements to depository records and resolve or document exceptions"
+    quantitative_reference: "Same client account and service month"
+  - id: deliver_statement
+    name: "Review and deliver statement"
+    inclusion: "required"
+    inclusion_condition: "Output depends on the monthly statement and evidenced acceptance"
+    role: "Approve, transmit and retain the delivered statement and linked corrections"
+    quantitative_reference: "1 accepted account-month"
+  - id: account_support
+    name: "Office, ICT and contracted custody support"
+    inclusion: "required"
+    inclusion_condition: "Include direct and attributable shared resources that serve the custody stages"
+    role: "Collect and attribute common resources and defined purchases once"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: maintain_ledger
+    label: "Maintain custody ledger and records"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_positions
+    label: "Reconcile positions and investigate exceptions"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: deliver_statement
+    label: "Review and deliver statement"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_account_month
+          role: "Accepted custody account-month"
+          name: "Accepted institutional book-entry securities custody account-month service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count the completed service only when the contract's monthly reporting and acceptance conditions are met."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_months
+              source_ids:
+                - usbank-apollo-custody-2019
+                - dtc-settlement-guide
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: account_support
+    label: "Office, ICT and contracted custody support"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual workplace consumption. Allocate direct device load and measured shared workplace loads to custody work."
+          amount:
+            expression: "Trace the attributable metered quantity for workstations and office support. Include electric space conditioning only in the applicable electricity total."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: datacentre_electricity
+          role: "Custodian-operated data-centre electricity"
+          name: "Medium-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use this row for custodian-operated facilities measured at medium-voltage grid delivery. Represent other actual sources or delivery voltages in their own exchanges."
+          amount:
+            expression: "Account-month share of facility electricity from a matching meter and time interval, including electrical overhead once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_datacentre
+              source_ids:
+                - iso-pue-2026
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: server_hardware
+          role: "Custodian-operated server manufacture share"
+          name: "Rack server"
+          flow_type: "product"
+          property_unit: "Number of devices / item"
+          description: "Use the actual rack-server model or a justified equivalent. Link manufacture only here. Track electricity and end-of-life separately when these are outside the hardware dataset."
+          amount:
+            expression: "Attributable equipment service hours divided by the evidenced lifetime service hours for each server."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hardware
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: workstation_hardware
+          role: "Custodian workstation manufacture share"
+          name: "Desktop computer"
+          flow_type: "product"
+          property_unit: "Number of devices / item"
+          description: "Use for desktop computers with model and usage logs. Represent laptops or other actual equipment using their own model-specific exchanges."
+          amount:
+            expression: "Attributable operation hours divided by evidenced lifetime service hours for each desktop. Link manufacture only here."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hardware
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased virtual machine compute"
+          name: "Regional virtual machine compute service"
+          flow_type: "product"
+          property_unit: "Compute activity / vCPU-hour"
+          description: "Use when externally hosted virtual machines perform custody workloads and their usage and supplier process boundary are verified."
+          amount:
+            expression: "Provider-recorded compute hours weighted by configured virtual CPU count, matched to the specific machine class, region and coverage of the supplier unit process."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_storage
+          role: "Purchased hosted custody archive storage"
+          name: "Hosted block storage service"
+          flow_type: "product"
+          property_unit: "Capacity-time / GiB-hour"
+          description: "Use for externally supplied block storage for the custody ledger or retained records where this activity is separate from the selected compute dataset. Distinguish any separately supplied storage technology as its own exchange."
+          amount:
+            expression: "Provider-recorded storage capacity over time, with replicas and backups counted according to how the matched supplier process defines its unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: purchased_safekeeping
+          role: "Contracted depository records service"
+          name: "Depository book-entry safekeeping record maintenance service"
+          flow_type: "product"
+          property_unit: "Position count-time / position-day"
+          description: "Use only for a separately evidenced depository safekeeping component, with retained securities positions traceable to the client account, including its share of any omnibus arrangement."
+          amount:
+            expression: "Count distinct in-scope client ledger positions per day and use that activity only with a compatible supplier process for attributable record maintenance. A position-day is one ledger entry for a security for one day, irrespective of the number of securities units or their value."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_depository
+              source_ids:
+                - usbank-apollo-custody-2019
+                - dtc-settlement-guide
+                - ec-pef-2021
+            ranges: []
+        - row_id: office_paper
+          role: "Paper used for custody operations"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the operation demonstrably consumes this stock for internal custody work despite electronic delivery."
+          amount:
+            expression: "Measured paper mass or traced sheet count multiplied by verified mass per sheet."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_server
+          role: "Allocated rack-server disposal"
+          name: "Discarded rack server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the observed or documented expected retirement route, including any required data-bearing device handling. A compatible hardware life-cycle inventory that already covers retirement replaces this row for the same server."
+          amount:
+            expression: "Documented mass per retired server or representative equivalent multiplied by the same attributable lifetime-share basis as its hardware input. Link treatment for this mass once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hardware
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: waste_office_paper
+          role: "Discarded custody office paper"
+          name: "Source-separated waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when records show this paper enters a specific separate treatment route. Retained records are not counted as waste. Add other material, observed activities as separate exchanges for the actual carrier, equipment, material, service, waste or elementary release. Examples include purchased district hot-water heat, measured gas use in a boiler, network transfer, separate cooling water consumption and an observed release of an identified refrigerant. Use actual meter, maintenance, purchase or treatment records. Keep direct elementary releases separate from those already in energy or treatment datasets. Reconcile paper purchases, stock held, delivered records and discarded paper where material. Record absence, quantified cut-offs and data gaps separately."
+          amount:
+            expression: "Measured discarded mass or accountable share of a measured collection batch, matched to the documented route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_by_account
+    applies_to: "Dedicated resources"
+    rule: "Assign logged or metered operations directly to the client account and origin month when traceable. Where several activities use the same host, meter, invoice or batch, subdivide flows first. A statement, copy, correction or ledger event is evidence for the same custody service."
+    source_ids:
+      - usbank-apollo-custody-2019
+      - ec-pef-2021
+  - rule_id: shared_by_driver
+    applies_to: "Common office, IT and depository resources"
+    rule: "Allocate variable compute by metered workload or power-weighted hardware activity with matched configurations, storage by capacity-time, network by appropriate transfer or capacity use, and shared occupied office space by occupied area-time where it reflects space demand. Separate fixed load, security, availability and standby or failover capacity when material. Allocate each to beneficiaries by evidenced reserved capacity, position-days where they explain ledger retention, or another justified physical driver. Include all users of the resource, including other service lines, in the matching divisor. Disclose and test proxies where measured causal allocation is unavailable."
+    source_ids:
+      - ec-pef-2021
+      - itu-l1410-2024
+      - iso-pue-2026
+  - rule_id: comparable_months
+    applies_to: "Service cohorts"
+    rule: "Define comparable portfolios, custody arrangements, geography, coverage and workload bands before selecting outcomes. For the originating service months, count unique accepted full account-months and retain closed unsuccessful full account-months and their work in the same comparable stratum with zero output. Keep partial or out-of-scope months and open months as separate accounted quantities. Carry open work back to its origin month until it closes. Include ongoing idle-period controls and late corrections attributable to the same account-month. If a cohort has no accepted output, report activities and statuses without a per-unit result."
+    source_ids:
+      - usbank-apollo-custody-2019
+      - ec-pef-2021
+  - rule_id: residuals_and_retention
+    applies_to: "Custodian support and upstream links"
+    rule: "Reconcile each attributed resource with the original total, its other beneficiaries and any documented residual balance. Account for backup and retained records through identifiable source account-months and a disclosed observation cutoff, using attributable measured capacity-time or documented estimates for material required retention beyond that cutoff. Reconcile late realization with prior estimates before updating the original result. Use the same hardware share for manufacture and eventual retirement, and exclude any overlapping provider or retirement quantities."
+    source_ids:
+      - itu-l1410-2024
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_months
+      process_id: "deliver_statement"
+      flow_role: "Accepted output and service cohort"
+      record_type: "Contract, custody ledger, depository records and signed or electronic approval"
+      raw_fields: "Pseudonymous account identifier, portfolio and service month, time zone, month coverage, depository and segregation route, service stratum, position or activity bands, linked instructions/status, reconciliation, break disposition, version and delivery, acceptance or closure status and date"
+      collection_method: "Reconcile opening and closing positions, reconcile movements and posted adjustments to depository records, track the status of breaks and match the accepted statement to the same account-month. Deduplicate corrected versions."
+      unit: "item"
+      frequency: "Each account-month and revision or status event"
+      temporal_coverage: "Full month and linked late reconciliation, delivery and correction"
+      site_scope: "All custody ledger, provider and reporting sites for the defined account"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Mandate, complete ledger and month-end reconcile/delivery trail, accepted and unaccepted status totals"
+    - protocol_id: cp_office
+      process_id: "account_support"
+      flow_role: "Office electricity and shared office use"
+      record_type: "Bills, meter readings and occupancy or work logs"
+      raw_fields: "Site, meter, coverage, time, equipment use, occupancy or area-time and shared totals"
+      collection_method: "Match bills or submeters to the workplace boundary. Assign directly measured loads and reconcile the shared portions against the full measured load."
+      unit: "kWh"
+      frequency: "Each meter or billing interval"
+      temporal_coverage: "Intervals covering work for the service month and identified late work"
+      site_scope: "Actual workplaces and energy regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter reconciliation, recorded usage and driver coverage"
+    - protocol_id: cp_datacentre
+      process_id: "account_support"
+      flow_role: "Operated facility electricity"
+      record_type: "Facility and IT meter records and custody workload logs"
+      raw_fields: "Site, delivery voltage, energy carriers and meter identifiers, periods, IT and facility consumption, shared service populations, matched compute, capacity and storage metrics"
+      collection_method: "Reconcile IT and facility boundaries, actual energy supply and infrastructure overhead, including custody-attributable recovery and standby. Match measured IT and facility totals to the same interval before using any ratio."
+      unit: "kWh"
+      frequency: "Each metering interval"
+      temporal_coverage: "Operating and retention intervals attributable to the cohort"
+      site_scope: "Actual primary and backup ICT sites and energy supply regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meters or supplier receipts, allocation reconciliation and explicit facility overhead coverage"
+    - protocol_id: cp_hardware
+      process_id: "account_support"
+      flow_role: "Manufacture and hardware retirement"
+      record_type: "Asset, operating hour and retirement records"
+      raw_fields: "Model, inventory identifier, utilization, accountable use shares, estimated or observed lifetime service hours, mass, custody of discarded hardware, destination and linked dataset coverage"
+      collection_method: "Match device model and workload data, document the basis of lifetime and retirement mass and treatment, allocate consistent shares, and reconcile overlap with any supplier dataset."
+      unit: "item or kg by exchange"
+      frequency: "Each logged interval, acquisition or retirement event"
+      temporal_coverage: "Service use plus the evidenced hardware lifetime and retirement route"
+      site_scope: "Workplaces, equipment sites and retirement processor"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset records, lifetime and allocation sensitivity, model-specific mass and evidence of waste route"
+    - protocol_id: cp_hosting
+      process_id: "account_support"
+      flow_role: "External compute and storage"
+      record_type: "Provider usage export and supplier unit-process specification"
+      raw_fields: "Custody workload tag and interval, machine type and configured vCPUs, provisioned hours, storage capacity and duration under the supplier's definition, replicas and backup, provider geography and coverage of hardware, energy, cooling and network"
+      collection_method: "Reconcile usage and contract to the provider region and equivalent dataset. Account for retention, reserved recovery services and separately metered support. Record infrastructure included in each purchased service."
+      unit: "vCPU-hour or GiB-hour by exchange"
+      frequency: "Each provider usage interval"
+      temporal_coverage: "Service month, linked late work and required retention window"
+      site_scope: "Actual provider region and applicable recovery sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated usage record, workload and region match and supplier coverage map"
+    - protocol_id: cp_depository
+      process_id: "account_support"
+      flow_role: "Purchased depository records"
+      record_type: "Contract or invoice scope, position history and supplier physical activity data"
+      raw_fields: "Provider and site, distinct task, supplier coverage, pseudonymous position-day records and client or omnibus shares, data and allocation basis"
+      collection_method: "Segregate depository book-entry safekeeping and records services from settlement-system activity. Verify provider activity and profile by matched scope and measurable use."
+      unit: "position-day for the stated row"
+      frequency: "Each position day and supplier reporting interval"
+      temporal_coverage: "Full service month and attributable required retention or late correction"
+      site_scope: "Depository operating geography and custodian interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Task-level provider evidence or justified boundary-matched proxy, position roll-up and no duplicate account attribution"
+    - protocol_id: cp_paper
+      process_id: "account_support"
+      flow_role: "Office paper and separated paper waste"
+      record_type: "Paper usage, stock and waste collection records"
+      raw_fields: "Paper type, sheet counts or weights, mass per sheet, period, opening and closing stock, delivered or retained quantities, collection route, measured mass and attribution basis"
+      collection_method: "Use matched paper specifications or weighing to convert sheet counts. Obtain recorded discarded mass or a reconciled share of a measured collection batch, maintaining separate identified destinations."
+      unit: "kg"
+      frequency: "Each measured use or waste collection interval"
+      temporal_coverage: "Service month and linked applicable late work"
+      site_scope: "Relevant office and waste handling sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock or usage evidence, weight records and treatment destination"
+  calculation_rules:
+    - id: normalize_month
+      applies_to: "all inventory rows"
+      rule: "For each non-reference exchange, sum dedicated and allocated quantities for accepted and closed unsuccessful full account-months from the same originating months and comparable stratum. Divide by the strictly positive count of unique accepted full account-months. Express the reference output as one item. Keep open activity attached to the originating account-month and account separately for partial and out-of-scope months."
+      inputs:
+        - cp_months
+        - "cohort status ledger and attributed resource quantities from linked protocols"
+      output: "Exchange-specific unit per reference flow"
+      source_ids:
+        - ec-pef-2021
+        - usbank-apollo-custody-2019
+    - id: attribute_shared
+      applies_to: "office_electricity, datacentre_electricity, hosted_compute, hosted_storage, purchased_safekeeping, office_paper, waste_office_paper"
+      rule: "For each shared resource and matching site and interval, subtract separately measured dedicated use from the measured total when it is included. Multiply the remaining shared quantity by the account's measured driver divided by the total driver for all users of that shared quantity. Add the dedicated share once and reconcile to the original total. Treat unavailable or non-positive driver totals as an unresolved allocation unless there is evidence of no use."
+      inputs:
+        - "Metered or supplied resource total"
+        - "independently measured quantities"
+        - "driver logs and site/time boundaries"
+      output: "Attributed activity by account-month before normalization"
+      source_ids:
+        - ec-pef-2021
+        - itu-l1410-2024
+    - id: facility_electricity
+      applies_to: "datacentre_electricity"
+      rule: "If using compatible separate IT and facility meters, include the measured facility electric overhead once. For an electricity-only facility with a matching measured power usage effectiveness ratio and compatible IT workload, multiply the attributed IT electricity by that ratio in place of adding overhead. A ratio mixing non-electric carriers cannot be converted into electricity by multiplication."
+      inputs:
+        - cp_datacentre
+        - "IT-only and total facility electricity and matched period"
+        - "metered overhead or compatible ratio"
+      output: "Attributed data-centre electricity before normalization"
+      source_ids:
+        - iso-pue-2026
+        - itu-l1410-2024
+    - id: hardware_share
+      applies_to: "server_hardware, workstation_hardware, retired_server"
+      rule: "For each device, divide attributable service hours by evidenced lifetime service hours. Sum shares for equivalent device profiles. Where separately linking retirement, multiply that device's share by its documented representative mass and use its evidenced retirement route once."
+      inputs:
+        - cp_hardware
+        - "attributed device service hours"
+        - "lifetime service hours and retirement mass and route"
+      output: "Device manufacture shares and separately linked waste mass before normalization"
+      source_ids:
+        - itu-l1410-2024
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: quality_custody_records
+      applies_to: "Reference and controls"
+      requirement: "Demonstrate full-month safekeeping, ledger continuity and traceable reconciled holdings. Retain evidence of permitted open breaks, version changes, accepted handover and any excluded partial months."
+      evidence: "Pseudonymous account-month ledger, evidence identifiers and cohort balance"
+    - id: quality_physical_records
+      applies_to: "Activity and supplier data"
+      requirement: "Prefer primary local or supplier activity data. Test material shared drivers and equipment lifetime, and justify proxies by carrier, technology, region, time and equivalent coverage. Do not substitute fees, statement count on its own, untested service-wide ratios or assumed typical monthly values for physical activity."
+      evidence: "Output-normalized activity data, measurement and proxy documentation, sensitivity and gap assessment"
+    - id: quality_coverage
+      applies_to: "Shared resources, settlement interface and retention"
+      requirement: "Use a coverage ledger to match each measured pool to direct, attributed, outside-cohort and residual quantities. Explain gaps, late retention, split of custodian and depository tasks, and any third-party process boundary overlap before claiming completeness."
+      evidence: "Meter reconciliation, supplier boundary evidence, time and service attribution and exception record"
+    - id: quality_disclosure
+      applies_to: "Evidence privacy"
+      requirement: "Share only authorized redacted record references or aggregate activity. Keep security positions, account identifiers and financial values with the authorized evidence holder."
+      evidence: "Redacted evidence index and traceable local records"
+validation_rules:
+  - rule_id: verify_scope
+    applies_to: "Reference flow"
+    rule: "Check an effective custody mandate, qualifying book-entry holdings, complete service-month coverage, identifiable positions, reconciled ledger and dated statement acceptance under the contract. Flag unresolved breaks without permitted status or follow-up tracking. A transaction or statement number alone is insufficient."
+    source_ids:
+      - unsd-cpc3-2025
+      - usbank-apollo-custody-2019
+      - dtc-settlement-guide
+  - rule_id: verify_count
+    applies_to: "Account-month cohort and inventory"
+    rule: "Verify distinct accepted account-month keys, positive output count, common stratum and time basis, and a matched numerator for each exchange. Account for unsuccessful and partial months, late or open work, and duplicates across statements and omnibus and client ledgers."
+    source_ids:
+      - ec-pef-2021
+      - usbank-apollo-custody-2019
+  - rule_id: verify_ownership
+    applies_to: "Settlement interface and contracted work"
+    rule: "Confirm inclusion is limited to the custodian's custody execution and recordkeeping and the evidenced attributable depository safekeeping component. Verify the boundary against separate clearing and final settlement, investment decisions, trustee functions, issuance and standalone confirmations. Keep values and cash or security balances out of the exchanges."
+    source_ids:
+      - unsd-cpc3-2025
+      - usbank-apollo-custody-2019
+      - dtc-settlement-guide
+  - rule_id: verify_physical
+    applies_to: "Inventory and upstream links"
+    rule: "Check actual physical activity records, allocation reconciliation, IT and facility electricity coverage, measured or modelled retention, and device and waste treatment coverage. A material unknown or duplicated supplier component requires resolution or an explicitly incomplete result."
+    source_ids:
+      - ec-pef-2021
+      - itu-l1410-2024
+      - iso-pue-2026
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Custody service input per accepted institutional book-entry account-month for a compatible market and service arrangement."
+  allowed_use: "Match custody mandate, market and depository scope, portfolio type, position and workload strata, time basis, statement acceptance rules and supplier coverage. Retain attribution and gap disclosures."
+  excluded_use: "Physical safekeeping or audit-confirmation benchmark, class-wide custody average, clearing or settlement system inventory, value-based asset footprint, or financing or portfolio emissions proxy."
+  required_metadata: "Account-month basis, regions and depository arrangement, included service components, portfolio and workload strata, acceptance method, retention, sites and provider scope."
+  required_quality_disclosure: "Data coverage, share of direct and modelled quantities, driver and period reconciliation, zero-output, open and partial records, outside-scope tasks, residuals, sensitivity and material gaps."
+  update_trigger: "Changes to mandate or control frequency, portfolio composition, account arrangement, statement acceptance, hosting or depository scope, retention policy, location or resource intensity."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 389–391, subclasses 71523, 71530, 71541, 71542 and 71559"
+    used_for: "Scope of instructed safekeeping and accounting and differences from portfolio decisions, trustee functions, processing and clearing, and market administration. The account-month is this PCR's functional unit."
+  - id: "usbank-apollo-custody-2019"
+    type: "handbook"
+    reference: "[Apollo Tactical Income Fund Inc.–U.S. Bank National Association Custody Agreement, 1 March 2019, Exhibit 9(a)](https://www.sec.gov/Archives/edgar/data/1526697/000119312521162249/d179951dex999a.htm), §§3.1–3.4, 3.6, 3.8, 4(a) and 5"
+    used_for: "Primary agreement for segregated client books, authorized handling, monthly account and custody reporting when requested, and identification of client holdings within the depository system. The PCR adds its own acceptance test and does not import case-specific bundled services."
+  - id: "dtc-settlement-guide"
+    type: "handbook"
+    reference: "[The Depository Trust Company, Settlement Service Guide, 10 June 2026](https://files.dtcc.com/download/assets/Settlement.pdf/c83a99be369a11f093d0c204a2f8334f), About Settlement, p. 9"
+    used_for: "Primary operating evidence for the participant's activity/position reconciliation and discrepancy reporting and for DTC's distinct role in participant settlement. It provides no custody resource quantities."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, consolidated Annex I](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng), §§3.2 and 4.2–4.6"
+    used_for: "Basis for defined service output, system boundary, data quality, and subdivision before physically justified allocation. Account-month workload drivers and cohort rules are this PCR's application."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "[Recommendation ITU-T L.1410 (11/2024)](https://www.itu.int/rec/T-REC-L.1410-202411-I/en), §§7.1, 7.2.3, 7.3.3 and Annex K"
+    used_for: "ICT equipment, networks, service boundaries, end-of-life and working environment guidance. It does not supply default custody workload data."
+  - id: "iso-pue-2026"
+    type: "standard"
+    reference: "[ISO/IEC 30134-2:2026 Power usage effectiveness (PUE)](https://www.iso.org/standard/30134-2)"
+    used_for: "Definition and measurement boundary of facility and IT energy. Use a matched electricity-only boundary for the PCR's conditional electricity calculation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:423511706bd0e8e342ac5c88af93592b95da24518e77aa650db4ea2f8019efd4"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6723"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6723
+          line: 57
+          column: 1
+        end:
+          offset: 11149
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The in-scope client account is already under a documented custody mandate and its opening book-entry positions and any unresolved breaks carry into the declared calendar month. |\n| starting_condition_role | Opening positions, mandate and carried breaks establish responsibility and evidence of the ledger opening. The financial assets and account balances are outside the physical inventory. |\n| product_classification_scope | Instruction-based, domestic book-entry institutional safekeeping, recordkeeping, reconciliation and accepted monthly reporting by a third-party custodian. |\n| recursive_input_rule | If the custodian purchases a defined depository safekeeping or records service necessary for the in-scope account, link its attributable unit process with service and resource coverage verified. Do not substitute a full custody account-month for that component or attach the depository's unrelated clearing and settlement activity. |\n| upstream_dataset_requirement | Link energy supply and other observed materials, treatment, hardware life-cycle shares and externally supplied compute, storage, network or custody components using compatible units, regional and temporal scope and explicit coverage. |\n| disclosure | State account and timing boundary, operating sites, hosted and depository portions, settlement interface split, retention and late work, materiality, and the basis and uncertainty of supplier estimates or exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| custody_work | Custodian services | Include maintaining opening and current positions, required controls and reconciliation against available depository records during the month, investigating and recording breaks, maintaining custody audit records, and issuing the approved statement. Include attributable retries, correction work and linked late activity. A month with no movements can still use safekeeping, storage and control resources. | usbank-apollo-custody-2019, dtc-settlement-guide |\n| settlement_interface | Custodian and the depository or settlement system | Include actual custodian effort to check and route authorized instructions, receive status and reconcile or account for movements. Identify posting of income or linked cash movements only to the extent used in contracted custody records. The depository's custody and records activity may be a distinct purchased input. Exclude separately identifiable market clearing, netting and final transfer, issuer distribution and payment execution, and client or manager decision-making and independent verification. Where an external bundle cannot be separated, disclose the coverage gap and do not claim a complete in-scope supply model. | usbank-apollo-custody-2019, dtc-settlement-guide, unsd-cpc3-2025 |\n| physical_resources | Custodian and contracted support | Include material office and IT operations, site electricity and any separate space-conditioning supply, cooling, operated and purchased compute and storage, network, backup and recovery capacity, ICT manufacture and end-of-life shares, and observed physical materials, wastes and on-site releases. Include measurable retention required by the mandate and trace attributable support after statement close. Disclose evidence for any cut-off, including materially relevant capital or facility infrastructure. | ec-pef-2021, itu-l1410-2024 |\n| financial_records | Ledger, statement and service invoices | Treat holdings, settlement amounts, fees, market values, dividends, collateral and financial account balances as descriptors or evidence only. Use neither the value of assets nor estimated emissions attributable to ownership of those assets as a physical exchange, burden credit or allocation driver. | unsd-cpc3-2025, ec-pef-2021 |\n| coverage_once | Inventory boundary | Record the resource owner, site, provider and covered activities for each direct and supplier record. Retain separately measured foreground resources and add only the supplier portions outside those records. Use either matched IT electricity plus an identified facility overhead or a facility-total share covering both. A supplier process including hardware, cooling, network or end-of-life displaces separate rows covering the same resources. | itu-l1410-2024, iso-pue-2026, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 253
+              line: 8
+              column: 46
+          text: "# Institutional book-entry securities custody"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6723
+              line: 57
+              column: 1
+            end:
+              offset: 6744
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22813"
+      family: "allocation"
+      span:
+        start:
+          offset: 22813
+          line: 281
+          column: 1
+        end:
+          offset: 25495
+          line: 290
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_by_account | Dedicated resources | Assign logged or metered operations directly to the client account and origin month when traceable. Where several activities use the same host, meter, invoice or batch, subdivide flows first. A statement, copy, correction or ledger event is evidence for the same custody service. | usbank-apollo-custody-2019, ec-pef-2021 |\n| shared_by_driver | Common office, IT and depository resources | Allocate variable compute by metered workload or power-weighted hardware activity with matched configurations, storage by capacity-time, network by appropriate transfer or capacity use, and shared occupied office space by occupied area-time where it reflects space demand. Separate fixed load, security, availability and standby or failover capacity when material. Allocate each to beneficiaries by evidenced reserved capacity, position-days where they explain ledger retention, or another justified physical driver. Include all users of the resource, including other service lines, in the matching divisor. Disclose and test proxies where measured causal allocation is unavailable. | ec-pef-2021, itu-l1410-2024, iso-pue-2026 |\n| comparable_months | Service cohorts | Define comparable portfolios, custody arrangements, geography, coverage and workload bands before selecting outcomes. For the originating service months, count unique accepted full account-months and retain closed unsuccessful full account-months and their work in the same comparable stratum with zero output. Keep partial or out-of-scope months and open months as separate accounted quantities. Carry open work back to its origin month until it closes. Include ongoing idle-period controls and late corrections attributable to the same account-month. If a cohort has no accepted output, report activities and statuses without a per-unit result. | usbank-apollo-custody-2019, ec-pef-2021 |\n| residuals_and_retention | Custodian support and upstream links | Reconcile each attributed resource with the original total, its other beneficiaries and any documented residual balance. Account for backup and retained records through identifiable source account-months and a disclosed observation cutoff, using attributable measured capacity-time or documented estimates for material required retention beyond that cutoff. Reconcile late realization with prior estimates before updating the original result. Use the same hardware share for manufacture and eventual retirement, and exclude any overlapping provider or retirement quantities. | itu-l1410-2024, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 253
+              line: 8
+              column: 46
+          text: "# Institutional book-entry securities custody"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22813
+              line: 281
+              column: 1
+            end:
+              offset: 22853
+              line: 281
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35979"
+      family: "validation"
+      span:
+        start:
+          offset: 35979
+          line: 322
+          column: 1
+        end:
+          offset: 37746
+          line: 331
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| verify_scope | Reference flow | Check an effective custody mandate, qualifying book-entry holdings, complete service-month coverage, identifiable positions, reconciled ledger and dated statement acceptance under the contract. Flag unresolved breaks without permitted status or follow-up tracking. A transaction or statement number alone is insufficient. | unsd-cpc3-2025, usbank-apollo-custody-2019, dtc-settlement-guide |\n| verify_count | Account-month cohort and inventory | Verify distinct accepted account-month keys, positive output count, common stratum and time basis, and a matched numerator for each exchange. Account for unsuccessful and partial months, late or open work, and duplicates across statements and omnibus and client ledgers. | ec-pef-2021, usbank-apollo-custody-2019 |\n| verify_ownership | Settlement interface and contracted work | Confirm inclusion is limited to the custodian's custody execution and recordkeeping and the evidenced attributable depository safekeeping component. Verify the boundary against separate clearing and final settlement, investment decisions, trustee functions, issuance and standalone confirmations. Keep values and cash or security balances out of the exchanges. | unsd-cpc3-2025, usbank-apollo-custody-2019, dtc-settlement-guide |\n| verify_physical | Inventory and upstream links | Check actual physical activity records, allocation reconciliation, IT and facility electricity coverage, measured or modelled retention, and device and waste treatment coverage. A material unknown or duplicated supplier component requires resolution or an explicitly incomplete result. | ec-pef-2021, itu-l1410-2024, iso-pue-2026 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 253
+              line: 8
+              column: 46
+          text: "# Institutional book-entry securities custody"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35979
+              line: 322
+              column: 1
+            end:
+              offset: 36001
+              line: 322
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "custody_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 8354
+          line: 72
+          column: 1
+        end:
+          offset: 8850
+          line: 72
+          column: 497
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "settlement_interface"
+      identity_kind: "explicit"
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 8851
+          line: 73
+          column: 1
+        end:
+          offset: 9626
+          line: 73
+          column: 776
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "physical_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 9627
+          line: 74
+          column: 1
+        end:
+          offset: 10222
+          line: 74
+          column: 596
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "financial_records"
+      identity_kind: "explicit"
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 10223
+          line: 75
+          column: 1
+        end:
+          offset: 10618
+          line: 75
+          column: 396
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "coverage_once"
+      identity_kind: "explicit"
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 10619
+          line: 76
+          column: 1
+        end:
+          offset: 11147
+          line: 76
+          column: 529
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_by_account"
+      identity_kind: "explicit"
+      unit_id: "normative_22813"
+      source_span:
+        start:
+          offset: 22926
+          line: 285
+          column: 1
+        end:
+          offset: 23293
+          line: 285
+          column: 368
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_by_driver"
+      identity_kind: "explicit"
+      unit_id: "normative_22813"
+      source_span:
+        start:
+          offset: 23294
+          line: 286
+          column: 1
+        end:
+          offset: 24088
+          line: 286
+          column: 795
+    - pointer: "/allocation_rules/2"
+      rule_id: "comparable_months"
+      identity_kind: "explicit"
+      unit_id: "normative_22813"
+      source_span:
+        start:
+          offset: 24089
+          line: 287
+          column: 1
+        end:
+          offset: 24819
+          line: 287
+          column: 731
+    - pointer: "/allocation_rules/3"
+      rule_id: "residuals_and_retention"
+      identity_kind: "explicit"
+      unit_id: "normative_22813"
+      source_span:
+        start:
+          offset: 24820
+          line: 288
+          column: 1
+        end:
+          offset: 25493
+          line: 288
+          column: 674
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_35979"
+      source_span:
+        start:
+          offset: 36074
+          line: 326
+          column: 1
+        end:
+          offset: 36498
+          line: 326
+          column: 425
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_count"
+      identity_kind: "explicit"
+      unit_id: "normative_35979"
+      source_span:
+        start:
+          offset: 36499
+          line: 327
+          column: 1
+        end:
+          offset: 36867
+          line: 327
+          column: 369
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_ownership"
+      identity_kind: "explicit"
+      unit_id: "normative_35979"
+      source_span:
+        start:
+          offset: 36868
+          line: 328
+          column: 1
+        end:
+          offset: 37361
+          line: 328
+          column: 494
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_35979"
+      source_span:
+        start:
+          offset: 37362
+          line: 329
+          column: 1
+        end:
+          offset: 37744
+          line: 329
+          column: 383
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 6723
+          line: 57
+          column: 1
+        end:
+          offset: 6744
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 6772
+          line: 61
+          column: 1
+        end:
+          offset: 8281
+          line: 68
+          column: 234
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22813"
+      source_span:
+        start:
+          offset: 22813
+          line: 281
+          column: 1
+        end:
+          offset: 22853
+          line: 281
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35979"
+      source_span:
+        start:
+          offset: 35979
+          line: 322
+          column: 1
+        end:
+          offset: 36001
+          line: 322
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:423511706bd0e8e342ac5c88af93592b95da24518e77aa650db4ea2f8019efd4"
+  generated_content_sha256: "sha256:787ddec2f91e5067003e352731d5bf794955cc93f4df42fb5ff2d393529749e8"

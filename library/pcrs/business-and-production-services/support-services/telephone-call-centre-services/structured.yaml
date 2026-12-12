@@ -1,10 +1,849 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85921"
-  title: "Telephone call centre services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.telephone-call-centre-services"
+  classification_refs: "CPC 3.0 85921, Telephone call centre services (narrower scope)"
+  covered_products: "Contracted live-agent inbound telephone answers to eligible non-emergency customer-information inquiries"
+  excluded_products: "Message-taking and wake-up calls, staffing, standalone carrier or platform supply, automated self-service, outbound campaigns, telephone orders and solicitation, emergency response, account transactions and downstream case resolution"
+  representative_product: "One eligible inbound telephone information inquiry answered by a live agent"
+  production_route: "Provider service ingress → routing and queue → live-agent inquiry identification and answer → documented qualifying disposition"
+  market_state: "Contracted customer-information service delivered to the caller and evidenced by the provider's qualifying disposition at closure"
+functional_unit:
+  what: "Deliver an authorized client-information answer by telephone to a customer who initiated the contact"
+  how_much: "One distinct eligible inquiry answered and closed under the declared service profile"
+  how_well: "A live provider agent gives the requested information using the approved information and handling rules, and the outcome is recorded as answered under the agreed disposition and quality procedure. Compare services with equivalent inquiry mix, language, accessibility, opening hours, answer quality and waiting/abandonment profile."
+  how_long_or_cycle: "From entry at the declared provider service ingress through live answer and after-call disposition. Join internal transfer legs and linked retries for the same inquiry. Declare the linkage and closure window and use the final qualifying disposition."
+  reference_flow_link: "answered_inquiry"
+system_boundary:
+  rules:
+    - rule_id: b_intake
+      applies_to: "inbound route"
+      rule: "Include the line's provisioning, routing, IVR, queued and abandoned attempts, and required fallback and service readiness attributable to the line. Caller devices and general caller access beyond the contracted transport lie outside the provider gate. Purchased or client-provisioned carriage attributable to the service remains an upstream input."
+      source_ids:
+        - rcn-sitel-sow
+        - aws-connect-contact-records
+        - itu-l1410-2024
+    - rule_id: b_disposition
+      applies_to: "live handling and end point"
+      rule: "Include live talk, hold, approved information lookup, internal transfers and wrap-up. If an internal transfer produces the qualifying answer, count one outcome against the original inquiry. External referral-only, message-only, misroute, disconnection, failed transfer, abandoned attempts and unresolved outcomes contribute no reference output. Keep their attributable operating burden. Downstream recipient work and the client's subsequent action are outside this method."
+      source_ids:
+        - unsd-cpc3-85921
+        - rcn-sitel-sow
+        - aws-connect-contact-records
+        - dva-transfer-protocol
+    - rule_id: b_support
+      applies_to: "equipment, facilities and suppliers"
+      rule: "Include attributable on-site and remote agent equipment and electricity, facilities and required coverage, supervision, knowledge-base support, quality review, and the actual routing, case record, hosting, recording, retention, backup and network resources used. Include a client- or supplier-provided layer when it serves the contracted line. Document operating and embodied layers. Reconcile all overlaps, including energy and equipment embedded in purchased services."
+      source_ids:
+        - dwp-c4007-award
+        - rcn-sitel-sow
+        - aws-connect-contact-records
+        - itu-l1410-2024
+    - rule_id: b_site_screen
+      applies_to: "material route additions"
+      rule: "Screen each location for actual heating, backup fuel, cooling water, refrigerant leakage, replacement equipment and e-waste handling. Record each material attributable exchange separately with an identified flow and matched evidence. For a supported ICT or facility layer with missing inventory, disclose the omission and its effect on completeness."
+      source_ids:
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "An inbound telephone attempt enters the number, platform or queue entry point declared for the contracted information line, with the client information and handling rules available"
+  starting_condition_role: "Include routing, IVR and queue activity attributable to the line from that point, followed by agent handling and disposition. Reconcile separately provisioned upstream voice carriage with the ingress and transport boundary."
+  product_classification_scope: "Contracted live inbound provision of customer information by telephone, within part of CPC 3.0 85921"
+  recursive_input_rule: "For subcontracted live handling of the same inquiry, use either the attributable upstream handling service or its underlying inventory. Link its records to the original inquiry, close the outcome at the same declared gate and count it once."
+  upstream_dataset_requirement: "Match the supplier, delivered service unit, actual network or host region, study period, technology and included life-cycle layers. Include attributable equipment manufacture, maintenance and retirement and network or hosting burdens; disclose unevidenced layers."
+  disclosure: "Declare the ingress, eligible information scope and disposition rule, client/provider/supplier responsibilities, resource and time coverage, data and recording retention, allocated and unassigned burdens, and excluded stages"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Eligible inbound telephone information inquiry answered by a live agent"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Client and provider responsibilities"
+    - "eligible inquiry topics and mix"
+    - "non-emergency customer group"
+    - "voice channel and live-agent handling"
+    - "language and accessibility"
+    - "opening hours and time zone"
+    - "agreed disposition"
+    - "quality and performance criteria"
+    - "ingress and end point"
+    - "retention and linkage window"
+    - "provider sites"
+    - "home-working and host regions"
+    - "equipment and telephony responsibility"
+    - "reference-closure and resource observation period"
+    - "excluded functions and unresolved layers"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one final qualifying disposition for each distinct inquiry in cp_inquiry. Apply the same per reference flow normalization to each inventory row."
+  - id: voice_minutes
+    applies_to: "carrier_voice"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "min"
+    rule: "Match the network segment and carrier metering convention. Convert measured seconds to minutes by dividing by 60. Preserve separately the elapsed and billed minutes when interval rounding or concurrent legs changes the result."
+  - id: electricity_unit
+    applies_to: "office_electricity; platform_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Preserve the actual supply type, geography and meter boundary. If energy is recorded in MJ, divide by 3.6 to obtain kWh. Partition shared meter totals before normalization and keep the reconciliation."
+process_map:
+  - id: ingress
+    name: "Receive and route inbound attempts"
+    inclusion: "required"
+    inclusion_condition: "Capture attempts and route or terminal event from the declared ingress"
+    role: "Request, IVR, queue and abandonment records"
+    quantitative_reference: "per reference flow"
+  - id: handle
+    name: "Handle the inquiry with live agents"
+    inclusion: "required"
+    inclusion_condition: "Capture connected agent legs, hold, lookup, transfers and rework"
+    role: "Information delivery and associated agent activity"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Record the final disposition"
+    inclusion: "required"
+    inclusion_condition: "Only an eligible delivered answer qualifies as an output"
+    role: "Reference output and disposition audit"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Provide operating capacity"
+    inclusion: "required"
+    inclusion_condition: "Attribute actual voice, ICT, facility and other service resources"
+    role: "Inventory booked once to the relevant physical or purchased layer"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: ingress
+    label: "Receive and route inbound attempts"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handle
+    label: "Handle the inquiry with live agents"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Record the final disposition"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: answered_inquiry
+          role: "Eligible answered inbound telephone information inquiry"
+          name: "Eligible inbound telephone information inquiry answered by a live agent"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "An eligible inquiry reaches the reference gate when its authorized live answer is delivered and the final answer disposition meets the contracted quality procedure. A linked correction to the same inquiry does not create a second output. Count separate topics within one call only when each has its own verified eligible inquiry key and qualifying answer. Use verified case or outcome linkage for a retry, rather than a telephone number alone."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_inquiry
+              source_ids:
+                - unsd-cpc3-85921
+                - rcn-sitel-sow
+                - copfs-enquiry-review
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Provide operating capacity"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Agent workplace grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Apply to the metered grid electricity for provider-operated workplaces and the measured or documented attributable share of remote work. Include workstation operation and the service's share of office lighting, ventilation and standby. Keep district heat, fuel and other supplies as separate exchanges when applicable."
+          amount:
+            expression: "Attributable metered grid electricity per reference flow. See cp_workplace."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workplace
+              source_ids:
+                - dwp-c4007-award
+                - itu-l1410-2024
+            ranges: []
+        - row_id: platform_electricity
+          role: "Operated telephony-platform site grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Apply to an operated platform site with grid electricity. Reconcile telephony and case-system load with measured facility overhead, including cooling and standby. Partition a meter shared with the workplace. Use the bought service coverage for overlapping supplier loads."
+          amount:
+            expression: "Attributable metered platform electricity per reference flow. See cp_platform_site."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: carrier_voice
+          role: "Purchased inbound telephone carriage"
+          name: "Inbound telephone call carriage service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "Apply to separately supplied voice carriage used by the service when a matched supplier inventory covers the actual carrier minute. Match number, segment, direction, duration convention and supplier technology. Separate other material network services and any non-overlapping transfer leg with its own exchange and supplier coverage."
+          amount:
+            expression: "Attributable carrier minutes per reference flow. See cp_carrier."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_carrier
+              source_ids:
+                - rcn-sitel-sow
+                - itu-l1410-2024
+            ranges: []
+        - row_id: hosted_routing
+          role: "Separately supplied hosted telephone routing"
+          name: "Hosted telephone call routing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Apply when the hosted telephony routing capacity is supplied as a service and an evidenced capacity-hour matches the purchased service and its life-cycle dataset. For another delivered unit, use its separately verified flow, unit and inventory, or disaggregate the supplier burden. Separately supplied case-system hosting, recording storage and other material services need their own exchanges when outside the contracted routing coverage."
+          amount:
+            expression: "Attributable supplied routing capacity-hours per reference flow. See cp_hosted."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted
+              source_ids:
+                - dwp-c4007-award
+                - aws-connect-contact-records
+                - itu-l1410-2024
+            ranges: []
+        - row_id: laptop_share
+          role: "Agent laptop manufacture share"
+          name: "Portable laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Apply if a laptop serves the agent workload, including a client-supplied device. Use the actual configuration and documented use and life. Model other devices, such as an agent headset, desk telephone or switch, in separate equipment exchanges when material. Keep repair and end-of-life coverage visible and reconcile any layers already carried by the supplier dataset."
+          amount:
+            expression: "Attributable manufactured laptop share per reference flow. See cp_assets."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "dedicated and shared delivery"
+    rule: "Assign dedicated resources and known work directly by meter, supplier statement, asset or event. Preserve idle readiness, failed work, retries and other line-specific support inside the service numerator. A staffed seat, handled leg or unresolved inquiry is an operating record and confers no co-product credit."
+    source_ids:
+      - rcn-sitel-sow
+      - itu-l1410-2024
+  - rule_id: a_shared
+    applies_to: "shared premises, operations and platform"
+    rule: "Subdivide unlike channels and contracts. Attribute variable agent-dependent resources by evidenced active handling and wrap time, and reserved capacity and standby by capacity made available to the service, such as scheduled staffed seat-hours. Use suitable measured drivers for facility, network and hosting loads, such as occupied area-time, served voice minutes or metered tenant workload. State which layers and activity the drivers represent, reconcile all shares to the measured or supplied total and test sensitivity for consequential proxies."
+    source_ids:
+      - rcn-sitel-sow
+      - dwp-c4007-award
+      - itu-l1410-2024
+  - rule_id: a_assets
+    applies_to: "shared equipment and capital"
+    rule: "Use the observed or documented total service life and the fraction of resource use attributable to the service during the observation period to assign the equipment life-cycle burden. Deduplicate asset IDs and covered supplier layers. Disclose allocation uncertainty from device lifetime and missing utilization data."
+    source_ids:
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_inquiry
+      process_id: "close"
+      flow_role: "answered_inquiry"
+      record_type: "Telephony events and disposition or case records"
+      raw_fields: "Pseudonymous inquiry key; contact ID and last update; linked transfer legs and retries; timestamps and channel; line and eligibility; agent-connection flag; talk, hold and wrap time; disposition and closure; QA status; referral or failure reason"
+      collection_method: "Join telephony records to the controlled outcome register. Deduplicate each contact record/version and join the verified legs and retries belonging to the same subject. Reconcile attempt and terminal states and sample the qualifying outcome, linkage and answer quality."
+      unit: "item"
+      frequency: "Each attempted contact and status update"
+      temporal_coverage: "Declared continuous operating window with lookback and final disposition cutoff"
+      site_scope: "All queues and agent sites serving the line"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned extracts, codebook, count reconciliation and QA audit of join and disposition"
+    - protocol_id: cp_workplace
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "Meter and facilities records"
+      raw_fields: "Interval; meter identity; supply geography and equipment coverage; office and remote meter or power-time data; room or seat schedules; shared driver totals"
+      collection_method: "Read meter or billed energy and reconcile measured equipment use to the premises boundary. Document evidence and uncertainty for estimated off-site shares."
+      unit: "kWh"
+      frequency: "Meter or billing interval"
+      temporal_coverage: "Resource observation period matched to outcome period"
+      site_scope: "Provider sites and attributable remote work"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or billing record, unit and site register, attribution and reconciliation"
+    - protocol_id: cp_platform_site
+      process_id: "support"
+      flow_role: "platform_electricity"
+      record_type: "Operator or client site meter and workload records"
+      raw_fields: "Meter coverage; grid location; interval; routing and case-system workload; cooling and standby coverage; service shares"
+      collection_method: "Align platform and facility meters to the same interval and separate their coverage. Attribute service workload and provisioned standby with documented drivers."
+      unit: "kWh"
+      frequency: "Meter or billing interval"
+      temporal_coverage: "Same resource observation period"
+      site_scope: "Operated platform sites serving the line"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter boundary, platform activity records and non-overlapping allocation"
+    - protocol_id: cp_carrier
+      process_id: "support"
+      flow_role: "carrier_voice"
+      record_type: "Carrier billing and call-detail records"
+      raw_fields: "Carrier and number; network segment and technology; direction; included legs; start and end; charge interval; duration units; supplier inventory boundary"
+      collection_method: "Match operator records to service use including in-scope attempted and transferred legs where billed or measured. Preserve billing rounding and reconcile the volume to the selected carrier dataset."
+      unit: "min"
+      frequency: "Each carrier billing or reporting interval"
+      temporal_coverage: "Same resource observation period"
+      site_scope: "Contracted carrier ingress and attributable transport"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier scope, charge record, leg reconciliation and matching unit"
+    - protocol_id: cp_hosted
+      process_id: "support"
+      flow_role: "hosted_routing"
+      record_type: "Supplier service and capacity records"
+      raw_fields: "Tenant and region; service and billing unit; actual provisioned capacity; observation hours; workload and sharing; embedded electricity, network and equipment"
+      collection_method: "Match actual supplier units and life-cycle coverage; allocate dedicated/used capacity and evidenced share of reserved service. Reconcile explicit extra layers."
+      unit: "h"
+      frequency: "Each supplier interval"
+      temporal_coverage: "Same resource observation period"
+      site_scope: "Client- or provider-provisioned host sites or region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier boundary statement, quantity records, derivation and overlap reconciliation"
+    - protocol_id: cp_assets
+      process_id: "support"
+      flow_role: "laptop_share"
+      record_type: "Asset and usage register"
+      raw_fields: "Asset ID and configuration; site; service entry/exit; lifetime evidence; dedicated or shared usage; supplier coverage"
+      collection_method: "Link each device to observed service use and use the documented lifetime and attributable share for the measurement period."
+      unit: "item"
+      frequency: "On deployment, change or retirement and interval reconciliation"
+      temporal_coverage: "Same resource observation period with lifetime linked"
+      site_scope: "All on-site or remote workplaces in boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset list, device duty and life evidence, returned/retired inventory and coverage statement"
+  calculation_rules:
+    - id: count_eligible
+      applies_to: "answered_inquiry"
+      rule: "D is the number of distinct eligible inquiry keys with a final qualifying live answer closed in the declared period. Apply the same documented lookback and cutoff to joins and reopened outcomes. If the accepted count is zero or the linkage is unreliable, withhold a per-inquiry result pending reconciliation."
+      inputs:
+        - cp_inquiry
+      output: "D"
+      source_ids:
+        - unsd-cpc3-85921
+        - rcn-sitel-sow
+        - aws-connect-contact-records
+        - copfs-enquiry-review
+    - id: normalize_exchange
+      applies_to: "office_electricity; platform_electricity; carrier_voice; hosted_routing; laptop_share"
+      rule: "For each attributable input exchange, divide its total attributable resource quantity in the observation period by D. Include resources for failed and unresolved work in those totals. Use matching representative resource and output windows. Report opening and closing carryover and quantify sensitivity when boundary carryover is material."
+      inputs:
+        - cp_inquiry
+        - cp_workplace
+        - cp_platform_site
+        - cp_carrier
+        - cp_hosted
+        - cp_assets
+      output: "exchange amount per reference flow"
+      source_ids:
+        - rcn-sitel-sow
+        - itu-l1410-2024
+    - id: assign_laptop_share
+      applies_to: "laptop_share"
+      rule: "For each evidenced laptop, divide the time in service during the period by its documented service life in the same time unit and multiply by the service's attributable share of device use. Sum across devices before normalizing."
+      inputs:
+        - cp_assets
+      output: "attributable manufactured laptop items"
+      source_ids:
+        - itu-l1410-2024
+  data_quality_requirements:
+    - id: dq_outcome
+      applies_to: "denominator"
+      requirement: "Validate final dispositions against the client rules and sample QA. Reconcile original inbound attempts by declared reason and terminal status, including open/unmatched cases. Keep repeat-contact and transfer linkage coverage and distinguish verified repeats from unknown relations."
+      evidence: "Approved disposition mapping, pseudonymous joins, call and case summary reconciliation, and documented QA evidence"
+    - id: dq_quality_profile
+      applies_to: "comparability"
+      requirement: "Report inquiry mix, answering and abandonment measurement bases, coverage hours, answer quality and internal transfer and external referral profiles. Use the actual agreed service specification and measured performance. Assess material differences before comparisons."
+      evidence: "Service specification, matched queue and outcome metrics, and QA summary"
+    - id: dq_resources
+      applies_to: "numerator"
+      requirement: "Trace each material resource layer to period, geography, owner, measured activity, unit, allocation and upstream dataset coverage. Report overlap, allocation residuals, missing values and uncertainty."
+      evidence: "Meter and asset records, supplier evidence, allocation reconciliation and gap assessment"
+validation_rules:
+  - rule_id: v_eligible
+    applies_to: "reference output"
+    rule: "Require an inbound origin on the declared customer information line, a confirmed live answer of an eligible inquiry, and a qualifying final disposition. A dial, routing event, agent connection or transfer-only disposition without a qualifying answer cannot pass."
+    source_ids:
+      - unsd-cpc3-85921
+      - rcn-sitel-sow
+      - aws-connect-contact-records
+      - copfs-enquiry-review
+  - rule_id: v_unique
+    applies_to: "output count"
+    rule: "Reconcile the denominator with the inquiry register. Repeated contact events, in-scope transfers and corrections to the same inquiry must never increase D. Missing or unreliable linkage requires review."
+    source_ids:
+      - aws-connect-contact-records
+      - copfs-enquiry-review
+  - rule_id: v_coverage
+    applies_to: "inventory completeness"
+    rule: "Reconcile the observation window, failed attempt and standby coverage, shared facilities, supplier coverage and client-provided assets. Flag an omitted or double-counted material layer, an unmatched upstream unit or an unsupported assumption that a missing value is zero."
+    source_ids:
+      - rcn-sitel-sow
+      - dwp-c4007-award
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Service production inventory for a provider and a declared inbound informational line/profile"
+  downstream_use: "Model procured live-agent inbound telephone information support"
+  allowed_use: "Study configurations with matching eligibility, operating responsibility, quality and inquiry mix"
+  excluded_use: "Carrier traffic, seats or staffed time, IVR-only output, message-only answering, emergency calls, account completion or wider omnichannel contact bundles"
+  required_metadata: "Reference qualifiers, ingress and disposition rule, ownership and supplier boundary, observation and closure windows, line and site scope, measurement and allocation methods"
+  required_quality_disclosure: "Unique accepted output count and closure coverage, terminal outcomes and retries, linkage QA, queue and quality performance, failed work retained, data gaps and material allocation sensitivity"
+  update_trigger: "Change in service scope, quality gate, platform or geography, provisioned capacity, linkage rules, or a material shift in technology or inquiry mix"
+data_sources:
+  - id: "unsd-cpc3-85921"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 458, subclasses 85921 and 85929. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf (retrieved 2026-12-02)"
+    used_for: "Information for clients and the neighboring answering-services boundary"
+  - id: "rcn-sitel-sow"
+    type: "standard"
+    reference: "RCN Telecom Services / Sitel Operating Corporation Master Service Agreement, 27 September 2007, SEC Exhibit 10.1, statement of work definitions, service scope and KPIs, and Customer Care role. https://www.sec.gov/Archives/edgar/data/1041858/000136231007002799/c71464exv10w1.htm (retrieved 2026-12-02)"
+    used_for: "Contracted inbound provider service, information activity, queue and failed calls, hold and wrap time, quality metrics"
+  - id: "dwp-c4007-award"
+    type: "official_guidance"
+    reference: "UK Department for Work and Pensions, Phase 2 Contact Centre Services, award notice 019483-2026 for C4007, sections II and V. https://www.find-tender.service.gov.uk/Notice/019483-2026/PDF (retrieved 2026-12-02)"
+    used_for: "Outsourced telephone delivery configuration, client telephony and supplier-managed office and home working"
+  - id: "aws-connect-contact-records"
+    type: "handbook"
+    reference: "Amazon Web Services, Data model for Connect Customer contact records, sections Important things to know, ContactTraceRecord and How to identify abandoned contacts. https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html (retrieved 2026-12-02)"
+    used_for: "Technical example of deduplicated records, agent/queue events, transfer lineage, abandonment and recording metadata"
+  - id: "copfs-enquiry-review"
+    type: "official_guidance"
+    reference: "HM Inspectorate of Prosecution in Scotland, Thematic Report on COPFS Enquiry Point, chapter 11, paragraphs 165–168. https://www.prosecutioninspectorate.scot/publications/thematic-report-on-copfs-enquiry-point/chapter-11-customer-satisfaction/ (retrieved 2026-12-02)"
+    used_for: "Appropriate quality and performance dimensions for a live enquiry service"
+  - id: "dva-transfer-protocol"
+    type: "official_guidance"
+    reference: "Australian Department of Veterans' Affairs, OA No. 012 Telephone Protocol, attachment 3 Transferring Calls, sections 3.1–3.2. https://clik.dva.gov.au/book/export/html/27806 (retrieved 2026-12-02)"
+    used_for: "Operational example distinguishing attempted handoff, receipt by another agent and downstream handling"
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T Recommendation L.1410 (11/2024), Methodology for environmental life cycle assessments of information and communication technology goods, networks and services, Part I, clauses 7.2 and 7.3 and Annexes A, B and K. https://www.itu.int/rec/T-REC-L.1410-202411-I/en (retrieved 2026-12-02)"
+    used_for: "ICT life-cycle boundary, upstream equipment and resource data, and allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:341711b0c964dbf3f177f83a62b51be51bff4ff47f38f52d75d9fa84f101db3b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6041"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6041
+          line: 60
+          column: 1
+        end:
+          offset: 9674
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An inbound telephone attempt enters the number, platform or queue entry point declared for the contracted information line, with the client information and handling rules available |\n| starting_condition_role | Include routing, IVR and queue activity attributable to the line from that point, followed by agent handling and disposition. Reconcile separately provisioned upstream voice carriage with the ingress and transport boundary. |\n| product_classification_scope | Contracted live inbound provision of customer information by telephone, within part of CPC 3.0 85921 |\n| recursive_input_rule | For subcontracted live handling of the same inquiry, use either the attributable upstream handling service or its underlying inventory. Link its records to the original inquiry, close the outcome at the same declared gate and count it once. |\n| upstream_dataset_requirement | Match the supplier, delivered service unit, actual network or host region, study period, technology and included life-cycle layers. Include attributable equipment manufacture, maintenance and retirement and network or hosting burdens; disclose unevidenced layers. |\n| disclosure | Declare the ingress, eligible information scope and disposition rule, client/provider/supplier responsibilities, resource and time coverage, data and recording retention, allocated and unassigned burdens, and excluded stages |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake | inbound route | Include the line's provisioning, routing, IVR, queued and abandoned attempts, and required fallback and service readiness attributable to the line. Caller devices and general caller access beyond the contracted transport lie outside the provider gate. Purchased or client-provisioned carriage attributable to the service remains an upstream input. | rcn-sitel-sow; aws-connect-contact-records; itu-l1410-2024 |\n| b_disposition | live handling and end point | Include live talk, hold, approved information lookup, internal transfers and wrap-up. If an internal transfer produces the qualifying answer, count one outcome against the original inquiry. External referral-only, message-only, misroute, disconnection, failed transfer, abandoned attempts and unresolved outcomes contribute no reference output. Keep their attributable operating burden. Downstream recipient work and the client's subsequent action are outside this method. | unsd-cpc3-85921; rcn-sitel-sow; aws-connect-contact-records; dva-transfer-protocol |\n| b_support | equipment, facilities and suppliers | Include attributable on-site and remote agent equipment and electricity, facilities and required coverage, supervision, knowledge-base support, quality review, and the actual routing, case record, hosting, recording, retention, backup and network resources used. Include a client- or supplier-provided layer when it serves the contracted line. Document operating and embodied layers. Reconcile all overlaps, including energy and equipment embedded in purchased services. | dwp-c4007-award; rcn-sitel-sow; aws-connect-contact-records; itu-l1410-2024 |\n| b_site_screen | material route additions | Screen each location for actual heating, backup fuel, cooling water, refrigerant leakage, replacement equipment and e-waste handling. Record each material attributable exchange separately with an identified flow and matched evidence. For a supported ICT or facility layer with missing inventory, disclose the omission and its effect on completeness. | itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 199
+              line: 9
+              column: 1
+            end:
+              offset: 249
+              line: 9
+              column: 51
+          text: "# Contracted inbound telephone information service"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6041
+              line: 60
+              column: 1
+            end:
+              offset: 6062
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17371"
+      family: "allocation"
+      span:
+        start:
+          offset: 17371
+          line: 203
+          column: 1
+        end:
+          offset: 18915
+          line: 211
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | dedicated and shared delivery | Assign dedicated resources and known work directly by meter, supplier statement, asset or event. Preserve idle readiness, failed work, retries and other line-specific support inside the service numerator. A staffed seat, handled leg or unresolved inquiry is an operating record and confers no co-product credit. | rcn-sitel-sow; itu-l1410-2024 |\n| a_shared | shared premises, operations and platform | Subdivide unlike channels and contracts. Attribute variable agent-dependent resources by evidenced active handling and wrap time, and reserved capacity and standby by capacity made available to the service, such as scheduled staffed seat-hours. Use suitable measured drivers for facility, network and hosting loads, such as occupied area-time, served voice minutes or metered tenant workload. State which layers and activity the drivers represent, reconcile all shares to the measured or supplied total and test sensitivity for consequential proxies. | rcn-sitel-sow; dwp-c4007-award; itu-l1410-2024 |\n| a_assets | shared equipment and capital | Use the observed or documented total service life and the fraction of resource use attributable to the service during the observation period to assign the equipment life-cycle burden. Deduplicate asset IDs and covered supplier layers. Disclose allocation uncertainty from device lifetime and missing utilization data. | itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 199
+              line: 9
+              column: 1
+            end:
+              offset: 249
+              line: 9
+              column: 51
+          text: "# Contracted inbound telephone information service"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17371
+              line: 203
+              column: 1
+            end:
+              offset: 17411
+              line: 203
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26087"
+      family: "validation"
+      span:
+        start:
+          offset: 26087
+          line: 240
+          column: 1
+        end:
+          offset: 27214
+          line: 248
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligible | reference output | Require an inbound origin on the declared customer information line, a confirmed live answer of an eligible inquiry, and a qualifying final disposition. A dial, routing event, agent connection or transfer-only disposition without a qualifying answer cannot pass. | unsd-cpc3-85921; rcn-sitel-sow; aws-connect-contact-records; copfs-enquiry-review |\n| v_unique | output count | Reconcile the denominator with the inquiry register. Repeated contact events, in-scope transfers and corrections to the same inquiry must never increase D. Missing or unreliable linkage requires review. | aws-connect-contact-records; copfs-enquiry-review |\n| v_coverage | inventory completeness | Reconcile the observation window, failed attempt and standby coverage, shared facilities, supplier coverage and client-provided assets. Flag an omitted or double-counted material layer, an unmatched upstream unit or an unsupported assumption that a missing value is zero. | rcn-sitel-sow; dwp-c4007-award; itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 199
+              line: 9
+              column: 1
+            end:
+              offset: 249
+              line: 9
+              column: 51
+          text: "# Contracted inbound telephone information service"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26087
+              line: 240
+              column: 1
+            end:
+              offset: 26109
+              line: 240
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 7608
+          line: 75
+          column: 1
+        end:
+          offset: 8047
+          line: 75
+          column: 440
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 8048
+          line: 76
+          column: 1
+        end:
+          offset: 8655
+          line: 76
+          column: 608
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_support"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 8656
+          line: 77
+          column: 1
+        end:
+          offset: 9258
+          line: 77
+          column: 603
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_site_screen"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 9259
+          line: 78
+          column: 1
+        end:
+          offset: 9672
+          line: 78
+          column: 414
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17371"
+      source_span:
+        start:
+          offset: 17484
+          line: 207
+          column: 1
+        end:
+          offset: 17874
+          line: 207
+          column: 391
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17371"
+      source_span:
+        start:
+          offset: 17875
+          line: 208
+          column: 1
+        end:
+          offset: 18532
+          line: 208
+          column: 658
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_17371"
+      source_span:
+        start:
+          offset: 18533
+          line: 209
+          column: 1
+        end:
+          offset: 18913
+          line: 209
+          column: 381
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligible"
+      identity_kind: "explicit"
+      unit_id: "normative_26087"
+      source_span:
+        start:
+          offset: 26182
+          line: 244
+          column: 1
+        end:
+          offset: 26564
+          line: 244
+          column: 383
+    - pointer: "/validation_rules/1"
+      rule_id: "v_unique"
+      identity_kind: "explicit"
+      unit_id: "normative_26087"
+      source_span:
+        start:
+          offset: 26565
+          line: 245
+          column: 1
+        end:
+          offset: 26849
+          line: 245
+          column: 285
+    - pointer: "/validation_rules/2"
+      rule_id: "v_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_26087"
+      source_span:
+        start:
+          offset: 26850
+          line: 246
+          column: 1
+        end:
+          offset: 27212
+          line: 246
+          column: 363
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 6041
+          line: 60
+          column: 1
+        end:
+          offset: 6062
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 6090
+          line: 64
+          column: 1
+        end:
+          offset: 7535
+          line: 71
+          column: 242
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17371"
+      source_span:
+        start:
+          offset: 17371
+          line: 203
+          column: 1
+        end:
+          offset: 17411
+          line: 203
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26087"
+      source_span:
+        start:
+          offset: 26087
+          line: 240
+          column: 1
+        end:
+          offset: 26109
+          line: 240
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:341711b0c964dbf3f177f83a62b51be51bff4ff47f38f52d75d9fa84f101db3b"
+  generated_content_sha256: "sha256:6de05085efe785ee2a06cc751c9ed34bd406374c7251350841e96f4f0e7e20be"

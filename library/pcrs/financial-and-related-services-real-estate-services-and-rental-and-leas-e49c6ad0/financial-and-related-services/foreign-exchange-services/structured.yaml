@@ -1,10 +1,915 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71592"
-  title: "Foreign exchange services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.foreign-exchange-services"
+  classification_refs: "CPC 3.0 71592, Foreign exchange services (narrower scope)."
+  covered_products: "Prepaid GBP online retail purchase of physical travel banknotes in one foreign currency, collected from staff at a UK bureau"
+  excluded_products: "Walk-up or pay-on-collection exchange, buy-back, standalone banknote packing, orders for several foreign currencies, prepaid travel-card issuance or top-up, ATM collection, home delivery, separately supplied ancillary products, remittances, digital FX transfers, speculative FX trading and subsequent use of banknotes"
+  representative_product: "One online order in GBP by an adult UK-resident traveller for physical banknotes in one foreign currency, fully handed over at a staffed UK bureau after payment acceptance"
+  production_route: "Online order and payment acceptance → bureau preparation from banknote stock → staffed handover of the complete order"
+  market_state: "Prepaid physical foreign travel banknotes handed over at the declared UK bureau with completion recorded"
+functional_unit:
+  what: "Provide the retail conversion of GBP to physical travel banknotes in one foreign currency, including staffed UK bureau collection"
+  how_much: "One distinct eligible paid order with complete evidenced handover"
+  how_well: "Match the accepted GBP order and its one foreign currency to the complete handover recorded by the staffed bureau under the declared terms"
+  how_long_or_cycle: "From receipt of the online order attempt for the scoped route to the evidenced complete handover. Close unsuccessful attempts separately for numerator accounting."
+  reference_flow_link: "collected_exchange"
+system_boundary:
+  rules:
+    - rule_id: boundary_service
+      applies_to: "order intake and staffed fulfilment"
+      rule: "Include operator-side order receipt, payment acceptance, bureau preparation, applicable eligibility checks, handover and attributable retries, cancellations, non-collections and reopening work up to final disposition before handover. The successful output ends at full handover. Keep later refunds, returns or buy-back service outside this route and disclose any material resource overlap. Retain operator-side payment interface resources and exclude the separate acquiring, payment clearing and issuer account service inventories."
+      source_ids:
+        - travelex-uk-online-terms
+        - unsd-cpc3-71592
+    - rule_id: boundary_facility
+      applies_to: "bureaux, online systems and contracted operations"
+      rule: "Include measured attributable electricity, workspace operation, order systems, counter equipment, actual packaging and receipts, maintenance and material waste. Include order-platform hosting and physical stock handling or transport where used. Verify whether a bureau, landlord, IT or supply contract already covers these resources. Partition shared airport or other premises by actual use."
+      source_ids:
+        - ghgp-product-2011
+    - rule_id: boundary_stock
+      applies_to: "physical banknotes and upstream supply"
+      rule: "Reconcile new and recirculated notes, incoming supply, on-site transfers, withdrawals and physical handover from actual records. Screen attributable transport, sorting, storage and replacement supply as distinct components. Include documented material components once, by matching supplier coverage or by modelling only uncovered operations. Attribute upstream note manufacture or replacement using documented stock mix, lifetimes or replacement and matching currency-specific inventory; an ordinary recirculated note handover does not consume a newly manufactured note. Disclose every material gap."
+      source_ids:
+        - ecb-euro-banknote-pef-2023
+        - ghgp-product-2011
+    - rule_id: boundary_money
+      applies_to: "settlement and reporting"
+      rule: "Use payment and handover statuses to confirm performance. Use GBP consideration, foreign-currency face value, rates, margins and fees for financial reconciliation only. Physical paper or polymer notes, packaging, fuel and electricity require their own supported physical quantities when included. The accounts' combined margin or commission records cannot quantify this route or its physical inventory."
+      source_ids:
+        - travelex-tfcs-accounts-2025
+        - travelex-uk-online-terms
+boundary_abstraction:
+  declared_starting_condition: "The operator receives an online order attempt specifying a staffed UK bureau and the eligible GBP-for-single-foreign-currency banknote product. Actual stock supply enters through the declared receipt or recirculation gate."
+  starting_condition_role: "Separates operator activity from customer-device use and travel, the issuer-side payment network, and unrelated upstream operations. It sets a physical gate for stock reconciliation."
+  product_classification_scope: "UK online prepayment in GBP and full staffed handover of physical travel banknotes in one foreign currency"
+  recursive_input_rule: "Partition each owned or outsourced function by physical boundary. Link externally delivered attributable exchanges once. Reconcile internal stock transfers, packing and utilities with supplier inventories before adding them."
+  upstream_dataset_requirement: "Match each actual grid, site supply, supplier configuration, material and treatment route. For note stock, match the issuing currency, series or substrate, stock condition, and the actual covered life-cycle stages."
+  disclosure: "Declare the qualifying gate, site and time coverage, open-order treatment, physical stock provenance and routes, duplicated or missing coverage, and what is measured or estimated."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed retail foreign banknote exchange with staffed bureau collection"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Seller and staffed bureau role"
+    - "UK jurisdiction and applicable terms"
+    - "travel purpose and adult UK-resident customer scope"
+    - "online prepayment in GBP and one foreign currency"
+    - "order and complete handover criteria"
+    - "declared period and time zone"
+    - "boundaries for sites and IT and for stock supply and ancillary services"
+    - "treatment of abandoned or cancelled or returned orders"
+    - "shared-resource and missing-data disclosures"
+reference_flows:
+  []
+measurement_rules:
+  - id: order_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Reconcile the order, accepted payment and full handover using cp_order. Deduplicate linked retries, corrections and partial releases, and assign the order to the period of complete handover in the declared time zone."
+  - id: electricity_basis
+    applies_to: "electricity exchanges"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Preserve the original physical meter quantity and meter hierarchy. Convert recorded MJ to kWh by dividing by 3.6 where necessary. Keep grid factors and supplier emissions estimates separate from measured electricity."
+  - id: note_stock_basis
+    applies_to: "physical stock reconciliation"
+    required_property_ref:
+      name: "Number of notes"
+      uuid: ""
+    required_unit: "note"
+    rule: "Reconcile actual note counts by currency, series or substrate where known, and stock condition. For applicable mass-based supply or freight data use measured mass or documented matching unit masses. Keep face values and FX rates as transaction attributes only."
+process_map:
+  - id: online_order
+    name: "Operator online order and payment intake"
+    inclusion: "required"
+    inclusion_condition: "Eligible route attempts reaching the operator's order system"
+    role: "order and acceptance foreground"
+    quantitative_reference: "per reference flow"
+  - id: bureau_collection
+    name: "Bureau preparation and staffed handover"
+    inclusion: "required"
+    inclusion_condition: "Physical banknotes prepared and collected through the staffed route, including attributable unsuccessful fulfilment work"
+    role: "fulfilment foreground"
+    quantitative_reference: "per reference flow"
+  - id: stock_supply
+    name: "Banknote stock supply to bureau"
+    inclusion: "conditional"
+    inclusion_condition: "Attributable physical stock distribution or replacement outside the already accounted bureau operations"
+    role: "stock supply linkage"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: online_order
+    label: "Operator online order and payment intake"
+    inputs:
+      product:
+        - row_id: order_electricity
+          role: "Electricity for internally operated order systems"
+          name: "Alternating current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include the attributable energy of order processing, payment interface and related work in directly metered or decomposed systems. Reconcile electricity included in an independently linked hosting inventory."
+          amount:
+            expression: "Use disjoint direct and allocated site electricity through cp_electricity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-2011
+            ranges: []
+        - row_id: order_hosting
+          role: "Hosted virtual server operation"
+          name: "Hosted virtual server operation"
+          flow_type: "product"
+          property_unit: "Service time / instance-hour"
+          description: "Include this exchange when the observed operator acquires virtual server capacity for covered online workloads and the supplier's linked inventory uses matching instance-hours. Confirm configuration, region and coverage of electricity, cooling, network and equipment."
+          amount:
+            expression: "Use provider-recorded instance-hours attributed through cp_hosting. Reconcile each covered resource before adding separate supplier or direct exchanges."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghgp-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: bureau_collection
+    label: "Bureau preparation and staffed handover"
+    inputs:
+      product:
+        - row_id: bureau_electricity
+          role: "Electricity at the staffed bureau"
+          name: "Alternating current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure bureau lights, electric climate control, counter equipment and standby where included by its physical meter or documented shared building account. Match each supply location and voltage."
+          amount:
+            expression: "Use the attributable reconciled consumption through cp_electricity. Count bureau submeters inside their parent meter once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-2011
+            ranges: []
+        - row_id: bureau_terminal
+          role: "Counter terminal manufacture share"
+          name: "Point-of-sale terminal"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Link a matching upstream manufacture inventory where counter terminals are material and separately modelled. Attribute the actual installed device's service-life and physical-use share."
+          amount:
+            expression: "Calculate the actual equipment's attributable manufacture from installed time, service life and physical-use share using cp_terminal. Verify supplier and premises coverage before adding the exchange."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_terminal
+              source_ids:
+                - ghgp-product-2011
+            ranges: []
+        - row_id: bureau_envelope
+          role: "Paper envelope for foreign banknotes"
+          name: "Paper envelope"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include paper envelopes if actually consumed by the bureau while preparing eligible orders. Record the exact envelope construction, and separately account for any material other packaging."
+          amount:
+            expression: "Measure net material use through cp_envelope. Include consumed envelopes attributed to void or cancelled work and account for unused returns to stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_envelope
+              source_ids:
+                - ghgp-product-2011
+            ranges: []
+        - row_id: bureau_receipt_paper
+          role: "Thermal receipt paper"
+          name: "Thermal receipt paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include this exchange when a thermal printer issues receipts at the bureau. An electronic receipt uses the included digital workflow and does not consume paper."
+          amount:
+            expression: "Use actual paper depletion and attributable print workload through cp_receipt, including qualifying void or reprint activity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_receipt
+              source_ids:
+                - ghgp-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: collected_exchange
+          role: "Completed bureau foreign-exchange service"
+          name: "Completed retail foreign banknote exchange with staffed bureau collection"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "The entire prepaid banknote order is evidenced as handed over at the staffed bureau. The completion record links this service item to the corresponding order and accepted payment."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_order
+              source_ids:
+                - travelex-uk-online-terms
+                - unsd-cpc3-71592
+            ranges: []
+      waste:
+        - row_id: waste_envelope
+          role: "Discarded paper note envelopes"
+          name: "Waste paper envelopes"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include the actual waste stream if paper note envelopes are discarded by the operator. Account for thermal receipt waste in its own exchange where present. Customer-managed disposal falls outside the gate."
+          amount:
+            expression: "Use measured attributable waste and receiving treatment through cp_waste_envelope."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_envelope
+              source_ids:
+                - ghgp-product-2011
+            ranges: []
+      elementary:
+        []
+  - id: stock_supply
+    label: "Banknote stock supply to bureau"
+    inputs:
+      product:
+        - row_id: stock_road_transport
+          role: "Outsourced road transport of banknote stock"
+          name: "Road freight transport"
+          flow_type: "product"
+          property_unit: "Freight transport work / t·km"
+          description: "Use this exchange for an evidenced contracted road freight leg whose supplier inventory uses tonne-kilometres. Keep other modes and operator-owned transport exchanges separate. Reconcile the leg with any bundled supply inventory."
+          amount:
+            expression: "Use the eligible allocated actual tonne-kilometres through cp_road. Include evidenced empty movement or other shared-trip burdens only under a compatible supplier model without adding them twice."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_road
+              source_ids:
+                - ecb-euro-banknote-pef-2023
+                - ghgp-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_exclusive
+    applies_to: "directly traceable service resources"
+    rule: "Assign exclusive inputs and physical outputs directly. Split separately supplied ancillary services and other delivery channels by observed activities. Attribute resources of failed eligible attempts to their scoped service, without counting them as output. Include fulfilment support used by the scoped route even when provided under a separate supplier contract."
+    source_ids:
+      - travelex-uk-online-terms
+      - ghgp-product-2011
+  - rule_id: allocate_shared
+    applies_to: "shared premises, devices and order platform"
+    rule: "Subdivide by meter or workload observation first. For common active loads use evidenced equipment activity time or compute use tied to resource demand. For common workspace baseline use serviced floor-area-hours only if comparable intensity and covered space are demonstrated. Allocate standby and reserved resources over their served activities or available capacity with a documented physical driver. Include all served channels in each pool denominator. Reconcile shares to the measured total and retain residuals. Order counts are a driver only after showing comparable activity per order across served routes, including their unsuccessful work. Reject allocation by money exchanged, rate, spread, revenue, or fee."
+    source_ids:
+      - ghgp-product-2011
+  - rule_id: allocate_stock
+    applies_to: "shared sorting, storage, transport and replacement"
+    rule: "For each scope-consistent stock pool use recorded physical workload, occupied capacity or mass and distance as appropriate. Document allocation across all served routes and keep the circulation and replacement attribution separate. Separate paid ancillary supply and separately modelled stock processes from the bureau's reference output. Where a material joint input lacks a defensible share, report coverage as incomplete."
+    source_ids:
+      - ecb-euro-banknote-pef-2023
+      - ghgp-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "online_order_bureau_collection"
+      flow_role: "collected_exchange"
+      record_type: "order_payment_handover_record"
+      raw_fields: "pseudonymous order and linked attempt IDs; channel; GBP payment acceptance and reversal status; foreign currency and banknote product; bureau and handover status; timestamps and time zone; split, cancellation, non-collection and ancillary-service flags"
+      collection_method: "Join the operator's order, payment and bureau fulfilment records. Confirm the final operative complete handover and eligibility under the declared terms. Reconcile open orders and exceptions using protected records and retain only non-sensitive reporting fields."
+      unit: "Item(s)"
+      frequency: "each order attempt and handover"
+      temporal_coverage: "full study period with opening and closing cohort reconciliation"
+      site_scope: "order platform and participating staffed UK bureaux"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "linked order, accepted payment and handover records; exception and timestamp reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "online_order_bureau_collection"
+      flow_role: "order_electricity; bureau_electricity"
+      record_type: "meter_record"
+      raw_fields: "meter and parent meter; interval; kWh or convertible energy; grid region and voltage; service/activity use; baseline and standby; facility and provider coverage"
+      collection_method: "Read meters, landlord metering evidence or reconciled supplier physical data. Assign disjoint direct and shared pools. Substantiate drivers with observation and verify total energy and residuals."
+      unit: "kWh"
+      frequency: "each meter interval"
+      temporal_coverage: "consistent study period with carry-over reconciliation"
+      site_scope: "operator, bureau, building or decomposed service sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings, meter map and calibration evidence; service-use and supplier boundaries"
+    - protocol_id: cp_hosting
+      process_id: "online_order"
+      flow_role: "order_hosting"
+      record_type: "provider_usage_record"
+      raw_fields: "contracted configuration, region and unit; delivered and attributed instance time; active and reserve workloads; coverage of energy, equipment, cooling and network"
+      collection_method: "Reconcile observed usage to invoices or provisioning records and inspect compatible supplier inventory boundaries before linking."
+      unit: "instance-hour"
+      frequency: "each use or provisioning interval"
+      temporal_coverage: "matching study period"
+      site_scope: "actual provider deployment regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider usage, configuration and coverage records; attribution and overlap check"
+    - protocol_id: cp_terminal
+      process_id: "bureau_collection"
+      flow_role: "bureau_terminal"
+      record_type: "equipment_record"
+      raw_fields: "device type and installation period; evidenced service life; location; active and common capacity or hours; retained reserve; supplier inventory coverage"
+      collection_method: "Reconcile the installed asset and service-life evidence with observed use. Distinguish separately modelled equipment from any included in a supplier inventory."
+      unit: "Item(s)"
+      frequency: "on installation, reassignment or retirement, with periodic use checks"
+      temporal_coverage: "study period and evidenced installed life"
+      site_scope: "actual bureau and shared equipment serving it"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset register, configuration, life, allocation and compatible manufacture evidence"
+    - protocol_id: cp_envelope
+      process_id: "bureau_collection"
+      flow_role: "bureau_envelope"
+      record_type: "material_issue_record"
+      raw_fields: "actual envelope grade or configuration; issued and returned unused count; measured unit mass or net kg; usage class including void work"
+      collection_method: "Reconcile used input to stocks and order preparation. Weigh documented items or use actual configuration-specific unit mass."
+      unit: "kg"
+      frequency: "each material issue or reconciled stock interval"
+      temporal_coverage: "matching study period"
+      site_scope: "covered bureaux and supplier where relevant"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "purchase or issue logs, weighing and stock reconciliation"
+    - protocol_id: cp_receipt
+      process_id: "bureau_collection"
+      flow_role: "bureau_receipt_paper"
+      record_type: "material_usage_record"
+      raw_fields: "roll and grade; net material depletion; corresponding print workload by service, including reprints and voids; print versus electronic receipt"
+      collection_method: "Reconcile physical paper depletion with applicable printer and site records. Weigh depleted material or verify equivalent manufacturer dimensions and grammage."
+      unit: "kg"
+      frequency: "each roll or reconciled stock interval"
+      temporal_coverage: "matching study period"
+      site_scope: "printers serving included bureaux"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "printer records, mass evidence and depletion reconciliation"
+    - protocol_id: cp_waste_envelope
+      process_id: "bureau_collection"
+      flow_role: "waste_envelope"
+      record_type: "waste_transfer_record"
+      raw_fields: "paper envelope waste mass; recipient and treatment; operator waste and customer handover distinction; applicable fraction of shared stream"
+      collection_method: "Weigh the identified material stream or reconcile documented composition and mass for a shared collection. Verify actual treatment scope."
+      unit: "kg"
+      frequency: "each waste transfer or reconciled interval"
+      temporal_coverage: "matching study period"
+      site_scope: "included bureau waste and receiving treatment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "waste transfer and mass records; verified stream and treatment boundary"
+    - protocol_id: cp_stock
+      process_id: "stock_supply_bureau_collection"
+      flow_role: "stock provenance and reconciliation"
+      record_type: "inventory_and_supplier_record"
+      raw_fields: "opening and closing note counts; receipts, releases, returns, losses and supplier handoffs; currency, series or substrate where known; new, circulated or retired state; mass if needed; attributable supplier activities and coverage"
+      collection_method: "Reconcile stock by physical unit, remove internal transfer duplication and review consistent upstream coverage. Cross-check with delivery and retirement records. Assess material replacement burdens using relevant evidence for the actual stock and boundary."
+      unit: "note"
+      frequency: "each stock movement and reconciliation interval"
+      temporal_coverage: "matching study period with opening and closing balances"
+      site_scope: "bureau stock and actual covered suppliers or transfer points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "stock reconciliation, compatible supplier boundary and evidence for note condition and replacement"
+    - protocol_id: cp_road
+      process_id: "stock_supply"
+      flow_role: "stock_road_transport"
+      record_type: "freight_supplier_record"
+      raw_fields: "transport mode; tonne mass, distances, operating scope and load share; shipments and served routes; supplier treatment of empty movement and included facilities"
+      collection_method: "Reconcile supplier transport activity with actual stock receipts at an aggregate study level. Match delivered freight and share within each trip or pool. Protect detailed operational records."
+      unit: "t·km"
+      frequency: "each applicable leg or provider activity interval"
+      temporal_coverage: "matching stock and study period"
+      site_scope: "actual supplier legs serving included bureaux"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "compatible freight inventory, dispatch reconciliation and disjoint boundary proof"
+  calculation_rules:
+    - id: completed_orders
+      applies_to: "collected_exchange"
+      rule: "N = count of distinct eligible GBP-prepaid single-foreign-currency banknote orders with a recorded complete handover at a staffed bureau in the declared period. Deduplicate attempts and split handovers. Pre-handover cancellation, refund without completion and non-collection yield zero output. A later separate return or buy-back yields no additional output and does not itself erase an evidenced handover."
+      inputs:
+        - cp_order
+      output: "N (Item(s))"
+      source_ids:
+        - travelex-uk-online-terms
+    - id: allocate_pool
+      applies_to: "shared resources and logistics"
+      rule: "Attributed period quantity = exclusive covered quantity + sum of each disjoint shared pool quantity × its covered physically evidenced driver share. The driver share is covered use divided by all use of that pool over the same interval and configuration. Use compatible units and a positive pool denominator. Reconcile attributed and residual amounts to the observed pool."
+      inputs:
+        - cp_electricity
+        - cp_hosting
+        - cp_terminal
+        - cp_envelope
+        - cp_receipt
+        - cp_waste_envelope
+        - cp_stock
+        - cp_road
+      output: "attributable period quantity of each exchange"
+      source_ids:
+        - ghgp-product-2011
+    - id: terminal_share
+      applies_to: "bureau_terminal"
+      rule: "Period devices attributed = sum of each covered device count × its installed portion of the observed period divided by the evidenced service life × its applicable physical-use share. Use the same time unit for period and life. Check each device's lifetime fractions and avoid duplicate equipment coverage."
+      inputs:
+        - cp_terminal
+      output: "attributable period manufacture quantity (Item(s))"
+      source_ids:
+        - ghgp-product-2011
+    - id: stock_freight
+      applies_to: "stock_road_transport"
+      rule: "Allocated tonne-kilometres = sum of eligible load tonnes × actual distance for each consistent leg or an equivalent verified supplier allocation. Use actual mass and transport evidence. Reconcile shared vehicle or facility coverage against the selected supplier inventory."
+      inputs:
+        - cp_stock
+        - cp_road
+      output: "attributable freight work (t·km)"
+      source_ids:
+        - ecb-euro-banknote-pef-2023
+        - ghgp-product-2011
+    - id: normalize_period
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable exchange's period quantity by N. Align order, resource and stock windows. Include attributable resources of unsuccessful orders and standby supporting the scoped route. Use reconciled carry-in and carry-out workload for cross-period orders or use complete matched cohorts. When N is zero or material timing attribution remains unresolved, disclose supported resource totals and leave the intensity undefined."
+      inputs:
+        - cp_order
+        - cp_electricity
+        - cp_hosting
+        - cp_terminal
+        - cp_envelope
+        - cp_receipt
+        - cp_waste_envelope
+        - cp_stock
+        - cp_road
+      output: "physical exchange quantity per reference flow"
+      source_ids:
+        - travelex-uk-online-terms
+        - ghgp-product-2011
+  data_quality_requirements:
+    - id: quality_completion
+      applies_to: "counts and service scope"
+      requirement: "Reconcile order, payment, handover, exclusions and incomplete cohorts. Report included sites, observed period, completed counts and aggregate exception categories. Avoid exposing customer identifiers, payment identifiers, or confidential stock movement details."
+      evidence: "cp_order and protected audit records"
+    - id: quality_coverage
+      applies_to: "physical inventory"
+      requirement: "Declare observed, estimated and missing components, uptime, throughput mix, cash stock route, supplier boundaries, physical allocation drivers, material gaps and exceptions. Verify whether apparently absent flows were checked and distinguish evidence-backed absence from missing observations."
+      evidence: "meter, procurement, asset, stock, freight and waste records"
+    - id: quality_comparison
+      applies_to: "route datasets and downstream comparison"
+      requirement: "Compare only like-for-like staffed routes with compatible service gate, payment and currencies, time and site coverage, stock supply, failed-workload treatment and shared-resource rules. Test sensitivity to allocation or throughput assumptions when these materially affect results."
+      evidence: "reported qualifiers, reconciliation, robust alternative drivers and observed volume"
+validation_rules:
+  - rule_id: validate_eligible
+    applies_to: "completed exchange"
+    rule: "Require the Section 3 qualifiers and one reference item. Require a linked accepted GBP payment and complete staffed handover for each distinct qualifying order. Reject currency amounts, individual note count, order confirmation alone and excluded channels from the reference count."
+    source_ids:
+      - unsd-cpc3-71592
+      - travelex-uk-online-terms
+  - rule_id: validate_period
+    applies_to: "intensity and allocation"
+    rule: "Check that the numerator and positive N cover matched service and time boundaries with carry-over, relevant failed workload and standby included. Reconcile each direct and shared physical resource pool, its full driver denominator and residuals. Refuse a complete per-order result when a material pool or period remains unresolved."
+    source_ids:
+      - ghgp-product-2011
+  - rule_id: validate_physical
+    applies_to: "banknotes, equipment and site resources"
+    rule: "Check that monetary positions are transaction metadata, not physical inventory. Reconcile new and recirculated stock with actual stock movements, matching currency and physical supply evidence, and a single inclusion of each handling, transport or replacement stage. Require actual quantities, flow identities and compatible inventories for material exchanges. Keep unsupported zeros, overlap and missing upstream data explicit."
+    source_ids:
+      - travelex-tfcs-accounts-2025
+      - ecb-euro-banknote-pef-2023
+      - ghgp-product-2011
+published_dataset_profile:
+  dataset_role: "Retail foreign-exchange operator foreground per completed prepaid staffed-bureau collection of physical travel banknotes"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Use as a scoped operator service input with matching payment and handover gate, or to compare otherwise comparable staffed collection routes"
+  excluded_use: "Entire corporate or banking footprint, full cash cycle, ATM or delivery channel, currency-unit footprint, travel-card or payment-processing service, customer travel, speculative FX, or a regulatory or service approval"
+  required_metadata: "Section 3 qualifiers and observed order cohort, operating locations and period, attributed resource and supplier scope, stock provenance and handling boundary, and linked background coverage"
+  required_quality_disclosure: "Direct and modelled coverage, basis of stock treatment, throughput and exception mix, allocation and residuals, material gaps, overlap checks and any sensitivity results"
+  update_trigger: "Material change in order or collection channel, duration or workload, sites or energy supply, IT provision, stock supply or replenishment, or a consequential change in evidence or allocation"
+data_sources:
+  - id: "unsd-cpc3-71592"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0, subclass 71592 and its explanatory note. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/71592"
+    used_for: "Bureau currency exchange is included in the subclass. The chosen prepaid staffed route is one subset."
+  - id: "travelex-tfcs-accounts-2025"
+    type: "literature"
+    reference: "Travelex Foreign Coin Services Limited (02884875), Strategic report and audited financial statements for the year ended 31 December 2025, filed 17 August 2026. Printed p. 1, Principal activities and Review of business (PDF p. 4), and printed p. 20, Revenue recognition (PDF p. 23). https://find-and-update.company-information.service.gov.uk/company/02884875/filing-history/MzUzODUwNDE3OWFkaXF6a2N4/document"
+    used_for: "Actual bureau and ATM sales in the reporting year and the accounting treatment of foreign-exchange margin and commissions. Aggregate reporting supplies neither a staffed-order record nor physical intensities."
+  - id: "travelex-uk-online-terms"
+    type: "literature"
+    reference: "Travelex Foreign Coin Services Limited, Travelex Online Services Terms and Conditions, updated 22 June 2022, §§1.1, 3, 4.1–4.11 and 7. https://www.travelex.co.uk/legal/terms-and-conditions"
+    used_for: "Same legal operator and route conditions for online banknote orders, accepted payment and a staffed handover. Separate pay-on-collection, ATM, delivery, prepaid card and related services. No unit-level completed exchange or generic price/fee is inferred."
+  - id: "ecb-euro-banknote-pef-2023"
+    type: "literature"
+    reference: "European Central Bank, Product Environmental Footprint study of euro banknotes as a payment instrument, December 2023, §§2, 3.1–3.4 and 4.3. https://www.ecb.europa.eu/press/pubbydate/2023/html/ecb.pefreport202312~81e945e7aa.en.html"
+    used_for: "Physical distinctions among production, transport and circulation, recirculation and replacement. Its 2019 euro-area cash-cycle results and denominators do not supply this UK exchange route's per-order data."
+  - id: "ghgp-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/product-standard"
+    used_for: "Boundary, activity data, data quality and allocation principles. Applied here to the banknote exchange service using actual site, supplier and order records."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:99300712f7da37b4d71791ce45ae2871dd1d6fa82c5d826ff5bebb913ce8bc22"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5817"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5817
+          line: 57
+          column: 1
+        end:
+          offset: 9646
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The operator receives an online order attempt specifying a staffed UK bureau and the eligible GBP-for-single-foreign-currency banknote product. Actual stock supply enters through the declared receipt or recirculation gate. |\n| starting_condition_role | Separates operator activity from customer-device use and travel, the issuer-side payment network, and unrelated upstream operations. It sets a physical gate for stock reconciliation. |\n| product_classification_scope | UK online prepayment in GBP and full staffed handover of physical travel banknotes in one foreign currency |\n| recursive_input_rule | Partition each owned or outsourced function by physical boundary. Link externally delivered attributable exchanges once. Reconcile internal stock transfers, packing and utilities with supplier inventories before adding them. |\n| upstream_dataset_requirement | Match each actual grid, site supply, supplier configuration, material and treatment route. For note stock, match the issuing currency, series or substrate, stock condition, and the actual covered life-cycle stages. |\n| disclosure | Declare the qualifying gate, site and time coverage, open-order treatment, physical stock provenance and routes, duplicated or missing coverage, and what is measured or estimated. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_service` | order intake and staffed fulfilment | Include operator-side order receipt, payment acceptance, bureau preparation, applicable eligibility checks, handover and attributable retries, cancellations, non-collections and reopening work up to final disposition before handover. The successful output ends at full handover. Keep later refunds, returns or buy-back service outside this route and disclose any material resource overlap. Retain operator-side payment interface resources and exclude the separate acquiring, payment clearing and issuer account service inventories. | `travelex-uk-online-terms`; `unsd-cpc3-71592` |\n| `boundary_facility` | bureaux, online systems and contracted operations | Include measured attributable electricity, workspace operation, order systems, counter equipment, actual packaging and receipts, maintenance and material waste. Include order-platform hosting and physical stock handling or transport where used. Verify whether a bureau, landlord, IT or supply contract already covers these resources. Partition shared airport or other premises by actual use. | `ghgp-product-2011` |\n| `boundary_stock` | physical banknotes and upstream supply | Reconcile new and recirculated notes, incoming supply, on-site transfers, withdrawals and physical handover from actual records. Screen attributable transport, sorting, storage and replacement supply as distinct components. Include documented material components once, by matching supplier coverage or by modelling only uncovered operations. Attribute upstream note manufacture or replacement using documented stock mix, lifetimes or replacement and matching currency-specific inventory; an ordinary recirculated note handover does not consume a newly manufactured note. Disclose every material gap. | `ecb-euro-banknote-pef-2023`; `ghgp-product-2011` |\n| `boundary_money` | settlement and reporting | Use payment and handover statuses to confirm performance. Use GBP consideration, foreign-currency face value, rates, margins and fees for financial reconciliation only. Physical paper or polymer notes, packaging, fuel and electricity require their own supported physical quantities when included. The accounts' combined margin or commission records cannot quantify this route or its physical inventory. | `travelex-tfcs-accounts-2025`; `travelex-uk-online-terms` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 278
+              line: 8
+              column: 62
+          text: "# Retail travel-money exchange with staffed bureau collection"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5817
+              line: 57
+              column: 1
+            end:
+              offset: 5838
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18521"
+      family: "allocation"
+      span:
+        start:
+          offset: 18521
+          line: 248
+          column: 1
+        end:
+          offset: 20480
+          line: 256
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_exclusive` | directly traceable service resources | Assign exclusive inputs and physical outputs directly. Split separately supplied ancillary services and other delivery channels by observed activities. Attribute resources of failed eligible attempts to their scoped service, without counting them as output. Include fulfilment support used by the scoped route even when provided under a separate supplier contract. | `travelex-uk-online-terms`; `ghgp-product-2011` |\n| `allocate_shared` | shared premises, devices and order platform | Subdivide by meter or workload observation first. For common active loads use evidenced equipment activity time or compute use tied to resource demand. For common workspace baseline use serviced floor-area-hours only if comparable intensity and covered space are demonstrated. Allocate standby and reserved resources over their served activities or available capacity with a documented physical driver. Include all served channels in each pool denominator. Reconcile shares to the measured total and retain residuals. Order counts are a driver only after showing comparable activity per order across served routes, including their unsuccessful work. Reject allocation by money exchanged, rate, spread, revenue, or fee. | `ghgp-product-2011` |\n| `allocate_stock` | shared sorting, storage, transport and replacement | For each scope-consistent stock pool use recorded physical workload, occupied capacity or mass and distance as appropriate. Document allocation across all served routes and keep the circulation and replacement attribution separate. Separate paid ancillary supply and separately modelled stock processes from the bureau's reference output. Where a material joint input lacks a defensible share, report coverage as incomplete. | `ecb-euro-banknote-pef-2023`; `ghgp-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 278
+              line: 8
+              column: 62
+          text: "# Retail travel-money exchange with staffed bureau collection"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18521
+              line: 248
+              column: 1
+            end:
+              offset: 18561
+              line: 248
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31128"
+      family: "validation"
+      span:
+        start:
+          offset: 31128
+          line: 290
+          column: 1
+        end:
+          offset: 32586
+          line: 298
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible` | completed exchange | Require the Section 3 qualifiers and one reference item. Require a linked accepted GBP payment and complete staffed handover for each distinct qualifying order. Reject currency amounts, individual note count, order confirmation alone and excluded channels from the reference count. | `unsd-cpc3-71592`; `travelex-uk-online-terms` |\n| `validate_period` | intensity and allocation | Check that the numerator and positive N cover matched service and time boundaries with carry-over, relevant failed workload and standby included. Reconcile each direct and shared physical resource pool, its full driver denominator and residuals. Refuse a complete per-order result when a material pool or period remains unresolved. | `ghgp-product-2011` |\n| `validate_physical` | banknotes, equipment and site resources | Check that monetary positions are transaction metadata, not physical inventory. Reconcile new and recirculated stock with actual stock movements, matching currency and physical supply evidence, and a single inclusion of each handling, transport or replacement stage. Require actual quantities, flow identities and compatible inventories for material exchanges. Keep unsupported zeros, overlap and missing upstream data explicit. | `travelex-tfcs-accounts-2025`; `ecb-euro-banknote-pef-2023`; `ghgp-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 278
+              line: 8
+              column: 62
+          text: "# Retail travel-money exchange with staffed bureau collection"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31128
+              line: 290
+              column: 1
+            end:
+              offset: 31150
+              line: 290
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_service"
+      identity_kind: "explicit"
+      unit_id: "normative_5817"
+      source_span:
+        start:
+          offset: 7281
+          line: 72
+          column: 1
+        end:
+          offset: 7923
+          line: 72
+          column: 643
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_facility"
+      identity_kind: "explicit"
+      unit_id: "normative_5817"
+      source_span:
+        start:
+          offset: 7924
+          line: 73
+          column: 1
+        end:
+          offset: 8415
+          line: 73
+          column: 492
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_5817"
+      source_span:
+        start:
+          offset: 8416
+          line: 74
+          column: 1
+        end:
+          offset: 9131
+          line: 74
+          column: 716
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_money"
+      identity_kind: "explicit"
+      unit_id: "normative_5817"
+      source_span:
+        start:
+          offset: 9132
+          line: 75
+          column: 1
+        end:
+          offset: 9644
+          line: 75
+          column: 513
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_exclusive"
+      identity_kind: "explicit"
+      unit_id: "normative_18521"
+      source_span:
+        start:
+          offset: 18634
+          line: 252
+          column: 1
+        end:
+          offset: 19114
+          line: 252
+          column: 481
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_18521"
+      source_span:
+        start:
+          offset: 19115
+          line: 253
+          column: 1
+        end:
+          offset: 19925
+          line: 253
+          column: 811
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_18521"
+      source_span:
+        start:
+          offset: 19926
+          line: 254
+          column: 1
+        end:
+          offset: 20478
+          line: 254
+          column: 553
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible"
+      identity_kind: "explicit"
+      unit_id: "normative_31128"
+      source_span:
+        start:
+          offset: 31223
+          line: 294
+          column: 1
+        end:
+          offset: 31599
+          line: 294
+          column: 377
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_period"
+      identity_kind: "explicit"
+      unit_id: "normative_31128"
+      source_span:
+        start:
+          offset: 31600
+          line: 295
+          column: 1
+        end:
+          offset: 32004
+          line: 295
+          column: 405
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_31128"
+      source_span:
+        start:
+          offset: 32005
+          line: 296
+          column: 1
+        end:
+          offset: 32584
+          line: 296
+          column: 580
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5817"
+      source_span:
+        start:
+          offset: 5817
+          line: 57
+          column: 1
+        end:
+          offset: 5838
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5817"
+      source_span:
+        start:
+          offset: 5866
+          line: 61
+          column: 1
+        end:
+          offset: 7208
+          line: 68
+          column: 197
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18521"
+      source_span:
+        start:
+          offset: 18521
+          line: 248
+          column: 1
+        end:
+          offset: 18561
+          line: 248
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31128"
+      source_span:
+        start:
+          offset: 31128
+          line: 290
+          column: 1
+        end:
+          offset: 31150
+          line: 290
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:99300712f7da37b4d71791ce45ae2871dd1d6fa82c5d826ff5bebb913ce8bc22"
+  generated_content_sha256: "sha256:d1ee461403eb9a1906d481a251d43ffca15c407ce523912652e78b3125be6e6a"

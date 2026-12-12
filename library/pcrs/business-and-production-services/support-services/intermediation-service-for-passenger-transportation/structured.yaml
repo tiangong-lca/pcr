@@ -1,10 +1,877 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85610"
-  title: "Intermediation service for passenger transportation"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-service-for-passenger-transportation"
+  classification_refs: "CPC 3.0 85610 Intermediation service for passenger transportation, narrower scope"
+  covered_products: "Independent compensated digital arrangement for one passenger on one direct domestic GB rail leg with a separate train company, evidenced by a delivered PDF e-ticket and reconciled remuneration"
+  excluded_products: "Carrier-direct retail and carriage, ticket checks and station or infrastructure operations, complex itineraries, non-PDF tickets, onward services, marketplace advertising and independently supplied add-ons"
+  representative_product: "Independently arranged, issued and reconciled standard-class Advance Single PDF e-ticket for one passenger on one scheduled direct domestic GB train, with its required reservation"
+  production_route: "Match passenger request to a separate train company's fare and, when required, reservation availability → confirm payment and booking → issue and transmit PDF e-ticket → reconcile sale, remuneration and any linked corrections"
+  market_state: "PDF issued and made available to the customer, order terms and any required reservation verified, and separate retailer remuneration reconciled with applicable adjustments"
+functional_unit:
+  what: "Arrange, issue and reconcile one PDF e-ticket booking for one passenger on a single eligible rail leg supplied by a separate train company"
+  how_much: "1 issued and reconciled independent rail booking"
+  how_well: "The order confirms the intended eligible leg and ticket validity, shows any required train reservation, proves PDF issue and delivery or account availability, and evidences reconciled qualifying remuneration"
+  how_long_or_cycle: "From attributable search and request activity through issue and financial reconciliation, including linked retailer corrections and support through the declared observation cutoff"
+  reference_flow_link: "issued_booking"
+system_boundary:
+  rules:
+    - rule_id: independent_parties
+      applies_to: "Eligibility and service roles"
+      rule: "Verify a licensed retailer acting as an agent and a separate train company that contracts to provide carriage. Retain the retail, fare and carriage terms applicable at purchase and, where different, at change or refund. Exclude a carrier's own sales channel, including a white-label system supplied to the carrier if the carrier is the retailer of record."
+      source_ids:
+        - unsd-cpc-85610
+        - trainline-service-role
+        - nrcot-2026-july
+        - rdg-retail-licences
+    - rule_id: retail_endpoint
+      applies_to: "Issue and service closure"
+      rule: "Include retailer-controlled search, availability and booking calls, required reservation handling, checkout, PDF generation and customer delivery, order settlement, and corrections or support linked to the same booking through a disclosed cutoff. An ordinary purchase confirmation alone cannot prove PDF issue. Carrier dispatch, on-board fulfilment, ticket inspection, station and track operation, replacement transport and passenger travel belong to the transport or infrastructure system. The retailer's own handling of a disruption query or refund is attributable when evidenced."
+      source_ids:
+        - trainline-terms-2026
+        - trainline-pdf-ticket
+        - nrcot-2026-july
+        - national-rail-advance
+    - rule_id: financial_separation
+      applies_to: "Revenue and monetary movements"
+      rule: "Reconcile itemized ticket fare, any customer-paid booking fee, any operator or industry-paid retail commission attributable to the order, and refunds or chargebacks. Keep the carrier's fare and passenger compensation or fare refunds as financial movements. Include attributable processing work and purchased services in the inventory. Use the eligible fee or earned commission as evidence of the commercial output and never as an inventory quantity or proxy."
+      source_ids:
+        - orr-trainline-2023
+        - trainline-receipts
+        - rdg-retail-commercial
+        - rdg-retail-settlement
+        - trainline-fy2025
+    - rule_id: physical_coverage
+      applies_to: "Foreground and purchased services"
+      rule: "Cover attributable retailer office electricity and actual hosted computing, content delivery and payment processing. Screen for material office heating, storage, network services, IT equipment production and retirement, waste, and any applicable direct emissions. Give each included exchange its own record, unit and background match or measured direct release. Check overlapping coverage before adding separately reported cloud electricity, data-centre cooling, infrastructure or bundled card or network services."
+      source_ids:
+        - trainline-fy2026-resources
+        - aws-trainline-cdn
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "The retailer handles a fare search or request for a potentially eligible one-leg digital booking."
+  starting_condition_role: "Foreground commercial and technical matching begins. Link failed search or checkout to an eligible workload pool where the records permit attribution."
+  product_classification_scope: "Separately compensated independent arrangement of one digital GB passenger rail booking, within the broader reservation and purchase activities of CPC 3.0 85610."
+  recursive_input_rule: "Record purchased rail retail intermediation only when its task and provider are independently identified and the upstream boundary is nonoverlapping. Refer an indivisible bundled provision to scope review."
+  upstream_dataset_requirement: "Match attributable electricity and third-party digital and support services by technology, region, period, function and usage unit. Reconcile what supplier inventories already cover."
+  disclosure: "Disclose contracts and legal parties, product and channel, issue and closure evidence, remuneration basis, resource sites, supplier boundaries and material gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Issued and reconciled independent rail e-ticket booking service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Retailer legal entity with licence and booking channel"
+    - "passenger/payer and independent train company roles with applicable dated terms"
+    - "masked original order key and replacement links"
+    - "single passenger with GB origin and destination plus intended scheduled train and travel date plus class and fare type"
+    - "required reservation and PDF issue/delivery evidence"
+    - "fee or commission payer and settlement basis"
+    - "corrections and refunds with final eligibility state"
+    - "cohort dates and observation cutoff with any unresolved cases"
+    - "resource sites and supplier coverage"
+    - "allocation drivers and data gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_issued
+    applies_to: "issued_booking"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Reconcile each eligible original order key using cp_orders. Count one issued and reconciled booking per eligible order and use the same count N for all reference-normalized rows. Fare, passenger-kilometres and payment processing event counts cannot serve as the output denominator."
+  - id: preserve_units
+    applies_to: "All inventory rows"
+    required_property_ref:
+      name: "Property of the recorded exchange"
+      uuid: ""
+    required_unit: "Recorded exchange unit"
+    rule: "Retain the supplier activity basis and document any conversions. Keep provisioned capacity, measured use and billed quantities distinct. Keep resource quantities separate from financial amounts."
+process_map:
+  - id: arrange_rail_booking
+    name: "Arrange and reconcile an independent PDF rail booking"
+    inclusion: "required"
+    inclusion_condition: "One eligible original booking meets the issue, financial reconciliation and closure conditions"
+    role: "Retail matching, verification, fulfilment and related administration"
+    quantitative_reference: "1 item"
+process_inventory:
+  - id: arrange_rail_booking
+    label: "Arrange and reconcile an independent PDF rail booking"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Electricity used by retailer offices"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use metered low-voltage electricity for offices and equipment attributable to booking and service handling. Partition shared loads using measured use or demonstrated physical drivers. Exclude electricity already modeled inside the purchased cloud service."
+          amount:
+            expression: "Attributable retailer office kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office_power
+              source_ids:
+                - trainline-fy2026-resources
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted booking computation"
+          name: "Hosted virtual processor service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU-hour"
+          description: "Record hosted virtual processor service where documented usage supports a vCPU-hour basis. Identify whether the figures measure provisioned capacity or processor usage and use the matching background service on the same basis."
+          amount:
+            expression: "Attributable hosted virtual processor hours divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - trainline-fy2026-resources
+                - ghg-product-standard
+            ranges: []
+        - row_id: cdn_delivery
+          role: "Content delivery network transfer"
+          name: "Outbound content delivery network data transfer service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Include separately purchased outbound content delivery network transfer for the retail channel where recorded and outside the compute input's coverage. Match the supplier's transfer direction, region and byte basis."
+          amount:
+            expression: "Attributable supplier-recorded outbound transfer in GB divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cdn
+              source_ids:
+                - aws-trainline-cdn
+                - ghg-product-standard
+            ranges: []
+        - row_id: card_sale_processing
+          role: "Purchased card sale processing"
+          name: "Card purchase capture processing service"
+          flow_type: "product"
+          property_unit: "Number of processing events / item"
+          description: "Include the external processor's service for card purchase captures where purchased. Link processor capture records with retailer events. Assess failed authorizations and chargebacks as separate activities where material and outside the modeled capture service."
+          amount:
+            expression: "Attributable card purchase capture events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_card_capture
+              source_ids:
+                - trainline-terms-2026
+                - ghg-product-standard
+            ranges: []
+        - row_id: card_refund_processing
+          role: "Purchased card refund processing"
+          name: "Card refund processing service"
+          flow_type: "product"
+          property_unit: "Number of processing events / item"
+          description: "Include separately attributable card refund processing when the supplier reports the actual event on a matching basis. If a verified purchase service already includes refund processing, document the bundle and avoid a second contribution."
+          amount:
+            expression: "Attributable separately recorded card refund processing events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_card_refund
+              source_ids:
+                - trainline-terms-2026
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: issued_booking
+          role: "Issued and reconciled intermediation"
+          name: "Issued and reconciled independent rail e-ticket booking service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record one eligible paid arrangement from the linked order, ticket issue proof and remuneration evidence. The booking represents the retailer's service and is complete without boarding or verification of travel."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - trainline-service-role
+                - trainline-pdf-ticket
+                - trainline-receipts
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_resources
+    applies_to: "Direct and common work"
+    rule: "Isolate directly measured resources by task, workload or supplier service. Allocate common office loads using metered equipment draw and time in each operating state, or observed task time for demonstrably comparable loads. Partition shared compute and CDN use with comparable workload counters on the same usage basis as their provider records. Reconcile dedicated, assigned shared and idle or unassigned amounts with each pool total."
+    source_ids:
+      - ghg-product-standard
+      - aws-trainline-cdn
+  - rule_id: include_unsuccessful_work
+    applies_to: "Failed and incomplete activities"
+    rule: "Attribute retailer resources linked to same-order retries, changes and post-issue handling to the original order. Assign comparable unsuccessful eligible searches, abandoned checkout and failed issues to the same channel and cohort workload pool using an evidenced resource driver, with zero output for those attempts. Assign other channels, distinct products and unrelated work separately."
+    source_ids:
+      - ghg-product-standard
+      - trainline-terms-2026
+  - rule_id: reconcile_output_state
+    applies_to: "Changes and cancelled sales"
+    rule: "Count an original order at most once. Exclude failed issue, voided sales and orders whose eligible booking remuneration is fully reversed. If the journey is subsequently cancelled or the fare refunded, retain the order only when originally issued, the retailer's completed service and earned booking fee or commission remain evidenced, and the records are reconciled. Disclose that cohort separately. Pure refund administration fees and penalties cannot qualify an order. Retain linked reversals and reissues with the original order and count a new item only for a distinct eligible booking with independently reconciled remuneration."
+    source_ids:
+      - trainline-terms-2026
+      - nrcot-2026-july
+      - rdg-retail-commercial
+  - rule_id: no_monetary_driver
+    applies_to: "Shared coverage and normalization"
+    rule: "Use causal activity drivers or record an unresolved allocation. Keep each pooled resource on one compatible physical or service-activity basis. Report material residuals or unresolved proxy sensitivity. A cohort with N equal to zero cannot yield normalized inventory."
+    source_ids:
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_orders
+      process_id: "arrange_rail_booking"
+      flow_role: "Reference output and eligibility"
+      record_type: "Ticket issue, booking and settlement records"
+      raw_fields: "Retailer, licence, customer/payer and carrier roles, terms date, masked order key, origin, destination, intended train, travel date, class, fare type, reservation, order and issue timestamps, evidence of PDF availability, fare and retailer remuneration/payer, refund status and modification keys"
+      collection_method: "Join order, reservation where required, issued e-ticket metadata and delivery evidence to the receipt or operator/industry commission records. Reconcile the linked sale, changes and refunds by original order."
+      unit: "item"
+      frequency: "Each order and subsequent event"
+      temporal_coverage: "Reporting cohort and declared closeout cutoff"
+      site_scope: "Eligible web or app channel and linked settlement systems"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matching redacted keys, recorded issue and delivery, amount reconciliation and versioned terms"
+    - protocol_id: cp_work
+      process_id: "arrange_rail_booking"
+      flow_role: "Shared workload and failed attempts"
+      record_type: "Task timing and event logs"
+      raw_fields: "Channel and scope, task, site or system, duration or workload counter, idle use, order key and event state"
+      collection_method: "Join task records to the resource pool and cohort, then partition eligible, other, unsuccessful and idle work without duplicates."
+      unit: "min"
+      frequency: "Each task or representative documented sample"
+      temporal_coverage: "Across matching reporting and closeout intervals"
+      site_scope: "Attributable office, outsourced support and digital channels"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Logging coverage, workload totals and shared-load measurements"
+    - protocol_id: cp_office_power
+      process_id: "arrange_rail_booking"
+      flow_role: "Retail office electricity"
+      record_type: "Bills, meter logs and equipment-use records"
+      raw_fields: "Site, meter scope, supply voltage, interval, kWh, measured draw by state and duty intervals"
+      collection_method: "Reconcile dedicated and partitioned shared office consumption against the relevant meter or bill with cp_work and the physical driver."
+      unit: "kWh"
+      frequency: "Each interval and invoice period"
+      temporal_coverage: "Matched to contributing cohort work"
+      site_scope: "Relevant retailer office sites and controlled equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered or supplier records and equipment duty evidence"
+    - protocol_id: cp_compute
+      process_id: "arrange_rail_booking"
+      flow_role: "Purchased hosted compute"
+      record_type: "Provider usage export and workload logs"
+      raw_fields: "Region, account, workload, interval, instance type and usage or provisioned vCPU basis"
+      collection_method: "Join usage to the attributable retail workloads by region, provider account and activity. Reconcile allocated, failed and shared usage against the same supplier basis."
+      unit: "vCPU-hour"
+      frequency: "Each provider interval"
+      temporal_coverage: "Matched to contributing cohort work"
+      site_scope: "Actual contributing provider accounts and regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched usage export, resource identity and metering basis"
+    - protocol_id: cp_cdn
+      process_id: "arrange_rail_booking"
+      flow_role: "Purchased outbound data delivery"
+      record_type: "CDN billing and transfer logs"
+      raw_fields: "Supplier, region, service, interval, destination category, outbound byte definition, eligible resource or route key"
+      collection_method: "Join provider transfer counts and the relevant route or resource. Preserve the supplier unit and reconcile attributed and excluded volumes."
+      unit: "GB"
+      frequency: "Each provider interval"
+      temporal_coverage: "Matched to contributing cohort work"
+      site_scope: "Actual CDN distributions and regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider transfer export and coverage of shared distributions"
+    - protocol_id: cp_card_capture
+      process_id: "arrange_rail_booking"
+      flow_role: "Purchased card capture processing"
+      record_type: "Processor and merchant event logs"
+      raw_fields: "Processor service, masked capture and order keys, event type, status, period, duplicates or retries"
+      collection_method: "Match verified capture counts to attributable booking activities, excluding duplicates or events covered by a different service boundary."
+      unit: "item"
+      frequency: "Each capture"
+      temporal_coverage: "Matched capture and billing periods"
+      site_scope: "Actual payment processor and contracting retailer"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reconciled processor count, merchant events and activity unit"
+    - protocol_id: cp_card_refund
+      process_id: "arrange_rail_booking"
+      flow_role: "Purchased card refund processing"
+      record_type: "Processor and refund events"
+      raw_fields: "Processor service, masked refund, capture and order keys, event status, bundled or separate coverage and period"
+      collection_method: "Match separately covered refund processing events to original bookings and supplier records. Reconcile retries and bundled service scope."
+      unit: "item"
+      frequency: "Each processed refund"
+      temporal_coverage: "Matched period including declared closeout"
+      site_scope: "Actual payment processor and contracting retailer"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier refund-event count, original capture link and verified nonoverlap"
+  calculation_rules:
+    - id: count_orders
+      applies_to: "issued_booking"
+      rule: "Count distinct eligible original orders after issue, fee and final-state reconciliation. Apply reconcile_output_state and document the cohort and closeout cutoff."
+      inputs:
+        - cp_orders
+      output: "Eligible count N"
+      source_ids:
+        - trainline-pdf-ticket
+        - trainline-receipts
+        - nrcot-2026-july
+    - id: calc_power
+      applies_to: "office_electricity"
+      rule: "Sum all directly and physically allocated office kWh attributable to the cohort's work and divide by N."
+      inputs:
+        - cp_office_power
+        - cp_work
+        - N
+      output: "kWh per issued booking"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_compute
+      applies_to: "hosted_compute"
+      rule: "Sum attributable hosted vCPU-hours on one verified usage basis, including eligible failed and reprocessed workload, and divide by N."
+      inputs:
+        - cp_compute
+        - cp_work
+        - N
+      output: "vCPU-hour per issued booking"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_cdn
+      applies_to: "cdn_delivery"
+      rule: "Sum attributable outbound GB on the reconciled provider and allocation basis, and divide by N."
+      inputs:
+        - cp_cdn
+        - cp_work
+        - N
+      output: "GB per issued booking"
+      source_ids:
+        - aws-trainline-cdn
+        - ghg-product-standard
+    - id: calc_capture
+      applies_to: "card_sale_processing"
+      rule: "Sum attributable and deduplicated capture processing events, including eligible work associated with reversed or corrected transactions where in scope, and divide by N."
+      inputs:
+        - cp_card_capture
+        - cp_orders
+        - N
+      output: "Capture events per issued booking"
+      source_ids:
+        - trainline-terms-2026
+        - ghg-product-standard
+    - id: calc_refund
+      applies_to: "card_refund_processing"
+      rule: "Sum attributable and deduplicated refund processing events within the independent supplier boundary and divide by N."
+      inputs:
+        - cp_card_refund
+        - cp_orders
+        - N
+      output: "Refund processing events per issued booking"
+      source_ids:
+        - trainline-terms-2026
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_join
+      applies_to: "Scope and output"
+      requirement: "Retain the matched evidence that the retailer supplied one issued PDF booking, the separate train company supplies carriage, and the fee or commission is earned and reconciled. Limit published evidence to de-identified and nonredeemable records."
+      evidence: "Booking and issue metadata, terms, redacted settlement and event records"
+    - id: dq_cutoff
+      applies_to: "Order and period"
+      requirement: "Declare the cohort by first qualifying issue and set an observation cutoff based on documented handling and reconciliation windows. Track work across periods, disclose unresolved cases and later adjustments, and keep them distinct from confirmed orders."
+      evidence: "Cohort log, issue and adjustment keys, cutoff rationale and closure status"
+    - id: dq_coverage
+      applies_to: "Resource pools"
+      requirement: "Reconcile directly assigned, shared, idle and residual amounts. Distinguish evidenced non-use from missing data. Record the matched geography, technology, period and unit of background data and document sensitive assumptions. Aggregate company accounts cannot set booking-level quantities or ranges."
+      evidence: "Meter and supplier exports, activity and allocation records, coverage statement and sensitivity checks"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "Booking and provider roles"
+    rule: "Confirm a licensed independent retailer, a separate train company and a single standard-class direct domestic GB rail leg with one passenger and one issued PDF e-ticket. For Advance, confirm the required train reservation and ticket validity on the intended service. For Anytime Single, confirm the intended train and its operator, ticket validity and any reservation required by the service."
+    source_ids:
+      - unsd-cpc-85610
+      - trainline-service-role
+      - nrcot-2026-july
+      - rdg-retail-licences
+      - national-rail-advance
+      - national-rail-anytime
+      - trainline-pdf-ticket
+  - rule_id: validate_reconciliation
+    applies_to: "Output count and cash"
+    rule: "Require separate evidence of PDF issue, availability to the customer and earned booking fee or commission. Reconcile customer and industry settlement streams and count at most one eligible item per original order. Flag open statuses, duplicate issues and incomplete evidence."
+    source_ids:
+      - orr-trainline-2023
+      - trainline-pdf-ticket
+      - trainline-receipts
+      - rdg-retail-commercial
+      - rdg-retail-settlement
+  - rule_id: validate_inventory
+    applies_to: "Resources and comparability"
+    rule: "Require positive N, consistent resource units and cohort scope, disclosed treatment of failed or adjusted transactions, matching upstream inventories and no double counting with rail operations or supplier coverage. A missing material quantity, unverified exchange identity or unexplained shared pool is a gap for quantitative use."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset when matched foreground and upstream records and review support that role"
+  downstream_use: "Represent independent rail retail intermediation as a separate input accompanying a compatible passenger itinerary or procurement system"
+  allowed_use: "One eligible issued and reconciled booking on a comparable technology, period, channel and allocation basis with the same unit and status rules"
+  excluded_use: "Carrier intensity or passenger-kilometres, whole-trip or station emissions, refund funds, purchased insurance, or a full CPC 85610 average"
+  required_metadata: "Service roles, applicable terms, fare and ticket scope, remuneration basis, issue cohort and cutoff, sites, supplier boundaries, unit N basis and shared-resource drivers"
+  required_quality_disclosure: "Order and resource coverage, numbers of failed and adjusted transactions and post-issue cancellations, unresolved identity or quantity gaps, background datasets and uncertainty"
+  update_trigger: "Changes in licence or retail roles, ticket delivery or status logic, refund and commission rules, office or cloud resources, payment processing or allocation drivers"
+data_sources:
+  - id: "unsd-cpc-85610"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, p. 452](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=452)"
+    used_for: "Purchase and reservation intermediation for passenger transport across multiple modes"
+  - id: "orr-trainline-2023"
+    type: "official_guidance"
+    reference: "[ORR correspondence with Trainline, 11 December 2023, PDF p. 3, Our review and Consumer principle A](https://www.orr.gov.uk/sites/default/files/2024-03/online-rail-ticket-fees-correspondence-trainline.pdf#page=3)"
+    used_for: "Actual Anytime Single test purchases, distinction from simulated long-distance purchase, and the observed mandatory fee in the tested checkout"
+  - id: "trainline-fy2025"
+    type: "literature"
+    reference: "[Trainline plc FY2025 results, 7 May 2025, pp. 4–5, UK Consumer segment and p. 14, note 16](https://www.trainlinegroup.com/media/kqrjtquy/trainline_plc_fy25_earnings_release_final.pdf#page=4)"
+    used_for: "Actual UK Consumer retail activity, revenue distinct from net ticket sales, and the commission mechanism"
+  - id: "trainline-service-role"
+    type: "standard"
+    reference: "[Trainline information about services and search ranking, § 2](https://www.thetrainline.com/terms/information-about-services-and-search-ranking)"
+    used_for: "Retailer agency and independent operators' conditions"
+  - id: "trainline-terms-2026"
+    type: "standard"
+    reference: "[Trainline consumer terms, 15 April 2026, §§ 1, 4.3, 6 and 7.2](https://www.thetrainline.com/terms)"
+    used_for: "Booking, card payment and fees, PDF fulfilment, UK changes and refunds"
+  - id: "trainline-pdf-ticket"
+    type: "standard"
+    reference: "[Trainline What are digital tickets?, 1 December 2025, etickets (PDF)](https://support.thetrainline.com/hc/en-gb/articles/5178631890719-What-are-digital-tickets)"
+    used_for: "PDF ticket sent separately from the booking confirmation and presentation for travel"
+  - id: "trainline-receipts"
+    type: "handbook"
+    reference: "[Trainline guide to expense receipts, 8 September 2026, Expense receipts and VAT on Trainline booking fees](https://support.thetrainline.com/hc/en-gb/articles/5171106568863-How-do-I-get-an-expense-receipt-or-VAT-invoice)"
+    used_for: "Booking and payment evidence and the separate customer booking fee"
+  - id: "nrcot-2026-july"
+    type: "standard"
+    reference: "[National Rail Conditions of Travel, effective 30 July 2026, part B and conditions 3–4, 28, 30–31](https://assets.nationalrail.co.uk/e8xgegruud3g/7iflSDtwN50mQZMP6SKWH0/3bded7549df32c2f5eeadefac8bcb5d9/National_Rail_Conditions_of_Travel_July_2026.pdf)"
+    used_for: "Carrier contract, ticket and reservation rules, disruption response, retailer refunds and carrier compensation"
+  - id: "national-rail-advance"
+    type: "standard"
+    reference: "[National Rail Advance Tickets Terms and Conditions, §§ 4 and 7–8](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/advance-tickets/advance-tickets-terms-and-conditions/)"
+    used_for: "Validity on the booked train, required reservation, changes and refunds"
+  - id: "national-rail-anytime"
+    type: "standard"
+    reference: "[National Rail Anytime Tickets Terms and Conditions, §§ 1, 5–6 and 10](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/anytime-tickets/anytime-tickets-terms-and-conditions/)"
+    used_for: "Validity and reservation requirements for flexible single tickets and conditions for refunds"
+  - id: "rdg-retail-licences"
+    type: "standard"
+    reference: "[Rail Delivery Group Third Party Licences, Third Party Investor Licence](https://www.raildeliverygroup.com/our-services/retail-commercial/how-to-become-a-retailer/third-party-licences.html)"
+    used_for: "Licensing route for third-party retail of National Rail products"
+  - id: "rdg-retail-commercial"
+    type: "standard"
+    reference: "[Rail Delivery Group Commercial Provisions, Rail Industry Commission](https://www.raildeliverygroup.com/our-services/retail-commercial/how-to-become-a-retailer/commercial-provisions.html)"
+    used_for: "Commission terms for licensed retailers differ from an itemized booking fee and require order-specific reconciliation"
+  - id: "rdg-retail-settlement"
+    type: "official_guidance"
+    reference: "[Rail Delivery Group Settlement and Bonding, Settlement – Direct Debit Mandate](https://www.raildeliverygroup.com/our-services/retail-commercial/how-to-become-a-retailer/settlement-and-bonding.html)"
+    used_for: "Separate industry settlement for retailer ticket sales"
+  - id: "trainline-fy2026-resources"
+    type: "literature"
+    reference: "[Trainline plc Annual Report & Accounts 2026, pp. 50–51, SECR and SASB disclosures](https://www.trainlinegroup.com/media/4rtneei5/trainline_plc_-_annual_report_fy2026_final_web_version.pdf#page=50)"
+    used_for: "Corporate evidence of office electricity and gas and purchased cloud workloads. Company totals do not establish booking quantities."
+  - id: "aws-trainline-cdn"
+    type: "literature"
+    reference: "[AWS, Reducing Complexity and Costs Using Amazon CloudFront with Trainline, Solution and Outcome](https://aws.amazon.com/solutions/case-studies/trainline-case-study/)"
+    used_for: "Evidence of actual third-party content delivery workload. Booking-specific allocated quantities require provider records."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI and WBCSD Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Inventory boundaries, data collection, subdivisions and physical allocation principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:fe672aacdde3a8df3676bca95001d5049d0909ce1916205dcfac85590c2590d0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6984"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6984
+          line: 59
+          column: 1
+        end:
+          offset: 10758
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The retailer handles a fare search or request for a potentially eligible one-leg digital booking. |\n| starting_condition_role | Foreground commercial and technical matching begins. Link failed search or checkout to an eligible workload pool where the records permit attribution. |\n| product_classification_scope | Separately compensated independent arrangement of one digital GB passenger rail booking, within the broader reservation and purchase activities of CPC 3.0 85610. |\n| recursive_input_rule | Record purchased rail retail intermediation only when its task and provider are independently identified and the upstream boundary is nonoverlapping. Refer an indivisible bundled provision to scope review. |\n| upstream_dataset_requirement | Match attributable electricity and third-party digital and support services by technology, region, period, function and usage unit. Reconcile what supplier inventories already cover. |\n| disclosure | Disclose contracts and legal parties, product and channel, issue and closure evidence, remuneration basis, resource sites, supplier boundaries and material gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| independent_parties | Eligibility and service roles | Verify a licensed retailer acting as an agent and a separate train company that contracts to provide carriage. Retain the retail, fare and carriage terms applicable at purchase and, where different, at change or refund. Exclude a carrier's own sales channel, including a white-label system supplied to the carrier if the carrier is the retailer of record. | unsd-cpc-85610, trainline-service-role, nrcot-2026-july, rdg-retail-licences |\n| retail_endpoint | Issue and service closure | Include retailer-controlled search, availability and booking calls, required reservation handling, checkout, PDF generation and customer delivery, order settlement, and corrections or support linked to the same booking through a disclosed cutoff. An ordinary purchase confirmation alone cannot prove PDF issue. Carrier dispatch, on-board fulfilment, ticket inspection, station and track operation, replacement transport and passenger travel belong to the transport or infrastructure system. The retailer's own handling of a disruption query or refund is attributable when evidenced. | trainline-terms-2026, trainline-pdf-ticket, nrcot-2026-july, national-rail-advance |\n| financial_separation | Revenue and monetary movements | Reconcile itemized ticket fare, any customer-paid booking fee, any operator or industry-paid retail commission attributable to the order, and refunds or chargebacks. Keep the carrier's fare and passenger compensation or fare refunds as financial movements. Include attributable processing work and purchased services in the inventory. Use the eligible fee or earned commission as evidence of the commercial output and never as an inventory quantity or proxy. | orr-trainline-2023, trainline-receipts, rdg-retail-commercial, rdg-retail-settlement, trainline-fy2025 |\n| physical_coverage | Foreground and purchased services | Cover attributable retailer office electricity and actual hosted computing, content delivery and payment processing. Screen for material office heating, storage, network services, IT equipment production and retirement, waste, and any applicable direct emissions. Give each included exchange its own record, unit and background match or measured direct release. Check overlapping coverage before adding separately reported cloud electricity, data-centre cooling, infrastructure or bundled card or network services. | trainline-fy2026-resources, aws-trainline-cdn, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 9
+              column: 1
+            end:
+              offset: 295
+              line: 9
+              column: 76
+          text: "# Independent online booking of one domestic rail e-ticket in Great Britain"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6984
+              line: 59
+              column: 1
+            end:
+              offset: 7005
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16401"
+      family: "allocation"
+      span:
+        start:
+          offset: 16401
+          line: 187
+          column: 1
+        end:
+          offset: 18653
+          line: 196
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_resources | Direct and common work | Isolate directly measured resources by task, workload or supplier service. Allocate common office loads using metered equipment draw and time in each operating state, or observed task time for demonstrably comparable loads. Partition shared compute and CDN use with comparable workload counters on the same usage basis as their provider records. Reconcile dedicated, assigned shared and idle or unassigned amounts with each pool total. | ghg-product-standard, aws-trainline-cdn |\n| include_unsuccessful_work | Failed and incomplete activities | Attribute retailer resources linked to same-order retries, changes and post-issue handling to the original order. Assign comparable unsuccessful eligible searches, abandoned checkout and failed issues to the same channel and cohort workload pool using an evidenced resource driver, with zero output for those attempts. Assign other channels, distinct products and unrelated work separately. | ghg-product-standard, trainline-terms-2026 |\n| reconcile_output_state | Changes and cancelled sales | Count an original order at most once. Exclude failed issue, voided sales and orders whose eligible booking remuneration is fully reversed. If the journey is subsequently cancelled or the fare refunded, retain the order only when originally issued, the retailer's completed service and earned booking fee or commission remain evidenced, and the records are reconciled. Disclose that cohort separately. Pure refund administration fees and penalties cannot qualify an order. Retain linked reversals and reissues with the original order and count a new item only for a distinct eligible booking with independently reconciled remuneration. | trainline-terms-2026, nrcot-2026-july, rdg-retail-commercial |\n| no_monetary_driver | Shared coverage and normalization | Use causal activity drivers or record an unresolved allocation. Keep each pooled resource on one compatible physical or service-activity basis. Report material residuals or unresolved proxy sensitivity. A cohort with N equal to zero cannot yield normalized inventory. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 9
+              column: 1
+            end:
+              offset: 295
+              line: 9
+              column: 76
+          text: "# Independent online booking of one domestic rail e-ticket in Great Britain"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16401
+              line: 187
+              column: 1
+            end:
+              offset: 16441
+              line: 187
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26309"
+      family: "validation"
+      span:
+        start:
+          offset: 26309
+          line: 229
+          column: 1
+        end:
+          offset: 27844
+          line: 237
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | Booking and provider roles | Confirm a licensed independent retailer, a separate train company and a single standard-class direct domestic GB rail leg with one passenger and one issued PDF e-ticket. For Advance, confirm the required train reservation and ticket validity on the intended service. For Anytime Single, confirm the intended train and its operator, ticket validity and any reservation required by the service. | unsd-cpc-85610, trainline-service-role, nrcot-2026-july, rdg-retail-licences, national-rail-advance, national-rail-anytime, trainline-pdf-ticket |\n| validate_reconciliation | Output count and cash | Require separate evidence of PDF issue, availability to the customer and earned booking fee or commission. Reconcile customer and industry settlement streams and count at most one eligible item per original order. Flag open statuses, duplicate issues and incomplete evidence. | orr-trainline-2023, trainline-pdf-ticket, trainline-receipts, rdg-retail-commercial, rdg-retail-settlement |\n| validate_inventory | Resources and comparability | Require positive N, consistent resource units and cohort scope, disclosed treatment of failed or adjusted transactions, matching upstream inventories and no double counting with rail operations or supplier coverage. A missing material quantity, unverified exchange identity or unexplained shared pool is a gap for quantitative use. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 9
+              column: 1
+            end:
+              offset: 295
+              line: 9
+              column: 76
+          text: "# Independent online booking of one domestic rail e-ticket in Great Britain"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26309
+              line: 229
+              column: 1
+            end:
+              offset: 26331
+              line: 229
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "independent_parties"
+      identity_kind: "explicit"
+      unit_id: "normative_6984"
+      source_span:
+        start:
+          offset: 8277
+          line: 74
+          column: 1
+        end:
+          offset: 8769
+          line: 74
+          column: 493
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "retail_endpoint"
+      identity_kind: "explicit"
+      unit_id: "normative_6984"
+      source_span:
+        start:
+          offset: 8770
+          line: 75
+          column: 1
+        end:
+          offset: 9487
+          line: 75
+          column: 718
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "financial_separation"
+      identity_kind: "explicit"
+      unit_id: "normative_6984"
+      source_span:
+        start:
+          offset: 9488
+          line: 76
+          column: 1
+        end:
+          offset: 10111
+          line: 76
+          column: 624
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "physical_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_6984"
+      source_span:
+        start:
+          offset: 10112
+          line: 77
+          column: 1
+        end:
+          offset: 10756
+          line: 77
+          column: 645
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_16401"
+      source_span:
+        start:
+          offset: 16514
+          line: 191
+          column: 1
+        end:
+          offset: 17039
+          line: 191
+          column: 526
+    - pointer: "/allocation_rules/1"
+      rule_id: "include_unsuccessful_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16401"
+      source_span:
+        start:
+          offset: 17040
+          line: 192
+          column: 1
+        end:
+          offset: 17542
+          line: 192
+          column: 503
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_output_state"
+      identity_kind: "explicit"
+      unit_id: "normative_16401"
+      source_span:
+        start:
+          offset: 17543
+          line: 193
+          column: 1
+        end:
+          offset: 18299
+          line: 193
+          column: 757
+    - pointer: "/allocation_rules/3"
+      rule_id: "no_monetary_driver"
+      identity_kind: "explicit"
+      unit_id: "normative_16401"
+      source_span:
+        start:
+          offset: 18300
+          line: 194
+          column: 1
+        end:
+          offset: 18651
+          line: 194
+          column: 352
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26309"
+      source_span:
+        start:
+          offset: 26404
+          line: 233
+          column: 1
+        end:
+          offset: 26993
+          line: 233
+          column: 590
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_26309"
+      source_span:
+        start:
+          offset: 26994
+          line: 234
+          column: 1
+        end:
+          offset: 27432
+          line: 234
+          column: 439
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_26309"
+      source_span:
+        start:
+          offset: 27433
+          line: 235
+          column: 1
+        end:
+          offset: 27842
+          line: 235
+          column: 410
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6984"
+      source_span:
+        start:
+          offset: 6984
+          line: 59
+          column: 1
+        end:
+          offset: 7005
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6984"
+      source_span:
+        start:
+          offset: 7033
+          line: 63
+          column: 1
+        end:
+          offset: 8204
+          line: 70
+          column: 179
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16401"
+      source_span:
+        start:
+          offset: 16401
+          line: 187
+          column: 1
+        end:
+          offset: 16441
+          line: 187
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26309"
+      source_span:
+        start:
+          offset: 26309
+          line: 229
+          column: 1
+        end:
+          offset: 26331
+          line: 229
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:fe672aacdde3a8df3676bca95001d5049d0909ce1916205dcfac85590c2590d0"
+  generated_content_sha256: "sha256:a989b93a9a02ee07a7cff25b4b99321ee7adc0e43a46a601c9b57006459de377"

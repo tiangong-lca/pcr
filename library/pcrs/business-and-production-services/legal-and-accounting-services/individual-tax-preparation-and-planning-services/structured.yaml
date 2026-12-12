@@ -1,10 +1,824 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82320"
-  title: "Individual tax preparation and planning services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.individual-tax-preparation-and-planning-services"
+  classification_refs: "CPC 3.0 82320, narrower coverage"
+  covered_products: "Contracted preparation, review and authorized electronic filing of one original wage-earner individual income tax return with receiving-authority acceptance"
+  excluded_products: "Corporate or unincorporated business work, standalone planning or advice, bookkeeping, employer wage reporting, preparation-only, filing-only, self-service and paper-only filing, extensions, amendments, audit, appeals, representation and remittance"
+  representative_product: "Completed wage-earner income tax return preparation and e-filing service"
+  production_route: "Authorized intake of case evidence, preparation and review, filing authorization, electronic submission, reconciliation of acknowledgments and any rework, outcome delivery and case closeout"
+  market_state: "One completed contracted service for a specified jurisdiction and tax year, evidenced by an accepted original electronic return"
+functional_unit:
+  what: "Prepare, review and electronically file an authorized original wage-earner income tax return and deliver the accepted filing outcome"
+  how_much: "One completed service for one return, one jurisdiction and one tax year"
+  how_well: "Case record links the contracted scope, wage evidence category, preparation and review record, filing authorization, authority acceptance and delivery record"
+  how_long_or_cycle: "From authorized intake through outcome delivery and case closeout, including attributable work on errors, rejections and retransmissions"
+  reference_flow_link: "completed_return_service"
+system_boundary:
+  rules:
+    - rule_id: original_return_scope
+      applies_to: "engagement"
+      rule: "Include provider intake and document handling, preparation, review, authorization handling, transmission, acknowledgment reconciliation, outcome delivery and attributable closeout, including provider-contracted case storage when attributable. Treat existing wage and identity evidence as starting information. Exclude separate bookkeeping, employer payroll, taxpayer activities outside the engagement and government processing beyond the observed acknowledgment."
+      source_ids:
+        - unsd-cpc30-82320-2025
+        - irs-form1040-2025
+        - irs-pub1345-2026
+        - ghgp-product-standard-2011
+    - rule_id: acceptance_and_rework
+      applies_to: "original return thread"
+      rule: "Link failed transmission, rejection, correction, renewed review or authorization where applicable, and resubmission to the same case until completion. Match versions and attempts with the receiving authority's final acceptance. A preparer or gateway receipt, pending status or rejection does not qualify. Track pending, abandoned and paper-fallback engagements apart from completed electronic returns."
+      source_ids:
+        - irs-pub1345-2026
+        - irs-form8879
+        - intuit-efiling-status
+        - ustc-fowler-2020
+    - rule_id: resource_boundary
+      applies_to: "provider sites, equipment and suppliers"
+      rule: "Include attributable workstation electricity, facility support, equipment production and end-of-life, employed hosting and filing-provider service, and case-related supplies and treatment. Screen each observed material exchange, including separate utilities, equipment types and case-specific travel. Include only the inventory layers attributable to the service and reconcile overlapping supplier layers."
+      source_ids:
+        - ghgp-product-standard-2011
+    - rule_id: excluded_transactions
+      applies_to: "filing and closeout"
+      rule: "Exclude tax liability, withholding, refunds, payments and remittance execution, along with post-filing audit, representation and amendments. Include provider handling of data only as part of preparing and filing the original return. Treat authority acceptance as a service completion record."
+      source_ids:
+        - irs-form1040-2025
+        - irs-pub1345-2026
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Accepted provider engagement and availability of existing client-supplied wage and identity evidence for an original individual return, with the actual provider and transmission arrangements identified"
+  starting_condition_role: "Foreground collection starts at authorized intake and includes upstream inventories attributable to the provider's service inputs and waste treatment"
+  product_classification_scope: "CPC 3.0 82320 limited to a contracted wage-earner return preparation and authorized electronic filing service"
+  recursive_input_rule: "Expand subcontracted preparation or filing using provider records, or link one scope-matched supplier inventory. Reconcile overlapping provider and supplier work once."
+  upstream_dataset_requirement: "Match electricity to the actual supply, place and period, equipment to its configuration and use life, hosting and transmission to measured supplier scope, and waste to actual treatment"
+  disclosure: "Report jurisdiction, tax year, preparation and filing channel, authorization and acceptance evidence type, corrections, shared-load allocation, supplier and treatment scope, and known gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed wage-earner income tax return preparation and e-filing service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Tax jurisdiction and tax year"
+    - "original wage-earner return and return type"
+    - "contracted scope and complexity category"
+    - "provider site and service channel"
+    - "preparation and review evidence"
+    - "filing authorization and acceptance evidence"
+    - "delivery and closeout dates"
+    - "submission and rework counts"
+    - "supplier boundary and data period"
+reference_flows:
+  []
+measurement_rules:
+  - id: completed_service_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Record 1 item for the completed original return service, using cp_case to reconcile a single jurisdiction and tax year with an accepted acknowledgment and outcome delivery."
+  - id: matched_denominator
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Exchange-specific numerator"
+      uuid: ""
+    required_unit: "item"
+    rule: "Normalize each inventoried exchange per declared reference flow. Keep the raw numerator units and match each cohort's resource records to its completed cases."
+  - id: electricity_basis
+    applies_to: "office_grid_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use delivered electricity in kWh for the matching meter boundary and interval. Convert metered energy to kWh when required and retain the conversion and original unit."
+process_map:
+  - id: return_service
+    name: "Intake, prepare, review, authorize, transmit, reconcile and deliver"
+    inclusion: "required"
+    inclusion_condition: "All eligible services; capture time and usage by stage, site and attempt"
+    role: "Integrated contracted foreground service including rework and case closeout"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: return_service
+    label: "Intake, prepare, review, authorize, transmit, reconcile and deliver"
+    inputs:
+      product:
+        - row_id: office_grid_power
+          role: "Provider electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use delivered grid electricity at the provider site when it is used for the case, covering direct operation and its separately attributable share of common loads. Separate independently supplied sites or interfaces in the foreground dataset."
+          amount:
+            expression: "Attribute recorded electricity over the matched interval using meter readings and observed load and activity records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: work_laptop
+          role: "Provider laptop"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the attributable share of the actual provider laptop's embodied inventory and end-of-life when used. Record other equipment models separately. Use the electricity card for separately recorded operating electricity."
+          amount:
+            expression: "Attribute the observed share of usable lifetime to the case on a consistent activity basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: hosted_compute
+          role: "Separately supplied virtual processor hosting"
+          name: "Hosted virtual CPU processing service"
+          flow_type: "product"
+          property_unit: "Virtual CPU time / vCPU-h"
+          description: "Use this row when the service actually consumes a separately traceable hosted virtual processor. Record the instance class and region and handle separately observed storage or networking exchanges where material. Reconcile hosting already included in a purchased filing service."
+          amount:
+            expression: "Sum attributable metered virtual CPU time for the actual instances, including all relevant attempts and shared-load attribution."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: outbound_filing_transaction
+          role: "Purchased filing transmission"
+          name: "Electronic tax return gateway transmission service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use one product input for the contracted gateway transmission activity when an external supplier performs it. Use a supplier scope and activity records matching the actual return and actual attempts."
+          amount:
+            expression: "Count actual supplier transmission transactions attributable to the case before normalizing, including attributable repeated attempts. Where service records give a different activity basis, obtain a scope-matched supplier inventory and document the basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gateway
+              source_ids:
+                - irs-pub1345-2026
+                - intuit-efiling-status
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: copy_paper
+          role: "Office copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this row when the provider consumes uncoated copy paper for case handling or delivery. Include spoiled sheets and reprints attributable to the case."
+          amount:
+            expression: "Use actual consumed paper mass or convert observed sheet counts with verified mass per sheet for the same paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_input
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_return_service
+          role: "Completed original return service"
+          name: "Completed wage-earner income tax return preparation and e-filing service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the completed provider service after acceptance reconciliation, delivery and closeout. Repeated drafts and submissions belong to the original service record."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_case
+              source_ids:
+                - irs-pub1345-2026
+                - intuit-efiling-status
+            ranges: []
+      waste:
+        - row_id: shredded_paper
+          role: "Shredded copy paper"
+          name: "Shredded uncoated office copy paper waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this waste row for case-attributable uncoated office copy paper sent for documented treatment as shredded paper. Record other actual disposition routes separately."
+          amount:
+            expression: "Attribute measured or reconciled mass of discarded copy paper and link the actual treatment route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_case_work
+    applies_to: "case tasks and contracted bundles"
+    rule: "Assign logged case work and dedicated resources directly. Subdivide simultaneous jurisdictions, independent advice or bookkeeping using actual task and supplier records. Charge the time and resource use of unsuccessful attempts for a completed return to that return. Keep dedicated burdens for unfinished, abandoned and alternative-route cases accounted for separately."
+    source_ids:
+      - ghgp-product-standard-2011
+      - ustc-fowler-2020
+  - rule_id: shared_physical_drivers
+    applies_to: "residual common loads and equipment"
+    rule: "For a common pool use attributable measured energy or a demonstrated physical driver, such as load-weighted activity time for variable office loads or metered processing usage for hosting. Include other beneficiaries and idle-load handling in the shared-pool reconciliation and disclose uncertainty. Attribute reusable equipment production and end-of-life by observed use divided by supported total usable lifetime on the same basis."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: one_service_output
+    applies_to: "return, copy, confirmation and financial items"
+    rule: "Count the prepared return, copies and filing outcome together as one service. Separate work sold independently. Exclude tax amounts, refunds, wages and hypothetical tax savings from co-product outputs and allocation keys."
+    source_ids:
+      - ghgp-product-standard-2011
+      - irs-form1040-2025
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "return_service"
+      flow_role: "Completed service and attempt chain"
+      record_type: "Engagement and acceptance logs"
+      raw_fields: "pseudonymous case key; jurisdiction; tax year; return type; wage evidence category; complexity; preparation and review events; authorization and version linkage; attempt timestamps and outcomes; acceptance, delivery and closeout evidence references"
+      collection_method: "Cross-check the authorized original and each provider or transmitter event against the authority acknowledgment and delivery record. Keep identifiers and tax documents in protected source records."
+      unit: "item"
+      frequency: "each case and each attempt"
+      temporal_coverage: "intake through closeout"
+      site_scope: "provider and contracted transmitter"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "de-identified reconciliation showing one qualifying completion"
+    - protocol_id: cp_electricity
+      process_id: "return_service"
+      flow_role: "Delivered grid electricity"
+      record_type: "Meter and activity records"
+      raw_fields: "site; supply interface; interval kWh; boundaries; case tasks and attempt duration; measured load; shared-pool membership"
+      collection_method: "Meter directly where possible and reconcile task records to provider meters or bills for common load. Remove overlaps, including supplier electricity already covered in a contracted service."
+      unit: "kWh"
+      frequency: "each interval and activity"
+      temporal_coverage: "matched case and shared pool periods"
+      site_scope: "provider sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter coverage, load attribution and allocated-pool reconciliation"
+    - protocol_id: cp_assets
+      process_id: "return_service"
+      flow_role: "Laptop embodied use share"
+      record_type: "Asset use and lifetime records"
+      raw_fields: "model and asset key; operating use by case; expected or observed lifetime use; embodied and end-of-life dataset scope"
+      collection_method: "Match observed use to asset logs with a supported lifetime on the same basis and check whether the linked inventory includes operation or disposal."
+      unit: "item"
+      frequency: "each use and asset update"
+      temporal_coverage: "matched case periods and asset lifetime"
+      site_scope: "provider asset pool"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "asset and lifetime evidence plus supplier or background scope"
+    - protocol_id: cp_hosting
+      process_id: "return_service"
+      flow_role: "Hosted virtual CPU time"
+      record_type: "Supplier meters and scoped usage exports"
+      raw_fields: "region; instance class; vCPU-h; interval; case or pool shares; service and infrastructure scope"
+      collection_method: "Link used resources and retries to attributable metered virtual CPU time from scoped logs or billing exports. Match the supplier inventory to the same unit and region."
+      unit: "vCPU-h"
+      frequency: "each metered workload interval"
+      temporal_coverage: "matched case and supplier periods"
+      site_scope: "supplier regions actually used"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "vendor usage and upstream scope reconciliation"
+    - protocol_id: cp_gateway
+      process_id: "return_service"
+      flow_role: "Gateway transactions"
+      record_type: "Supplier and case event logs"
+      raw_fields: "pseudonymous case linkage; service line; transaction count; attempt timestamps and outcomes; supplier inventory coverage"
+      collection_method: "Reconcile actual transmission events to case and supplier records. Verify layers covered by supplier data to avoid overlapping hosting or provider tasks."
+      unit: "item"
+      frequency: "each attempt"
+      temporal_coverage: "matched case and supplier periods"
+      site_scope: "contracted transmitter"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier scope, event linkage and activity units"
+    - protocol_id: cp_paper_input
+      process_id: "return_service"
+      flow_role: "Copy paper consumption"
+      record_type: "Stock, print or weighing records"
+      raw_fields: "actual case sheets; verified sheet mass or directly measured paper mass; grade; spoiled sheets"
+      collection_method: "Reconcile direct mass or observed sheet counts with verified mass per sheet and capture attributable reprints."
+      unit: "kg"
+      frequency: "each case or matched batch"
+      temporal_coverage: "intake through closeout"
+      site_scope: "provider sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "stock or print records and mass basis"
+    - protocol_id: cp_paper_waste
+      process_id: "return_service"
+      flow_role: "Shredded paper disposition"
+      record_type: "Weighing and treatment records"
+      raw_fields: "route; mass; case or batch share; treatment destination"
+      collection_method: "Weigh or reconcile the case-attributable fraction of separately recorded shred batches with treatment-provider records."
+      unit: "kg"
+      frequency: "each disposal batch"
+      temporal_coverage: "closeout and attributable disposition"
+      site_scope: "provider sites and treatment supplier"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "waste reconciliation and actual treatment evidence"
+  calculation_rules:
+    - id: normalize_completed
+      applies_to: "all service inputs and wastes"
+      rule: "N is the count of distinct eligible completed cases. For one case use N = 1. For a disclosed matched cohort use a finite positive N. Divide each summed exchange attributable to those cases by N after matching case and provider periods. Include rework attributable to those completed cases and reconcile dedicated work for other cases separately."
+      inputs:
+        - "cp_case and matched resource protocols"
+        - "shared-pool allocation"
+      output: "observed exchange quantity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+        - irs-pub1345-2026
+    - id: allocate_common
+      applies_to: "residual shared resource pools"
+      rule: "Multiply the measured common-pool amount by the case driver divided by the total matching driver. Test complete reconciliation of shares across beneficiaries and any residual idle share. Where idle remains unassigned, disclose and test its influence."
+      inputs:
+        - "pool record"
+        - "case and total drivers"
+        - "accounted idle and other users"
+      output: "attributable shared exchange in the pool numerator unit"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: allocate_equipment
+      applies_to: "work_laptop"
+      rule: "Divide observed attributed use by finite positive usable lifetime on the same basis and multiply the equipment inventory by that fraction. Use configuration-matched production and disposal records."
+      inputs:
+        - cp_assets
+        - "use and useful lifetime on the same basis"
+      output: "attributable equipment fraction"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: paper_to_mass
+      applies_to: "copy_paper"
+      rule: "Multiply measured sheet count by verified mass per sheet of the same paper when directly measured mass is unavailable."
+      inputs:
+        - cp_paper_input
+      output: "consumed paper mass in kg"
+      source_ids:
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: case_join
+      applies_to: "completed cases"
+      requirement: "Trace preparation, review, authorization, acknowledgment and delivery to one original return and year with unique attempt identities. Use pseudonymous identifiers in the inventory."
+      evidence: "redacted engagement, review, confirmation and delivery crosswalk"
+    - id: closure_scope
+      applies_to: "output and resources"
+      requirement: "Reconcile eligible cases to completed, open, abandoned or alternative-route cases. Report these counts and the treatment of their resources when using a cohort. Flag unmatched activity as a completeness gap."
+      evidence: "case roster and activity reconciliation"
+    - id: credible_resources
+      applies_to: "energy, assets, hosting, supplies and waste"
+      requirement: "Document numerator units, allocation drivers, grid and supplier boundaries and disposal route. Treat material unmeasured or unsupported exchanges as gaps. Use evidenced absence for a zero or inapplicable exchange."
+      evidence: "meter and stock records, assets and supplier usage, waste route and coverage statement"
+validation_rules:
+  - rule_id: verify_eligible_return
+    applies_to: "reference product"
+    rule: "Verify original wage-earner return, one declared jurisdiction and one tax year, contracted preparation with review and valid authorization for the accepted version. Reject advisory-only, corporate, business, filing-only, amendment and paper-fallback engagements as reference outputs."
+    source_ids:
+      - unsd-cpc30-82320-2025
+      - irs-form1040-2025
+      - irs-form8879
+  - rule_id: verify_completion
+    applies_to: "service amount and attempts"
+    rule: "Verify linked authority acceptance and delivery plus case closeout. Count the qualifying completed case once and link each error correction, rejection and resubmission. Flag pending, received-only or mismatched acknowledgment evidence."
+    source_ids:
+      - irs-pub1345-2026
+      - intuit-efiling-status
+      - ustc-fowler-2020
+  - rule_id: verify_inventory_closure
+    applies_to: "foreground inventory"
+    rule: "Require positive finite case count, matching sites and periods, attributable measured or supplier-backed resource quantities, consistent units, traceable and reconciled common-pool and equipment shares and known treatment routes. Flag double counted supplier and provider layers and unknown material inputs."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: verify_exclusions_and_privacy
+    applies_to: "exchange records and reported qualifiers"
+    rule: "Exclude tax and refund amounts, remittance and later representation or amendments. Check that service metadata and evidence references contain no direct personal tax identifiers or return payloads."
+    source_ids:
+      - irs-form1040-2025
+      - irs-pub1345-2026
+published_dataset_profile:
+  dataset_role: "Foreground inventory for provision of one completed original wage-earner return preparation and e-filing service"
+  downstream_use: "Service procurement inventories and environmental hotspot analysis for comparable original-return services"
+  allowed_use: "Model services with comparable jurisdiction, return scope, complexity and provider channel, using case-specific or correctly matched cohort data"
+  excluded_use: "Tax advice, eligibility or liability determination, legal conclusions about filing, extrapolation to income or financial values, and comparison with unlike return types or filing routes"
+  required_metadata: "Reference qualifiers, original-return outcome evidence, attributed stages and rework, data period, provider sites and supplier scopes"
+  required_quality_disclosure: "Completion and exclusion counts, unavailable records, allocation and shared-load coverage, omitted or unknown material exchanges and treatment or supplier inventory limitations"
+  update_trigger: "Declared service scope, authority acceptance evidence, delivery channel, supplier or host configuration, reporting geography or material allocation basis changes"
+data_sources:
+  - id: "unsd-cpc30-82320-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, printed p. 413, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Subclass 82320 includes individuals and unincorporated businesses and sits beside corporate subclass 82310."
+  - id: "irs-form1040-2025"
+    type: "official_guidance"
+    reference: "Internal Revenue Service, 2025 Form 1040, pp. 1–2, https://www.irs.gov/pub/irs-prior/f1040--2025.pdf"
+    used_for: "Illustrates an individual wage-return route and distinguishes wage evidence and financial fields from service quantities."
+  - id: "irs-form8879"
+    type: "official_guidance"
+    reference: "Internal Revenue Service, About Form 8879, https://www.irs.gov/forms-pubs/about-form-8879"
+    used_for: "Provider-side filing authorization evidence for an applicable IRS electronic return originator route."
+  - id: "irs-pub1345-2026"
+    type: "handbook"
+    reference: "Internal Revenue Service, Publication 1345, rev. October 2026, ch. 3, printed pp. 9–22, https://www.irs.gov/pub/irs-pdf/p1345.pdf"
+    used_for: "Origination, authorization, delivery, acknowledgments and resubmission boundaries for the documented IRS route."
+  - id: "intuit-efiling-status"
+    type: "handbook"
+    reference: "Intuit, Understanding E-file status descriptions, https://accountants.intuit.com/support/en-us/help-article/electronic-filing/e-file-status-descriptions-proconnect/L7kP5XGRA_US_en_US"
+    used_for: "First-party gateway workflow distinguishes provider and agency receipt from acceptance, rejection and failed transmission."
+  - id: "ustc-fowler-2020"
+    type: "official_guidance"
+    reference: "United States Tax Court, Fowler v. Commissioner, 155 T.C. 106 (2020), No. 12810-18, slip op. pp. 3–6, https://brieflytaxing.com/wp-content/uploads/2021/05/155-T.C.-No.-7-Fowler-v.-Commissioner.pdf"
+    used_for: "Court-recorded sequence of an individual return rejected after provider transmission and later accepted after resubmission. Supports tracking attempts only."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), chs. 7–9, https://ghgprotocol.org/product-standard"
+    used_for: "Life cycle boundary, data quality and subdivision/physical allocation principles."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:394144213d2a3c30d4c5719fb7481d293447ffd014e1404c808fb5c10b7d5564"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5140"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5140
+          line: 57
+          column: 1
+        end:
+          offset: 8508
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted provider engagement and availability of existing client-supplied wage and identity evidence for an original individual return, with the actual provider and transmission arrangements identified |\n| starting_condition_role | Foreground collection starts at authorized intake and includes upstream inventories attributable to the provider's service inputs and waste treatment |\n| product_classification_scope | CPC 3.0 82320 limited to a contracted wage-earner return preparation and authorized electronic filing service |\n| recursive_input_rule | Expand subcontracted preparation or filing using provider records, or link one scope-matched supplier inventory. Reconcile overlapping provider and supplier work once. |\n| upstream_dataset_requirement | Match electricity to the actual supply, place and period, equipment to its configuration and use life, hosting and transmission to measured supplier scope, and waste to actual treatment |\n| disclosure | Report jurisdiction, tax year, preparation and filing channel, authorization and acceptance evidence type, corrections, shared-load allocation, supplier and treatment scope, and known gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| original_return_scope | engagement | Include provider intake and document handling, preparation, review, authorization handling, transmission, acknowledgment reconciliation, outcome delivery and attributable closeout, including provider-contracted case storage when attributable. Treat existing wage and identity evidence as starting information. Exclude separate bookkeeping, employer payroll, taxpayer activities outside the engagement and government processing beyond the observed acknowledgment. | unsd-cpc30-82320-2025; irs-form1040-2025; irs-pub1345-2026; ghgp-product-standard-2011 |\n| acceptance_and_rework | original return thread | Link failed transmission, rejection, correction, renewed review or authorization where applicable, and resubmission to the same case until completion. Match versions and attempts with the receiving authority's final acceptance. A preparer or gateway receipt, pending status or rejection does not qualify. Track pending, abandoned and paper-fallback engagements apart from completed electronic returns. | irs-pub1345-2026; irs-form8879; intuit-efiling-status; ustc-fowler-2020 |\n| resource_boundary | provider sites, equipment and suppliers | Include attributable workstation electricity, facility support, equipment production and end-of-life, employed hosting and filing-provider service, and case-related supplies and treatment. Screen each observed material exchange, including separate utilities, equipment types and case-specific travel. Include only the inventory layers attributable to the service and reconcile overlapping supplier layers. | ghgp-product-standard-2011 |\n| excluded_transactions | filing and closeout | Exclude tax liability, withholding, refunds, payments and remittance execution, along with post-filing audit, representation and amendments. Include provider handling of data only as part of preparing and filing the original return. Treat authority acceptance as a service completion record. | irs-form1040-2025; irs-pub1345-2026; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 191
+              line: 8
+              column: 1
+            end:
+              offset: 241
+              line: 8
+              column: 51
+          text: "# Individual tax preparation and planning services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5140
+              line: 57
+              column: 1
+            end:
+              offset: 5161
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15431"
+      family: "allocation"
+      span:
+        start:
+          offset: 15431
+          line: 204
+          column: 1
+        end:
+          offset: 16896
+          line: 212
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_case_work | case tasks and contracted bundles | Assign logged case work and dedicated resources directly. Subdivide simultaneous jurisdictions, independent advice or bookkeeping using actual task and supplier records. Charge the time and resource use of unsuccessful attempts for a completed return to that return. Keep dedicated burdens for unfinished, abandoned and alternative-route cases accounted for separately. | ghgp-product-standard-2011; ustc-fowler-2020 |\n| shared_physical_drivers | residual common loads and equipment | For a common pool use attributable measured energy or a demonstrated physical driver, such as load-weighted activity time for variable office loads or metered processing usage for hosting. Include other beneficiaries and idle-load handling in the shared-pool reconciliation and disclose uncertainty. Attribute reusable equipment production and end-of-life by observed use divided by supported total usable lifetime on the same basis. | ghgp-product-standard-2011 |\n| one_service_output | return, copy, confirmation and financial items | Count the prepared return, copies and filing outcome together as one service. Separate work sold independently. Exclude tax amounts, refunds, wages and hypothetical tax savings from co-product outputs and allocation keys. | ghgp-product-standard-2011; irs-form1040-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 191
+              line: 8
+              column: 1
+            end:
+              offset: 241
+              line: 8
+              column: 51
+          text: "# Individual tax preparation and planning services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15431
+              line: 204
+              column: 1
+            end:
+              offset: 15471
+              line: 204
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23972"
+      family: "validation"
+      span:
+        start:
+          offset: 23972
+          line: 243
+          column: 1
+        end:
+          offset: 25514
+          line: 252
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| verify_eligible_return | reference product | Verify original wage-earner return, one declared jurisdiction and one tax year, contracted preparation with review and valid authorization for the accepted version. Reject advisory-only, corporate, business, filing-only, amendment and paper-fallback engagements as reference outputs. | unsd-cpc30-82320-2025; irs-form1040-2025; irs-form8879 |\n| verify_completion | service amount and attempts | Verify linked authority acceptance and delivery plus case closeout. Count the qualifying completed case once and link each error correction, rejection and resubmission. Flag pending, received-only or mismatched acknowledgment evidence. | irs-pub1345-2026; intuit-efiling-status; ustc-fowler-2020 |\n| verify_inventory_closure | foreground inventory | Require positive finite case count, matching sites and periods, attributable measured or supplier-backed resource quantities, consistent units, traceable and reconciled common-pool and equipment shares and known treatment routes. Flag double counted supplier and provider layers and unknown material inputs. | ghgp-product-standard-2011 |\n| verify_exclusions_and_privacy | exchange records and reported qualifiers | Exclude tax and refund amounts, remittance and later representation or amendments. Check that service metadata and evidence references contain no direct personal tax identifiers or return payloads. | irs-form1040-2025; irs-pub1345-2026 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 191
+              line: 8
+              column: 1
+            end:
+              offset: 241
+              line: 8
+              column: 51
+          text: "# Individual tax preparation and planning services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23972
+              line: 243
+              column: 1
+            end:
+              offset: 23994
+              line: 243
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "original_return_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5140"
+      source_span:
+        start:
+          offset: 6476
+          line: 72
+          column: 1
+        end:
+          offset: 7068
+          line: 72
+          column: 593
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "acceptance_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_5140"
+      source_span:
+        start:
+          offset: 7069
+          line: 73
+          column: 1
+        end:
+          offset: 7597
+          line: 73
+          column: 529
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "resource_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_5140"
+      source_span:
+        start:
+          offset: 7598
+          line: 74
+          column: 1
+        end:
+          offset: 8098
+          line: 74
+          column: 501
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "excluded_transactions"
+      identity_kind: "explicit"
+      unit_id: "normative_5140"
+      source_span:
+        start:
+          offset: 8099
+          line: 75
+          column: 1
+        end:
+          offset: 8506
+          line: 75
+          column: 408
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_case_work"
+      identity_kind: "explicit"
+      unit_id: "normative_15431"
+      source_span:
+        start:
+          offset: 15544
+          line: 208
+          column: 1
+        end:
+          offset: 16019
+          line: 208
+          column: 476
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_physical_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_15431"
+      source_span:
+        start:
+          offset: 16020
+          line: 209
+          column: 1
+        end:
+          offset: 16550
+          line: 209
+          column: 531
+    - pointer: "/allocation_rules/2"
+      rule_id: "one_service_output"
+      identity_kind: "explicit"
+      unit_id: "normative_15431"
+      source_span:
+        start:
+          offset: 16551
+          line: 210
+          column: 1
+        end:
+          offset: 16894
+          line: 210
+          column: 344
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_eligible_return"
+      identity_kind: "explicit"
+      unit_id: "normative_23972"
+      source_span:
+        start:
+          offset: 24067
+          line: 247
+          column: 1
+        end:
+          offset: 24456
+          line: 247
+          column: 390
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_23972"
+      source_span:
+        start:
+          offset: 24457
+          line: 248
+          column: 1
+        end:
+          offset: 24806
+          line: 248
+          column: 350
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_inventory_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_23972"
+      source_span:
+        start:
+          offset: 24807
+          line: 249
+          column: 1
+        end:
+          offset: 25197
+          line: 249
+          column: 391
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_exclusions_and_privacy"
+      identity_kind: "explicit"
+      unit_id: "normative_23972"
+      source_span:
+        start:
+          offset: 25198
+          line: 250
+          column: 1
+        end:
+          offset: 25512
+          line: 250
+          column: 315
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5140"
+      source_span:
+        start:
+          offset: 5140
+          line: 57
+          column: 1
+        end:
+          offset: 5161
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5140"
+      source_span:
+        start:
+          offset: 5189
+          line: 61
+          column: 1
+        end:
+          offset: 6403
+          line: 68
+          column: 206
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15431"
+      source_span:
+        start:
+          offset: 15431
+          line: 204
+          column: 1
+        end:
+          offset: 15471
+          line: 204
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23972"
+      source_span:
+        start:
+          offset: 23972
+          line: 243
+          column: 1
+        end:
+          offset: 23994
+          line: 243
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:394144213d2a3c30d4c5719fb7481d293447ffd014e1404c808fb5c10b7d5564"
+  generated_content_sha256: "sha256:6f966eea10629b50e3ec5013786a2282544179111480204f9f71935115e4853b"

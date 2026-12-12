@@ -1,10 +1,750 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82222"
-  title: "Bookkeeping services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.bookkeeping-services"
+  classification_refs: "CPC 3.0 82222, narrower"
+  covered_products: "Recurring standalone outsourced electronic posting and bank reconciliation for one entity, one ledger and one monthly accounting period"
+  excluded_products: "Independent audit or assurance, financial-statement compilation or review, tax-return bookkeeping and filing, payroll, payment execution, collections, general management bundles, setup and separate historical cleanup"
+  representative_product: "Accepted electronic month-end transaction register with evidence of reconciliation for the agreed bank accounts"
+  production_route: "Receive records and opening position → classify and post → reconcile and resolve exceptions → deliver and obtain acceptance"
+  market_state: "Completed outsourced service with the accepted electronic ledger version and linked reconciliation evidence delivered"
+functional_unit:
+  what: "Deliver one reconciled electronic month-end bookkeeping close"
+  how_much: "One accepted and delivered close for one legal entity, one ledger and one monthly accounting period"
+  how_well: "All in-scope records accounted for, bank reconciliations signed off against source statements, every residual timing item or other permitted exception supported and dispositioned under the agreed criteria, delivered version identified"
+  how_long_or_cycle: "One declared monthly accounting period and its actual service activity through the later of acceptance and first agreed electronic delivery completion"
+  reference_flow_link: "accepted_month_end_close"
+system_boundary:
+  rules:
+    - rule_id: boundary_operations
+      applies_to: "foreground_system_boundary"
+      rule: "Include receipt, validation and import of supplied records, classification and posting, matching against bank statements, exception queries, authorised corrections, repeated checks, handover and the agreed customer acceptance work. Attach attributable work to the target accounting period even when performed in a later calendar month, through the later recorded acceptance or first agreed delivery endpoint. Earlier source-document generation and later ledger use or retention fall outside the boundary."
+      source_ids:
+        - intuit-monthly-bookkeeping
+        - intuit-bank-reconcile
+        - fidelis-service-agreement
+    - rule_id: boundary_products
+      applies_to: "foreground_system_boundary"
+      rule: "Keep standalone posting and reconciliation separate from other contract services. Bank statements, transaction amounts, settlements, payroll payments, service fees and wages enter solely as evidence or monetary records."
+      source_ids:
+        - unsd-cpc3-bookkeeping
+        - intuit-monthly-bookkeeping
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable office and home-work electricity, devices, hosted operation and relevant network use and direct supporting activity, covering provider work and customer work integral to this close. Record additional actual utilities, travel, consumables, wastes and direct releases as separate atomic exchanges where applicable, with documented significance and exclusions. Supplier-covered electricity and device or network inventories enter once."
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Established electronic ledger, traceable opening balances, agreed statement coverage and customer-supplied records or bank feed for the current period"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Standalone recurring electronic posting and reconciliation, through acceptance and first agreed delivery for one monthly ledger close"
+  recursive_input_rule: "Earlier ledger versions and opening balances are starting records. Keep prior-period bookkeeping outside the current service, trace any brought-forward burdens required by a wider study to their own inventory, and count current-period corrections belonging to the current close once."
+  upstream_dataset_requirement: "Verified electricity by supply region and type, device manufacturing and applicable hosting, network, support and additional resource inventories, each matched to the actual usage and declared upstream boundary"
+  disclosure: "Actual service activity window, posting and reconciliation workload, acceptance and delivery, shared resource allocation, provider and customer responsibilities, hosting coverage, cutoffs and missing data"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted monthly electronic ledger posting and bank reconciliation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "pseudonymous legal entity and ledger IDs"
+    - "ledger platform and work mode"
+    - "period start and end and ledger currency"
+    - "in-scope transaction types and unique source transaction count with counting rule"
+    - "agreed bank account count and statement coverage"
+    - "starting ledger and opening-balance status"
+    - "agreed acceptance and exception criteria"
+    - "actual adjustment and exception status"
+    - "rework and completion dates"
+    - "accepted delivery version and sign-off"
+    - "provider and customer activity split"
+    - "work and hosting locations and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: close_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each accepted and delivered entity–ledger–period key once using cp_close. Drafts, exports, accounts, individual postings, rework and rejected closes add no output. A corrected version supersedes the prior version for the same key."
+  - id: transaction_count
+    applies_to: "comparison and workload evidence"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each distinct in-scope source transaction once under the declared rule for feeds and manual records. Keep transaction count, posted line count, bank account count, exception count and labor hours separate."
+  - id: electricity_units
+    applies_to: "work_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record attributable measured electricity in kWh. When the selected upstream dataset uses MJ, convert kWh × 3.6 and retain the same service denominator."
+  - id: hosting_basis
+    applies_to: "hosted_ledger_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Use a provider-inventory unit for one tenant service over one declared calendar month, with actual tenant activity and coverage reconciled. A billed seat, workspace login, data volume or fee on its own does not measure the embodied or operating inventory."
+process_map:
+  - id: monthly_close
+    name: "Post transactions and reconcile the monthly electronic ledger"
+    inclusion: "required"
+    inclusion_condition: "Record actual intake, posting, reconciliation, exception handling, delivery and acceptance for the specified close"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: monthly_close
+    label: "Post transactions and reconcile the monthly electronic ledger"
+    inputs:
+      product:
+        - row_id: work_electricity
+          role: "Work electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attributable electricity for endpoint use, lighting, electrical climate control and office support for the included activities. Retain separate measured-device and premises components and reconcile any nested meters. Use a separate row for each distinct electricity supply when sites or supplies differ."
+          amount:
+            expression: "Attributable electricity per declared reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: laptop_share
+          role: "Laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Conditional on actual laptop use. Link the identified model's production inventory and enter only its attributable manufacturing share. Model other actual device types separately and account for operating electricity under work_electricity."
+          amount:
+            expression: "Attributable fraction of one laptop manufacturing inventory per declared reference flow from cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: hosted_ledger_service
+          role: "Hosted ledger application"
+          name: "Hosted electronic ledger application service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Conditional on actual use of an external hosted ledger application. Include the attributable share of the identified tenant service, with provider resource coverage verified for processing, storage, backups and data center overhead within the service activity window. For a self-hosted route, itemize the actual on-site equipment and operation instead."
+          amount:
+            expression: "Attributable fraction of the declared tenant-month inventory per declared reference flow from cp_host."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+        - row_id: access_service
+          role: "External internet access"
+          name: "Internet access service"
+          flow_type: "product"
+          property_unit: "Access time / h"
+          description: "Conditional on actual access network use outside the coverage of the hosted ledger and foreground equipment inventories. Link the device-to-provider access segment to supplier inventory using its documented activity basis. The example time unit applies to an access-time-based inventory. For a supplier inventory on a different verified basis, use the matching unit and demonstrate the link."
+          amount:
+            expression: "Attributable access hours per declared reference flow from cp_access."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_access
+              source_ids:
+                - itu-ict-lca-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_month_end_close
+          role: "Accepted monthly close"
+          name: "Accepted monthly electronic ledger posting and bank reconciliation service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "The output is the completed service evidenced by the delivered, accepted register version with linked bank reconciliations, adjustments and exception dispositions. Multiple account reports, copies or versions do not create additional outputs."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_close
+              source_ids:
+                - intuit-monthly-bookkeeping
+                - intuit-bank-reconcile
+                - fidelis-service-agreement
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_shared_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Prefer direct metering or subdivision by task, service and premises. For shared electricity, first subtract verified directly metered loads inside the same meter boundary. Allocate the remaining measured resources only among users of that resource in the same site and interval, using a demonstrated driver such as measured workstation load and engagement time, or occupied seat-hours for shared lighting. Labor hours can represent a resource driver only when occupancy or use records support the relationship. Record idle and unassigned shares and reconcile to the meter total."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+  - rule_id: allocation_asset
+    applies_to: "foreground_burden_allocation"
+    rule: "Use a persistent asset ledger across all services and reporting periods. Attribute laptop manufacture using logged device activity and an evidenced total service activity over its useful life, or distribute an evidenced manufacturing share already assigned to the observation interval using that interval's total activity. Track prior, current and remaining shares. If using a forecast lifetime, disclose assumptions, test sensitivity and reconcile to updated lifetime or retirement records. Never restart the lifecycle denominator for a new month or assign more than one full inventory per asset."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+  - rule_id: allocation_host_network
+    applies_to: "foreground_burden_allocation"
+    rule: "Prefer the provider's metered tenant inventory. Otherwise use matching-period physical activity and total resource-pool records for each material component, such as compute activity for computing and capacity-time for storage. Allocate access network inventory on a verified time or traffic basis. Disclose shared overhead and uncertainty. Reconcile supplier scopes and allocate each underlying inventory once, including overlap with an upstream service or customer-side device inventory."
+    source_ids:
+      - itu-ict-lca-2024
+      - ghgp-product-standard
+  - rule_id: allocation_close
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign queries, rejected attempts and rework linked to an accepted close to its key. Count an ultimately rejected key as zero accepted outputs and disclose its resource use separately. If pooling genuinely shared work across comparable closes, retain the effort attributable to failed jobs in the shared pool and explain the allocation without counting that share again. Distinct tax, payroll, audit, payment and financial-statement outputs remain separate. Report inseparable bundles as outside applicability."
+    source_ids:
+      - ghgp-product-standard
+      - unsd-cpc3-bookkeeping
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_close
+      process_id: "monthly_close"
+      flow_role: "accepted_month_end_close"
+      record_type: "Linked scope, posting and acceptance records"
+      raw_fields: "entity and ledger keys, period and currency, requested scope, source transactions and posting IDs, opening balances, account statements and reconciled balances, timing and exception identifiers and dispositions, adjustments and approvals, version history, rework, sign-off and delivery timestamps"
+      collection_method: "Cross-check the delivered version against scope, ledger and statements. Retain restricted source evidence and expose traceable pseudonymous keys or summaries. Count one unique accepted delivered key."
+      unit: "item"
+      frequency: "each close, with actual resubmissions"
+      temporal_coverage: "from receipt through the later of acceptance and first agreed delivery completion"
+      site_scope: "customer and supplier roles"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "approved and delivered version, reconciliation evidence for every agreed account, disposition and rework records"
+    - protocol_id: cp_electricity
+      process_id: "monthly_close"
+      flow_role: "work_electricity"
+      record_type: "Meter and work ledger"
+      raw_fields: "site and interval, supply and voltage, meter hierarchy and kWh, measured endpoint loads, occupancy, task key and use hours, standby and unassigned loads, supplier coverage"
+      collection_method: "Read interval meters or integrate measured, state-specific endpoint power over recorded operating time. Reconcile direct and shared resource use to the same underlying interval and source records."
+      unit: "kWh"
+      frequency: "each affected meter or task interval"
+      temporal_coverage: "actual service intervals, including close work outside calendar month-end"
+      site_scope: "provider premises and integral customer-side work sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter evidence, task and occupancy logs, coverage and reconciliation checks"
+    - protocol_id: cp_asset
+      process_id: "monthly_close"
+      flow_role: "laptop_share"
+      record_type: "Device activity and asset ledger"
+      raw_fields: "asset ID and model, production inventory, task and total use hours, lifetime evidence, observation-interval share, prior and remaining allocations"
+      collection_method: "Match task activity and the selected equipment inventory to the same asset. Use a supported lifetime activity denominator, or a previously evidenced interval share and same-interval use total. Maintain the cumulative ledger."
+      unit: "item"
+      frequency: "each device and usage interval"
+      temporal_coverage: "includes all actual close work and reconciles across asset life"
+      site_scope: "provider and integral customer work sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "asset register, comparable production dataset, cumulative share reconciliation"
+    - protocol_id: cp_host
+      process_id: "monthly_close"
+      flow_role: "hosted_ledger_service"
+      record_type: "Supplier scope, tenant activity and resource records"
+      raw_fields: "tenant ID, dates, processing activity, storage capacity-time and backups, region, total pool activity, data-center overhead, supplier inventory unit and coverage"
+      collection_method: "Match actual tenant usage and component allocation to the reported resource pool and time window, then attribute the provider tenant-month inventory to the target close. Reconcile use spanning several resource months to the one accounting-period key."
+      unit: "item"
+      frequency: "each affected supplier service interval"
+      temporal_coverage: "actual hosting attributable through the later recorded endpoint"
+      site_scope: "declared hosting provider and region"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "provider inventory and scope, usage and allocation records, data-gap disclosure"
+    - protocol_id: cp_access
+      process_id: "monthly_close"
+      flow_role: "access_service"
+      record_type: "Access activity and supplier coverage records"
+      raw_fields: "access route and technology, dates, usage hours or measured traffic, geography and supplier inventory basis, separate host and on-site coverage"
+      collection_method: "Match actual usage to the supplier inventory basis. Use elapsed attributable access time for the time-based row and reconcile overlapping sessions. Record missing provider information explicitly."
+      unit: "h"
+      frequency: "each affected access interval"
+      temporal_coverage: "actual usage through the later recorded endpoint"
+      site_scope: "provider or customer access segments outside other inventories"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "access activity records, supplier boundary, unit reconciliation"
+  calculation_rules:
+    - id: electricity_attribution
+      applies_to: "work_electricity"
+      rule: "Add directly metered activity and allocated shared electricity over the included intervals. Shared kWh equals residual meter kWh multiplied by close driver divided by total driver for that resource, site and interval. Where integrating measured device loads, calculate kWh as watts × elapsed hours ÷ 1000 and reconcile against any covering meter."
+      inputs:
+        - cp_electricity
+        - "time logs"
+        - "meter hierarchy"
+      output: "attributable kWh per declared reference flow"
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+    - id: asset_attribution
+      applies_to: "laptop_share"
+      rule: "Divide logged task-use hours by evidenced lifetime use hours. If using a supported interval share, multiply that share by close use hours divided by total use hours of that same device and interval. Sum allocated fractions by matching device inventory, without exceeding one lifetime share per device."
+      inputs:
+        - cp_asset
+        - "lifetime or interval records"
+      output: "attributable laptop item fraction per declared reference flow"
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+    - id: supplier_attribution
+      applies_to: "hosted_ledger_service, access_service"
+      rule: "Match supplier activity by resource component and interval, reconcile the tenant and provider coverage, and assign the attributable tenant service fraction or access activity to the close. When component shares differ, preserve the supplier's component breakdown rather than applying one unsupported fraction."
+      inputs:
+        - cp_host
+        - cp_access
+        - "supplier scope and activity records"
+      output: "attributed supplier exchange amount per declared reference flow"
+      source_ids:
+        - itu-ict-lca-2024
+    - id: close_normalization
+      applies_to: "all inventory rows"
+      rule: "Attribute actual exchanges to the specified accepted close. Where reporting a group of comparable closes, divide each attributed exchange total by the positive count of unique accepted and delivered keys after grouping by equivalent stated scope."
+      inputs:
+        - cp_close
+        - "attributable inventory totals"
+        - "scope and workload records"
+      output: "exchange amount per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_completion
+      applies_to: "accepted_month_end_close"
+      requirement: "Preserve lineage from source records and authorised adjustments to the actual accepted and delivered output. Reconcile reported differences to evidenced timing items or approved adjustments under the agreed criteria. Record actual exceptions, resolution and rework, or confirm their absence from records."
+      evidence: "cp_close, signed or otherwise recorded acceptance, statement and ledger trace"
+    - id: quality_comparability
+      applies_to: "accepted_month_end_close"
+      requirement: "Compare only closes with equivalent account-period coverage, posting and reconciliation scope, workload and complexity, starting data condition, acceptance criteria and infrastructure coverage. Report actual quantities and exception workload along with limitations."
+      evidence: "cp_close, scope and work records, supplier coverage"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Check temporal, geographic and technological fit. Track omissions, unexplained or zero denominators, incomplete supplier boundaries and lack of measurements as gaps with sensitivity where feasible. Treat verified absence separately from unknown activity."
+      evidence: "cp_electricity, cp_asset, cp_host, cp_access and documented completeness reconciliation"
+validation_rules:
+  - rule_id: validate_service_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require an identifiable standalone deliverable with one entity, one ledger and one monthly period. Reject a fee-only record, payment execution, payroll, financial-statement preparation, tax services and inseparable broader work as the declared output."
+    source_ids:
+      - unsd-cpc3-bookkeeping
+      - intuit-monthly-bookkeeping
+  - rule_id: validate_acceptance
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require 1 item linked to accepted_month_end_close and verify the accepted version matches the delivered version. Check source-to-posting trace, all agreed statements and account reconciliations, authorization and disposition of actual exceptions, adjustment lineage and rework completeness. Do not count a close with unexplained discrepancies outside agreed acceptance criteria. Reject duplicate keys or double-counted revisions."
+    source_ids:
+      - intuit-bank-reconcile
+      - fidelis-service-agreement
+  - rule_id: validate_resource_match
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match resource amounts, allocation drivers and denominators by site, asset or supplier and actual interval before rolling up to the accounting period. Check shares, nested meter boundaries and supplier overlap. Flag incompatible or missing units, unsupported lifetime or hosting shares and data gaps. Do not claim a complete life-cycle inventory with unresolved material gaps."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+published_dataset_profile:
+  dataset_role: "Outsourced electronic bookkeeping service inventory"
+  downstream_use: "Background service input under a declared purchasing or service-production scenario"
+  allowed_use: "Model a comparable standalone outsourced monthly posting and reconciliation service with equivalent scope, workload, acceptance criteria and infrastructure coverage"
+  excluded_use: "All bookkeeping or management service bundles, audit and assurance, payroll, preparation of financial statements, expenditure-based footprinting, client ledger audit or tax compliance claims"
+  required_metadata: "All reference qualifiers, provider and customer coverage, time window, tracked output version and local units, scope and allocation records"
+  required_quality_disclosure: "Missing supplier, measured or upstream information, exclusions, exceptions and rework coverage, allocation sensitivity, remaining comparability limits"
+  update_trigger: "Changes to ledger, accounting scope, customer responsibility, location, platform, hosting, material workload or acceptance criteria"
+data_sources:
+  - id: "unsd-cpc3-bookkeeping"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 412, subclasses 82210, 82221, 82222 and 82223. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=412"
+    used_for: "Classification of recording and classifying business transactions and distinction from audit, financial-statement preparation, tax-return bookkeeping and payroll. No environmental quantities."
+  - id: "intuit-monthly-bookkeeping"
+    type: "handbook"
+    reference: "Intuit QuickBooks, Learn about the Intuit Experts bookkeeping service, sections on Full Service bookkeeping and customer responsibilities. https://quickbooks.intuit.com/learn-support/en-us/help-article/new-subscriptions/learn-quickbooks-live-bookkeeping-service/L5lZiwlRS_US_en_US"
+    used_for: "Real recurring electronic provider workflow and customer-supplied records, including boundaries with cleanup, payment, tax and payroll. One provider example."
+  - id: "intuit-bank-reconcile"
+    type: "handbook"
+    reference: "Intuit QuickBooks, Learn the reconcile workflow in QuickBooks Online, workflow and next steps. https://quickbooks.intuit.com/learn-support/en-us/help-article/reconciliation-reports/learn-reconcile-workflow-quickbooks/L8ZibUuVE_US_en_US"
+    used_for: "Statement matching, opening and ending balances, timing items, adjustments and correction of prior reconciliation. Product-specific example, no required platform or automatic matching."
+  - id: "fidelis-service-agreement"
+    type: "literature"
+    reference: "Fidelis Insurance Holdings and Shelf Holdco II, Inter-Group Services Agreement, 20 December 2022, Exhibit 10.9, Technical Accounting service schedule, pp. 47–49. https://www.sec.gov/Archives/edgar/data/1636639/000119312523164477/d377320dex109.htm"
+    used_for: "Actual provider and recipient duties for reconciliations, explanations of exceptions and sign-off. A broader accounting contract that supports the workflow, without establishing scope equivalence."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Boundary, collection and subdivision before allocation, with physical relationships and documented allocation. A greenhouse-gas inventory method, without sector coefficients."
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), clauses 7.2.3.5 and 7.3.3.9 and Annex E. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT service boundaries, device and network use, data centers and supplier allocation. No default workload, energy, lifetime or hosting factor for bookkeeping."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:09e2818fa971785cd860f790b5e6144b662f0766ada03a6affd3293c73079cd2"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5918"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5918
+          line: 56
+          column: 1
+        end:
+          offset: 8676
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Established electronic ledger, traceable opening balances, agreed statement coverage and customer-supplied records or bank feed for the current period |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Standalone recurring electronic posting and reconciliation, through acceptance and first agreed delivery for one monthly ledger close |\n| recursive_input_rule | Earlier ledger versions and opening balances are starting records. Keep prior-period bookkeeping outside the current service, trace any brought-forward burdens required by a wider study to their own inventory, and count current-period corrections belonging to the current close once. |\n| upstream_dataset_requirement | Verified electricity by supply region and type, device manufacturing and applicable hosting, network, support and additional resource inventories, each matched to the actual usage and declared upstream boundary |\n| disclosure | Actual service activity window, posting and reconciliation workload, acceptance and delivery, shared resource allocation, provider and customer responsibilities, hosting coverage, cutoffs and missing data |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_operations` | Include receipt, validation and import of supplied records, classification and posting, matching against bank statements, exception queries, authorised corrections, repeated checks, handover and the agreed customer acceptance work. Attach attributable work to the target accounting period even when performed in a later calendar month, through the later recorded acceptance or first agreed delivery endpoint. Earlier source-document generation and later ledger use or retention fall outside the boundary. | `intuit-monthly-bookkeeping` `intuit-bank-reconcile` `fidelis-service-agreement` |\n| `boundary_products` | Keep standalone posting and reconciliation separate from other contract services. Bank statements, transaction amounts, settlements, payroll payments, service fees and wages enter solely as evidence or monetary records. | `unsd-cpc3-bookkeeping` `intuit-monthly-bookkeeping` |\n| `boundary_resources` | Include attributable office and home-work electricity, devices, hosted operation and relevant network use and direct supporting activity, covering provider work and customer work integral to this close. Record additional actual utilities, travel, consumables, wastes and direct releases as separate atomic exchanges where applicable, with documented significance and exclusions. Supplier-covered electricity and device or network inventories enter once. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 163
+              line: 8
+              column: 1
+            end:
+              offset: 224
+              line: 8
+              column: 62
+          text: "# Outsourced month-end ledger posting and bank reconciliation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5918
+              line: 56
+              column: 1
+            end:
+              offset: 5939
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_13901"
+      family: "allocation"
+      span:
+        start:
+          offset: 13901
+          line: 170
+          column: 1
+        end:
+          offset: 16471
+          line: 179
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocation_shared_work` | Prefer direct metering or subdivision by task, service and premises. For shared electricity, first subtract verified directly metered loads inside the same meter boundary. Allocate the remaining measured resources only among users of that resource in the same site and interval, using a demonstrated driver such as measured workstation load and engagement time, or occupied seat-hours for shared lighting. Labor hours can represent a resource driver only when occupancy or use records support the relationship. Record idle and unassigned shares and reconcile to the meter total. | `ghgp-product-standard` `itu-ict-lca-2024` |\n| `allocation_asset` | Use a persistent asset ledger across all services and reporting periods. Attribute laptop manufacture using logged device activity and an evidenced total service activity over its useful life, or distribute an evidenced manufacturing share already assigned to the observation interval using that interval's total activity. Track prior, current and remaining shares. If using a forecast lifetime, disclose assumptions, test sensitivity and reconcile to updated lifetime or retirement records. Never restart the lifecycle denominator for a new month or assign more than one full inventory per asset. | `ghgp-product-standard` `itu-ict-lca-2024` |\n| `allocation_host_network` | Prefer the provider's metered tenant inventory. Otherwise use matching-period physical activity and total resource-pool records for each material component, such as compute activity for computing and capacity-time for storage. Allocate access network inventory on a verified time or traffic basis. Disclose shared overhead and uncertainty. Reconcile supplier scopes and allocate each underlying inventory once, including overlap with an upstream service or customer-side device inventory. | `itu-ict-lca-2024` `ghgp-product-standard` |\n| `allocation_close` | Assign queries, rejected attempts and rework linked to an accepted close to its key. Count an ultimately rejected key as zero accepted outputs and disclose its resource use separately. If pooling genuinely shared work across comparable closes, retain the effort attributable to failed jobs in the shared pool and explain the allocation without counting that share again. Distinct tax, payroll, audit, payment and financial-statement outputs remain separate. Report inseparable bundles as outside applicability. | `ghgp-product-standard` `unsd-cpc3-bookkeeping` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 163
+              line: 8
+              column: 1
+            end:
+              offset: 224
+              line: 8
+              column: 62
+          text: "# Outsourced month-end ledger posting and bank reconciliation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 13901
+              line: 170
+              column: 1
+            end:
+              offset: 13941
+              line: 170
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24111"
+      family: "validation"
+      span:
+        start:
+          offset: 24111
+          line: 208
+          column: 1
+        end:
+          offset: 25492
+          line: 216
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_service_scope` | Require an identifiable standalone deliverable with one entity, one ledger and one monthly period. Reject a fee-only record, payment execution, payroll, financial-statement preparation, tax services and inseparable broader work as the declared output. | `unsd-cpc3-bookkeeping` `intuit-monthly-bookkeeping` |\n| `validate_acceptance` | Require 1 item linked to accepted_month_end_close and verify the accepted version matches the delivered version. Check source-to-posting trace, all agreed statements and account reconciliations, authorization and disposition of actual exceptions, adjustment lineage and rework completeness. Do not count a close with unexplained discrepancies outside agreed acceptance criteria. Reject duplicate keys or double-counted revisions. | `intuit-bank-reconcile` `fidelis-service-agreement` |\n| `validate_resource_match` | Match resource amounts, allocation drivers and denominators by site, asset or supplier and actual interval before rolling up to the accounting period. Check shares, nested meter boundaries and supplier overlap. Flag incompatible or missing units, unsupported lifetime or hosting shares and data gaps. Do not claim a complete life-cycle inventory with unresolved material gaps. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 163
+              line: 8
+              column: 1
+            end:
+              offset: 224
+              line: 8
+              column: 62
+          text: "# Outsourced month-end ledger posting and bank reconciliation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24111
+              line: 208
+              column: 1
+            end:
+              offset: 24133
+              line: 208
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_5918"
+      source_span:
+        start:
+          offset: 7232
+          line: 71
+          column: 1
+        end:
+          offset: 7847
+          line: 71
+          column: 616
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_products"
+      identity_kind: "explicit"
+      unit_id: "normative_5918"
+      source_span:
+        start:
+          offset: 7848
+          line: 72
+          column: 1
+        end:
+          offset: 8148
+          line: 72
+          column: 301
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_5918"
+      source_span:
+        start:
+          offset: 8149
+          line: 73
+          column: 1
+        end:
+          offset: 8674
+          line: 73
+          column: 526
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_shared_work"
+      identity_kind: "explicit"
+      unit_id: "normative_13901"
+      source_span:
+        start:
+          offset: 13995
+          line: 174
+          column: 1
+        end:
+          offset: 14649
+          line: 174
+          column: 655
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_13901"
+      source_span:
+        start:
+          offset: 14650
+          line: 175
+          column: 1
+        end:
+          offset: 15317
+          line: 175
+          column: 668
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_host_network"
+      identity_kind: "explicit"
+      unit_id: "normative_13901"
+      source_span:
+        start:
+          offset: 15318
+          line: 176
+          column: 1
+        end:
+          offset: 15883
+          line: 176
+          column: 566
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_close"
+      identity_kind: "explicit"
+      unit_id: "normative_13901"
+      source_span:
+        start:
+          offset: 15884
+          line: 177
+          column: 1
+        end:
+          offset: 16469
+          line: 177
+          column: 586
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_24111"
+      source_span:
+        start:
+          offset: 24187
+          line: 212
+          column: 1
+        end:
+          offset: 24524
+          line: 212
+          column: 338
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_24111"
+      source_span:
+        start:
+          offset: 24525
+          line: 213
+          column: 1
+        end:
+          offset: 25036
+          line: 213
+          column: 512
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_match"
+      identity_kind: "explicit"
+      unit_id: "normative_24111"
+      source_span:
+        start:
+          offset: 25037
+          line: 214
+          column: 1
+        end:
+          offset: 25490
+          line: 214
+          column: 454
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5918"
+      source_span:
+        start:
+          offset: 5918
+          line: 56
+          column: 1
+        end:
+          offset: 5939
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5918"
+      source_span:
+        start:
+          offset: 5967
+          line: 60
+          column: 1
+        end:
+          offset: 7178
+          line: 67
+          column: 222
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_13901"
+      source_span:
+        start:
+          offset: 13901
+          line: 170
+          column: 1
+        end:
+          offset: 13941
+          line: 170
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24111"
+      source_span:
+        start:
+          offset: 24111
+          line: 208
+          column: 1
+        end:
+          offset: 24133
+          line: 208
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:09e2818fa971785cd860f790b5e6144b662f0766ada03a6affd3293c73079cd2"
+  generated_content_sha256: "sha256:61ebb76b5b1ab82533b221a363cf3745900656835785387723a278023a84e6b6"

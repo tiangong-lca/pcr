@@ -1,37 +1,101 @@
 schema_version: 1
-id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.foreign-exchange-services
+id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.foreign-exchange-services"
 title:
-  en-US: "Foreign exchange services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Retail travel-money exchange with staffed bureau collection"
+  zh-CN: "人工网点取钞的零售旅行外币兑换"
+version: "0.1.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "71592"
     title: "Foreign exchange services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  translation_review: "pending_independent_review"
+  classification_review:
+    status: "accepted"
+    reason: "CPC 3.0 subclass 71592 includes bureau currency exchange. The proposed narrower route covers UK online GBP prepayment for physical travel banknotes in one foreign currency with full staffed bureau handover. Filed annual accounts establish actual retail FX operations and aggregate settlement accounting. The same entity's online terms establish this service route and its conditions."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  verified_identity_support:
+    lookup_mode: "archived_direct_read"
+    source_ref: "docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json"
+    source_sha256: "a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145"
+    flow_property_uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    unit_group_uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+    reference_unit: "Item(s)"
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "collected_exchange"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify a product flow scoped to one completed prepaid UK staffed collection for physical banknotes in one foreign currency. The verified count property and unit group do not identify the exchange."
+      - row_id: "order_electricity"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify actual order-system supply geography, voltage and native measurement basis when applicable."
+      - row_id: "order_hosting"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify the provider's actual virtual compute configuration, boundary and instance-time basis when applicable."
+      - row_id: "bureau_electricity"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify actual bureau supply geography, voltage and native measurement basis."
+      - row_id: "bureau_terminal"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify the actual point-of-sale device and compatible manufacture inventory."
+      - row_id: "bureau_envelope"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify actual envelope construction and matching product inventory if used."
+      - row_id: "bureau_receipt_paper"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify actual thermal paper grade and matching product inventory if used."
+      - row_id: "waste_envelope"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify actual paper envelope waste composition and treatment route if present."
+      - row_id: "stock_road_transport"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify actual transport mode, vehicle and supplier coverage before choosing a compatible tonne-kilometre flow."
+  unresolved_evidence:
+    - "Company reporting and route terms do not establish a particular completed staffed collection or its quantities. The first dataset requires linked order, payment and full staffed handover evidence for each eligible order and matched actual resource records."
+    - "No cited source supplies compatible route-specific per-order physical quantities or ranges. Obtain bureau, premises, order-system, asset, supplies, waste and stock-supplier records with disclosed boundaries, stock provenance and defensible allocation."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T19:08:16Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-028.md#cpc-71592
+    code: "71592"
+    mapping_type: narrower
+    scope: One completed online GBP-prepaid retail order for physical foreign travel banknotes in one currency, fully handed over to eligible customer by a staffed UK currency bureau and evidenced by its matched actual records.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-028.json
+updated_at_utc: "2026-12-02T19:05:14.095Z"

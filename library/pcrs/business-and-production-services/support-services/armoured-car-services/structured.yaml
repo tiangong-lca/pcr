@@ -1,10 +1,707 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85240"
-  title: "Armoured car services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.armoured-car-services"
+  classification_refs: "CPC 3.0 85240 Armoured car services, narrower scope"
+  covered_products: "Accepted third-party domestic US armoured road carriage of currency, accounted for using a comparable aggregate environmental inventory"
+  excluded_products: "General freight, independent guarding, vault or cash-processing services, cash ownership or production, financial transactions and carriage supplied by the client itself"
+  representative_product: "One distinct contracted and recipient-accepted armoured currency carriage service"
+  production_route: "Verify eligibility and distinct carrier role, substantiate performed carriage and acceptance, reconcile activity and resources at pool level, and report one normalized unit"
+  market_state: "Contracted service performed and accepted, with closure and corrections reflected in the aggregated evidence"
+functional_unit:
+  what: "Supply an independently contracted armoured carriage service for domestic US currency transport with recipient acceptance"
+  how_much: "One distinct accepted carriage service, used as the normalization unit for a comparable pool"
+  how_well: "Confirm independent physical carrier and custody roles, matched verified recipient acceptance, and compatible aggregate activity and resource coverage"
+  how_long_or_cycle: "From attributable provision of the contracted carriage service through reconciled recipient acceptance and associated administrative closeout, with the pool confirmed closed"
+  reference_flow_link: "accepted_currency_carriage"
+system_boundary:
+  rules:
+    - rule_id: boundary_roles
+      applies_to: "provide_carriage"
+      rule: "Include contracted carrier-side armoured physical carriage in custody without economic ownership. Exclude general freight, standalone guarding, independent storage, cash handling outside carriage, and financial activity."
+      source_ids:
+        - unsd-cpc3-85240
+        - federal-reserve-oig-2018-overview
+        - fincen-custody-role
+    - rule_id: boundary_resources
+      applies_to: "provide_carriage"
+      rule: "Include attributable pooled vehicle energy and vehicle life-cycle resources and separately documented purchased services. Distinguish direct carrier operation from the supply of vehicle and energy assets. Account for supplier-supplied work only once."
+      source_ids:
+        - ghgp-product-standard
+    - rule_id: boundary_closeout
+      applies_to: "reconcile_accepted_services"
+      rule: "Include actual attributable carrier office support and closure administration. Recipient acceptance defines output eligibility. Client-side or recipient-side activities remain outside the carrier inventory."
+      source_ids:
+        - federal-reserve-oig-2018-overview
+        - ghgp-product-standard
+    - rule_id: boundary_disclosure
+      applies_to: "all inventory rows"
+      rule: "Use pre-aggregated environmental and verified count evidence only. Withhold results and input breakdowns when overlapping outputs, small groups or external linkage would expose individual service activity, schedules, locations, identities, cargo details or protective operations."
+      source_ids:
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Verified eligibility of a third-party domestic US armoured currency carriage population within a defined comparable accounting pool"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Carrier-side vehicle energy and attributable vehicle life-cycle share, contracted inputs and actual administrative support necessary to provide and close the scoped carriage service"
+  recursive_input_rule: "Link each actual purchased component once at verified supplier boundaries. Exclude internal duplication of supplier inventories, vehicle assets and energy."
+  upstream_dataset_requirement: "Match physical unit, resource or asset category, and included stages with the provider's aggregate input. Use dataset compatibility evidence that does not expose supply sites or equipment specifications."
+  disclosure: "Declare country, service class, pooled normalization and allocation methods, boundary exclusions and material gaps. Report aggregate environmental results with evidence of non-identifiability. Retain no operational descriptors or transaction links in the study package."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted domestic third-party armoured currency carriage service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Country-level domestic market and eligible service class"
+    - "confirmed independent carrier and custody scope"
+    - "independently reconciled pooled receipt and closure count"
+    - "pool comparability and exclusions"
+    - "evidence of measured resource and supplier boundaries"
+    - "physical allocation basis"
+    - "aggregate disclosure controls and material gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_carriage
+    applies_to: "accepted_currency_carriage"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one distinct accepted service. Corrected records, multiple administrative entries and repeated submissions for the same service add no output. The count is separate from currency, vehicles, contract fees and asset shares."
+  - id: measure_vehicle_energy
+    applies_to: "carriage_diesel"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Use documented pooled consumption of the specific energy carrier in MJ. Convert from measured physical quantities only with a documented compatible energy basis. A cost or transport count does not measure resource use."
+  - id: measure_vehicle_share
+    applies_to: "vehicle_asset_share"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Express the attributable share of compatible vehicle manufacture and end-of-life coverage as a fractional vehicle equivalent. Maintain the verified life-cycle allocation basis inside the pooled accounting records. This input is not a service count."
+  - id: measure_office_electricity
+    applies_to: "closeout_office_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use reconciled metered office kWh and a documented allocable workload fraction on the same resource scope. Use pre-aggregated accounting data."
+process_map:
+  - id: provide_carriage
+    name: "Provide contracted armoured currency carriage"
+    inclusion: "required"
+    inclusion_condition: "Actual eligible carrier work with a separately established pooled physical resource boundary"
+    role: "Account for attributable carriage resources at an aggregate level"
+    quantitative_reference: "Per accepted_currency_carriage"
+  - id: reconcile_accepted_services
+    name: "Reconcile the accepted carriage population"
+    inclusion: "required"
+    inclusion_condition: "Recipient acceptance and closure evidenced through a reconciled pool"
+    role: "Account for closing activities and verify the distinct service count"
+    quantitative_reference: "accepted_currency_carriage"
+process_inventory:
+  - id: provide_carriage
+    label: "Provide contracted armoured currency carriage"
+    inputs:
+      product:
+        - row_id: carriage_diesel
+          role: "Pooled vehicle energy from road diesel"
+          name: "Road diesel fuel supplied to carriage operations"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include this single fuel exchange only where verified aggregate consumption and a compatible fuel inventory substantiate it. This card establishes the measurement for that exchange. Other evidenced energy carriers use individually matched exchanges."
+          amount:
+            expression: "Use attributable pooled diesel energy in MJ from cp_vehicle_energy on a documented energy basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_vehicle_energy
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: vehicle_asset_share
+          role: "Allocated vehicle asset"
+          name: "Road vehicle asset for carriage operations"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include a fractional generic vehicle equivalent for the eligible resource pool when the provider can substantiate its life-cycle allocation and compatible manufacture and end-of-life coverage. Retain the accounted coverage as evidence and avoid duplicating a purchased vehicle or service inventory."
+          amount:
+            expression: "Use the pooled attributable vehicle equivalents established by cp_vehicle_asset from documented service-life allocation shares and normalize by the eligible carriage count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_vehicle_asset
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_accepted_services
+    label: "Reconcile the accepted carriage population"
+    inputs:
+      product:
+        - row_id: closeout_office_electricity
+          role: "Carrier closeout office electricity"
+          name: "Grid electricity delivered to the carrier's office operation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include separately attributable carrier office electricity for the service's administrative documentation and reconciliation. Reconcile shared office loads and outsourced coverage."
+          amount:
+            expression: "Use metered aggregate kWh and the compatible documented allocation share from cp_closeout_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closeout_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_currency_carriage
+          role: "Accepted domestic armoured currency carriage"
+          name: "Accepted domestic third-party armoured currency carriage service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the normalized service only where actual eligible carriage and recipient acceptance are verified and the closed pool is reconciled. Store the reference quantity without an individual service locator."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accepted_carriage
+              source_ids:
+                - unsd-cpc3-85240
+                - federal-reserve-oig-2018-overview
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "directly measured and purchased resources"
+    rule: "Subdivide by evidenced resource and contracted scope. Attribute directly measured eligible resources and reconcile purchased components against existing coverage."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_shared
+    applies_to: "shared vehicle, office and supplier resources"
+    rule: "Allocate an indivisible physical total using a reconciled pooled driver that demonstrably tracks use of that resource. Apply the documented vehicle life-cycle share to compatible asset coverage. Use a positive denominator covering all relevant uses and reconcile assigned and residual quantities. Exclude fees or cargo value as allocation drivers."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_incomplete
+    applies_to: "adjustments and unsuccessful service attempts"
+    rule: "Keep verified eligible-class work from closed unsuccessful services in the same representative pool and count those services as zero. Attribute rework and corrections to the same output and reconcile the final status once. Separate resources for different services and disclose material unresolved cases."
+    source_ids:
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_vehicle_energy
+      process_id: "provide_carriage"
+      flow_role: "carriage_diesel"
+      record_type: "Aggregate physical energy attestation"
+      raw_fields: "Pooled physical quantity, documented energy basis, resource coverage, allocated share and overlap disposition"
+      collection_method: "Obtain verified consumption in aggregate form and apply the compatible documented conversion and physical attribution"
+      unit: "MJ"
+      frequency: "Each closed pooled accounting set"
+      temporal_coverage: "Scope consistent with the accepted population"
+      site_scope: "Anonymous eligible carrier pool"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Audited aggregate consumption and compatible energy factors with duplication checks"
+    - protocol_id: cp_vehicle_asset
+      process_id: "provide_carriage"
+      flow_role: "vehicle_asset_share"
+      record_type: "Aggregate asset allocation attestation"
+      raw_fields: "Attributable pooled vehicle-equivalent quantity, approved allocation evidence and overlapping asset coverage"
+      collection_method: "Verify the operator's pooled manufacture and end-of-life coverage and compatible proportional life-cycle allocation without copying asset records"
+      unit: "Item(s)"
+      frequency: "Each closed pooled accounting set"
+      temporal_coverage: "Aligned service coverage on the asset allocation basis"
+      site_scope: "Anonymous eligible carrier pool"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Approved aggregate allocation share and compatible asset inventory evidence"
+    - protocol_id: cp_closeout_power
+      process_id: "reconcile_accepted_services"
+      flow_role: "closeout_office_electricity"
+      record_type: "Aggregate office resource and workload attestation"
+      raw_fields: "Pooled meter kWh, documented workload share, included activities and purchased overlap"
+      collection_method: "Verify the pooled attributable electricity and reconcile scope with other supplies"
+      unit: "kWh"
+      frequency: "Each closed pooled accounting set"
+      temporal_coverage: "Scope consistent with the accepted population"
+      site_scope: "Anonymous carrier office pool"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered aggregate scope, compatible physical allocation and supplier coverage"
+    - protocol_id: cp_accepted_carriage
+      process_id: "reconcile_accepted_services"
+      flow_role: "accepted_currency_carriage"
+      record_type: "Custodian-attested pooled service acceptance"
+      raw_fields: "Aggregate eligible distinct service count, scope and verified closure or unresolved status indicator"
+      collection_method: "Obtain evidence that the custodian independently reconciled confirmed recipient acceptance and removed duplicate records before aggregation"
+      unit: "Item(s)"
+      frequency: "Each closed pooled accounting set"
+      temporal_coverage: "Confirmed closure on the same pooled accounting basis"
+      site_scope: "Country-only domestic service scope and anonymous provider pool"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Attested aggregate count and matching perimeter with no individually attributable data"
+  calculation_rules:
+    - id: count_eligible
+      applies_to: "accepted_currency_carriage"
+      rule: "Count 1 Item(s) per distinct eligible contracted and accepted service in the custodian's aggregate population. Count confirmed failures as zero and track unresolved coverage separately."
+      inputs:
+        - "cp_accepted_carriage and independently reconciled aggregate status evidence"
+      output: "Positive eligible normalization count"
+      source_ids:
+        - unsd-cpc3-85240
+        - federal-reserve-oig-2018-overview
+    - id: calculate_shares
+      applies_to: "carriage_diesel, vehicle_asset_share, closeout_office_electricity"
+      rule: "Use the attributable pooled physical total for each exchange. Apply the compatible resource or life-cycle share where necessary. Reconcile the result with separately supplied resource coverage."
+      inputs:
+        - cp_vehicle_energy
+        - cp_vehicle_asset
+        - "cp_closeout_power and compatible allocation evidence"
+      output: "Nonoverlapping physical quantities by exchange"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Divide each reconciled pooled physical total once by the matching positive count of distinct accepted services. Restrict disclosure to aggregate environmental results shown to be non-identifying."
+      inputs:
+        - "Verified aggregate resource quantities and eligible acceptance count from cp_accepted_carriage"
+      output: "Inventory per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_scope
+      applies_to: "provide_carriage"
+      requirement: "Verify domestic eligibility, third-party carriage, custody without economic ownership, and coverage of resources from eligible assets and activities without individual locators."
+      evidence: "Scope and aggregate provider attestations"
+    - id: quality_acceptance
+      applies_to: "accepted_currency_carriage"
+      requirement: "Verify actual accepted service count and deduplication with compatible aggregate data. Keep confirmed failures and unresolved results distinct."
+      evidence: "cp_accepted_carriage and closed scope evidence"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Verify physical units, compatible pooled coverage, allocation and supplier overlap. Check retention and disclosure of identifiers and potential reconstruction before publishing."
+      evidence: "Resource and supplier attestations, allocation record and disclosure review"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "provide_carriage"
+    rule: "Verify actual armoured physical currency carriage by an independent provider in the domestic US scope and distinguish other security, freight and financial activities."
+    source_ids:
+      - unsd-cpc3-85240
+      - federal-reserve-oig-2018-overview
+      - fincen-custody-role
+  - rule_id: validate_output
+    applies_to: "accepted_currency_carriage"
+    rule: "Require 1 Item(s) for the eligible declared reference and a positive independently reconciled count for the same pool as the foreground. Reject using invoices, shipment value or public audit totals as evidence of accepted output."
+    source_ids:
+      - unsd-cpc3-85240
+      - federal-reserve-oig-2018-overview
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Verify actual compatible nonoverlapping physical quantities and aggregate boundaries. Flag material gaps, monetary proxies and any study information that would permit reconstruction of individual services, activity or equipment."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Pooled environmental inventory for one accepted domestic third-party armoured currency carriage service"
+  downstream_use: "background_dataset"
+  allowed_use: "Environmental accounting for comparable aggregated carriage service with evidenced acceptance and resource boundaries"
+  excluded_use: "Operational characterization, security analysis, individual transport information, equipment performance, cash operations and financial or legal advice"
+  required_metadata: "Country-level scope, accepted-service basis, anonymous pool conditions, supply coverage, physical allocation and disclosure review"
+  required_quality_disclosure: "Aggregate evidence gaps and uncertainty, incompatible scopes, excluded services and basis for showing that disclosure cannot identify individual services or operations"
+  update_trigger: "Material change in accounting scope, accepted count criteria, pooled representativeness or resource coverage"
+data_sources:
+  - id: "unsd-cpc3-85240"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, p.448, subclasses 85240 and 85250. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=448"
+    used_for: "Armoured bank currency collection and delivery and distinction from standalone guarding"
+  - id: "federal-reserve-oig-2018-overview"
+    type: "literature"
+    reference: "Federal Reserve Office of Inspector General, 2018-FMIC-B-021, 3 December 2018, official overview opening on contracted carriage, actual aggregate services and audit scope. https://oig.federalreserve.gov/reports/board-rbops-currency-shipments-dec2018.htm"
+    used_for: "Historical evidence of purchased and performed service at portfolio level"
+  - id: "fincen-custody-role"
+    type: "official_guidance"
+    reference: "Financial Crimes Enforcement Network, FIN-2014-R010, 24 September 2014, physical carriage and custodial interest discussion in sections 1 and 3(a). https://www.fincen.gov/resources/statutes-regulations/administrative-rulings/administrative-ruling-application-fincen"
+    used_for: "Carrier role limited to physical carriage and custody, as distinct from economic ownership and other services"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Environmental boundary, physical attribution, data collection and allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6349ea870e9e6f3fd4c21db6de8eb1a121ec802d1e9a67a1d018ec5c715e6dfe"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5762"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5762
+          line: 59
+          column: 1
+        end:
+          offset: 8399
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Verified eligibility of a third-party domestic US armoured currency carriage population within a defined comparable accounting pool |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Carrier-side vehicle energy and attributable vehicle life-cycle share, contracted inputs and actual administrative support necessary to provide and close the scoped carriage service |\n| recursive_input_rule | Link each actual purchased component once at verified supplier boundaries. Exclude internal duplication of supplier inventories, vehicle assets and energy. |\n| upstream_dataset_requirement | Match physical unit, resource or asset category, and included stages with the provider's aggregate input. Use dataset compatibility evidence that does not expose supply sites or equipment specifications. |\n| disclosure | Declare country, service class, pooled normalization and allocation methods, boundary exclusions and material gaps. Report aggregate environmental results with evidence of non-identifiability. Retain no operational descriptors or transaction links in the study package. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_roles` | provide_carriage | Include contracted carrier-side armoured physical carriage in custody without economic ownership. Exclude general freight, standalone guarding, independent storage, cash handling outside carriage, and financial activity. | `unsd-cpc3-85240` `federal-reserve-oig-2018-overview` `fincen-custody-role` |\n| `boundary_resources` | provide_carriage | Include attributable pooled vehicle energy and vehicle life-cycle resources and separately documented purchased services. Distinguish direct carrier operation from the supply of vehicle and energy assets. Account for supplier-supplied work only once. | `ghgp-product-standard` |\n| `boundary_closeout` | reconcile_accepted_services | Include actual attributable carrier office support and closure administration. Recipient acceptance defines output eligibility. Client-side or recipient-side activities remain outside the carrier inventory. | `federal-reserve-oig-2018-overview` `ghgp-product-standard` |\n| `boundary_disclosure` | all inventory rows | Use pre-aggregated environmental and verified count evidence only. Withhold results and input breakdowns when overlapping outputs, small groups or external linkage would expose individual service activity, schedules, locations, identities, cargo details or protective operations. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 190
+              line: 9
+              column: 1
+            end:
+              offset: 239
+              line: 9
+              column: 50
+          text: "# Domestic third-party armoured currency carriage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5762
+              line: 59
+              column: 1
+            end:
+              offset: 5783
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_13236"
+      family: "allocation"
+      span:
+        start:
+          offset: 13236
+          line: 166
+          column: 1
+        end:
+          offset: 14460
+          line: 174
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | directly measured and purchased resources | Subdivide by evidenced resource and contracted scope. Attribute directly measured eligible resources and reconcile purchased components against existing coverage. | `ghgp-product-standard` |\n| `allocate_shared` | shared vehicle, office and supplier resources | Allocate an indivisible physical total using a reconciled pooled driver that demonstrably tracks use of that resource. Apply the documented vehicle life-cycle share to compatible asset coverage. Use a positive denominator covering all relevant uses and reconcile assigned and residual quantities. Exclude fees or cargo value as allocation drivers. | `ghgp-product-standard` |\n| `allocate_incomplete` | adjustments and unsuccessful service attempts | Keep verified eligible-class work from closed unsuccessful services in the same representative pool and count those services as zero. Attribute rework and corrections to the same output and reconcile the final status once. Separate resources for different services and disclose material unresolved cases. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 190
+              line: 9
+              column: 1
+            end:
+              offset: 239
+              line: 9
+              column: 50
+          text: "# Domestic third-party armoured currency carriage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 13236
+              line: 166
+              column: 1
+            end:
+              offset: 13276
+              line: 166
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20235"
+      family: "validation"
+      span:
+        start:
+          offset: 20235
+          line: 203
+          column: 1
+        end:
+          offset: 21261
+          line: 211
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | provide_carriage | Verify actual armoured physical currency carriage by an independent provider in the domestic US scope and distinguish other security, freight and financial activities. | `unsd-cpc3-85240` `federal-reserve-oig-2018-overview` `fincen-custody-role` |\n| `validate_output` | accepted_currency_carriage | Require 1 Item(s) for the eligible declared reference and a positive independently reconciled count for the same pool as the foreground. Reject using invoices, shipment value or public audit totals as evidence of accepted output. | `unsd-cpc3-85240` `federal-reserve-oig-2018-overview` |\n| `validate_inventory` | all inventory rows | Verify actual compatible nonoverlapping physical quantities and aggregate boundaries. Flag material gaps, monetary proxies and any study information that would permit reconstruction of individual services, activity or equipment. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 190
+              line: 9
+              column: 1
+            end:
+              offset: 239
+              line: 9
+              column: 50
+          text: "# Domestic third-party armoured currency carriage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20235
+              line: 203
+              column: 1
+            end:
+              offset: 20257
+              line: 203
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_5762"
+      source_span:
+        start:
+          offset: 7054
+          line: 74
+          column: 1
+        end:
+          offset: 7394
+          line: 74
+          column: 341
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_5762"
+      source_span:
+        start:
+          offset: 7395
+          line: 75
+          column: 1
+        end:
+          offset: 7717
+          line: 75
+          column: 323
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_5762"
+      source_span:
+        start:
+          offset: 7718
+          line: 76
+          column: 1
+        end:
+          offset: 8042
+          line: 76
+          column: 325
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_5762"
+      source_span:
+        start:
+          offset: 8043
+          line: 77
+          column: 1
+        end:
+          offset: 8397
+          line: 77
+          column: 355
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_13236"
+      source_span:
+        start:
+          offset: 13349
+          line: 170
+          column: 1
+        end:
+          offset: 13605
+          line: 170
+          column: 257
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_13236"
+      source_span:
+        start:
+          offset: 13606
+          line: 171
+          column: 1
+        end:
+          offset: 14051
+          line: 171
+          column: 446
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_incomplete"
+      identity_kind: "explicit"
+      unit_id: "normative_13236"
+      source_span:
+        start:
+          offset: 14052
+          line: 172
+          column: 1
+        end:
+          offset: 14458
+          line: 172
+          column: 407
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_20235"
+      source_span:
+        start:
+          offset: 20330
+          line: 207
+          column: 1
+        end:
+          offset: 20617
+          line: 207
+          column: 288
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_20235"
+      source_span:
+        start:
+          offset: 20618
+          line: 208
+          column: 1
+        end:
+          offset: 20956
+          line: 208
+          column: 339
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_20235"
+      source_span:
+        start:
+          offset: 20957
+          line: 209
+          column: 1
+        end:
+          offset: 21259
+          line: 209
+          column: 303
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5762"
+      source_span:
+        start:
+          offset: 5762
+          line: 59
+          column: 1
+        end:
+          offset: 5783
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5762"
+      source_span:
+        start:
+          offset: 5811
+          line: 63
+          column: 1
+        end:
+          offset: 6981
+          line: 70
+          column: 287
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_13236"
+      source_span:
+        start:
+          offset: 13236
+          line: 166
+          column: 1
+        end:
+          offset: 13276
+          line: 166
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20235"
+      source_span:
+        start:
+          offset: 20235
+          line: 203
+          column: 1
+        end:
+          offset: 20257
+          line: 203
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6349ea870e9e6f3fd4c21db6de8eb1a121ec802d1e9a67a1d018ec5c715e6dfe"
+  generated_content_sha256: "sha256:79246a7def721b713fe841a5b1ee5a6d191d32b91993f00a0751ebd0f584a237"

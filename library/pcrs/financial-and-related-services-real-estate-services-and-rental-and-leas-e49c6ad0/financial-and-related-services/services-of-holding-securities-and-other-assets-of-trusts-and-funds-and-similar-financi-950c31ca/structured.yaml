@@ -1,10 +1,810 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71702"
-  title: "Services of holding securities and other assets of trusts and funds and similar financial entities"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.services-of-holding-securities-and-other-assets-of-trusts-and-funds-and-similar-financi-950c31ca"
+  classification_refs: "CPC 3.0 71702, narrower association"
+  covered_products: "Pooled listed-equity holding and audited annual reporting for beneficial unitholders by a separate passive index-replicating unit investment trust"
+  excluded_products: "Discretionary investment management, controlling-interest holding companies, provider custody and brokerage as reference products, independent advice, underwriting, marketing and secondary-market intermediation"
+  representative_product: "One documented full fiscal year of holding by one passive equity index-replicating unit investment trust with the corresponding signed and issued independent financial audit and annual report"
+  production_route: "Maintain segregated trust holdings and records → process necessary mandate-bound changes → reconcile, audit and issue the annual report"
+  market_state: "Completed ongoing holding service for the trust's beneficial unitholders with an issued annual report"
+functional_unit:
+  what: "Hold a pooled portfolio of listed securities under one qualifying passive trust mandate and deliver audited annual reporting to its beneficial unitholders"
+  how_much: "One completed full fiscal-year holding and reporting cycle for one identified trust"
+  how_well: "Verify actual holdings and reporting scope, absence of discretionary management, reconciliation of opening and closing records, and a signed independent audit and issued annual report for the same trust and period"
+  how_long_or_cycle: "From the opening of the full fiscal year through its close, with attributable work to complete the corresponding audit and issue that year's annual report included with the same cycle"
+  reference_flow_link: "trust_annual_holding"
+system_boundary:
+  rules:
+    - rule_id: boundary_trust_delivery
+      applies_to: "trust and trustee"
+      rule: "Include attributable holding oversight, segregated record maintenance, reconciliation, administration of trust asset events and investor reporting for the fiscal interval. Include preparation, financial audit and issue of that year's annual report through evidenced delivery. Assign post-close work by the fiscal year served. Exclude establishment and liquidation of the trust and general marketing and distribution."
+      source_ids:
+        - sec-spdr-fy2026-audited-report
+        - sec-spdr-us-prospectus-2026
+    - rule_id: boundary_passive_processing
+      applies_to: "mandate-bound trust work"
+      rule: "Include actual work to implement a verified index, corporate-action or trust-rule trigger and trust-side booking or reconciliation of necessary in-kind and cash movements. Document the rule and the linked event or raise an unresolved scope gap. Exclude discretionary selection, authorized participants' own sourcing and hedging, investor trading and advice, investee production and lifecycle effects, and bank custody or brokerage supplied to unrelated accounts."
+      source_ids:
+        - unsd-cpc3-trust-holding-2025
+        - sec-spdr-us-prospectus-2026
+        - sec-spdr-fy2026-audited-report
+    - rule_id: boundary_financial_ledger
+      applies_to: "trust accounting records"
+      rule: "Use securities, distributions, net asset values, unit and trade volumes, transaction consideration and fees to reconcile holdings or document contractual context. Exclude them as inventory exchanges, physical quantities or factors for allocating physical work."
+      source_ids:
+        - sec-spdr-fy2026-audited-report
+    - rule_id: boundary_provider_scope
+      applies_to: "actual delivery chain"
+      rule: "Screen trustee and supplier work for material electricity, computing and hosting, facilities, equipment, supplies, travel and waste. Resolve actual resource exchanges or the matching purchased service once per supplier and task interval. Separately justified omissions require an explicit coverage statement."
+      source_ids:
+        - sec-spdr-fy2026-audited-report
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "An operating unit investment trust has an identifiable opening portfolio, beneficial interests and a governing passive mandate for a full fiscal reporting year"
+  starting_condition_role: "The opening register, preceding closing reconciliation and governing mandate establish the cohort and its prior balance"
+  product_classification_scope: "Pooled listed-equity holding for the trust's own beneficial unitholders, completed with audited annual reporting"
+  recursive_input_rule: "Carry forward opening securities and book balances as accounting context. Exclude the previous trust-year service and underlying securities as inventory inputs. Attach separately attributable supplier work once through its matched inventory or its resolved resource exchanges."
+  upstream_dataset_requirement: "Match actual electricity delivery points and provider geography, interval and supplied tasks. Include material upstream goods, equipment use, utilities, services and waste treatment for the included operations."
+  disclosure: "Trust and fiscal dates, permitted adjustment scope, attributable post-close work, roles and sites, financial context exclusions, supplier overlaps, gaps and observation cutoff"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Audited annual passive unit investment trust holding and reporting cycle"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "trust legal and reporting identifiers"
+    - "governing jurisdiction and mandate edition"
+    - "named index and permitted adjustment scope"
+    - "asset scope and beneficial ownership structure"
+    - "trustee and delegated provider roles"
+    - "fiscal start and end and date convention"
+    - "signed audit date and annual report issue evidence"
+    - "delivery sites and provider coverage"
+    - "material omissions and observation cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count exactly one distinct trust and completed full fiscal year with its signed financial audit and issued annual report. Attribute post-close work needed for that report to the original trust-year."
+  - id: electricity_energy
+    applies_to: "trustee electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Keep the native reading and supply scope. Convert attributable kWh to MJ exactly using 1 kWh = 3.6 MJ."
+process_map:
+  - id: hold
+    name: "Trust holding and account operations"
+    inclusion: "required"
+    inclusion_condition: "Actual segregated pooled holding, ongoing oversight, custody and accounting for the identified fiscal year"
+    role: "foreground operations"
+    quantitative_reference: "per declared reference flow"
+  - id: conform
+    name: "Mandate-bound event processing"
+    inclusion: "conditional"
+    inclusion_condition: "Actual conformity work or trust-side processing of qualifying transactions under documented trust rules"
+    role: "foreground support"
+    quantitative_reference: "per declared reference flow"
+  - id: report
+    name: "Annual reconciliation, audit and report issue"
+    inclusion: "required"
+    inclusion_condition: "Close the trust accounts and issue the annual report with an independent financial audit for the same fiscal interval"
+    role: "foreground completion"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: hold
+    label: "Trust holding and account operations"
+    inputs:
+      product:
+        - row_id: trustee_electricity
+          role: "Trustee operations electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Include actual electricity serving trustee work for this trust-year, including attributable closing work after fiscal end. Split by actual supply and keep a record of tasks already covered by external inventories."
+          amount:
+            expression: "Convert measured or causally allocated electricity once per meter and supply interval. Reconcile the attributable fraction to the measured total."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trustee_power
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: securities_custody
+          role: "Purchased securities custody"
+          name: "Trust securities custody service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use this row when custody of the trust's actual holdings can be isolated within the provider's delivery by account, tasks and interval. Check overlap with bank accounting, transfer agency and related service scopes."
+          amount:
+            expression: "Count the identified custody delivery for the provider coverage interval. If a matching delivery is shared, use its verified attributable resource share with the declared provider unit."
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - sec-spdr-fy2026-audited-report
+                - sec-spdr-us-prospectus-2026
+            ranges: []
+        - row_id: trust_recordkeeping
+          role: "Purchased trust accounting"
+          name: "Trust accounting service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use this row for separately documented delegated accounting. Tie it to the actual trust ledger and resource coverage. Inventory separately evidenced transfer agency or applicable filing work as its own service only when excluded from the accounting supplier inventory."
+          amount:
+            expression: "Count the identified accounting delivery during the provider coverage interval. If a matching delivery is shared, use its verified attributable resource share with the declared provider unit."
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accounting
+              source_ids:
+                - sec-spdr-fy2026-audited-report
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: conform
+    label: "Mandate-bound event processing"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: report
+    label: "Annual reconciliation, audit and report issue"
+    inputs:
+      product:
+        - row_id: financial_statement_audit
+          role: "Purchased independent audit of annual financial statements"
+          name: "Annual trust financial statement audit service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include the provider's verified work for the signed financial audit of the declared trust-year. Separate unrelated audit work and trustee preparation."
+          amount:
+            expression: "Count one signed audit delivery for the trust-year. If a matching supplier inventory covers several deliveries, link the evidenced resource share for this audit in the provider unit."
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_financial_audit
+              source_ids:
+                - sec-spdr-fy2026-audited-report
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: trust_annual_holding
+          role: "Audited annual trust holding and reporting"
+          name: "Audited annual passive unit investment trust holding and reporting cycle"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Issue the single service output after verifying the actual full holding interval, signed audit and corresponding report issuance."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trust_year
+              source_ids:
+                - sec-spdr-fy2026-audited-report
+                - sec-spdr-us-prospectus-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_then_causal
+    applies_to: "resources shared across trusts, processes or accounting periods"
+    rule: "Subdivide and assign dedicated records directly. For the residual shared resource, use a documented physical or operational relationship such as measured occupied equipment time for that equipment or metered compute workload for the relevant infrastructure. Reconcile numerator and denominator against the same provider, equipment, task scope and interval. Test material sensitivity to the choice of driver. Escalate a missing causal basis as a data gap."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocate_single_service
+    applies_to: "trust's fiscal-year output"
+    rule: "Annual reporting completes the one holding service. Identify accounts, book-entry units, transfers, fees, holdings, income and distributions as reconciliation or scope evidence. Exclude these entries and their value or count from co-product allocation and electricity or workload allocation."
+    source_ids:
+      - sec-spdr-fy2026-audited-report
+      - ghg-protocol-product-2011
+  - rule_id: allocate_provider_once
+    applies_to: "delegated tasks and supplier inventories"
+    rule: "Record each supplier and subcontracted task with one inventory owner. For fully matched deliveries choose the supplier inventory or the underlying reconciled resource records. Where more than one source represents a delivery, allocate disjoint tasks or intervals with an explicit coverage reconciliation."
+    source_ids:
+      - sec-spdr-fy2026-audited-report
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_trustee_power
+      process_id: "hold"
+      flow_role: "trustee_electricity"
+      record_type: "meter_and_workload_record"
+      raw_fields: "supply identifier, geography, voltage, meter interval, kWh, task and trust-year tags, attributable and total causal activity, excluded supplier coverage"
+      collection_method: "Collect meter data and matched workload records for the same scope. Subdivide dedicated use and reconcile shared use."
+      unit: "kWh recorded and MJ reported"
+      frequency: "each nonoverlapping supply interval"
+      temporal_coverage: "fiscal year and identifiable same-year close work after fiscal end"
+      site_scope: "actual trustee sites and metered infrastructure"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter or utility evidence and task-level activity reconciliation"
+    - protocol_id: cp_custody
+      process_id: "hold"
+      flow_role: "securities_custody"
+      record_type: "provider_delivery_record"
+      raw_fields: "provider, segregated trust account key, custody tasks, delivery bounds, count, supply sites, subcontractors, attributable activity, duplicate exclusions"
+      collection_method: "Reconcile custody records and service schedule with provider inventory for actual custody only."
+      unit: "item"
+      frequency: "each evidenced delivery interval"
+      temporal_coverage: "custody attributable to the trust-year"
+      site_scope: "supplying custody sites and in-scope providers"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "segregated custody ledger, provider scope and an inventory coverage reconciliation"
+    - protocol_id: cp_accounting
+      process_id: "hold"
+      flow_role: "trust_recordkeeping"
+      record_type: "provider_delivery_record"
+      raw_fields: "provider, trust ledger key, task scope, count and dates, supplying sites, shared workloads and subcontract coverage"
+      collection_method: "Trace actual ledger services and compare provider boundaries with custody, transfer agency and trustee records."
+      unit: "item"
+      frequency: "each evidenced delivery interval"
+      temporal_coverage: "accounting for the trust-year through its attributable close"
+      site_scope: "actual supplying accounting sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "service schedule, delivery or work evidence and supplier coverage"
+    - protocol_id: cp_mandate_events
+      process_id: "conform"
+      flow_role: "mandate-bound processing evidence"
+      record_type: "trigger_and_task_record"
+      raw_fields: "trust-year key, event key, governing trigger, tasks, responsible party, timestamp, processing work, overlap exclusion"
+      collection_method: "Reconcile the recorded index, corporate action or trust-rule trigger to trust records and actual work. Keep counts and financial settlement amounts as control records."
+      unit: "task activity in its native physical unit when measured"
+      frequency: "each evidenced qualifying event"
+      temporal_coverage: "attributable work within the cycle and corresponding close"
+      site_scope: "trustee and verified suppliers"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "contemporaneous trigger, task record and holding or settlement reconciliation"
+    - protocol_id: cp_financial_audit
+      process_id: "report"
+      flow_role: "financial_statement_audit"
+      record_type: "audit_delivery_record"
+      raw_fields: "signing firm, report and period, opinion scope, sign date, completion count, provider tasks, sites, workloads and subcontract coverage"
+      collection_method: "Match the signed audit to the trust statements and actual provider resource data. Separate trustee preparation and audits of other periods or entities."
+      unit: "item"
+      frequency: "once per completed matching annual audit"
+      temporal_coverage: "attributable audit work through delivery"
+      site_scope: "actual auditor and in-scope supplier sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "signed opinion, engagement or delivery scope and supplier inventory"
+    - protocol_id: cp_trust_year
+      process_id: "report"
+      flow_role: "trust_annual_holding"
+      record_type: "fiscal_close_and_publication_record"
+      raw_fields: "trust identity, mandate and amendments, fiscal dates, opening and closing reconciliations, audit signature, issue evidence and observation cutoff"
+      collection_method: "Match the governing mandate, period registers and reconciliations to the signed and issued report. Count the distinct trust-year once."
+      unit: "item"
+      frequency: "once per completed fiscal year"
+      temporal_coverage: "full fiscal year and evidenced corresponding close, audit and issue"
+      site_scope: "trust, trustee, audit firm and issuer records"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "governing and accounting records, signed audit and issued report"
+    - protocol_id: cp_other_resources
+      process_id: "hold"
+      flow_role: "additional material atomic exchanges"
+      record_type: "resource_or_supplier_record"
+      raw_fields: "stage, task key, supplier, location, timestamp, atomic exchange, amount, unit, causal share and destination or compartment when needed"
+      collection_method: "Observe or collect actual resources and releases at the contributing stage. Match utility and goods providers and waste routes, recording coverage and deduplication."
+      unit: "native exchange unit"
+      frequency: "each measurement or delivery interval"
+      temporal_coverage: "attributable work for the trust-year through corresponding report issue"
+      site_scope: "all delivering sites and suppliers"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "measurement or activity record, provider record, equipment use, transport evidence or waste record as applicable"
+  calculation_rules:
+    - id: calc_trust_year
+      applies_to: "trust_annual_holding"
+      rule: "Count one qualifying trust-year after matching fiscal, holdings, financial audit and issue evidence. Treat duplicate copies or amendments as evidence of the same output. Exclude partial and unaudited cycles."
+      inputs:
+        - cp_trust_year
+      output: "per declared reference flow"
+      source_ids:
+        - sec-spdr-fy2026-audited-report
+        - sec-spdr-us-prospectus-2026
+    - id: calc_shared_resource
+      applies_to: "trustee or supplier resource"
+      rule: "Assign measured dedicated quantities directly. For a residual measured common quantity Q, attribute Q × W_trust / W_total using a substantiated activity driver W in a common unit and matching boundary. Require W_total > 0 and 0 ≤ W_trust ≤ W_total. Reconcile shares across users and count each interval once."
+      inputs:
+        - "measured resource quantity"
+        - "documented driver totals and task coverage"
+      output: "attributable quantity in the native resource unit per declared reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: calc_trustee_electricity
+      applies_to: "trustee_electricity"
+      rule: "Sum the justified attributable kWh over disjoint supply intervals and multiply by 3.6 MJ/kWh. Retain separate supply records and reconcile site totals."
+      inputs:
+        - cp_trustee_power
+        - "measured and allocated kWh"
+      output: "MJ per declared reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: calc_supplier_scope
+      applies_to: "purchased provider exchanges"
+      rule: "Link each delivered service in the supplier inventory's verified unit. Use the documented matching delivery directly or scale its physical inventory by the causal resource share. Record any unit conversion and supplier split and reconcile included subtasks."
+      inputs:
+        - "provider delivery evidence"
+        - "covered units and activities"
+        - "supplier inventory and overlaps"
+      output: "attributable supplier inventory per declared reference flow"
+      source_ids:
+        - sec-spdr-fy2026-audited-report
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: quality_reporting_match
+      applies_to: "reference and scope"
+      requirement: "Verify identity, full fiscal interval, governing edition and actual passive mandate. Distinguish the audited statements from other annual report material. Document report issuance and any audit qualification and resolve its effect on completeness."
+      evidence: "governing terms, holding register, reconciliations, signed audit and issued annual report"
+    - id: quality_physical_coverage
+      applies_to: "each material exchange"
+      requirement: "Preserve actual period, site, technology, amount and unit, supply boundary and source. Label measured, causally allocated and unresolved coverage. Distinguish documented absence from an unobserved exchange."
+      evidence: "meter records, activity logs, supporting documents and gap register"
+    - id: quality_delivery_reconciliation
+      applies_to: "overlapping providers and periods"
+      requirement: "Reconcile each task to a delivering party, fiscal cohort and one resource record or inventory. Disclose unresolved market-facing activity, coverage gaps and sensitivity."
+      evidence: "provider matrix with task and time coverage and exclusion decisions"
+    - id: quality_evidence_limits
+      applies_to: "published case and foreground results"
+      requirement: "The FY2026 public financial disclosures verify trust operations and reporting. Actual work, electricity, material quantities and environmental results require study-specific evidence. A public ratio or financial quantity supplies no physical default or range."
+      evidence: "audit scope comparison and study-specific supporting records"
+validation_rules:
+  - rule_id: validate_trust_year
+    applies_to: "reference and applicability"
+    rule: "Reject a complete service claim unless one trust, one full fiscal year, actual passive pooled holding, a matching signed independent financial audit and report issuance are established. Reject a unit denominated in individual ETF shares, creation blocks, trades, currency or holdings value."
+    source_ids:
+      - unsd-cpc3-trust-holding-2025
+      - sec-spdr-fy2026-audited-report
+      - sec-spdr-us-prospectus-2026
+  - rule_id: validate_passive_boundary
+    applies_to: "foreground scope"
+    rule: "Return for scope review if role separation or conformity to a non-discretionary mandate is undocumented. Reject the inclusion of discretionary management, investee production, unrelated bank custody, advice or investor trading in the holding service."
+    source_ids:
+      - unsd-cpc3-trust-holding-2025
+      - sec-spdr-us-prospectus-2026
+  - rule_id: validate_resource_integrity
+    applies_to: "inventory, allocation and supplier records"
+    rule: "Reject duplicate supplier or metered quantities, overlapping intervals, irreconcilable causal shares, finance-derived resource amounts and unsupported default ranges. Require a stated gap where a material amount, native flow or provider boundary is unresolved. Coverage with a material unresolved gap is incomplete."
+    source_ids:
+      - sec-spdr-fy2026-audited-report
+      - ghg-protocol-product-2011
+  - rule_id: validate_audit_claim
+    applies_to: "dataset claims"
+    rule: "State the scope of the financial audit and the evidentiary status of the physical inventory separately. Reject a claim of environmental assurance based solely on the trust's audited accounts."
+    source_ids:
+      - sec-spdr-fy2026-audited-report
+published_dataset_profile:
+  dataset_role: "Attributional foreground service inventory per completed passive unit investment trust fiscal-year holding and reporting cycle"
+  downstream_use: "Operational lifecycle modelling of equivalent audited passive pooled holding services"
+  allowed_use: "Characterize attributable operations and compare cycles only with matching service boundary, period, mandate, delivery scope and quality"
+  excluded_use: "Investment, trading or tax recommendations, investee product or financed-emissions footprints, custody-only or active management profiles, and forecasts from expenses or assets"
+  required_metadata: "Trust, legal form, mandate, index, fiscal interval, beneficial ownership scope, trustee and provider roles, audit and issue evidence, delivering geography, exchange and allocation basis"
+  required_quality_disclosure: "Financial audit scope, physical primary data coverage, supplier overlaps and exclusions, unresolved flow identities or quantities, observation cutoff and sensitivity"
+  update_trigger: "Changes in mandate, discretionary powers, fiscal boundary, trustee or provider coverage, supply system, material operating process, audit evidence or allocation basis"
+data_sources:
+  - id: "unsd-cpc3-trust-holding-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 explanatory notes, 30 June 2025, PDF p. 394, subclasses 71701 and 71702](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=394)"
+    used_for: "Distinguishes non-managing pooled holding on beneficiaries' behalf from holding controlling equity"
+  - id: "sec-spdr-fy2026-audited-report"
+    type: "dataset"
+    reference: "[State Street SPDR S&P 500 ETF Trust Annual Report, 30 September 2026, SEC accession 0001193125-26-480231](https://www.sec.gov/Archives/edgar/data/884394/000119312526480231/d149828dn30d.htm), printed pp. 1–13, Notes 1 and 4–6, independent auditor's report p. 24"
+    used_for: "Documents actual holdings, operating activity and financial close, trustee and delegated roles, completed securities transactions and independent financial audit. Provides financial evidence only."
+  - id: "sec-spdr-us-prospectus-2026"
+    type: "literature"
+    reference: "[US prospectus, 26 January 2026, SEC accession 0001193125-26-022775](https://www.sec.gov/Archives/edgar/data/884394/000119312526022775/d77353d497.htm), Summary, Book-Entry-Only System, Portfolio Adjustments, The Trustee and Trust Agreement"
+    used_for: "Documents passive mandate, beneficiary and provider roles, and limits on trust operations. The Fund Documents section of the [State Street fund page](https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy) provides current access. The dated SEC filing identifies the cited edition."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–9"
+    used_for: "Attributional boundary, primary and supplier data collection, subdivision and causal resource allocation principles. Supplies no trust-specific amount or environmental assertion."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:861dcf4ead05b07a0504b82e80f52613d12d578dad4b1f0ea6881306d51bde74"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7266"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7266
+          line: 56
+          column: 1
+        end:
+          offset: 10600
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An operating unit investment trust has an identifiable opening portfolio, beneficial interests and a governing passive mandate for a full fiscal reporting year |\n| starting_condition_role | The opening register, preceding closing reconciliation and governing mandate establish the cohort and its prior balance |\n| product_classification_scope | Pooled listed-equity holding for the trust's own beneficial unitholders, completed with audited annual reporting |\n| recursive_input_rule | Carry forward opening securities and book balances as accounting context. Exclude the previous trust-year service and underlying securities as inventory inputs. Attach separately attributable supplier work once through its matched inventory or its resolved resource exchanges. |\n| upstream_dataset_requirement | Match actual electricity delivery points and provider geography, interval and supplied tasks. Include material upstream goods, equipment use, utilities, services and waste treatment for the included operations. |\n| disclosure | Trust and fiscal dates, permitted adjustment scope, attributable post-close work, roles and sites, financial context exclusions, supplier overlaps, gaps and observation cutoff |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_trust_delivery` | trust and trustee | Include attributable holding oversight, segregated record maintenance, reconciliation, administration of trust asset events and investor reporting for the fiscal interval. Include preparation, financial audit and issue of that year's annual report through evidenced delivery. Assign post-close work by the fiscal year served. Exclude establishment and liquidation of the trust and general marketing and distribution. | `sec-spdr-fy2026-audited-report`, `sec-spdr-us-prospectus-2026` |\n| `boundary_passive_processing` | mandate-bound trust work | Include actual work to implement a verified index, corporate-action or trust-rule trigger and trust-side booking or reconciliation of necessary in-kind and cash movements. Document the rule and the linked event or raise an unresolved scope gap. Exclude discretionary selection, authorized participants' own sourcing and hedging, investor trading and advice, investee production and lifecycle effects, and bank custody or brokerage supplied to unrelated accounts. | `unsd-cpc3-trust-holding-2025`, `sec-spdr-us-prospectus-2026`, `sec-spdr-fy2026-audited-report` |\n| `boundary_financial_ledger` | trust accounting records | Use securities, distributions, net asset values, unit and trade volumes, transaction consideration and fees to reconcile holdings or document contractual context. Exclude them as inventory exchanges, physical quantities or factors for allocating physical work. | `sec-spdr-fy2026-audited-report` |\n| `boundary_provider_scope` | actual delivery chain | Screen trustee and supplier work for material electricity, computing and hosting, facilities, equipment, supplies, travel and waste. Resolve actual resource exchanges or the matching purchased service once per supplier and task interval. Separately justified omissions require an explicit coverage statement. | `sec-spdr-fy2026-audited-report`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 288
+              line: 8
+              column: 1
+            end:
+              offset: 382
+              line: 8
+              column: 95
+          text: "# Annual securities holding and reporting by a passive index-replicating unit investment trust"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7266
+              line: 56
+              column: 1
+            end:
+              offset: 7287
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17517"
+      family: "allocation"
+      span:
+        start:
+          offset: 17517
+          line: 183
+          column: 1
+        end:
+          offset: 19078
+          line: 191
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_then_causal` | resources shared across trusts, processes or accounting periods | Subdivide and assign dedicated records directly. For the residual shared resource, use a documented physical or operational relationship such as measured occupied equipment time for that equipment or metered compute workload for the relevant infrastructure. Reconcile numerator and denominator against the same provider, equipment, task scope and interval. Test material sensitivity to the choice of driver. Escalate a missing causal basis as a data gap. | `ghg-protocol-product-2011` |\n| `allocate_single_service` | trust's fiscal-year output | Annual reporting completes the one holding service. Identify accounts, book-entry units, transfers, fees, holdings, income and distributions as reconciliation or scope evidence. Exclude these entries and their value or count from co-product allocation and electricity or workload allocation. | `sec-spdr-fy2026-audited-report`, `ghg-protocol-product-2011` |\n| `allocate_provider_once` | delegated tasks and supplier inventories | Record each supplier and subcontracted task with one inventory owner. For fully matched deliveries choose the supplier inventory or the underlying reconciled resource records. Where more than one source represents a delivery, allocate disjoint tasks or intervals with an explicit coverage reconciliation. | `sec-spdr-fy2026-audited-report`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 288
+              line: 8
+              column: 1
+            end:
+              offset: 382
+              line: 8
+              column: 95
+          text: "# Annual securities holding and reporting by a passive index-replicating unit investment trust"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17517
+              line: 183
+              column: 1
+            end:
+              offset: 17557
+              line: 183
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27306"
+      family: "validation"
+      span:
+        start:
+          offset: 27306
+          line: 223
+          column: 1
+        end:
+          offset: 28951
+          line: 232
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_trust_year` | reference and applicability | Reject a complete service claim unless one trust, one full fiscal year, actual passive pooled holding, a matching signed independent financial audit and report issuance are established. Reject a unit denominated in individual ETF shares, creation blocks, trades, currency or holdings value. | `unsd-cpc3-trust-holding-2025`, `sec-spdr-fy2026-audited-report`, `sec-spdr-us-prospectus-2026` |\n| `validate_passive_boundary` | foreground scope | Return for scope review if role separation or conformity to a non-discretionary mandate is undocumented. Reject the inclusion of discretionary management, investee production, unrelated bank custody, advice or investor trading in the holding service. | `unsd-cpc3-trust-holding-2025`, `sec-spdr-us-prospectus-2026` |\n| `validate_resource_integrity` | inventory, allocation and supplier records | Reject duplicate supplier or metered quantities, overlapping intervals, irreconcilable causal shares, finance-derived resource amounts and unsupported default ranges. Require a stated gap where a material amount, native flow or provider boundary is unresolved. Coverage with a material unresolved gap is incomplete. | `sec-spdr-fy2026-audited-report`, `ghg-protocol-product-2011` |\n| `validate_audit_claim` | dataset claims | State the scope of the financial audit and the evidentiary status of the physical inventory separately. Reject a claim of environmental assurance based solely on the trust's audited accounts. | `sec-spdr-fy2026-audited-report` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 288
+              line: 8
+              column: 1
+            end:
+              offset: 382
+              line: 8
+              column: 95
+          text: "# Annual securities holding and reporting by a passive index-replicating unit investment trust"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27306
+              line: 223
+              column: 1
+            end:
+              offset: 27328
+              line: 223
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_trust_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_7266"
+      source_span:
+        start:
+          offset: 8654
+          line: 71
+          column: 1
+        end:
+          offset: 9188
+          line: 71
+          column: 535
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_passive_processing"
+      identity_kind: "explicit"
+      unit_id: "normative_7266"
+      source_span:
+        start:
+          offset: 9189
+          line: 72
+          column: 1
+        end:
+          offset: 9812
+          line: 72
+          column: 624
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_financial_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_7266"
+      source_span:
+        start:
+          offset: 9813
+          line: 73
+          column: 1
+        end:
+          offset: 10169
+          line: 73
+          column: 357
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_provider_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7266"
+      source_span:
+        start:
+          offset: 10170
+          line: 74
+          column: 1
+        end:
+          offset: 10598
+          line: 74
+          column: 429
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_then_causal"
+      identity_kind: "explicit"
+      unit_id: "normative_17517"
+      source_span:
+        start:
+          offset: 17630
+          line: 187
+          column: 1
+        end:
+          offset: 18216
+          line: 187
+          column: 587
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_single_service"
+      identity_kind: "explicit"
+      unit_id: "normative_17517"
+      source_span:
+        start:
+          offset: 18217
+          line: 188
+          column: 1
+        end:
+          offset: 18633
+          line: 188
+          column: 417
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_provider_once"
+      identity_kind: "explicit"
+      unit_id: "normative_17517"
+      source_span:
+        start:
+          offset: 18634
+          line: 189
+          column: 1
+        end:
+          offset: 19076
+          line: 189
+          column: 443
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_trust_year"
+      identity_kind: "explicit"
+      unit_id: "normative_27306"
+      source_span:
+        start:
+          offset: 27401
+          line: 227
+          column: 1
+        end:
+          offset: 27847
+          line: 227
+          column: 447
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_passive_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_27306"
+      source_span:
+        start:
+          offset: 27848
+          line: 228
+          column: 1
+        end:
+          offset: 28215
+          line: 228
+          column: 368
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_integrity"
+      identity_kind: "explicit"
+      unit_id: "normative_27306"
+      source_span:
+        start:
+          offset: 28216
+          line: 229
+          column: 1
+        end:
+          offset: 28676
+          line: 229
+          column: 461
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_audit_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_27306"
+      source_span:
+        start:
+          offset: 28677
+          line: 230
+          column: 1
+        end:
+          offset: 28949
+          line: 230
+          column: 273
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7266"
+      source_span:
+        start:
+          offset: 7266
+          line: 56
+          column: 1
+        end:
+          offset: 7287
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7266"
+      source_span:
+        start:
+          offset: 7315
+          line: 60
+          column: 1
+        end:
+          offset: 8581
+          line: 67
+          column: 193
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17517"
+      source_span:
+        start:
+          offset: 17517
+          line: 183
+          column: 1
+        end:
+          offset: 17557
+          line: 183
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27306"
+      source_span:
+        start:
+          offset: 27306
+          line: 223
+          column: 1
+        end:
+          offset: 27328
+          line: 223
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:861dcf4ead05b07a0504b82e80f52613d12d578dad4b1f0ea6881306d51bde74"
+  generated_content_sha256: "sha256:ca87eb6a1fdc4cd0f45177b378528bb5844e0e9fad9ec524e5e2b7d9c9d8ad19"

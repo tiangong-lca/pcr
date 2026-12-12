@@ -1,10 +1,863 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85515"
-  title: "Intermediation services for wholesale trade of miscellaneous consumer goods"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-miscellaneous-consumer-goods"
+  classification_refs: "CPC 3.0 85515 (narrower scope)"
+  covered_products: "Commission-bearing website intermediation of one EU wholesale order solely for finished physical board or card games bought by an independent retailer for consumer resale"
+  excluded_products: "Seller-sourced direct channel, mixed goods, own-use orders, end-consumer sales, downloadable games, platform title-taking and own-account resale, separately supplied advertising, payment, fulfilment and transport"
+  representative_product: "Completed online wholesale intermediation order for tabletop games"
+  production_route: "Verify seller and retailer and list goods → marketplace discovery and accepted order → reconcile receipt, payment, seller payout, commission and case closure"
+  market_state: "One eligible, received and settled wholesale order with a retained marketplace commission and evidenced closure of adjustments and disputes"
+functional_unit:
+  what: "Deliver the intermediation service that arranges and closes an eligible direct wholesale sale of tabletop games between the seller and the retailer."
+  how_much: "One completed eligible order. Record the final game lines and counts as qualifiers."
+  how_well: "Match delegated acceptance, buyer resale purpose, the principal and direct title chain, receipt, buyer payment, seller payout, positive retained marketplace commission and final dispute and adjustment status to the same order."
+  how_long_or_cycle: "Follow the order from attributable marketplace matching through receipt and final settlement and dispute closure. Assign eligible preparatory, failed, retry and retention work using the documented collection cohort and record operating intervals."
+  reference_flow_link: "completed_order"
+system_boundary:
+  rules:
+    - rule_id: b_marketplace
+      applies_to: "matching and order administration"
+      rule: "Include attributable seller, retailer and listing checks, search and matching, order acceptance and change handling, receipt confirmation, interaction with payment and exception staff, commission/payout reconciliation and attributable record retention. Segregate marketplace-acquired activity from seller-sourced links and independent advertising."
+      source_ids:
+        - faire-eu-brand
+        - faire-eu-retailer
+        - ghg-product-2011
+    - rule_id: b_close
+      applies_to: "underlying goods and exceptions"
+      rule: "Include order-related administrative work for shortages, disputes, partial adjustments and reversals. If any initial sale or return transfers title to the platform, exclude that case from this route and segregate its work when separable. Include qualifying partial adjustments only where retained game sales meet every gate and the adjusted commission is positive. Goods production, storage, fulfilment, packaging, freight and return movement remain in their own systems."
+      source_ids:
+        - faire-eu-brand
+        - faire-eu-retailer
+        - faire-us-2023
+    - rule_id: b_resources
+      applies_to: "marketplace support"
+      rule: "Include attributable site electricity, hosted application compute, search/indexing, storage and backups, network, office and server equipment life-cycle inputs and payment processing when material. Screen actual site heat, cooling water, backup fuel, refrigerant losses, device retirement and work travel by resource. Record each applicable exchange separately and document missing layers and boundaries."
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-2011
+        - faire-eu-payout
+boundary_abstraction:
+  declared_starting_condition: "A verified business seller offers identified physical tabletop games available for resale and a verified independent retailer is eligible to purchase through the marketplace."
+  starting_condition_role: "The order episode begins with traceable eligible matching work. Attribute prior seller onboarding, retailer verification and eligible catalogue maintenance that supported this episode using the actual resource pools."
+  product_classification_scope: "Delegated website marketplace intermediation of an EU seller-to-retailer wholesale order solely for physical board or card games for consumer resale, with direct title transfer and retained marketplace commission."
+  recursive_input_rule: "Link an independently purchased input only once, as a boundary-matched supplier service or as disaggregated physical inventory. Identify subcontracted intermediation separately and reject cyclic references or supplier overlaps."
+  upstream_dataset_requirement: "Match supplier and operator electricity, equipment and service records to actual resource, geography, technology and period. Verify which ICT, site energy, hardware and payment activities a purchased service already covers."
+  disclosure: "Declare channel, contracting parties and responsibilities, buyer and seller markets, actual resource and supplier regions, order and cohort dates, case exceptions, missing layers and any separable logistics, retention or ancillary operations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed online wholesale intermediation order for tabletop games"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Redacted order and participant identifiers"
+    - "buyer and seller countries and roles"
+    - "verified resale purpose"
+    - "marketplace and order channel"
+    - "controlling terms version and platform authority"
+    - "goods title and custody"
+    - "final game lines and counts"
+    - acceptance
+    - receipt
+    - "buyer payment"
+    - "seller payout"
+    - "retained commission and exception closure"
+    - "cohort and retention dates"
+    - "operator and supplier geography and inventory coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_orders
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count each eligible final closed order key once using cp_order. Separate orders from stock counts, revisions, payments and shipments. Count cancelled, fully reversed, ineligible or unclosed orders as zero accepted output. Use the same per reference flow basis for all inventory."
+  - id: electricity_unit
+    applies_to: "office_electricity; hosting_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert metered electricity at 1 kWh = 3.6 MJ. Preserve site, supply technology, voltage, meter boundary and period."
+process_map:
+  - id: qualify
+    name: "Verify seller, retailer and game catalogue"
+    inclusion: "required"
+    inclusion_condition: "Attribute eligible onboarding and listing work to all beneficiaries of those pools"
+    role: "supporting"
+    quantitative_reference: "per reference flow"
+  - id: match
+    name: "Match and accept the eligible wholesale order"
+    inclusion: "required"
+    inclusion_condition: "Trace marketplace acquisition, accepted lines, changes and exceptions by order key"
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Reconcile receipt, payment and retained marketplace commission"
+    inclusion: "required"
+    inclusion_condition: "Require a final settlement, receipt and closure record for the accepted output"
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+  - id: operate
+    name: "Operate marketplace infrastructure and supplier interfaces"
+    inclusion: "required"
+    inclusion_condition: "Record measured and supplier-supported activity and reconcile their coverage"
+    role: "supporting"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: qualify
+    label: "Verify seller, retailer and game catalogue"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: match
+    label: "Match and accept the eligible wholesale order"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Reconcile receipt, payment and retained marketplace commission"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_order
+          role: "Completed online wholesale intermediation order for tabletop games"
+          name: "Completed online wholesale intermediation order for tabletop games"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Close the service on matched receipt evidence and reconciled payment, seller payout and retained commission after resolving any adjustments or disputes required by the declared case boundary."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_order
+              source_ids:
+                - faire-eu-brand
+                - faire-eu-retailer
+                - faire-ohg-order
+                - faire-embustero-order
+                - faire-order-reviews
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: operate
+    label: "Operate marketplace infrastructure and supplier interfaces"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Marketplace operator office electricity"
+          name: "Office electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use only for the actual premises serving the eligible activity. Include the attributable share of workstation and common loads within the meter boundary. Match the supply interface before assigning a native exchange."
+          amount:
+            expression: "Attributable office electricity in MJ per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: hosting_electricity
+          role: "Order platform hosting electricity"
+          name: "Hosting facility electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use for a verified electricity interface serving search, orders, messaging and retention. Disaggregate separately measured energy or substantiated supplier energy for these workloads. Account for facility overhead once. Screen any purchased hosting inventory for overlap."
+          amount:
+            expression: "Attributable hosting electricity in MJ per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-2011
+            ranges: []
+        - row_id: hosting_service
+          role: "Purchased marketplace application hosting"
+          name: "Managed marketplace application hosting service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use this row only where the contracted provider delivers a defined, count-based managed hosting unit. Verify the supplier's delivery unit and physical boundary, including the coverage of compute, storage and networking. If the unit differs, record the actual exchange and unit or its substantiated physical disaggregation."
+          amount:
+            expression: "Attributable delivered hosting service units per reference flow from cp_supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-2011
+            ranges: []
+        - row_id: payment_service
+          role: "Purchased electronic payment processing"
+          name: "Electronic order payment processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use for an identified processor furnishing count-based processing and settlement to the marketplace. Reconcile the provider's action definitions, retries and refunds before recording delivered units. If it supplies a different unit, use the verified exchange and unit or its substantiated physical disaggregation."
+          amount:
+            expression: "Attributable delivered payment processing units per reference flow from cp_supplier."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - faire-eu-payout
+                - ghg-product-2011
+            ranges: []
+        - row_id: laptop_manufacture
+          role: "Manufacture of operator laptop computer"
+          name: "Portable laptop computer"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Apply where an operator-owned laptop serves the eligible activity. Select the actual configuration and record its lifetime manufacturing share. Use a supplier service inventory once where it already contains the attributable device."
+          amount:
+            expression: "Attributable configured net device mass in kg per reference flow from cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_then_share
+    applies_to: "digital and site resources"
+    rule: "Assign directly metered or identified units first. Split remaining loads by causal usage, such as measured or power-weighted staff device time, compute capacity-time, storage capacity-time or processor units, using totals for all users of the same pool and interval. Account for idle and reserved capacity and disclose unexplained residuals. Segregate separate advertising, direct orders and logistics before calculating the marketplace share."
+    source_ids:
+      - ghg-product-2011
+      - gsf-sci-1-1-0
+  - rule_id: a_failures
+    applies_to: "order cohorts"
+    rule: "Apply the same initial eligibility and reporting window to completed and failed marketplace cases. Keep eligible retry, cancellation and reversal work in the numerator. Treat permanently ineligible channel/title work separately using the underlying activity evidence. Follow pending cases to disposition or mark the cohort incomplete. One order yields at most one output."
+    source_ids:
+      - faire-eu-brand
+      - ghg-product-2011
+  - rule_id: a_no_monetary_flow
+    applies_to: "trade money and product ownership"
+    rule: "Keep goods prices, commission, rebates, tax, freight reimbursements, credit and payouts in accounting and eligibility records. Resource attribution uses physical evidence. A completed intermediation order yields no game, shipping, credit or avoided-freight co-product."
+    source_ids:
+      - faire-eu-brand
+      - faire-eu-retailer
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "close"
+      flow_role: "completed_order"
+      record_type: "order and linked participant, receipt and settlement records"
+      raw_fields: "case and participant keys, failed-attempt work keys, countries, approval and resale evidence, governing terms, purchase and title chain, source channel and event time, final order and game lines, receipt, payer and seller payout entries, commission adjustment and closing status"
+      collection_method: "Join marketplace acquisition, accepted order versions, retailer receipt and finance records by order key. Match the final adjusted commission, buyer payment and seller payout to that order. Identify marketplace commission separately from processor and payout fees even when the ledger books them together. Keep failed and superseded events with their work keys. Use restricted raw records and a redacted audit extract."
+      unit: "item"
+      frequency: "each order event"
+      temporal_coverage: "cohort by first traceable eligible matching or order initiation, followed through final disposition"
+      site_scope: "EU marketplace, eligible parties and finance interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "transaction-specific agreement, status trail, receipt, ledger and remittance evidence"
+    - protocol_id: cp_electricity
+      process_id: "operate"
+      flow_role: "office_electricity; hosting_electricity"
+      record_type: "meter and operational workload records"
+      raw_fields: "meter ID, kWh, dates, actual site and supply, operator work tags, lease and shared load boundary, tagged host tasks, reservation, storage and overhead"
+      collection_method: "Reconcile site and host meter readings or evidenced supplier disaggregation to usage over the same intervals. Count meter overlap and supplier coverage once. Apply the measured facility-to-ICT energy ratio only to separately metered ICT when overhead is absent from the recorded quantity. Preserve absolute loads and attributable shares."
+      unit: "kWh"
+      frequency: "each metered and matching work interval"
+      temporal_coverage: "all workload intervals serving the cohort including backups and attributable retention"
+      site_scope: "actual office and hosting regions and supply interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibrated meter or matched supplier record, workload trace and residual accounting"
+    - protocol_id: cp_supplier
+      process_id: "operate"
+      flow_role: "hosting_service; payment_service"
+      record_type: "supplier service records"
+      raw_fields: "contractual unit and region, delivered units and period by action, case or workload keys, retries, refund or payout actions, provider coverage and exclusions"
+      collection_method: "Reconcile delivery records and measured activity by supplier with its inventory coverage. Separate electronic authorizations, captures, refunds and payouts according to provider units and retain native definitions. Verify retail payment and brand payout links separately."
+      unit: "item"
+      frequency: "each delivered service event or interval"
+      temporal_coverage: "supplier intervals for the same cohort including retries and closure"
+      site_scope: "contracted supplier operations and locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "service agreement, usage export and physical boundary reconciliation"
+    - protocol_id: cp_asset
+      process_id: "operate"
+      flow_role: "laptop_manufacture"
+      record_type: "equipment and utilization records"
+      raw_fields: "asset type, net kg, actual or justified life, workload records, use and reserve shares by beneficiary"
+      collection_method: "Verify hardware and net configured mass from equipment records or weighing. Trace lifetime shares with device-use and availability records. Screen owned or purchased server and network assets and use separate exchange rows when material."
+      unit: "kg"
+      frequency: "each equipment or use change"
+      temporal_coverage: "documented useful life and relevant cohort workload intervals"
+      site_scope: "actual operator premises and equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "equipment records, confirmed net mass and life/share reconciliation"
+    - protocol_id: cp_ancillary
+      process_id: "operate"
+      flow_role: "separately screened material exchanges"
+      record_type: "premises, facilities, equipment retirement, carrier and connectivity records"
+      raw_fields: "exchange and unit, date, site, supplier, resource use, route and work keys, coverage and transport purpose"
+      collection_method: "Screen each actual activity and separate supply or waste type. Verify material quantities from site or supplier records and add atomic exchanges for applicable uncovered components. Record known absences and disclose unverified omissions."
+      unit: "matched exchange unit"
+      frequency: "each measured interval or event"
+      temporal_coverage: "actual operations serving the same cohort and retention share"
+      site_scope: "actual source, destination or facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "activity, invoice and coverage reconciliation"
+  calculation_rules:
+    - id: calc_pool_share
+      applies_to: "shared support exchanges"
+      rule: "After direct assignment, multiply each compatible residual resource pool by the eligible driver divided by the corresponding total driver. Include documented idle/reserve allocation, reconcile the sum with the original pool, then add direct quantities once. Keep unresolved material residuals visible."
+      inputs:
+        - cp_order
+        - cp_electricity
+        - cp_supplier
+        - cp_asset
+        - cp_ancillary
+      output: "quantity by exchange and cohort"
+      source_ids:
+        - ghg-product-2011
+        - gsf-sci-1-1-0
+    - id: calc_energy
+      applies_to: "office_electricity; hosting_electricity"
+      rule: "Multiply attributable kWh by 3.6 MJ/kWh. If operator ICT electricity excludes facility overhead, apply verified same-site and interval overhead once before conversion. Missing meter geography, boundary or material load prevents a complete result."
+      inputs:
+        - cp_electricity
+      output: "MJ after order normalization"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: calc_asset
+      applies_to: "laptop_manufacture"
+      rule: "Multiply net configured laptop mass by the cohort's evidenced fraction of the actual or documented projected lifetime allocation pool. Apply the manufacture share once."
+      inputs:
+        - cp_asset
+      output: "kg after order normalization"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: calc_order_normalization
+      applies_to: "all inventory rows"
+      rule: "Sum each resource separately for the selected cohort, including qualifying failed attempts. Divide by the positive number of distinct completed eligible order keys in that cohort. An empty denominator or an unresolved material resource or order population yields no complete dataset."
+      inputs:
+        - cp_order
+        - cp_electricity
+        - cp_supplier
+        - cp_asset
+        - cp_ancillary
+      output: "native exchange amount per reference flow"
+      source_ids:
+        - faire-eu-brand
+        - ghg-product-2011
+  data_quality_requirements:
+    - id: dq_route
+      applies_to: "completed_order"
+      requirement: "Confirm that the actual buyer bought for resale, the basket holds only eligible games, the platform acted as agent, and the order originated on the marketplace. Confirm the positive commission settled under the controlling agreement."
+      evidence: "cp_order"
+    - id: dq_cohort
+      applies_to: "observation cohort"
+      requirement: "Report inclusion dates, marketplace and seller-sourced separation, completed and failed counts, unresolved cases and censored work, settlement and receipt boundary, and the game count distribution."
+      evidence: "cp_order"
+    - id: dq_resources
+      applies_to: "supplier and operator inventory"
+      requirement: "Report site and supplier geography, measured versus estimated layers, allocation and uncertainty, whether supplier inventories overlap, and individually identified material gaps. No zero or default range substitutes for missing energy, device, network, payment or work records."
+      evidence: "cp_electricity; cp_supplier; cp_asset; cp_ancillary"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "eligibility"
+    rule: "Require a website-acquired EU B2B resale order containing eligible tabletop games only, a direct seller-retailer sale and title chain, and traceable platform authority and fee. Exclude own-use, own-principal, title-taking, direct-channel and mixed-goods orders. Check operative terms at order date."
+    source_ids:
+      - unsd-cpc3-games-2025
+      - faire-eu-brand
+      - faire-eu-retailer
+      - faire-us-2023
+  - rule_id: v_closure
+    applies_to: "output and cohort"
+    rule: "Match one final order, receipt, completed payment and seller payout, positive retained commission and closed exceptions to the same key. Reject pending, reversed and duplicate outputs. Do not substitute a review, platform pricing or aggregate channel statistics for settlement evidence. Reconcile qualifying unsuccessful work against cohort records."
+    source_ids:
+      - faire-ohg-order
+      - faire-embustero-order
+      - faire-order-reviews
+      - faire-eu-brand
+      - faire-eu-payout
+      - faire-toysmith
+  - rule_id: v_inventory
+    applies_to: "resource inputs"
+    rule: "Check matched site, unit, period and attribution for each exchange. Account for direct, shared, residual and supplier quantities and block duplicate layers. Disclose any material missing activity and withhold a complete result until resolved."
+    source_ids:
+      - ghg-product-2011
+      - gsf-sci-1-1-0
+  - rule_id: v_separate
+    applies_to: "downstream use"
+    rule: "Check that goods, physical distribution, end-consumer sale and monetary flows remain outside the intermediation inventory. Assign no avoided logistics or product credit."
+    source_ids:
+      - faire-eu-brand
+      - ghg-product-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Link one separately evidenced qualifying wholesale intermediation order as a service input. Link the goods and logistics as separate inventories where appropriate."
+  allowed_use: "Equivalent tabletop-game-only marketplace route with matching role, jurisdiction, acquisition channel, receipt and settlement definition and resource boundary."
+  excluded_use: "An average for all of CPC 85515, general web advertising or payment processing, end-consumer retail, game production or delivery, avoided freight or own-account wholesale."
+  required_metadata: "Reference service and unit, roles, terms and title evidence, qualifying basket, marketplace channel, completion status and observation dates, service/resource regions and supplier boundaries."
+  required_quality_disclosure: "Accepted, failed and pending cohort counts, unresolved resources, cutoffs, activity and supplier coverage, uncertainty and allocation sensitivity."
+  update_trigger: "Change in contract or title regime, attribution or commission policy, payment or exception handling, game-basket scope, hosting/supplier geography, operating technology or material workload evidence."
+data_sources:
+  - id: "unsd-cpc3-games-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, printed pp. 450–451, headings 8551, 85514, 85515 and 8552; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=450"
+    used_for: "Wholesale and retail hierarchy and limits on reading item-level scope from headings."
+  - id: "ohg-legal"
+    type: "official_guidance"
+    reference: "Oh Happy Games, Mentions légales, site publisher identification; https://ohhappygames.com/policies/legal-notice"
+    used_for: "Names Oh Happy Games SASU and confirms its French seat and tabletop-game offering."
+  - id: "faire-ohg-order"
+    type: "dataset"
+    reference: "Faire, Oh Happy Games - Jeux de société, Évaluations et avis, 17 August 2026, Xinzo de Limia, Spain, comment and Produit acheté entry; https://www.faire.com/fr/brand/b_qnk8vnhvuk"
+    used_for: "Actual order-level buyer report of shipment, packaging and stock turnover. Does not identify the entire basket, channel or settlement."
+  - id: "faire-embustero-order"
+    type: "dataset"
+    reference: "Faire, El Embustero (SKU EMBUSTERO_ES), Detalles and Valoraciones y opiniones, review dated 18 August 2026 from Xinzo de Limia, Spain; https://www.faire.com/es/product/p_ps8p4dq73h"
+    used_for: "Names a physical tabletop card-game line and records the same reviewer’s stock turnover. Review dates are display dates and do not establish placement, payment or order closure."
+  - id: "faire-order-reviews"
+    type: "handbook"
+    reference: "Faire, Can I leave a review for a brand?, How to leave a review for a brand; https://www.faire.com/support/articles/360030642212"
+    used_for: "Buyer creates a review from a specific order. Reviews evidence experience and supply no settlement or fee record."
+  - id: "faire-eu-brand"
+    type: "standard"
+    reference: "Faire Wholesale B.V., Brand Terms of Service, updated 15 April 2026, §§2–4, 8–10 and 21; https://www.faire.com/support/articles/18525516887963"
+    used_for: "Qualifications, seller product listing, delegated direct order, separate return title, payment and fee, and eligible zero-commission Faire Direct channel. Check the actual order's terms."
+  - id: "faire-eu-retailer"
+    type: "standard"
+    reference: "Faire Wholesale B.V., Retailer Terms of Service, updated 15 April 2026, §§2–5, 8 and 17–18; https://www.faire.com/support/articles/18524831904667"
+    used_for: "Retailer eligibility and authority of parties, purchasing and payment obligations and return conditions. Retailer definitions alone do not prove resale."
+  - id: "faire-eu-payout"
+    type: "handbook"
+    reference: "Faire, How do I set up payouts to a European bank account?, payout provider and payout breakdown; https://www.faire.com/support/articles/1260807391309"
+    used_for: "European payouts via Adyen documented by the platform. No order-specific provider record, selected payout term, retained fee or physical workload is public."
+  - id: "faire-toysmith"
+    type: "dataset"
+    reference: "Faire, Inside Toysmith’s Eight-Figure Journey With Faire, 16 January 2024, opening and discovery discussion; https://www.faire.com/news/2024-01-16-inside-toysmiths-eight-figure-journey-with-faire"
+    used_for: "Actual wholesale orders in the category at aggregate level only."
+  - id: "faire-us-2023"
+    type: "standard"
+    reference: "Faire Wholesale Inc., USA/Canada Brand Terms of Service, 5 July 2023, §8(a)–(c), printed p. 5, and §§9 and 21; https://cdn.faire.com/Brand-TOS-July-5-2023-English-version-2.pdf#page=5"
+    used_for: "Historical US-to-US example of a title-passing route and separate return title and direct-channel terms."
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification v1.1.0, Software boundary, Energy and Hardware embodied emissions; https://sci.greensoftware.foundation/"
+    used_for: "Physical ICT workload, energy and equipment scope and shared resource screening."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9; https://ghgprotocol.org/product-standard"
+    used_for: "Boundary, data collection and shared process allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9e5c12651f2c10e29bed3af3e4056fb7ab3c3943a86da3d0bd90b49426559d64"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6685"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6685
+          line: 59
+          column: 1
+        end:
+          offset: 9843
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A verified business seller offers identified physical tabletop games available for resale and a verified independent retailer is eligible to purchase through the marketplace. |\n| starting_condition_role | The order episode begins with traceable eligible matching work. Attribute prior seller onboarding, retailer verification and eligible catalogue maintenance that supported this episode using the actual resource pools. |\n| product_classification_scope | Delegated website marketplace intermediation of an EU seller-to-retailer wholesale order solely for physical board or card games for consumer resale, with direct title transfer and retained marketplace commission. |\n| recursive_input_rule | Link an independently purchased input only once, as a boundary-matched supplier service or as disaggregated physical inventory. Identify subcontracted intermediation separately and reject cyclic references or supplier overlaps. |\n| upstream_dataset_requirement | Match supplier and operator electricity, equipment and service records to actual resource, geography, technology and period. Verify which ICT, site energy, hardware and payment activities a purchased service already covers. |\n| disclosure | Declare channel, contracting parties and responsibilities, buyer and seller markets, actual resource and supplier regions, order and cohort dates, case exceptions, missing layers and any separable logistics, retention or ancillary operations. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_marketplace | matching and order administration | Include attributable seller, retailer and listing checks, search and matching, order acceptance and change handling, receipt confirmation, interaction with payment and exception staff, commission/payout reconciliation and attributable record retention. Segregate marketplace-acquired activity from seller-sourced links and independent advertising. | faire-eu-brand; faire-eu-retailer; ghg-product-2011 |\n| b_close | underlying goods and exceptions | Include order-related administrative work for shortages, disputes, partial adjustments and reversals. If any initial sale or return transfers title to the platform, exclude that case from this route and segregate its work when separable. Include qualifying partial adjustments only where retained game sales meet every gate and the adjusted commission is positive. Goods production, storage, fulfilment, packaging, freight and return movement remain in their own systems. | faire-eu-brand; faire-eu-retailer; faire-us-2023 |\n| b_resources | marketplace support | Include attributable site electricity, hosted application compute, search/indexing, storage and backups, network, office and server equipment life-cycle inputs and payment processing when material. Screen actual site heat, cooling water, backup fuel, refrigerant losses, device retirement and work travel by resource. Record each applicable exchange separately and document missing layers and boundaries. | gsf-sci-1-1-0; ghg-product-2011; faire-eu-payout |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 53
+          text: "# Online wholesale intermediation for tabletop games"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6685
+              line: 59
+              column: 1
+            end:
+              offset: 6706
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17219"
+      family: "allocation"
+      span:
+        start:
+          offset: 17219
+          line: 199
+          column: 1
+        end:
+          offset: 18690
+          line: 207
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_then_share | digital and site resources | Assign directly metered or identified units first. Split remaining loads by causal usage, such as measured or power-weighted staff device time, compute capacity-time, storage capacity-time or processor units, using totals for all users of the same pool and interval. Account for idle and reserved capacity and disclose unexplained residuals. Segregate separate advertising, direct orders and logistics before calculating the marketplace share. | ghg-product-2011; gsf-sci-1-1-0 |\n| a_failures | order cohorts | Apply the same initial eligibility and reporting window to completed and failed marketplace cases. Keep eligible retry, cancellation and reversal work in the numerator. Treat permanently ineligible channel/title work separately using the underlying activity evidence. Follow pending cases to disposition or mark the cohort incomplete. One order yields at most one output. | faire-eu-brand; ghg-product-2011 |\n| a_no_monetary_flow | trade money and product ownership | Keep goods prices, commission, rebates, tax, freight reimbursements, credit and payouts in accounting and eligibility records. Resource attribution uses physical evidence. A completed intermediation order yields no game, shipping, credit or avoided-freight co-product. | faire-eu-brand; faire-eu-retailer; ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 53
+          text: "# Online wholesale intermediation for tabletop games"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17219
+              line: 199
+              column: 1
+            end:
+              offset: 17259
+              line: 199
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25971"
+      family: "validation"
+      span:
+        start:
+          offset: 25971
+          line: 236
+          column: 1
+        end:
+          offset: 27516
+          line: 245
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | eligibility | Require a website-acquired EU B2B resale order containing eligible tabletop games only, a direct seller-retailer sale and title chain, and traceable platform authority and fee. Exclude own-use, own-principal, title-taking, direct-channel and mixed-goods orders. Check operative terms at order date. | unsd-cpc3-games-2025; faire-eu-brand; faire-eu-retailer; faire-us-2023 |\n| v_closure | output and cohort | Match one final order, receipt, completed payment and seller payout, positive retained commission and closed exceptions to the same key. Reject pending, reversed and duplicate outputs. Do not substitute a review, platform pricing or aggregate channel statistics for settlement evidence. Reconcile qualifying unsuccessful work against cohort records. | faire-ohg-order; faire-embustero-order; faire-order-reviews; faire-eu-brand; faire-eu-payout; faire-toysmith |\n| v_inventory | resource inputs | Check matched site, unit, period and attribution for each exchange. Account for direct, shared, residual and supplier quantities and block duplicate layers. Disclose any material missing activity and withhold a complete result until resolved. | ghg-product-2011; gsf-sci-1-1-0 |\n| v_separate | downstream use | Check that goods, physical distribution, end-consumer sale and monetary flows remain outside the intermediation inventory. Assign no avoided logistics or product credit. | faire-eu-brand; ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 53
+          text: "# Online wholesale intermediation for tabletop games"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25971
+              line: 236
+              column: 1
+            end:
+              offset: 25993
+              line: 236
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_marketplace"
+      identity_kind: "explicit"
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 8317
+          line: 74
+          column: 1
+        end:
+          offset: 8774
+          line: 74
+          column: 458
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_close"
+      identity_kind: "explicit"
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 8775
+          line: 75
+          column: 1
+        end:
+          offset: 9345
+          line: 75
+          column: 571
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 9346
+          line: 76
+          column: 1
+        end:
+          offset: 9841
+          line: 76
+          column: 496
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_then_share"
+      identity_kind: "explicit"
+      unit_id: "normative_17219"
+      source_span:
+        start:
+          offset: 17332
+          line: 203
+          column: 1
+        end:
+          offset: 17864
+          line: 203
+          column: 533
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_failures"
+      identity_kind: "explicit"
+      unit_id: "normative_17219"
+      source_span:
+        start:
+          offset: 17865
+          line: 204
+          column: 1
+        end:
+          offset: 18304
+          line: 204
+          column: 440
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_no_monetary_flow"
+      identity_kind: "explicit"
+      unit_id: "normative_17219"
+      source_span:
+        start:
+          offset: 18305
+          line: 205
+          column: 1
+        end:
+          offset: 18688
+          line: 205
+          column: 384
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_25971"
+      source_span:
+        start:
+          offset: 26066
+          line: 240
+          column: 1
+        end:
+          offset: 26465
+          line: 240
+          column: 400
+    - pointer: "/validation_rules/1"
+      rule_id: "v_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_25971"
+      source_span:
+        start:
+          offset: 26466
+          line: 241
+          column: 1
+        end:
+          offset: 26962
+          line: 241
+          column: 497
+    - pointer: "/validation_rules/2"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_25971"
+      source_span:
+        start:
+          offset: 26963
+          line: 242
+          column: 1
+        end:
+          offset: 27275
+          line: 242
+          column: 313
+    - pointer: "/validation_rules/3"
+      rule_id: "v_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_25971"
+      source_span:
+        start:
+          offset: 27276
+          line: 243
+          column: 1
+        end:
+          offset: 27514
+          line: 243
+          column: 239
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 6685
+          line: 59
+          column: 1
+        end:
+          offset: 6706
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6685"
+      source_span:
+        start:
+          offset: 6734
+          line: 63
+          column: 1
+        end:
+          offset: 8244
+          line: 70
+          column: 260
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17219"
+      source_span:
+        start:
+          offset: 17219
+          line: 199
+          column: 1
+        end:
+          offset: 17259
+          line: 199
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25971"
+      source_span:
+        start:
+          offset: 25971
+          line: 236
+          column: 1
+        end:
+          offset: 25993
+          line: 236
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9e5c12651f2c10e29bed3af3e4056fb7ab3c3943a86da3d0bd90b49426559d64"
+  generated_content_sha256: "sha256:3272b105ef990527b68f8d467bfb3e2dffe955e02126f1303b23b17f32c36897"

@@ -1,10 +1,880 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71312"
-  title: "Individual pension services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.individual-pension-services"
+  classification_refs: "CPC 3.0 71312, narrower scope for individual pension annuity underwriting and regular income service"
+  covered_products: "Direct individual single-life level immediate pension income from one application of existing Aviva pension savings, with monthly payment in arrears, no commencement lump sum, no guarantee period and no continuing survivor income"
+  excluded_products: "Group pensions, stand-alone pension savings, drawdown, death or maturity protection, joint-life or escalating annuities, separately provided pension fund management and administration, financial advice and brokerage"
+  representative_product: "One completed contractual monthly pension income service interval for one eligible annuitant"
+  production_route: "Confirm election and funding, issue the annuity, service the policy and reconcile arrears payments, and process cessation and cases attributable to the annuity"
+  market_state: "Issued, funded direct retirement income service with evidenced full monthly intervals"
+functional_unit:
+  what: "Aviva's underwritten monthly life-contingent retirement income service to one eligible individual"
+  how_much: "One completed full contractual monthly income service interval on one issued eligible policy"
+  how_well: "Verify issued terms and continuous eligibility through the full interval, with the corresponding arrears installment settled and reconciled as of the declared evidence cutoff"
+  how_long_or_cycle: "One full contractual monthly interval assigned by its scheduled close to the declared reporting period"
+  reference_flow_link: "annuity_month"
+system_boundary:
+  rules:
+    - rule_id: boundary_issue
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable in-period Aviva work on options specific to the cohort, acceptance, funding reconciliation, contractual checks, issuance and first payroll setup. Record the interface to the existing savings ledger; separate prior accumulation, investment, account servicing and any independent recommendation. Count only delivered intervals under count_intervals."
+      source_ids:
+        - fos-drn3672400
+        - unsd-cpc3-pension
+    - rule_id: boundary_service
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual annuity payroll, authorization, settlement reconciliation, policy and payee maintenance, provider communications, and correction work. For banking, distinguish the provider's instruction and reconciliation, its contracted execution service where material, and unrelated recipient banking and use of income."
+      source_ids:
+        - fos-drn3672400
+        - aviva-annuity-servicing
+    - rule_id: boundary_close
+      applies_to: "foreground_system_boundary"
+      rule: "Use the contractual date and status to end eligibility. Include attributable provider work on death notices, entitlement checks, final arrears, overpayment and cessation, and policy-specific disputes. Track the date of death or effective cessation separately from notification, work, decision and financial settlement. Attribute work by its actual date, including earlier events handled this period and pending or reopened cases with work. Separately record the work for any death-contingent protection."
+      source_ids:
+        - aviva-annuity-servicing
+        - fos-drn3672400
+    - rule_id: boundary_finance
+      applies_to: "foreground_system_boundary"
+      rule: "Keep applied savings, actuarial reserves, investment returns, pension income, tax withholding, refunds and fees as financial descriptors. Include attributable labour and physical or purchased resources for their processing. Exclude investee and other financed activities, the recipient's use of funds and stand-alone asset management."
+      source_ids:
+        - fos-drn3672400
+        - unsd-cpc3-pension
+        - ghgp-product
+    - rule_id: boundary_support
+      applies_to: "foreground_system_boundary"
+      rule: "Screen premises and remote service work, owned equipment and its end of life, bought digital capacity, carrier and paper services, utilities, travel, cooling, water and wastes. Record each actual material exchange separately with supply and disposition evidence. Reconcile supplier packages against owned work, electricity and hardware before linking upstream datasets."
+      source_ids:
+        - aviva-annuity-servicing
+        - ghgp-product
+boundary_abstraction:
+  declared_starting_condition: "The individual's existing Aviva pension funding is available for the selected annuity and the relevant Aviva annuity function receives the retirement income election."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Aviva's own direct underwriting and operation of the defined in-payment individual pension annuity"
+  recursive_input_rule: "Trace necessary bought support to its actual delivered function and supplier boundary. Treat the opening and outgoing funds as financial ledger events."
+  upstream_dataset_requirement: "Cover attributable operations and support including actual electricity supply, computing equipment, hosting, communication media, purchased execution services and waste treatment where material."
+  disclosure: "Report the operational perimeter, period, cohort, functions and supplier handoffs, excluded financial activities, coverage gaps, phase workload and allocation."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed individual immediate pension annuity service month"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Issuing legal entity and product cohort"
+    - "issued terms version and funding route"
+    - "single covered life and level gross income"
+    - "no commencement lump sum"
+    - "guarantee period or continuing survivor income"
+    - "any separately accounted benefit"
+    - "monthly arrears convention"
+    - "currency and delivery channel"
+    - "reporting period"
+    - "time convention and evidence cutoff"
+    - "interval eligibility and settlement criteria"
+    - "observed issue"
+    - "routine and closure workload mix"
+    - "delivery and supplier geography"
+reference_flows:
+  []
+measurement_rules:
+  - id: eligible_months
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique eligible full policy interval once using cp_month and count_intervals. Use the scheduled interval close, while retaining the actual settlement date for reconciliation."
+  - id: physical_units
+    applies_to: "environmental inventory"
+    required_property_ref:
+      name: "Measured physical property or documented operational service unit"
+      uuid: ""
+    required_unit: "Source unit or justified conversion"
+    rule: "Retain documented physical or operational units for exchanges. Keep funding, payout, withholding and fee totals in the reconciliation ledger."
+process_map:
+  - id: issue
+    name: "Verify election and funding and establish annuity"
+    inclusion: "conditional"
+    inclusion_condition: "Attributable application, eligibility, funding or issue work occurred in the reporting period"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: payment
+    name: "Maintain annuity and process scheduled arrears"
+    inclusion: "required"
+    inclusion_condition: "Include reported eligible policy intervals and attributable maintenance, execution and exception workload"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: closure
+    name: "Process status changes ending entitlement and related cases"
+    inclusion: "conditional"
+    inclusion_condition: "Eligible annuity cessation, final arrears, recovery or dispute work occurred in the reporting period"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Supply attributable service operations"
+    inclusion: "required"
+    inclusion_condition: "Account for actual workplace and supplier resources serving the reported functions"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: issue
+    label: "Verify election and funding and establish annuity"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: payment
+    label: "Maintain annuity and process scheduled arrears"
+    inputs:
+      product:
+        - row_id: payment_execution
+          role: "Contracted transfer execution"
+          name: "Contracted bank transfer execution for annuity payments"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include attributable external payment execution purchased for the annuity where observed and material. Count supplier-recorded executed transfers at the agreed boundary, including identifiable retries where the execution service was delivered. The fixed reference of one complete service interval remains independent of the number of execution messages and transfers."
+          amount:
+            expression: "Attributed supplier-recorded executed transfers per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_execution
+              source_ids:
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: annuity_month
+          role: "Completed individual pension income interval"
+          name: "Completed individual immediate pension annuity service month"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Reconcile the issued policy, dated interval status and arrears posting to establish one eligible completed full interval."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_month
+              source_ids:
+                - fos-drn3672400
+                - unsd-cpc3-pension
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: closure
+    label: "Process status changes ending entitlement and related cases"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Supply attributable service operations"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Purchased workplace electricity"
+          name: "Grid electricity delivered to provider workplaces"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include metered or supplier-recorded electricity for attributable provider work and owned systems where used. Document the site and load boundary and leave electricity included in a bought service within that service."
+          amount:
+            expression: "Attributed purchased grid electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased compute hosting"
+          name: "Hosted virtual CPU computing for annuity service"
+          flow_type: "product"
+          property_unit: "Compute usage / vCPU-hour"
+          description: "Include the provider's attributable contracted compute activity where the supplier records virtual CPU usage. Identify region, period, and what facilities, energy or equipment the supplier includes."
+          amount:
+            expression: "Attributed metered hosted compute usage per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: office_paper
+          role: "Office copying paper"
+          name: "Office copying paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include attributable paper withdrawn for the covered work where used. Use mass or convert actual sheet counts using verified sheet area and grammage."
+          amount:
+            expression: "Attributed paper consumption per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - aviva-annuity-servicing
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_paper
+          role: "Collected office wastepaper"
+          name: "Separately collected office wastepaper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include actual separately collected office wastepaper attributable to covered work where observed. Link its destination and treatment, including any contracted secure destruction."
+          amount:
+            expression: "Attributed wastepaper delivered for documented treatment per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_paper
+              source_ids:
+                - ghgp-product
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Separate functions by legal operator, phase, site, meter, system or purchase contract. Assign traceable activity directly and reconcile the service split with the savings function, executing bank or other supplier. Separate any work for a distinct value-protection or other benefit."
+    source_ids:
+      - fos-drn3672400
+      - ghgp-product
+  - rule_id: allocate_phases
+    applies_to: "foreground_burden_allocation"
+    rule: "Allocate each shared pool using the measured driver for that phase, such as handling time for issue and exceptions, comparable transactions for uniform scheduled batch operations, billed usage for hosting, and evidenced occupancy or metered load for facilities. Use eligible activity over all activities served by that pool in the same period. Attribute equipment supply and end of life using the documented working-life service share. Retain uncovered residual, driver coverage and material sensitivity. Rates, financial values and assets do not supply causal drivers."
+    source_ids:
+      - ghgp-product
+  - rule_id: allocate_period
+    applies_to: "foreground_burden_allocation"
+    rule: "Retain attributable issue, routine and closure activity actually performed in the reporting period, including relevant unsuccessful attempts and prior-interval repairs. Report the phase mix and resource shares. Split each shared case or system only with supporting evidence and count each workload once. A period with only startup or closure work and no positive D has separate disclosed workload and no per-interval result. No assumed lifetime amortization is used."
+    source_ids:
+      - fos-drn3672400
+      - aviva-annuity-servicing
+      - ghgp-product
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_month
+      process_id: "payment"
+      flow_role: "annuity_month"
+      record_type: "Approved issue schedule, policy status, payroll and settlement ledgers"
+      raw_fields: "Pseudonymous policy and interval keys; issued terms version; effective dates and timestamps; funding and benefit flags; schedule start and close; status and death or cessation effective date; expected and actual installment, settlement and correction keys; evidence cutoff"
+      collection_method: "Match issued terms and status history to the interval and payroll, reconcile gross due to net and withholding and to the settled posting, and log stubs, returns, reversals and unresolved cases separately."
+      unit: "item"
+      frequency: "Each due cycle and period close"
+      temporal_coverage: "Declared period by interval close, with preceding status evidence and evidence cutoff declared"
+      site_scope: "Annuitant cohort and responsible provider systems"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned terms, dated eligibility evidence and reconciled payroll and settlement register"
+    - protocol_id: cp_issue
+      process_id: "issue"
+      flow_role: "Issue workload"
+      record_type: "Application, funding and setup logs"
+      raw_fields: "Pseudonymous case and policy keys; selected terms; single funding event and accepted basis; timestamps, milestones, attempts and task minutes"
+      collection_method: "Match election to funding and issue records. Keep offered terms separate and count actual task activity in the reporting period."
+      unit: "task minute"
+      frequency: "Per event and period close"
+      temporal_coverage: "Declared activity period"
+      site_scope: "Responsible provider and contracted functions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned election, funding and setup records"
+    - protocol_id: cp_service
+      process_id: "payment"
+      flow_role: "Routine payroll and maintenance workload"
+      record_type: "Servicing history and batch control reports"
+      raw_fields: "Policy and batch keys; execution and reconciliation timestamps; updates, worker time, batch volumes and rework"
+      collection_method: "Match service work to the stated cohort. Isolate routine work and separately trace returns, exceptions, and cross-period rework."
+      unit: "task minute or comparable batch operation count"
+      frequency: "Per event and period close"
+      temporal_coverage: "Declared activity period"
+      site_scope: "Responsible maintenance and payroll functions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched logs, batch control and tasks"
+    - protocol_id: cp_closure
+      process_id: "closure"
+      flow_role: "Cessation and dispute workload"
+      record_type: "Status, entitlement and case records"
+      raw_fields: "Pseudonymous case and policy keys; effective event and notice dates; actual task, work date and minutes; ongoing, closed or reopened status; final arrears or recovery link; separate benefit flags"
+      collection_method: "Verify effective termination with the original terms and status evidence. Match actual in-period work to responsible function and cases. Reconcile opening cases, new or reopened cases, closures and ending cases."
+      unit: "task minute"
+      frequency: "Per event and period close"
+      temporal_coverage: "Declared activity period, retaining earlier effective events and evidence cutoff"
+      site_scope: "Provider servicing and documented contracted functions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated effective record, task evidence and case reconciliation"
+    - protocol_id: cp_execution
+      process_id: "payment"
+      flow_role: "payment_execution"
+      record_type: "Payment order and supplier execution register"
+      raw_fields: "Order and execution keys, supplier, delivery geography, date and execution status; cohort share and included service scope"
+      collection_method: "Reconcile actual execution records by supplier and reporting period. Verify whether reversals and retries incurred separate execution work."
+      unit: "item"
+      frequency: "Each run and period close"
+      temporal_coverage: "Declared activity period"
+      site_scope: "Actual execution provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched supplier run and service evidence"
+    - protocol_id: cp_electricity
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "Site meter and supplier records"
+      raw_fields: "Meter, site, billing interval, kWh, covered loads and allocation driver"
+      collection_method: "Align recorded site consumption with the reporting period and applied allocation. Exclude electricity already included in a bought service."
+      unit: "kWh"
+      frequency: "Meter or billing period"
+      temporal_coverage: "Declared activity period"
+      site_scope: "Actual provider workplace and owned systems"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and supply evidence and allocation record"
+    - protocol_id: cp_hosting
+      process_id: "support"
+      flow_role: "hosted_compute"
+      record_type: "Hosting contract and resource usage records"
+      raw_fields: "Workload tag, region, period, vCPU-hours, included service scope and attribution"
+      collection_method: "Reconcile actual billed usage to the service. Record included hardware, facility energy and responsibility."
+      unit: "vCPU-hour"
+      frequency: "Meter or billing period"
+      temporal_coverage: "Declared activity period"
+      site_scope: "Actual hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched supplier contract and usage log"
+    - protocol_id: cp_paper
+      process_id: "support"
+      flow_role: "office_paper"
+      record_type: "Paper withdrawal and issue records"
+      raw_fields: "Site, period, paper mass or sheets, dimensions and grammage; allocation driver"
+      collection_method: "Use recorded consumption and document any mass conversion. Distinguish inventory withdrawals and purchases."
+      unit: "kg"
+      frequency: "Each withdrawal or inventory reconciliation"
+      temporal_coverage: "Declared activity period"
+      site_scope: "Actual use sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable stock records and conversion evidence"
+    - protocol_id: cp_waste_paper
+      process_id: "support"
+      flow_role: "waste_paper"
+      record_type: "Weighing or waste collection record"
+      raw_fields: "Site, date, wastepaper mass, treatment and allocation evidence"
+      collection_method: "Reconcile recorded load and documented disposition. Trace any lag between generation and collection."
+      unit: "kg"
+      frequency: "Per collection and period reconciliation"
+      temporal_coverage: "Declared activity period and reported lag"
+      site_scope: "Actual collection site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated collection and treatment documentation"
+  calculation_rules:
+    - id: count_intervals
+      applies_to: "annuity_month"
+      rule: "D is the count of distinct eligible policy and contractual interval keys whose scheduled full monthly interval closes in the reporting period. Confirm continuous in-force entitlement over the full interval and the arrears payment settled and reconciled by the evidence cutoff. Apply the issued terms at death or other effective cessation. No opening or final stub, unsupported interval, quote, survivor payment, duplicate, reversed-only or still-unresolved payment completes the reference. If a later verified remittance or reversal changes completeness, revise the affected period with a recorded evidence version. Report split or combined settlement lines against their original intervals."
+      inputs:
+        - cp_month
+        - cp_closure
+      output: "D completed eligible service intervals"
+      source_ids:
+        - fos-drn3672400
+        - aviva-annuity-servicing
+    - id: normalize_period
+      applies_to: "foreground inventory"
+      rule: "For each observed exchange, sum directly assigned quantities and each shared pool quantity times its evidenced eligible fraction. Divide that sum by positive reconciled D for the same cohort and reporting period. Preserve the numerator unit and disclose the timing of late settlement and earlier-period casework. Keep unassigned shares and incomplete records visible. A zero denominator or a material unresolved denominator or resource gap blocks a complete result."
+      inputs:
+        - cp_month
+        - cp_issue
+        - cp_service
+        - cp_closure
+        - cp_execution
+        - cp_electricity
+        - cp_hosting
+        - cp_paper
+        - cp_waste_paper
+      output: "Exchange quantities per reference flow"
+      source_ids:
+        - ghgp-product
+  data_quality_requirements:
+    - id: quality_contract
+      applies_to: "Cohort and denominator"
+      requirement: "Preserve dated terms, eligibility, exact interval keys, due and settlement reconciliation, documentary cutoff, qualification of any separate benefit and versioned corrections. Use pseudonymous keys and avoid disclosing personal data."
+      evidence: "Matched original issue, policy status and settled payroll evidence"
+    - id: quality_operations
+      applies_to: "Numerators and allocation"
+      requirement: "Reconcile all declared sites, functions and supplier boundaries against the reporting period. Document phase and driver coverage, geography, missing material flows, uncertainty and evidence-backed treatment of gaps."
+      evidence: "Source and allocation ledger, mapped supplier boundaries, work and resource reconciliation"
+validation_rules:
+  - rule_id: validate_contract
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm the same historical issued annuity configuration, funding route and provider-recipient relationship across records. Reject quotes and product brochures as substitutes for issued policy and observed service evidence."
+    source_ids:
+      - fos-drn3672400
+      - unsd-cpc3-pension
+  - rule_id: validate_month
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile unique full intervals, actual arrears settlement and dated eligibility with the two cutoffs. Exclude stubs, duplicate payment events and intervals without verified entitlement or completion. Explain pending cases, corrections and the balance between due and settled intervals."
+    source_ids:
+      - fos-drn3672400
+      - aviva-annuity-servicing
+  - rule_id: validate_boundary
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check coverage of actual issue, payment maintenance and termination activity, associated material utilities and supplier work, and absence of overlap at savings, execution, other-benefit and asset management boundaries. Verify any reference and inventory exchange identities used in a linked dataset."
+    source_ids:
+      - unsd-cpc3-pension
+      - aviva-annuity-servicing
+      - ghgp-product
+  - rule_id: validate_comparison
+    applies_to: "foreground_dataset_conformance"
+    rule: "Limit comparisons to equivalent benefit terms, reporting periods and evidence coverage, operative phase mix, comparable servicing channels and aligned environmental scope. Record verified exclusions and material data gaps."
+    source_ids:
+      - ghgp-product
+published_dataset_profile:
+  dataset_role: "Period service life-cycle inventory for one completed full contractual individual annuity month"
+  downstream_use: "Verified operational and upstream environmental inputs to a study of the defined delivered service"
+  allowed_use: "Period-specific service modelling and comparison of equivalently qualified services with reconciled activities and boundaries"
+  excluded_use: "Lifetime annuity projection, retirement or rate advice, financed emissions, pension savings management, and death-benefit or group product comparison"
+  required_metadata: "Cohort, terms, phase mix, funded opening, service and evidence periods, D, site and supplier scope, upstream links and exclusions"
+  required_quality_disclosure: "Timing, settlement and cutoff conventions, source coverage, unmatched records, remaining gaps, driver shares and sensitivity"
+  update_trigger: "Change to issued terms, provider or supplier boundaries, calculation inputs or material eligibility, settlement or resource evidence"
+data_sources:
+  - id: "fos-drn3672400"
+    type: "official_guidance"
+    reference: "[Financial Ombudsman Service decision DRN-3672400, pp. 1–2 and 4](https://www.financial-ombudsman.org.uk/decision/DRN-3672400.pdf)"
+    used_for: "Historical individual application, actual start of payment in April 2020, selected route and distinction from other quoted terms. No inventory quantities or operative policy schedule."
+  - id: "unsd-cpc3-pension"
+    type: "standard"
+    reference: "[UNSD CPC version 3.0 explanatory notes, 30 June 2025, printed pp. 384–385](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Individual annuity category and adjacent/excluded services."
+  - id: "aviva-annuity-servicing"
+    type: "handbook"
+    reference: "[Aviva, Manage your annuity policy, service forms and Useful information](https://www.aviva.co.uk/help-and-support/managing-your-policy/retirement/annuities/)"
+    used_for: "Provider servicing channels, policy amendments, notifications of death and payout administration context. Original terms and provider logs govern the historical period."
+  - id: "ghgp-product"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attribution, system-boundary documentation, data collection and allocation principles."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:851e31c9e823d7e4f6228d59e86a35ead1b9bfa16cbcd941506ddfd1069d3f28"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6284"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6284
+          line: 58
+          column: 1
+        end:
+          offset: 9618
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The individual's existing Aviva pension funding is available for the selected annuity and the relevant Aviva annuity function receives the retirement income election. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Aviva's own direct underwriting and operation of the defined in-payment individual pension annuity |\n| recursive_input_rule | Trace necessary bought support to its actual delivered function and supplier boundary. Treat the opening and outgoing funds as financial ledger events. |\n| upstream_dataset_requirement | Cover attributable operations and support including actual electricity supply, computing equipment, hosting, communication media, purchased execution services and waste treatment where material. |\n| disclosure | Report the operational perimeter, period, cohort, functions and supplier handoffs, excluded financial activities, coverage gaps, phase workload and allocation. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_issue` | Include attributable in-period Aviva work on options specific to the cohort, acceptance, funding reconciliation, contractual checks, issuance and first payroll setup. Record the interface to the existing savings ledger; separate prior accumulation, investment, account servicing and any independent recommendation. Count only delivered intervals under count_intervals. | fos-drn3672400; unsd-cpc3-pension |\n| `boundary_service` | Include actual annuity payroll, authorization, settlement reconciliation, policy and payee maintenance, provider communications, and correction work. For banking, distinguish the provider's instruction and reconciliation, its contracted execution service where material, and unrelated recipient banking and use of income. | fos-drn3672400; aviva-annuity-servicing |\n| `boundary_close` | Use the contractual date and status to end eligibility. Include attributable provider work on death notices, entitlement checks, final arrears, overpayment and cessation, and policy-specific disputes. Track the date of death or effective cessation separately from notification, work, decision and financial settlement. Attribute work by its actual date, including earlier events handled this period and pending or reopened cases with work. Separately record the work for any death-contingent protection. | aviva-annuity-servicing; fos-drn3672400 |\n| `boundary_finance` | Keep applied savings, actuarial reserves, investment returns, pension income, tax withholding, refunds and fees as financial descriptors. Include attributable labour and physical or purchased resources for their processing. Exclude investee and other financed activities, the recipient's use of funds and stand-alone asset management. | fos-drn3672400; unsd-cpc3-pension; ghgp-product |\n| `boundary_support` | Screen premises and remote service work, owned equipment and its end of life, bought digital capacity, carrier and paper services, utilities, travel, cooling, water and wastes. Record each actual material exchange separately with supply and disposition evidence. Reconcile supplier packages against owned work, electricity and hardware before linking upstream datasets. | aviva-annuity-servicing; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 8
+              column: 1
+            end:
+              offset: 248
+              line: 8
+              column: 30
+          text: "# Individual pension services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6284
+              line: 58
+              column: 1
+            end:
+              offset: 6305
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15760"
+      family: "allocation"
+      span:
+        start:
+          offset: 15760
+          line: 208
+          column: 1
+        end:
+          offset: 17349
+          line: 216
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocate_direct` | Separate functions by legal operator, phase, site, meter, system or purchase contract. Assign traceable activity directly and reconcile the service split with the savings function, executing bank or other supplier. Separate any work for a distinct value-protection or other benefit. | fos-drn3672400; ghgp-product |\n| `allocate_phases` | Allocate each shared pool using the measured driver for that phase, such as handling time for issue and exceptions, comparable transactions for uniform scheduled batch operations, billed usage for hosting, and evidenced occupancy or metered load for facilities. Use eligible activity over all activities served by that pool in the same period. Attribute equipment supply and end of life using the documented working-life service share. Retain uncovered residual, driver coverage and material sensitivity. Rates, financial values and assets do not supply causal drivers. | ghgp-product |\n| `allocate_period` | Retain attributable issue, routine and closure activity actually performed in the reporting period, including relevant unsuccessful attempts and prior-interval repairs. Report the phase mix and resource shares. Split each shared case or system only with supporting evidence and count each workload once. A period with only startup or closure work and no positive D has separate disclosed workload and no per-interval result. No assumed lifetime amortization is used. | fos-drn3672400; aviva-annuity-servicing; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 8
+              column: 1
+            end:
+              offset: 248
+              line: 8
+              column: 30
+          text: "# Individual pension services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15760
+              line: 208
+              column: 1
+            end:
+              offset: 15800
+              line: 208
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25268"
+      family: "validation"
+      span:
+        start:
+          offset: 25268
+          line: 246
+          column: 1
+        end:
+          offset: 26635
+          line: 255
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_contract` | Confirm the same historical issued annuity configuration, funding route and provider-recipient relationship across records. Reject quotes and product brochures as substitutes for issued policy and observed service evidence. | fos-drn3672400; unsd-cpc3-pension |\n| `validate_month` | Reconcile unique full intervals, actual arrears settlement and dated eligibility with the two cutoffs. Exclude stubs, duplicate payment events and intervals without verified entitlement or completion. Explain pending cases, corrections and the balance between due and settled intervals. | fos-drn3672400; aviva-annuity-servicing |\n| `validate_boundary` | Check coverage of actual issue, payment maintenance and termination activity, associated material utilities and supplier work, and absence of overlap at savings, execution, other-benefit and asset management boundaries. Verify any reference and inventory exchange identities used in a linked dataset. | unsd-cpc3-pension; aviva-annuity-servicing; ghgp-product |\n| `validate_comparison` | Limit comparisons to equivalent benefit terms, reporting periods and evidence coverage, operative phase mix, comparable servicing channels and aligned environmental scope. Record verified exclusions and material data gaps. | ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 8
+              column: 1
+            end:
+              offset: 248
+              line: 8
+              column: 30
+          text: "# Individual pension services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25268
+              line: 246
+              column: 1
+            end:
+              offset: 25290
+              line: 246
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_issue"
+      identity_kind: "explicit"
+      unit_id: "normative_6284"
+      source_span:
+        start:
+          offset: 7386
+          line: 73
+          column: 1
+        end:
+          offset: 7813
+          line: 73
+          column: 428
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_service"
+      identity_kind: "explicit"
+      unit_id: "normative_6284"
+      source_span:
+        start:
+          offset: 7814
+          line: 74
+          column: 1
+        end:
+          offset: 8202
+          line: 74
+          column: 389
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_close"
+      identity_kind: "explicit"
+      unit_id: "normative_6284"
+      source_span:
+        start:
+          offset: 8203
+          line: 75
+          column: 1
+        end:
+          offset: 8771
+          line: 75
+          column: 569
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_finance"
+      identity_kind: "explicit"
+      unit_id: "normative_6284"
+      source_span:
+        start:
+          offset: 8772
+          line: 76
+          column: 1
+        end:
+          offset: 9181
+          line: 76
+          column: 410
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_support"
+      identity_kind: "explicit"
+      unit_id: "normative_6284"
+      source_span:
+        start:
+          offset: 9182
+          line: 77
+          column: 1
+        end:
+          offset: 9616
+          line: 77
+          column: 435
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_15760"
+      source_span:
+        start:
+          offset: 15854
+          line: 212
+          column: 1
+        end:
+          offset: 16191
+          line: 212
+          column: 338
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_phases"
+      identity_kind: "explicit"
+      unit_id: "normative_15760"
+      source_span:
+        start:
+          offset: 16192
+          line: 213
+          column: 1
+        end:
+          offset: 16800
+          line: 213
+          column: 609
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_period"
+      identity_kind: "explicit"
+      unit_id: "normative_15760"
+      source_span:
+        start:
+          offset: 16801
+          line: 214
+          column: 1
+        end:
+          offset: 17347
+          line: 214
+          column: 547
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_contract"
+      identity_kind: "explicit"
+      unit_id: "normative_25268"
+      source_span:
+        start:
+          offset: 25344
+          line: 250
+          column: 1
+        end:
+          offset: 25629
+          line: 250
+          column: 286
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_month"
+      identity_kind: "explicit"
+      unit_id: "normative_25268"
+      source_span:
+        start:
+          offset: 25630
+          line: 251
+          column: 1
+        end:
+          offset: 25981
+          line: 251
+          column: 352
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_25268"
+      source_span:
+        start:
+          offset: 25982
+          line: 252
+          column: 1
+        end:
+          offset: 26367
+          line: 252
+          column: 386
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_25268"
+      source_span:
+        start:
+          offset: 26368
+          line: 253
+          column: 1
+        end:
+          offset: 26633
+          line: 253
+          column: 266
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6284"
+      source_span:
+        start:
+          offset: 6284
+          line: 58
+          column: 1
+        end:
+          offset: 6305
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6284"
+      source_span:
+        start:
+          offset: 6333
+          line: 62
+          column: 1
+        end:
+          offset: 7332
+          line: 69
+          column: 177
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15760"
+      source_span:
+        start:
+          offset: 15760
+          line: 208
+          column: 1
+        end:
+          offset: 15800
+          line: 208
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25268"
+      source_span:
+        start:
+          offset: 25268
+          line: 246
+          column: 1
+        end:
+          offset: 25290
+          line: 246
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:851e31c9e823d7e4f6228d59e86a35ead1b9bfa16cbcd941506ddfd1069d3f28"
+  generated_content_sha256: "sha256:13d4cab7fc9b366f3f03a62f9e0aed64af48c53635aeb9a97acb7f313a264bb4"

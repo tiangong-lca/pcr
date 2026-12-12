@@ -1,10 +1,772 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85210"
-  title: "Investigation services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.investigation-services"
+  classification_refs: "CPC 3.0 85210, narrower"
+  covered_products: "Standalone external fact-finding into internal workplace misconduct under a UK employer's authorized mandate, completed by acceptance of the delivered written report"
+  excluded_products: "Public enforcement, unrelated detective or security work, legal advice and representation, routine HR and training, disciplinary or appeal hearings and decisions, general audit and claims adjustment"
+  representative_product: "One accepted external workplace fact-finding investigation embodied in the final report for one employer-authorized mandate"
+  production_route: "Accept authorized mandate → undertake the commissioned work → prepare and deliver the report → reconcile final version and client acceptance"
+  market_state: "External fact-finding service fulfilled and accepted by the commissioning employer for the same mandate"
+functional_unit:
+  what: "Supply a completed standalone workplace misconduct fact-finding investigation in a written report to the commissioning UK employer"
+  how_much: "One employer-accepted completed investigation for one verified mandate and its final report version"
+  how_well: "Verify the stand-alone provider role, agreed scope and evidence of actual work, versioned delivery and client acceptance for the same mandate. Acceptance concerns completion of the commissioned service."
+  how_long_or_cycle: "From the authorized start of the external mandate through delivery and client acceptance of the final version, including in-scope rework and required closeout"
+  reference_flow_link: "accepted_report"
+system_boundary:
+  rules:
+    - rule_id: include_commissioned_work
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable mandate intake, coordination, commissioned on-site or remote work, review and report production, agreed correction and delivery closeout. Include actual travel and other physical resources linked to work for the mandate, plus dedicated client and vendor contributions integral to the commissioned scope. Keep prior events, ordinary HR, subsequent proceedings and unrelated client work outside the boundary."
+      source_ids:
+        - uk-et-external-investigation-2026
+        - ibex-gale-investigations-2025
+        - ghgp-product-standard
+    - rule_id: verify_report_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Verify one external mandate, actual fact-finding work and the employer's acceptance of the final delivered version. Keep redacted copies, split versions, reopened work and agreed amendments linked to the same mandate. Attribute included work once. Count a follow-on only if independently authorized, independently delivered and accepted as a distinct eligible investigation."
+      source_ids:
+        - uk-et-external-investigation-2026
+        - ibex-gale-investigations-2025
+    - rule_id: account_for_noncompletion
+      applies_to: "foreground_system_boundary"
+      rule: "Keep open, withdrawn, rejected and abandoned work separately identifiable with no eligible output until a mandate meets the completion rule. Retain in-scope rework for the accepted report. For a representative service cohort include comparable closed unsuccessful mandates and their attributable resource use once, with matched accounting periods."
+      source_ids:
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Authorized external investigation mandate and documented terms of reference defining the internal workplace fact-finding scope"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Standalone commercially supplied external investigation for a UK employer's internal workplace misconduct matter, measured by the accepted final report for one mandate"
+  recursive_input_rule: "Treat prior internal work products as starting information. Include the external team's attributable current handling and any integral current client contributions. Map subcontractor work to the same remit and count its resources once through a matched service inventory or measured components."
+  upstream_dataset_requirement: "Match material travel, purchased energy, devices and other goods, hosted and supplier services, and applicable treatment to their measured purpose, unit, geography, technology and period."
+  disclosure: "Declare authorized scope and version trace, actual work phases and work mode, closure evidence, scope changes and failed work, provider and client contribution, material purchases and supplier boundaries, omissions and allocations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "One completed external workplace misconduct fact-finding investigation with an accepted final report"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "pseudonymous mandate and party keys"
+    - "independent provider role"
+    - "remit and authorized changes"
+    - "activity period and work mode"
+    - "aggregate workload and geography"
+    - "final version and delivery"
+    - "client acceptance and closure status"
+    - "resource and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_completed_investigation
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Record 1 Item(s) for one verified mandate reaching client acceptance of the delivered final report using cp_completion. Multiple matters within the agreed remit, meetings, pages, copies, drafts or read-outs add no independent outputs."
+  - id: measure_passenger_distance
+    applies_to: "car_travel, rail_travel"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Sum actual completed distances for in-scope travelers by mode. Match vehicle distance and documented occupancy when switching to a vehicle-distance inventory."
+process_map:
+  - id: external_fact_finding
+    name: "Deliver one commissioned fact-finding investigation"
+    inclusion: "required"
+    inclusion_condition: "External UK workplace fact-finding mandate with one accepted completed report"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: external_fact_finding
+    label: "Deliver one commissioned fact-finding investigation"
+    inputs:
+      product:
+        - row_id: work_electricity
+          role: "Purchased electricity for attributable work"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include measured or attributable provider and integral client end-use loads and site electricity. Deduct separately covered loads and shared meter overlaps before allocating."
+          amount:
+            expression: "Attributed electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_production
+          role: "Laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "When material, include the actual device's attributed production share and keep operation in the electricity or supplier coverage. Track overlapping device or service inputs once."
+          amount:
+            expression: "Attributed device production fraction per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_video_meeting
+          role: "Hosted video meeting service"
+          name: "Hosted video meeting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include when remote work used the actual hosted video meeting service, it is material and the supplier inventory can be matched to its verified service-hour basis. Record a separately measured unit for other purchased support."
+          amount:
+            expression: "Documented supplier service-hours attributed per reference flow from cp_supplier when its unit and system boundary match."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: printer_paper
+          role: "Office printer paper consumed"
+          name: "Office printer paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use measured mass for actual paper issued to included report work. Record electronic delivery separately as a work mode with any actual attributable resources."
+          amount:
+            expression: "Attributed paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: car_travel
+          role: "Passenger car transport"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include completed car journeys directly attributable to the commissioned investigation when material, with the relevant vehicle and occupancy evidence."
+          amount:
+            expression: "Attributed car passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: rail_travel
+          role: "Passenger rail transport"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include completed rail journeys directly attributable to the commissioned investigation when material with the relevant service and traction evidence."
+          amount:
+            expression: "Attributed rail passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_report
+          role: "Completed and accepted investigation"
+          name: "One completed external workplace misconduct fact-finding investigation with an accepted final report"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Link the employer's acceptance to the final report version and its unique authorized mandate. Record delivery, amendments and client closure through trace references."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - unsd-cpc3-investigation
+                - uk-et-external-investigation-2026
+                - ibex-gale-investigations-2025
+            ranges: []
+      waste:
+        - row_id: waste_office_paper
+          role: "Separately collected office paper waste"
+          name: "Separately collected waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when the attributable separately collected office paper crosses to documented treatment. Account for other waste and equipment treatment separately where material."
+          amount:
+            expression: "Attributed waste office paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_by_mandate
+    applies_to: "foreground_burden_allocation"
+    rule: "Directly assign observed trips, work, purchases and supplies to the mandate and activity. Split combined provider engagements into in-scope investigation and other service lines before normalized reporting. Allocate residual shared resources by a documented causal driver, such as measured equipment use, occupied workspace time or supplier workload. Match the numerator and total to the same period and all users of each pool."
+    source_ids:
+      - ibex-gale-investigations-2025
+      - ghgp-product-standard
+  - rule_id: separate_versions_and_outputs
+    applies_to: "foreground_burden_allocation"
+    rule: "Treat multiple issues and sessions covered by the same mandate, corrections and derivative versions as work within the commissioned investigation. Keep acceptance and mandate lineage explicit. No separate co-product is counted from those versions or from a later employment decision."
+    source_ids:
+      - uk-et-external-investigation-2026
+      - ons-external-investigators-2025
+  - rule_id: reconcile_participants_and_suppliers
+    applies_to: "foreground_burden_allocation"
+    rule: "Reconcile provider, client and supplier work without counting a shared resource or trip twice. Split multi-purpose travel using documented activity and journey boundaries. Retain commercial charges and reimbursements separately. Determine physical allocations from matched activity logs, meters and supplier units."
+    source_ids:
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_completion
+      process_id: "external_fact_finding"
+      flow_role: "accepted_report"
+      record_type: "Mandate, delivery and acceptance record"
+      raw_fields: "pseudonymous mandate, employer and provider keys, verified scope and changes, work-phase totals and mode, report version, delivery and acceptance dates and closure status"
+      collection_method: "Match the executed terms, actual work, external delivery and employer confirmation of final acceptance. Reconcile any successor or derivative versions by mandate."
+      unit: "Item(s)"
+      frequency: "per mandate and version change"
+      temporal_coverage: "agreement through accepted closeout, with open and abandoned cases tagged"
+      site_scope: "included work locations at study-appropriate geographic level"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "mandate record, activity summary, versioned delivery and traceable employer confirmation"
+    - protocol_id: cp_electricity
+      process_id: "external_fact_finding"
+      flow_role: "work_electricity"
+      record_type: "Electricity records and work usage"
+      raw_fields: "supply region and voltage, measured kWh, intervals, meter hierarchy, equipment or zone, time and pool drivers and covered loads"
+      collection_method: "Assign dedicated meter values. Use relevant measured end-use or facility drivers for shared loads. Reconcile nested meters and provider and client or supplier overlap."
+      unit: "kWh"
+      frequency: "each meter and work interval"
+      temporal_coverage: "actual included activity and aligned meter periods"
+      site_scope: "included provider, client and remote work locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings, end-use measurements, driver records and reconciliation"
+    - protocol_id: cp_assets
+      process_id: "external_fact_finding"
+      flow_role: "laptop_production"
+      record_type: "Device register and work-use log"
+      raw_fields: "device type, equivalent production scope, attributable usage and matched lifecycle or period total, useful life basis and earlier allocated shares"
+      collection_method: "Match actual device inventory and count the production share from documented use. Reconcile supplier-provided equipment and subsequent treatment if material."
+      unit: "Item(s)"
+      frequency: "per device and interval"
+      temporal_coverage: "attributable use matched to lifecycle or period"
+      site_scope: "included work sites and device supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset register, supported lifetime or period basis and pool balance"
+    - protocol_id: cp_supplier
+      process_id: "external_fact_finding"
+      flow_role: "hosted_video_meeting"
+      record_type: "Vendor scope and measured service record"
+      raw_fields: "purchased service boundary, supplier unit and geography, matching service time and total, hardware, power and network coverage, separate vendor work and allocation"
+      collection_method: "Match actual use to supplier units and coverage by mandate. Require matching service-hour definition for this row. Record separately scoped vendor inputs for other measured support."
+      unit: "h"
+      frequency: "each supplier period"
+      temporal_coverage: "actual contracted work within the mandate"
+      site_scope: "included supplier regions and endpoints"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier coverage, measured activity, contractual scope and evidence of overlap checks"
+    - protocol_id: cp_materials
+      process_id: "external_fact_finding"
+      flow_role: "printer_paper, waste_office_paper"
+      record_type: "Materials use and waste transfer"
+      raw_fields: "paper grade, mass, issue and waste quantities, scope, batch or activity key and treatment route"
+      collection_method: "Reconcile issue or stock movement to performed work, weigh materials or use documented unit mass and match separated paper waste to the treatment receipt."
+      unit: "kg"
+      frequency: "per issue and waste transfer"
+      temporal_coverage: "included actual use and applicable treatment"
+      site_scope: "in-scope sites and treatment region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "purchase and issue records, documented weight and treatment evidence"
+    - protocol_id: cp_travel
+      process_id: "external_fact_finding"
+      flow_role: "car_travel, rail_travel"
+      record_type: "Mode-specific journey record"
+      raw_fields: "pseudonymous leg and role, completed status, work phase, geography, mode, distance, vehicle occupancy where relevant and supplier or reimbursement reference"
+      collection_method: "Verify journeys by mode and purpose from documented actual legs. Remove repeats across tickets, supplier logs and reimbursement records. Separate commuting and unrelated trips."
+      unit: "pkm"
+      frequency: "each completed leg"
+      temporal_coverage: "attributable work journeys"
+      site_scope: "geographic region and matched transport inventory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "traceable journey, mode, distance and applicable occupancy evidence"
+  calculation_rules:
+    - id: count_accepted_mandates
+      applies_to: "accepted_report"
+      rule: "Use one output for a unique eligible mandate with completed work, versioned delivery and recorded employer acceptance. Reconcile document lineage and authorized scope changes. Keep incomplete or unsettled mandates outside the eligible count."
+      inputs:
+        - cp_completion
+      output: "Number of accepted investigations in Item(s)"
+      source_ids:
+        - uk-et-external-investigation-2026
+        - ghgp-product-standard
+    - id: attribute_resource_pools
+      applies_to: "work_electricity, laptop_production, hosted_video_meeting, printer_paper, waste_office_paper"
+      rule: "Add direct quantities to each residual pool's quantity multiplied by the scope's driver share of that same pool. Reconcile meter, supplier and device scope for the same interval. Allocate eligible production shares over evidenced device life. Match material issues and each waste route separately."
+      inputs:
+        - cp_electricity
+        - cp_assets
+        - cp_supplier
+        - cp_materials
+      output: "Attributed exchange quantities in their own numerator units"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_travel
+      applies_to: "car_travel, rail_travel"
+      rule: "Sum the verified leg distance for each included passenger and mode after separating other purposes and deduplicating payment and trip records. Divide by evidenced occupancy only when converting passenger distance to a matched vehicle-distance inventory."
+      inputs:
+        - cp_travel
+      output: "Attributed passenger-kilometres by mode"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_resources
+      applies_to: "all inventory rows"
+      rule: "Divide attributable exchange quantities in the study scope by its positive count of unique accepted investigations. Use the actual case total for a single completed mandate. For a representative cohort, aggregate comparable closed work, including separately tracked eligible unsuccessful work, once before dividing."
+      inputs:
+        - cp_completion
+        - "attributed exchange quantities"
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_acceptance
+      applies_to: "accepted_report"
+      requirement: "Match the documented mandate, performed work, final delivered version and employer acceptance. Keep report receipt distinct from version acceptance and any later use or decision. Preserve the version and correspondence reference without report or case contents."
+      evidence: "cp_completion and controlled cross-reference for client acknowledgment"
+    - id: quality_inventory
+      applies_to: "all inventory rows"
+      requirement: "Record coverage by role, phase, period, work mode and geography. Reconcile material travel, IT, supply and treatment data and all shared pools. Distinguish evidenced absence from unmet measurement or supplier evidence. Disclose assumptions, sensitivity and remaining data gaps."
+      evidence: "cp_electricity, cp_assets, cp_supplier, cp_materials, cp_travel and pool balances"
+    - id: quality_privacy
+      applies_to: "all inventory rows"
+      requirement: "Use pseudonymous scope references, aggregate workload and study-appropriate geography in the inventory. Retain source facts with authorized custodians and omit personal details, report contents and specific premises details from analytical records."
+      evidence: "Pseudonymous ledger, aggregate phase summaries and controlled evidence index"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the UK employer's authorized internal workplace fact-finding mandate, the separate external provider and attributable activities. Confirm the standalone report scope and separate subsequent hearings, decisions, legal services, enforcement and ordinary HR."
+    source_ids:
+      - unsd-cpc3-investigation
+      - uk-et-external-investigation-2026
+      - ibex-gale-investigations-2025
+  - rule_id: validate_output
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify one Item(s) in accepted_report per mandate with client acceptance tied to the actual final version. Keep drafts, copies, bundled issues, meetings and derivative versions out of the output count. Pending or abandoned assignments supply no accepted output."
+    source_ids:
+      - uk-et-external-investigation-2026
+      - ons-external-investigators-2025
+      - ghgp-product-standard
+  - rule_id: validate_resource_reconciliation
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm matched numerator units and positive denominators, separated scopes for related services, resource and work evidence for the same mandate, and no overlap across parties, invoices and meters. Require a traceable basis for each included exchange and disclose every unavailable material input or treatment path."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "One purchased external UK workplace misconduct fact-finding investigation completed with a client-accepted report"
+  downstream_use: "Service input for a comparable employer mandate, workload and work-mode mix, geography, period and supplier coverage"
+  allowed_use: "An eligible standalone commercial report with matched completed mandate and acceptance, or a representative cohort of comparable closed work"
+  excluded_use: "General CPC 85210 averages, public enforcement, routine HR or legal services, disciplinary outcomes and price-derived inventories"
+  required_metadata: "Pseudonymous scope, vendor and role references, work phase and mode totals, dates or aggregated intervals, accepted report version, closure scope, resource units, supplier coverage and allocation"
+  required_quality_disclosure: "Case or cohort scope, version lineage, scope and completion evidence, physical gaps, modeled work, allocation drivers, overlap checks and sensitivities"
+  update_trigger: "Changes to the investigation mandate, report acceptance rule, work mode or workload, geography, suppliers, or material resource and treatment coverage"
+data_sources:
+  - id: "unsd-cpc3-investigation"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, subclass 85210, printed p. 447. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=447"
+    used_for: "Classification includes client-submitted cases and internal investigation."
+  - id: "uk-et-external-investigation-2026"
+    type: "literature"
+    reference: "UK Employment Tribunal, combined cases 2306528/2023 and 2303830/2024, written reasons, par. 64, pars. 80–81, 194–196, 210, 212 and 227, pp. 13, 18, 37–38, 41 and 44. https://assets.publishing.service.gov.uk/media/6a5797f5822fbe6b8245c9fb/Mr_Mason_v_FD_Copeland___Sons_Ltd_2306528-2023___2303830-2024_Written_Reasons.pdf#page=18"
+    used_for: "Employer commissioned external provider Ibex Gale under fact-finding terms, received the investigation report, requested derivative versions and used the work in a later process. The employer panel reached its own conclusions. The tribunal reviewed the employer's response retrospectively. Formal acceptance of a specific final version and case-level physical data require matched study evidence."
+  - id: "ibex-gale-investigations-2025"
+    type: "literature"
+    reference: "Ibex Gale, Investigations and Employee Relations brochure, 2025, pp. 2–3, Our Services and Workplace Investigations. https://www.ibexgale.com/wp-content/uploads/Ibex-Gale-2025-Investigations-Employee-Relations-Brochure.pdf#page=3"
+    used_for: "Provider describes scope agreement and report delivery, distinct from case management, hearings and training. General service description with no case resource quantities."
+  - id: "ons-external-investigators-2025"
+    type: "official_guidance"
+    reference: "ONS, FOI-2025-3028, 2 September 2025, response for financial year 2024–25. https://www.ons.gov.uk/aboutus/transparencyandgovernance/freedomofinformationfoi/useofexternalorindependentinvestigatorsforinternalworkplacematters"
+    used_for: "Separate fee-bearing procurement of external HR investigation work covering multiple complaints in one grievance. The disclosure leaves the accepted report scope, exact hours and physical inventory unavailable."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Function, inventory boundary, physical collection, data quality and allocation. No case-specific physical quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:636428ba11d654864d5bec9f125e691ae824a424bd3d6a668e8403cd2c690ded"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5783"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5783
+          line: 56
+          column: 1
+        end:
+          offset: 8563
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized external investigation mandate and documented terms of reference defining the internal workplace fact-finding scope |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Standalone commercially supplied external investigation for a UK employer's internal workplace misconduct matter, measured by the accepted final report for one mandate |\n| recursive_input_rule | Treat prior internal work products as starting information. Include the external team's attributable current handling and any integral current client contributions. Map subcontractor work to the same remit and count its resources once through a matched service inventory or measured components. |\n| upstream_dataset_requirement | Match material travel, purchased energy, devices and other goods, hosted and supplier services, and applicable treatment to their measured purpose, unit, geography, technology and period. |\n| disclosure | Declare authorized scope and version trace, actual work phases and work mode, closure evidence, scope changes and failed work, provider and client contribution, material purchases and supplier boundaries, omissions and allocations. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `include_commissioned_work` | Include attributable mandate intake, coordination, commissioned on-site or remote work, review and report production, agreed correction and delivery closeout. Include actual travel and other physical resources linked to work for the mandate, plus dedicated client and vendor contributions integral to the commissioned scope. Keep prior events, ordinary HR, subsequent proceedings and unrelated client work outside the boundary. | `uk-et-external-investigation-2026` `ibex-gale-investigations-2025` `ghgp-product-standard` |\n| `verify_report_boundary` | Verify one external mandate, actual fact-finding work and the employer's acceptance of the final delivered version. Keep redacted copies, split versions, reopened work and agreed amendments linked to the same mandate. Attribute included work once. Count a follow-on only if independently authorized, independently delivered and accepted as a distinct eligible investigation. | `uk-et-external-investigation-2026` `ibex-gale-investigations-2025` |\n| `account_for_noncompletion` | Keep open, withdrawn, rejected and abandoned work separately identifiable with no eligible output until a mandate meets the completion rule. Retain in-scope rework for the accepted report. For a representative service cohort include comparable closed unsuccessful mandates and their attributable resource use once, with matched accounting periods. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 152
+              line: 8
+              column: 1
+            end:
+              offset: 203
+              line: 8
+              column: 52
+          text: "# External workplace misconduct fact-finding report"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5783
+              line: 56
+              column: 1
+            end:
+              offset: 5804
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15310"
+      family: "allocation"
+      span:
+        start:
+          offset: 15310
+          line: 217
+          column: 1
+        end:
+          offset: 16700
+          line: 225
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `subdivide_by_mandate` | Directly assign observed trips, work, purchases and supplies to the mandate and activity. Split combined provider engagements into in-scope investigation and other service lines before normalized reporting. Allocate residual shared resources by a documented causal driver, such as measured equipment use, occupied workspace time or supplier workload. Match the numerator and total to the same period and all users of each pool. | `ibex-gale-investigations-2025` `ghgp-product-standard` |\n| `separate_versions_and_outputs` | Treat multiple issues and sessions covered by the same mandate, corrections and derivative versions as work within the commissioned investigation. Keep acceptance and mandate lineage explicit. No separate co-product is counted from those versions or from a later employment decision. | `uk-et-external-investigation-2026` `ons-external-investigators-2025` |\n| `reconcile_participants_and_suppliers` | Reconcile provider, client and supplier work without counting a shared resource or trip twice. Split multi-purpose travel using documented activity and journey boundaries. Retain commercial charges and reimbursements separately. Determine physical allocations from matched activity logs, meters and supplier units. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 152
+              line: 8
+              column: 1
+            end:
+              offset: 203
+              line: 8
+              column: 52
+          text: "# External workplace misconduct fact-finding report"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15310
+              line: 217
+              column: 1
+            end:
+              offset: 15350
+              line: 217
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24189"
+      family: "validation"
+      span:
+        start:
+          offset: 24189
+          line: 255
+          column: 1
+        end:
+          offset: 25414
+          line: 263
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_scope` | Verify the UK employer's authorized internal workplace fact-finding mandate, the separate external provider and attributable activities. Confirm the standalone report scope and separate subsequent hearings, decisions, legal services, enforcement and ordinary HR. | `unsd-cpc3-investigation` `uk-et-external-investigation-2026` `ibex-gale-investigations-2025` |\n| `validate_output` | Verify one Item(s) in accepted_report per mandate with client acceptance tied to the actual final version. Keep drafts, copies, bundled issues, meetings and derivative versions out of the output count. Pending or abandoned assignments supply no accepted output. | `uk-et-external-investigation-2026` `ons-external-investigators-2025` `ghgp-product-standard` |\n| `validate_resource_reconciliation` | Confirm matched numerator units and positive denominators, separated scopes for related services, resource and work evidence for the same mandate, and no overlap across parties, invoices and meters. Require a traceable basis for each included exchange and disclose every unavailable material input or treatment path. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 152
+              line: 8
+              column: 1
+            end:
+              offset: 203
+              line: 8
+              column: 52
+          text: "# External workplace misconduct fact-finding report"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24189
+              line: 255
+              column: 1
+            end:
+              offset: 24211
+              line: 255
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_commissioned_work"
+      identity_kind: "explicit"
+      unit_id: "normative_5783"
+      source_span:
+        start:
+          offset: 7122
+          line: 71
+          column: 1
+        end:
+          offset: 7677
+          line: 71
+          column: 556
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "verify_report_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_5783"
+      source_span:
+        start:
+          offset: 7678
+          line: 72
+          column: 1
+        end:
+          offset: 8153
+          line: 72
+          column: 476
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "account_for_noncompletion"
+      identity_kind: "explicit"
+      unit_id: "normative_5783"
+      source_span:
+        start:
+          offset: 8154
+          line: 73
+          column: 1
+        end:
+          offset: 8561
+          line: 73
+          column: 408
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_by_mandate"
+      identity_kind: "explicit"
+      unit_id: "normative_15310"
+      source_span:
+        start:
+          offset: 15404
+          line: 221
+          column: 1
+        end:
+          offset: 15918
+          line: 221
+          column: 515
+    - pointer: "/allocation_rules/1"
+      rule_id: "separate_versions_and_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_15310"
+      source_span:
+        start:
+          offset: 15919
+          line: 222
+          column: 1
+        end:
+          offset: 16312
+          line: 222
+          column: 394
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_participants_and_suppliers"
+      identity_kind: "explicit"
+      unit_id: "normative_15310"
+      source_span:
+        start:
+          offset: 16313
+          line: 223
+          column: 1
+        end:
+          offset: 16698
+          line: 223
+          column: 386
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_24189"
+      source_span:
+        start:
+          offset: 24265
+          line: 259
+          column: 1
+        end:
+          offset: 24646
+          line: 259
+          column: 382
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_24189"
+      source_span:
+        start:
+          offset: 24647
+          line: 260
+          column: 1
+        end:
+          offset: 25028
+          line: 260
+          column: 382
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_24189"
+      source_span:
+        start:
+          offset: 25029
+          line: 261
+          column: 1
+        end:
+          offset: 25412
+          line: 261
+          column: 384
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5783"
+      source_span:
+        start:
+          offset: 5783
+          line: 56
+          column: 1
+        end:
+          offset: 5804
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5783"
+      source_span:
+        start:
+          offset: 5832
+          line: 60
+          column: 1
+        end:
+          offset: 7068
+          line: 67
+          column: 249
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15310"
+      source_span:
+        start:
+          offset: 15310
+          line: 217
+          column: 1
+        end:
+          offset: 15350
+          line: 217
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24189"
+      source_span:
+        start:
+          offset: 24189
+          line: 255
+          column: 1
+        end:
+          offset: 24211
+          line: 255
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:636428ba11d654864d5bec9f125e691ae824a424bd3d6a668e8403cd2c690ded"
+  generated_content_sha256: "sha256:38a0f7b0f500ddccdc0cbb2ab5686a24605383400cb9623d898db2528f4baad7"

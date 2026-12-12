@@ -1,10 +1,757 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81218"
-  title: "Research and development services in sociology"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-sociology"
+  classification_refs: "CPC 3.0 81218 Research and development services in sociology, narrower scope"
+  covered_products: "Original comparative qualitative sociological analysis of social-origin narratives in occupational mobility, delivered as one identifiable analysis package"
+  excluded_products: "Routine statistics, market or satisfaction studies, stand-alone interview collection, primarily economic or other-discipline R&D, separately supplied quantitative analysis and downstream implementation or uptake"
+  representative_product: "One delivered original comparative qualitative sociological analysis package based on documented interview evidence"
+  production_route: "Define the sociological scope and protocol → generate or obtain the interview corpus → code and compare narratives → review and deliver the research package"
+  market_state: "Research service completed at evidenced delivery of the agreed analysis package"
+functional_unit:
+  what: "Supply one original qualitative sociological analysis of social-origin narratives and occupational mobility, with evidence provenance, comparative interpretation and limitations"
+  how_much: "1 delivered and deduplicated analysis package"
+  how_well: "The agreed scope, sociological question, supplier and recipient, original analysis, method and corpus coverage, deliverable identifier and qualifying delivery must be evidenced"
+  how_long_or_cycle: "From authorized research design through qualifying delivery. Distinguish the research window from the corpus creation, access and use periods."
+  reference_flow_link: "delivered_analysis"
+system_boundary:
+  rules:
+    - rule_id: sb_design
+      applies_to: "design_scope"
+      rule: "Include research design, evidence selection criteria, protocol development and necessary research access arrangements. Separate administrative funding activity and the unrelated operations of workplaces studied."
+      source_ids:
+        - unsd-cpc3-81218
+        - friedman-sociology-2021
+    - rule_id: sb_corpus
+      applies_to: "prepare_corpus"
+      rule: "For original interview work, include documented recruitment and scheduling, attributable interview travel or remote service, capture, transcription and preparation. For an acquired corpus, include study-specific access, secure transfer and preparation. Link an attributable purchased service or supported upstream corpus contribution once. Document reuse, gaps and overlap with any existing corpus inventory."
+      source_ids:
+        - friedman-sociology-2021
+        - ec-pef-2021
+    - rule_id: sb_interpretation
+      applies_to: "interpret_deliver"
+      rule: "Include coding and comparison, interpretation, sensitivity to corpus selection, research quality review and supplier-side preparation and handoff. Release to a journal or repository evidences the public output. Use the agreed recipient and delivery record for dataset qualification, with separate proof of any required formal acceptance."
+      source_ids:
+        - friedman-sociology-2021
+        - lse-ref-sociology-2021
+    - rule_id: sb_related
+      applies_to: "all stages"
+      rule: "Subdivide the qualitative work from separately produced survey estimates and from subsequent dissemination, standalone translation, uptake or enacted changes. Include a language rendering only where it is part of the agreed delivery, without changing the package count. Fees, grants and reimbursements can corroborate scope. Quantify actual resource exchanges using activity evidence."
+      source_ids:
+        - friedman-sociology-2021
+        - lse-ref-sociology-2021
+        - ukds-class-ceiling
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Authorized research scope identifying the original sociological question, supplier, intended recipient and qualitative deliverable"
+  starting_condition_role: "Research-side design begins the foreground boundary. Employer operations, past participant trajectories and pre-existing data are the subject or context of research."
+  product_classification_scope: "Study design, attributable corpus preparation, original qualitative comparison and interpretation, quality review and agreed delivery"
+  recursive_input_rule: "Link each bounded acquired input once. Reconcile shared corpus creation and purchased work against their existing inventory boundaries. Do not recurse into a complete research package to represent a single covered component."
+  upstream_dataset_requirement: "Use geography-, period- and scope-compatible supply for electricity, actual travel mode, external digital or transcription services, and other material flows. Use a bounded upstream dataset for previously produced corpus material only when its attributable scope is evidenced."
+  disclosure: "State funding and provider roles, corpus provenance, study and supplier windows and geographies, deliverable and acceptance proof, overlap and allocation, equipment and shared premises treatment, cut-offs and material gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered original qualitative sociological analysis of occupational mobility"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Supplier and designated recipient or funder"
+    - "study key and sociological question"
+    - "aggregate occupational and geographic coverage"
+    - "project and corpus periods and delivery date"
+    - "declared corpus route (new or acquired or shared) and analytical subset"
+    - "methods and limitations"
+    - "output identifier and evidence of qualifying delivery and any required formal acceptance"
+    - "provider boundaries and material resource gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_package
+    applies_to: "delivered_analysis"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Reconcile the research scope and unique package key against delivery evidence. Count 1 item for each qualifying delivery and no additional items for revisions or republication."
+  - id: measure_electricity
+    applies_to: "setup_power, corpus_power, analysis_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record metered electricity or integrate measured load over logged operating time. Reconcile coverage against the actual supplier and site and convert to MJ only when required for the linked dataset, using 1 kWh = 3.6 MJ."
+  - id: measure_rail
+    applies_to: "field_rail"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Sum attributable rail kilometres across travellers and segments. Preserve aggregate journey evidence, the actual mode and its compatible supplier dataset."
+process_map:
+  - id: design_scope
+    name: "Qualitative research design"
+    inclusion: "required"
+    inclusion_condition: "From documented research authorization through the protocol and access design"
+    role: "Scope the original sociological question and plan the evidence base"
+    quantitative_reference: "Study-attributable design work"
+  - id: prepare_corpus
+    name: "Interview corpus preparation"
+    inclusion: "required"
+    inclusion_condition: "New collection or access and preparation of an existing corpus, with actual modes and shared activities separately evidenced"
+    role: "Produce or prepare usable interview materials for comparison"
+    quantitative_reference: "Traceable corpus preparation for the same analysis package"
+  - id: interpret_deliver
+    name: "Comparative analysis and delivery"
+    inclusion: "required"
+    inclusion_condition: "From coding and interpretation through quality review and evidenced delivery"
+    role: "Produce and deliver the original analytical package"
+    quantitative_reference: "delivered_analysis"
+process_inventory:
+  - id: design_scope
+    label: "Qualitative research design"
+    inputs:
+      product:
+        - row_id: setup_power
+          role: "Research design electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute office or device electricity for scope and protocol work at the actual study sites. Reconcile purchases, building totals and electricity already included in outsourced services."
+          amount:
+            expression: "Attribute electricity from meter records or measured load and logged time, then normalize using the matching qualifying delivery count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: prepare_corpus
+    label: "Interview corpus preparation"
+    inputs:
+      product:
+        - row_id: corpus_power
+          role: "Research-side corpus preparation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include research-site electricity for capture and preparation or for accessing and preparing acquired material. Separate electricity covered by suppliers of digital or transcription services."
+          amount:
+            expression: "Use study-attributed electricity from actual load and usage records, including only its evidenced share of common work."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - friedman-sociology-2021
+                - ec-pef-2021
+            ranges: []
+        - row_id: field_rail
+          role: "Passenger rail for original field interviews"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Add rail travel where study journey records identify that mode and support its attributable segment distances. Represent a different mode as its own verified exchange."
+          amount:
+            expression: "Sum eligible recorded passenger-distance for the actual rail service, attributing mixed-purpose legs using evidenced use."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: external_transcription
+          role: "Purchased interview transcription"
+          name: "Interview audio transcription service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "Include a separately purchased interview transcription service where a supplier reports processed audio and the inventory supports the same service basis. Reconcile any hosting or storage already included."
+          amount:
+            expression: "Use supplier-verified audio minutes processed for attributable study work only when the upstream service inventory uses the same basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - friedman-sociology-2021
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: interpret_deliver
+    label: "Comparative analysis and delivery"
+    inputs:
+      product:
+        - row_id: analysis_power
+          role: "Comparative analysis and delivery electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include metered or attributable supplier-site electricity for coding, comparative interpretation, revision and preparation of the agreed release."
+          amount:
+            expression: "Use actual attributable meter readings or measured device load and usage, reconciled against any hosted supplier coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: delivered_analysis
+          role: "Delivered original sociological analysis"
+          name: "Delivered original qualitative sociological analysis of occupational mobility"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Recognize one package where the recorded original qualitative analysis meets scope and delivery requirements. Reconcile the output to the delivery register."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-81218
+                - friedman-sociology-2021
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_subdivide
+    applies_to: "shared premises, devices, travel and supplier work"
+    rule: "Subdivide activities by project, stage and service first. If a material resource is shared, allocate on a verified physical driver, such as measured device load over logged use or evidenced route segments. Check that assigned amounts reconcile to the measured total and report sensitivity."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_corpus
+    applies_to: "shared interview corpus and parallel outputs"
+    rule: "Directly attribute collection dedicated to the declared package. Where multiple separately scoped outputs depend on one original corpus, document which outputs used it and allocate only the causally supported share of common collection and preparation. Keep the remainder with its uses and reconcile the total. For pre-existing data reuse, charge attributable access and preparation, and link any evidenced upstream supply once. If upstream contribution or sharing is material and unresolved, disclose the gap and limit the result."
+    source_ids:
+      - friedman-sociology-2021
+      - ukds-class-ceiling
+      - ec-pef-2021
+  - rule_id: alloc_deliverable
+    applies_to: "parallel funded strands and subsequent activity"
+    rule: "Keep separately scoped quantitative work and later translation, outreach or uptake distinct. Include revisions, internal outputs and agreed delivery-format preparation in the package to which they belong. Grants, participant counts, copies and paper counts do not provide a physical split."
+    source_ids:
+      - friedman-sociology-2021
+      - ukds-class-ceiling
+      - lse-ref-sociology-2021
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_package
+      process_id: "interpret_deliver"
+      flow_role: "Package eligibility, delivery and disposition"
+      record_type: "Research agreement, issued analysis and delivery register"
+      raw_fields: "Study key, scope, supplier and recipient roles, output identifier, dates, delivery route and outcome, formal acceptance where required"
+      collection_method: "Reconcile authorized scope, identifiable final output and qualifying delivery, deduplicating versions and recording each closed attempt"
+      unit: "item"
+      frequency: "At authorization, delivery or closure"
+      temporal_coverage: "From authorized work through qualifying delivery or documented closure"
+      site_scope: "Research supplier, covered partners and designated recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scope and output evidence linked to delivery, acceptance where required and disposition register"
+    - protocol_id: cp_corpus_scope
+      process_id: "prepare_corpus"
+      flow_role: "Corpus provenance and attribution"
+      record_type: "Aggregate methods and activity evidence register"
+      raw_fields: "Corpus origin and research window, collection or reuse route, declared analytic subset, research-stage coverage, separable or shared activity and supplier overlap"
+      collection_method: "Reconcile the analysis methods against an aggregate internal activity record and the allocations across all covered uses"
+      unit: "item"
+      frequency: "Per package and material change in scope"
+      temporal_coverage: "Actual periods of corpus creation, access and preparation reported separately"
+      site_scope: "Research supplier, covered partners and acquired source boundaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Non-identifying provenance summary, stage coverage and shared activity reconciliation"
+  calculation_rules:
+    - id: normalize_package
+      applies_to: "all inventory rows"
+      rule: "For each distinct non-reference exchange, sum its evidenced attributable quantity in the scoped study or reconciled cohort, then divide once by the number of distinct qualifying package deliveries in the same scope. Require a positive count."
+      inputs:
+        - cp_package
+        - "cp_corpus_scope and verified exchange and allocation records"
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: sum_rail_distance
+      applies_to: "field_rail"
+      rule: "Sum recorded rail segment kilometres for each attributable passenger and apply only the documented research shares of shared legs."
+      inputs:
+        - "Aggregate study journey record and compatible operator evidence"
+      output: "Passenger-kilometres attributable to covered corpus activity"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_originality
+      applies_to: "sociological design and methods"
+      requirement: "Specify the original comparative question, social and occupational scope, corpus provenance, analytic selection and limitations. Use aggregate non-identifying descriptions and omit restricted evidence from the inventory."
+      evidence: "Agreed scope, methods summary and analytic package metadata"
+    - id: dq_delivery
+      applies_to: "delivered output and cohort"
+      requirement: "Reconcile package identity, recipients, delivery and any required formal acceptance against the research period and disposition record. Separate publication evidence from funder acceptance."
+      evidence: "Authorized scope, final output record, dated delivery and applicable acceptance evidence"
+    - id: dq_resources
+      applies_to: "resources and suppliers"
+      requirement: "Record actual service or physical exchange evidence, compatible identity and unit, dates and representative geography. Distinguish observed absence from missing evidence and disclose allocation, cut-offs and inventory coverage."
+      evidence: "Site or supplier activity evidence, applicable flow records and boundary reconciliation"
+validation_rules:
+  - rule_id: vr_scope
+    applies_to: "full research package"
+    rule: "Verify a sociological question about social origin and occupational mobility, a documented original comparative qualitative interpretation, eligible supplier and recipient roles, and methods and scope fitting the declared research boundary."
+    source_ids:
+      - unsd-cpc3-81218
+      - friedman-sociology-2021
+      - lse-ref-sociology-2021
+  - rule_id: vr_delivery_count
+    applies_to: "delivered_analysis and normalization"
+    rule: "Verify distinct package keys, evidenced qualifying delivery and formal acceptance where the agreement requires it. Require a matching positive denominator. Exclude duplicate editions and count attempts without qualifying delivery as zero outputs."
+    source_ids:
+      - friedman-sociology-2021
+      - ec-pef-2021
+  - rule_id: vr_corpus_and_inventory
+    applies_to: "corpus and physical inventory"
+    rule: "Check separate attribution of original corpus construction and acquired-data reuse. Verify resources, compatible supply and units and reconciliation of shared corpus activity with other outputs. Flag material unresolved identities or quantities, unsupported defaults and overlapping upstream work."
+    source_ids:
+      - friedman-sociology-2021
+      - ukds-class-ceiling
+      - ec-pef-2021
+  - rule_id: vr_disclosure
+    applies_to: "public dataset"
+    rule: "Verify aggregate metadata and explicit research and inventory limits. Omit identifiable or restricted records. Exclude claims about environmental impacts of research findings, career changes and downstream policy outcomes from the inventory."
+    source_ids:
+      - friedman-sociology-2021
+      - lse-ref-sociology-2021
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory of one delivered original qualitative sociological analysis of social origin and occupational mobility"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Use for the same original sociological research route with comparable corpus preparation, analysis scope, deliverable and supplier boundary where geographic and temporal conditions match"
+  excluded_use: "Generic sociology R&D proxy, labour-market or population statistics, workplace policy implementation, research impact or participant-level reporting"
+  required_metadata: "Reference qualifiers, corpus and study periods, route and package count, delivery and required acceptance evidence, provider coverage, material inventory and source evidence"
+  required_quality_disclosure: "Case or reconciled cohort basis, corpus and activity coverage, methodological limitations, allocation and cut-offs, unresolved identities and amounts"
+  update_trigger: "Material change in corpus creation or reuse, delivery conditions, administrative scope, shared-resource treatment, field travel or digital supply"
+data_sources:
+  - id: "unsd-cpc3-81218"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 409, subclasses 81218 and 81219. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=409"
+    used_for: "Sociology R&D scope and distinction from other social sciences"
+  - id: "friedman-sociology-2021"
+    type: "literature"
+    reference: "Sam Friedman, Dave O’Brien and Ian McDonald (2021), *Deflecting Privilege: Class Identity and the Intergenerational Self*, Sociology 55(4), 716–733, DOI 10.1177/0038038520982225, published PDF Abstract, Methods pp. 5–6 and Funding p. 15 (PDF pp. 2, 6–7, 16). https://eprints.lse.ac.uk/107542/1/Friedman_deflecting_privilege_published.pdf"
+    used_for: "Published analysis, distinct research strands, actual interview and analytic subset scope, and funding statement. Resource quantities and formal acceptance require project records."
+  - id: "lse-ref-sociology-2021"
+    type: "literature"
+    reference: "London School of Economics and Political Science, REF 2021 case submission on the class ceiling and UK television, submitting institution, Unit of Assessment 21 and Grant Funding and case-study PDF §§2–4. https://results2021.ref.ac.uk/impact/c10051b4-5f7a-450e-9956-1fca8cf924b2?page=1 https://results2021.ref.ac.uk/impact/c10051b4-5f7a-450e-9956-1fca8cf924b2/pdf"
+    used_for: "Corroborates institutional and ESRC context and distinguishes the related broadcaster report and subsequent uptake"
+  - id: "ukds-class-ceiling"
+    type: "literature"
+    reference: "UK Data Service, *The class ceiling: social mobility and why it pays to be privileged*, Funding for the research, Methodology and Datasets and variables. https://ukdataservice.ac.uk/case-study/the-class-ceiling-social-mobility-and-why-it-pays-to-be-privileged/"
+    used_for: "Research team’s account of Labour Force Survey reuse in a distinct same-award research strand"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I §§3.2, 3.3, 4.5 and 4.6.1. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Reference unit, system boundary, subdivision and physical attribution, and primary inventory records"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6fe9145bba2159836319da582c7df57777ffe490e23f3e946a2fc7cd6aca15a7"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6779"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6779
+          line: 60
+          column: 1
+        end:
+          offset: 9993
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized research scope identifying the original sociological question, supplier, intended recipient and qualitative deliverable |\n| starting_condition_role | Research-side design begins the foreground boundary. Employer operations, past participant trajectories and pre-existing data are the subject or context of research. |\n| product_classification_scope | Study design, attributable corpus preparation, original qualitative comparison and interpretation, quality review and agreed delivery |\n| recursive_input_rule | Link each bounded acquired input once. Reconcile shared corpus creation and purchased work against their existing inventory boundaries. Do not recurse into a complete research package to represent a single covered component. |\n| upstream_dataset_requirement | Use geography-, period- and scope-compatible supply for electricity, actual travel mode, external digital or transcription services, and other material flows. Use a bounded upstream dataset for previously produced corpus material only when its attributable scope is evidenced. |\n| disclosure | State funding and provider roles, corpus provenance, study and supplier windows and geographies, deliverable and acceptance proof, overlap and allocation, equipment and shared premises treatment, cut-offs and material gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_design` | design_scope | Include research design, evidence selection criteria, protocol development and necessary research access arrangements. Separate administrative funding activity and the unrelated operations of workplaces studied. | `unsd-cpc3-81218`, `friedman-sociology-2021` |\n| `sb_corpus` | prepare_corpus | For original interview work, include documented recruitment and scheduling, attributable interview travel or remote service, capture, transcription and preparation. For an acquired corpus, include study-specific access, secure transfer and preparation. Link an attributable purchased service or supported upstream corpus contribution once. Document reuse, gaps and overlap with any existing corpus inventory. | `friedman-sociology-2021`, `ec-pef-2021` |\n| `sb_interpretation` | interpret_deliver | Include coding and comparison, interpretation, sensitivity to corpus selection, research quality review and supplier-side preparation and handoff. Release to a journal or repository evidences the public output. Use the agreed recipient and delivery record for dataset qualification, with separate proof of any required formal acceptance. | `friedman-sociology-2021`, `lse-ref-sociology-2021` |\n| `sb_related` | all stages | Subdivide the qualitative work from separately produced survey estimates and from subsequent dissemination, standalone translation, uptake or enacted changes. Include a language rendering only where it is part of the agreed delivery, without changing the package count. Fees, grants and reimbursements can corroborate scope. Quantify actual resource exchanges using activity evidence. | `friedman-sociology-2021`, `lse-ref-sociology-2021`, `ukds-class-ceiling`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 9
+              column: 1
+            end:
+              offset: 319
+              line: 9
+              column: 88
+          text: "# Original qualitative sociological analysis of social origin and occupational mobility"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6779
+              line: 60
+              column: 1
+            end:
+              offset: 6800
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16301"
+      family: "allocation"
+      span:
+        start:
+          offset: 16301
+          line: 198
+          column: 1
+        end:
+          offset: 17920
+          line: 206
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_subdivide` | shared premises, devices, travel and supplier work | Subdivide activities by project, stage and service first. If a material resource is shared, allocate on a verified physical driver, such as measured device load over logged use or evidenced route segments. Check that assigned amounts reconcile to the measured total and report sensitivity. | `ec-pef-2021` |\n| `alloc_corpus` | shared interview corpus and parallel outputs | Directly attribute collection dedicated to the declared package. Where multiple separately scoped outputs depend on one original corpus, document which outputs used it and allocate only the causally supported share of common collection and preparation. Keep the remainder with its uses and reconcile the total. For pre-existing data reuse, charge attributable access and preparation, and link any evidenced upstream supply once. If upstream contribution or sharing is material and unresolved, disclose the gap and limit the result. | `friedman-sociology-2021`, `ukds-class-ceiling`, `ec-pef-2021` |\n| `alloc_deliverable` | parallel funded strands and subsequent activity | Keep separately scoped quantitative work and later translation, outreach or uptake distinct. Include revisions, internal outputs and agreed delivery-format preparation in the package to which they belong. Grants, participant counts, copies and paper counts do not provide a physical split. | `friedman-sociology-2021`, `ukds-class-ceiling`, `lse-ref-sociology-2021`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 9
+              column: 1
+            end:
+              offset: 319
+              line: 9
+              column: 88
+          text: "# Original qualitative sociological analysis of social origin and occupational mobility"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16301
+              line: 198
+              column: 1
+            end:
+              offset: 16341
+              line: 198
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22237"
+      family: "validation"
+      span:
+        start:
+          offset: 22237
+          line: 232
+          column: 1
+        end:
+          offset: 23820
+          line: 241
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_scope` | full research package | Verify a sociological question about social origin and occupational mobility, a documented original comparative qualitative interpretation, eligible supplier and recipient roles, and methods and scope fitting the declared research boundary. | `unsd-cpc3-81218`, `friedman-sociology-2021`, `lse-ref-sociology-2021` |\n| `vr_delivery_count` | delivered_analysis and normalization | Verify distinct package keys, evidenced qualifying delivery and formal acceptance where the agreement requires it. Require a matching positive denominator. Exclude duplicate editions and count attempts without qualifying delivery as zero outputs. | `friedman-sociology-2021`, `ec-pef-2021` |\n| `vr_corpus_and_inventory` | corpus and physical inventory | Check separate attribution of original corpus construction and acquired-data reuse. Verify resources, compatible supply and units and reconciliation of shared corpus activity with other outputs. Flag material unresolved identities or quantities, unsupported defaults and overlapping upstream work. | `friedman-sociology-2021`, `ukds-class-ceiling`, `ec-pef-2021` |\n| `vr_disclosure` | public dataset | Verify aggregate metadata and explicit research and inventory limits. Omit identifiable or restricted records. Exclude claims about environmental impacts of research findings, career changes and downstream policy outcomes from the inventory. | `friedman-sociology-2021`, `lse-ref-sociology-2021`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 9
+              column: 1
+            end:
+              offset: 319
+              line: 9
+              column: 88
+          text: "# Original qualitative sociological analysis of social origin and occupational mobility"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22237
+              line: 232
+              column: 1
+            end:
+              offset: 22259
+              line: 232
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_design"
+      identity_kind: "explicit"
+      unit_id: "normative_6779"
+      source_span:
+        start:
+          offset: 8267
+          line: 75
+          column: 1
+        end:
+          offset: 8558
+          line: 75
+          column: 292
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_corpus"
+      identity_kind: "explicit"
+      unit_id: "normative_6779"
+      source_span:
+        start:
+          offset: 8559
+          line: 76
+          column: 1
+        end:
+          offset: 9045
+          line: 76
+          column: 487
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_interpretation"
+      identity_kind: "explicit"
+      unit_id: "normative_6779"
+      source_span:
+        start:
+          offset: 9046
+          line: 77
+          column: 1
+        end:
+          offset: 9483
+          line: 77
+          column: 438
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_related"
+      identity_kind: "explicit"
+      unit_id: "normative_6779"
+      source_span:
+        start:
+          offset: 9484
+          line: 78
+          column: 1
+        end:
+          offset: 9991
+          line: 78
+          column: 508
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_16301"
+      source_span:
+        start:
+          offset: 16414
+          line: 202
+          column: 1
+        end:
+          offset: 16796
+          line: 202
+          column: 383
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_corpus"
+      identity_kind: "explicit"
+      unit_id: "normative_16301"
+      source_span:
+        start:
+          offset: 16797
+          line: 203
+          column: 1
+        end:
+          offset: 17461
+          line: 203
+          column: 665
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_deliverable"
+      identity_kind: "explicit"
+      unit_id: "normative_16301"
+      source_span:
+        start:
+          offset: 17462
+          line: 204
+          column: 1
+        end:
+          offset: 17918
+          line: 204
+          column: 457
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_22237"
+      source_span:
+        start:
+          offset: 22332
+          line: 236
+          column: 1
+        end:
+          offset: 22686
+          line: 236
+          column: 355
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_delivery_count"
+      identity_kind: "explicit"
+      unit_id: "normative_22237"
+      source_span:
+        start:
+          offset: 22687
+          line: 237
+          column: 1
+        end:
+          offset: 23041
+          line: 237
+          column: 355
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_corpus_and_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_22237"
+      source_span:
+        start:
+          offset: 23042
+          line: 238
+          column: 1
+        end:
+          offset: 23468
+          line: 238
+          column: 427
+    - pointer: "/validation_rules/3"
+      rule_id: "vr_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_22237"
+      source_span:
+        start:
+          offset: 23469
+          line: 239
+          column: 1
+        end:
+          offset: 23818
+          line: 239
+          column: 350
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6779"
+      source_span:
+        start:
+          offset: 6779
+          line: 60
+          column: 1
+        end:
+          offset: 6800
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6779"
+      source_span:
+        start:
+          offset: 6828
+          line: 64
+          column: 1
+        end:
+          offset: 8194
+          line: 71
+          column: 241
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16301"
+      source_span:
+        start:
+          offset: 16301
+          line: 198
+          column: 1
+        end:
+          offset: 16341
+          line: 198
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22237"
+      source_span:
+        start:
+          offset: 22237
+          line: 232
+          column: 1
+        end:
+          offset: 22259
+          line: 232
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6fe9145bba2159836319da582c7df57777ffe490e23f3e946a2fc7cd6aca15a7"
+  generated_content_sha256: "sha256:e67d00daa30e0de3103e51ef5338fd7bb3003c3cd1038f2bd8a2832c928dc27c"

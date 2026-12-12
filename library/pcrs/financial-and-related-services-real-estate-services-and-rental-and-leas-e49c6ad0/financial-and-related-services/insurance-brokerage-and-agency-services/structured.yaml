@@ -1,10 +1,945 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71610"
-  title: "Insurance brokerage and agency services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.insurance-brokerage-and-agency-services"
+  classification_refs: "Proposed narrower subset of CPC 3.0 71610, with independent direct placement within sales intermediation. The subclass includes selling insurance and pension products [unsd-cpc3-2025]."
+  covered_products: "An accepted market-quoted placement or competitively marketed renewal of one direct commercial property insurance programme by an independent client-side broker."
+  excluded_products: "Insurer risk-bearing and underwriting, reinsurance or its placement, claims adjustment and advocacy, non-property lines, insurer agency distribution, standalone consultancy, post-handover servicing and unmarketed automatic renewals."
+  representative_product: "The broker's confirmed and accepted placement of one commercial property programme for one client for one declared coverage term."
+  production_route: "Client-authorized submission, market solicitation and terms comparison, client bind instruction, authorized insurer confirmation, documented handover."
+  market_state: "Accepted placement evidenced at handover."
+functional_unit:
+  what: "Independent brokerage for market-quoted placement or competitive renewal of a direct commercial property insurance programme."
+  how_much: "One accepted placement for one client, one defined programme and one coverage term. Count the programme once across its constituent policies, layers, co-insurers, quotes and iterations."
+  how_well: "Retain a stable case identifier, actual insurer quotation, client's recorded bind instruction, binding evidence from or traceable to the authorized insurer for the approved terms, and dated client receipt and acceptance of the placement confirmation. Conditional or incomplete binding does not pass until all conditions required for the approved placement to be effective are fulfilled."
+  how_long_or_cycle: "From documented brokerage instruction to accepted confirmation handover. Record start and acceptance dates and the separately declared coverage start and end. The policy term describes the placement and does not extend the brokerage work window."
+  reference_flow_link: "accepted_placement"
+system_boundary:
+  rules:
+    - rule_id: boundary_work_window
+      applies_to: "Broker operations"
+      rule: "Include mandate intake, exposure data preparation, quote solicitation and analysis, changes and negotiation, client authorization, binding confirmation review and accepted delivery. Include failed quotation attempts or corrections within the same engagement and broker-commissioned property visits needed to submit it."
+      source_ids:
+        - surrey-brokerage-2024
+        - esd-brokerage-2017
+    - rule_id: boundary_resources
+      applies_to: "All included operations"
+      rule: "Include material directly attributable and shared office or work-at-home electricity, space conditioning, devices and purchased ICT services, plus service-related travel, materials, waste and other material activities demonstrated by records. Trace supporting inputs upstream. Keep client property operation and insurer underwriting, claims and risk-bearing outside the broker foreground. Exclude ordinary commuting and unrelated household use. Disclose facility manufacture, outsourced activities, and remaining cut-offs with a materiality check instead of assuming negligible burden."
+      source_ids:
+        - ec-pef-2021
+        - itu-l1410-2024
+        - unsd-cpc3-2025
+    - rule_id: boundary_financial
+      applies_to: "Contract records"
+      rule: "Keep prices, fees, premium transfers, claims payments and the amounts insured in contract documentation. Apply neither physical inventory exchanges nor avoided-damage credits to these monetary or contractual values."
+      source_ids:
+        - unsd-cpc3-2025
+        - esd-brokerage-2017
+        - ec-pef-2021
+    - rule_id: boundary_hosted
+      applies_to: "Hosted systems and network"
+      rule: "Determine which electricity, cooling, server manufacture and end-of-life, network transfer and any user-device activity the purchased service dataset already covers. Model only evidenced residual components separately. Reconcile with broker office meters and equipment records."
+      source_ids:
+        - itu-l1410-2024
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A documented client instruction authorizes an independent broker to market a defined direct commercial property programme, and supplies or identifies the exposure information needed for the submission."
+  starting_condition_role: "The instruction and exposure schedule are evidence of foreground entry. The property itself does not enter the broker inventory."
+  product_classification_scope: "Independent market-quoted intermediation for one client programme. The scope excludes adjacent insurance risk-bearing and claims adjustment."
+  recursive_input_rule: "If a specialist co-broker is paid to perform a defined portion on the broker's behalf, model only that purchased portion. Record its role and activity basis and require non-overlapping supplier process data or a defensible proxy. A completed-placement dataset cannot be recursively substituted for the partial service."
+  upstream_dataset_requirement: "Link geographically and temporally representative energy, equipment life cycle, contracted digital services, and evidenced materials, travel or waste treatment. Keep the supplier service boundary and included operations explicit."
+  disclosure: "State work locations and providers, engagement and handover window, case-cohort rules, user-device and hosted boundaries, and exclusions or proxies with their expected effect."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted independent commercial property insurance placement brokerage service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Study geography and market served"
+    - "new placement or competitively marketed renewal"
+    - "coverage start and end"
+    - "engagement and acceptance dates"
+    - "property class and site count band"
+    - "declared perils"
+    - "limit and deductible basis"
+    - "programme layers and participating insurers"
+    - "number of insurers approached"
+    - "written quotes received and remarketing rounds"
+    - "office/remote work and service-related site visits"
+    - "comparable case stratum and accepted/no-placement/open case counts"
+    - "evidence identifiers for binding authority and acceptance."
+reference_flows:
+  []
+measurement_rules:
+  - id: placement_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one accepted client programme for one declared coverage term using cp_cases. Multiple insurers, policies, binders or corrected confirmations for one engagement never increase the count. A separately commissioned, competitively marketed renewal for a new term may form a new case."
+  - id: energy_units
+    applies_to: "metered electricity and purchased heat"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ"
+    rule: "Retain the supplier unit and energy carrier. Where conversion is required, multiply kWh by 3.6 to obtain MJ. Report electricity and purchased heat as distinct exchanges."
+process_map:
+  - id: prepare_submission
+    name: "Prepare client submission"
+    inclusion: "required"
+    inclusion_condition: "Documented mandate for the in-scope programme"
+    role: "Verify the statement of values and assemble the market specification"
+    quantitative_reference: "Work assigned to the same case identifier"
+  - id: seek_quotes
+    name: "Seek and compare insurer quotes"
+    inclusion: "required"
+    inclusion_condition: "Market-quoted placement or competitively marketed renewal"
+    role: "Solicit quotes, record declines and revisions, compare terms and document the client's instruction"
+    quantitative_reference: "Work assigned to the same case identifier"
+  - id: confirm_placement
+    name: "Confirm and hand over placement"
+    inclusion: "required"
+    inclusion_condition: "Approved programme and traceable insurer confirmation for accepted output"
+    role: "Verify binding evidence, deliver confirmation and retain client acceptance"
+    quantitative_reference: "1 accepted placement"
+  - id: work_support
+    name: "Workplace and contracted support"
+    inclusion: "conditional"
+    inclusion_condition: "Include each resource used by the three work stages, with site and provider evidence"
+    role: "Trace common resources once; attribute to cases and stages with recorded drivers"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare_submission
+    label: "Prepare client submission"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: seek_quotes
+    label: "Seek and compare insurer quotes"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: confirm_placement
+    label: "Confirm and hand over placement"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_placement
+          role: "Accepted placement"
+          name: "Accepted independent commercial property insurance placement brokerage service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count one only when the authorized binding evidence and the client's dated acceptance match the approved programme and term."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cases
+              source_ids:
+                - surrey-brokerage-2024
+                - esd-brokerage-2017
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: work_support
+    label: "Workplace and contracted support"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Office and remote workstation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use submetered or supplier-billed electricity for actual work sites, with logged occupancy or device operation to distribute shared loads."
+          amount:
+            expression: "Metered electricity attributable to placement work, including attributable shared space and own-device electricity only once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: district_heat
+          role: "Purchased district heat"
+          name: "District hot-water heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include when the workplace purchases heat via a district hot-water network. Exclude electric heating already counted in the electricity row from this exchange."
+          amount:
+            expression: "Purchased metered district heat attributed to the occupied space during the case work windows."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_heat
+              source_ids:
+                - ec-pef-2021
+                - itu-l1410-2024
+            ranges: []
+        - row_id: laptop_use
+          role: "Laptop hardware share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of devices / item"
+          description: "Assess manufacture and end-of-life for the observed laptop model or a justified equivalent. Keep electricity already in workplace records outside the linked hardware-only profile."
+          amount:
+            expression: "Delivered laptop hardware share calculated from attributable logged use hours divided by evidenced lifetime service hours for each device."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: quote_portal
+          role: "Hosted quotation portal workload"
+          name: "Hosted insurer-quotation portal request processing service"
+          flow_type: "product"
+          property_unit: "Number of processed requests / item"
+          description: "Use only if an external portal processes quotation requests. Bind provider and region, covered computation, storage and transmission, and workload conditions to the selected service profile."
+          amount:
+            expression: "Provider-recorded processed requests attributable to the case, with workload-matched inventory per processed request."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_portal
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: site_visit_car
+          role: "Booked passenger-car travel to prepare a submission"
+          name: "Booked passenger-car transport service"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Include booked passenger-car journeys commissioned by the broker to prepare or negotiate the placement. Other travel modes need separately identified exchanges using their own units."
+          amount:
+            expression: "Documented vehicle distance attributed to case work, counting each booked leg once across linked placements and other work."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - surrey-brokerage-2024
+                - esd-brokerage-2017
+                - itu-l1410-2024
+            ranges: []
+        - row_id: copy_paper
+          role: "Printed file paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when broker records show this stock was used for the case. Include misprints and duplicate prints consumed to deliver the service."
+          amount:
+            expression: "Mass from the actual printed sheet counts and recorded mass per sheet for the stock used."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_paper
+          role: "Discarded file paper"
+          name: "Source-separated waste office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include separately collected copy paper only when discarded during the work window. Use the documented disposal route and keep retained files outside this waste exchange. Model any additional material, documented exchange with its actual carrier, physical substance, equipment model or contracted service. For example, direct workplace natural gas use and any documented release of a named refrigerant each require their own row and amount evidence. Separate onsite elementary releases from emissions represented in upstream supply or waste-treatment datasets. When a conditional resource is absent, retain evidence for that decision. Missing data for a resource that was used requires an explicit gap and materiality assessment."
+          amount:
+            expression: "Mass of case-attributable discarded paper sent to the documented separate collection route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - itu-l1410-2024
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "Case-specific resources"
+    rule: "Assign independently metered, logged or invoiced physical activity directly when tied to one case and service stage. When the same document supports several case links, split the underlying resource once. Quote variants and revised binders are trace records, not co-products."
+    source_ids:
+      - ec-pef-2021
+      - surrey-brokerage-2024
+  - rule_id: allocate_shared
+    applies_to: "Shared office, devices, hosted support and visits"
+    rule: "Partition office plug loads using submetering or measured loads and operation logs. Use recorded occupied area-hours for compatible shared space loads where subdivision is unavailable. Where occupancy cannot explain base loads, separately document how shared base demand is assigned across beneficiaries. Allocate hardware with device use, digital workloads with supplier-attributable utilization, and shared visits with documented case use or visit time. Match each numerator and divisor to the same resource, time and place. Include other service lines in the shared-resource divisor to the extent they use the resource. Reconcile the allocated quantities with measured totals. Report proxy criteria and sensitivity when a measured causal driver is unavailable. Do not use premium, payout, commission or insured value to allocate these brokers' activities."
+    source_ids:
+      - ec-pef-2021
+      - itu-l1410-2024
+  - rule_id: allocate_unsuccessful
+    applies_to: "Case cohort"
+    rule: "Define the cohort and stratum before selecting outcomes. Use the same broker service boundary and reporting method, geographic market and work mode, placement route and comparable property scope and placement complexity. Include efforts for all closed no-placement cases in the same stratum as accepted cases, with zero output for each unsuccessful case. Keep open cases linked to their work records and carry those quantities to their eventual closure cohort. Never remove unsuccessful case activity from the numerator on the basis of the placement outcome. If comparability cannot be established, disclose the separate unmatched stratum. If a stratum has zero accepted cases, report its work and outcomes without a per-placement result and do not pool it into a different stratum to obtain a denominator."
+    source_ids:
+      - ec-pef-2021
+      - esd-brokerage-2017
+      - surrey-brokerage-2024
+  - rule_id: allocate_separate_service
+    applies_to: "Independently delivered services"
+    rule: "Subdivide independently delivered claims, policy servicing, risk consultancy and other product lines. Allocate the shared portion using the resource's evidenced driver, and disclose unresolved joint deliveries."
+    source_ids:
+      - ec-pef-2021
+      - esd-brokerage-2017
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_cases
+      process_id: "confirm_placement"
+      flow_role: "accepted output and non-output case population"
+      record_type: "engagement and placement register"
+      raw_fields: "Pseudonymous case ID, programme/term, geographic and comparable strata, mandate date, distinct contacts and quotes, revisions, client instruction, insurer confirmation, receipt and acceptance or closure date and status"
+      collection_method: "Reconcile mandate, marketplace responses, bind authority and handover. Deduplicate by client-programme-term and keep work logs linked to the original case."
+      unit: "item"
+      frequency: "Each case and status change"
+      temporal_coverage: "Complete work from intake to closure for all cases closed in the reporting period, with a separate open-case register"
+      site_scope: "All broker work sites and contracted portions for the stratum"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated acceptance and binding evidence, separate quote/no-placement/open counts, redacted identifiers and documented exceptions"
+    - protocol_id: cp_electricity
+      process_id: "work_support"
+      flow_role: "workplace electricity"
+      record_type: "Meter, utility bill and time logs"
+      raw_fields: "Site, meter and period, billed/submetered kWh, covered devices and locations, attributable operating/occupancy drivers and total driver values"
+      collection_method: "Match meter boundaries and invoices, and reconcile direct and shared allocations. Record attributable work-at-home electricity only."
+      unit: "kWh"
+      frequency: "Billing or submeter interval"
+      temporal_coverage: "All intervals intersecting the cohort's case work, including work before the closure period"
+      site_scope: "Supplying electrical regions and work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Bill or meter trace, reconciliation and uncertainty of shared load estimates"
+    - protocol_id: cp_heat
+      process_id: "work_support"
+      flow_role: "purchased heat"
+      record_type: "Heat invoice and occupancy log"
+      raw_fields: "Site, dates, measured heat and unit, served area and occupancy, separate metering boundaries"
+      collection_method: "Obtain district heat invoice or submeter and allocate the compatible shared load using recorded served space and use."
+      unit: "MJ"
+      frequency: "Each meter or billing interval"
+      temporal_coverage: "Case work periods during heat supply"
+      site_scope: "Each district heat network and workplace"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Heat carrier and measured unit, unit conversion if used, no overlap with electricity"
+    - protocol_id: cp_laptop
+      process_id: "work_support"
+      flow_role: "laptop hardware"
+      record_type: "Asset register and sampled or recorded device operation"
+      raw_fields: "Model, acquisition and retirement dates or evidence of remaining life, lifetime service hours, participating hours and coverage of the linked hardware dataset"
+      collection_method: "Verify device cohort using asset IDs. Measure or sample operation hours and estimate documented lifetime service hours from real asset turnover and usage. Record uncertainty and treat energy coverage separately."
+      unit: "item"
+      frequency: "Device acquisition/retirement and each usage period"
+      temporal_coverage: "Device use over cohort work and observed or justified service life"
+      site_scope: "Actual broker work locations and devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset-service evidence, lifetime sensitivity and matched hardware life-cycle profile"
+    - protocol_id: cp_portal
+      process_id: "work_support"
+      flow_role: "hosted quotation workload"
+      record_type: "Supplier telemetry and service specification"
+      raw_fields: "Service name, tenant and region, pseudonymous linked workload, processing request count/retries, associated workload characteristics, supplier dataset boundaries and activity period"
+      collection_method: "Reconcile provider request activity to quotation records and allocations, then verify relevant unit-process data or proxy by region, workload and scope. Supplier cloud bills identify scope and do not supply an inventory amount in currency."
+      unit: "item"
+      frequency: "Each activity export according to supplier resolution"
+      temporal_coverage: "Cohort work periods"
+      site_scope: "Actual supplier regions and broker tenants"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider data or documented proxy and split of data-centre, transmission and endpoint coverage"
+    - protocol_id: cp_travel
+      process_id: "work_support"
+      flow_role: "booked passenger-car transport"
+      record_type: "Itinerary, vehicle log and invoice"
+      raw_fields: "Booking/leg ID, vehicle class, actual distance, purpose, linked cases and allocation records"
+      collection_method: "Deduplicate return and shared legs, and reconcile vehicle-distance records with the carrier and case log."
+      unit: "vehicle-km"
+      frequency: "Each booked leg"
+      temporal_coverage: "Case-related travel during the work window"
+      site_scope: "Actual service routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Trip evidence, measured or documented route distance and carrier dataset basis"
+    - protocol_id: cp_paper
+      process_id: "work_support"
+      flow_role: "office paper input"
+      record_type: "Printer counter, stock issue or invoice"
+      raw_fields: "Work order, the printed sheets used including spoilage, paper specification, actual or supplier sheet mass and observation period"
+      collection_method: "Verify stock against a batch or sample and convert actual sheet count to mass. Separate stocks if different."
+      unit: "kg"
+      frequency: "Each batch or recorded work period"
+      temporal_coverage: "Cohort work periods"
+      site_scope: "Relevant print locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Sheet count basis and traceable weight or specification"
+    - protocol_id: cp_paper_waste
+      process_id: "work_support"
+      flow_role: "discarded office paper"
+      record_type: "Case print-waste record and collection ticket"
+      raw_fields: "Case or allocated batch, measured mass and destination, collection date and retained stock if material"
+      collection_method: "Use waste weights and linked case or batch shares. Separate from other waste and reconcile with paper use, dispatch and retention where documented."
+      unit: "kg"
+      frequency: "Each discard or matched collection interval"
+      temporal_coverage: "Paper discarded in the cohort work windows"
+      site_scope: "Relevant office and collection routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Collector or measured weight, paper grade and treatment route"
+  calculation_rules:
+    - id: placement_normalization
+      applies_to: "all inventory rows"
+      rule: "For each non-reference exchange, add its direct and assigned shared quantities for all accepted plus all closed no-placement cases in the same stratum. Divide the total by the strictly positive count of accepted placements for that stratum. The accepted-placement output is one item. Quantities for open cases carry to the cohort in which they close."
+      inputs:
+        - cp_cases
+        - "attributed activity by exchange across all linked protocols"
+        - "reporting period and stratum"
+        - "accepted count"
+      output: "Exchange-specific unit per reference flow"
+      source_ids:
+        - ec-pef-2021
+        - surrey-brokerage-2024
+        - esd-brokerage-2017
+    - id: shared_resource_quantity
+      applies_to: "office_electricity, district_heat, site_visit_car"
+      rule: "Multiply each compatible shared total by the case or stage driver divided by the total driver for all activities drawing on that shared resource. Add case-dedicated quantities only once."
+      inputs:
+        - "Subdivided direct quantities"
+        - "shared resource totals"
+        - "recorded drivers and matching use population"
+      output: "Activity quantity by case before placement normalization"
+      source_ids:
+        - ec-pef-2021
+        - itu-l1410-2024
+    - id: hardware_share
+      applies_to: "laptop_use"
+      rule: "For each laptop, divide attributable operation hours by its documented total lifetime service hours. Sum device shares on equivalent hardware profiles before placement normalization. Allocate device electricity separately when that electricity is outside the linked hardware profile."
+      inputs:
+        - cp_laptop
+        - "operation hours"
+        - "documented lifetime hours and hardware profile"
+      output: "Laptop share by case before placement normalization"
+      source_ids:
+        - itu-l1410-2024
+    - id: recorded_sheet_mass
+      applies_to: "copy_paper"
+      rule: "Multiply the number of actual consumed sheets by the verified mass per sheet, summing paper of the same stock type."
+      inputs:
+        - cp_paper
+        - "sheets used"
+        - "kg per sheet"
+      output: "Paper mass by case before placement normalization"
+      source_ids:
+        - itu-l1410-2024
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: quality_case_reconciliation
+      applies_to: "Reference and case cohort"
+      requirement: "Preserve a full status rollup by stratum, document intake/closure cutoffs, avoid duplicated quotes and handovers, and reconcile open work and unsuccessful case quantities to total in-scope broker activity."
+      evidence: "Redacted register plus date and status reconciliation"
+    - id: quality_activity_reconciliation
+      applies_to: "All resources"
+      requirement: "Obtain primary operator or supplier records for significant activities and separate measured coverage, justified proxies and gaps. Select background data by region, technology, time, unit and equivalent service coverage. Retain uncertainty examples for material gaps, shared allocations and hardware lifetime. No generic kWh, device lifetime, visit distance or requests-per-placement value is prescribed."
+      evidence: "Meter or service boundary, dated supplier records, match decision, burden-coverage and sensitivity notes"
+    - id: quality_supplier_overlap
+      applies_to: "Digital service, outsourced task, energy and waste"
+      requirement: "Check that any outsourced or shared scope is neither duplicated nor lost. A supplier activity or proxy whose boundary or unit is unknown remains an unresolved modelling gap."
+      evidence: "Resource ledger, supplier coverage and upstream boundaries"
+    - id: quality_contract_metadata
+      applies_to: "Qualifiers"
+      requirement: "Keep only permitted redacted evidence identifiers in shared study metadata, and retain full contract evidence with the authorized source holder."
+      evidence: "Evidence index and reconciliation without confidential programme details"
+validation_rules:
+  - rule_id: verify_scope
+    applies_to: "Reference flow"
+    rule: "Verify independent direct property placement, a documented market solicitation and actual quote, approved terms, authority to bind, matching insurer binding evidence and client acceptance. Reject completed outputs based only on a lead, quote, renewal invoice, premium receipt or a created policy number."
+    source_ids:
+      - unsd-cpc3-2025
+      - surrey-brokerage-2024
+      - esd-brokerage-2017
+  - rule_id: verify_denominator
+    applies_to: "Case cohort and inventory"
+    rule: "Reconcile the numerator of each exchange to the same case set as the denominator. Require a positive unique accepted count, a single item per completed programme term, documented closed failures, tracked open case work and consistent stratum definitions. Do not infer zero burden from missing records or a missing placement."
+    source_ids:
+      - ec-pef-2021
+      - esd-brokerage-2017
+  - rule_id: verify_records
+    applies_to: "Inventory and upstream links"
+    rule: "Verify physical activity units, population and scope for allocated quantities, provider boundaries, and no double counting of local electricity, hardware use, hosted footprint and shared travel. Report gaps, materiality and effects before claiming complete inventory."
+    source_ids:
+      - ec-pef-2021
+      - itu-l1410-2024
+  - rule_id: verify_exclusions
+    applies_to: "Inventory"
+    rule: "Ensure money and insured-asset values are absent from exchanges, and insurance risk-bearing, claims, reinsurance and post-handover services are outside the broker placement model."
+    source_ids:
+      - unsd-cpc3-2025
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Independent direct commercial property placement brokerage input per accepted placement for a comparable case stratum."
+  allowed_use: "Match geography, broker scope, coverage characteristics, placement route, work mode and quote workload. Retain the case cohort and proxy disclosures."
+  excluded_use: "Insurer, insurance policy, claims or reinsurance footprint, financed or insured emissions proxy, implied avoided physical damage or an undifferentiated all-brokerage benchmark."
+  required_metadata: "Reference case criteria, acceptance evidence types, coverage and reporting dates, case strata and outcomes, unit-process scope, broker and supplier geography."
+  required_quality_disclosure: "Allocations and their factors, cohort exclusions and carry-over, direct and proxy data coverage, upstream boundaries, material gaps and uncertainty tests."
+  update_trigger: "A consequential change in placement scope, market or case mix, work pattern, facilities, travel, hosting or hardware provision that affects comparability or inventory."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), p. 393 and subclasses 71334 and 71434"
+    used_for: "Subclass 71610 includes selling insurance and pension products. Adjacent subjects distinguish claims adjustment and insurance/reinsurance products. The classification does not define an environmental inventory or placement count."
+  - id: "surrey-brokerage-2024"
+    type: "official_guidance"
+    reference: "[City of Surrey, RFP 1220-030-2024-004, Insurance Brokerage Services](https://www.surrey.ca/sites/default/files/media/tender_docs/rfp_2024-004-insurance_brokerage_services.pdf), §2.1 and §2.2"
+    used_for: "Public buyer evidence for gathering underwriting information, seeking quotations, comparing terms and delivering binders or policy confirmations. The tender includes other services and supplies no operating inventory."
+  - id: "esd-brokerage-2017"
+    type: "official_guidance"
+    reference: "[Empire State Development, RFP for Insurance Brokerage Services](https://esd.ny.gov/sites/default/files/rfp/ESD_Insurance_Broker_RFP_102017.pdf), §III.A–C, pp. 5–7"
+    used_for: "Public buyer evidence for comparing bids, prior written client authorization, broker delivery of binders and separation of claims work. Transaction deadlines and portfolio specifics are not universal."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, consolidated Annex I](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng), §§3.2.1–3.2.2, 4.5 and 4.6"
+    used_for: "General guidance on service functional-unit scope, inventory data, subdivision and physically relevant allocation. Closure-cohort and placement-specific rules are applications of this PCR."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "[Recommendation ITU-T L.1410 (11/2024)](https://www.itu.int/rec/T-REC-L.1410-202411-I/en), §§7.1.1, 7.2.3.5 and 7.3.3.9, Annex K"
+    used_for: "ICT method context for devices, networks, actual service usage, shared ICT and workplace support. It supplies neither insurance placement statistics nor typical workstation or portal quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5d4875b34aecc91c380389c1bcac5757c0b5def775dca965023401cd17f3bfa9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5858"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5858
+          line: 56
+          column: 1
+        end:
+          offset: 9149
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A documented client instruction authorizes an independent broker to market a defined direct commercial property programme, and supplies or identifies the exposure information needed for the submission. |\n| starting_condition_role | The instruction and exposure schedule are evidence of foreground entry. The property itself does not enter the broker inventory. |\n| product_classification_scope | Independent market-quoted intermediation for one client programme. The scope excludes adjacent insurance risk-bearing and claims adjustment. |\n| recursive_input_rule | If a specialist co-broker is paid to perform a defined portion on the broker's behalf, model only that purchased portion. Record its role and activity basis and require non-overlapping supplier process data or a defensible proxy. A completed-placement dataset cannot be recursively substituted for the partial service. |\n| upstream_dataset_requirement | Link geographically and temporally representative energy, equipment life cycle, contracted digital services, and evidenced materials, travel or waste treatment. Keep the supplier service boundary and included operations explicit. |\n| disclosure | State work locations and providers, engagement and handover window, case-cohort rules, user-device and hosted boundaries, and exclusions or proxies with their expected effect. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_work_window | Broker operations | Include mandate intake, exposure data preparation, quote solicitation and analysis, changes and negotiation, client authorization, binding confirmation review and accepted delivery. Include failed quotation attempts or corrections within the same engagement and broker-commissioned property visits needed to submit it. | surrey-brokerage-2024, esd-brokerage-2017 |\n| boundary_resources | All included operations | Include material directly attributable and shared office or work-at-home electricity, space conditioning, devices and purchased ICT services, plus service-related travel, materials, waste and other material activities demonstrated by records. Trace supporting inputs upstream. Keep client property operation and insurer underwriting, claims and risk-bearing outside the broker foreground. Exclude ordinary commuting and unrelated household use. Disclose facility manufacture, outsourced activities, and remaining cut-offs with a materiality check instead of assuming negligible burden. | ec-pef-2021, itu-l1410-2024, unsd-cpc3-2025 |\n| boundary_financial | Contract records | Keep prices, fees, premium transfers, claims payments and the amounts insured in contract documentation. Apply neither physical inventory exchanges nor avoided-damage credits to these monetary or contractual values. | unsd-cpc3-2025, esd-brokerage-2017, ec-pef-2021 |\n| boundary_hosted | Hosted systems and network | Determine which electricity, cooling, server manufacture and end-of-life, network transfer and any user-device activity the purchased service dataset already covers. Model only evidenced residual components separately. Reconcile with broker office meters and equipment records. | itu-l1410-2024, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 231
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 64
+          text: "# Independent commercial property insurance placement brokerage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5858
+              line: 56
+              column: 1
+            end:
+              offset: 5879
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17815"
+      family: "allocation"
+      span:
+        start:
+          offset: 17815
+          line: 233
+          column: 1
+        end:
+          offset: 20471
+          line: 242
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_direct | Case-specific resources | Assign independently metered, logged or invoiced physical activity directly when tied to one case and service stage. When the same document supports several case links, split the underlying resource once. Quote variants and revised binders are trace records, not co-products. | ec-pef-2021, surrey-brokerage-2024 |\n| allocate_shared | Shared office, devices, hosted support and visits | Partition office plug loads using submetering or measured loads and operation logs. Use recorded occupied area-hours for compatible shared space loads where subdivision is unavailable. Where occupancy cannot explain base loads, separately document how shared base demand is assigned across beneficiaries. Allocate hardware with device use, digital workloads with supplier-attributable utilization, and shared visits with documented case use or visit time. Match each numerator and divisor to the same resource, time and place. Include other service lines in the shared-resource divisor to the extent they use the resource. Reconcile the allocated quantities with measured totals. Report proxy criteria and sensitivity when a measured causal driver is unavailable. Do not use premium, payout, commission or insured value to allocate these brokers' activities. | ec-pef-2021, itu-l1410-2024 |\n| allocate_unsuccessful | Case cohort | Define the cohort and stratum before selecting outcomes. Use the same broker service boundary and reporting method, geographic market and work mode, placement route and comparable property scope and placement complexity. Include efforts for all closed no-placement cases in the same stratum as accepted cases, with zero output for each unsuccessful case. Keep open cases linked to their work records and carry those quantities to their eventual closure cohort. Never remove unsuccessful case activity from the numerator on the basis of the placement outcome. If comparability cannot be established, disclose the separate unmatched stratum. If a stratum has zero accepted cases, report its work and outcomes without a per-placement result and do not pool it into a different stratum to obtain a denominator. | ec-pef-2021, esd-brokerage-2017, surrey-brokerage-2024 |\n| allocate_separate_service | Independently delivered services | Subdivide independently delivered claims, policy servicing, risk consultancy and other product lines. Allocate the shared portion using the resource's evidenced driver, and disclose unresolved joint deliveries. | ec-pef-2021, esd-brokerage-2017 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 231
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 64
+          text: "# Independent commercial property insurance placement brokerage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17815
+              line: 233
+              column: 1
+            end:
+              offset: 17855
+              line: 233
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29537"
+      family: "validation"
+      span:
+        start:
+          offset: 29537
+          line: 275
+          column: 1
+        end:
+          offset: 31041
+          line: 284
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| verify_scope | Reference flow | Verify independent direct property placement, a documented market solicitation and actual quote, approved terms, authority to bind, matching insurer binding evidence and client acceptance. Reject completed outputs based only on a lead, quote, renewal invoice, premium receipt or a created policy number. | unsd-cpc3-2025, surrey-brokerage-2024, esd-brokerage-2017 |\n| verify_denominator | Case cohort and inventory | Reconcile the numerator of each exchange to the same case set as the denominator. Require a positive unique accepted count, a single item per completed programme term, documented closed failures, tracked open case work and consistent stratum definitions. Do not infer zero burden from missing records or a missing placement. | ec-pef-2021, esd-brokerage-2017 |\n| verify_records | Inventory and upstream links | Verify physical activity units, population and scope for allocated quantities, provider boundaries, and no double counting of local electricity, hardware use, hosted footprint and shared travel. Report gaps, materiality and effects before claiming complete inventory. | ec-pef-2021, itu-l1410-2024 |\n| verify_exclusions | Inventory | Ensure money and insured-asset values are absent from exchanges, and insurance risk-bearing, claims, reinsurance and post-handover services are outside the broker placement model. | unsd-cpc3-2025, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 231
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 64
+          text: "# Independent commercial property insurance placement brokerage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29537
+              line: 275
+              column: 1
+            end:
+              offset: 29559
+              line: 275
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_work_window"
+      identity_kind: "explicit"
+      unit_id: "normative_5858"
+      source_span:
+        start:
+          offset: 7386
+          line: 71
+          column: 1
+        end:
+          offset: 7795
+          line: 71
+          column: 410
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_5858"
+      source_span:
+        start:
+          offset: 7796
+          line: 72
+          column: 1
+        end:
+          offset: 8478
+          line: 72
+          column: 683
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_financial"
+      identity_kind: "explicit"
+      unit_id: "normative_5858"
+      source_span:
+        start:
+          offset: 8479
+          line: 73
+          column: 1
+        end:
+          offset: 8788
+          line: 73
+          column: 310
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_hosted"
+      identity_kind: "explicit"
+      unit_id: "normative_5858"
+      source_span:
+        start:
+          offset: 8789
+          line: 74
+          column: 1
+        end:
+          offset: 9147
+          line: 74
+          column: 359
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17815"
+      source_span:
+        start:
+          offset: 17928
+          line: 237
+          column: 1
+        end:
+          offset: 18288
+          line: 237
+          column: 361
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17815"
+      source_span:
+        start:
+          offset: 18289
+          line: 238
+          column: 1
+        end:
+          offset: 19251
+          line: 238
+          column: 963
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_unsuccessful"
+      identity_kind: "explicit"
+      unit_id: "normative_17815"
+      source_span:
+        start:
+          offset: 19252
+          line: 239
+          column: 1
+        end:
+          offset: 20157
+          line: 239
+          column: 906
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_separate_service"
+      identity_kind: "explicit"
+      unit_id: "normative_17815"
+      source_span:
+        start:
+          offset: 20158
+          line: 240
+          column: 1
+        end:
+          offset: 20469
+          line: 240
+          column: 312
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_29537"
+      source_span:
+        start:
+          offset: 29632
+          line: 279
+          column: 1
+        end:
+          offset: 30031
+          line: 279
+          column: 400
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_29537"
+      source_span:
+        start:
+          offset: 30032
+          line: 280
+          column: 1
+        end:
+          offset: 30443
+          line: 280
+          column: 412
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_records"
+      identity_kind: "explicit"
+      unit_id: "normative_29537"
+      source_span:
+        start:
+          offset: 30444
+          line: 281
+          column: 1
+        end:
+          offset: 30793
+          line: 281
+          column: 350
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_29537"
+      source_span:
+        start:
+          offset: 30794
+          line: 282
+          column: 1
+        end:
+          offset: 31039
+          line: 282
+          column: 246
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5858"
+      source_span:
+        start:
+          offset: 5858
+          line: 56
+          column: 1
+        end:
+          offset: 5879
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5858"
+      source_span:
+        start:
+          offset: 5907
+          line: 60
+          column: 1
+        end:
+          offset: 7313
+          line: 67
+          column: 193
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17815"
+      source_span:
+        start:
+          offset: 17815
+          line: 233
+          column: 1
+        end:
+          offset: 17855
+          line: 233
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29537"
+      source_span:
+        start:
+          offset: 29537
+          line: 275
+          column: 1
+        end:
+          offset: 29559
+          line: 275
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5d4875b34aecc91c380389c1bcac5757c0b5def775dca965023401cd17f3bfa9"
+  generated_content_sha256: "sha256:3f376684f503507cde57cc24637dd31008678e2e52f43c6106fccf54f8e93a7d"

@@ -1,10 +1,825 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81132"
-  title: "Research and development services in industrial biotechnology"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-industrial-biotechnology"
+  classification_refs: "CPC 3.0 81132, narrower than the full subclass"
+  covered_products: "Versioned original comparative research packet on nonliving industrial pulp response to commercial ready-made enzyme inputs, with a separable work boundary and verified handoff"
+  excluded_products: "Living-system work, development of research inputs, environmental biotechnology, generic materials work, routine test certificates, inseparable mixed research, product development, manufacturing and demonstrations outside the scoped comparison"
+  representative_product: "One scoped commercial-input pulp-response comparison delivered as an independently received or accepted research packet"
+  production_route: "Identify research scope and recorded boundary → account for actual comparative study work → consolidate, review and hand off the research packet"
+  market_state: "Completed versioned comparative resource and findings record with verified research handoff"
+functional_unit:
+  what: "Deliver one independently received or accepted versioned research packet on a declared nonliving industrial pulp-response comparison"
+  how_much: "One scoped comparison packet with findings and limitations, regardless of the number of records or copies"
+  how_well: "The provider, research question, commercial-input eligibility, result category, comparison boundaries and limits are verified, with review and recipient evidence linked to the delivered version"
+  how_long_or_cycle: "From first documented attributable work within the stated research scope through confirmed handoff of the completed reviewed packet"
+  reference_flow_link: "accepted_comparison"
+system_boundary:
+  rules:
+    - rule_id: boundary_distinct_comparison
+      applies_to: "foreground_system_boundary"
+      rule: "Include the attributable work for the original nonliving industrial pulp-response comparison under the stated commercial-input scope. Preserve the comparison categories, reviewed result category and limits as output evidence. A full programme, formulation or manufacturing milestone and routine testing do not establish an eligible service."
+      source_ids:
+        - unsd-cpc-industrial-biotech-2025
+        - cordis-biocelsol-report-2007
+        - nousiainen-vehvilainen-biocelsol-2009
+    - rule_id: boundary_roles
+      applies_to: "foreground_system_boundary"
+      rule: "Identify the actual research provider, coordinating party, commissioning or funding role, contributor, and recipient. Financing and programme reporting document the project context. Confirm the defined scope and version with research and recipient records for this service."
+      source_ids:
+        - cordis-biocelsol-project-2007
+        - cordis-biocelsol-report-2007
+        - nousiainen-vehvilainen-biocelsol-2009
+    - rule_id: boundary_resources
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual attributable resources for defining scope, conducting the comparison, organizing observations, checking findings, review and delivery. Match recorded resource time windows and meters or supplier records to the packet. The physical inventory excludes other study arms and distinct downstream activities. Document material uncertainty and partial resource coverage."
+      source_ids:
+        - cordis-biocelsol-report-2007
+        - ghg-product-standard-2011
+    - rule_id: boundary_handoff
+      applies_to: "foreground_system_boundary"
+      rule: "End at verified handoff of the completed and reviewed packet. Require recipient acceptance when the agreement calls for it. Separate conference receipt, publication, subsequent research and independent scaling or product trials. Keep unpublished scientific or contractual records under controlled access."
+      source_ids:
+        - nousiainen-vehvilainen-biocelsol-2009
+boundary_abstraction:
+  declared_starting_condition: "First recorded activity attributable to the distinct nonliving pulp-response research scope and eligible commercial-input comparison"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Industrial biotechnology research service for one separable commercial-input comparison on nonliving pulp through independently confirmed handoff"
+  recursive_input_rule: "Include actual attributable energy, equipment and purchased research support. Link each shared or bundled operational input once. Keep experimental input development, unrelated trials and other programme outputs separate."
+  upstream_dataset_requirement: "Verify scope and actual supply geography for electricity and equipment, and resource boundaries and units for facilities or review. Maintain auditable resource evidence under appropriate access controls."
+  disclosure: "Research scope and result category, version and proof of handoff, provider and coordinator roles, resource period and locations, supply boundaries, allocation and unresolved activity coverage"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted industrial pulp-response comparative research service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Distinct study key and agreed research scope"
+    - "provider and commissioning or funding roles"
+    - "nonliving industrial pulp and commercial-input eligibility"
+    - "declared comparison question and result category"
+    - "reviewed version and limitations"
+    - "designated recipient and handoff or acceptance evidence"
+    - "verified resource accounting period and locations"
+    - "actual activity coverage and allocation gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: packet_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_handoff to link the distinct scope, actual completed comparison, reviewed version and receipt or required acceptance. A publication citation alone cannot establish the count."
+  - id: physical_energy
+    applies_to: "scope_electricity, comparison_electricity, report_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use actual measured site energy for attributable work. Document any bill or meter unit conversion. Preserve the accepted research denominator."
+  - id: facility_and_device_units
+    applies_to: "bench_access, workstation_share, contracted_review"
+    required_property_ref:
+      name: "Time or number of items"
+      uuid: ""
+    required_unit: "h or Item(s)"
+    rule: "Match actual resource occupancy and delivered review hours to compatible service inventories. Count equipment manufacture by its attributable lifetime-use share."
+process_map:
+  - id: scope
+    name: "Establish the research scope and activity record"
+    inclusion: "required"
+    inclusion_condition: "There is a documented scope with defined work and eligibility"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: compare
+    name: "Account for attributable comparative research activity"
+    inclusion: "required"
+    inclusion_condition: "The actual comparison and matching resource records are distinct from other work"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: deliver
+    name: "Review and hand off the completed research packet"
+    inclusion: "required"
+    inclusion_condition: "Reviewed version and recipient receipt or required acceptance are documented"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: scope
+    label: "Establish the research scope and activity record"
+    inputs:
+      product:
+        - row_id: scope_electricity
+          role: "Research preparation alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual workspace power attributable to research planning, record preparation and evidence coordination. Reconcile work devices with observed workspace loads and any shared period assigned to another output."
+          amount:
+            expression: "Attributable measured preparation electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_scope_power
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: compare
+    label: "Account for attributable comparative research activity"
+    inputs:
+      product:
+        - row_id: comparison_electricity
+          role: "Comparative research alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use verified facility electricity records for the resource accounting period covering the scoped activity. Document the attributable share of shared loads and avoid duplicate supplier power. Record research resource totals independently of scientific observations."
+          amount:
+            expression: "Attributable metered or bill-reconciled comparison electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compare_power
+              source_ids: []
+            ranges: []
+        - row_id: bench_access
+          role: "Purchased analytical bench access"
+          name: "Analytical laboratory bench access service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Apply only when the research provider procures attributable bench access. Link actual occupancy hours within the declared provider boundary. Use the supplier inventory for bundled utilities and equipment included in those hours and reconcile any separately recorded amounts."
+          amount:
+            expression: "Attributable delivered facility resource hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bench
+              source_ids: []
+            ranges: []
+        - row_id: workstation_share
+          role: "Research workstation manufacturing share"
+          name: "Desktop research workstation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "When an owned workstation is used, allocate manufacture once across the actual period of work. Use documented attributable hours and its supported lifetime-use total. Include electricity in the appropriate meter or service boundary."
+          amount:
+            expression: "Attributable workstation manufacturing share per reference flow."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_equipment
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: deliver
+    label: "Review and hand off the completed research packet"
+    inputs:
+      product:
+        - row_id: report_electricity
+          role: "Reporting alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Account for actual electricity used for assembling, checking, revising and delivering the research record. Reconcile meter or supplier scope overlaps against the earlier phases."
+          amount:
+            expression: "Attributable measured reporting and handoff electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_report_power
+              source_ids: []
+            ranges: []
+        - row_id: contracted_review
+          role: "Purchased research packet review"
+          name: "Comparative research review service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "When a review is separately purchased by the research provider, include actual attributable delivered review hours. External publication review and independent recipient assessment have different scopes and do not establish purchased review hours."
+          amount:
+            expression: "Attributable contracted review hours per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_review
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_comparison
+          role: "Accepted industrial pulp-response comparative research service"
+          name: "Accepted industrial pulp-response comparative research service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the single reviewed packet when the documented original comparison, separate commercial-input boundary, completed version and verified recipient handoff reconcile. Apply any required contractual acceptance condition."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff
+              source_ids:
+                - cordis-biocelsol-report-2007
+                - nousiainen-vehvilainen-biocelsol-2009
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_separate
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign dedicated measured loads directly to the packet. Subdivide shared study activities before allocating a common resource. Keep the distinct other programme outputs and experimental input work in the total reconciliation wherever they used that same resource."
+    source_ids:
+      - ghg-product-standard-2011
+      - cordis-biocelsol-report-2007
+  - rule_id: allocation_usage
+    applies_to: "foreground_burden_allocation"
+    rule: "Attribute remaining shared physical resource loads using measured or otherwise verified causal use such as facility occupancy or device workload. Match the resource and total use to one accounting period. Reconcile deductions for resources covered by supplier inventories."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: allocation_count
+    applies_to: "foreground_burden_allocation"
+    rule: "Report one service for one complete qualifying packet. Neither output volume nor payments, grant shares, publications or later manufacturing results allocate research resources. Disclose unresolved material shares separately."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_scope_power
+      process_id: "scope"
+      flow_role: "scope_electricity"
+      record_type: "Meter or bill and activity ledger"
+      raw_fields: "Site, meter, period, kWh, recorded attributable and total activity"
+      collection_method: "Reconcile measured power to documented planning and evidence tasks"
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Actual scope and preparation work"
+      site_scope: "Covered workspaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, matching work record and supply boundaries"
+    - protocol_id: cp_compare_power
+      process_id: "compare"
+      flow_role: "comparison_electricity"
+      record_type: "Facility meter and resource ledger"
+      raw_fields: "Facility key, reporting period, supply, kWh, share driver and total, supplier coverage"
+      collection_method: "Reconcile the actual scoped resource interval to meter records and remove duplicated loads"
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Active comparison resource accounting window"
+      site_scope: "Verified study facility scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter record and traceable role and coverage allocation"
+    - protocol_id: cp_bench
+      process_id: "compare"
+      flow_role: "bench_access"
+      record_type: "Service agreement and occupancy log"
+      raw_fields: "Provider role and site, measured resource hours, service coverage and shared uses"
+      collection_method: "Match actual attributable use to contracted and delivered facility resource coverage"
+      unit: "h"
+      frequency: "Each measured service period"
+      temporal_coverage: "Period of attributable service"
+      site_scope: "Actual contracted provider facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified supplier scope and resource log"
+    - protocol_id: cp_equipment
+      process_id: "compare"
+      flow_role: "workstation_share"
+      record_type: "Asset and use record"
+      raw_fields: "Equipment and configuration, attributable use, supported lifetime-use basis, work coverage"
+      collection_method: "Match measured use across the declared service to justified lifetime use once"
+      unit: "Item(s)"
+      frequency: "Per equipment and scoped study"
+      temporal_coverage: "Full attributable activity period"
+      site_scope: "Actual equipment locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable asset and usage records and compatible manufacture inventory"
+    - protocol_id: cp_report_power
+      process_id: "deliver"
+      flow_role: "report_electricity"
+      record_type: "Meter or bill, task and use records"
+      raw_fields: "Site, period, supply, kWh, attributable use and other meter shares"
+      collection_method: "Match actual report and handoff use and reconcile earlier meter allocations"
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Reporting and revision through handoff"
+      site_scope: "Covered research and record workspaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, measured scope and task use record"
+    - protocol_id: cp_review
+      process_id: "deliver"
+      flow_role: "contracted_review"
+      record_type: "Purchased review and completed work record"
+      raw_fields: "Provider, delivered version, task scope, delivered hours, review coverage"
+      collection_method: "Match actually completed contracted work to one packet and remove duplicates"
+      unit: "h"
+      frequency: "Each delivered review task"
+      temporal_coverage: "Through completed packet handoff"
+      site_scope: "Provider review sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted work record and applicable supplier inventory"
+    - protocol_id: cp_handoff
+      process_id: "deliver"
+      flow_role: "accepted_comparison"
+      record_type: "Research scope, version and recipient record"
+      raw_fields: "Study and provider keys, scope, role and eligibility evidence, distinct result class, version and review proof, handoff date, receipt or acceptance"
+      collection_method: "Match actual research record and reviewed version to recipient proof. Require formal acceptance where agreed and disclose only appropriate scope and environmental evidence."
+      unit: "Item(s)"
+      frequency: "Once per accepted or independently received packet"
+      temporal_coverage: "Declared research window through verified handoff"
+      site_scope: "Provider and recipient records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable scope and version, independent receipt or required acceptance and scope limits"
+  calculation_rules:
+    - id: count_service
+      applies_to: "accepted_comparison"
+      rule: "Count one after cp_handoff proves the qualifying packet. Multiple versions or public outputs about the same work carry no added reference amount."
+      inputs:
+        - cp_handoff
+      output: "Accepted research service count in Item(s)"
+      source_ids: []
+    - id: calculate_resource_share
+      applies_to: "scope_electricity, comparison_electricity, bench_access, workstation_share, report_electricity, contracted_review"
+      rule: "Sum directly measured quantities and disjoint attributable shares. Multiply each shared total by attributable resource use divided by verified corresponding total use in the same period. For device manufacture use the supported lifetime-use total. Divide the resulting amount by the eligible packet count."
+      inputs:
+        - cp_scope_power
+        - cp_compare_power
+        - cp_bench
+        - cp_equipment
+        - cp_report_power
+        - cp_review
+        - cp_handoff
+      output: "Each exchange numerator in its recorded unit per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: quality_packet
+      applies_to: "accepted_comparison"
+      requirement: "Confirm original qualifying research, the bounded comparison and result category, reviewed version, and documentary receipt or required acceptance. Distinguish independent recipient evidence from public programme records."
+      evidence: "Research and attribution records, redacted version and handoff proof"
+    - id: quality_coverage
+      applies_to: "all inventory rows"
+      requirement: "Match actual activity, accounts and metering or supplier scope. Reconcile overlaps with adjacent work and disclose missing activity rather than assuming zero. Keep internal research records access-controlled."
+      evidence: "Actual resource record, overlap assessment, supplier statements and boundaries"
+    - id: quality_representativeness
+      applies_to: "all inventory rows"
+      requirement: "Verify source matching by time, region, technology and numerator unit. A material missing attribution or inventory link prevents a complete footprint result."
+      evidence: "Recorded unit, causal driver, reference date, upstream dataset and uncertainty evidence"
+validation_rules:
+  - rule_id: validate_narrow_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the original research service compares nonliving industrial pulp response under the stated commercial-input scope. Exclude experimental development, routine measurements alone, environmental applications, merged projects and separate materials or manufacturing work."
+    source_ids:
+      - unsd-cpc-industrial-biotech-2025
+      - cordis-biocelsol-report-2007
+  - rule_id: validate_handoff
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify provider, research scope, actual work, version, review and identified independent recipient record. Public proceedings and grant records support historical release and funding attribution and do not establish private contract acceptance."
+    source_ids:
+      - cordis-biocelsol-project-2007
+      - nousiainen-vehvilainen-biocelsol-2009
+  - rule_id: validate_resources
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check the accepted Item(s) denominator, separate physical or service numerator units, traceable work period and non-overlapping allocations. Aggregate financial or full-programme values and findings cannot substitute for actual physical measurements."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: validate_completeness
+    applies_to: "foreground_dataset_conformance"
+    rule: "Disclose material unknowns, scoped exclusions and supported absence separately. Withhold a complete footprint claim when the attributable resource inventory cannot be substantiated."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Unit process or linked foreground model for one independently received or accepted comparative industrial pulp-response research service"
+  downstream_use: "Inventory of the environmental burden of delivering a comparably scoped research packet"
+  allowed_use: "Verified same-class research question, actual resource boundary and receipt or required acceptance with compatible coverage"
+  excluded_use: "Experimental or production practice guidance, comparisons of industrial product footprints or yield, whole-programme totals, technology implementation, routine certifications and related future trials"
+  required_metadata: "Reference qualifiers, record identifiers, bounded work period and geography, roles, acceptance evidence, resource allocation and known activity coverage"
+  required_quality_disclosure: "Supplier and measurement coverage, uncertainty, scope and omitted resources, evidence restrictions and resulting completeness"
+  update_trigger: "Change to research scope, version acceptance, attributable work period, resource and supplier coverage, or evidence of new or previously missing overlap"
+data_sources:
+  - id: "unsd-cpc-industrial-biotech-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=406), pp. 406–407, subclasses 81131, 81132 and 81139"
+    used_for: "Industrial enzyme research scope and adjacent field distinctions"
+  - id: "cordis-biocelsol-report-2007"
+    type: "official_guidance"
+    reference: "[European Commission CORDIS, BIOCELSOL grant 505567, Final Report Summary](https://cordis.europa.eu/project/id/505567/reporting), scope and research results overview"
+    used_for: "Actual comparative research within a broader programme and separately reported development activities"
+  - id: "cordis-biocelsol-project-2007"
+    type: "official_guidance"
+    reference: "[European Commission CORDIS, BIOCELSOL grant 505567 Fact Sheet](https://cordis.europa.eu/project/id/505567), Project Information, Coordinator and Participants"
+    used_for: "Grant term, funding, coordinator and consortium participant roles"
+  - id: "nousiainen-vehvilainen-biocelsol-2009"
+    type: "literature"
+    reference: "[VTT Research Information Portal, Nousiainen and Vehviläinen, EDANA International Nonwovens Symposium proceedings, 2009](https://cris.vtt.fi/en/publications/novel-process-of-cellulose-fibres-and-bio-based-binders-for-nonwo/), publication details, grant attribution and reported research scope"
+    used_for: "Same-project peer-reviewed public research output and distinction from broader development and future phases"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf#page=65), Ch. 9, tables 9.1–9.2"
+    used_for: "Subdivision and causal attribution of shared resources"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5bf7dd3166f3c3d35e9243cb94edadb7e7c4936a4bac6f76bfa5ead19a7c7d76"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6968"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6968
+          line: 59
+          column: 1
+        end:
+          offset: 9909
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First recorded activity attributable to the distinct nonliving pulp-response research scope and eligible commercial-input comparison |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Industrial biotechnology research service for one separable commercial-input comparison on nonliving pulp through independently confirmed handoff |\n| recursive_input_rule | Include actual attributable energy, equipment and purchased research support. Link each shared or bundled operational input once. Keep experimental input development, unrelated trials and other programme outputs separate. |\n| upstream_dataset_requirement | Verify scope and actual supply geography for electricity and equipment, and resource boundaries and units for facilities or review. Maintain auditable resource evidence under appropriate access controls. |\n| disclosure | Research scope and result category, version and proof of handoff, provider and coordinator roles, resource period and locations, supply boundaries, allocation and unresolved activity coverage |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_distinct_comparison` | Include the attributable work for the original nonliving industrial pulp-response comparison under the stated commercial-input scope. Preserve the comparison categories, reviewed result category and limits as output evidence. A full programme, formulation or manufacturing milestone and routine testing do not establish an eligible service. | unsd-cpc-industrial-biotech-2025, cordis-biocelsol-report-2007, nousiainen-vehvilainen-biocelsol-2009 |\n| `boundary_roles` | Identify the actual research provider, coordinating party, commissioning or funding role, contributor, and recipient. Financing and programme reporting document the project context. Confirm the defined scope and version with research and recipient records for this service. | cordis-biocelsol-project-2007, cordis-biocelsol-report-2007, nousiainen-vehvilainen-biocelsol-2009 |\n| `boundary_resources` | Include actual attributable resources for defining scope, conducting the comparison, organizing observations, checking findings, review and delivery. Match recorded resource time windows and meters or supplier records to the packet. The physical inventory excludes other study arms and distinct downstream activities. Document material uncertainty and partial resource coverage. | cordis-biocelsol-report-2007, ghg-product-standard-2011 |\n| `boundary_handoff` | End at verified handoff of the completed and reviewed packet. Require recipient acceptance when the agreement calls for it. Separate conference receipt, publication, subsequent research and independent scaling or product trials. Keep unpublished scientific or contractual records under controlled access. | nousiainen-vehvilainen-biocelsol-2009 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 255
+              line: 8
+              column: 48
+          text: "# Comparative industrial pulp-response research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6968
+              line: 59
+              column: 1
+            end:
+              offset: 6989
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16773"
+      family: "allocation"
+      span:
+        start:
+          offset: 16773
+          line: 212
+          column: 1
+        end:
+          offset: 17798
+          line: 220
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocation_separate` | Assign dedicated measured loads directly to the packet. Subdivide shared study activities before allocating a common resource. Keep the distinct other programme outputs and experimental input work in the total reconciliation wherever they used that same resource. | ghg-product-standard-2011, cordis-biocelsol-report-2007 |\n| `allocation_usage` | Attribute remaining shared physical resource loads using measured or otherwise verified causal use such as facility occupancy or device workload. Match the resource and total use to one accounting period. Reconcile deductions for resources covered by supplier inventories. | ghg-product-standard-2011 |\n| `allocation_count` | Report one service for one complete qualifying packet. Neither output volume nor payments, grant shares, publications or later manufacturing results allocate research resources. Disclose unresolved material shares separately. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 255
+              line: 8
+              column: 48
+          text: "# Comparative industrial pulp-response research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16773
+              line: 212
+              column: 1
+            end:
+              offset: 16813
+              line: 212
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23523"
+      family: "validation"
+      span:
+        start:
+          offset: 23523
+          line: 249
+          column: 1
+        end:
+          offset: 24831
+          line: 258
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_narrow_scope` | Verify the original research service compares nonliving industrial pulp response under the stated commercial-input scope. Exclude experimental development, routine measurements alone, environmental applications, merged projects and separate materials or manufacturing work. | unsd-cpc-industrial-biotech-2025, cordis-biocelsol-report-2007 |\n| `validate_handoff` | Verify provider, research scope, actual work, version, review and identified independent recipient record. Public proceedings and grant records support historical release and funding attribution and do not establish private contract acceptance. | cordis-biocelsol-project-2007, nousiainen-vehvilainen-biocelsol-2009 |\n| `validate_resources` | Check the accepted Item(s) denominator, separate physical or service numerator units, traceable work period and non-overlapping allocations. Aggregate financial or full-programme values and findings cannot substitute for actual physical measurements. | ghg-product-standard-2011 |\n| `validate_completeness` | Disclose material unknowns, scoped exclusions and supported absence separately. Withhold a complete footprint claim when the attributable resource inventory cannot be substantiated. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 255
+              line: 8
+              column: 48
+          text: "# Comparative industrial pulp-response research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23523
+              line: 249
+              column: 1
+            end:
+              offset: 23545
+              line: 249
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_distinct_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_6968"
+      source_span:
+        start:
+          offset: 8194
+          line: 74
+          column: 1
+        end:
+          offset: 8675
+          line: 74
+          column: 482
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_6968"
+      source_span:
+        start:
+          offset: 8676
+          line: 75
+          column: 1
+        end:
+          offset: 9073
+          line: 75
+          column: 398
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6968"
+      source_span:
+        start:
+          offset: 9074
+          line: 76
+          column: 1
+        end:
+          offset: 9537
+          line: 76
+          column: 464
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6968"
+      source_span:
+        start:
+          offset: 9538
+          line: 77
+          column: 1
+        end:
+          offset: 9907
+          line: 77
+          column: 370
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_16773"
+      source_span:
+        start:
+          offset: 16867
+          line: 216
+          column: 1
+        end:
+          offset: 17216
+          line: 216
+          column: 350
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_usage"
+      identity_kind: "explicit"
+      unit_id: "normative_16773"
+      source_span:
+        start:
+          offset: 17217
+          line: 217
+          column: 1
+        end:
+          offset: 17542
+          line: 217
+          column: 326
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_count"
+      identity_kind: "explicit"
+      unit_id: "normative_16773"
+      source_span:
+        start:
+          offset: 17543
+          line: 218
+          column: 1
+        end:
+          offset: 17796
+          line: 218
+          column: 254
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_narrow_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23523"
+      source_span:
+        start:
+          offset: 23599
+          line: 253
+          column: 1
+        end:
+          offset: 23967
+          line: 253
+          column: 369
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_23523"
+      source_span:
+        start:
+          offset: 23968
+          line: 254
+          column: 1
+        end:
+          offset: 24308
+          line: 254
+          column: 341
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_23523"
+      source_span:
+        start:
+          offset: 24309
+          line: 255
+          column: 1
+        end:
+          offset: 24614
+          line: 255
+          column: 306
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_23523"
+      source_span:
+        start:
+          offset: 24615
+          line: 256
+          column: 1
+        end:
+          offset: 24829
+          line: 256
+          column: 215
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6968"
+      source_span:
+        start:
+          offset: 6968
+          line: 59
+          column: 1
+        end:
+          offset: 6989
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6968"
+      source_span:
+        start:
+          offset: 7017
+          line: 63
+          column: 1
+        end:
+          offset: 8140
+          line: 70
+          column: 209
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16773"
+      source_span:
+        start:
+          offset: 16773
+          line: 212
+          column: 1
+        end:
+          offset: 16813
+          line: 212
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23523"
+      source_span:
+        start:
+          offset: 23523
+          line: 249
+          column: 1
+        end:
+          offset: 23545
+          line: 249
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5bf7dd3166f3c3d35e9243cb94edadb7e7c4936a4bac6f76bfa5ead19a7c7d76"
+  generated_content_sha256: "sha256:f8797fa76aedba540b115423ab0e53a5799f7e687c618d9540236fc898d43d22"

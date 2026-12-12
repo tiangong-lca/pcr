@@ -1,10 +1,741 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85911"
-  title: "Credit reporting services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.credit-reporting-services"
+  classification_refs: "CPC 3.0 85911 Credit reporting services, narrower scope"
+  covered_products: "One independently supplied point-in-time credit report on a domestic incorporated business received by an authorized procurement customer"
+  excluded_products: "Individual credit reports, monitoring, identity verification, raw data products, software access alone, debt collection, lending and financial advice"
+  representative_product: "One distinct company report snapshot issued by a reporting provider, received under an evidenced paid report order or covered subscription"
+  production_route: "Confirm eligible report order and covered scope, prepare and issue the report version, supply it and reconcile actual receipt"
+  market_state: "Issued and received report with traceable version, charge basis and administrative acceptance"
+functional_unit:
+  what: "Supply one identifiable point-in-time credit report on one domestic incorporated business to one authorized procurement recipient"
+  how_much: "One distinct received report snapshot under a paid report order or an evidenced covered compensated subscription"
+  how_well: "Match the eligible corporate scope, report date and version, administrative approval for issue, paid route and actual receipt to the same service record"
+  how_long_or_cycle: "From the first attributable work for the authorized report through receipt and reconciliation at a declared record cut-off. Declare the report's as-of time separately."
+  reference_flow_link: "received_company_report"
+system_boundary:
+  rules:
+    - rule_id: boundary_report
+      applies_to: "prepare_report"
+      rule: "Include report-specific preparation and administrative release work for the declared corporate snapshot. Separate recurring monitoring, identity products and data or software sold as a separate output. Include attributable input data handling only where actual work is linked to report supply."
+      source_ids:
+        - unsd-cpc3-85911
+        - dwfrs-foi-26-02
+        - creditsafe-gcloud-reporting
+    - rule_id: boundary_paid_scope
+      applies_to: "prepare_report and supply_report"
+      rule: "Verify the report service in the applicable paid order or compensated subscription. Account for the actual report-specific share of a bundle and keep unrelated features separate even when the invoice is bundled."
+      source_ids:
+        - dwfrs-foi-26-02
+        - dwfrs-subscription-ledgers
+        - supc-usage-2025
+    - rule_id: boundary_delivery
+      applies_to: "supply_report"
+      rule: "Include supplier-side issue, delivery and receipt reconciliation and in-scope corrections. Report receipt and version approval as administrative evidence. Separate later recipient use and independently supplied work."
+      source_ids:
+        - wokingham-foi-20510
+        - creditsafe-gcloud-reporting
+        - ghgp-product-standard
+    - rule_id: boundary_information
+      applies_to: "all stages"
+      rule: "Use de-identified case and version references. A published inventory includes coverage and environmental totals and omits report contents and decision data."
+      source_ids:
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Authorized request for a point-in-time report on a domestic incorporated business, with an accountable reporting provider, procurement recipient and applicable paid coverage"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Attributable report preparation and release, supply, receipt reconciliation and corrections within the declared scope"
+  recursive_input_rule: "Link distinct purchased components once at evidenced boundaries. A background feature or purchased input has its own scope and cannot be represented by a complete delivered company report."
+  upstream_dataset_requirement: "Match actual reporting workloads and their supply period, region, physical unit and resource boundary. Identify electricity, equipment and data work already carried in purchased inputs."
+  disclosure: "Disclose de-identified receipt and count basis, supply boundaries, reporting period and cut-off, attributable resource coverage, allocation and material gaps. Restrict the published inventory to environmental evidence and aggregate metadata."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Received point-in-time domestic company credit report service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "De-identified case key and domestic jurisdiction"
+    - "incorporated-business scope and authorized procurement recipient role"
+    - "independent reporting provider role"
+    - "paid report order or evidenced subscription coverage"
+    - "as-of time and unique report version"
+    - "administrative approval and receipt evidence"
+    - "correction and duplicate status at a declared cut-off"
+    - "provider and purchased resource scope and material gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_report
+    applies_to: "received_company_report"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one report for the authorized case and accepted snapshot. Repeated access, copies, format changes, redispatch, corrigenda and administrative dates do not add units."
+  - id: measure_energy
+    applies_to: "preparation_electricity, delivery_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Match measured electricity or measured load multiplied by matching operating hours to the actual report work, supplier coverage and resource window."
+  - id: measure_compute
+    applies_to: "hosted_compute"
+    required_property_ref:
+      name: "Service time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Record actual purchased instance hours in the matching service and capacity class. Use a compatible upstream inventory on the same basis and keep compute hours separate from output report count."
+process_map:
+  - id: prepare_report
+    name: "Prepare an eligible company report"
+    inclusion: "required"
+    inclusion_condition: "For an authorized compensated report and its attributable workload and supplier inputs"
+    role: "Prepare the eligible dated report artifact and confirm its release scope"
+    quantitative_reference: "Per received_company_report"
+  - id: supply_report
+    name: "Supply and reconcile receipt"
+    inclusion: "required"
+    inclusion_condition: "From issue approval through documented supply, receipt and any eligible corrections"
+    role: "Verify and count the distinct authorized report snapshot"
+    quantitative_reference: "received_company_report"
+process_inventory:
+  - id: prepare_report
+    label: "Prepare an eligible company report"
+    inputs:
+      product:
+        - row_id: preparation_electricity
+          role: "Report preparation electricity"
+          name: "Grid electricity delivered to the report preparation site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record the attributable share of electricity for report preparation on provider-operated equipment or premises. Reconcile it against separately sourced hosting and delivery."
+          amount:
+            expression: "Use attributable metered electricity or measured operating load and matching logged hours from cp_prepare_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_prepare_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased report computing"
+          name: "Purchased virtual computing service for report preparation"
+          flow_type: "product"
+          property_unit: "Service time / h"
+          description: "Include material purchased virtual computing with a service inventory for the actually supplied capacity class. Check whether the linked inventory includes electricity, equipment and other supplier resources."
+          amount:
+            expression: "Use the actual attributable compute-instance hours under the matched supplier class and service scope according to cp_compute."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: supply_report
+    label: "Supply and reconcile receipt"
+    inputs:
+      product:
+        - row_id: delivery_electricity
+          role: "Issuance and delivery electricity"
+          name: "Grid electricity delivered to the report fulfillment site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include separately attributable provider electricity for issuance, fulfillment records and receipt reconciliation. Reconcile shared devices and meters before counting this exchange separately from preparation."
+          amount:
+            expression: "Use attributable metered electricity or measured load multiplied by matching logged hours from cp_supply_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supply_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: received_company_report
+          role: "Received company credit report snapshot"
+          name: "Received point-in-time domestic company credit report service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record only one authorized report snapshot actually received under the documented paid route. Preserve the accepted version and a de-identified reference to the matched receipt record."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_receipt
+              source_ids:
+                - unsd-cpc3-85911
+                - wokingham-foi-20510
+                - creditsafe-gcloud-reporting
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_subdivide
+    applies_to: "report and bundle"
+    rule: "Assign exclusive work first. Subdivide report preparation and delivery from monitoring, software and other outputs, then reconcile linked supplier inventories. Apply physical attribution even when several features use one contract."
+    source_ids:
+      - dwfrs-foi-26-02
+      - creditsafe-gcloud-reporting
+      - ghgp-product-standard
+  - rule_id: allocate_common
+    applies_to: "shared data and computing resources"
+    rule: "Allocate an indivisible measured resource using a documented causal share over all its compatible actual uses, such as matched workload time for comparable service instances. Verify the positive denominator, reconcile attributed and residual use, and disclose material uncertainty. Fees and billed search counts do not measure resource use."
+    source_ids:
+      - supc-usage-2025
+      - ghgp-product-standard
+  - rule_id: allocate_versions
+    applies_to: "corrections and reuse"
+    rule: "Assign actual attributable correction or repeat delivery work to the original scope. Where the same prepared snapshot serves distinct authorized recipient orders, allocate the common preparation once across evidenced uses and assign dedicated issuance work separately. An unchanged snapshot viewed again by the same recipient adds no report."
+    source_ids:
+      - creditsafe-gcloud-reporting
+      - supc-usage-2025
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_prepare_power
+      process_id: "prepare_report"
+      flow_role: "preparation_electricity"
+      record_type: "Provider meter and workload records"
+      raw_fields: "Resource reference, meter electricity or measured load and matching hours, attributable preparation scope, shared and purchased coverage"
+      collection_method: "Match provider electricity to the attributable workload and reconcile common and upstream load coverage"
+      unit: "kWh"
+      frequency: "Each resource reporting period"
+      temporal_coverage: "Actual preparation resource window"
+      site_scope: "Provider electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load records, matched workload and documented physical allocation"
+    - protocol_id: cp_compute
+      process_id: "prepare_report"
+      flow_role: "hosted_compute"
+      record_type: "Purchased workload and supplier boundary records"
+      raw_fields: "Supplier scope, compatible capacity class, attributable runtime, period, embedded resource coverage"
+      collection_method: "Reconcile supplier records to the declared workload and link only inventories using the same service unit and capacity basis"
+      unit: "h"
+      frequency: "Each applicable supplier period"
+      temporal_coverage: "Actual purchased computation window"
+      site_scope: "Supplier region and resource boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier activity evidence and compatible supply inventory"
+    - protocol_id: cp_supply_power
+      process_id: "supply_report"
+      flow_role: "delivery_electricity"
+      record_type: "Meter and fulfillment work records"
+      raw_fields: "Attributable issuance and receipt work, resource period, metered electricity or measured load and matched time, overlaps"
+      collection_method: "Attribute actual electricity and reconcile meters and supplier coverage against preparation"
+      unit: "kWh"
+      frequency: "Each applicable measurement period"
+      temporal_coverage: "Actual issuance, delivery and closeout work"
+      site_scope: "Provider electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load and distinct scope evidence"
+    - protocol_id: cp_receipt
+      process_id: "supply_report"
+      flow_role: "received_company_report"
+      record_type: "Authorization, contract, issue and receipt register"
+      raw_fields: "De-identified case and report keys, company scope and market, provider and recipient roles, as-of time and version, paid coverage reference, issue approval, delivery and receipt status, correction links"
+      collection_method: "Match the applicable paid coverage with actual issue and receipt of the report version. Reconcile replacements, repeats and non-deliveries before counting."
+      unit: "Item(s)"
+      frequency: "Each report closure or evidenced correction"
+      temporal_coverage: "Authorized request through record cut-off"
+      site_scope: "Eligible domestic market and provider boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched order or covered subscription and attributable issue and receipt evidence"
+  calculation_rules:
+    - id: count_received_reports
+      applies_to: "received_company_report"
+      rule: "Count 1 Item(s) once per distinct accepted report scope and snapshot under the evidenced paid route. Count each correction chain once and exclude duplicate views and confirmed undelivered reports."
+      inputs:
+        - "cp_receipt and matched scope"
+        - "approved version and actual receipt"
+      output: "Eligible count of distinct received reports"
+      source_ids:
+        - creditsafe-gcloud-reporting
+        - supc-usage-2025
+    - id: calculate_power
+      applies_to: "preparation_electricity, delivery_electricity"
+      rule: "Sum separately attributable metered kWh or multiply measured kW by corresponding logged hours. Apply the evidenced causal shares to non-overlapping common electricity."
+      inputs:
+        - cp_prepare_power
+        - "cp_supply_power and physical allocation evidence"
+      output: "Attributable kWh by exchange and supply"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Divide each verified physical exchange and supply total once by the positive distinct received report count for the same case or closed cohort. Keep separate supply scopes and incompatible service units separate."
+      inputs:
+        - "Reconciled physical quantities and eligible count from cp_receipt"
+      output: "Attributable quantity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_eligibility
+      applies_to: "received_company_report"
+      requirement: "Verify incorporated-business and domestic scope, independently supplied reporting, applicable compensation and traceable receipt. A paid subscription or an aggregate usage total is insufficient to establish a specific report delivery."
+      evidence: "Matched authorization, fee or covered entitlement record and cp_receipt"
+    - id: quality_version
+      applies_to: "received_company_report"
+      requirement: "Record the accepted snapshot's as-of time and version, then reconcile any correction chain and duplicate use across periods. Keep report contents outside the inventory."
+      evidence: "Administrative issue and receipt records linked to the accepted version"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Check physical scope, actual supplier boundary, geography and period, quantity and any common-use denominator. Distinguish evidenced absence from unresolved resources."
+      evidence: "Meter, provider workload and supplier activity evidence and allocation reconciliation"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "prepare_report"
+    rule: "Confirm one accountable reporting provider, an eligible domestic incorporated business, authorized procurement recipient and covered report supply. Separate continuous monitoring, identity services, data or software supply and debt collection."
+    source_ids:
+      - unsd-cpc3-85911
+      - dwfrs-foi-26-02
+      - creditsafe-gcloud-reporting
+  - rule_id: validate_output
+    applies_to: "received_company_report"
+    rule: "Require the declared 1 Item(s), administrative issue evidence and proven receipt under paid coverage. Reconcile duplicates, corrections and confirmed undelivered requests. The accepted count must match the inventory resource scope."
+    source_ids:
+      - wokingham-foi-20510
+      - dwfrs-subscription-ledgers
+      - supc-usage-2025
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Verify compatible units, resource records and supplier and allocation coverage. Disclose unresolved material quantities and flow identities and withhold any claim of completeness while those gaps remain."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: validate_disclosure
+    applies_to: "published inventory"
+    rule: "Verify that the published data consist of aggregate environmental measures, de-identified receipt and count metadata and documented methodological limits."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Environmental inventory for one received point-in-time domestic company credit report"
+  downstream_use: "background_dataset"
+  allowed_use: "Environmental accounting of a comparable report service with matched company scope, receipt definition, fee coverage and resource boundaries"
+  excluded_use: "Individual credit reports, credit evaluation and decision support, monitoring or identity services, raw data supply, software access and debt collection"
+  required_metadata: "De-identified reference qualifiers, report receipt and version treatment, applicable paid scope, aggregate inventory, provider boundaries and allocation evidence"
+  required_quality_disclosure: "Case or closed cohort basis, material flow or quantity gaps, allocation, supplier overlap and representativeness"
+  update_trigger: "Change in eligibility, report or version definition, paid coverage, provider boundary or attributable resource basis"
+data_sources:
+  - id: "unsd-cpc3-85911"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 457–458, subclasses 85911 and 85912. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=457"
+    used_for: "Business credit reporting scope and separate debt collection"
+  - id: "dwfrs-foi-26-02"
+    type: "literature"
+    reference: "Dorset and Wiltshire Fire and Rescue Service, FOI 26-02, 28 January 2026, pp. 1–2, questions 1 and 2. https://www.dwfire.org.uk/wp-content/uploads/2026/02/FOI-26-02-Use-of-Business-Intelligence-Credit-Reference-and-Company-Data-Products.pdf"
+    used_for: "Actual supplier, company-report use and distinct services in one buyer account"
+  - id: "dwfrs-subscription-ledgers"
+    type: "dataset"
+    reference: "Dorset and Wiltshire Fire and Rescue Service, August 2024, 2025 and 2026 expenditure workbooks, Payments over £500 (Gross) worksheet row 108 (1 August 2024), row 96 (7 August 2025) and row 134 (6 August 2026). https://www.dwfire.org.uk/wp-content/uploads/2024/10/Invoices_over_500_August_2024.xlsx https://www.dwfire.org.uk/wp-content/uploads/2026/07/Invoices_over_500_August_2025.xlsx https://www.dwfire.org.uk/wp-content/uploads/2026/10/Invoices_over_500_August_2026.xlsx"
+    used_for: "Recurring subscription payments for the named supplier, without report-level quantities or fees"
+  - id: "wokingham-foi-20510"
+    type: "literature"
+    reference: "Wokingham Borough Council, FOI 20510, resolved 17 October 2025, answer 3. https://www.wokingham.gov.uk/council-and-meetings/information-and-data-protection/council-and-meetings/information-and-data-protection/see-answers-previous-information-requests?id=10813&keywords=&month=0000-09-01&year=2025"
+    used_for: "Separate buyer's actual procurement use of a company credit check in 2024"
+  - id: "creditsafe-gcloud-reporting"
+    type: "literature"
+    reference: "Creditsafe Business Solutions Limited, UK Digital Marketplace service 547521322603115, End-of-contract data extraction and End-of-contract process. https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/547521322603115"
+    used_for: "Point-in-time reports, saved versions, usage records and separate bundled functions"
+  - id: "supc-usage-2025"
+    type: "literature"
+    reference: "Southern Universities Procurement Consortium, 7 February 2025 member update, Available Reports & Allocation and Downloads vs Clicks. https://www.supc.ac.uk/introducing-quarterly-creditsafe-reports-for-supc-members/"
+    used_for: "Actual prior-usage-based subscription arrangement and distinct reports, repeat access and monitoring"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Physical attribution, supplier boundaries, collection and quality disclosure"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:162d66d4832fcd4decf41486662806418890435454b38adfafc5f3bd21c1898b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5874"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5874
+          line: 58
+          column: 1
+        end:
+          offset: 8439
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized request for a point-in-time report on a domestic incorporated business, with an accountable reporting provider, procurement recipient and applicable paid coverage |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Attributable report preparation and release, supply, receipt reconciliation and corrections within the declared scope |\n| recursive_input_rule | Link distinct purchased components once at evidenced boundaries. A background feature or purchased input has its own scope and cannot be represented by a complete delivered company report. |\n| upstream_dataset_requirement | Match actual reporting workloads and their supply period, region, physical unit and resource boundary. Identify electricity, equipment and data work already carried in purchased inputs. |\n| disclosure | Disclose de-identified receipt and count basis, supply boundaries, reporting period and cut-off, attributable resource coverage, allocation and material gaps. Restrict the published inventory to environmental evidence and aggregate metadata. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_report` | prepare_report | Include report-specific preparation and administrative release work for the declared corporate snapshot. Separate recurring monitoring, identity products and data or software sold as a separate output. Include attributable input data handling only where actual work is linked to report supply. | `unsd-cpc3-85911` `dwfrs-foi-26-02` `creditsafe-gcloud-reporting` |\n| `boundary_paid_scope` | prepare_report and supply_report | Verify the report service in the applicable paid order or compensated subscription. Account for the actual report-specific share of a bundle and keep unrelated features separate even when the invoice is bundled. | `dwfrs-foi-26-02` `dwfrs-subscription-ledgers` `supc-usage-2025` |\n| `boundary_delivery` | supply_report | Include supplier-side issue, delivery and receipt reconciliation and in-scope corrections. Report receipt and version approval as administrative evidence. Separate later recipient use and independently supplied work. | `wokingham-foi-20510` `creditsafe-gcloud-reporting` `ghgp-product-standard` |\n| `boundary_information` | all stages | Use de-identified case and version references. A published inventory includes coverage and environmental totals and omits report contents and decision data. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 194
+              line: 9
+              column: 1
+            end:
+              offset: 260
+              line: 9
+              column: 67
+          text: "# Point-in-time credit reports on domestic incorporated businesses"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5874
+              line: 58
+              column: 1
+            end:
+              offset: 5895
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_12862"
+      family: "allocation"
+      span:
+        start:
+          offset: 12862
+          line: 165
+          column: 1
+        end:
+          offset: 14242
+          line: 173
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_subdivide` | report and bundle | Assign exclusive work first. Subdivide report preparation and delivery from monitoring, software and other outputs, then reconcile linked supplier inventories. Apply physical attribution even when several features use one contract. | `dwfrs-foi-26-02` `creditsafe-gcloud-reporting` `ghgp-product-standard` |\n| `allocate_common` | shared data and computing resources | Allocate an indivisible measured resource using a documented causal share over all its compatible actual uses, such as matched workload time for comparable service instances. Verify the positive denominator, reconcile attributed and residual use, and disclose material uncertainty. Fees and billed search counts do not measure resource use. | `supc-usage-2025` `ghgp-product-standard` |\n| `allocate_versions` | corrections and reuse | Assign actual attributable correction or repeat delivery work to the original scope. Where the same prepared snapshot serves distinct authorized recipient orders, allocate the common preparation once across evidenced uses and assign dedicated issuance work separately. An unchanged snapshot viewed again by the same recipient adds no report. | `creditsafe-gcloud-reporting` `supc-usage-2025` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 194
+              line: 9
+              column: 1
+            end:
+              offset: 260
+              line: 9
+              column: 67
+          text: "# Point-in-time credit reports on domestic incorporated businesses"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 12862
+              line: 165
+              column: 1
+            end:
+              offset: 12902
+              line: 165
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20165"
+      family: "validation"
+      span:
+        start:
+          offset: 20165
+          line: 202
+          column: 1
+        end:
+          offset: 21475
+          line: 211
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | prepare_report | Confirm one accountable reporting provider, an eligible domestic incorporated business, authorized procurement recipient and covered report supply. Separate continuous monitoring, identity services, data or software supply and debt collection. | `unsd-cpc3-85911` `dwfrs-foi-26-02` `creditsafe-gcloud-reporting` |\n| `validate_output` | received_company_report | Require the declared 1 Item(s), administrative issue evidence and proven receipt under paid coverage. Reconcile duplicates, corrections and confirmed undelivered requests. The accepted count must match the inventory resource scope. | `wokingham-foi-20510` `dwfrs-subscription-ledgers` `supc-usage-2025` |\n| `validate_inventory` | all inventory rows | Verify compatible units, resource records and supplier and allocation coverage. Disclose unresolved material quantities and flow identities and withhold any claim of completeness while those gaps remain. | `ghgp-product-standard` |\n| `validate_disclosure` | published inventory | Verify that the published data consist of aggregate environmental measures, de-identified receipt and count metadata and documented methodological limits. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 194
+              line: 9
+              column: 1
+            end:
+              offset: 260
+              line: 9
+              column: 67
+          text: "# Point-in-time credit reports on domestic incorporated businesses"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20165
+              line: 202
+              column: 1
+            end:
+              offset: 20187
+              line: 202
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_report"
+      identity_kind: "explicit"
+      unit_id: "normative_5874"
+      source_span:
+        start:
+          offset: 7131
+          line: 73
+          column: 1
+        end:
+          offset: 7533
+          line: 73
+          column: 403
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_paid_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5874"
+      source_span:
+        start:
+          offset: 7534
+          line: 74
+          column: 1
+        end:
+          offset: 7875
+          line: 74
+          column: 342
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_5874"
+      source_span:
+        start:
+          offset: 7876
+          line: 75
+          column: 1
+        end:
+          offset: 8212
+          line: 75
+          column: 337
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_information"
+      identity_kind: "explicit"
+      unit_id: "normative_5874"
+      source_span:
+        start:
+          offset: 8213
+          line: 76
+          column: 1
+        end:
+          offset: 8437
+          line: 76
+          column: 225
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_12862"
+      source_span:
+        start:
+          offset: 12975
+          line: 169
+          column: 1
+        end:
+          offset: 13327
+          line: 169
+          column: 353
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_common"
+      identity_kind: "explicit"
+      unit_id: "normative_12862"
+      source_span:
+        start:
+          offset: 13328
+          line: 170
+          column: 1
+        end:
+          offset: 13774
+          line: 170
+          column: 447
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_versions"
+      identity_kind: "explicit"
+      unit_id: "normative_12862"
+      source_span:
+        start:
+          offset: 13775
+          line: 171
+          column: 1
+        end:
+          offset: 14240
+          line: 171
+          column: 466
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_20165"
+      source_span:
+        start:
+          offset: 20260
+          line: 206
+          column: 1
+        end:
+          offset: 20611
+          line: 206
+          column: 352
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_20165"
+      source_span:
+        start:
+          offset: 20612
+          line: 207
+          column: 1
+        end:
+          offset: 20964
+          line: 207
+          column: 353
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_20165"
+      source_span:
+        start:
+          offset: 20965
+          line: 208
+          column: 1
+        end:
+          offset: 21242
+          line: 208
+          column: 278
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_20165"
+      source_span:
+        start:
+          offset: 21243
+          line: 209
+          column: 1
+        end:
+          offset: 21473
+          line: 209
+          column: 231
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5874"
+      source_span:
+        start:
+          offset: 5874
+          line: 58
+          column: 1
+        end:
+          offset: 5895
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5874"
+      source_span:
+        start:
+          offset: 5923
+          line: 62
+          column: 1
+        end:
+          offset: 7058
+          line: 69
+          column: 259
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_12862"
+      source_span:
+        start:
+          offset: 12862
+          line: 165
+          column: 1
+        end:
+          offset: 12902
+          line: 165
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20165"
+      source_span:
+        start:
+          offset: 20165
+          line: 202
+          column: 1
+        end:
+          offset: 20187
+          line: 202
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:162d66d4832fcd4decf41486662806418890435454b38adfafc5f3bd21c1898b"
+  generated_content_sha256: "sha256:644583d331bb9e9dc23c00278d3f4b153d7b29a0e9dbb8d4695169f10107402c"

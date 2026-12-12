@@ -1,10 +1,858 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81154"
-  title: "Research and development services in veterinary sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-veterinary-sciences"
+  classification_refs: "CPC 3.0 81154 Research and development services in veterinary sciences, narrower scope"
+  covered_products: "Original research on interpretation repeatability of existing companion-animal hip images for one noninfectious condition, delivered as a versioned and externally accepted study package"
+  excluded_products: "Clinical care and routine diagnosis or screening, new imaging or treatment, husbandry, breeding or genetics, diagnostic tool development, archive maintenance and publishing"
+  representative_product: "One externally accepted archival hip-image interpretation repeatability report with a privacy-safe audit index"
+  production_route: "Establish the research and archive-access scope → prepare the existing image set → review and analyze repeatability → verify and deliver the study package"
+  market_state: "Completed veterinary research output at documented independent recipient acceptance of the defined deliverable"
+functional_unit:
+  what: "Conduct the defined archival veterinary interpretation repeatability study and deliver its report and traceable evidence index"
+  how_much: "1 independently accepted research package for one declared study scope"
+  how_well: "Document eligibility and archive provenance, study and reviewer coverage, aggregate interpretation agreement and uncertainty, deviations, permissions and the accepted version"
+  how_long_or_cycle: "From the research team's scope and authorized archive intake through acceptance of the defined output. Record the original archive observation window, study work period and acceptance date separately."
+  reference_flow_link: "accepted_repeatability_package"
+system_boundary:
+  rules:
+    - rule_id: sb_archive
+      applies_to: "archive_intake"
+      rule: "Include scope definition, permissions, research-specific retrieval and authorized transfer and preparation of the existing image set. Exclude original acquisition, routine screening, and baseline archive operation. Include only attributable export or preparation performed for the study by the archive custodian."
+      source_ids:
+        - ball-feline-repeatability-2022
+        - pawpeds-health-programmes
+        - unsd-cpc3-81154
+    - rule_id: sb_study
+      applies_to: "interpretation_study"
+      rule: "Include research-specific reader work, study workstation and display use, analysis, data checks and attributable repeat or unsuccessful work. Separate any normal clinical or screening time and supplier-covered site or hosting resources."
+      source_ids:
+        - ball-feline-repeatability-2022
+        - essman-sherman-2006
+        - ofa-health-database-2018
+        - ec-pef-2021
+    - rule_id: sb_handoff
+      applies_to: "report_handoff"
+      rule: "Include author-side evidence preparation, revisions and approved delivery through independent acceptance. Exclude independent peer-review operations, publisher editing and distribution, and later clinical use. Include actual study material disposition within the period and disclose later required retention separately."
+      source_ids:
+        - ball-feline-repeatability-2022
+        - ec-pef-2021
+    - rule_id: sb_exchanges
+      applies_to: "all phases"
+      rule: "Count relevant physical resources and separately attributable supplied services. Archive image counts and research ratings describe coverage. Open-access fees, grant amounts and in-kind contributions identify funding or responsibility and do not quantify physical exchanges."
+      source_ids:
+        - ball-feline-repeatability-2022
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A scoped repeatability question and an existing companion-animal hip-image archive available for authorized secondary research."
+  starting_condition_role: "Treat the archive as a pre-existing input. Include project-specific authorization, retrieval, selection, access preparation and study work."
+  product_classification_scope: "Original veterinary interpretation repeatability research on existing hip images for one noninfectious musculoskeletal condition through independently accepted delivery"
+  recursive_input_rule: "Track all contributors under one study identifier. Link bought archive retrieval or research review components once and reconcile exchanges already represented in that supplier boundary."
+  upstream_dataset_requirement: "Match supply technology, region, period, unit, asset and service boundary. Check included equipment, electricity, facilities, replication and network use before linking inventories."
+  disclosure: "Declare the archive owner, research and recipient roles, the record and study periods, authorized coverage, disposition and resource gaps. Identify any required post-acceptance retention separately."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted archival veterinary hip-image interpretation repeatability research package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Research team and independent recipient"
+    - "study identifier and original repeatability question"
+    - "companion-animal population and condition"
+    - "archive source and permissions"
+    - "image eligibility and archive window"
+    - "review scope and observed coverage"
+    - "aggregate uncertainty and limitations"
+    - "study work sites and period"
+    - "accepted version and dated evidence"
+    - "attributable resource and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_accepted_package
+    applies_to: "accepted_repeatability_package"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count a unique study scope once when the package and independent recipient record match in cp_acceptance. A corrected version of the same deliverable replaces the earlier version."
+  - id: measure_electricity
+    applies_to: "intake_electricity, review_electricity, reporting_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use measured or physically attributed delivered electricity by site and phase. Convert at 1 kWh = 3.6 MJ if the linked dataset requires it, and reconcile device and facility boundaries."
+  - id: measure_storage
+    applies_to: "study_object_storage"
+    required_property_ref:
+      name: "Occupied data volume over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Sum recorded occupied decimal GB multiplied by elapsed hours on compatible service coverage. Count copies consistently with the supplier's storage unit. Quota and transfer volume alone cannot quantify this exchange."
+process_map:
+  - id: archive_intake
+    name: "Study definition and archive intake"
+    inclusion: "required"
+    inclusion_condition: "From commencement of research scope and authorization"
+    role: "Define the scope, confirm access and record project-specific retrieval"
+    quantitative_reference: "Dated archive and intake records linked to the study"
+  - id: interpretation_study
+    name: "Research review and interpretation analysis"
+    inclusion: "required"
+    inclusion_condition: "Through completion and checking of study activity"
+    role: "Conduct the research reader work, analysis and quality checks"
+    quantitative_reference: "Review and analysis activity records linked to the study"
+  - id: report_handoff
+    name: "Study report and independent acceptance"
+    inclusion: "required"
+    inclusion_condition: "Through documented acceptance of the versioned result"
+    role: "Prepare the report and evidence index, revise and hand off"
+    quantitative_reference: "accepted_repeatability_package"
+process_inventory:
+  - id: archive_intake
+    label: "Study definition and archive intake"
+    inputs:
+      product:
+        - row_id: archive_retrieval_service
+          role: "Study-specific archive retrieval"
+          name: "Veterinary digital image archive retrieval service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include a separate attributable archive retrieval service when it is performed specifically for the study and supplied across the archive–research boundary."
+          amount:
+            expression: "Count fulfilled research-specific archive retrieval requests on the matched supplier service basis. Deduplicate retransmissions of the same request."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_archive_retrieval
+              source_ids:
+                - ball-feline-repeatability-2022
+                - pawpeds-health-programmes
+            ranges: []
+        - row_id: intake_electricity
+          role: "Intake electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage supply used for the research team's access preparation and archive intake."
+          amount:
+            expression: "Sum metered or physically attributed electricity for eligible intake activity by site."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: interpretation_study
+    label: "Research review and interpretation analysis"
+    inputs:
+      product:
+        - row_id: review_electricity
+          role: "Study review electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity attributable to the provider's research reader work and analysis, including separately metered displays where applicable."
+          amount:
+            expression: "Sum eligible measured or physically attributed electricity by actual review site and supply boundary. Reconcile workstation and display use with site meters."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: review_workstation
+          role: "Attributed review workstation"
+          name: "Desktop workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include an attributable production share of an actual desktop workstation used in the study when that share falls outside a linked supplier or infrastructure dataset."
+          amount:
+            expression: "Multiply each workstation count by study active hours divided by its evidenced positive total lifetime active hours. Keep operating electricity separately identified."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_review_workstation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: study_object_storage
+          role: "Study-specific hosted object storage"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Occupied data volume over time / GB·h"
+          description: "Include actual hosted object storage used for authorized temporary study copies when supplied separately from the archive service and other linked infrastructure."
+          amount:
+            expression: "Sum eligible occupied volume-time by provider region and account for included replicas once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_study_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: report_handoff
+    label: "Study report and independent acceptance"
+    inputs:
+      product:
+        - row_id: reporting_electricity
+          role: "Reporting electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity attributable to writing, study corrections and versioned handoff by the research team."
+          amount:
+            expression: "Sum metered or physically attributed eligible electricity by actual reporting site and exclude intervals already allocated to intake or analysis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reporting_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_repeatability_package
+          role: "Independently accepted veterinary research package"
+          name: "Accepted archival veterinary hip-image interpretation repeatability research package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the versioned report and matching evidence index once at documented acceptance by the named independent recipient."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - ball-feline-repeatability-2022
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_direct
+    applies_to: "one scoped study"
+    rule: "Assign dedicated archive requests, research reads, analytic iterations and author revisions to the study that requires them. Group the report, revised manuscript and its evidence artifacts within the accepted scope. Subdivide separately accepted studies by recorded activity before allocating shared quantities."
+    source_ids:
+      - ball-feline-repeatability-2022
+      - ec-pef-2021
+  - rule_id: alloc_shared
+    applies_to: "shared sites, equipment and services"
+    rule: "Use a matched physical driver for resources still shared after subdivision. Examples include measured device kWh, active device hours with the same functional boundary, room area-time or occupied data volume over time. Document driver coverage and reconcile allocations to the measured total. Use fees, document counts and reader counts as scope evidence only."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_archive
+    applies_to: "archive and research-partner overlap"
+    rule: "Reconcile the incremental archive export against partner time, equipment, storage and electricity records and any linked supplier service. Keep routine archive operations and earlier imaging outside the study. Document material unresolved overlap or missing allocation evidence as an inventory gap."
+    source_ids:
+      - ball-feline-repeatability-2022
+      - pawpeds-health-programmes
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_archive_retrieval
+      process_id: "archive_intake"
+      flow_role: "archive_retrieval_service"
+      record_type: "Archive delivery ledger"
+      raw_fields: "Study key, custodian, approved source scope, archive window, export request and fulfillment identifiers, authorized recipient, supplier unit and coverage"
+      collection_method: "Match the rights and fulfilled requests to the research scope. Deduplicate repeated transfer of the same request. Preserve only privacy-safe provenance."
+      unit: "Item(s)"
+      frequency: "Each fulfilled request"
+      temporal_coverage: "Actual study export and any approved replacements"
+      site_scope: "Actual archive supplier and receiving sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified access approval, export record and supplier inventory boundary"
+    - protocol_id: cp_intake_power
+      process_id: "archive_intake"
+      flow_role: "intake_electricity"
+      record_type: "Meter and activity ledger"
+      raw_fields: "Site, supply interface, meter boundary, interval, kWh and study share"
+      collection_method: "Reconcile meter totals with eligible study activity and apply a supported share once across phases."
+      unit: "kWh"
+      frequency: "Each applicable meter interval"
+      temporal_coverage: "Scope initiation and actual intake"
+      site_scope: "Actual preparation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage and dated task records"
+    - protocol_id: cp_review_power
+      process_id: "interpretation_study"
+      flow_role: "review_electricity"
+      record_type: "Meter and device activity ledger"
+      raw_fields: "Review site, meter and supply boundary, interval, kWh, device coverage and activity allocation"
+      collection_method: "Use meter data or evidenced power and time, then remove overlap with metered site and supplier quantities."
+      unit: "kWh"
+      frequency: "Each applicable meter or activity interval"
+      temporal_coverage: "Research review and analysis through completion"
+      site_scope: "Actual review and analysis sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured device records and a reconciled coverage ledger"
+    - protocol_id: cp_review_workstation
+      process_id: "interpretation_study"
+      flow_role: "review_workstation"
+      record_type: "Asset and usage register"
+      raw_fields: "Asset identifier and configuration, eligible active hours, lifetime active hours and supplier coverage"
+      collection_method: "Verify asset identity and lifetime usage, then align eligible study hours on the same basis."
+      unit: "Item(s)"
+      frequency: "Each device used for the scope"
+      temporal_coverage: "Actual device activity during interpretation and analysis"
+      site_scope: "Actual reviewer-operated equipment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset register, supported lifetime hours and activity logs"
+    - protocol_id: cp_study_storage
+      process_id: "interpretation_study"
+      flow_role: "study_object_storage"
+      record_type: "Hosted storage ledger"
+      raw_fields: "Study key, region, tier, actual occupied GB, interval, copies and storage coverage"
+      collection_method: "Use attributed occupied volume-time from compatible service records. Count included replicas once and reconcile archive or other hosting overlap."
+      unit: "GB·h"
+      frequency: "Each occupied-volume interval"
+      temporal_coverage: "Actual study occupancy through acceptance"
+      site_scope: "Actual hosted service region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider usage export and replication boundary"
+    - protocol_id: cp_reporting_power
+      process_id: "report_handoff"
+      flow_role: "reporting_electricity"
+      record_type: "Meter and reporting activity ledger"
+      raw_fields: "Site, operation, interval, supply boundary, kWh and study share"
+      collection_method: "Reconcile author-side reporting and correction activity with electricity records and remove duplicative phase or supplier coverage."
+      unit: "kWh"
+      frequency: "Each applicable interval"
+      temporal_coverage: "Preparation and revisions through acceptance"
+      site_scope: "Actual reporting and handoff sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and handoff records with coverage reconciliation"
+    - protocol_id: cp_acceptance
+      process_id: "report_handoff"
+      flow_role: "accepted_repeatability_package"
+      record_type: "Study delivery and acceptance record"
+      raw_fields: "Study key, research team, named independent recipient, image and review coverage, report version, evidence index and dated acceptance"
+      collection_method: "Match a journal acceptance record or a recipient's explicit equivalent confirmation to the completed research scope and version. Keep only authorized references."
+      unit: "Item(s)"
+      frequency: "Once per matched acceptance"
+      temporal_coverage: "Research definition through accepted delivery"
+      site_scope: "Research organizations and recipient handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated acceptance, version identifiers and approved study evidence index"
+  calculation_rules:
+    - id: calc_accepted_count
+      applies_to: "accepted_repeatability_package"
+      rule: "Count each unique declared study key with a final matched external acceptance once. Treat replacement versions and later copies as the same delivery."
+      inputs:
+        - cp_acceptance
+        - "versioned report and evidence index"
+      output: "Accepted output in Item(s)"
+      source_ids:
+        - ball-feline-repeatability-2022
+    - id: calc_shared_resource
+      applies_to: "Shared physical resources"
+      rule: "Multiply each eligible shared quantity by the evidenced study driver divided by the positive total driver on the same asset and period. Keep shares between zero and one and reconcile assigned quantities with the source total."
+      inputs:
+        - Meter
+        - asset
+        - "storage and supplier records and matched activity drivers"
+      output: "Attributable quantity in its exchange unit"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_reference_inventory
+      applies_to: "All inventory rows"
+      rule: "Sum eligible nonoverlapping quantities within each compatible exchange and divide by the positive count of independently accepted packages after attribution. The denominator for one accepted study package is 1 Item(s). Preserve each exchange's numerator unit. A study with zero accepted packages has no per-package result."
+      inputs:
+        - "Reconciled exchange totals and matched accepted scope count"
+      output: "Exchange amount per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_archive
+      applies_to: "Existing study images and authorized access"
+      requirement: "Distinguish original archive observation from study retrieval and use. Verify the scope, authority and handling of the existing image set."
+      evidence: "Privacy-safe archive identifiers, versioned scope and approval record"
+    - id: dq_research
+      applies_to: "Completed study contribution"
+      requirement: "Identify the repeatability question, reader and study coverage, aggregate check results, uncertainty, deviations and limitations."
+      evidence: "Versioned research report and access-scoped evidence index"
+    - id: dq_acceptance
+      applies_to: "Delivery"
+      requirement: "Match provider roles, designated independent recipient, package identity and acceptance date. Verify that acceptance corresponds to the research output."
+      evidence: "Dated journal decision and matching version or equivalent verifiable recipient record"
+    - id: dq_resources
+      applies_to: "Physical inventory"
+      requirement: "Record sites, dates, supplier boundaries, allocation drivers, coverage and unresolved material exchanges. Verify any distinct retention or disposal activity."
+      evidence: "Meter, asset, supplier, study and disposition record links"
+validation_rules:
+  - rule_id: val_scope
+    applies_to: "study eligibility"
+    rule: "Require an original study on consistent interpretation of existing companion-animal hip images for one noninfectious condition. Route ordinary screening, new image acquisition, clinical care, breeding or genetics, software development and archive administration to their own scopes."
+    source_ids:
+      - unsd-cpc3-81154
+      - ball-feline-repeatability-2022
+      - oecd-frascati-2015
+  - rule_id: val_archive
+    applies_to: "source boundary and disclosure"
+    rule: "Verify study-specific authorization, archive observation scope, approved access and study roles. Keep raw images, identifying records, clinical thresholds and executable diagnostic or acquisition procedures outside the life-cycle evidence package."
+    source_ids:
+      - ball-feline-repeatability-2022
+      - pawpeds-health-programmes
+  - rule_id: val_acceptance
+    applies_to: "completed product"
+    rule: "Require a named independent recipient's dated acceptance and a record matching the completed study scope and report version. Submission, payment or an open-access funding acknowledgment alone do not establish acceptance."
+    source_ids:
+      - ball-feline-repeatability-2022
+  - rule_id: val_inventory
+    applies_to: "normalized amounts and completeness"
+    rule: "Require finite, nonnegative exchange quantities in compatible units, a positive matching package count and reconciled ownership of study resources. Disallow a completeness claim while material quantities, supplier coverage or exchange identities remain unresolved."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory of producing one accepted archival veterinary hip-image interpretation repeatability research package"
+  downstream_use: "Model a matched research activity through independent acceptance after verifying the period, archive boundary and role coverage"
+  allowed_use: "Compare the resource burdens of substantially similar retrospective veterinary repeatability research scopes with equivalent acceptance and quality evidence"
+  excluded_use: "Clinical diagnosis, imaging or treatment guidance, individual assessment, routine screening, breeding or genetic decisions, software performance, and publisher or archive operation footprints"
+  required_metadata: "Reference qualifiers, archive provenance and observation window, study activity period and sites, version and independent acceptance, resource units, supplier boundaries and linked evidence"
+  required_quality_disclosure: "Archive access limits, study coverage and uncertainty, unresolved inventory and supplier edges, allocation drivers and any separate retention obligations"
+  update_trigger: "Change to study scope or accepted version, archive population or access, recipient, performing site, supplier coverage or material inventory evidence"
+data_sources:
+  - id: "unsd-cpc3-81154"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, p. 408](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=408)"
+    used_for: "Identifies veterinary diagnosis and diagnostics research under the broader veterinary R&D subclass."
+  - id: "ball-feline-repeatability-2022"
+    type: "literature"
+    reference: "[Ball et al., Scientific Reports 12:13916, DOI 10.1038/s41598-022-18364-9, pp. 1 and 10–11](https://d-nb.info/1272030962/34#page=10)"
+    used_for: "Abstract documents a completed original study. Ethics statement, Data availability, acceptance dates, Author contributions and Funding identify archive origin, roles, editor acceptance and the limited funding disclosure."
+  - id: "pawpeds-health-programmes"
+    type: "literature"
+    reference: "[PawPeds, Our Health Programmes, Hip Dysplasia entry](https://www.pawpeds.com/cms/index.php/en/health-programmes)"
+    used_for: "Identifies the independent screening archive activity, distinguished from the study-specific retrieval documented by Ball et al."
+  - id: "essman-sherman-2006"
+    type: "literature"
+    reference: "[Essman and Sherman, American Journal of Veterinary Research 67:1546–1551, abstract Objective and Sample population](https://pubmed.ncbi.nlm.nih.gov/16948599/)"
+    used_for: "Confirms a separate completed canine comparison using previously assessed hip images and supports the archive-versus-study distinction."
+  - id: "ofa-health-database-2018"
+    type: "handbook"
+    reference: "[Orthopedic Foundation for Animals, The Use of Health Databases and Selective Breeding, 7th ed., pp. 5 and 17–19](https://ofa.org/wp-content/uploads/2021/11/OFA-2018-The-Use-of-Health-Databases-and-Selective-Breeding-.pdf#page=17)"
+    used_for: "Corroborates the separate archival and routine screening role for the canine comparator. No screening procedure is adopted."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD, Frascati Manual 2015, chapter 2](https://doi.org/10.1787/9789264239012-en)"
+    used_for: "Supports distinction between original, systematic research and routine services."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 3 and 4](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Supports a defined functional unit, actual inventory and allocation. Supplies no study-specific quantities or factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2e713d423f73ffd767d4e6048f1f13b89d0c2689990eb92d238565709734606f"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6874"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6874
+          line: 60
+          column: 1
+        end:
+          offset: 9786
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A scoped repeatability question and an existing companion-animal hip-image archive available for authorized secondary research. |\n| starting_condition_role | Treat the archive as a pre-existing input. Include project-specific authorization, retrieval, selection, access preparation and study work. |\n| product_classification_scope | Original veterinary interpretation repeatability research on existing hip images for one noninfectious musculoskeletal condition through independently accepted delivery |\n| recursive_input_rule | Track all contributors under one study identifier. Link bought archive retrieval or research review components once and reconcile exchanges already represented in that supplier boundary. |\n| upstream_dataset_requirement | Match supply technology, region, period, unit, asset and service boundary. Check included equipment, electricity, facilities, replication and network use before linking inventories. |\n| disclosure | Declare the archive owner, research and recipient roles, the record and study periods, authorized coverage, disposition and resource gaps. Identify any required post-acceptance retention separately. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_archive` | archive_intake | Include scope definition, permissions, research-specific retrieval and authorized transfer and preparation of the existing image set. Exclude original acquisition, routine screening, and baseline archive operation. Include only attributable export or preparation performed for the study by the archive custodian. | `ball-feline-repeatability-2022`, `pawpeds-health-programmes`, `unsd-cpc3-81154` |\n| `sb_study` | interpretation_study | Include research-specific reader work, study workstation and display use, analysis, data checks and attributable repeat or unsuccessful work. Separate any normal clinical or screening time and supplier-covered site or hosting resources. | `ball-feline-repeatability-2022`, `essman-sherman-2006`, `ofa-health-database-2018`, `ec-pef-2021` |\n| `sb_handoff` | report_handoff | Include author-side evidence preparation, revisions and approved delivery through independent acceptance. Exclude independent peer-review operations, publisher editing and distribution, and later clinical use. Include actual study material disposition within the period and disclose later required retention separately. | `ball-feline-repeatability-2022`, `ec-pef-2021` |\n| `sb_exchanges` | all phases | Count relevant physical resources and separately attributable supplied services. Archive image counts and research ratings describe coverage. Open-access fees, grant amounts and in-kind contributions identify funding or responsibility and do not quantify physical exchanges. | `ball-feline-repeatability-2022`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 317
+              line: 9
+              column: 76
+          text: "# Archival companion-animal hip-image interpretation repeatability research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6874
+              line: 60
+              column: 1
+            end:
+              offset: 6895
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17019"
+      family: "allocation"
+      span:
+        start:
+          offset: 17019
+          line: 219
+          column: 1
+        end:
+          offset: 18411
+          line: 227
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct` | one scoped study | Assign dedicated archive requests, research reads, analytic iterations and author revisions to the study that requires them. Group the report, revised manuscript and its evidence artifacts within the accepted scope. Subdivide separately accepted studies by recorded activity before allocating shared quantities. | `ball-feline-repeatability-2022`, `ec-pef-2021` |\n| `alloc_shared` | shared sites, equipment and services | Use a matched physical driver for resources still shared after subdivision. Examples include measured device kWh, active device hours with the same functional boundary, room area-time or occupied data volume over time. Document driver coverage and reconcile allocations to the measured total. Use fees, document counts and reader counts as scope evidence only. | `ec-pef-2021` |\n| `alloc_archive` | archive and research-partner overlap | Reconcile the incremental archive export against partner time, equipment, storage and electricity records and any linked supplier service. Keep routine archive operations and earlier imaging outside the study. Document material unresolved overlap or missing allocation evidence as an inventory gap. | `ball-feline-repeatability-2022`, `pawpeds-health-programmes`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 317
+              line: 9
+              column: 76
+          text: "# Archival companion-animal hip-image interpretation repeatability research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17019
+              line: 219
+              column: 1
+            end:
+              offset: 17059
+              line: 219
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25045"
+      family: "validation"
+      span:
+        start:
+          offset: 25045
+          line: 258
+          column: 1
+        end:
+          offset: 26543
+          line: 267
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | study eligibility | Require an original study on consistent interpretation of existing companion-animal hip images for one noninfectious condition. Route ordinary screening, new image acquisition, clinical care, breeding or genetics, software development and archive administration to their own scopes. | `unsd-cpc3-81154`, `ball-feline-repeatability-2022`, `oecd-frascati-2015` |\n| `val_archive` | source boundary and disclosure | Verify study-specific authorization, archive observation scope, approved access and study roles. Keep raw images, identifying records, clinical thresholds and executable diagnostic or acquisition procedures outside the life-cycle evidence package. | `ball-feline-repeatability-2022`, `pawpeds-health-programmes` |\n| `val_acceptance` | completed product | Require a named independent recipient's dated acceptance and a record matching the completed study scope and report version. Submission, payment or an open-access funding acknowledgment alone do not establish acceptance. | `ball-feline-repeatability-2022` |\n| `val_inventory` | normalized amounts and completeness | Require finite, nonnegative exchange quantities in compatible units, a positive matching package count and reconciled ownership of study resources. Disallow a completeness claim while material quantities, supplier coverage or exchange identities remain unresolved. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 317
+              line: 9
+              column: 76
+          text: "# Archival companion-animal hip-image interpretation repeatability research"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25045
+              line: 258
+              column: 1
+            end:
+              offset: 25067
+              line: 258
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_archive"
+      identity_kind: "explicit"
+      unit_id: "normative_6874"
+      source_span:
+        start:
+          offset: 8210
+          line: 75
+          column: 1
+        end:
+          offset: 8641
+          line: 75
+          column: 432
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_study"
+      identity_kind: "explicit"
+      unit_id: "normative_6874"
+      source_span:
+        start:
+          offset: 8642
+          line: 76
+          column: 1
+        end:
+          offset: 9019
+          line: 76
+          column: 378
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6874"
+      source_span:
+        start:
+          offset: 9020
+          line: 77
+          column: 1
+        end:
+          offset: 9425
+          line: 77
+          column: 406
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_6874"
+      source_span:
+        start:
+          offset: 9426
+          line: 78
+          column: 1
+        end:
+          offset: 9784
+          line: 78
+          column: 359
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17019"
+      source_span:
+        start:
+          offset: 17132
+          line: 223
+          column: 1
+        end:
+          offset: 17533
+          line: 223
+          column: 402
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17019"
+      source_span:
+        start:
+          offset: 17534
+          line: 224
+          column: 1
+        end:
+          offset: 17970
+          line: 224
+          column: 437
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_archive"
+      identity_kind: "explicit"
+      unit_id: "normative_17019"
+      source_span:
+        start:
+          offset: 17971
+          line: 225
+          column: 1
+        end:
+          offset: 18409
+          line: 225
+          column: 439
+    - pointer: "/validation_rules/0"
+      rule_id: "val_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_25045"
+      source_span:
+        start:
+          offset: 25140
+          line: 262
+          column: 1
+        end:
+          offset: 25536
+          line: 262
+          column: 397
+    - pointer: "/validation_rules/1"
+      rule_id: "val_archive"
+      identity_kind: "explicit"
+      unit_id: "normative_25045"
+      source_span:
+        start:
+          offset: 25537
+          line: 263
+          column: 1
+        end:
+          offset: 25901
+          line: 263
+          column: 365
+    - pointer: "/validation_rules/2"
+      rule_id: "val_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_25045"
+      source_span:
+        start:
+          offset: 25902
+          line: 264
+          column: 1
+        end:
+          offset: 26200
+          line: 264
+          column: 299
+    - pointer: "/validation_rules/3"
+      rule_id: "val_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_25045"
+      source_span:
+        start:
+          offset: 26201
+          line: 265
+          column: 1
+        end:
+          offset: 26541
+          line: 265
+          column: 341
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6874"
+      source_span:
+        start:
+          offset: 6874
+          line: 60
+          column: 1
+        end:
+          offset: 6895
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6874"
+      source_span:
+        start:
+          offset: 6923
+          line: 64
+          column: 1
+        end:
+          offset: 8137
+          line: 71
+          column: 216
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17019"
+      source_span:
+        start:
+          offset: 17019
+          line: 219
+          column: 1
+        end:
+          offset: 17059
+          line: 219
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25045"
+      source_span:
+        start:
+          offset: 25045
+          line: 258
+          column: 1
+        end:
+          offset: 25067
+          line: 258
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2e713d423f73ffd767d4e6048f1f13b89d0c2689990eb92d238565709734606f"
+  generated_content_sha256: "sha256:8de946ebf790276c8458b9519632af2b7f0f255d5e61405c69f838272967eda3"

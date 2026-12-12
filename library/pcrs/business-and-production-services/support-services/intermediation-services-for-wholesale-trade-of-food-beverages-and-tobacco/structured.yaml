@@ -1,10 +1,826 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85512"
-  title: "Intermediation services for wholesale trade of food, beverages and tobacco"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-food-beverages-and-tobacco"
+  classification_refs: "CPC 3.0 85512 (narrower scope)"
+  covered_products: "Seller-funded main GDT Events auction intermediation for one Fonterra Regular NZ whole milk powder option in one shipment Contract Period"
+  excluded_products: "GDT Pulse and Multi-Seller Pool options, raw milk, other powder products or specifications, own-account merchant trade, retail, separate information and financial-market services, and the physical dairy supply chain"
+  representative_product: "One completed wholesale auction intermediation service for one Regular NZ whole milk powder option"
+  production_route: "Event entry and eligibility settings → timed price and quantity rounds → final matching and notices → fee reconciliation and exception closeout"
+  market_state: "At least one valid final direct supply award within the option, with reconciled operator fees and final platform disposition through the cutoff"
+functional_unit:
+  what: "A completed GDT Events intermediation service for one seller, one Regular NZ whole milk powder specification and one Contract Period in a single main Trading Event."
+  how_much: "One final eligible option counted once, regardless of the number of awards, initial or final tonnes, bids, rounds, notices or invoices."
+  how_well: "Match the event option, final award record, seller and eligible commercial buyer roles, effective terms, notices, operator fee reconciliation and disposition of material platform exceptions. Retain at least one valid final direct award."
+  how_long_or_cycle: "From attributable enrollment and option setup through final auction results, delivery of notices and seller handoff, operator fee reconciliation and disposition of platform exceptions through the declared follow-up cutoff."
+  reference_flow_link: "closed_option"
+system_boundary:
+  rules:
+    - rule_id: b_event
+      applies_to: "eligibility, rounds and matching"
+      rule: "Include attributable seller offer and specification verification, bidder authorization, seller’s Contract Period Bid Limits and product restrictions, start settings, clock rounds, bid validations and help desk, recalculation and any intervention or price rollback, award determination, review, and private notices. Record a required third-party participation guarantee, any actual negotiated cap or applicable exposure limit, the guarantor and the tasks incurred when evidenced. Treat amounts guaranteed or bid as case attributes. Retain the versioned records and match actual option events rather than assuming that the option needed every parent-event round."
+      source_ids:
+        - gdt-rules-v9
+        - gdt-te416
+    - rule_id: b_close
+      applies_to: "auction handoff and closeout"
+      rule: "Include operator administrative resources to reconcile awards and seller fees, address posting errors and auction-related complaints, and document dispositions through the cutoff. Require evidence of notice and seller uptake of the commercial handoff or equivalent verified contracting evidence. Under A2.5 bilateral supply disputes stay with the parties. A seller’s cancellation, revision or partial award is relevant only as evidence of option status unless it directly triggers platform work in scope. Check Fonterra’s §3.6 against each buyer’s total volume won across the event and the affected container thresholds. An award below 8 MT in aggregate does not progress, and some awards at or above that minimum may still be cancelled or rounded under the terms. Reconcile the surviving award status without replacing the option’s reference count with shipped quantity. The operator does not clear the purchase price, handle goods or provide the seller’s payment guarantees."
+      source_ids:
+        - gdt-rules-v9
+        - gdt-seller-fees
+        - fonterra-supply-sep2026
+    - rule_id: b_resources
+      applies_to: "operation and supplier support"
+      rule: "Include measured attributable office and operator equipment, digital hosting, traffic, retained data and material operator support and residuals. Screen for material asset provision, cooling, maintenance, end-of-life, direct releases and supplier infrastructure. Include and document actual material coverage, with a separate atomic row for each exchange. Do not load the independent seller or buyer’s staff, equipment or freight into the operator’s service."
+      source_ids:
+        - gdt-rules-v9
+        - ghg-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "The seller has the identified food specification and supply terms to offer in the declared main GDT Event and shipment period, and the parties can enter the event as registered businesses."
+  starting_condition_role: "Begin the service with attributable authorization and preparation. The offer and supplier documents define the commercial case. No traded powder crosses the operator’s inventory boundary."
+  product_classification_scope: "Fee-based physical-goods wholesale intermediation through a main GDT Events seller-product-period option for Fonterra Regular NZ whole milk powder."
+  recursive_input_rule: "Include actual resources used in the GDT and appointed Trading Manager work and their material support supplies. Use measured physical exchanges or a verified delivered supplier service to represent each covered resource layer once."
+  upstream_dataset_requirement: "Match actual supplier scope, geography, technology, date, and units. Check hosting, network, storage, equipment and supplier electricity coverage. Record material gaps and distinguish operator sites from supplier sites."
+  disclosure: "Report closure cutoff and disposition, measured and allocated resource pools, where operator and subcontracted operations occur, excluded counterparty activities, completeness and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed wholesale auction intermediation for one regular whole milk powder option"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Main GDT event ID and date with time zone"
+    - "seller and nominated contracting entity"
+    - "distinct eligible external commercial buyer roles"
+    - "seller equity relationship and controlled award keys"
+    - "product specification and version"
+    - "origin and shipment Contract Period"
+    - "effective rules"
+    - "supply terms and fee basis"
+    - "round and finalization timeline"
+    - "final notices and seller handoff"
+    - "billed or reconciled seller fee evidence"
+    - "credit limits"
+    - "guarantees and exception status when applicable"
+    - "follow-up cutoff"
+    - "resource locations"
+    - "allocation pool and evidence coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_closed_option
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one distinct qualifying option once using cp_close. Normalize modeled exchanges per reference flow."
+  - id: retain_market_fields
+    applies_to: "event and award records"
+    required_property_ref:
+      name: "Number of rounds, elapsed time, commercial quantity and currency"
+      uuid: ""
+    required_unit: "rounds, min, MT and documented currency"
+    rule: "Keep bids, bid and credit limits, final quantities, awards, prices, invoices and adjustments in their own units and time intervals for reconciliation. Preserve input units for infrastructure telemetry."
+  - id: electricity_conversion
+    applies_to: "site_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert a verified meter quantity using 1 kWh = 3.6 MJ and preserve its supply boundary and time interval."
+process_map:
+  - id: rounds
+    name: "Option preparation and live auction"
+    inclusion: "required"
+    inclusion_condition: "Covered option and attributable attempts"
+    role: "Establish listings and eligibility, run rounds and validate bid and outcome lineage"
+    quantitative_reference: "Versioned option, active rounds and actual workloads"
+  - id: closeout
+    name: "Final notices and operator fee closeout"
+    inclusion: "required"
+    inclusion_condition: "Final option result and attributable unresolved or unsuccessful cases"
+    role: "Reconcile award, notifications, fees and platform exceptions"
+    quantitative_reference: "One completed eligible option"
+  - id: infrastructure
+    name: "Operator facilities and digital infrastructure"
+    inclusion: "required"
+    inclusion_condition: "Operator-controlled or supplier-provided resources used by the covered work"
+    role: "Metered operations, supplier workload, equipment, storage and residuals"
+    quantitative_reference: "Documented attributable amounts per reference flow"
+process_inventory:
+  - id: rounds
+    label: "Option preparation and live auction"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: closeout
+    label: "Final notices and operator fee closeout"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: closed_option
+          role: "Completed auction option intermediation"
+          name: "Completed wholesale auction intermediation for one regular whole milk powder option"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the option when final notices and handoff, one or more valid awards, fee reconciliation and the platform exception criteria are supported by linked primary records."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_close
+              source_ids:
+                - gdt-rules-v9
+                - gdt-seller-fees
+                - fonterra-supply-sep2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: infrastructure
+    label: "Operator facilities and digital infrastructure"
+    inputs:
+      product:
+        - row_id: site_electricity
+          role: "Operator site electricity"
+          name: "Grid electricity delivered to the auction operator’s premises"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use actual grid meter intervals for the operator’s attributable premises and endpoints. Meter ownership and supplier boundaries must distinguish hosting or other externally represented loads."
+          amount:
+            expression: "Energy converted from attributable operator meter kWh per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: compute_hosting
+          role: "Purchased compute hosting"
+          name: "Hosted virtual compute instance operation for the auction application"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use only for separately identified externally delivered compute instance time when this service represents the associated data-center layer. Record the instance class, capacity, supplier region and included infrastructure. Where using a physical supplier inventory instead, separately model its evidenced attributable exchanges."
+          amount:
+            expression: "Attributable instance operating time for the documented instance class per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: data_storage
+          role: "Purchased data storage"
+          name: "Externally supplied persistent digital data storage for auction records"
+          flow_type: "product"
+          property_unit: "Storage capacity integrated over time / GB·h"
+          description: "Use for the delivered persistent storage service if separately scoped. Include actual backup replication in the storage activity only where it is covered by the same measured capacity and compatible dataset. Keep independent price-data subscriptions outside the option."
+          amount:
+            expression: "Attributable stored capacity integrated over the documented retention period per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: network_egress
+          role: "Purchased outbound network transmission"
+          name: "Outbound network data transmission from the auction application"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Use for separately covered outbound transmission at the documented network boundary. Distinguish retransmissions and actual platform alerts from duplicate measurements of the same interface. Include independently evidenced additional transmission via its own row where material."
+          amount:
+            expression: "Attributable outbound data delivered across the declared network interface per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_ict
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: laptop_waste
+          role: "Operator laptop retired to treatment"
+          name: "Discarded operator laptop sent for electronic waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when the operator has an evidenced, attributable laptop retirement sent for waste management. Verify treatment route and represent reusable transfers separately if applicable. Reconcile disposal against embodied equipment coverage in any supplied inventory. Add atomic exchanges when additional material equipment inputs, other utilities, consumables, travel, network or hosting components, individual wastes or direct emissions are evidenced. Specify actual supply, material or substance, unit, destination or receiving compartment, and physical quantity. Report material missing coverage, including supplier resource or end-of-life scope."
+          amount:
+            expression: "Attributable measured discarded laptop mass at the treatment interface per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_event_option
+    applies_to: "auction option and simultaneous event services"
+    rule: "Subdivide by direct records first. Allocate residual event preparation by attributable staff task time. For compute shared within an event use comparable CPU or instance telemetry tagged to each option or validated workload by round and operation type, retaining the common-load share for standby and coordination among all benefiting options. A round count alone ignores simultaneous options, resource intensity and shared runtime. For notices, archive and exception work use actual messages or storage activity and separately recorded staff time by case, where causal. Measure distinct pools for compute, network, data retention, sites and equipment."
+    source_ids:
+      - gdt-rules-v9
+      - ghg-product-standard-2011
+  - rule_id: a_failure
+    applies_to: "failed work and separate commercial outputs"
+    rule: "Tie unsuccessful rounds, restarts, corrections and reprocessing to the actual option and parent case. Carry comparable no-sale, withdrawn and void work in the eligible event cohort’s numerator and only qualified closed options in the denominator. Keep unclosed cases visible through the cutoff. Segregate independently sold analytics, Pulse and unrelated users and allocate their share of shared capacity using the same evidenced denominator of all beneficiaries."
+    source_ids:
+      - gdt-rules-v9
+      - ghg-product-standard-2011
+  - rule_id: a_fees
+    applies_to: "fee audit and physical attribution"
+    rule: "Keep seller transaction fees, advances, minima, negotiated rates, rebates and signed corrections in financial records. Include the actual resource use of administering charges once at the appropriate pool. Powder mass, winning prices, fee revenue, credit limits and guarantees are inadmissible proxies for computational or site loads."
+    source_ids:
+      - gdt-seller-fees
+      - gdt-rules-v9
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_rounds
+      process_id: "rounds"
+      flow_role: "round activity and workload"
+      record_type: "versioned auction logs and operator records"
+      raw_fields: "event, seller, specification and period keys; eligibility, seller limits, product restrictions, guarantee scope and cap if applicable; rounds, timestamps, options active, bid updates and validated requests; interventions, rollback and case keys and task minutes"
+      collection_method: "Reconcile all rounds against archived settings and final results. Join runtime and recorded operator tasks to the option or shared resource window. Record all shared-event workloads and exceptions including failed attempts."
+      unit: "rounds; min; MT; event and request counts"
+      frequency: "every option, round, intervention and support task"
+      temporal_coverage: "attributable setup and full event"
+      site_scope: "auction environment and operator or appointed manager"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "versioned configuration, timestamped operational and usage logs, authorized exception record"
+    - protocol_id: cp_close
+      process_id: "closeout"
+      flow_role: "output and fee reconciliation"
+      record_type: "private final notices, award and operator fee records"
+      raw_fields: "option and award keys; authorized participant roles and nominated seller; rules, terms and tariff versions; finalization, notice and handoff times; invoice, credits, net due and reconciliation; option and dispute dispositions and cutoff"
+      collection_method: "Match Trading Manager final results on both sides with seller’s documented handoff, actual applicable fee account, and material corrections, cancellations and reversals. Reconcile the fee in the operator’s books with paid, rebated or otherwise cleared amounts under the applicable terms. Record absence or closure of material platform disputes. Keep commercial amounts and identifiers in controlled evidence."
+      unit: "Item(s); source monetary unit; MT"
+      frequency: "every option, award, fee and exception update"
+      temporal_coverage: "final results through declared follow-up cutoff"
+      site_scope: "GDT, Trading Manager and controlled corroborating participant evidence"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched timestamped evidence of final result, direct roles, covered seller fee and option disposition"
+    - protocol_id: cp_ict
+      process_id: "infrastructure"
+      flow_role: "compute, storage and traffic"
+      record_type: "supplier and operator resource telemetry"
+      raw_fields: "supplier, region, interval and tariff-independent delivery measure; instance class, CPU or runtime; stored byte-hours and replicas, egress bytes and network boundary; coverage of supplier energy, infrastructure, cooling and equipment"
+      collection_method: "Match delivered units and technical controls to their datasets or measured supplier physical inventory. Distinguish billable from actual delivered units and verify unit convention. Assign measured direct use, then reconcile remaining pool with the same interval and all beneficiaries."
+      unit: "h; GB·h; GB; supplier metered units"
+      frequency: "each material service interval and delivery"
+      temporal_coverage: "setup, auction, closeout and attributable retention"
+      site_scope: "actual supplier and operator regions and application boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "scoped supplier usage or inventory, matched platform telemetry, explicit overlap and region reconciliation"
+    - protocol_id: cp_site
+      process_id: "infrastructure"
+      flow_role: "office and equipment resources and residuals"
+      record_type: "meter, asset and waste records"
+      raw_fields: "site, voltage, meter interval and supplier; attributable device and activity time and asset life; waste item type, actual mass, destination and custody"
+      collection_method: "Match readings against site and operator activity records. Trace assets and waste to handoff. Convert metered energy and use documented physical assignment drivers. Audit shared building, equipment and vendor coverage."
+      unit: "kWh; MJ; h; kg; other verified exchange units"
+      frequency: "each meter interval, asset change and material handoff"
+      temporal_coverage: "in-scope tasks and matched resource intervals and asset lifetime"
+      site_scope: "actual GDT or manager sites, applicable treatment interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched meter and task records, asset and treatment evidence"
+  calculation_rules:
+    - id: close_option_count
+      applies_to: "closed_option"
+      rule: "Group records by event, seller, specification and Contract Period. Join both final notices, distinguish valid surviving awards from cancelled or superseded awards, and verify documented handoff and platform closeout. Count one option only when a valid award survives, the seller fee has been reconciled and no material platform dispute or option reversal remains open through the cutoff. Keep cancelled or unresolved work separate from successful output."
+      inputs:
+        - cp_rounds
+        - cp_close
+      output: "unique count of eligible final options"
+      source_ids:
+        - gdt-rules-v9
+        - gdt-seller-fees
+        - fonterra-supply-sep2026
+    - id: reconcile_seller_fee
+      applies_to: "seller fee records"
+      rule: "Reconcile contractual charges at their actual seller and event level, signed credits or advance offsets and any remaining due with the invoiced and cleared ledger. Use actual sold quantity only to test the relevant documented commercial charge basis. A combined invoice must link the selected option to the covered billed activity and must not be replicated by option or by number of private awards. A provider’s public fee schedule establishes the fee mechanism but cannot establish the applicable negotiated rate or cleared ledger."
+      inputs:
+        - cp_close
+      output: "matched charge and reconciliation evidence"
+      source_ids:
+        - gdt-rules-v9
+        - gdt-seller-fees
+    - id: attribute_resources
+      applies_to: "infrastructure and operator pools"
+      rule: "Assign directly measured resource amounts to the relevant option once. For each remaining physical pool multiply the measured balance by the causal activity share for its beneficiary within the same pool and interval. Reconcile the sum of direct, shared and unassigned amounts with the physical pool. Mark incomplete and test sensitivity if a material allocation driver remains unsupported."
+      inputs:
+        - cp_rounds
+        - cp_close
+        - cp_ict
+        - cp_site
+      output: "attributable physical quantities by option, resource and period"
+      source_ids:
+        - ghg-product-standard-2011
+    - id: normalize_event_options
+      applies_to: "all inventory rows"
+      rule: "Define the event cohort, specification, period and cutoff before allocation. Divide attributable cohort amounts including unsuccessful and repeat work by the positive eligible completed option count for that cohort. A single option study must justify assignment of associated effort and disclose excluded failed or open option workload and common-pool beneficiaries. A zero count or materially unverified activity prevents a complete estimate."
+      inputs:
+        - cp_rounds
+        - cp_close
+        - cp_ict
+        - cp_site
+      output: "attributable exchange quantities per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: dq_case
+      applies_to: "date and option"
+      requirement: "Retain auditable evidence of actual private award and handoff, effective versions, fee reconciliation and cutoff status. Report allowed aggregate evidence and controlled private evidence references separately."
+      evidence: "cp_rounds; cp_close"
+    - id: dq_pool
+      applies_to: "each material resource pool"
+      requirement: "Declare geography, measurement dates and units, resource and beneficiary coverage, directly measured and allocated amounts, unsupported residuals and applicable uncertainty. Reconcile actual shared intervals instead of extrapolating from public auction totals."
+      evidence: "cp_rounds; cp_ict; cp_site"
+    - id: dq_coverage
+      applies_to: "modeled infrastructure and exchange records"
+      requirement: "Record unresolved material exchange identities, use and end-of-life scope, missing supplier or treatment datasets, assumed proxies and effects on completeness. A missing resource value is unknown."
+      evidence: "cp_ict; cp_site"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "service eligibility"
+    rule: "Verify main-event roles, the exact option and effective rule and supply versions. Document the seller’s equity participation in the operator and confirm a direct binding sale to a distinct eligible external commercial buyer. Verify that the operator has no title or economic ownership in the traded powder and acts solely as intermediary. Screen for principal trading and internal or affiliate self-dealing under Rule A3.1. Verify the physical supply transaction and separation from financial instruments, price data, dairy production and logistics."
+    source_ids:
+      - unsd-cpc3-wmp-2025
+      - gdt-rules-v9
+      - fonterra-supply-sep2026
+      - fonterra-wmp-regular
+      - gdt-te416
+  - rule_id: v_close
+    applies_to: "final option"
+    rule: "Verify event-option uniqueness, final notices, one or more valid primary awards and contracting handoff, settled or reconciled operator fee, and exception status through cutoff. Reject a public result, mass, bidder count or price as a substitute for closure or as a denominator for one option."
+    source_ids:
+      - gdt-te416
+      - nzx-te416-date
+      - nzx-wmp-c2
+      - gdt-rules-v9
+      - gdt-seller-fees
+  - rule_id: v_resources
+    applies_to: "foreground inventory"
+    rule: "Reconcile each material resource pool across all options and other beneficiaries. Verify physical drivers, matched elapsed times, meters, supplier region, original units, data coverage and controls for failed work and cloud double counting. Reject missing material values and overlaps as an incomplete estimate."
+    source_ids:
+      - gdt-rules-v9
+      - ghg-product-standard-2011
+  - rule_id: v_separation
+    applies_to: "link to downstream models"
+    rule: "Link one scoped intermediation service once. Keep bilateral shipment, physical loss, buyer payment and any later commodity or financial-market function in their appropriate separate models and evidence. Keep transferred funds and traded product out of operator physical exchanges."
+    source_ids:
+      - gdt-rules-v9
+      - fonterra-supply-sep2026
+      - ghg-product-standard-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "One completed regular whole milk powder wholesale auction option intermediation service with documented case and site scope."
+  allowed_use: "As the declared operator service in a larger study or for equivalent auction mechanisms with comparable option, closure and allocation evidence."
+  excluded_use: "Commodity product footprints, market-price or futures analytics, footprints per traded tonne, other product options, generic wholesale, or bilateral logistics and settlement."
+  required_metadata: "Event and option keys and dates, effective agreements and product scope, operator and direct commercial roles, award and fee evidence, cutoff, infrastructure coverage and allocation basis."
+  required_quality_disclosure: "Material missing resources or supplier stages, private evidence limitations, amount and allocation uncertainty, failed and open case treatment and overlap checks."
+  update_trigger: "Rule, fee or participation model changes, changed seller specification, option or role, auction workflow redesign, new hosting or pool design, or changed closure records."
+data_sources:
+  - id: "unsd-cpc3-wmp-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, printed pp. 450–451 (8551, 85512 and 8552) and p. 389 (71522). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=450"
+    used_for: "Wholesale food intermediation heading and neighboring retail and financial services. The headings supply no engineering inventory."
+  - id: "gdt-rules-v9"
+    type: "official_guidance"
+    reference: "Global Dairy Trade, Trading Event Rules v9.0, June 2025. A1–A2, A3.1, A5, B4.3, B4.5, C1.2–C1.5 and C1.10–C1.18, C2–C8, Appendices 1 and 2, and Parts D–E for routes outside scope. https://www.globaldairytrade.info/assets/Uploads/Documents/GDT-Trading-Event-Rules-V9.pdf"
+    used_for: "Participant and manager roles, direct supply formation, conditional guarantees, eligibility and bids, closure, notices, seller fee and complaint scope."
+  - id: "gdt-rules-effective"
+    type: "official_guidance"
+    reference: "Global Dairy Trade, 27 May 2025 approval announcement, effective-date paragraph. https://www.globaldairytrade.info/en/about-us/announcements/proposed-changes-to-the-gdt-trading-event-rules-approved-by-the-gdt-events-oversight-board-2/"
+    used_for: "Effective date 1 June 2025 for the approved rules changes."
+  - id: "gdt-seller-fees"
+    type: "official_guidance"
+    reference: "Global Dairy Trade, GDT Events fee schedule from 1 January 2024, p. 1, Seller Fees and the annual, advance and negotiated fee paragraphs. https://www.globaldairytrade.info/assets/Uploads/Documents/Fee-schedule-from-1-January-2024.pdf#page=1"
+    used_for: "Published seller fee structure. Effective case terms, the actual invoice and fee reconciliation require primary records."
+  - id: "fonterra-supply-sep2026"
+    type: "official_guidance"
+    reference: "Fonterra Ingredients Limited, GDT Terms and Conditions of Supply effective for Trading Events held after 14 September 2026, §§1–3, 5, 7–8 and 11. https://www.globaldairytrade.info/hubfs/FINAL-NZMP-GDT-sales-Terms-and-Conditions-of-Supply-September-2026.pdf"
+    used_for: "Contract and shipment terms, threshold and cancellation checks, direct seller title and payment arrangements."
+  - id: "fonterra-wmp-regular"
+    type: "official_guidance"
+    reference: "Fonterra New Zealand, Regular Wholemilk Powder GDT specification, product bulletin PSB.0561 version 04.0626, p. 1. https://connect.globaldairytrade.info/assets/Uploads/sellers/fonterra/WMP-Regular-NZ.pdf#page=1"
+    used_for: "Identified New Zealand regular food powder specification, distinct from raw milk, instant or UHT products."
+  - id: "gdt-te416"
+    type: "dataset"
+    reference: "Global Dairy Trade, Behind the Market, Trading Event 416, posted 18 November 2026, Event at a glance, Market pulse and MyGDT footer. https://www.globaldairytrade.info/blog/behind-the-market-gdt-trading-event-416"
+    used_for: "Observed event, event-level sales, rounds and bidders, and joint ownership of the operating entity. Individual option workload and closure require primary case records."
+  - id: "gdt-calendar-2026"
+    type: "official_guidance"
+    reference: "Global Dairy Trade, 2026 GDT Services Planner, p. 1, November 17 TE416 entry, and GDT Events FAQ, question 4 on UTC start. https://www.globaldairytrade.info/assets/Uploads/Documents/GDT-WP-1.pdf#page=1 ; https://connect.globaldairytrade.info/en/gdt-events/gdt-events-frequently-asked-questions"
+    used_for: "Scheduled event date, channel and UTC time convention."
+  - id: "nzx-te416-date"
+    type: "dataset"
+    reference: "NZX Dairy Insights, NZX Global Dairy Trade News, Event 416, 17 November 2026, p. 1 event date and summary. https://assets.ctfassets.net/m5mydry9e35f/2ZFh40Or3vJnQkdRl0gNiJ/77bda6b0e3b5696d008b7bf680d79444/NZX_GDT_Website_Report_-_Event_416_-_English.pdf#page=1"
+    used_for: "Date and parent-event WMP result, aggregated across all contract periods."
+  - id: "nzx-wmp-c2"
+    type: "dataset"
+    reference: "NZX Global Dairy Trade Price Report, TE417 comparison with TE416, WMP Regular NZ – C2 and Fonterra WMP Winning Prices, Contract 2, Regular NZ. Rolling table observed 2 December 2026. https://www.nzx.com/markets/nzx-dairy-derivatives/global-dairy-trade/price-report"
+    used_for: "Public TE416 option winning price. The accompanying separate use of this price as a futures benchmark is outside the auction service. No private buyer award, fee or environmental quantity is published."
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/product-standard"
+    used_for: "General boundary, data quality and allocation principles. Supplies no option-specific amount or factor."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4c849a5e735fb4b30d3a58329b2e4daaff52a5dd89141c36bfe6e5e634f3c7e0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8040"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8040
+          line: 58
+          column: 1
+        end:
+          offset: 11910
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The seller has the identified food specification and supply terms to offer in the declared main GDT Event and shipment period, and the parties can enter the event as registered businesses. |\n| starting_condition_role | Begin the service with attributable authorization and preparation. The offer and supplier documents define the commercial case. No traded powder crosses the operator’s inventory boundary. |\n| product_classification_scope | Fee-based physical-goods wholesale intermediation through a main GDT Events seller-product-period option for Fonterra Regular NZ whole milk powder. |\n| recursive_input_rule | Include actual resources used in the GDT and appointed Trading Manager work and their material support supplies. Use measured physical exchanges or a verified delivered supplier service to represent each covered resource layer once. |\n| upstream_dataset_requirement | Match actual supplier scope, geography, technology, date, and units. Check hosting, network, storage, equipment and supplier electricity coverage. Record material gaps and distinguish operator sites from supplier sites. |\n| disclosure | Report closure cutoff and disposition, measured and allocated resource pools, where operator and subcontracted operations occur, excluded counterparty activities, completeness and uncertainty. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_event | eligibility, rounds and matching | Include attributable seller offer and specification verification, bidder authorization, seller’s Contract Period Bid Limits and product restrictions, start settings, clock rounds, bid validations and help desk, recalculation and any intervention or price rollback, award determination, review, and private notices. Record a required third-party participation guarantee, any actual negotiated cap or applicable exposure limit, the guarantor and the tasks incurred when evidenced. Treat amounts guaranteed or bid as case attributes. Retain the versioned records and match actual option events rather than assuming that the option needed every parent-event round. | gdt-rules-v9; gdt-te416 |\n| b_close | auction handoff and closeout | Include operator administrative resources to reconcile awards and seller fees, address posting errors and auction-related complaints, and document dispositions through the cutoff. Require evidence of notice and seller uptake of the commercial handoff or equivalent verified contracting evidence. Under A2.5 bilateral supply disputes stay with the parties. A seller’s cancellation, revision or partial award is relevant only as evidence of option status unless it directly triggers platform work in scope. Check Fonterra’s §3.6 against each buyer’s total volume won across the event and the affected container thresholds. An award below 8 MT in aggregate does not progress, and some awards at or above that minimum may still be cancelled or rounded under the terms. Reconcile the surviving award status without replacing the option’s reference count with shipped quantity. The operator does not clear the purchase price, handle goods or provide the seller’s payment guarantees. | gdt-rules-v9; gdt-seller-fees; fonterra-supply-sep2026 |\n| b_resources | operation and supplier support | Include measured attributable office and operator equipment, digital hosting, traffic, retained data and material operator support and residuals. Screen for material asset provision, cooling, maintenance, end-of-life, direct releases and supplier infrastructure. Include and document actual material coverage, with a separate atomic row for each exchange. Do not load the independent seller or buyer’s staff, equipment or freight into the operator’s service. | gdt-rules-v9; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 65
+          text: "# Wholesale auction intermediation for regular whole milk powder"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8040
+              line: 58
+              column: 1
+            end:
+              offset: 8061
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19044"
+      family: "allocation"
+      span:
+        start:
+          offset: 19044
+          line: 199
+          column: 1
+        end:
+          offset: 20935
+          line: 207
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_event_option | auction option and simultaneous event services | Subdivide by direct records first. Allocate residual event preparation by attributable staff task time. For compute shared within an event use comparable CPU or instance telemetry tagged to each option or validated workload by round and operation type, retaining the common-load share for standby and coordination among all benefiting options. A round count alone ignores simultaneous options, resource intensity and shared runtime. For notices, archive and exception work use actual messages or storage activity and separately recorded staff time by case, where causal. Measure distinct pools for compute, network, data retention, sites and equipment. | gdt-rules-v9; ghg-product-standard-2011 |\n| a_failure | failed work and separate commercial outputs | Tie unsuccessful rounds, restarts, corrections and reprocessing to the actual option and parent case. Carry comparable no-sale, withdrawn and void work in the eligible event cohort’s numerator and only qualified closed options in the denominator. Keep unclosed cases visible through the cutoff. Segregate independently sold analytics, Pulse and unrelated users and allocate their share of shared capacity using the same evidenced denominator of all beneficiaries. | gdt-rules-v9; ghg-product-standard-2011 |\n| a_fees | fee audit and physical attribution | Keep seller transaction fees, advances, minima, negotiated rates, rebates and signed corrections in financial records. Include the actual resource use of administering charges once at the appropriate pool. Powder mass, winning prices, fee revenue, credit limits and guarantees are inadmissible proxies for computational or site loads. | gdt-seller-fees; gdt-rules-v9; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 65
+          text: "# Wholesale auction intermediation for regular whole milk powder"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19044
+              line: 199
+              column: 1
+            end:
+              offset: 19084
+              line: 199
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28648"
+      family: "validation"
+      span:
+        start:
+          offset: 28648
+          line: 235
+          column: 1
+        end:
+          offset: 30607
+          line: 244
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | service eligibility | Verify main-event roles, the exact option and effective rule and supply versions. Document the seller’s equity participation in the operator and confirm a direct binding sale to a distinct eligible external commercial buyer. Verify that the operator has no title or economic ownership in the traded powder and acts solely as intermediary. Screen for principal trading and internal or affiliate self-dealing under Rule A3.1. Verify the physical supply transaction and separation from financial instruments, price data, dairy production and logistics. | unsd-cpc3-wmp-2025; gdt-rules-v9; fonterra-supply-sep2026; fonterra-wmp-regular; gdt-te416 |\n| v_close | final option | Verify event-option uniqueness, final notices, one or more valid primary awards and contracting handoff, settled or reconciled operator fee, and exception status through cutoff. Reject a public result, mass, bidder count or price as a substitute for closure or as a denominator for one option. | gdt-te416; nzx-te416-date; nzx-wmp-c2; gdt-rules-v9; gdt-seller-fees |\n| v_resources | foreground inventory | Reconcile each material resource pool across all options and other beneficiaries. Verify physical drivers, matched elapsed times, meters, supplier region, original units, data coverage and controls for failed work and cloud double counting. Reject missing material values and overlaps as an incomplete estimate. | gdt-rules-v9; ghg-product-standard-2011 |\n| v_separation | link to downstream models | Link one scoped intermediation service once. Keep bilateral shipment, physical loss, buyer payment and any later commodity or financial-market function in their appropriate separate models and evidence. Keep transferred funds and traded product out of operator physical exchanges. | gdt-rules-v9; fonterra-supply-sep2026; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 65
+          text: "# Wholesale auction intermediation for regular whole milk powder"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28648
+              line: 235
+              column: 1
+            end:
+              offset: 28670
+              line: 235
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_event"
+      identity_kind: "explicit"
+      unit_id: "normative_8040"
+      source_span:
+        start:
+          offset: 9542
+          line: 73
+          column: 1
+        end:
+          offset: 10277
+          line: 73
+          column: 736
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_close"
+      identity_kind: "explicit"
+      unit_id: "normative_8040"
+      source_span:
+        start:
+          offset: 10278
+          line: 74
+          column: 1
+        end:
+          offset: 11356
+          line: 74
+          column: 1079
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_8040"
+      source_span:
+        start:
+          offset: 11357
+          line: 75
+          column: 1
+        end:
+          offset: 11908
+          line: 75
+          column: 552
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_event_option"
+      identity_kind: "explicit"
+      unit_id: "normative_19044"
+      source_span:
+        start:
+          offset: 19157
+          line: 203
+          column: 1
+        end:
+          offset: 19921
+          line: 203
+          column: 765
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_failure"
+      identity_kind: "explicit"
+      unit_id: "normative_19044"
+      source_span:
+        start:
+          offset: 19922
+          line: 204
+          column: 1
+        end:
+          offset: 20489
+          line: 204
+          column: 568
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_fees"
+      identity_kind: "explicit"
+      unit_id: "normative_19044"
+      source_span:
+        start:
+          offset: 20490
+          line: 205
+          column: 1
+        end:
+          offset: 20933
+          line: 205
+          column: 444
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_28648"
+      source_span:
+        start:
+          offset: 28743
+          line: 239
+          column: 1
+        end:
+          offset: 29421
+          line: 239
+          column: 679
+    - pointer: "/validation_rules/1"
+      rule_id: "v_close"
+      identity_kind: "explicit"
+      unit_id: "normative_28648"
+      source_span:
+        start:
+          offset: 29422
+          line: 240
+          column: 1
+        end:
+          offset: 29815
+          line: 240
+          column: 394
+    - pointer: "/validation_rules/2"
+      rule_id: "v_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_28648"
+      source_span:
+        start:
+          offset: 29816
+          line: 241
+          column: 1
+        end:
+          offset: 30210
+          line: 241
+          column: 395
+    - pointer: "/validation_rules/3"
+      rule_id: "v_separation"
+      identity_kind: "explicit"
+      unit_id: "normative_28648"
+      source_span:
+        start:
+          offset: 30211
+          line: 242
+          column: 1
+        end:
+          offset: 30605
+          line: 242
+          column: 395
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8040"
+      source_span:
+        start:
+          offset: 8040
+          line: 58
+          column: 1
+        end:
+          offset: 8061
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8040"
+      source_span:
+        start:
+          offset: 8089
+          line: 62
+          column: 1
+        end:
+          offset: 9469
+          line: 69
+          column: 210
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19044"
+      source_span:
+        start:
+          offset: 19044
+          line: 199
+          column: 1
+        end:
+          offset: 19084
+          line: 199
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28648"
+      source_span:
+        start:
+          offset: 28648
+          line: 235
+          column: 1
+        end:
+          offset: 28670
+          line: 235
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4c849a5e735fb4b30d3a58329b2e4daaff52a5dd89141c36bfe6e5e634f3c7e0"
+  generated_content_sha256: "sha256:bffbd8d471e08fe7a043c7524fa61af16cb1bf57ffa11eb2b77280b2c937a841"

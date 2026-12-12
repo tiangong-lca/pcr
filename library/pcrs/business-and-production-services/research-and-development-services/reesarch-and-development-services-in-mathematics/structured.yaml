@@ -1,10 +1,818 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81115"
-  title: "Reesarch and development services in mathematics"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.reesarch-and-development-services-in-mathematics"
+  classification_refs: "CPC 3.0 81115; narrower"
+  covered_products: "Agreed mathematical R&D on numerical projection for stationary distributions of finite sparse Markov chains"
+  excluded_products: "Software or computer-system R&D; routine solver application; turnkey software implementation and operation; own-account originals and licensing"
+  representative_product: "One accepted and reproducible mathematical study package"
+  production_route: "Define the mathematical problem and method, test and compare on traceable instances, verify results and deliver the versioned evidence"
+  market_state: "Complete study package at first documented acceptance by the named recipient"
+functional_unit:
+  what: "Transfer the results and reproducible evidence of one agreed study of numerical projection for Markov-chain stationary distributions"
+  how_much: "One complete accepted study package"
+  how_well: "Stated assumptions and mathematical method, versioned problem instances and comparison procedure, traceable results and stopping criteria, conditioning and error limitations, and recipient acceptance evidence"
+  how_long_or_cycle: "One study from first attributable problem formulation through first accepted handoff, including failed runs and pre-acceptance revisions"
+  reference_flow_link: "accepted_study"
+system_boundary:
+  rules:
+    - rule_id: research_stages
+      applies_to: "first formulation through accepted handoff"
+      rule: "Include attributable mathematical formulation, benchmark selection or preparation, research code used for the study, trials and independent checks required by the brief, and review, revisions and first accepted handoff. Include failed attempts and repeated runs used to investigate limitations. Prior independent research and benchmark generation precede this starting condition. Include actual project-specific retrieval, preparation or recomputation. Exclude subsequent application, deployment, operation and post-acceptance maintenance."
+      source_ids:
+        - nasa-saad-projection-1989
+        - nasa-philippe-numerics-1989
+        - eu-pef-2021
+    - rule_id: separate_model_and_inventory
+      applies_to: "numerical experiments and physical exchanges"
+      rule: "Keep transition probabilities, states, simulated queueing delays, simulated devices and results as mathematical evidence. Table timings, operations, iterations and memory characterize the reported run conditions. Link actual research runs to study resource records before using a measured runtime as a driver for a corresponding equipment or metered-energy share. Simulated device counts, assumed historic power and benchmark runtimes alone cannot establish physical use, electricity, hardware output or emissions."
+      source_ids:
+        - nasa-saad-projection-1989
+        - nasa-philippe-numerics-1989
+        - eu-pef-2021
+    - rule_id: follow_real_interfaces
+      applies_to: "local and externally operated research resources"
+      rule: "Capture project-attributable office and compute electricity, material equipment use, provider jobs and any material working storage, transfer and cooling through the actual production interfaces. Record separately evidenced utility, water, travel, material and waste exchanges individually when applicable. For supplier operations use the matched provider inventory or an equivalent expanded inventory once. Treat previous benchmark work as prior or shared only after verifying its project, interval and role."
+      source_ids:
+        - nasa-philippe-numerics-1989
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Agreed original mathematical question and named recipient with existing theory and any pre-existing model or benchmark inputs identified"
+  starting_condition_role: "First attributable problem formulation for the agreed mathematical research with existing knowledge and background inputs"
+  product_classification_scope: "Numerical and computational mathematics within CPC 3.0 subclass 81115"
+  recursive_input_rule: "Link an audited supplier inventory to a purchased research or hosting service at its declared interface. If the supplier's activities are expanded into equivalent rows, remove the overlapping purchased-service inventory."
+  upstream_dataset_requirement: "Match actual supply location, time and electricity interface, equipment use and any supplier workload, cooling, storage or transfer coverage. Match any additional material exchanges and treatment routes to supporting records."
+  disclosure: "Record agreement and acceptance scope, study period and sites, benchmark provenance, independently observed resource boundaries, allocations, exclusions and unmeasured intervals."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted numerical projection research study package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Agreement and named recipient"
+    - "research question and novelty"
+    - "chain family"
+    - "matrix convention and assumptions for stationarity and uniqueness"
+    - "benchmark provenance and versions"
+    - method
+    - "baseline and numerical environment"
+    - tolerance
+    - results
+    - "failure cases and limitations"
+    - "study period and actual sites or suppliers"
+    - "inventory attribution"
+    - "gaps and acceptance criterion and record"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "accepted_study"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use cp_acceptance to count one accepted package. Versions and repeats contributing to the same acceptance share that reference."
+  - id: reference_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared service package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Report exchange quantities per reference flow. Preserve the numerator unit for each physical or service exchange."
+  - id: electricity_conversion
+    applies_to: "formulation_power; trials_power; handoff_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve meter records in kWh and convert once at the same electricity interface using 1 kWh = 3.6 MJ."
+process_map:
+  - id: formulation
+    name: "Mathematical formulation and test design"
+    inclusion: "required"
+    inclusion_condition: "Accepted brief calls for original research on a specified stationary-distribution problem"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: trials
+    name: "Numerical trials and verification"
+    inclusion: "required"
+    inclusion_condition: "Produce and check numerical evidence under the declared method and test conditions"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+  - id: handoff
+    name: "Review and first accepted handoff"
+    inclusion: "required"
+    inclusion_condition: "Assemble reproducible evidence, resolve review comments and deliver to the named recipient"
+    role: "foreground research"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: formulation
+    label: "Mathematical formulation and test design"
+    inputs:
+      product:
+        - row_id: formulation_power
+          role: "Research-office alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable work on the mathematical question, test design and preparation at the actual supply interface, using the formulation share of metered electricity."
+          amount:
+            expression: "Use cp_formulation_power and convert the attributable kWh once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_formulation_power
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: trials
+    label: "Numerical trials and verification"
+    inputs:
+      product:
+        - row_id: trials_power
+          role: "Trial-site alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include electricity for attributable local jobs, including setup, failures, repetitions and independent reruns within the brief. Record coverage of ancillary load at the same interface."
+          amount:
+            expression: "Use cp_trials_power to reconcile measured or allocated kWh with cp_jobs, and convert once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_trials_power
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: workstation_use
+          role: "Research workstation capital use"
+          name: "Research workstation capital use"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Record the use of a specific workstation where it is a material, separately represented capital input. Match the operating hours and equipment inventory to the actual device and remove scope overlap with separately modelled electricity or a supplier inventory."
+          amount:
+            expression: "Derive attributable use hours from actual device occupancy and job records in cp_workstation, including repeats. Apply documented equipment service-life coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted numerical computation service"
+          name: "Hosted numerical computation service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include this exchange when benchmark jobs run through an external provider and its delivered compute service is used as the inventory interface."
+          amount:
+            expression: "Use recorded provider node-hours under cp_hosted. Preserve the node class and count basis. Require a compatible provider inventory resolved to the same workload and interface."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosted
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handoff
+    label: "Review and first accepted handoff"
+    inputs:
+      product:
+        - row_id: handoff_power
+          role: "Review and delivery alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable verification, package assembly and first delivery before acceptance. Assign each metered interval once across concurrent research and delivery stages."
+          amount:
+            expression: "Use cp_handoff_power and convert the attributable kWh once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handoff_power
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_study
+          role: "Accepted numerical projection research study package"
+          name: "Accepted numerical projection research study package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Deliver one report and reproducibility package for the agreed mathematical question, with independent evidence of receipt and acceptance from the named recipient or its authorized representative."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - oecd-frascati-2015
+                - nasa-saad-projection-1989
+                - nasa-saad-accession
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_work
+    applies_to: "local, shared and prior research activity"
+    rule: "Subdivide by project, site, equipment and interval using meter and work logs. Assign dedicated work directly. For shared measured intervals use an evidenced workload share on comparable nodes or an observed power-weighted duration for different loads. Account for facility loads separately where materially different and causally attributable. Reconcile attributed and unassigned quantities to each measured total."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: avoid_overlap
+    applies_to: "external compute, hardware and supporting infrastructure"
+    rule: "Distinguish provider node-hours, local hours and facility electricity. Check the operator inventory for included electricity, cooling, storage and equipment manufacture. Assign additional rows only for uncovered attributable activities. Use workload at the matching interface and observed equipment use over a supported service life for material capital attribution."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: distinct_deliverables
+    applies_to: "commissioned packages and public research outputs"
+    rule: "Treat the report, benchmark artifacts, companion copies and revisions serving the same acceptance as one package. Separate independently commissioned scopes and substantiate any shared tests using actual project and workload records. Award amounts, publication counts and mathematical solver metrics by themselves cannot allocate overhead. If material attribution between projects remains unresolved, disclose it as incomplete."
+    source_ids:
+      - oecd-frascati-2015
+      - nasa-saad-projection-1989
+      - nasa-philippe-numerics-1989
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_formulation_power
+      process_id: "formulation"
+      flow_role: "metered research-office electricity"
+      record_type: "meter_record"
+      raw_fields: "project and site; meter, supply, times and kWh; associated activities and device use; shared drivers and coverage"
+      collection_method: "Reconcile actual readings or supplier measurements to attributable formulation work. Identify excluded or unmeasured load and record meter allocation."
+      unit: "kWh"
+      frequency: "Each interval"
+      temporal_coverage: "First attributable formulation through study completion"
+      site_scope: "Actual research office"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter readings, project records and load reconciliation"
+    - protocol_id: cp_jobs
+      process_id: "trials"
+      flow_role: "mathematical experiments and execution evidence"
+      record_type: "job_record"
+      raw_fields: "question and chain family; instance or generator version, assumptions, matrix size and sparsity; method and baseline; parameters, starting vector, seed when used, stopping rule, precision and software environment; job, device and site IDs, timestamp and actual duration; residual norm, solution checks and failures"
+      collection_method: "Reconcile trial log with executed jobs and versioned results. Replicate representative cases with documented inputs and cross-check against an independent reference or conditioning-aware error check. Keep measured workload separate from simulated quantities."
+      unit: "h"
+      frequency: "Each actual job including failed and repeated jobs"
+      temporal_coverage: "Preparation through last scoped verification"
+      site_scope: "Actual device and provider sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Problem specification, environment and run logs, benchmark index and cross-validation record"
+    - protocol_id: cp_trials_power
+      process_id: "trials"
+      flow_role: "metered trial electricity"
+      record_type: "meter_record"
+      raw_fields: "site and supply; meter, interval and kWh; job and equipment IDs; base and ancillary load coverage; coverage gaps and causal drivers"
+      collection_method: "Read site or device meters for matched activity intervals or attribute measured common supply with time-matched records. Reconcile exclusive and shared resources, including separately sourced coverage."
+      unit: "kWh"
+      frequency: "Each measured or allocated interval"
+      temporal_coverage: "All in-scope preparation, trials and checks"
+      site_scope: "Actual local trial site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage, calibration, job crosswalk and balance"
+    - protocol_id: cp_workstation
+      process_id: "trials"
+      flow_role: "workstation service-life share"
+      record_type: "equipment_use_record"
+      raw_fields: "asset and configuration; occupancy period and allocation; hours; documented usable service life and supplied capital inventory boundaries"
+      collection_method: "Reconcile device logs to attributable use hours. Assess manufacture and end-of-life coverage and remove operating energy or hardware already counted elsewhere."
+      unit: "h"
+      frequency: "Each use interval"
+      temporal_coverage: "In-scope workstation use"
+      site_scope: "Actual local equipment site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset record, equipment logs and compatible lifecycle profile"
+    - protocol_id: cp_hosted
+      process_id: "trials"
+      flow_role: "hosted workload"
+      record_type: "provider_usage_record"
+      raw_fields: "provider and site; service specification and node class; actual job interval and active node count; unit and billed boundary; metering, cooling, storage and hardware coverage"
+      collection_method: "Reconcile provider job accounting and invoice to actual scoped jobs. Separate physical workload from price and require a compatible inventory or expanded provider records."
+      unit: "h"
+      frequency: "Each hosted job"
+      temporal_coverage: "All in-scope hosted runs and checks"
+      site_scope: "Actual provider processing site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider job log, service definition and evidenced inventory boundary"
+    - protocol_id: cp_handoff_power
+      process_id: "handoff"
+      flow_role: "metered review and handoff electricity"
+      record_type: "meter_record"
+      raw_fields: "review and delivery activity IDs; site, meter and supply; interval and kWh; storage or transfer coverage; shared drivers and provider scope"
+      collection_method: "Reconcile metered observations to review, preparation and delivery. Disclose uncovered material storage, transfer or other utilities and request supporting supplier records."
+      unit: "kWh"
+      frequency: "Each interval"
+      temporal_coverage: "Scoped review through first accepted handoff"
+      site_scope: "Actual review, transfer and delivery sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and work records, delivery log and provider coverage"
+    - protocol_id: cp_acceptance
+      process_id: "handoff"
+      flow_role: "accepted study output"
+      record_type: "acceptance_record"
+      raw_fields: "agreement and named recipient; accepted scope, criteria and version; executable or otherwise reproducible method, benchmark and results index; reviewer comments; independent recipient acknowledgment and date"
+      collection_method: "Match the delivered artifacts to the agreed question and evidence criteria. Verify first acceptance through the recipient's sign-off or an equivalent traceable record that identifies the version and confirms acceptance under that agreement."
+      unit: "Item(s)"
+      frequency: "At first acceptance"
+      temporal_coverage: "Through first accepted handoff"
+      site_scope: "Actual project and authorized recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched agreement, versioned handoff and recipient acceptance record"
+  calculation_rules:
+    - id: check_stationarity
+      applies_to: "mathematical trial evidence"
+      rule: "For a row-stochastic transition matrix P and a row-vector approximation, test unit sum and non-negativity under the specified tolerance, and report the norm of the residual of pi P = pi. Document the operator convention, assumptions about existence and uniqueness and, where claimed, convergence. Evaluate solution accuracy using a suitable reference solution or a justified condition-sensitive error assessment. Retain reached iteration limits and negative results."
+      inputs:
+        - cp_jobs
+        - cp_acceptance
+      output: "Reproducible stationary-vector and convergence evidence"
+      source_ids:
+        - nasa-saad-projection-1989
+        - nasa-philippe-numerics-1989
+    - id: attribute_electricity
+      applies_to: "formulation_power; trials_power; handoff_power"
+      rule: "Sum directly attributable kWh and causal shares of distinct shared meter intervals. Convert that total to MJ using 3.6 MJ per kWh. Reconcile the assigned and unassigned amounts with supply totals and already included provider coverage."
+      inputs:
+        - cp_formulation_power
+        - cp_trials_power
+        - cp_handoff_power
+        - cp_jobs
+        - cp_hosted
+      output: "MJ per reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: reconcile_activity
+      applies_to: "workstation_use; hosted_compute"
+      rule: "Sum eligible device-use hours and matching provider node-hours separately. Calculate node-hours as observed elapsed hours times active node count for each homogeneous configuration and reconcile with provider records. Scale equipment burdens by attributable use against supported lifetime use when equipment is independently modelled."
+      inputs:
+        - cp_jobs
+        - cp_workstation
+        - cp_hosted
+      output: "Resource use per reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Reconcile project, meter and supplier scope. Use one accepted package as the denominator and retain exchange-specific units. Record material quantities, identities or shares without matching evidence as gaps."
+      inputs:
+        - cp_acceptance
+        - cp_formulation_power
+        - cp_trials_power
+        - cp_handoff_power
+        - cp_jobs
+        - cp_workstation
+        - cp_hosted
+      output: "per reference flow"
+      source_ids:
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: reproducible_scope
+      applies_to: "mathematical research evidence"
+      requirement: "Preserve novelty, chain and operator assumptions, benchmark provenance, method and environment versions, precision, starting vector, baselines, stopping rules and reasons for exclusions. Report convergence limitations and substantiate probability accuracy independently of residual size."
+      evidence: "cp_jobs; cp_acceptance"
+    - id: traceable_resources
+      applies_to: "physical and purchased exchanges"
+      requirement: "Identify meters, hardware, timestamps, site and provider boundaries, attribution drivers and unexplained residuals. Distinguish direct measurements, attributed measurements, supported estimates, verified absence and missing quantities."
+      evidence: "cp_formulation_power; cp_trials_power; cp_handoff_power; cp_jobs; cp_workstation; cp_hosted"
+    - id: authorized_delivery
+      applies_to: "reference output"
+      requirement: "Bind the exact delivery version and evidence scope to an original study and an independent record from the authorized recipient. Public accession, report dates and funding notices alone are insufficient."
+      evidence: "cp_acceptance"
+validation_rules:
+  - rule_id: verify_study
+    applies_to: "accepted_study"
+    rule: "Verify that the governing scope and accepted artifacts concern the original mathematical question with a reproducible validation record. Check exact scope, version and evidence of first recipient acceptance and enforce one package per agreed study."
+    source_ids:
+      - nasa-saad-projection-1989
+      - nasa-saad-accession
+      - oecd-frascati-2015
+  - rule_id: verify_numerical_evidence
+    applies_to: "numerical trials"
+    rule: "Check benchmark provenance and declared operator, baseline and configuration, convergence and stopping criteria, normalization, non-negativity and accuracy evidence. Retain failed runs and verify limits of any cross-validation."
+    source_ids:
+      - nasa-saad-projection-1989
+      - nasa-philippe-numerics-1989
+  - rule_id: verify_inventory
+    applies_to: "all inventory rows"
+    rule: "Reconcile actual jobs, metered supply, capital and provider scopes, unit conversions and allocation per reference flow. Look for omitted material utilities, equipment, storage, transport and waste when evidenced. Keep unresolved applicable exchanges or attribution incomplete. Reject quantities inferred from simulated systems, generic power ratings or mismatched historic benchmark times."
+    source_ids:
+      - nasa-saad-projection-1989
+      - nasa-philippe-numerics-1989
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "foreground_dataset"
+  downstream_use: "secondary_dataset"
+  allowed_use: "Inventory for the evidenced mathematical study service when scope, benchmark design, study boundary and resources are comparable"
+  excluded_use: "Generic mathematics R&D proxy, production software or infrastructure inventory, simulated system inventory, or inference of historical study-wide energy from benchmark timings"
+  required_metadata: "Agreement and accepted version, recipient, question, formulation and benchmark versions, accuracy and failure evidence, periods, sites, equipment, provider interfaces and attribution"
+  required_quality_disclosure: "Resource coverage, unresolved identities or quantities, missing recipient evidence, shared workload allocation, supplier boundaries and mathematical limitations"
+  update_trigger: "Changed question, benchmark set, verification method, resource or supplier scope, allocation, or accepted delivery boundary"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, printed pp. 404–405 (81113, 81115), 410 (81400) and 417 (83141). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=405"
+    used_for: "Numerical and computational mathematics within mathematics R&D and adjacent software, IT services and own-account originals"
+  - id: "nasa-saad-projection-1989"
+    type: "literature"
+    reference: "Youcef Saad, RIACS Technical Report 89.40 / NASA-CR-188905, October 1989. Cover and abstract acknowledgment (PDF p. 5); §§ 1–4 on the stationary-vector problem and projections; § 5 and Table 1, printed pp. 12–14 (PDF pp. 16–18). https://ntrs.nasa.gov/api/citations/19920004525/downloads/19920004525.pdf#page=5"
+    used_for: "Actual NCC2-387 research, named agreement parties, mathematical scope and reported benchmark runtime, hardware and convergence evidence for particular tests"
+  - id: "nasa-saad-accession"
+    type: "official_guidance"
+    reference: "NASA NTRS, document 19920004525, accession 92N13743, Contractor Report NASA-CR-188905. https://ntrs.nasa.gov/citations/19920004525"
+    used_for: "Agency archive custody and identifiers for the supported report"
+  - id: "nasa-philippe-numerics-1989"
+    type: "literature"
+    reference: "Bernard Philippe, Youcef Saad and William J. Stewart, RIACS Technical Report 89.39 / NASA-CR-188908, October 1989. Acknowledgments (PDF p. 3); § 6 and § 6.1 (PDF pp. 22–24); table notation and Table 1 (PDF pp. 33–34). https://ntrs.nasa.gov/api/citations/19920002526/downloads/19920002526.pdf#page=22"
+    used_for: "Origin and traceability of the 1,771-state benchmark, validation of solution accuracy in addition to residuals, and scope of recorded tests"
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "OECD, Frascati Manual 2015, chapter 2, §§ 2.5–2.8. https://doi.org/10.1787/9789264239012-en"
+    used_for: "Original, uncertain, systematic and transferable R&D criteria"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279, Annex I, §§ 3.2, 4.4.2, 4.5 and 4.6. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=consolidation%3A2021H2279%2F20211230_0000010"
+    used_for: "System boundary, electricity supply, allocation and process-specific primary data principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f3085ed1a71116a2cf99b3024001daaf03dad09f8e8c2963b2f0ae8c975956b2"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6640"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6640
+          line: 62
+          column: 1
+        end:
+          offset: 9904
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Agreed original mathematical question and named recipient with existing theory and any pre-existing model or benchmark inputs identified |\n| starting_condition_role | First attributable problem formulation for the agreed mathematical research with existing knowledge and background inputs |\n| product_classification_scope | Numerical and computational mathematics within CPC 3.0 subclass 81115 |\n| recursive_input_rule | Link an audited supplier inventory to a purchased research or hosting service at its declared interface. If the supplier's activities are expanded into equivalent rows, remove the overlapping purchased-service inventory. |\n| upstream_dataset_requirement | Match actual supply location, time and electricity interface, equipment use and any supplier workload, cooling, storage or transfer coverage. Match any additional material exchanges and treatment routes to supporting records. |\n| disclosure | Record agreement and acceptance scope, study period and sites, benchmark provenance, independently observed resource boundaries, allocations, exclusions and unmeasured intervals. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| research_stages | first formulation through accepted handoff | Include attributable mathematical formulation, benchmark selection or preparation, research code used for the study, trials and independent checks required by the brief, and review, revisions and first accepted handoff. Include failed attempts and repeated runs used to investigate limitations. Prior independent research and benchmark generation precede this starting condition. Include actual project-specific retrieval, preparation or recomputation. Exclude subsequent application, deployment, operation and post-acceptance maintenance. | nasa-saad-projection-1989; nasa-philippe-numerics-1989; eu-pef-2021 |\n| separate_model_and_inventory | numerical experiments and physical exchanges | Keep transition probabilities, states, simulated queueing delays, simulated devices and results as mathematical evidence. Table timings, operations, iterations and memory characterize the reported run conditions. Link actual research runs to study resource records before using a measured runtime as a driver for a corresponding equipment or metered-energy share. Simulated device counts, assumed historic power and benchmark runtimes alone cannot establish physical use, electricity, hardware output or emissions. | nasa-saad-projection-1989; nasa-philippe-numerics-1989; eu-pef-2021 |\n| follow_real_interfaces | local and externally operated research resources | Capture project-attributable office and compute electricity, material equipment use, provider jobs and any material working storage, transfer and cooling through the actual production interfaces. Record separately evidenced utility, water, travel, material and waste exchanges individually when applicable. For supplier operations use the matched provider inventory or an equivalent expanded inventory once. Treat previous benchmark work as prior or shared only after verifying its project, interval and role. | nasa-philippe-numerics-1989; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 307
+              line: 9
+              column: 74
+          text: "# Numerical projection research for Markov-chain stationary distributions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6640
+              line: 62
+              column: 1
+            end:
+              offset: 6661
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15803"
+      family: "allocation"
+      span:
+        start:
+          offset: 15803
+          line: 203
+          column: 1
+        end:
+          offset: 17466
+          line: 211
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_work | local, shared and prior research activity | Subdivide by project, site, equipment and interval using meter and work logs. Assign dedicated work directly. For shared measured intervals use an evidenced workload share on comparable nodes or an observed power-weighted duration for different loads. Account for facility loads separately where materially different and causally attributable. Reconcile attributed and unassigned quantities to each measured total. | eu-pef-2021 |\n| avoid_overlap | external compute, hardware and supporting infrastructure | Distinguish provider node-hours, local hours and facility electricity. Check the operator inventory for included electricity, cooling, storage and equipment manufacture. Assign additional rows only for uncovered attributable activities. Use workload at the matching interface and observed equipment use over a supported service life for material capital attribution. | eu-pef-2021 |\n| distinct_deliverables | commissioned packages and public research outputs | Treat the report, benchmark artifacts, companion copies and revisions serving the same acceptance as one package. Separate independently commissioned scopes and substantiate any shared tests using actual project and workload records. Award amounts, publication counts and mathematical solver metrics by themselves cannot allocate overhead. If material attribution between projects remains unresolved, disclose it as incomplete. | oecd-frascati-2015; nasa-saad-projection-1989; nasa-philippe-numerics-1989; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 307
+              line: 9
+              column: 74
+          text: "# Numerical projection research for Markov-chain stationary distributions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15803
+              line: 203
+              column: 1
+            end:
+              offset: 15843
+              line: 203
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25610"
+      family: "validation"
+      span:
+        start:
+          offset: 25610
+          line: 242
+          column: 1
+        end:
+          offset: 26900
+          line: 250
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| verify_study | accepted_study | Verify that the governing scope and accepted artifacts concern the original mathematical question with a reproducible validation record. Check exact scope, version and evidence of first recipient acceptance and enforce one package per agreed study. | nasa-saad-projection-1989; nasa-saad-accession; oecd-frascati-2015 |\n| verify_numerical_evidence | numerical trials | Check benchmark provenance and declared operator, baseline and configuration, convergence and stopping criteria, normalization, non-negativity and accuracy evidence. Retain failed runs and verify limits of any cross-validation. | nasa-saad-projection-1989; nasa-philippe-numerics-1989 |\n| verify_inventory | all inventory rows | Reconcile actual jobs, metered supply, capital and provider scopes, unit conversions and allocation per reference flow. Look for omitted material utilities, equipment, storage, transport and waste when evidenced. Keep unresolved applicable exchanges or attribution incomplete. Reject quantities inferred from simulated systems, generic power ratings or mismatched historic benchmark times. | nasa-saad-projection-1989; nasa-philippe-numerics-1989; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 307
+              line: 9
+              column: 74
+          text: "# Numerical projection research for Markov-chain stationary distributions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25610
+              line: 242
+              column: 1
+            end:
+              offset: 25632
+              line: 242
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "research_stages"
+      identity_kind: "explicit"
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 7926
+          line: 77
+          column: 1
+        end:
+          offset: 8602
+          line: 77
+          column: 677
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_model_and_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 8603
+          line: 78
+          column: 1
+        end:
+          offset: 9269
+          line: 78
+          column: 667
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "follow_real_interfaces"
+      identity_kind: "explicit"
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 9270
+          line: 79
+          column: 1
+        end:
+          offset: 9902
+          line: 79
+          column: 633
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_work"
+      identity_kind: "explicit"
+      unit_id: "normative_15803"
+      source_span:
+        start:
+          offset: 15916
+          line: 207
+          column: 1
+        end:
+          offset: 16406
+          line: 207
+          column: 491
+    - pointer: "/allocation_rules/1"
+      rule_id: "avoid_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_15803"
+      source_span:
+        start:
+          offset: 16407
+          line: 208
+          column: 1
+        end:
+          offset: 16866
+          line: 208
+          column: 460
+    - pointer: "/allocation_rules/2"
+      rule_id: "distinct_deliverables"
+      identity_kind: "explicit"
+      unit_id: "normative_15803"
+      source_span:
+        start:
+          offset: 16867
+          line: 209
+          column: 1
+        end:
+          offset: 17464
+          line: 209
+          column: 598
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_study"
+      identity_kind: "explicit"
+      unit_id: "normative_25610"
+      source_span:
+        start:
+          offset: 25705
+          line: 246
+          column: 1
+        end:
+          offset: 26058
+          line: 246
+          column: 354
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_numerical_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_25610"
+      source_span:
+        start:
+          offset: 26059
+          line: 247
+          column: 1
+        end:
+          offset: 26394
+          line: 247
+          column: 336
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_25610"
+      source_span:
+        start:
+          offset: 26395
+          line: 248
+          column: 1
+        end:
+          offset: 26898
+          line: 248
+          column: 504
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 6640
+          line: 62
+          column: 1
+        end:
+          offset: 6661
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6640"
+      source_span:
+        start:
+          offset: 6689
+          line: 66
+          column: 1
+        end:
+          offset: 7853
+          line: 73
+          column: 196
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15803"
+      source_span:
+        start:
+          offset: 15803
+          line: 203
+          column: 1
+        end:
+          offset: 15843
+          line: 203
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25610"
+      source_span:
+        start:
+          offset: 25610
+          line: 242
+          column: 1
+        end:
+          offset: 25632
+          line: 242
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f3085ed1a71116a2cf99b3024001daaf03dad09f8e8c2963b2f0ae8c975956b2"
+  generated_content_sha256: "sha256:c295afbc4d2b988fdac87727449600a45d1c2f0492fe104406273cfb7396c221"

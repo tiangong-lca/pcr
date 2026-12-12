@@ -1,10 +1,888 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85684"
-  title: "Intermediation services for the distribution of water through mains"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-water-through-mains"
+  classification_refs: "CPC 3.0 85684, Intermediation services for the distribution of water through mains (narrower scope)"
+  covered_products: "Fee- or commission-based procurement brokerage of one accepted eligible business mains-water supply contract"
+  excluded_products: "Water resale or retail supply, mains operation, off-mains water, sewerage or wastewater, generic advice, leads alone and ongoing account services"
+  representative_product: "Accepted business mains-water supply contract brokerage service"
+  production_route: "Authorized intake → supplier quotations and comparison → documented customer decision → retailer acceptance and handoff"
+  market_state: "Brokered contract accepted by the business customer and independent retailer, with recorded mains scope and broker compensation basis"
+functional_unit:
+  what: "Arrange a mains-water supply contract for a business customer with a retailer separate from the broker and with the physical supplier identified"
+  how_much: "One accepted arranged contract for the recorded customer, retailer, water supply points and supply term"
+  how_well: "Reconcile the broker's authority, customer instruction or assent, retailer confirmation, eligible mains-water scope and separately identifiable broker remuneration. Verify a unique contract and handoff record."
+  how_long_or_cycle: "From the authorized procurement case opening through confirmed handoff to customer and retailer. Declare the handoff and pre-handoff correction cutoff. Record the supply term as a qualifier."
+  reference_flow_link: "accepted_contract"
+system_boundary:
+  rules:
+    - rule_id: b_broker_work
+      applies_to: "brokerage case"
+      rule: "Include eligibility and scope verification, authorization and input checks, supplier solicitation and comparison, communication or negotiation, contract arrangement, confirmation and handoff. Include repeat quotations, rejected submissions and corrections attributable before handoff. Renewals require a separate mandate and separately accepted contract."
+      source_ids:
+        - ofwat-tpi-2022
+        - utility-helpline-terms-2026
+    - rule_id: b_party_boundary
+      applies_to: "scope and contract parties"
+      rule: "Exclude the retailer's supply and ongoing retail account work and the wholesaler's abstraction, treatment, distribution, losses and network assets. Exclude sewage collection and treatment and off-mains water. Water volume and any tariff or commission linked to it are evidence of the contract or its remuneration and do not represent physical foreground exchanges."
+      source_ids:
+        - unsd-cpc3-water-2025
+        - unsd-cpc3-intro
+        - ofwat-retail-roles-2020
+        - uk-utility-water-terms
+    - rule_id: b_resource_scope
+      applies_to: "support resources"
+      rule: "Include attributable office electricity and equipment, actual case travel, employer-operated computing and purchased hosting, as used. Match service included layers before adding supplier electricity, cooling, equipment, storage or network loads. Screen material office heating, office water, refrigerant releases, device retirement, paper and waste. Add each applicable exchange with its own identity and record, or disclose the gap."
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - rule_id: b_cutoff
+      applies_to: "handoff"
+      rule: "End at evidenced acceptance and handoff of the brokerage output. Include the broker's correction of rejected or superseded documents before this cutoff and separate later billing, routine account management, consumption audits and supply-period monitoring."
+      source_ids:
+        - utility-helpline-terms-2026
+        - ghg-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "The broker accepts an eligible business mains-water procurement case with documented authority, identified premises and a declared service scope"
+  starting_condition_role: "Starts the brokerage foreground with intake and scope screening; pre-existing customer billing and meter records provide information"
+  product_classification_scope: "Third-party procurement of accepted eligible business mains-water supply contracts, a subset of CPC 3.0 85684"
+  recursive_input_rule: "Record a separately contracted deliverable such as outsourced comparison or contract preparation as one verified input, or inventory its attributable activities in place of that input. Reconcile delegated tasks and prohibit duplicate inclusion of the brokerage service."
+  upstream_dataset_requirement: "Match electricity supply, transport and equipment or hosting datasets to the actual region, period, activity unit and included layers. Identify unmatched or unavailable links as gaps."
+  disclosure: "Declare parties and authority, case window, handoff, bundled exclusions, observed offices and hosting regions, third-party responsibility, shared-resource drivers, coverage and missing inventory."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted business mains-water supply contract brokerage service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Jurisdiction and market"
+    - "customer eligibility"
+    - "broker authority and role"
+    - "contracting retailer and physical supplier responsibilities"
+    - "supply point count and mains service scope"
+    - "standalone or separately attributable package scope"
+    - "contract route (new or switched or renewed)"
+    - "term and effective date"
+    - "identifiable remuneration basis and payer"
+    - "dates of case opening and acceptance and handoff"
+    - "delivery channel"
+    - "observation window and resource boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count a unique accepted contract once after reconciling cp_case. Keep the same per reference flow basis in every inventory row."
+  - id: electricity_units
+    applies_to: "office_electricity; computing_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Retain measured kWh before converting at 3.6 MJ per kWh. Match supply region, meter boundary and period."
+  - id: passenger_distance
+    applies_to: "passenger_rail"
+    required_property_ref:
+      name: "Passenger transport performance"
+      uuid: ""
+    required_unit: "passenger-km"
+    rule: "Use the actual distance for each passenger's applicable rail leg, preserving mode and geography. Keep vehicle distance and passenger distance distinct."
+process_map:
+  - id: intake
+    name: "Authorize and screen the business case"
+    inclusion: "required"
+    inclusion_condition: "Verify broker mandate, supply point scope and eligibility"
+    role: "Brokerage activity"
+    quantitative_reference: "per reference flow"
+  - id: compare
+    name: "Solicit and compare retail offers"
+    inclusion: "required"
+    inclusion_condition: "Process the applicable quotations and evidence the client's selection"
+    role: "Brokerage activity"
+    quantitative_reference: "per reference flow"
+  - id: handoff
+    name: "Arrange, verify and hand off the accepted contract"
+    inclusion: "required"
+    inclusion_condition: "Reconcile acceptance and handoff for the water scope"
+    role: "Brokerage activity and reference output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Provision office, computing and travel resources"
+    inclusion: "required"
+    inclusion_condition: "Record resource use where observed and attribute it to case work or a matched group"
+    role: "Foreground support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: intake
+    label: "Authorize and screen the business case"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: compare
+    label: "Solicit and compare retail offers"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handoff
+    label: "Arrange, verify and hand off the accepted contract"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_contract
+          role: "Accepted business mains-water supply contract brokerage service"
+          name: "Accepted business mains-water supply contract brokerage service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Reconcile the party roles, authorized scope, supply points, term, remuneration basis, acceptance and handoff on one contract key. Superseded drafts, incomplete offers and cancelled attempts produce zero accepted contracts."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_case
+              source_ids:
+                - unsd-cpc3-water-2025
+                - utility-helpline-terms-2026
+                - uk-utility-water-terms
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Provision office, computing and travel resources"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Brokerage office electricity"
+          name: "Grid electricity supplied to the brokerage office"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use the attributable metered supply used by the broker's office, including workstations and directly associated premises load. Record region, voltage and reporting interval. Count electricity present in a whole-office meter only once."
+          amount:
+            expression: "Attributable metered office electricity converted from kWh to MJ per reference flow. See cp_office."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: computing_electricity
+          role: "Separately metered broker-operated computing electricity"
+          name: "Grid electricity supplied to the broker-operated computing facility"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use only for actual employer-operated compute recorded outside the office meter. Include attributable facility overhead once from matched metered or evidenced records. Utilization logs distribute measured energy across cases."
+          amount:
+            expression: "Attributable metered computing electricity converted from kWh to MJ per reference flow. See cp_compute."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: purchased_compute
+          role: "Purchased virtual compute service"
+          name: "Virtual CPU compute service"
+          flow_type: "product"
+          property_unit: "Provisioned virtual compute capacity over time / vCPU-hour"
+          description: "Use where virtual CPU capacity is sold in vCPU-hours and is substantiated by contracted usage and a matched supplier inventory. Preserve the instance class and region. When the actual supply uses another verifiable unit or bundles storage, network or other services, use the matched supplier service with its native unit and reconcile any overlapping exchange. Record unsupported layers as gaps."
+          amount:
+            expression: "Attributable supplier vCPU-hours per reference flow. See cp_cloud."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cloud
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: laptop_share
+          role: "Brokerage work laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the attributable manufacturing share of the operated laptop where used. Use its actual configuration and measured or documented net mass. Separately screen other equipment and calculate each material contribution from its own records."
+          amount:
+            expression: "Attributable net laptop mass per reference flow. See cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: passenger_rail
+          role: "Brokerage passenger rail service"
+          name: "Passenger railway transport service"
+          flow_type: "product"
+          property_unit: "Passenger transport performance / passenger-km"
+          description: "Include actual rail trips undertaken for the case using matched passenger distance evidence. Use distinct mode-specific exchanges for additional transport and link only the evidenced brokerage share of mixed-purpose trips."
+          amount:
+            expression: "Attributable passenger-km per reference flow. See cp_rail."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_rail
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_then_shared
+    applies_to: "pooled foreground support"
+    rule: "Subdivide and assign measured case use first. Allocate each residual resource pool by a measured driver related to consumption, such as power-weighted workstation hours, hardware- and load-matched compute hours or evidenced passenger distance. Align pool scope, recording interval and drivers across all beneficiaries. Identify idle capacity, reconcile residuals and disclose unresolved burdens."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+  - rule_id: a_attempts
+    applies_to: "rejected, cancelled or reworked cases"
+    rule: "Attribute failed and reworked actions for a completed case to that case through handoff. Assign unsuccessful cases with no accepted output to the matching case group only with evidence of a shared brokerage operation and representative observation period, and retain zero output for each unsuccessful case. Reconcile and report remaining unmatched work without assigning it arbitrarily to survivors."
+    source_ids:
+      - utility-helpline-terms-2026
+      - ghg-product-standard-2011
+  - rule_id: a_separate_services
+    applies_to: "mixed procurement"
+    rule: "Subdivide water brokerage from wastewater, other utilities and separately delivered services using actual task logs and matched resource records. Identify the standalone water service or document the defensible water scope before applying the reference count. Keep commission, fee and water bill figures as scope evidence. Do not use them, or contracted water volumes, as physical allocation drivers."
+    source_ids:
+      - unsd-cpc3-intro
+      - uk-utility-water-terms
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "handoff"
+      flow_role: "accepted_contract"
+      record_type: "Contract and case register"
+      raw_fields: "Pseudonymous case and contract keys; attempt/version IDs; party roles and authorization; premises and water supply point identifiers; distinct water and sewerage scope; customer instruction/acceptance; retailer confirmation; handoff; term; compensation basis and payer; dispositions and service stratum"
+      collection_method: "Match signed or equivalent confirmed terms and authority to customer and retailer communications. Reconcile all attempts to case outcome and deduplicate confirmations and multisite contract records."
+      unit: "item"
+      frequency: "Each case, attempt and handoff"
+      temporal_coverage: "Case opening to declared handoff or failed closure"
+      site_scope: "Broker, included delegates and retailer/customer interfaces"
+      aggregation_rule: "Count one accepted output per reference flow on a unique contract key."
+      quality_evidence: "Redacted authority, fee disclosure, acceptance and handoff cross-check"
+    - protocol_id: cp_office
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "Meter and activity records"
+      raw_fields: "Site, meter boundary, voltage and interval; kWh; directly measured loads; workstation power and use duration; beneficiary and case time"
+      collection_method: "Reconcile submeter and office totals. Attribute residual office load using documented usage or occupancy evidence related to each load pool."
+      unit: "kWh"
+      frequency: "Each meter interval and case activity"
+      temporal_coverage: "Intervals intersecting observed case work through cutoff"
+      site_scope: "Broker offices and evidenced remote work locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill, interval matching, attribution and residual reconciliation"
+    - protocol_id: cp_compute
+      process_id: "support"
+      flow_role: "computing_electricity"
+      record_type: "Site meter and workload records"
+      raw_fields: "Facility, region, voltage and interval; IT and facility kWh; service, job, hardware and utilization; storage time and volume; included overhead"
+      collection_method: "Identify office-meter overlap. Allocate separately metered facility pools using matched logs and test IT and facility boundary reconciliation. Apply same-site same-period verified overhead only where the measurement excludes it."
+      unit: "kWh"
+      frequency: "Each meter interval and workload"
+      temporal_coverage: "IT activity and attributable storage through cutoff"
+      site_scope: "Separately metered broker-operated facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter, workload record, verified overhead boundary and reconciliation"
+    - protocol_id: cp_cloud
+      process_id: "support"
+      flow_role: "purchased_compute"
+      record_type: "Supplier delivery and resource-use record"
+      raw_fields: "Workload and instance class; region; metered service vCPU-hours; idle/reserved usage; inventory boundary, storage, network and equipment coverage"
+      collection_method: "Link provider delivery and usage records to case tags. Use the actual delivered product boundary and document matched upstream coverage. Reconcile billed resources with attributed and residual usage."
+      unit: "vCPU-hour"
+      frequency: "Each resource interval and billed service period"
+      temporal_coverage: "Case work and attributable hosting through cutoff"
+      site_scope: "Actual supplier service and serving regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Consumption register and matched supplier inventory or explicit gap"
+    - protocol_id: cp_asset
+      process_id: "support"
+      flow_role: "laptop_share"
+      record_type: "Asset configuration and usage record"
+      raw_fields: "Asset and configuration; net mass; retirement or evidenced useful service hours; workloads, beneficiaries and attributable hours"
+      collection_method: "Use measured net mass or configured product specification. Divide attributable service hours by total evidenced useful service hours on the same basis and reconcile manufacturing shares across beneficiaries."
+      unit: "kg"
+      frequency: "At inventory setup, configuration changes and allocation intervals"
+      temporal_coverage: "Reported use and actual or evidenced anticipated service life"
+      site_scope: "Broker-operated laptops"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset record, net mass, life basis, use log and sensitivity record"
+    - protocol_id: cp_rail
+      process_id: "support"
+      flow_role: "passenger_rail"
+      record_type: "Travel evidence"
+      raw_fields: "Traveller count; purpose; case tags; leg dates, origins and destinations; rail route distances; mixed-purpose attribution"
+      collection_method: "Reconcile tickets and itinerary with case activity. Use route distance and the actual number of passengers. Record other modes separately and attribute mixed trips against evidenced purposes."
+      unit: "passenger-km"
+      frequency: "Each applicable journey leg"
+      temporal_coverage: "Trips serving case work through cutoff"
+      site_scope: "Actual journey routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Itinerary, distance basis and trip-to-case record"
+  calculation_rules:
+    - id: allocate_pool
+      applies_to: "shared exchanges"
+      rule: "For each exchange and matched period, subtract directly attributed use from measured pool total. Multiply the supported residual by matching case driver divided by total driver for all beneficiaries. Add direct use. With a missing denominator, keep the residual as an explicit gap."
+      inputs:
+        - cp_case
+        - cp_office
+        - cp_compute
+        - cp_cloud
+        - cp_asset
+        - cp_rail
+      output: "Attributed amount per exchange and case"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: convert_energy
+      applies_to: "office_electricity; computing_electricity"
+      rule: "Multiply attributable electricity kWh by 3.6 MJ/kWh. For an IT-only measurement, apply a documented matching overhead factor once if applicable."
+      inputs:
+        - cp_office
+        - cp_compute
+      output: "MJ per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: asset_share
+      applies_to: "laptop_share"
+      rule: "Multiply measured net mass by the case-attributable share of useful service hours. Reconcile the cumulative manufacturing share over the documented life."
+      inputs:
+        - cp_asset
+      output: "kg per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: rail_distance
+      applies_to: "passenger_rail"
+      rule: "Multiply actual passenger count on each rail leg by its route distance and attribute the documented brokerage share before summing."
+      inputs:
+        - cp_rail
+      output: "passenger-km per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+    - id: matched_cohort
+      applies_to: "aggregated dataset"
+      rule: "Select comparable cases by opening date in a declared observation window, with complete outcomes followed to handoff or failure cutoff. Sum matched case and failed-work quantities by atomic exchange, then divide by the positive count of distinct accepted contract outputs from that same set. Keep an unmatched case and gap ledger."
+      inputs:
+        - cp_case
+        - cp_office
+        - cp_compute
+        - cp_cloud
+        - cp_asset
+        - cp_rail
+      output: "Attributable amount in each exchange's native unit per reference flow"
+      source_ids:
+        - utility-helpline-terms-2026
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "accepted_contract"
+      requirement: "Retain auditable links to role, compensation and acceptance records under controlled access. Publish de-identified counts, dates and coverage."
+      evidence: "cp_case"
+    - id: dq_inventory
+      applies_to: "support"
+      requirement: "Reconcile direct, shared and unattributed quantities, confirm the actual resource denominator and identify missing scope. Report coverage of activity and upstream inventories separately. Test sensitivity to materially uncertain allocations."
+      evidence: "cp_office; cp_compute; cp_cloud; cp_asset; cp_rail"
+    - id: dq_comparability
+      applies_to: "matched_cohort"
+      requirement: "Declare case selection, cutoff, geography and scope, supply point profile, renewal mix, channel, data gaps and accepted and unsuccessful counts. Use comparable cohorts and record incomplete cases separately until outcomes are known."
+      evidence: "cp_case; cp_office; cp_compute; cp_cloud; cp_asset; cp_rail"
+validation_rules:
+  - rule_id: v_eligible_output
+    applies_to: "accepted_contract"
+    rule: "Verify the broker's mandate, distinct contracting retailer and physical mains supplier roles, identifiable brokerage compensation, customer and retailer acceptance and handoff. Reject unresolved party or water scope, generic advice, direct supply and inseparable mixed procurement."
+    source_ids:
+      - unsd-cpc3-water-2025
+      - unsd-cpc3-intro
+      - ofwat-retail-roles-2020
+      - utility-helpline-terms-2026
+      - uk-utility-water-terms
+  - rule_id: v_count
+    applies_to: "accepted_contract; matched_cohort"
+    rule: "Check unique accepted contract keys and term, including all associated supply points under one contract. Exclude duplicates and zero-output attempts from the accepted count. Reconcile attempted and failed work to the original case or matched group. Require a positive accepted count before normalization."
+    source_ids:
+      - utility-helpline-terms-2026
+      - ghg-product-standard-2011
+  - rule_id: v_resources
+    applies_to: "support"
+    rule: "Check actual meter boundaries and kWh conversion, purchased service units and upstream scope, useful-life shares, mode-specific passenger distance and no duplicated supplier or office load. Record an incomplete inventory when applicable amounts, data links or attribution evidence remain unresolved."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+  - rule_id: v_exclusions
+    applies_to: "service scope"
+    rule: "Verify that water supply bills, volume and commission remain contract evidence, and screen for separately attributable wastewater, physical supply, retail supply and unrelated services. Reject interpretation of brokerage results as water supply impacts or reductions."
+    source_ids:
+      - unsd-cpc3-intro
+      - ofwat-retail-roles-2020
+      - uk-utility-water-terms
+published_dataset_profile:
+  dataset_role: "Foreground inventory of one accepted contract brokerage service with actual resource attribution and disclosed upstream links"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "A business mains-water procurement brokerage input with equivalent responsibilities, market and observable service profile"
+  excluded_use: "Physical water supply, retail water billing and account operation, wastewater, off-mains supply, generic utility advice, or a claimed change in water volume or quality"
+  required_metadata: "Reference qualifiers, redacted audit linkage, case dates and outcomes, meter and supplier scope, actual activity and allocation drivers, gaps and characterized data coverage"
+  required_quality_disclosure: "Sampling frame, accepted and unsuccessful counts, activity records, resource and supplier representativeness, any excluded or unmeasured layer, identity gaps and allocation uncertainty"
+  update_trigger: "Material changes to contract responsibility, procurement scope or channels, supply point mix, portfolio procedure, office or computing footprint, or representative acceptance and activity records"
+data_sources:
+  - id: "unsd-cpc3-water-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 explanatory notes, 30 June 2025, p.454, class 8568 and subclasses 85684 and 85686; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=454"
+    used_for: "Broker or agent for mains water delivered by another supplier and exclusion of off-mains brokerage"
+  - id: "unsd-cpc3-intro"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 introduction, paragraphs 33 and 96; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Introduction.pdf"
+    used_for: "Transaction facilitation for compensation with economic ownership and underlying supply outside the broker's output"
+  - id: "ofwat-tpi-2022"
+    type: "official_guidance"
+    reference: "Ofwat, Interaction with Third Party Intermediaries in the Business Retail Market, 14 December 2022; https://www.ofwat.gov.uk/wp-content/uploads/2022/12/Open_Letter_TPI_retailer_interaction_14_Dec_2022.pdf"
+    used_for: "Business customers' use of brokers for retailer selection and contracting, and evidence of authority"
+  - id: "ofwat-retail-roles-2020"
+    type: "official_guidance"
+    reference: "Ofwat, Review of incumbent company support for effective markets, 2020, section 3; https://www.ofwat.gov.uk/wp-content/uploads/2020/08/Review-of-incumbent-company-support-for-effective-markets.pdf#page=12"
+    used_for: "Physical delivery and mains assets with the wholesaler, and customer and billing activities with the retailer"
+  - id: "utility-helpline-terms-2026"
+    type: "handbook"
+    reference: "Sidney Phillips Ltd trading as Utility Helpline, customer Terms and Conditions, effective September 2026, sections 1–2, 5–7, 9–10, 13–15 and 18; https://www.utilityhelpline.co.uk/terms-conditions"
+    used_for: "Published brokerage agreement defines distinct water supply counterparties, authority, quoted fees or commissions, and contract arrangement and handoff process"
+  - id: "uk-utility-water-terms"
+    type: "handbook"
+    reference: "UK Utility Terms and Conditions, clauses 3 and 13; https://s3.eu-west-1.amazonaws.com/cdn.webfactore.co.uk/15209-15209-terms_and_conditions.pdf#page=4"
+    used_for: "Independent published water-specific supplier commission terms, including an example of commission based on volume, used only as role and remuneration evidence"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9; https://ghgprotocol.org/product-standard"
+    used_for: "Inventory boundary, primary data and physical attribution principles"
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity specification v1.1.0; https://sci.greensoftware.foundation/"
+    used_for: "Measured energy, supporting ICT infrastructure and equipment attribution concepts without a default factor"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:32ec20dd4e68de86dea06ada38a4dda21acf3a444b72f71fb9d07a0c074bb38d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5734"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5734
+          line: 58
+          column: 1
+        end:
+          offset: 8908
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The broker accepts an eligible business mains-water procurement case with documented authority, identified premises and a declared service scope |\n| starting_condition_role | Starts the brokerage foreground with intake and scope screening; pre-existing customer billing and meter records provide information |\n| product_classification_scope | Third-party procurement of accepted eligible business mains-water supply contracts, a subset of CPC 3.0 85684 |\n| recursive_input_rule | Record a separately contracted deliverable such as outsourced comparison or contract preparation as one verified input, or inventory its attributable activities in place of that input. Reconcile delegated tasks and prohibit duplicate inclusion of the brokerage service. |\n| upstream_dataset_requirement | Match electricity supply, transport and equipment or hosting datasets to the actual region, period, activity unit and included layers. Identify unmatched or unavailable links as gaps. |\n| disclosure | Declare parties and authority, case window, handoff, bundled exclusions, observed offices and hosting regions, third-party responsibility, shared-resource drivers, coverage and missing inventory. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_broker_work | brokerage case | Include eligibility and scope verification, authorization and input checks, supplier solicitation and comparison, communication or negotiation, contract arrangement, confirmation and handoff. Include repeat quotations, rejected submissions and corrections attributable before handoff. Renewals require a separate mandate and separately accepted contract. | ofwat-tpi-2022; utility-helpline-terms-2026 |\n| b_party_boundary | scope and contract parties | Exclude the retailer's supply and ongoing retail account work and the wholesaler's abstraction, treatment, distribution, losses and network assets. Exclude sewage collection and treatment and off-mains water. Water volume and any tariff or commission linked to it are evidence of the contract or its remuneration and do not represent physical foreground exchanges. | unsd-cpc3-water-2025; unsd-cpc3-intro; ofwat-retail-roles-2020; uk-utility-water-terms |\n| b_resource_scope | support resources | Include attributable office electricity and equipment, actual case travel, employer-operated computing and purchased hosting, as used. Match service included layers before adding supplier electricity, cooling, equipment, storage or network loads. Screen material office heating, office water, refrigerant releases, device retirement, paper and waste. Add each applicable exchange with its own identity and record, or disclose the gap. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n| b_cutoff | handoff | End at evidenced acceptance and handoff of the brokerage output. Include the broker's correction of rejected or superseded documents before this cutoff and separate later billing, routine account management, consumption audits and supply-period monitoring. | utility-helpline-terms-2026; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 236
+              line: 9
+              column: 1
+            end:
+              offset: 300
+              line: 9
+              column: 65
+          text: "# Third-party brokerage of business mains-water supply contracts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5734
+              line: 58
+              column: 1
+            end:
+              offset: 5755
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16263"
+      family: "allocation"
+      span:
+        start:
+          offset: 16263
+          line: 209
+          column: 1
+        end:
+          offset: 17901
+          line: 217
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_then_shared | pooled foreground support | Subdivide and assign measured case use first. Allocate each residual resource pool by a measured driver related to consumption, such as power-weighted workstation hours, hardware- and load-matched compute hours or evidenced passenger distance. Align pool scope, recording interval and drivers across all beneficiaries. Identify idle capacity, reconcile residuals and disclose unresolved burdens. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n| a_attempts | rejected, cancelled or reworked cases | Attribute failed and reworked actions for a completed case to that case through handoff. Assign unsuccessful cases with no accepted output to the matching case group only with evidence of a shared brokerage operation and representative observation period, and retain zero output for each unsuccessful case. Reconcile and report remaining unmatched work without assigning it arbitrarily to survivors. | utility-helpline-terms-2026; ghg-product-standard-2011 |\n| a_separate_services | mixed procurement | Subdivide water brokerage from wastewater, other utilities and separately delivered services using actual task logs and matched resource records. Identify the standalone water service or document the defensible water scope before applying the reference count. Keep commission, fee and water bill figures as scope evidence. Do not use them, or contracted water volumes, as physical allocation drivers. | unsd-cpc3-intro; uk-utility-water-terms; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 236
+              line: 9
+              column: 1
+            end:
+              offset: 300
+              line: 9
+              column: 65
+          text: "# Third-party brokerage of business mains-water supply contracts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16263
+              line: 209
+              column: 1
+            end:
+              offset: 16303
+              line: 209
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25261"
+      family: "validation"
+      span:
+        start:
+          offset: 25261
+          line: 248
+          column: 1
+        end:
+          offset: 26954
+          line: 257
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligible_output | accepted_contract | Verify the broker's mandate, distinct contracting retailer and physical mains supplier roles, identifiable brokerage compensation, customer and retailer acceptance and handoff. Reject unresolved party or water scope, generic advice, direct supply and inseparable mixed procurement. | unsd-cpc3-water-2025; unsd-cpc3-intro; ofwat-retail-roles-2020; utility-helpline-terms-2026; uk-utility-water-terms |\n| v_count | accepted_contract; matched_cohort | Check unique accepted contract keys and term, including all associated supply points under one contract. Exclude duplicates and zero-output attempts from the accepted count. Reconcile attempted and failed work to the original case or matched group. Require a positive accepted count before normalization. | utility-helpline-terms-2026; ghg-product-standard-2011 |\n| v_resources | support | Check actual meter boundaries and kWh conversion, purchased service units and upstream scope, useful-life shares, mode-specific passenger distance and no duplicated supplier or office load. Record an incomplete inventory when applicable amounts, data links or attribution evidence remain unresolved. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n| v_exclusions | service scope | Verify that water supply bills, volume and commission remain contract evidence, and screen for separately attributable wastewater, physical supply, retail supply and unrelated services. Reject interpretation of brokerage results as water supply impacts or reductions. | unsd-cpc3-intro; ofwat-retail-roles-2020; uk-utility-water-terms |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 236
+              line: 9
+              column: 1
+            end:
+              offset: 300
+              line: 9
+              column: 65
+          text: "# Third-party brokerage of business mains-water supply contracts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25261
+              line: 248
+              column: 1
+            end:
+              offset: 25283
+              line: 248
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_broker_work"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 7103
+          line: 73
+          column: 1
+        end:
+          offset: 7540
+          line: 73
+          column: 438
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_party_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 7541
+          line: 74
+          column: 1
+        end:
+          offset: 8046
+          line: 74
+          column: 506
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_resource_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 8047
+          line: 75
+          column: 1
+        end:
+          offset: 8567
+          line: 75
+          column: 521
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 8568
+          line: 76
+          column: 1
+        end:
+          offset: 8906
+          line: 76
+          column: 339
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_then_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_16263"
+      source_span:
+        start:
+          offset: 16376
+          line: 213
+          column: 1
+        end:
+          offset: 16869
+          line: 213
+          column: 494
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_16263"
+      source_span:
+        start:
+          offset: 16870
+          line: 214
+          column: 1
+        end:
+          offset: 17383
+          line: 214
+          column: 514
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_separate_services"
+      identity_kind: "explicit"
+      unit_id: "normative_16263"
+      source_span:
+        start:
+          offset: 17384
+          line: 215
+          column: 1
+        end:
+          offset: 17899
+          line: 215
+          column: 516
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligible_output"
+      identity_kind: "explicit"
+      unit_id: "normative_25261"
+      source_span:
+        start:
+          offset: 25356
+          line: 252
+          column: 1
+        end:
+          offset: 25799
+          line: 252
+          column: 444
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_25261"
+      source_span:
+        start:
+          offset: 25800
+          line: 253
+          column: 1
+        end:
+          offset: 26211
+          line: 253
+          column: 412
+    - pointer: "/validation_rules/2"
+      rule_id: "v_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_25261"
+      source_span:
+        start:
+          offset: 26212
+          line: 254
+          column: 1
+        end:
+          offset: 26582
+          line: 254
+          column: 371
+    - pointer: "/validation_rules/3"
+      rule_id: "v_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_25261"
+      source_span:
+        start:
+          offset: 26583
+          line: 255
+          column: 1
+        end:
+          offset: 26952
+          line: 255
+          column: 370
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 5734
+          line: 58
+          column: 1
+        end:
+          offset: 5755
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5734"
+      source_span:
+        start:
+          offset: 5783
+          line: 62
+          column: 1
+        end:
+          offset: 7030
+          line: 69
+          column: 213
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16263"
+      source_span:
+        start:
+          offset: 16263
+          line: 209
+          column: 1
+        end:
+          offset: 16303
+          line: 209
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25261"
+      source_span:
+        start:
+          offset: 25261
+          line: 248
+          column: 1
+        end:
+          offset: 25283
+          line: 248
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:32ec20dd4e68de86dea06ada38a4dda21acf3a444b72f71fb9d07a0c074bb38d"
+  generated_content_sha256: "sha256:ce3e180dcf67f4e921a552c30ddf20d9e1ccb2573cd1b8a116b3d110a6dc80a6"

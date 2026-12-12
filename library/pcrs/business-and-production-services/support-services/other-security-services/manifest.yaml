@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.other-security-services
 title:
-  en-US: "Other security services"
-  zh-CN: null
-status: scaffold
+  en-US: "Third-party civil administrative fingerprinting with confirmed receipt"
+  zh-CN: "经权威受领方确认的第三方民用行政指纹服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: "0.1.0"
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,47 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85290"
     title: "Other security services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "One completed third-party fingerprinting service for non-criminal civil administration, counted once after the competent recipient confirms the same original event as validly received."
+  classification_review:
+    status: accepted
+    scope: "CPC 85290 fingerprinting services limited to independently delivered non-criminal civil administrative events with confirmed receipt."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: accepted_civil_fingerprint_event
+      reason: "Native count property and unit group are verified. The scoped civil service output exchange UUID is unverified."
+    - row_id: civil_office_electricity
+      reason: "Verify the aggregate provider electricity supply, activity boundary and corresponding exchange."
+    - row_id: general_workstation_service
+      reason: "Verify general-purpose equipment service and a compatible exchange for its attributable use."
+    - row_id: purchased_workspace_cleaning
+      reason: "Verify actually purchased workspace cleaning, measured work and matching exchange."
+  unresolved_evidence:
+    - "New York DCJS documents historical third-party delivery and aggregate civil receipt. It does not show that any individual event meets the study's confirmed receipt and deduplication rules. Minnesota DHS documents a distinct separately charged vendor service, which does not establish New York outcomes or a standalone fingerprinting fee."
+    - "Study-specific anonymous acceptance evidence, aggregate resource quantities, supported ranges, supplier coverage and allocation remain to be verified."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:36:33Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.md#cpc-85290
+    code: "85290"
+    mapping_type: narrower
+    scope: 由独立服务商实际完成、由有权受领方确认同一有效归档事件的一件民用行政指纹服务，核算中仅保留可核对的匿名证明或汇总结果。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.json

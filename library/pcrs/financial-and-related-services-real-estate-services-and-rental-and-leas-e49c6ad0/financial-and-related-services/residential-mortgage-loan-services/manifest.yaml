@@ -1,37 +1,78 @@
 schema_version: 1
-id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.residential-mortgage-loan-services
+id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.residential-mortgage-loan-services"
 title:
   en-US: "Residential mortgage loan services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  zh-CN: "住宅抵押贷款服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "71131"
     title: "Residential mortgage loan services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scientific_review: "pending"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "office_electricity"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify electricity supply geography and voltage before selecting a matching flow UUID."
+      - row_id: "vm_compute"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify the actual provider and resource scope before selecting a matching compute flow UUID."
+      - row_id: "office_paper"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify the specific uncoated printing-paper flow UUID against the supplied grade."
+      - row_id: "purchased_appraisal"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify a provider- and scope-matched independent residential appraisal service flow UUID."
+      - row_id: "funded_mortgage_output"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify the specific completed lender origination product flow UUID."
+      - row_id: "waste_paper"
+        reason_code: "identity_service_unavailable"
+        explanation: "Verify the waste-paper flow UUID against the actual collected stream and treatment scope."
+  supporting_identity_note: "The count flow property, unit group and reference unit were checked directly against retained Tiangong source records. No fresh remote identity verification is claimed."
+  scientific_review_focus: "Confirm cohort reconciliation and office and digital resource attribution against actual lender records and upstream coverage before application beyond the declared product and operating scope."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T09:19:24Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-002.md#cpc-71131
+    code: "71131"
+    mapping_type: narrower
+    scope: 美国实际授信并出资的贷款方承作现住房自住购置的一顺位封闭式住宅按揭贷款，计量截至完成交割并有资金发放凭据。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-002.json
+updated_at_utc: "2026-12-02T09:13:51.247Z"

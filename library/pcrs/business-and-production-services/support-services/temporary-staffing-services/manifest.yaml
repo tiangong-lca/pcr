@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.temporary-staffing-services
 title:
-  en-US: "Temporary staffing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Temporary accounts payable clerk staffing at a client workplace"
+  zh-CN: "客户工作场所的临时应付账款文职人员配置"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,45 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85122"
     title: "Temporary staffing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_review:
+    status: accepted
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: accepted_staffing_hour
+      reason: "Verify the native staffing service exchange, or separate elapsed employee work-time property and compatible unit group. Item(s) records a service unit defined as exactly 3,600 seconds of actual accepted employee work. The SI Brochure establishes elapsed time conversion only."
+    - row_id: work_electricity
+      reason: "Verify the native grid electricity flow and supply matching actual office region, voltage and period."
+    - row_id: workstation_production
+      reason: "Verify the native desktop computer product and production inventory for the actual device."
+    - row_id: hosted_timesheet
+      reason: "Verify the native hosted timekeeping service and actual supplier service-hour scope and unit."
+    - row_id: office_paper
+      reason: "Verify the native paper product flow and documented grade and supplier."
+    - row_id: office_paper_waste
+      reason: "Verify the native segregated paper waste stream and actual treatment."
+  evidence_limitations:
+    - "Frozen CPC 3.0 p. 446 distinguishes temporary agency-employed client-supervised staff under 85122 from individual contractor placement under 85121, extended payrolling under 85123, staffing-to-permanent under 85124 and co-employment under 85125."
+    - "The 27 February 2024 Palos Verdes Estates staff memorandum, PDF pp. 1–3, confirms Robert Half Talent Solutions supplied an accounts payable clerk in a temporary vacancy context and describes agency payroll and separate invoicing. The expense table uses inconsistent calendar years and also includes a different director role and conversion. It supplies no reliable AP-specific accepted hours, worker linkage or term."
+    - "The 22 October 2024 and 28 January 2025 city payment registers separately document AP support disbursements. They give no matched worker, signed assignment hours or continuity with the memorandum."
+    - "The City of Everett OfficeTeam assignment letter is a distinct arrangement documenting agency payroll and client verification and approval of hours. It supplies no Palos Verdes Estates conditions or worker-hour records."
+    - "Use actual agency payroll and assignment records plus matched client approvals for measured output. Verify site and supporting resources separately. No historical wage, billed multiplier, employee details, physical amount or quantitative range is used as a default."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:00:30Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-037.md#cpc-85122
+    code: "85122"
+    mapping_type: narrower
+    scope: 独立人力机构雇用和发薪、客户直接现场监督的美国临时应付账款文职，按一个实际已完成且客户签认的员工小时计量。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-037.json

@@ -1,10 +1,769 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81131"
-  title: "Research and development services in environmental biotechnology"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-environmental-biotechnology"
+  classification_refs: "CPC 3.0 81131, narrower"
+  covered_products: "Commissioned and accepted original pilot comparison package for the oxygen and ammonia-nitrogen response of algal-bacterial treatment on municipal primary clarifier effluent"
+  excluded_products: "Routine wastewater treatment, nonbiological equipment R&D, regional wastewater planning, stand-alone instrumentation, industrial bioproduction and commercial recycled water"
+  representative_product: "Accepted biological pilot comparison evidence package"
+  production_route: "Commission and specify the unresolved biological question, run and observe the pilot comparison, verify data lineage and analysis, deliver the research package and close the inventory"
+  market_state: "Research service delivered to a named commissioning or designated recipient"
+functional_unit:
+  what: "One research service delivering an original observed comparison of oxygen availability and ammonia-nitrogen response in an algal-bacterial municipal wastewater pilot"
+  how_much: "One accepted biological pilot comparison evidence package"
+  how_well: "Meets the agreed question, observed pilot and comparator coverage, data and analysis traceability, uncertainty and limitations, and documented acceptance"
+  how_long_or_cycle: "One authorized commission from attributable setup through accepted handoff and inventory closeout"
+  reference_flow_link: "accepted_pilot_trial_package"
+system_boundary:
+  rules:
+    - rule_id: boundary_research_trial
+      applies_to: "Commission through inventory closeout"
+      rule: "Include attributable planning, pilot setup, actual trial and comparator work, sampling, analytical work, data review, accepted handoff and closeout. Retain failed or repeated measurements and runs within scope. Include host services and site resources to the extent attributable to the trial."
+      source_ids:
+        - cec-wastewater-rd-2026
+        - ghgp-product-standard-2011
+    - rule_id: boundary_host_transfers
+      applies_to: "Primary clarifier effluent, pilot return effluent and removed biomass"
+      rule: "Declare the physical host-to-pilot takeoff, the pilot outlet or receiving point and waste custody. Keep routine upstream host treatment outside the research foreground. Account for attributable diversion, transfer and receiving treatment once. Separate internal liquid and solids recirculation from cross-boundary exchanges. Record separately removed wet biomass only at an actual waste handoff, and do not recount solids carried in the measured liquid return."
+      source_ids:
+        - cec-wastewater-rd-2026
+        - ghgp-product-standard-2011
+    - rule_id: boundary_observed_and_projected
+      applies_to: "Trial evidence and future or adjacent operations"
+      rule: "Keep trial dissolved oxygen and TAN observations and comparator results in the evidence ledger. Do not use them as purchases, elementary releases or avoided inventory. Exclude modeled electricity or climate benefits, prospective limits, full-scale Delhi results, separately scoped pilot filtration and routine host operation. Retain actual research-related direct releases only with an evidenced route, species, quantity and attribution."
+      source_ids:
+        - cec-wastewater-rd-2026
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized original pilot research with named recipient, question, real comparator and defined host-to-pilot wastewater transfer point"
+  starting_condition_role: "Start of attributable research activity with linked upstream resources and attributable end-of-campaign handling"
+  product_classification_scope: "CPC 3.0 81131 limited to the commissioned municipal primary-effluent algal-bacterial pilot comparison described here"
+  recursive_input_rule: "For purchased same-category work use a scoped supplier inventory or expand its primary activities. Reconcile host, laboratory and supplier boundaries and account for each activity once."
+  upstream_dataset_requirement: "Match actual electricity supply and purchased analytical service, applicable asset use, and evidenced incoming and outgoing waste interfaces and routes"
+  disclosure: "Declare arm and period coverage, trial and host boundaries, equipment and supplier allocation, analytical results and uncertainty, waste custody, service handoff and inventory cutoff"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted biological pilot comparison evidence package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Commission and supplier"
+    - "named recipient"
+    - "project ID and accepted package version"
+    - "unresolved biological question"
+    - "pilot site and primary effluent takeoff"
+    - "actual trial and comparator identities"
+    - "periods and comparability"
+    - "oxygen and ammonia-nitrogen observation basis"
+    - "data lineage and limitations"
+    - "host facility and laboratory boundaries and inventory scope"
+    - "recipient acceptance evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Link the commission ID and accepted package version to cp_acceptance and record 1 item for the covered package."
+  - id: inventory_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Service package count"
+      uuid: ""
+    required_unit: "item"
+    rule: "Record each exchange per reference flow using its physical numerator unit or its evidenced purchased service unit."
+  - id: electricity_energy
+    applies_to: "pilot_grid_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve meter coverage, supply interface and interval. Convert delivered electricity using 1 kWh = 3.6 MJ."
+  - id: trial_observations
+    applies_to: "Trial observations and transfers"
+    required_property_ref:
+      name: "Oxygen concentration, nitrogen species concentration or stated rate, water volume and wet mass"
+      uuid: ""
+    required_unit: "Declared and traceable units"
+    rule: "Preserve the chemical species, sampled stream, mass or concentration basis, observation window and any rate denominator. Keep volume and wet mass on their respective measured bases. Require matched measured flow and samples before deriving any constituent mass. Do not infer total nitrogen removal or separately attributed biological rates from TAN differences."
+process_map:
+  - id: trial_execution
+    name: "Execute and observe the biological pilot comparison"
+    inclusion: "required"
+    inclusion_condition: "All qualifying commissions, including actual comparator and relevant repeat work"
+    role: "Maintain the trial evidence and account for attributable field and laboratory resources and physical transfers"
+    quantitative_reference: "per reference flow"
+  - id: evidence_handoff
+    name: "Verify, deliver and close the research evidence package"
+    inclusion: "required"
+    inclusion_condition: "All qualifying commissions"
+    role: "Reconcile the comparison and its inventory, record versioned receipt and acceptance, and close attributable inventory"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: trial_execution
+    label: "Execute and observe the biological pilot comparison"
+    inputs:
+      product:
+        - row_id: pilot_grid_electricity
+          role: "Supplied grid alternating-current electricity"
+          name: "Grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record actual delivered grid electricity attributable to the package, including metered pilot support, comparator operation, sampling, data analysis and closeout where covered. Reconcile host and research meters. Use calc_pilot_electricity to count electricity from actual meters or supportable activity records and convert units."
+          amount:
+            expression: "Report attributable delivered electricity using cp_electricity, converted from kWh to MJ per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - cec-wastewater-rd-2026
+                - ghgp-product-standard-2011
+                - nist-si-energy
+            ranges: []
+        - row_id: pilot_analytical_service
+          role: "Purchased total ammonia nitrogen analysis"
+          name: "Total ammonia nitrogen analytical determination"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use this row when a laboratory separately supplies TAN determinations and a scoped supplier service represents them. Count actual attributable determinations including evidenced repeats. Reconcile duplicate invoices and results. If the analytical activity is represented by primary physical records, do not also enter the purchased service row."
+          amount:
+            expression: "Count attributable determinations from cp_lab per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lab
+              source_ids:
+                - cec-wastewater-rd-2026
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        - row_id: pilot_primary_effluent
+          role: "Municipal primary clarifier effluent diverted to the pilot"
+          name: "Municipal primary clarifier effluent"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Apply as a waste input when host records establish that municipal primary clarifier effluent is transferred to the research pilot as a wastewater stream. Use the quantity actually delivered across the pilot takeoff. Exclude bypass and return upstream of that point. If custody or status differs, document the actual interface and resolve the appropriate exchange before use."
+          amount:
+            expression: "Record measured delivered volume with cp_pilot_feed per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pilot_feed
+              source_ids:
+                - cec-wastewater-rd-2026
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: pilot_return_effluent
+          role: "Pilot liquid effluent returned for wastewater treatment"
+          name: "Algal-bacterial pilot treatment effluent for wastewater treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record only an evidenced transfer of experimental liquid effluent from the pilot to a receiving wastewater treatment operation. Retain actual volume, receiving point and custody. Internal circulation, feed overflow upstream of the pilot, and samples retained inside the research boundary are not part of this transfer. Resolve separate disposal or direct discharge by the actual route and exchange."
+          amount:
+            expression: "Record delivered liquid return volume with cp_pilot_return per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pilot_return
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: pilot_wet_biomass_residue
+          role: "Separately discarded wet algal-bacterial solids"
+          name: "Discarded wet algal-bacterial pilot solids"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately removed solids at the actual waste transfer point. Use net wet mass under documented moisture condition and receiving route. In-pond suspended solids observations and internal solids transfers are research evidence or internal transfers. A prospective use as feedstock alone establishes neither a co-product nor an avoided burden."
+          amount:
+            expression: "Record attributable net wet mass with cp_biomass_residue per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_biomass_residue
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+  - id: evidence_handoff
+    label: "Verify, deliver and close the research evidence package"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_pilot_trial_package
+          role: "Accepted biological pilot comparison evidence package"
+          name: "Accepted biological pilot comparison evidence package"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Match the documented technical scope to one accepted package version, with traceable trial and comparator data and analysis or agreed access sufficient to verify the material comparisons."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - cec-wastewater-rd-2026
+                - oecd-frascati-2015
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_trial
+    applies_to: "Direct and shared pilot and host resources"
+    rule: "Subdivide by actual meter, custody point, asset and commissioned work. Include both trial and comparator resources. For residual shared loads use a measured causal driver on the same facility and period, such as measured power and logged use, or same-basis project and lifetime use for shared assets. Document the denominator, reconcile overlaps and test material uncertain shares."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocate_suppliers
+    applies_to: "Laboratory, host and other supporting suppliers"
+    rule: "Represent each supplier scope once as a matched purchased service inventory or attributable physical activity. Reconcile on-site electricity and equipment included by suppliers. Award amounts, host payments and laboratory fees document procurement or funding. Derive physical exchanges and attribution from activity and custody records."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocate_outputs
+    applies_to: "Evidence package, returned water and removed biomass"
+    rule: "Count the accepted evidence package once. Where mixed work generates a separately supplied product of material value, first subdivide and document its actual recipient, quantity and function. If needed, use a justified physical relationship, with another documented relationship only when physical attribution is infeasible. Treat unmarketed effluent and waste solids according to actual custody and destination. Do not allocate by nutrient removal or credit hypothetical energy savings, biomass uses or other prospective substitution."
+    source_ids:
+      - cec-wastewater-rd-2026
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_trial_evidence
+      process_id: "trial_execution"
+      flow_role: "Research design and observed biological response"
+      record_type: "Commission, pilot log, sample ledger and instrument records"
+      raw_fields: "Question and comparator; site and source stream; arm and run IDs, periods and deviations; time-stamped dissolved oxygen; TAN basis and sample location; replication, relevant ambient and feed variation, missing observations and measurement uncertainty"
+      collection_method: "Link the recorded trial and actual control to the same declared comparison. Preserve instrument and laboratory lineage, observation windows, acceptance criteria for data quality, and failed or excluded records. Keep observed, derived and projected values distinct."
+      unit: "record"
+      frequency: "Each trial interval or sample and each protocol deviation"
+      temporal_coverage: "Comparison periods and documented repeats"
+      site_scope: "Actual pilot and associated sampling locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Arm and sample crosswalk, calibrations, validated time series and deviations"
+    - protocol_id: cp_electricity
+      process_id: "trial_execution"
+      flow_role: "Attributable delivered electricity"
+      record_type: "Site meters and reconciled activity records"
+      raw_fields: "Site and delivery voltage; meter hierarchy; arm, device and interval; active energy; measured power and logged use where needed; host and supplier coverage"
+      collection_method: "Prefer dedicated meters and reconcile shared meters with direct loads, attributable residual use and supplier coverage. Retain observed readings and supported estimates separately."
+      unit: "kWh"
+      frequency: "Each attributable interval"
+      temporal_coverage: "Attributable setup through inventory closeout"
+      site_scope: "Actual pilot, host meters and research sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter records, calibration or reconciliation, allocation driver and supply scope"
+    - protocol_id: cp_lab
+      process_id: "trial_execution"
+      flow_role: "Separately supplied TAN determinations"
+      record_type: "Laboratory chain of custody and results"
+      raw_fields: "Project and sample IDs; analyte, determination ID, laboratory, repeat status, accepted supplier scope and any overlapping inventory"
+      collection_method: "Reconcile the sample manifest, results and supplier activity records. Distinguish actual determinations from aliquots, duplicate invoice lines or planned tests."
+      unit: "item"
+      frequency: "Each actual determination"
+      temporal_coverage: "In-scope pilot, comparison and any attributable repeats"
+      site_scope: "Actual laboratory and pilot sampling points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Test records, supplier coverage and chain of custody"
+    - protocol_id: cp_pilot_feed
+      process_id: "trial_execution"
+      flow_role: "Municipal primary effluent received as wastewater"
+      record_type: "Transfer readings and host records"
+      raw_fields: "Takeoff, custody, stream origin, time window, delivered volume and bypass mapping"
+      collection_method: "Reconcile the delivered volume at the pilot boundary from metering or traceable transfer records. Separate host recirculation, overflow and bypass."
+      unit: "m3"
+      frequency: "Each transfer or documented meter interval"
+      temporal_coverage: "Actual trial, comparator and attributable repeats"
+      site_scope: "Host delivery interface and pilot inlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Transfer record, flow measurement, source and boundary reconciliation"
+    - protocol_id: cp_pilot_return
+      process_id: "trial_execution"
+      flow_role: "Pilot liquid effluent sent for treatment"
+      record_type: "Outlet readings and receiving records"
+      raw_fields: "Outlet, stream state, volume, period, recipient and route"
+      collection_method: "Confirm receiving treatment and match the quantity and custody at the liquid waste handoff. Distinguish recirculation, other disposal and direct discharge."
+      unit: "m3"
+      frequency: "Each transfer or documented meter interval"
+      temporal_coverage: "Pilot operation through attributable closeout"
+      site_scope: "Pilot outlet and actual treatment recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Outlet readings, custody and receiving treatment evidence"
+    - protocol_id: cp_biomass_residue
+      process_id: "trial_execution"
+      flow_role: "Discarded wet algal-bacterial solids"
+      record_type: "Weighing and waste custody records"
+      raw_fields: "Batch and origin; gross and tare or net wet mass, moisture condition, date, recipient and treatment route"
+      collection_method: "Measure net wet waste mass at transfer, align moisture condition and reconcile quantities against the receiving record. Exclude solids still inside the system or counted with effluent."
+      unit: "kg"
+      frequency: "Each actual waste handoff"
+      temporal_coverage: "Campaign operation through attributable disposition or stated cutoff"
+      site_scope: "Pilot and receiving waste facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable weighing and waste custody records"
+    - protocol_id: cp_acceptance
+      process_id: "evidence_handoff"
+      flow_role: "Accepted evidence package"
+      record_type: "Commission, versioned delivery and recipient acceptance"
+      raw_fields: "Commission and parties; approved scope; accepted release ID, file or hash index, observed comparison and access to observations and analysis; limitations and dated acceptance record"
+      collection_method: "Match the accepted version to the report, arm and run evidence, comparable observations, calculation trail and deviations. Verify a material comparison from the package and retain the signed or traceable recipient acceptance tied to that version."
+      unit: "item"
+      frequency: "Once for each accepted package"
+      temporal_coverage: "From authorization through acceptance"
+      site_scope: "Research supplier and named recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scope and version index, reproduction check and recipient acceptance"
+  calculation_rules:
+    - id: calc_pilot_electricity
+      applies_to: "pilot_grid_electricity"
+      rule: "Sum directly assigned delivered energy and non-overlapping attributable shares of the residual shared load by site and interval. Where necessary estimate from measured power and documented duration. Convert kWh to MJ using 3.6 MJ per kWh. Do not deduct comparative or modeled savings."
+      inputs:
+        - cp_electricity
+      output: "MJ of delivered electricity per reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+        - nist-si-energy
+    - id: calc_trial_comparison
+      applies_to: "Technical comparison evidence"
+      rule: "Compare actual arm observations for aligned time windows, comparable influent and documented observation conditions. Preserve raw series, replicate-level variations, sample basis, detection limits and missing data. Distinguish TAN concentration differences or explicitly supported TAN rates from nitrification mechanism and total nitrogen removal. Use measured stream flows and paired nitrogen observations where a mass comparison is claimed."
+      inputs:
+        - cp_trial_evidence
+        - cp_lab
+        - cp_pilot_feed
+        - cp_pilot_return
+      output: "Traceable observed comparison and limitations outside the service exchange ledger"
+      source_ids:
+        - cec-wastewater-rd-2026
+  data_quality_requirements:
+    - id: dq_trial_trace
+      applies_to: "Biological question, actual test and comparator"
+      requirement: "Trace a material comparison to trial arm, timing, sampling, analytical method, observations and reported uncertainty. Retain discrepancies, missing periods, potential physical oxygen contributions and limits on mechanistic and full-scale interpretation."
+      evidence: "Run and sample crosswalk, instrument records, source data and verification record"
+    - id: dq_physical_coverage
+      applies_to: "Attributable physical exchanges and supplier scope"
+      requirement: "Reconcile electricity, actual transfers, externally supplied work and disposition to the commission. Disclose data coverage for both arms, cutoffs, allocation and uncertainty. Keep unmatched identities, unknown material amounts and unverified receiving routes unresolved."
+      evidence: "Host and provider statements, meters, analytical records, transfer records and allocation reconciliation"
+    - id: dq_handoff
+      applies_to: "Reference output"
+      requirement: "Verify the specific release and agreed evidence coverage against the recipient acceptance. Keep incomplete or negative experimental findings with their limitations and avoid counting drafts or corrections as independent outputs."
+      evidence: "Commission scope, release index, access or replay record and recipient acceptance"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "Commission and product"
+    rule: "Confirm original research on the biological question, comparative observations at pilot scale, the named supplier and recipient, and the accepted package version. Separate routine treatment, facility planning, equipment design and industrial production. A public summary or publication listing is historical evidence, with recipient acceptance independently verified."
+    source_ids:
+      - unsd-cpc3-81131
+      - oecd-frascati-2015
+      - cec-wastewater-rd-2026
+  - rule_id: validate_trial
+    applies_to: "Actual comparison and result"
+    rule: "Check test and comparator scope, comparable periods and streams, source and sample lineage, limitations and the reproduced material comparison. Treat dissolved oxygen, TAN and possible mechanisms as distinct evidence. Reject any unsupported inference of quantified photosynthetic oxygen share, total nitrogen removal, permit compliance or equivalent full-scale performance."
+    source_ids:
+      - cec-wastewater-rd-2026
+  - rule_id: validate_inventory
+    applies_to: "Actual foreground amounts and custody"
+    rule: "Reconcile electricity and supplier or shared coverage, both arms and failed in-scope work, host transfer, experimental liquid and any actual separate biomass disposal. Keep internal circulation and estimates of avoided energy or future plant operation out of actual exchanges. Resolve or explicitly flag material unknown quantities, routes or flow identities."
+    source_ids:
+      - cec-wastewater-rd-2026
+      - ghgp-product-standard-2011
+      - nist-si-energy
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory of performing one accepted biological pilot comparison for municipal wastewater bioremediation"
+  downstream_use: "Background input when an LCA calls for a comparable commissioned pilot research service"
+  allowed_use: "Reuse subject to fit of the biological question, wastewater treatment stage, actual comparator, research intensity, supplier and receiving boundaries, and accepted coverage"
+  excluded_use: "Inventory of full-scale wastewater treatment, permit or water quality certification, generic wastewater or environmental biotechnology factors, industrial biomass production and modeled avoided effects"
+  required_metadata: "Commission and recipient, pilot site and primary effluent takeoff, run and comparator periods, reference package version and acceptance, inventory cutoff, supply, wastewater transfer and disposition boundaries"
+  required_quality_disclosure: "Observed and inferred result distinction, experimental and allocation uncertainty, missing periods, material stream and supplier coverage, and limits on extrapolation"
+  update_trigger: "Reassess for changed biological question or feed treatment stage, comparator design or period, host and supplier boundaries, waste destination, or accepted package coverage"
+data_sources:
+  - id: "unsd-cpc3-81131"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=406), printed pp. 405–406, subclasses 81122, 81125, 81131 and 81132"
+    used_for: "Classification scope and adjacent engineering and biotechnology distinctions. Subclass 81131 includes bioremediation R&D."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), chapter 2, paragraphs 2.5–2.20"
+    used_for: "Criteria for original qualifying research and for transferability or reproducibility of outcomes."
+  - id: "cec-wastewater-rd-2026"
+    type: "literature"
+    reference: "[Lesne et al., Improving Energy Efficiency and Performance of Wastewater Recycling, CEC-500-2026-007, January 2026](https://www.energy.ca.gov/sites/default/files/2026-01/CEC-500-2026-007.pdf), title verso and preface; printed pp. 7–8 and Fig. 2, pp. 12 and 24–27, Table 3 and Figs. 18–20, and p. 43, Task 7 entry"
+    used_for: "EPC-18-008 parties and field site, actual effluent provenance and measured pilot comparison, limitations on assigning the biological response, and distinct listed Task 7 deliverable. Printed pp. 27–35 distinguish other work and modeled results. The report leaves accepted-version evidence, full foreground exchange amounts and actual residue disposition to project records."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), chapters 6–9 and 11"
+    used_for: "Service inventory scope, boundary, data collection, subdivision, allocation and uncertainty."
+  - id: "nist-si-energy"
+    type: "official_guidance"
+    reference: "[NIST Guide for the Use of the International System of Units, SP 811, Appendix B.9](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9), energy section"
+    used_for: "Conversion from kWh to MJ."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ae6d160ddc287463aafa73c9737165a3197a891b425da506b8ffd542f9dd305d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7226"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7226
+          line: 61
+          column: 1
+        end:
+          offset: 10056
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized original pilot research with named recipient, question, real comparator and defined host-to-pilot wastewater transfer point |\n| starting_condition_role | Start of attributable research activity with linked upstream resources and attributable end-of-campaign handling |\n| product_classification_scope | CPC 3.0 81131 limited to the commissioned municipal primary-effluent algal-bacterial pilot comparison described here |\n| recursive_input_rule | For purchased same-category work use a scoped supplier inventory or expand its primary activities. Reconcile host, laboratory and supplier boundaries and account for each activity once. |\n| upstream_dataset_requirement | Match actual electricity supply and purchased analytical service, applicable asset use, and evidenced incoming and outgoing waste interfaces and routes |\n| disclosure | Declare arm and period coverage, trial and host boundaries, equipment and supplier allocation, analytical results and uncertainty, waste custody, service handoff and inventory cutoff |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_research_trial | Commission through inventory closeout | Include attributable planning, pilot setup, actual trial and comparator work, sampling, analytical work, data review, accepted handoff and closeout. Retain failed or repeated measurements and runs within scope. Include host services and site resources to the extent attributable to the trial. | cec-wastewater-rd-2026; ghgp-product-standard-2011 |\n| boundary_host_transfers | Primary clarifier effluent, pilot return effluent and removed biomass | Declare the physical host-to-pilot takeoff, the pilot outlet or receiving point and waste custody. Keep routine upstream host treatment outside the research foreground. Account for attributable diversion, transfer and receiving treatment once. Separate internal liquid and solids recirculation from cross-boundary exchanges. Record separately removed wet biomass only at an actual waste handoff, and do not recount solids carried in the measured liquid return. | cec-wastewater-rd-2026; ghgp-product-standard-2011 |\n| boundary_observed_and_projected | Trial evidence and future or adjacent operations | Keep trial dissolved oxygen and TAN observations and comparator results in the evidence ledger. Do not use them as purchases, elementary releases or avoided inventory. Exclude modeled electricity or climate benefits, prospective limits, full-scale Delhi results, separately scoped pilot filtration and routine host operation. Retain actual research-related direct releases only with an evidenced route, species, quantity and attribution. | cec-wastewater-rd-2026; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 250
+              line: 9
+              column: 1
+            end:
+              offset: 316
+              line: 9
+              column: 67
+          text: "# Research and development services in environmental biotechnology"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7226
+              line: 61
+              column: 1
+            end:
+              offset: 7247
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17548"
+      family: "allocation"
+      span:
+        start:
+          offset: 17548
+          line: 199
+          column: 1
+        end:
+          offset: 19247
+          line: 207
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_trial | Direct and shared pilot and host resources | Subdivide by actual meter, custody point, asset and commissioned work. Include both trial and comparator resources. For residual shared loads use a measured causal driver on the same facility and period, such as measured power and logged use, or same-basis project and lifetime use for shared assets. Document the denominator, reconcile overlaps and test material uncertain shares. | ghgp-product-standard-2011 |\n| allocate_suppliers | Laboratory, host and other supporting suppliers | Represent each supplier scope once as a matched purchased service inventory or attributable physical activity. Reconcile on-site electricity and equipment included by suppliers. Award amounts, host payments and laboratory fees document procurement or funding. Derive physical exchanges and attribution from activity and custody records. | ghgp-product-standard-2011 |\n| allocate_outputs | Evidence package, returned water and removed biomass | Count the accepted evidence package once. Where mixed work generates a separately supplied product of material value, first subdivide and document its actual recipient, quantity and function. If needed, use a justified physical relationship, with another documented relationship only when physical attribution is infeasible. Treat unmarketed effluent and waste solids according to actual custody and destination. Do not allocate by nutrient removal or credit hypothetical energy savings, biomass uses or other prospective substitution. | cec-wastewater-rd-2026; ghgp-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 250
+              line: 9
+              column: 1
+            end:
+              offset: 316
+              line: 9
+              column: 67
+          text: "# Research and development services in environmental biotechnology"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17548
+              line: 199
+              column: 1
+            end:
+              offset: 17588
+              line: 199
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26990"
+      family: "validation"
+      span:
+        start:
+          offset: 26990
+          line: 236
+          column: 1
+        end:
+          offset: 28507
+          line: 244
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | Commission and product | Confirm original research on the biological question, comparative observations at pilot scale, the named supplier and recipient, and the accepted package version. Separate routine treatment, facility planning, equipment design and industrial production. A public summary or publication listing is historical evidence, with recipient acceptance independently verified. | unsd-cpc3-81131; oecd-frascati-2015; cec-wastewater-rd-2026 |\n| validate_trial | Actual comparison and result | Check test and comparator scope, comparable periods and streams, source and sample lineage, limitations and the reproduced material comparison. Treat dissolved oxygen, TAN and possible mechanisms as distinct evidence. Reject any unsupported inference of quantified photosynthetic oxygen share, total nitrogen removal, permit compliance or equivalent full-scale performance. | cec-wastewater-rd-2026 |\n| validate_inventory | Actual foreground amounts and custody | Reconcile electricity and supplier or shared coverage, both arms and failed in-scope work, host transfer, experimental liquid and any actual separate biomass disposal. Keep internal circulation and estimates of avoided energy or future plant operation out of actual exchanges. Resolve or explicitly flag material unknown quantities, routes or flow identities. | cec-wastewater-rd-2026; ghgp-product-standard-2011; nist-si-energy |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 250
+              line: 9
+              column: 1
+            end:
+              offset: 316
+              line: 9
+              column: 67
+          text: "# Research and development services in environmental biotechnology"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26990
+              line: 236
+              column: 1
+            end:
+              offset: 27012
+              line: 236
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_research_trial"
+      identity_kind: "explicit"
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 8443
+          line: 76
+          column: 1
+        end:
+          offset: 8858
+          line: 76
+          column: 416
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_host_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 8859
+          line: 77
+          column: 1
+        end:
+          offset: 9474
+          line: 77
+          column: 616
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_observed_and_projected"
+      identity_kind: "explicit"
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 9475
+          line: 78
+          column: 1
+        end:
+          offset: 10054
+          line: 78
+          column: 580
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_trial"
+      identity_kind: "explicit"
+      unit_id: "normative_17548"
+      source_span:
+        start:
+          offset: 17661
+          line: 203
+          column: 1
+        end:
+          offset: 18137
+          line: 203
+          column: 477
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_suppliers"
+      identity_kind: "explicit"
+      unit_id: "normative_17548"
+      source_span:
+        start:
+          offset: 18138
+          line: 204
+          column: 1
+        end:
+          offset: 18578
+          line: 204
+          column: 441
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_17548"
+      source_span:
+        start:
+          offset: 18579
+          line: 205
+          column: 1
+        end:
+          offset: 19245
+          line: 205
+          column: 667
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26990"
+      source_span:
+        start:
+          offset: 27085
+          line: 240
+          column: 1
+        end:
+          offset: 27560
+          line: 240
+          column: 476
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_trial"
+      identity_kind: "explicit"
+      unit_id: "normative_26990"
+      source_span:
+        start:
+          offset: 27561
+          line: 241
+          column: 1
+        end:
+          offset: 28011
+          line: 241
+          column: 451
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_26990"
+      source_span:
+        start:
+          offset: 28012
+          line: 242
+          column: 1
+        end:
+          offset: 28505
+          line: 242
+          column: 494
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 7226
+          line: 61
+          column: 1
+        end:
+          offset: 7247
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 7275
+          line: 65
+          column: 1
+        end:
+          offset: 8370
+          line: 72
+          column: 200
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17548"
+      source_span:
+        start:
+          offset: 17548
+          line: 199
+          column: 1
+        end:
+          offset: 17588
+          line: 199
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26990"
+      source_span:
+        start:
+          offset: 26990
+          line: 236
+          column: 1
+        end:
+          offset: 27012
+          line: 236
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ae6d160ddc287463aafa73c9737165a3197a891b425da506b8ffd542f9dd305d"
+  generated_content_sha256: "sha256:79a017b896238363ecd7572917264055a481c9d4eb6ec43e46b7465e1832ec82"

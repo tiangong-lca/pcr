@@ -1,10 +1,638 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71151"
-  title: "Loan services for business purposes"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.loan-services-for-business-purposes"
+  classification_refs: "CPC 3.0 71151 Loan services for business purposes (narrower)"
+  covered_products: "One completed lender-side advance under a single unsecured business acquisition term facility"
+  excluded_products: "Unfunded commitments, revolving or secured credit, other advances, trade and consumer finance, separate acquisition advisory and securities issuance, merchant settlement, acquisition and borrower activities, and post-funding servicing"
+  representative_product: "One funded three-year unsecured acquisition term facility advance to a business borrower, with principal lenders and an administrative agent"
+  production_route: "Facility-specific credit assessment and documentation → draw and closing-condition checks → funding and reconciliation to proceeds made available under the selected facility"
+  market_state: "Advance delivered and funding reconciled"
+functional_unit:
+  what: "Deliver and reconcile an actually funded advance to a business borrower under one unsecured term facility for its identified business acquisition."
+  how_much: "One completed borrower-level advance under one facility."
+  how_well: "A facility-level record links the responsible lenders and authorized draw to evidence of closing conditions satisfied or formally waived and confirmed availability of the original proceeds for the same advance."
+  how_long_or_cycle: "From the earliest attributable case-specific lender work for the facility through reconciliation of original funding and confirmed availability to the borrower."
+  reference_flow_link: "funded_acquisition_term_advance"
+system_boundary:
+  rules:
+    - rule_id: boundary_funding
+      applies_to: "initial origination work and delivery"
+      rule: "Include case-specific lender assessment and facility preparation, review of the draw and closing evidence, funding instructions and lender operations needed to reconcile disbursement and establish availability to the borrower. Evidence of acquisition closing is an eligibility record. Stop when original funding and availability are reconciled and exclude later loan monitoring, interest billing, repayment, arrears, repricing and refinancing."
+      source_ids:
+        - unsd-cpc3-71151-2025
+        - sec-toro-term-agreement-2019
+        - sec-toro-acquisition-closing-2019
+        - sec-toro-q3-term-funding-2019
+    - rule_id: boundary_participants
+      applies_to: "lenders, agents and other providers"
+      rule: "Assign principal and administrative-agent activities by documented responsibility. Include each participating principal's eligible delivery work and the applicable agent or contracted work. An agent's coordination and each lender's contribution are components of the one borrower-level output. A lender- or agent-only inventory represents partial coverage of that output. Record the covered responsibilities and quantify or disclose gaps across the participating entities. Exclude standalone brokerage, acquisition advice and securities issuance, interbank operations serving other transactions, and the acquisition or operating activities of the borrower or acquired company."
+      source_ids:
+        - sec-toro-term-agreement-2019
+        - sec-toro-acquisition-closing-2019
+    - rule_id: boundary_resources
+      applies_to: "material environmental exchanges"
+      rule: "Include attributable utility use, equipment, digital infrastructure, materials, waste and releases for the selected work at lenders, agent and evidenced suppliers. Principal, funding transfers, commitments, interest, consideration and charges are financial records. Use them to verify the route, timing or provider roles where relevant and keep them outside physical inventory and allocation."
+      source_ids:
+        - sec-toro-term-agreement-2019
+        - sec-toro-q3-term-funding-2019
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "A business borrower requests an identified unsecured acquisition term facility and case-specific lender work begins."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Principal-lender and attributable agent work through reconciled funding of one identified unsecured acquisition term advance"
+  recursive_input_rule: "Include an evidenced contracted delivery activity once using compatible supplier inventory or documented constituent resources. Add constituent resources for uncovered work only."
+  upstream_dataset_requirement: "Match physical supplies, contracted services and equipment inventories to actual serving technology, site, period, supplier coverage and compatible units. Link applicable treatment for waste generated by the selected work, including treatment occurring after the funding cutoff."
+  disclosure: "Declare the facility, borrower and delivery roles, acquisition purpose, start and reconciled funding cutoff, other advances excluded, participating sites and providers, and allocation and coverage gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Funded unsecured business acquisition term loan advance service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "study-local facility and advance key"
+    - "business acquisition purpose"
+    - "unsecured term route and tenor"
+    - "role of each included lender and any agent or supplier"
+    - "first and final in-scope milestones"
+    - "actual funding and availability evidence"
+    - "duplicate and reversal screening at cutoff"
+    - "covered sites and activity period"
+    - "shared-resource drivers and coverage gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_funded_advance
+    applies_to: "funded_acquisition_term_advance"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one completed borrower-level output when cp_advance verifies original funding and availability under the selected facility. Consolidate lender contributions and duplicate or corrected transfer records for that advance. Classify pending, cancelled and fully reversed advances at cutoff as ineligible. Keep different facilities separate even when funded together at the same acquisition closing."
+process_map:
+  - id: acquisition_advance_delivery
+    name: "Originate, fund and reconcile one acquisition term advance"
+    inclusion: "required"
+    inclusion_condition: "Facility-specific lender activity and confirmed availability of original proceeds under one eligible unsecured term facility"
+    role: "foreground production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: acquisition_advance_delivery
+    label: "Originate, fund and reconcile one acquisition term advance"
+    inputs:
+      product:
+        - row_id: facility_electricity
+          role: "Facility electricity"
+          name: "Facility alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "When this work uses electricity at participating facilities, reconcile actual meter coverage by site and interval. For shared electricity, link the driver to the load. For example, use power-weighted runtime for a shared device pool with differing loads when the necessary measurements are available. Separate any supplier electricity already covered in a supplier inventory."
+          amount:
+            expression: "Attributable metered or reconciled electricity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_resources
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: laptop_share
+          role: "Laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Where staff use laptops for facility-specific assessment, document review or funding work, attribute the manufacture of the actual configurations by their evidenced share of productive use over service life. Account for operating electricity in the covering electricity or supplier inventory."
+          amount:
+            expression: "Attributable fraction of laptop manufacture per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_resources
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted virtual computing"
+          name: "Hosted virtual CPU computation service"
+          flow_type: "product"
+          property_unit: "Virtual CPU time / vCPU*h"
+          description: "When a provider delivers virtual compute for in-scope document verification or funding work, collect the actual usage by serving region and configuration. Match compatible capacity-time and document whether the service inventory covers power, equipment and cooling."
+          amount:
+            expression: "Compatible attributable virtual CPU capacity-time per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_resources
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: copy_paper
+          role: "Copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When participants actually use uncoated office copy paper for review or closing records, match those tasks to paper quantities. For collection by sheet count, use verified grammage and sheet size for the paper used."
+          amount:
+            expression: "Attributable mass of copy paper consumed per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_resources
+              source_ids:
+                - sec-toro-term-agreement-2019
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: funded_acquisition_term_advance
+          role: "Completed unsecured acquisition term advance"
+          name: "Funded unsecured business acquisition term loan advance service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the service when funding is reconciled to proceeds made available under the same facility."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_advance
+              source_ids:
+                - unsd-cpc3-71151-2025
+                - sec-toro-term-agreement-2019
+                - sec-toro-acquisition-closing-2019
+                - sec-toro-q3-term-funding-2019
+            ranges: []
+      waste:
+        - row_id: discarded_copy_paper
+          role: "Discarded office copy paper"
+          name: "Discarded uncoated office copy paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include the mass of separately identified uncoated copy paper discarded by participants during the in-scope work. Confirm the actual waste handling route and whether a supplier already reports its treatment."
+          amount:
+            expression: "Attributable mass of discarded copy paper per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_resources
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_by_activity
+    applies_to: "shared lender, agent and supplier resource pools"
+    rule: "Assign directly measured resources first. Subdivide residual pools by participating entity, task, site, resource and period. Use full corresponding drivers such as compatible active equipment time or measured compute workloads. Include other facilities, revolver, alternative deals and unsuccessful work in the denominator of any pool that serves them. Verify reconciliation to each source total and show the effect of a plausible alternative evidenced driver when material. Keep any remaining material attribution gap explicit."
+    source_ids:
+      - sec-toro-term-agreement-2019
+      - ghg-protocol-product-2011
+  - rule_id: allocate_single_advance
+    applies_to: "lender and agent inputs for a funded facility"
+    rule: "Sum compatible, nonoverlapping resource shares for the facility. Count the advance once across the participating principals and agent. Allocate genuinely shared work between term facilities using evidenced activity. Exclude contractual commitment percentages, amounts advanced, interest, fees and acquisition value as physical resource proxies."
+    source_ids:
+      - sec-toro-term-agreement-2019
+      - sec-toro-acquisition-closing-2019
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_advance
+      process_id: "acquisition_advance_delivery"
+      flow_role: "output eligibility and funding proof"
+      record_type: "redacted facility and funding milestone attestations"
+      raw_fields: "study-local facility and advance key, purpose, security status and term, principal and agent roles, start milestone, draw and conditions status, funding and availability attestations, cutoff, duplicate and reversal status"
+      collection_method: "Reconcile the signed facility, closing evidence and agent or bilateral lender confirmation of original funding made available. Review protected sources in place. Record only necessary redacted evidence and aggregate site or workload information. Keep account identifiers, transfer instructions, signed files, credit assessments and private bank records outside the dataset."
+      unit: "Item(s)"
+      frequency: "once per claimed advance, confirmed at cutoff"
+      temporal_coverage: "first attributable facility work through funding and availability reconciliation"
+      site_scope: "principal lenders and any agent responsible for funding and confirmation"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched facility and proceeds-availability attestations and duplicate and reversal reconciliation"
+    - protocol_id: cp_resources
+      process_id: "acquisition_advance_delivery"
+      flow_role: "physical resources and supplier coverage"
+      record_type: "metering, equipment usage, supplier reports, materials and waste records"
+      raw_fields: "study-local advance key or aggregated driver, entity and role, task, site, period, resource, source unit and total, attributable driver and full denominator, supplier scope, overlap and gaps"
+      collection_method: "Use meters and traceable de-identified task, equipment and supplier records. Match each physical quantity to the task and supplier scope. Verify allocation driver totals and paper size and grammage for any sheet count converted to mass. Reconcile documented absence, coverage gaps and overlaps."
+      unit: "source unit of each exchange"
+      frequency: "each task or measured resource interval"
+      temporal_coverage: "actual work contributing to the advance between start and cutoff"
+      site_scope: "lender, agent and actual third-party service locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "consistent activity logs and meter, asset, supplier or waste records with complete denominators and overlap reconciliation"
+  calculation_rules:
+    - id: inventory_per_advance
+      applies_to: "all inventory rows"
+      rule: "For each compatible physical exchange, sum direct quantities and deduplicated residual pool shares. For each residual pool multiply the total measured physical amount by the advance's measured share of the complete causal driver. For paper mass from sheet count multiply by verified sheet area and mass per unit area, converting to kg. Report each amount per reference flow. Count one completed advance under the selected facility and carry unresolved material quantities or shares as data gaps."
+      inputs:
+        - cp_advance
+        - cp_resources
+      output: "One qualifying advance and attributable quantities per reference flow, with coverage gaps"
+      source_ids:
+        - sec-toro-term-agreement-2019
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: dq_funding_proof
+      applies_to: "eligible product and cutoff"
+      requirement: "Check the acquisition purpose, unsecured term facility, distinct lending and agent roles, closing evidence and reconciled availability of original proceeds. Keep the minimum redacted milestone evidence needed for verification. Public filings demonstrate an actual historical route. Use separately verified activity data for a foreground model."
+      evidence: "cp_advance and redacted traceable facility and draw attestations"
+    - id: dq_inventory
+      applies_to: "resource representativeness and completeness"
+      requirement: "Verify unit, technology, location, period, driver coverage and supplier scope for each material exchange. Distinguish substantiated absence, omitted coverage and unresolved amount or exchange identity."
+      evidence: "cp_resources, source totals, driver reconciliation and supplier coverage records"
+validation_rules:
+  - rule_id: validate_advance
+    applies_to: "product eligibility and delivery"
+    rule: "Require evidence of the unsecured acquisition term facility, borrower purpose, lending principals, authorized draw and proceeds actually made available to the borrower. Exclude a signed but unfunded commitment, an unverified or fully reversed draw at cutoff, and borrowing under a separate revolver. Verify a funding cutoff before post-funding servicing or repayment enters the inventory."
+    source_ids:
+      - unsd-cpc3-71151-2025
+      - sec-toro-term-agreement-2019
+      - sec-toro-acquisition-closing-2019
+      - sec-toro-q3-term-funding-2019
+  - rule_id: validate_count_and_roles
+    applies_to: "reference output and participant attribution"
+    rule: "Check one linked reference output and one unique facility advance key. Reject multiple claimed service outputs for the same original advance based on lender contributions, agent transfers, retries or copies of records. Keep simultaneously funded separate facilities distinct and substantiate any provider roles that overlap."
+    source_ids:
+      - sec-toro-term-agreement-2019
+      - sec-toro-acquisition-closing-2019
+  - rule_id: validate_inventory_coverage
+    applies_to: "foreground and upstream inputs and outputs"
+    rule: "Verify sites, units, material quantities, causal denominators and overlap checks. Keep financial amounts outside physical exchanges. Treat missing material data or unresolved attribution as incomplete and require evidence of any asserted absence. Ensure the dataset excludes private case, account and credit records."
+    source_ids:
+      - sec-toro-term-agreement-2019
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "Attributional unit process for lender-side delivery of one funded unsecured business acquisition term advance, including attributable agent work"
+  downstream_use: "Assess environmental exchanges arising from delivering the scoped advance to a business borrower."
+  allowed_use: "Use verified case and physical activity records. Compare cases with equivalent facility route, delivery cutoff, participant scope, period, technologies and allocation."
+  excluded_use: "Whole loan-life impacts, credit or acquisition advice, financed emissions, impacts of the acquisition or acquired business, other loan or payment services, and representation of the full CPC 71151 category"
+  required_metadata: "Study-local facility and advance key, purpose, term and security status, actors and responsibilities, start and funding cutoff, sites, scope and data coverage"
+  required_quality_disclosure: "Report the funding and attribution evidence, public-source limits, unavailable physical data and unresolved native exchange identifiers, supplier overlaps, sensitivity and justified exclusions."
+  update_trigger: "Change in lending or funding route, agent roles, evidence of availability, cutoff, serving technologies or allocation and supplier coverage"
+data_sources:
+  - id: "unsd-cpc3-71151-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 383, subclass 71151](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=383)"
+    used_for: "Business lending and other credit services within the broader classification"
+  - id: "sec-toro-term-agreement-2019"
+    type: "literature"
+    reference: "[The Toro Company, executed Term Loan Credit Agreement, March 19, 2019, Exhibit 10.1, §§ 2.01–2.02, 4.01–4.02, 9.02–9.03 and 10.01, signature pages and Annex I](https://www.sec.gov/Archives/edgar/data/737758/000156459019008652/ttc-ex101_6.htm)"
+    used_for: "Separate lender commitments, administrative agent and principal roles, draw and closing evidence, allowed disbursement modes. The permitted modes do not identify the actual transfer channel, and the documentation requirements do not prove printing or other resource use."
+  - id: "sec-toro-acquisition-closing-2019"
+    type: "literature"
+    reference: "[The Toro Company, April 1, 2019 Form 8-K, Items 2.01 and 2.03](https://www.sec.gov/Archives/edgar/data/737758/000156459019010444/ttc-8k_20190401.htm)"
+    used_for: "Actual acquisition completion and full borrowing under two unsecured term facilities. Separately discloses the revolving draw. Gives no lender-level physical activity data."
+  - id: "sec-toro-q3-term-funding-2019"
+    type: "literature"
+    reference: "[The Toro Company, Form 10-Q for quarter ended August 2, 2019, Note 6, Term Loan Credit Agreement, pp. 18–19](https://www.sec.gov/Archives/edgar/data/737758/000073775819000023/ttc0802201910q.htm)"
+    used_for: "Both term facilities funded April 1 for the acquisition, unsecured status, and later prepayments as separate activities. Gives no physical resource inventory."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Boundary, data collection and quality, subdivision and causal allocation. Provides no term loan resource quantities or ranges."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0a5de28de717467c927622ccb7886e24056770c1ac1da65fc6a1396b7e32fc09"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6534"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6534
+          line: 57
+          column: 1
+        end:
+          offset: 9769
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A business borrower requests an identified unsecured acquisition term facility and case-specific lender work begins. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Principal-lender and attributable agent work through reconciled funding of one identified unsecured acquisition term advance |\n| recursive_input_rule | Include an evidenced contracted delivery activity once using compatible supplier inventory or documented constituent resources. Add constituent resources for uncovered work only. |\n| upstream_dataset_requirement | Match physical supplies, contracted services and equipment inventories to actual serving technology, site, period, supplier coverage and compatible units. Link applicable treatment for waste generated by the selected work, including treatment occurring after the funding cutoff. |\n| disclosure | Declare the facility, borrower and delivery roles, acquisition purpose, start and reconciled funding cutoff, other advances excluded, participating sites and providers, and allocation and coverage gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_funding` | initial origination work and delivery | Include case-specific lender assessment and facility preparation, review of the draw and closing evidence, funding instructions and lender operations needed to reconcile disbursement and establish availability to the borrower. Evidence of acquisition closing is an eligibility record. Stop when original funding and availability are reconciled and exclude later loan monitoring, interest billing, repayment, arrears, repricing and refinancing. | unsd-cpc3-71151-2025, sec-toro-term-agreement-2019, sec-toro-acquisition-closing-2019, sec-toro-q3-term-funding-2019 |\n| `boundary_participants` | lenders, agents and other providers | Assign principal and administrative-agent activities by documented responsibility. Include each participating principal's eligible delivery work and the applicable agent or contracted work. An agent's coordination and each lender's contribution are components of the one borrower-level output. A lender- or agent-only inventory represents partial coverage of that output. Record the covered responsibilities and quantify or disclose gaps across the participating entities. Exclude standalone brokerage, acquisition advice and securities issuance, interbank operations serving other transactions, and the acquisition or operating activities of the borrower or acquired company. | sec-toro-term-agreement-2019, sec-toro-acquisition-closing-2019 |\n| `boundary_resources` | material environmental exchanges | Include attributable utility use, equipment, digital infrastructure, materials, waste and releases for the selected work at lenders, agent and evidenced suppliers. Principal, funding transfers, commitments, interest, consideration and charges are financial records. Use them to verify the route, timing or provider roles where relevant and keep them outside physical inventory and allocation. | sec-toro-term-agreement-2019, sec-toro-q3-term-funding-2019, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 227
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 60
+          text: "# Unsecured business acquisition term loan advance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6534
+              line: 57
+              column: 1
+            end:
+              offset: 6555
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15527"
+      family: "allocation"
+      span:
+        start:
+          offset: 15527
+          line: 188
+          column: 1
+        end:
+          offset: 16826
+          line: 195
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_by_activity` | shared lender, agent and supplier resource pools | Assign directly measured resources first. Subdivide residual pools by participating entity, task, site, resource and period. Use full corresponding drivers such as compatible active equipment time or measured compute workloads. Include other facilities, revolver, alternative deals and unsuccessful work in the denominator of any pool that serves them. Verify reconciliation to each source total and show the effect of a plausible alternative evidenced driver when material. Keep any remaining material attribution gap explicit. | sec-toro-term-agreement-2019, ghg-protocol-product-2011 |\n| `allocate_single_advance` | lender and agent inputs for a funded facility | Sum compatible, nonoverlapping resource shares for the facility. Count the advance once across the participating principals and agent. Allocate genuinely shared work between term facilities using evidenced activity. Exclude contractual commitment percentages, amounts advanced, interest, fees and acquisition value as physical resource proxies. | sec-toro-term-agreement-2019, sec-toro-acquisition-closing-2019, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 227
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 60
+          text: "# Unsecured business acquisition term loan advance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15527
+              line: 188
+              column: 1
+            end:
+              offset: 15567
+              line: 188
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21042"
+      family: "validation"
+      span:
+        start:
+          offset: 21042
+          line: 217
+          column: 1
+        end:
+          offset: 22633
+          line: 225
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_advance` | product eligibility and delivery | Require evidence of the unsecured acquisition term facility, borrower purpose, lending principals, authorized draw and proceeds actually made available to the borrower. Exclude a signed but unfunded commitment, an unverified or fully reversed draw at cutoff, and borrowing under a separate revolver. Verify a funding cutoff before post-funding servicing or repayment enters the inventory. | unsd-cpc3-71151-2025, sec-toro-term-agreement-2019, sec-toro-acquisition-closing-2019, sec-toro-q3-term-funding-2019 |\n| `validate_count_and_roles` | reference output and participant attribution | Check one linked reference output and one unique facility advance key. Reject multiple claimed service outputs for the same original advance based on lender contributions, agent transfers, retries or copies of records. Keep simultaneously funded separate facilities distinct and substantiate any provider roles that overlap. | sec-toro-term-agreement-2019, sec-toro-acquisition-closing-2019 |\n| `validate_inventory_coverage` | foreground and upstream inputs and outputs | Verify sites, units, material quantities, causal denominators and overlap checks. Keep financial amounts outside physical exchanges. Treat missing material data or unresolved attribution as incomplete and require evidence of any asserted absence. Ensure the dataset excludes private case, account and credit records. | sec-toro-term-agreement-2019, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 227
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 60
+          text: "# Unsecured business acquisition term loan advance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21042
+              line: 217
+              column: 1
+            end:
+              offset: 21064
+              line: 217
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_funding"
+      identity_kind: "explicit"
+      unit_id: "normative_6534"
+      source_span:
+        start:
+          offset: 7785
+          line: 72
+          column: 1
+        end:
+          offset: 8412
+          line: 72
+          column: 628
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_participants"
+      identity_kind: "explicit"
+      unit_id: "normative_6534"
+      source_span:
+        start:
+          offset: 8413
+          line: 73
+          column: 1
+        end:
+          offset: 9223
+          line: 73
+          column: 811
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6534"
+      source_span:
+        start:
+          offset: 9224
+          line: 74
+          column: 1
+        end:
+          offset: 9767
+          line: 74
+          column: 544
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_by_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_15527"
+      source_span:
+        start:
+          offset: 15640
+          line: 192
+          column: 1
+        end:
+          offset: 16306
+          line: 192
+          column: 667
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_single_advance"
+      identity_kind: "explicit"
+      unit_id: "normative_15527"
+      source_span:
+        start:
+          offset: 16307
+          line: 193
+          column: 1
+        end:
+          offset: 16824
+          line: 193
+          column: 518
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_advance"
+      identity_kind: "explicit"
+      unit_id: "normative_21042"
+      source_span:
+        start:
+          offset: 21137
+          line: 221
+          column: 1
+        end:
+          offset: 21704
+          line: 221
+          column: 568
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_count_and_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_21042"
+      source_span:
+        start:
+          offset: 21705
+          line: 222
+          column: 1
+        end:
+          offset: 22175
+          line: 222
+          column: 471
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_21042"
+      source_span:
+        start:
+          offset: 22176
+          line: 223
+          column: 1
+        end:
+          offset: 22631
+          line: 223
+          column: 456
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6534"
+      source_span:
+        start:
+          offset: 6534
+          line: 57
+          column: 1
+        end:
+          offset: 6555
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6534"
+      source_span:
+        start:
+          offset: 6583
+          line: 61
+          column: 1
+        end:
+          offset: 7712
+          line: 68
+          column: 220
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15527"
+      source_span:
+        start:
+          offset: 15527
+          line: 188
+          column: 1
+        end:
+          offset: 15567
+          line: 188
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21042"
+      source_span:
+        start:
+          offset: 21042
+          line: 217
+          column: 1
+        end:
+          offset: 21064
+          line: 217
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0a5de28de717467c927622ccb7886e24056770c1ac1da65fc6a1396b7e32fc09"
+  generated_content_sha256: "sha256:b9c5f2450f6154def1a74cd1cd2ba8c794d0b1bea1d7bf32c574e46a19b1ee17"

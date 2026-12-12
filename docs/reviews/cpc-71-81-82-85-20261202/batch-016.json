@@ -1,0 +1,968 @@
+{
+  "batch": "batch-016",
+  "integrationBase": "be62ccb8196f14ff2bea4b5321ce0df8fe4e67aa",
+  "frozenInventorySha256": "fadbb94be887df095c362937e5388ff20b6d65168455f9db1b0b52c9affe8805",
+  "decisions": [
+    {
+      "code": "71523",
+      "label": "Processing and clearing services of securities transactions",
+      "pcrId": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.processing-and-clearing-services-of-securities-transactions",
+      "directory": "library/pcrs/financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0/financial-and-related-services/processing-and-clearing-services-of-securities-transactions",
+      "author": {
+        "commit": "001d4eaf31d2a38ceb84e6e38121980c09217ef3",
+        "baseline": "fd13a26f9f6a948fcb76602e9a27cdfbf7345625",
+        "fileSha256": {
+          "manifest.yaml": "544264bcf2c6d98a634d798f377688e9b9bf21f8fcf05faf2467a8115f261138",
+          "pcr.en-US.md": "0fe5bd7f7d2334c3bb9dda799a01d0aa1e8dfea1f8e30500c1422190b8bc6a9f",
+          "pcr.zh-CN.md": "e1239bafc65ac3d478cce77a29ca33fb8116cbacaada9c0596d6d6e0ebefb0de",
+          "structured.yaml": "f0fc5144dce6e0495b461153810636565fba154c54f0dfe3a5ea6711184ca2d4"
+        },
+        "taskId": "01a23782-b368-7d13-a7b2-c34f03c9de06",
+        "turnId": "01a23782-b393-78f1-a8ef-3b204e1457f7",
+        "model": "gpt-6.2-sol",
+        "reasoning": "high",
+        "pcrCheckSha256": "f6885bb5f50ca4f5cb6e06622993d19d31c0d74bd289918c104fdb5ba8be6f89"
+      },
+      "lifecycle": {
+        "status": "candidate",
+        "maturity": "authored_methodology",
+        "zhCN": "aligned",
+        "scientificReview": "pending"
+      },
+      "review": {
+        "code": "71523",
+        "outcome": "accept",
+        "authorCommit": "001d4eaf31d2a38ceb84e6e38121980c09217ef3",
+        "authorFiles": {
+          "manifest.yaml": "544264bcf2c6d98a634d798f377688e9b9bf21f8fcf05faf2467a8115f261138",
+          "pcr.en-US.md": "0fe5bd7f7d2334c3bb9dda799a01d0aa1e8dfea1f8e30500c1422190b8bc6a9f",
+          "pcr.zh-CN.md": "e1239bafc65ac3d478cce77a29ca33fb8116cbacaada9c0596d6d6e0ebefb0de",
+          "structured.yaml": "f0fc5144dce6e0495b461153810636565fba154c54f0dfe3a5ea6711184ca2d4"
+        },
+        "scope": "NSCC 连续净额结算系统为交易场所或其他授权提交者事先匹配的普通股标准现货交易提供的一份已对账中央对手方日服务，覆盖选定证券的全部成员净额组或完整范围。",
+        "classification": "UNSD 71523 包含计算机化证券清算与结算。限定为清算、保证及净额和可追溯交割指令，区分 71521 执行及价格形成、DTC 实际划转和独立证券托管，并排除同设施中的非普通股资产及非 CNS 流程。",
+        "method": "对账授权锁定交易的实际核验与保证、开闭仓余额、有效指令交付、履约状态、已知滞留及跨日记录。存在可解释的未交割头寸不取消已完成的日期服务，缺失足够成员覆盖或解释及交付证据则不计。把全净额组先调节再抽取范围，不使用持仓、价格与合同金额充当实物驱动。覆盖情景内实际核心、冗余、灾备、冷却和运营资源并剔除供应商边界重叠，说明范围及规格。",
+        "limits": "DTCC 2025-04-23 公布的 4 月 7 日数量与 4 月 9 日金额属于不同日期全 NSCC 范围。SEC 原始 ZIP 在两个交割日证实一项普通股存在 CNS 余额，但累计未交割记录无法确定新增、交易日、年龄、成员层归属、个案闭环或实物数量。需取得同一时间与边界的运营证据。候选科学审查待定。",
+        "sources": [
+          {
+            "url": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=390",
+            "locator": "实 PDF pp.389–390",
+            "claim": "证券交易执行及后台计算机化清算归属分别可证。"
+          },
+          {
+            "url": "https://www.dtcc.com/press-releases/2025/dtcc-processes-record-volumes-across-services-amid-market-volatility",
+            "locator": "2025-04-23 NSCC 段",
+            "claim": "所述日期系统确有实际清算活动，合计运营数字不提供产品子集口径。"
+          },
+          {
+            "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202504a.zip",
+            "locator": "cnsfails202504a 原 ZIP SHA-256 cb0542b252fe59187c7d51443d71114416eec48acd89151c69e049025b029958，CUSIP 037833100，20250407 和 20250409",
+            "claim": "独立复现 Apple 普通股 2,652 和 74,853 股未交割净余额，只确认这些日期存在 CNS 记录。"
+          },
+          {
+            "url": "https://www.sec.gov/files/rules/sro/nscc/2025/34-103390.pdf#page=3",
+            "locator": "正式公告 34-103390，II.A，实 pp.2–4",
+            "claim": "按证券和参与者进行合格净额、多日开放头寸、清算与存托职责界面。公告发布日期晚于案例日期，要求研究者依据对应时期规则。"
+          },
+          {
+            "url": "https://files.dtcc.com/download/assets/DTCC-Annual-Financial-Statement-2025.pdf/c077a934957a11f19784c258faf12821#page=51",
+            "locator": "2025 年审计合并财报 Note 20，NSCC",
+            "claim": "事先匹配提交的保证节点通常为交易核验、净额后监控与未交割保留。"
+          }
+        ],
+        "reviewedAtUtc": "2026-12-02T16:19:53Z"
+      },
+      "finalFileSha256": {
+        "manifest.yaml": "4ffafd40f85137ff77bcc606237f50d5ea257a21d5879b6e23f9f6a8bd2210dc",
+        "pcr.en-US.md": "0fe5bd7f7d2334c3bb9dda799a01d0aa1e8dfea1f8e30500c1422190b8bc6a9f",
+        "pcr.zh-CN.md": "e1239bafc65ac3d478cce77a29ca33fb8116cbacaada9c0596d6d6e0ebefb0de",
+        "structured.yaml": "f0fc5144dce6e0495b461153810636565fba154c54f0dfe3a5ea6711184ca2d4"
+      },
+      "edge": {
+        "code": "71523",
+        "label": "Processing and clearing services of securities transactions",
+        "pcr_id": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.processing-and-clearing-services-of-securities-transactions",
+        "mapping_type": "narrower",
+        "confidence": "reviewed",
+        "acceptance": {
+          "status": "accepted",
+          "decided_by": "codex-cpc-71-81-82-85-controller",
+          "decided_at_utc": "2026-12-02T16:19:53Z",
+          "decision_ref": "docs/reviews/cpc-71-81-82-85-20261202/batch-016.md#cpc-71523"
+        }
+      }
+    },
+    {
+      "code": "71541",
+      "label": "Trust services",
+      "pcrId": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.trust-services",
+      "directory": "library/pcrs/financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0/financial-and-related-services/trust-services",
+      "author": {
+        "commit": "cf08062bd353681e6a28c4417c23ae694b9589b6",
+        "baseline": "6df7a8b96ee30f5519153bdde0fbfa9859446e3c",
+        "fileSha256": {
+          "manifest.yaml": "e7fbaefceb331a40d43d2ea9eae59122e4bbcd662ad1409aca1a8d21e8d8c05f",
+          "pcr.en-US.md": "1daeae790226284be3139f832999c600772d50f9f9e8fcc530df9c99fdb13df9",
+          "pcr.zh-CN.md": "65b2012f613f4e1dfcb3626d4d0f8c35a7faa7709f26bc1f225b09f3d04a4ecb",
+          "structured.yaml": "6254dcd4317e5c106448a94da1e28e79658eee265cec3f94075662ae5fb252a7"
+        },
+        "taskId": "01a2378e-84b8-7ce3-a714-96ba02cf3b5b",
+        "turnId": "01a2378e-84df-76e2-bfd8-8f2a4433f0ab",
+        "model": "gpt-6.2-sol",
+        "reasoning": "high",
+        "pcrCheckSha256": "952c3b18a53163a77acb6c330239d73b5a0bd3da4715d6e8a0eaf39ffc2dc8ea"
+      },
+      "lifecycle": {
+        "status": "candidate",
+        "maturity": "authored_methodology",
+        "zhCN": "aligned",
+        "scientificReview": "pending"
+      },
+      "review": {
+        "code": "71541",
+        "outcome": "accept",
+        "authorCommit": "cf08062bd353681e6a28c4417c23ae694b9589b6",
+        "authorFiles": {
+          "manifest.yaml": "e7fbaefceb331a40d43d2ea9eae59122e4bbcd662ad1409aca1a8d21e8d8c05f",
+          "pcr.en-US.md": "1daeae790226284be3139f832999c600772d50f9f9e8fcc530df9c99fdb13df9",
+          "pcr.zh-CN.md": "65b2012f613f4e1dfcb3626d4d0f8c35a7faa7709f26bc1f225b09f3d04a4ecb",
+          "structured.yaml": "6254dcd4317e5c106448a94da1e28e79658eee265cec3f94075662ae5fb252a7"
+        },
+        "scope": "公开报告的美国非经营性法定特许权收益信托在同一有效受托委任下的一完整财年行政受托管理，包含账簿核对、分配或经授权暂缓及期末申报交付。",
+        "classification": "CPC 71541 收录信托管理和受托行政服务。已区分证券保管 71542、主动投资配置 71530、独立注册地受托代表及底层资产经营。",
+        "method": "核验有效委任、权益或净收益款、信托会计期间、分配周期与截止、授权的留存、计划实际交付边界。将外采审计等已核对供应商和受托人自营办公、计算、托管和必要耗材分账。不得将权益、现金、费用、储备或底层资产吞吐量作物理清单。现有负净收益期间和实际已付分配按不同事件状态处理。",
+        "limits": "年报原件证明受托服务与实际报酬、真实分配和公开接收。交付私人受益人及每一前景资源账需研究者核对，公开证据不能逐项确定设备或供应范围。科学审批待定。",
+        "sources": [
+          {
+            "url": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=390",
+            "locator": "实体 p.390，71541、71542",
+            "claim": "独立信托管理及受托人在授权范围内的活动。"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1520048/000110465926033412/tm269527d1_10k.htm",
+            "locator": "FY2025 10-K Item 1、7、8 Note 5、11、14",
+            "claim": "2025 和 2024 实际支付管理费与可报销费用的披露、实际分配及不付款期间与独立审计。"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1520048/000095012311096544/d85587exv3w1.htm",
+            "locator": "原签署 2011 信托协议 Arts III、V、VII",
+            "claim": "受托主体、不同角色、实际职责、报酬和期末义务。"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1520048/000110465918056914/a18-30044_1ex3d1.htm",
+            "locator": "实际第二修订，preamble 及 §§1–2",
+            "claim": "旧名称至 Permianville 的连续性及当事方。"
+          }
+        ],
+        "reviewedAtUtc": "2026-12-02T16:31:55Z"
+      },
+      "finalFileSha256": {
+        "manifest.yaml": "46fbe0a52196cba3e7bf5ec516096419ef89d71688916984b93d0a76dd833f9e",
+        "pcr.en-US.md": "1daeae790226284be3139f832999c600772d50f9f9e8fcc530df9c99fdb13df9",
+        "pcr.zh-CN.md": "65b2012f613f4e1dfcb3626d4d0f8c35a7faa7709f26bc1f225b09f3d04a4ecb",
+        "structured.yaml": "6254dcd4317e5c106448a94da1e28e79658eee265cec3f94075662ae5fb252a7"
+      },
+      "edge": {
+        "code": "71541",
+        "label": "Trust services",
+        "pcr_id": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.trust-services",
+        "mapping_type": "narrower",
+        "confidence": "reviewed",
+        "acceptance": {
+          "status": "accepted",
+          "decided_by": "codex-cpc-71-81-82-85-controller",
+          "decided_at_utc": "2026-12-02T16:31:55Z",
+          "decision_ref": "docs/reviews/cpc-71-81-82-85-20261202/batch-016.md#cpc-71541"
+        }
+      },
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review_status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ]
+    },
+    {
+      "code": "81122",
+      "label": "Research and development services in chemical engineering",
+      "pcrId": "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-chemical-engineering",
+      "directory": "library/pcrs/business-and-production-services/research-and-development-services/research-and-development-services-in-chemical-engineering",
+      "author": {
+        "commit": "447e5312bb2cba37825ce9220ffc7f7302ef3bc2",
+        "baseline": "fd13a26f9f6a948fcb76602e9a27cdfbf7345625",
+        "fileSha256": {
+          "manifest.yaml": "ce6d9e0f25e555c9bc8101ca84d054f45e3999b8a419aac4ec77417db101526c",
+          "pcr.en-US.md": "80f842f834c7091d7bc5400c4dd02df72ba1718976a47b938ddaf3556670aa03",
+          "pcr.zh-CN.md": "cc45dd5f715a756268d1d3d7b193569be0e3ac65cb19ae48f2f182c670d0b667",
+          "structured.yaml": "96e843ddeebad89237a40e176aae65b2960383f715af1ba2ed9fd255a610d054"
+        },
+        "taskId": "01a23785-a8a6-7532-b1c6-3e37e22cf3b5",
+        "turnId": "01a23785-a8d1-7f60-9f0f-f50e12258c4e",
+        "model": "gpt-6.2-sol",
+        "reasoning": "high",
+        "pcrCheckSha256": "57bba4572cdb7f9acb656335bd5fe831a8600b2f504c0189da56a6e972ecff02"
+      },
+      "lifecycle": {
+        "status": "candidate",
+        "maturity": "authored_methodology",
+        "zhCN": "aligned",
+        "scientificReview": "pending"
+      },
+      "review": {
+        "code": "81122",
+        "outcome": "accept",
+        "authorCommit": "447e5312bb2cba37825ce9220ffc7f7302ef3bc2",
+        "authorFiles": {
+          "manifest.yaml": "ce6d9e0f25e555c9bc8101ca84d054f45e3999b8a419aac4ec77417db101526c",
+          "pcr.en-US.md": "80f842f834c7091d7bc5400c4dd02df72ba1718976a47b938ddaf3556670aa03",
+          "pcr.zh-CN.md": "cc45dd5f715a756268d1d3d7b193569be0e3ac65cb19ae48f2f182c670d0b667",
+          "structured.yaml": "96e843ddeebad89237a40e176aae65b2960383f715af1ba2ed9fd255a610d054"
+        },
+        "scope": "一份具名外部接收方首次验收的受托液体溶剂燃烧后 CO₂ 捕集化工研发包，将实际的吸收与再生台架实验及相同运行证据约束下的动态模型配对。",
+        "classification": "CPC 3.0 81122 明确包括碳捕集、反应和分离过程的化工研发。以化工流程动态分离和再生为实验问题，区分 81113 纯计算、81125 环境评估、商用捕集运行及普通生产和部署。",
+        "method": "界定受托研究要求与实际试验两条可比路线、装置和运行记录、调整与失败、建模物质和计算服务；用实际气体碳源和去向、溶剂消耗或处理、能量、供水及条件性排放建立余量对账，按实际接收包归一。公开 98% 台架实验与独立情景标签分开。核心数量保持真实测量与归属，区别已供应及循环的溶剂、装置利用和实际废物处理。",
+        "limits": "DOE 保管报告中具名提交负责人及 2022-12-30 的提交日期、实际工程记录及不达实验模型外推。原件未证明采购或合同项的版本化正式验收、实物完整清单或后续大规模装置。用个案真实记录验证适用性及排放和处理路径。科学审批待定。",
+        "sources": [
+          {
+            "url": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=405",
+            "locator": "实页 p.405，81122",
+            "claim": "碳捕集工程和分离技术的工程研发边界。"
+          },
+          {
+            "url": "https://www.osti.gov/servlets/purl/2283073",
+            "locator": "封面，印刷 pp.4–8、9–13、15；SHA-256 af53d36be6b22a821ebd16f4872798ba86b8213382fffe4b7ec7d8e08ed79323",
+            "claim": "RTI 为 DOE/ARPA-E 的实际 Phase 1 台架和配套模型，并记录模型偏差、提交、场景预测及另获后续资助。"
+          },
+          {
+            "url": "https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_FLECCS.pdf",
+            "locator": "FLECCS 获选项目 RTI 段，实页 p.1",
+            "claim": "政府奖项说明及技术问题，按最终实际报告区分原计划和执行。"
+          }
+        ],
+        "reviewedAtUtc": "2026-12-02T16:19:54Z"
+      },
+      "finalFileSha256": {
+        "manifest.yaml": "4c78d3b79b3c044602595b8354f8fb44e2a6e29d7cb4f14e4c102f831f34ecad",
+        "pcr.en-US.md": "80f842f834c7091d7bc5400c4dd02df72ba1718976a47b938ddaf3556670aa03",
+        "pcr.zh-CN.md": "cc45dd5f715a756268d1d3d7b193569be0e3ac65cb19ae48f2f182c670d0b667",
+        "structured.yaml": "96e843ddeebad89237a40e176aae65b2960383f715af1ba2ed9fd255a610d054"
+      },
+      "edge": {
+        "code": "81122",
+        "label": "Research and development services in chemical engineering",
+        "pcr_id": "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-chemical-engineering",
+        "mapping_type": "narrower",
+        "confidence": "reviewed",
+        "acceptance": {
+          "status": "accepted",
+          "decided_by": "codex-cpc-71-81-82-85-controller",
+          "decided_at_utc": "2026-12-02T16:19:54Z",
+          "decision_ref": "docs/reviews/cpc-71-81-82-85-20261202/batch-016.md#cpc-81122"
+        }
+      },
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review",
+            "status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ]
+    },
+    {
+      "code": "81129",
+      "label": "Research and development services in other engineering",
+      "pcrId": "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-other-engineering",
+      "directory": "library/pcrs/business-and-production-services/research-and-development-services/research-and-development-services-in-other-engineering",
+      "author": {
+        "commit": "7e186267b0f32c5fa877a32b4f31709a3d5bce77",
+        "baseline": "6df7a8b96ee30f5519153bdde0fbfa9859446e3c",
+        "fileSha256": {
+          "manifest.yaml": "78aa9298eb4aff4a9c6f351330f05c7f6363c82102ac7be907612e5964c83d41",
+          "pcr.en-US.md": "281dcaf9c0725475f2186617bb991222b466a77625e547df85f040d185f17af1",
+          "pcr.zh-CN.md": "ea8a19c0d6ecd71c5a799c1041254354377dc0084355be085cd738c48ca8f898",
+          "structured.yaml": "62930a7774aef3888b554ab7f665be035db9b85147637854b2e22d92c35cf271"
+        },
+        "taskId": "01a2378e-ab41-7233-a024-68b7f65541ef",
+        "turnId": "01a2378e-ab64-7581-a82e-9303b9cd424d",
+        "model": "gpt-6.2-sol",
+        "reasoning": "high",
+        "pcrCheckSha256": "0358e791c760332356bdc78a71af75fd9827c2156d9750d6265035f6651ae81f"
+      },
+      "lifecycle": {
+        "status": "candidate",
+        "maturity": "authored_methodology",
+        "zhCN": "aligned",
+        "scientificReview": "pending"
+      },
+      "review": {
+        "code": "81129",
+        "outcome": "accept",
+        "authorCommit": "7e186267b0f32c5fa877a32b4f31709a3d5bce77",
+        "authorFiles": {
+          "manifest.yaml": "78aa9298eb4aff4a9c6f351330f05c7f6363c82102ac7be907612e5964c83d41",
+          "pcr.en-US.md": "281dcaf9c0725475f2186617bb991222b466a77625e547df85f040d185f17af1",
+          "pcr.zh-CN.md": "ea8a19c0d6ecd71c5a799c1041254354377dc0084355be085cd738c48ca8f898",
+          "structured.yaml": "62930a7774aef3888b554ab7f665be035db9b85147637854b2e22d92c35cf271"
+        },
+        "scope": "为具名接受方开展并经版本验收的农业工程研发成果包，限田间试验支持的中心支轴变量灌溉感知、调度和分区控制集成。",
+        "classification": "CPC 81129 明确包含农业工程。未解决的对象是支轴灌溉系统在特定作物场景的实际集成性能。常规种植、设备生产、通用仪器学、电子或纯计算方法、非研发部署及独立许可分开。",
+        "method": "核对协议、场地、作物条件、现场设备与实际研究，区分不供水的扫描和实施灌溉的运行，归属实验作业用水、抽水净用电、可复核现场仪器、安装与数据分析。控制或农场共有负荷因果分拆，研究与生产物料互斥，拒绝以实测产量提升或场外灌溉模拟作交换。",
+        "limits": "USDA 和原论文证实真正安装、扫描和实施，FLC 明确 Valmont 集成技术转移及第三协定下田间测试。2018 许可与 2020 Florence 出版是分别发生的证据；特定 Florence 项目交付版本签验、完整前景和全部交换仍需补齐。科学审批待定。",
+        "sources": [
+          {
+            "url": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=406",
+            "locator": "实体 p.406，81129",
+            "claim": "农业工程研发及界定实际技术问题。"
+          },
+          {
+            "url": "https://www.ars.usda.gov/research/project?accnNo=432460&fy=2017",
+            "locator": "FY2017 6082-13000-010-00D Progress Report sub-objective 1a",
+            "claim": "Bushland 实际合作研发与 Florence 实际传感、制图和实施作业的边界。"
+          },
+          {
+            "url": "https://www.ars.usda.gov/ARSUserFiles/60820500/Manuscripts/2020/Man1097.pdf",
+            "locator": "Stone et al. 2020, 印刷 pp.1296–1297、1302–1303",
+            "claim": "2016–2019 Florence 完成的实际分区灌溉、试验仪器和不灌水扫描。"
+          },
+          {
+            "url": "https://federallabs.org/flc-highlights/awards/sensor-based-variable-rate-irrigation-control-increases-crop-water-productivity-e5e3acd80aaa61181e17c9b9f0c44656",
+            "locator": "2020 Award, Valmont transfer 第三 CRADA 段",
+            "claim": "实际技术转移及伙伴；温度和土壤传感器的分别合作范围不能互相代入。"
+          }
+        ],
+        "reviewedAtUtc": "2026-12-02T16:31:56Z"
+      },
+      "finalFileSha256": {
+        "manifest.yaml": "c22fc787bc263d7c92f64df9065e608384b05f68f2df48c00aa1e900447dfd24",
+        "pcr.en-US.md": "281dcaf9c0725475f2186617bb991222b466a77625e547df85f040d185f17af1",
+        "pcr.zh-CN.md": "ea8a19c0d6ecd71c5a799c1041254354377dc0084355be085cd738c48ca8f898",
+        "structured.yaml": "62930a7774aef3888b554ab7f665be035db9b85147637854b2e22d92c35cf271"
+      },
+      "edge": {
+        "code": "81129",
+        "label": "Research and development services in other engineering",
+        "pcr_id": "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-other-engineering",
+        "mapping_type": "narrower",
+        "confidence": "reviewed",
+        "acceptance": {
+          "status": "accepted",
+          "decided_by": "codex-cpc-71-81-82-85-controller",
+          "decided_at_utc": "2026-12-02T16:31:56Z",
+          "decision_ref": "docs/reviews/cpc-71-81-82-85-20261202/batch-016.md#cpc-81129"
+        }
+      }
+    },
+    {
+      "code": "85514",
+      "label": "Intermediation services for wholesale trade of household appliances, articles and equipment",
+      "pcrId": "pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-household-appliances-articles-and-equipment",
+      "directory": "library/pcrs/business-and-production-services/support-services/intermediation-services-for-wholesale-trade-of-household-appliances-articles-and-equipment",
+      "author": {
+        "commit": "55d9f06b8c24b0624588532ed714e92c5aeedafd",
+        "baseline": "fd13a26f9f6a948fcb76602e9a27cdfbf7345625",
+        "fileSha256": {
+          "manifest.yaml": "4204f811fdfad715935c9d6f4e89a3a72fa5f02ded6e526efc065476860d499e",
+          "pcr.en-US.md": "30fc81446bf8ff343ebaa6024f0be645f7a6414d72e0feff71a57ceab9e7a33e",
+          "pcr.zh-CN.md": "d217bc33e6b52f515fae041835d4ab3b4836edf44f01a33786bbabbcff793aa1",
+          "structured.yaml": "b1ecc79e38e1a2e62db120dfcdcc05fe7fb61f867b7f6726936d95484874e35e"
+        },
+        "taskId": "01a23784-cda2-7672-b82a-0dd0f66652c8",
+        "turnId": "01a23784-cdcd-7d30-9887-a372d94f47fd",
+        "model": "gpt-6.2-sol",
+        "reasoning": "high",
+        "pcrCheckSha256": "978ff6c1dfb67645f2291fed383646f26fa2f4c6648f191fb0f53a4fcb1f13cc"
+      },
+      "lifecycle": {
+        "status": "candidate",
+        "maturity": "authored_methodology",
+        "zhCN": "aligned",
+        "scientificReview": "pending"
+      },
+      "review": {
+        "code": "85514",
+        "outcome": "accept",
+        "authorCommit": "55d9f06b8c24b0624588532ed714e92c5aeedafd",
+        "authorFiles": {
+          "manifest.yaml": "4204f811fdfad715935c9d6f4e89a3a72fa5f02ded6e526efc065476860d499e",
+          "pcr.en-US.md": "30fc81446bf8ff343ebaa6024f0be645f7a6414d72e0feff71a57ceab9e7a33e",
+          "pcr.zh-CN.md": "d217bc33e6b52f515fae041835d4ab3b4836edf44f01a33786bbabbcff793aa1",
+          "structured.yaml": "b1ecc79e38e1a2e62db120dfcdcc05fe7fb61f867b7f6726936d95484874e35e"
+        },
+        "scope": "美国平台独立为具名卖家和合格企业转售买家撮合一批同条件类别的家用大型电器清算拍卖，要求可对账的受让裁定、款项、平台报酬、交接和争议闭环。",
+        "classification": "CPC 3.0 85514 涵盖家用电器等产品的批发交易中介，方法以卖家自持商品、独立平台、已实际有偿拍卖的指定条件大型电器批为界。自营转售、零售、混品、单独货运、维修与终端处置另行归属。",
+        "method": "以稳定凭证关联拍卖、真实授标、买卖款与独立费用、最终清单和货物移交及异常处理。按完成批归一化，重复刊登与有证据的未完结作业留在相匹配的资源分子。把平台自办办公室、主机、数据、支付和可证明属于中介的处理资源归属到实际范围。货物的制造、使用和纯运输不随平台撮合计入。",
+        "limits": "Lowe’s 独立归档的两个拍卖明确列出结束，公开展示不同批量、大类状态、模型明细和费用类别。Camden 访谈对 Lowe’s 渠道的实际采购提供独立买方口述，不能对应这两个具体批。公开页面缺少授标、收费对账、最终入货记录及实物使用；依赖个案实际证据，科学审查待定。",
+        "sources": [
+          {
+            "url": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=450",
+            "locator": "实体 p.450，85514 与相邻批发中介子类",
+            "claim": "同类家用电器批发中介边界。"
+          },
+          {
+            "url": "https://bstock.com/lowes/auction/auction/view/id/11463/",
+            "locator": "#11463 标题、结束和单列费率面板",
+            "claim": "2026-02-26 Tracy 装货端曾列出 36 台家用冰箱/冷冻柜并结束拍卖；显示平台费用类别。"
+          },
+          {
+            "url": "https://bstock.com/buy/listings/details/6afc745a54510b4dac19e59b",
+            "locator": "Hayward 69884-LJ9-T58M，明细与收盘栏",
+            "claim": "独立另一批，2026-11-19 收盘及 47 笔出价，公开汇总型号和状态；最终明细及货物签收需实证。"
+          },
+          {
+            "url": "https://bstock.com/lowes/terms-of-purchase/",
+            "locator": "Lowe’s 条款 §§1–5，核对适用于真实项目的版本",
+            "claim": "Lowe’s 货物主责与平台、成交后付款与货物交接责任。"
+          },
+          {
+            "url": "https://bstock.com/blog/buyer-spotlight-jeff-miars-camden-appliances/",
+            "locator": "买方访谈关于实际采购来源段",
+            "claim": "具名企业实际通过 B-Stock 的 Lowe’s 等渠道采购转售用电器，未将具体订单与本两批关联。"
+          }
+        ],
+        "reviewedAtUtc": "2026-12-02T16:19:53Z"
+      },
+      "finalFileSha256": {
+        "manifest.yaml": "9d5879885e547fe860e0e74efc29fc863db8f0fe504b7cc8eca8f44ad814cd73",
+        "pcr.en-US.md": "30fc81446bf8ff343ebaa6024f0be645f7a6414d72e0feff71a57ceab9e7a33e",
+        "pcr.zh-CN.md": "d217bc33e6b52f515fae041835d4ab3b4836edf44f01a33786bbabbcff793aa1",
+        "structured.yaml": "b1ecc79e38e1a2e62db120dfcdcc05fe7fb61f867b7f6726936d95484874e35e"
+      },
+      "edge": {
+        "code": "85514",
+        "label": "Intermediation services for wholesale trade of household appliances, articles and equipment",
+        "pcr_id": "pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-household-appliances-articles-and-equipment",
+        "mapping_type": "narrower",
+        "confidence": "reviewed",
+        "acceptance": {
+          "status": "accepted",
+          "decided_by": "codex-cpc-71-81-82-85-controller",
+          "decided_at_utc": "2026-12-02T16:19:53Z",
+          "decision_ref": "docs/reviews/cpc-71-81-82-85-20261202/batch-016.md#cpc-85514"
+        }
+      }
+    },
+    {
+      "code": "85670",
+      "label": "Intermediation service for rental and leasing of cars, motorhomes and trailers",
+      "pcrId": "pcr.business-and-production-services.support-services.intermediation-service-for-rental-and-leasing-of-cars-motorhomes-and-trailers",
+      "directory": "library/pcrs/business-and-production-services/support-services/intermediation-service-for-rental-and-leasing-of-cars-motorhomes-and-trailers",
+      "author": {
+        "commit": "24a92a575ee40cdabeb7eff9e959080fdd9ee6f0",
+        "baseline": "6df7a8b96ee30f5519153bdde0fbfa9859446e3c",
+        "fileSha256": {
+          "manifest.yaml": "0971c5649dd57eacc98f6160860ac3913b224afe83140eb46901eb2def3f4604",
+          "pcr.en-US.md": "c35ffa21476670b5e0beab40979966f6ae3b0226d5090831174aa67de500711a",
+          "pcr.zh-CN.md": "420c5258efa53b5da864170d999adf70d91dc8507f4bcc6aa526fe65f34debf3",
+          "structured.yaml": "9a637415d6a54873e7ddbb4e6b13ed62d000baa2d2a57b4e4e8bed3ca6c82246"
+        },
+        "taskId": "01a2378e-5f83-7c72-9b27-80c1190ff094",
+        "turnId": "01a2378e-5fa7-7152-9f60-e1b9d2dc42f3",
+        "model": "gpt-6.2-sol",
+        "reasoning": "high",
+        "pcrCheckSha256": "37d17b7a9e0c7025318a492c9e3605664ed0be1141063030f71811b14c89af3d"
+      },
+      "lifecycle": {
+        "status": "candidate",
+        "maturity": "authored_methodology",
+        "zhCN": "aligned",
+        "scientificReview": "pending"
+      },
+      "review": {
+        "code": "85670",
+        "outcome": "accept",
+        "authorCommit": "24a92a575ee40cdabeb7eff9e959080fdd9ee6f0",
+        "authorFiles": {
+          "manifest.yaml": "0971c5649dd57eacc98f6160860ac3913b224afe83140eb46901eb2def3f4604",
+          "pcr.en-US.md": "c35ffa21476670b5e0beab40979966f6ae3b0226d5090831174aa67de500711a",
+          "pcr.zh-CN.md": "420c5258efa53b5da864170d999adf70d91dc8507f4bcc6aa526fe65f34debf3",
+          "structured.yaml": "9a637415d6a54873e7ddbb4e6b13ed62d000baa2d2a57b4e4e8bed3ca6c82246"
+        },
+        "scope": "EasyTerra 面向英国市场与 Auto Europe 合作，实际撮合一单交付、一家独立本地出租方、一辆自驾乘用车的付佣预订，收款凭证与实体取还只核查完成条件。",
+        "classification": "CPC 85670 包括车辆租赁撮合与汽车租赁预订。限 EasyTerra 独立预订、逐单有偿产出的特定多方路线，分出空点击、平台其他合作商、出租方实际出租、车辆运行、保险及其他附带交易。",
+        "method": "对账用户市场、履约地点与平台/供应地点、单车预订票据及现场独立合同、佣金分项和冲销、实际取还、修改和关闭状态。覆盖归属在线匹配、代办及通过声明边界的必要门店数字操作、主机、电力、客服和结算。分别归属两层平台与租车公司，实际使用和产品链不重复，金额只作对账。",
+        "limits": "IPO 公开决定证明实际付佣和确认，未将一张具体凭证与某笔佣金、当地独立合同及取还全部连接。同期合同不能由目前条款替代。Booking.com 项地域归属尤其不确定，CMA 案例只是另一路径参考。前景数量和科学审批待定。",
+        "sources": [
+          {
+            "url": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=454",
+            "locator": "实体 p.454，85670",
+            "claim": "明确车辆租赁撮合与有偿预订范围。"
+          },
+          {
+            "url": "https://www.ipo.gov.uk/t-challenge-decision-results/o002826.pdf",
+            "locator": "O/0028/26 ¶¶21–38 TK2、TK4、TK5、TK9，¶¶56–63",
+            "claim": "实际合作集成、独立经销报酬单据和交易实施；没有公开前景量，也没有可证各份凭证必属一单。"
+          },
+          {
+            "url": "https://www.autoeurope.co.uk/general-business-terms/",
+            "locator": "当期公开条款 §§2–4、6、8–9、18–21",
+            "claim": "预订与独立本地交付阶段及合同的边界，以同期实际条款为准。"
+          },
+          {
+            "url": "https://assets.publishing.service.gov.uk/media/55a3cd9fe5274a6fed000003/Annex_A_-_CMA_Intelligence_Report.pdf#page=9",
+            "locator": "CMA 实体 pp.7–10",
+            "claim": "独立的历史真实租赁撮合和取车情景，不能和 IPO 记录混作同一服务。"
+          }
+        ],
+        "reviewedAtUtc": "2026-12-02T16:31:55Z"
+      },
+      "finalFileSha256": {
+        "manifest.yaml": "4ff466a33b2b171080a04eb6d765e3bbedbd5455c50495b6a6bcecafa6656a3a",
+        "pcr.en-US.md": "c35ffa21476670b5e0beab40979966f6ae3b0226d5090831174aa67de500711a",
+        "pcr.zh-CN.md": "420c5258efa53b5da864170d999adf70d91dc8507f4bcc6aa526fe65f34debf3",
+        "structured.yaml": "9a637415d6a54873e7ddbb4e6b13ed62d000baa2d2a57b4e4e8bed3ca6c82246"
+      },
+      "edge": {
+        "code": "85670",
+        "label": "Intermediation service for rental and leasing of cars, motorhomes and trailers",
+        "pcr_id": "pcr.business-and-production-services.support-services.intermediation-service-for-rental-and-leasing-of-cars-motorhomes-and-trailers",
+        "mapping_type": "narrower",
+        "confidence": "reviewed",
+        "acceptance": {
+          "status": "accepted",
+          "decided_by": "codex-cpc-71-81-82-85-controller",
+          "decided_at_utc": "2026-12-02T16:31:55Z",
+          "decision_ref": "docs/reviews/cpc-71-81-82-85-20261202/batch-016.md#cpc-85670"
+        }
+      }
+    }
+  ],
+  "classificationReconciliations": [
+    {
+      "code": "71155",
+      "directory": "library/pcrs/financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0/financial-and-related-services/factoring-services",
+      "pcrId": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.factoring-services",
+      "originalCommit": "fd13a26f9f6a948fcb76602e9a27cdfbf7345625",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-012.md#cpc-71155",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review_status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "8ef4938d65ab9b76444aa2a8e1723f74a0d030277d0e69e62662a2f61068412b",
+        "pcr.en-US.md": "ca2fc4c9e683e2f4ddaccc7bef71f7c42820490c0678000959ac1406b5291112",
+        "pcr.zh-CN.md": "b461450ed7ef16b6b5eb10614f4ca5888389edaca7822c1b9367ab0d57e1f388",
+        "structured.yaml": "681a2a16d3007f233e09c04b8b0f654173d55b602dbdf2725449f122799102ea"
+      },
+      "after": {
+        "manifest.yaml": "1834d713612fcee6d6083970d438f5ed9be98ef2265b39d9e4d548ba4eb39efa",
+        "pcr.en-US.md": "ca2fc4c9e683e2f4ddaccc7bef71f7c42820490c0678000959ac1406b5291112",
+        "pcr.zh-CN.md": "b461450ed7ef16b6b5eb10614f4ca5888389edaca7822c1b9367ab0d57e1f388",
+        "structured.yaml": "681a2a16d3007f233e09c04b8b0f654173d55b602dbdf2725449f122799102ea"
+      },
+      "checkedSha256": "c8a7855d71c092fe1b41433d572e89e95f48350590b987fb5d5fdd43093672e7"
+    },
+    {
+      "code": "71312",
+      "directory": "library/pcrs/financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0/financial-and-related-services/individual-pension-services",
+      "pcrId": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.individual-pension-services",
+      "originalCommit": "dd08663ee5b1e4d491ff387902e9bd6ff5a8b80c",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-011.md#cpc-71312",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_evidence",
+            "disposition"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "5a91550f0e24eb55d1f887f113a3539c28e63fa16b9ec95d5da394edf1faa723",
+        "pcr.en-US.md": "851e31c9e823d7e4f6228d59e86a35ead1b9bfa16cbcd941506ddfd1069d3f28",
+        "pcr.zh-CN.md": "234a614848208ec627d7f77cd9977d662f6e5143dce13b6ab991a5d3ab359b67",
+        "structured.yaml": "1ce402a7f0318fa7496e02e57060058eee69fa097a86e73cb4dc7b14ddcc5dd9"
+      },
+      "after": {
+        "manifest.yaml": "f331175dc8c8a95437c82124e93fb0ad62529b4cee0d6b3457e4a1b1406753e1",
+        "pcr.en-US.md": "851e31c9e823d7e4f6228d59e86a35ead1b9bfa16cbcd941506ddfd1069d3f28",
+        "pcr.zh-CN.md": "234a614848208ec627d7f77cd9977d662f6e5143dce13b6ab991a5d3ab359b67",
+        "structured.yaml": "1ce402a7f0318fa7496e02e57060058eee69fa097a86e73cb4dc7b14ddcc5dd9"
+      },
+      "checkedSha256": "7e179e49cf1165f132abad37c54ce34d3acc6bc91afc3dfd6cceba0dd14f1436"
+    },
+    {
+      "code": "71420",
+      "directory": "library/pcrs/financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0/financial-and-related-services/accident-and-health-reinsurance-services",
+      "pcrId": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.accident-and-health-reinsurance-services",
+      "originalCommit": "1a048cdcd27feb9353ff3cc057795da543005d07",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-009.md#cpc-71420",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review",
+            "status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "d7fdbf086c58f537f98e59ef544e33c591074f3ec93b77cb0f63b7c658c01832",
+        "pcr.en-US.md": "62f509daf144dd59041be152e70fc0de0a20d3a49c9008f06183a2eac994a3ad",
+        "pcr.zh-CN.md": "333b8f212941707969b2402ffb99b0b377859bd348c8281745e120ce5f360b48",
+        "structured.yaml": "fa585440679284a9669c3fd849da08c672fd997ef48e17086ebfac8283382c1c"
+      },
+      "after": {
+        "manifest.yaml": "1dada6accaa1d84c40d8564e09519d6cee26931944c14f0f35c1878891d0a4c0",
+        "pcr.en-US.md": "62f509daf144dd59041be152e70fc0de0a20d3a49c9008f06183a2eac994a3ad",
+        "pcr.zh-CN.md": "333b8f212941707969b2402ffb99b0b377859bd348c8281745e120ce5f360b48",
+        "structured.yaml": "fa585440679284a9669c3fd849da08c672fd997ef48e17086ebfac8283382c1c"
+      },
+      "checkedSha256": "923ef890021427048076102dd5c51db4e70413df5eae4bec49cd4c702c516b2b"
+    },
+    {
+      "code": "71511",
+      "directory": "library/pcrs/financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0/financial-and-related-services/mergers-and-acquisition-services",
+      "pcrId": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.mergers-and-acquisition-services",
+      "originalCommit": "6df7a8b96ee30f5519153bdde0fbfa9859446e3c",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-013.md#cpc-71511",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review",
+            "status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "1cf89fddc6204d1c1c637dafe8b579166347b8a152efeb24919889e7b77fcb26",
+        "pcr.en-US.md": "315b18d98d68dd3b36bb1270ea25c2f8c247b5ea1aa36669b4a9b9b46f259631",
+        "pcr.zh-CN.md": "e38bea96201b9742fa2152ebb1fa6c0457c9efce272c15cfdfc79f572b647a2b",
+        "structured.yaml": "ca713d6c1c460e66468f42598f1a2561c8351ed05d028fbe18ee9117f0c9c096"
+      },
+      "after": {
+        "manifest.yaml": "ee7a31171130b5452de8a2a1afdcb92b98cda96e8e469553ce98b6add998b84d",
+        "pcr.en-US.md": "315b18d98d68dd3b36bb1270ea25c2f8c247b5ea1aa36669b4a9b9b46f259631",
+        "pcr.zh-CN.md": "e38bea96201b9742fa2152ebb1fa6c0457c9efce272c15cfdfc79f572b647a2b",
+        "structured.yaml": "ca713d6c1c460e66468f42598f1a2561c8351ed05d028fbe18ee9117f0c9c096"
+      },
+      "checkedSha256": "64e8db5a3900305073af05711d241e39e6195c818aa7f46d93b39df05013358a"
+    },
+    {
+      "code": "71542",
+      "directory": "library/pcrs/financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0/financial-and-related-services/custody-services",
+      "pcrId": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.custody-services",
+      "originalCommit": "f2a7521d289ffc97a83292a6b076e2a48cf11365",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-003.md#cpc-71542",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review_status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "4cb5345d9b863bf52fa9ab5541d66bef9c2fed75b9f54dc4faff9be0345490eb",
+        "pcr.en-US.md": "423511706bd0e8e342ac5c88af93592b95da24518e77aa650db4ea2f8019efd4",
+        "pcr.zh-CN.md": "8f0c17e97ab3bf315cd3736cbbe407ad79b9f1103735023e0e37599ca308e45a",
+        "structured.yaml": "5a360e62a8540c9f4d23bf3cf3f986dcccd6ee75cb9bdc946e3b043539785d1c"
+      },
+      "after": {
+        "manifest.yaml": "15a7b771e10035b5fecf6440ea11b4d1b0aae0f32c9d29c742b9eb7d49f97ec4",
+        "pcr.en-US.md": "423511706bd0e8e342ac5c88af93592b95da24518e77aa650db4ea2f8019efd4",
+        "pcr.zh-CN.md": "8f0c17e97ab3bf315cd3736cbbe407ad79b9f1103735023e0e37599ca308e45a",
+        "structured.yaml": "5a360e62a8540c9f4d23bf3cf3f986dcccd6ee75cb9bdc946e3b043539785d1c"
+      },
+      "checkedSha256": "3fe21068032ade333914ffdc06c06a893bf9a24111ea790c8d540b7cbd9b0ef7"
+    },
+    {
+      "code": "71610",
+      "directory": "library/pcrs/financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0/financial-and-related-services/insurance-brokerage-and-agency-services",
+      "pcrId": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.insurance-brokerage-and-agency-services",
+      "originalCommit": "6ff4215cf4ed9fb38a39745ec588990755ce78b5",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-002.md#cpc-71610",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review_status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "29f2624b355ac370f8d962e52cda76a270b9e8da18bb87394a7f651f65dc5946",
+        "pcr.en-US.md": "5d4875b34aecc91c380389c1bcac5757c0b5def775dca965023401cd17f3bfa9",
+        "pcr.zh-CN.md": "647e0ec31ee47b0f7c1351c765c72bd22bde70442e6b68568b1b63b32f01cbca",
+        "structured.yaml": "b4fc959119e30de578b8a5e54986962089533984b00d816f211e5c0bc5bb0424"
+      },
+      "after": {
+        "manifest.yaml": "8c0d5b182e60cd8d2e1159aa54ac4befa4eb55d794465ae871e916112e61193e",
+        "pcr.en-US.md": "5d4875b34aecc91c380389c1bcac5757c0b5def775dca965023401cd17f3bfa9",
+        "pcr.zh-CN.md": "647e0ec31ee47b0f7c1351c765c72bd22bde70442e6b68568b1b63b32f01cbca",
+        "structured.yaml": "b4fc959119e30de578b8a5e54986962089533984b00d816f211e5c0bc5bb0424"
+      },
+      "checkedSha256": "926678e5fb9562f6c6d3ad3728086a317e9366b91abd0730e442892fb00676ea"
+    },
+    {
+      "code": "71630",
+      "directory": "library/pcrs/financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0/financial-and-related-services/actuarial-services",
+      "pcrId": "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.actuarial-services",
+      "originalCommit": "d33acd91691010b2c00a53f2030dd3a279474299",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-007.md#cpc-71630",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review_status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "41661ae8114dff2fc8a2fa57192457570a0fef1f32961bdb594859fad016fdf7",
+        "pcr.en-US.md": "3d7cb77c252f7851c9e3f19d482b66d3c7d6ea18e3b4048a8ca1526f6645993e",
+        "pcr.zh-CN.md": "73f12812d71a93a4126fb920b3b9b1ae935144f8779c7d5e0932bba24546fde0",
+        "structured.yaml": "3c672d5f59fd3994affa9451adae10b5a261957341bc7e36de32e0b30b1bda88"
+      },
+      "after": {
+        "manifest.yaml": "59dc2fb11ba1e15f03cc78b587dbbead9a5b076d1d66fb65d6263aa8fede2c72",
+        "pcr.en-US.md": "3d7cb77c252f7851c9e3f19d482b66d3c7d6ea18e3b4048a8ca1526f6645993e",
+        "pcr.zh-CN.md": "73f12812d71a93a4126fb920b3b9b1ae935144f8779c7d5e0932bba24546fde0",
+        "structured.yaml": "3c672d5f59fd3994affa9451adae10b5a261957341bc7e36de32e0b30b1bda88"
+      },
+      "checkedSha256": "df732e716f06e7f8118364e1a386d2d149f225b4e7b8ca6253b57c20e716b7d4"
+    },
+    {
+      "code": "81113",
+      "directory": "library/pcrs/business-and-production-services/research-and-development-services/research-and-development-services-in-computer-and-information-sciences",
+      "pcrId": "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-computer-and-information-sciences",
+      "originalCommit": "6df7a8b96ee30f5519153bdde0fbfa9859446e3c",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-013.md#cpc-81113",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review",
+            "status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "6cf6f678d94dc161ffb52f02f656a0f9e1508c546b83d65ade338b3c346dd670",
+        "pcr.en-US.md": "e4dde7cf5ebecf3f99e1b77bc37dd85b06359b42eb74653d0f731d26ab5becfe",
+        "pcr.zh-CN.md": "64b2c59f58d3d1a1f9313aa80d4b4721ada4a80fcbca14632d06508b87a61268",
+        "structured.yaml": "48dee3996d24c50461d7d6756fb07f0a6668357a7cc1a1a53309c8ec2952c0b1"
+      },
+      "after": {
+        "manifest.yaml": "22e78b471f5d33780d13c06640455bfdd67ea56dfd5a80c0c4657439de373fdf",
+        "pcr.en-US.md": "e4dde7cf5ebecf3f99e1b77bc37dd85b06359b42eb74653d0f731d26ab5becfe",
+        "pcr.zh-CN.md": "64b2c59f58d3d1a1f9313aa80d4b4721ada4a80fcbca14632d06508b87a61268",
+        "structured.yaml": "48dee3996d24c50461d7d6756fb07f0a6668357a7cc1a1a53309c8ec2952c0b1"
+      },
+      "checkedSha256": "d9f06148c0109fa4fd02cc517e5a51d9262a322aa472c0ef68720e9c19cf9c48"
+    },
+    {
+      "code": "81115",
+      "directory": "library/pcrs/business-and-production-services/research-and-development-services/reesarch-and-development-services-in-mathematics",
+      "pcrId": "pcr.business-and-production-services.research-and-development-services.reesarch-and-development-services-in-mathematics",
+      "originalCommit": "dd08663ee5b1e4d491ff387902e9bd6ff5a8b80c",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-011.md#cpc-81115",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review",
+            "status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "fb53783a9b862daf6c5c28c19d618c1becf2ceab0fdce0e093e5ca5e062edbcd",
+        "pcr.en-US.md": "d2f826eaa3877a72417a9b126528896fd9548509a162bfd1ffe3fc03bf4b34fc",
+        "pcr.zh-CN.md": "165fcbc404fc868320bc58d9fc854b0114aa4db8b42cd6c3ce0b64d6ae8d6f31",
+        "structured.yaml": "28b9d9e477f3f42c1f92c458d852a9f16301bead153e81889bef330196ac86e6"
+      },
+      "after": {
+        "manifest.yaml": "a0129af8524c71e2ea8d1a23f41a36ee6b9d874a5e0463800886d37fde1506be",
+        "pcr.en-US.md": "d2f826eaa3877a72417a9b126528896fd9548509a162bfd1ffe3fc03bf4b34fc",
+        "pcr.zh-CN.md": "165fcbc404fc868320bc58d9fc854b0114aa4db8b42cd6c3ce0b64d6ae8d6f31",
+        "structured.yaml": "28b9d9e477f3f42c1f92c458d852a9f16301bead153e81889bef330196ac86e6"
+      },
+      "checkedSha256": "6eb2e789ad5a537eb215411028abdd2d1058d3fe837152bc6b593ce2351e5635"
+    },
+    {
+      "code": "81126",
+      "directory": "library/pcrs/business-and-production-services/research-and-development-services/research-and-development-services-in-materials-engineering",
+      "pcrId": "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-materials-engineering",
+      "originalCommit": "be62ccb8196f14ff2bea4b5321ce0df8fe4e67aa",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-014.md#cpc-81126",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review",
+            "status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "6355d83210a9bc33324c8751a09f63a475ae7fe2397922cc91f95467edecd6dc",
+        "pcr.en-US.md": "a99f348a0a32d2ce04e3b28f8e20c1f8465eda970c734cc210e3b6d479f6eb76",
+        "pcr.zh-CN.md": "ff75051e0ff97dcfded6b3cf4d0b11b440b08e33074a3420797e48c152f29014",
+        "structured.yaml": "2a94fe5d9025bbdf3b044c0b458aeec5f70446f7192b1f2effdf2ee3125f2373"
+      },
+      "after": {
+        "manifest.yaml": "68c84b509cc9398b1f1be4e3d477c17689a90b0aa5c810450f8adaf8c55adba5",
+        "pcr.en-US.md": "a99f348a0a32d2ce04e3b28f8e20c1f8465eda970c734cc210e3b6d479f6eb76",
+        "pcr.zh-CN.md": "ff75051e0ff97dcfded6b3cf4d0b11b440b08e33074a3420797e48c152f29014",
+        "structured.yaml": "2a94fe5d9025bbdf3b044c0b458aeec5f70446f7192b1f2effdf2ee3125f2373"
+      },
+      "checkedSha256": "aaab0dcaa556a48d7f1e23c7f9496d4a72e7821e1b997305d72e3e1a707eb790"
+    },
+    {
+      "code": "85320",
+      "directory": "library/pcrs/business-and-production-services/support-services/window-cleaning-services",
+      "pcrId": "pcr.business-and-production-services.support-services.window-cleaning-services",
+      "originalCommit": "6ff4215cf4ed9fb38a39745ec588990755ce78b5",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-002.md#cpc-85320",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "mapping_review"
+          ],
+          "previous": "pending",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "9f5d10142f3671f26697f2dcb99be098df6212d3098efe42b1653dbb82c50275",
+        "pcr.en-US.md": "5d39c8a5e376e12982a39e233c4d0f838a6b2034b0bbe8b162789fd1ba4978be",
+        "pcr.zh-CN.md": "f9bf32037bd22e2cb915f09daf52cab4d20e4c81fa39cb47fc78294483a103c0",
+        "structured.yaml": "564a5f056a5694c3b575f9533211fee619e79fdcb67ff024086a0567bb5aedac"
+      },
+      "after": {
+        "manifest.yaml": "3e626b226cc097ad115d86bcd01730246d213691c1e4aa2453176cbb7e8b9c0d",
+        "pcr.en-US.md": "5d39c8a5e376e12982a39e233c4d0f838a6b2034b0bbe8b162789fd1ba4978be",
+        "pcr.zh-CN.md": "f9bf32037bd22e2cb915f09daf52cab4d20e4c81fa39cb47fc78294483a103c0",
+        "structured.yaml": "564a5f056a5694c3b575f9533211fee619e79fdcb67ff024086a0567bb5aedac"
+      },
+      "checkedSha256": "93512b732ac5596919d95ce4cb61e6cf4771e9035a85bec262db10a0b5615943"
+    },
+    {
+      "code": "85610",
+      "directory": "library/pcrs/business-and-production-services/support-services/intermediation-service-for-passenger-transportation",
+      "pcrId": "pcr.business-and-production-services.support-services.intermediation-service-for-passenger-transportation",
+      "originalCommit": "be62ccb8196f14ff2bea4b5321ce0df8fe4e67aa",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-014.md#cpc-85610",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review",
+            "status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "37d707ad7f9bf139f01f063da6bfbc22a17f397b97ee4c84704723ae0c5caa22",
+        "pcr.en-US.md": "fe672aacdde3a8df3676bca95001d5049d0909ce1916205dcfac85590c2590d0",
+        "pcr.zh-CN.md": "45792ed20e09164d37419a3d1c9525076bc2c142aedec0f7bff4e338c93368a9",
+        "structured.yaml": "1d0773ee9a6e2957861e17d030ac0e90b2a6eb036b8da2b8166388d6fddb4e69"
+      },
+      "after": {
+        "manifest.yaml": "c424e2f43d7cc387096101a82d671ddcf3fbbfdf29fe2d88e74a3b29139febdb",
+        "pcr.en-US.md": "fe672aacdde3a8df3676bca95001d5049d0909ce1916205dcfac85590c2590d0",
+        "pcr.zh-CN.md": "45792ed20e09164d37419a3d1c9525076bc2c142aedec0f7bff4e338c93368a9",
+        "structured.yaml": "1d0773ee9a6e2957861e17d030ac0e90b2a6eb036b8da2b8166388d6fddb4e69"
+      },
+      "checkedSha256": "8ab7644dce824a7e4c0a51a2549ae28494b42d5f68511b1da5e6518d0b642bdd"
+    },
+    {
+      "code": "85912",
+      "directory": "library/pcrs/business-and-production-services/support-services/collection-agency-services",
+      "pcrId": "pcr.business-and-production-services.support-services.collection-agency-services",
+      "originalCommit": "6df7a8b96ee30f5519153bdde0fbfa9859446e3c",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-013.md#cpc-85912",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review",
+            "status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "ed71312d871ffbcd6fa54d89092ae007e1cd8a1829cde6d060c56a1458c7e609",
+        "pcr.en-US.md": "f194ac636a5120b321cfdda1cf33506cf5038f22a644655b20acb5aa8b9daf6b",
+        "pcr.zh-CN.md": "cb01364bb2086f5c94b65e6dd023091951083324a0db9ee4012158d3af596601",
+        "structured.yaml": "586692b56bb152f01d6f0379f3ef182d7400edfc3c37c2fd5bb3b938fa6d3762"
+      },
+      "after": {
+        "manifest.yaml": "630a0595bb311da94349615adfa12b4e7533cf0c3edccac43f8a09bfbe56bfd3",
+        "pcr.en-US.md": "f194ac636a5120b321cfdda1cf33506cf5038f22a644655b20acb5aa8b9daf6b",
+        "pcr.zh-CN.md": "cb01364bb2086f5c94b65e6dd023091951083324a0db9ee4012158d3af596601",
+        "structured.yaml": "586692b56bb152f01d6f0379f3ef182d7400edfc3c37c2fd5bb3b938fa6d3762"
+      },
+      "checkedSha256": "2921b9415373cfd94d76793624fe75ae74c970007dfda066be87c1c757f8c2e8"
+    },
+    {
+      "code": "85950",
+      "directory": "library/pcrs/business-and-production-services/support-services/landscape-care-and-maintenance-services",
+      "pcrId": "pcr.business-and-production-services.support-services.landscape-care-and-maintenance-services",
+      "originalCommit": "6ff4215cf4ed9fb38a39745ec588990755ce78b5",
+      "decisionRef": "docs/reviews/cpc-71-81-82-85-20261202/batch-002.md#cpc-85950",
+      "classificationChanges": [
+        {
+          "path": [
+            "review_metadata",
+            "classification_review",
+            "status"
+          ],
+          "previous": "proposed",
+          "current": "accepted"
+        }
+      ],
+      "before": {
+        "manifest.yaml": "a17b3ad829292e92c2f4a84559e2be39dd13723b635415b9a976dbd92398c5a0",
+        "pcr.en-US.md": "fbb4f011b208cd00915df6e290c5884bcb7c9361f1f3ab05f8a2f9ab92c91e93",
+        "pcr.zh-CN.md": "56a31a294e4c241d1fe493294160ae5490b5f5f40bd7bdc01e4a548f454f96ef",
+        "structured.yaml": "0f94d2e7fdf69a1095662d31cc3aea8da971f78b4065779e8ec2c0f40af3ea7d"
+      },
+      "after": {
+        "manifest.yaml": "650a5a197fda8c3e7b3461e1ee3d8942a899b80efbc2bff3a1830f7faf184915",
+        "pcr.en-US.md": "fbb4f011b208cd00915df6e290c5884bcb7c9361f1f3ab05f8a2f9ab92c91e93",
+        "pcr.zh-CN.md": "56a31a294e4c241d1fe493294160ae5490b5f5f40bd7bdc01e4a548f454f96ef",
+        "structured.yaml": "0f94d2e7fdf69a1095662d31cc3aea8da971f78b4065779e8ec2c0f40af3ea7d"
+      },
+      "checkedSha256": "45107844924d9f64d12dd3ab6e68e627db49c2a6fca0a5dbce6628f7b7eaa2a9"
+    }
+  ]
+}

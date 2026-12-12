@@ -1,10 +1,743 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71436"
-  title: "Credit and surety reinsurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.credit-and-surety-reinsurance-services"
+  classification_refs: "CPC 3.0 71436, narrower association"
+  covered_products: "Inward first-assumption quota-share reinsurance for one separately reconciled waste-sector surety bond portfolio"
+  excluded_products: "Direct bond issuance, brokerage, retrocession, facultative and excess-of-loss reinsurance, credit or loan insurance, unrelated contract and escrow surety, environmental liability, bonded operations and waste-site activities"
+  representative_product: "One accepted accounting interval of in-force inward waste surety quota-share coverage for one cedent account"
+  production_route: "Verify and maintain effective assumed cover, perform evidenced treaty-level administration, and reconcile the scoped interval with the original carrier"
+  market_state: "In-force assumed coverage during the accounting interval and a completed reconciliation accepted by the original cedent"
+functional_unit:
+  what: "Deliver the treaty-defined gross proportional coverage of the original cedent's eligible waste-sector surety bond exposure and complete its associated period administration and reconciliation"
+  how_much: "One accepted accounting interval for one assuming reinsurer, one original cedent, one effective treaty and one separately reconciled waste surety portfolio"
+  how_well: "Verify that the treaty was in force on the eligible exposure within the interval. Match the applicable share and changes to a covered-bond schedule or traceable bordereau and obtain evidence of the cedent's acceptance of the scoped reconciliation."
+  how_long_or_cycle: "Use the actual accounting start and end dates, applicable coverage dates, reconciliation and acceptance dates and declared inventory cutoff. Keep opening and closing exposure states and identify attributable close work separately from work for later periods."
+  reference_flow_link: "surety_treaty_interval"
+system_boundary:
+  rules:
+    - rule_id: boundary_assumption
+      applies_to: "actual inward cover"
+      rule: "Include attributable checks of treaty attachment and bond eligibility, maintenance of effective assumed exposure, endorsements, cancellations and portfolio reconciliation. For changed terms reconcile effective-dated records within the same accounting interval. End at the accepted reconciliation and allocate eligible pre-period or close work uniquely to its receiving interval within the documented observation cutoff. Exclude separate procurement and placement of the treaty."
+      source_ids:
+        - unsd-cpc3-surety-reinsurance-2025
+        - bancinsurance-2007-10k
+        - ghg-protocol-product-2011
+    - rule_id: boundary_claims
+      applies_to: "treaty-level administration"
+      rule: "Include actual claim review, reporting or settlement administration by the assuming party or its delegate for the scoped bonds when traceable to the delivery. Allocate any work spanning intervals only once. Record later runoff work separately outside the applicable cutoff. A no-claim interval can qualify when effective cover and an accepted reconciliation exist and the activity status is documented."
+      source_ids:
+        - bancinsurance-2007-10k
+        - ghg-protocol-product-2011
+    - rule_id: boundary_roles
+      applies_to: "parties, agent and bonded activities"
+      rule: "Distinguish the original carrier, assuming reinsurer, bond principal and obligee, agent and external supplier. Where an agent works in both direct and reinsurance roles, include only evidenced task portions that deliver this inward treaty service. Exclude the original bond and any original claim handling, onward retrocession, other assumed lines and the physical work covered by the bond."
+      source_ids:
+        - unsd-cpc3-surety-reinsurance-2025
+        - bancinsurance-2007-10k
+        - bancinsurance-2008-10k
+        - ghg-protocol-product-2011
+    - rule_id: boundary_financial
+      applies_to: "scope descriptors and monetary records"
+      rule: "Use the dated quota, liability limits, earned premiums, commissions, collateral, balances, payable losses or recoveries only to establish and reconcile the covered scope. Exclude monetary transfers, avoided losses, financed emissions and the environmental inventory of covered facilities from the physical inventory."
+      source_ids:
+        - bancinsurance-2007-10k
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "An effective inward proportional treaty, an identifiable original cedent and actual cessions for a separable portfolio of waste-sector surety bonds"
+  starting_condition_role: "Establish coverage attachment and opening status at the original surety carrier and the assuming reinsurer's eligible gross share"
+  product_classification_scope: "Inward first assumption and attributable delivery work for the qualifying waste surety quota share through one accepted account reconciliation"
+  recursive_input_rule: "Use original bond and prior treaty records as evidence of exposure and opening balances. Exclude earlier treaty outputs, underlying direct surety services and outward retrocession from recursive inputs."
+  upstream_dataset_requirement: "Trace site and time-matched utility energy, attributable equipment and materials, document and data services, other attributable purchased work, work travel and treatment of actual waste. Retain actual quantities or match supplier inventories for their scoped delivery."
+  disclosure: "Record roles, bond portfolio and size, dates, effective shares and terms, evidence of acceptance, inventory cutoff, excluded activities, claim or runoff work, shared resource allocation and unresolved foreground evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted inward waste-sector surety quota-share accounting interval"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "assuming reinsurer and original cedent legal entities and delegated roles"
+    - "treaty and effective version or endorsement"
+    - "coded cedent account and eligible waste surety portfolio"
+    - "bond class and risk jurisdiction"
+    - "actual gross quota and applicable bond-limit band"
+    - "coverage dates and opening or closing status"
+    - "accounting start and end dates and inventory cutoff"
+    - "matched reconciliation version and cedent acceptance evidence"
+    - "actual treaty-level claim activity or documented absence"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one accepted interval with verified in-force assumed coverage using native Item(s) at factor 1. Each interval has one output even if there are many bonds, reports, currencies, corrections or claims. Compare actual scopes before using the count across intervals."
+  - id: electricity_energy
+    applies_to: "office_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Preserve metered kWh and the electricity delivery point. Convert attributable kWh to MJ at 3.6 MJ/kWh."
+process_map:
+  - id: assume
+    name: "Verify and maintain the inward waste surety portfolio"
+    inclusion: "required"
+    inclusion_condition: "In-force eligible first-assumption risk can be matched to the cedent, treaty and portfolio"
+    role: "Confirm coverage attachment, effective shares and portfolio changes"
+    quantitative_reference: "per declared reference flow"
+  - id: administer_claims
+    name: "Perform treaty-level claim administration"
+    inclusion: "conditional"
+    inclusion_condition: "Records show actual, attributable treaty-level review, reconciliation or settlement work in the defined delivery"
+    role: "Record administrative work separately from financial events and direct bond claims"
+    quantitative_reference: "per declared reference flow"
+  - id: reconcile
+    name: "Close the waste surety treaty account with the cedent"
+    inclusion: "required"
+    inclusion_condition: "The scoped period statement reconciles actual coverage changes and has evidence of cedent acceptance"
+    role: "Reconcile the interval and count its accepted coverage output once"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: assume
+    label: "Verify and maintain the inward waste surety portfolio"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Delivered office electricity"
+          name: "Grid electricity delivered to the office"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record office electricity when used in scoped work. Verify the actual delivery geography and voltage. Combine attributable electricity across stages only for the same matching supply. Record other supplies separately and remove overlaps with purchased service inventories."
+          amount:
+            expression: "Convert attributable metered kWh to MJ for the accepted interval."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: administer_claims
+    label: "Perform treaty-level claim administration"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile
+    label: "Close the waste surety treaty account with the cedent"
+    inputs:
+      product:
+        - row_id: office_paper
+          role: "Office copy paper"
+          name: "Office copy paper"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include the actual amount consumed when attributable to the interval. Identify the grade and preserve consumption evidence."
+          amount:
+            expression: "Actual mass of the office copy paper consumed for the accepted interval."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: surety_treaty_interval
+          role: "Accepted waste surety treaty accounting interval"
+          name: "Accepted inward waste-sector surety quota-share accounting interval"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Match in-force treaty coverage of the underlying portfolio to the cedent's documented acceptance of the same scoped interval reconciliation."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_interval_close
+              source_ids:
+                - unsd-cpc3-surety-reinsurance-2025
+                - bancinsurance-2007-10k
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "per declared reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ghg-protocol-product-2011
+      waste:
+        - row_id: waste_office_paper
+          role: "Waste office paper"
+          name: "Waste office paper"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record actual waste paper from the delivery at the documented transfer to a waste route. Record material held for reuse separately."
+          amount:
+            expression: "Actual attributable mass of waste office paper transferred to the verified route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_resources
+    applies_to: "shared office and supplier resources"
+    rule: "Use direct measurement and process subdivision first. For remaining shared quantities, use a measured physical or causal driver tied to the same resource total, activity and observation period, such as metered workloads or verified work time for comparable administrative tasks. If work time is used, justify its relationship to resource use. Reconcile included and excluded shares to the source total and assess sensitivity for material drivers. Quotas, bond limits, premium, settlements and claim counts alone do not establish physical shares."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocate_once
+    applies_to: "mixed bond lines, delegated work and accounting intervals"
+    rule: "Assign tasks once by portfolio, service role, party and relevant interval. Count the scoped supplier inventory or its resource exchanges once. Treat the covered-bond schedule, period statement and attributable claim administration as components of the delivered coverage interval. They generate no additional reference outputs."
+    source_ids:
+      - bancinsurance-2007-10k
+      - bancinsurance-2008-10k
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_cession
+      process_id: "assume"
+      flow_role: "effective treaty coverage and portfolio status"
+      record_type: "treaty_and_bond_schedule_record"
+      raw_fields: "coded parties and roles, treaty version, scoped cedent account, bond subtype and jurisdiction, effective dates and gross share, bond-limit band, coded eligible exposure schedule, dates of attachments, endorsements and cancellations, opening and closing exposure"
+      collection_method: "Match executed treaty terms and endorsements to actual cession and assumption records. Reconcile the scoped schedule or traceable bordereau to the interval and distinguish adjacent arrangements, direct issuance and cover changes."
+      unit: "original record measures for reconciliation"
+      frequency: "each interval and material change"
+      temporal_coverage: "accounting interval and eligible coverage dates"
+      site_scope: "original carrier and assuming entity records"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "matching treaty, effective-dated records and reconciled cedent account"
+    - protocol_id: cp_electricity
+      process_id: "assume"
+      flow_role: "office_electricity"
+      record_type: "meter_and_task_record"
+      raw_fields: "delivery point and period, geography, voltage, source meter or bill, kWh, task and owner, direct use or allocation evidence, supplier overlap"
+      collection_method: "Reconcile attributable metered use and scope-compatible shared usage by delivery point, period and supply. Review the supplier inventory coverage and remove duplicate electricity use."
+      unit: "record kWh, report MJ"
+      frequency: "each relevant metered period"
+      temporal_coverage: "attributable work through the inventory cutoff"
+      site_scope: "actual office delivery points"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter or utility bill and reviewed shares and coverage"
+    - protocol_id: cp_claim_work
+      process_id: "administer_claims"
+      flow_role: "attributable claim work or its documented absence"
+      record_type: "coded_treaty_claim_and_task_record"
+      raw_fields: "coded case and matched cession, actual task, date, role and responsible organization, evidence of resources, cutoff status and any later work"
+      collection_method: "Reconcile completed treaty-level tasks to the scoped bonds, period and delivery role. Document the claim activity status even for intervals without claims. Separate direct handling and financial settlement from accountable treaty workload."
+      unit: "original task and reconciliation measures"
+      frequency: "each event and interval status check"
+      temporal_coverage: "attributable claim work through the inventory cutoff, with later work separately identified"
+      site_scope: "assuming reinsurer or evidenced delegated service location"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "coded claim and task records, stated cutoff and activity reconciliation"
+    - protocol_id: cp_interval_close
+      process_id: "reconcile"
+      flow_role: "surety_treaty_interval"
+      record_type: "accepted_treaty_account_record"
+      raw_fields: "cedent account and portfolio key, treaty and effective terms, reporting dates, opening and closing exposure, movements, reconciliation version, accepted statement or equivalent confirmation, acceptance date and observation cutoff"
+      collection_method: "Match the confirmed statement and acceptance to the same effective treaty and eligible schedule. Reconcile opening, attached and removed risks to closing exposure with the scoped bordereau, including corrections. Record one accepted interval."
+      unit: "Item(s)"
+      frequency: "each distinct accepted interval"
+      temporal_coverage: "actual accounting dates through attributable close work and inventory cutoff"
+      site_scope: "original cedent and assuming reinsurer records"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "coverage reconciliation, acceptance evidence and version trace"
+    - protocol_id: cp_paper
+      process_id: "reconcile"
+      flow_role: "office_paper"
+      record_type: "material_consumption_record"
+      raw_fields: "paper grade, place and period, task, consumed mass or documented count and unit mass"
+      collection_method: "Weigh or calculate the consumption supported by recorded count and paper grade and mass. Exclude unused stock from the consumption amount."
+      unit: "kg"
+      frequency: "each attributable consumption record"
+      temporal_coverage: "scoped delivery work through the inventory cutoff"
+      site_scope: "actual service location"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "material measurement or count and documented unit mass"
+    - protocol_id: cp_paper_waste
+      process_id: "reconcile"
+      flow_role: "waste_office_paper"
+      record_type: "waste_weight_and_treatment_record"
+      raw_fields: "waste category, attributable mass, period, place, route and destination, treatment evidence"
+      collection_method: "Match measured attributable waste to its recorded transfer and treatment. Keep retained reuse outside the waste quantity."
+      unit: "kg"
+      frequency: "each relevant waste collection period"
+      temporal_coverage: "waste generated by the scoped delivery"
+      site_scope: "collection location and actual treatment route"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "measured mass and transfer or treatment record"
+    - protocol_id: cp_other_exchanges
+      process_id: "assume"
+      flow_role: "other material atomic exchanges across all stages"
+      record_type: "supplier_and_physical_activity_record"
+      raw_fields: "activity, stage and scope, dates and actual delivery location, task owner, supplier coverage, native exchange identity, unit and quantity, allocation basis and overlap"
+      collection_method: "Screen actual utilities, device use or replacement, network or cloud service, external administration and expert work, work travel and associated material and waste. For each material exchange retain measured quantities or a traced supplier inventory for the same scope. Record confirmed non-occurrence and unresolved gaps separately."
+      unit: "native units for actual exchanges"
+      frequency: "each recorded task, purchase or measurement interval"
+      temporal_coverage: "in-scope delivery work through the inventory cutoff"
+      site_scope: "actual delivery and supplier locations"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "actual measurement or supplier record, native unit scope and reviewed allocation and overlap"
+  calculation_rules:
+    - id: count_interval
+      applies_to: "surety_treaty_interval"
+      rule: "Assign a quantity of 1 only when the scoped cedent, treaty, portfolio, effective coverage and accepted account identify the same accounting interval. Count a corrected statement under the same output."
+      inputs:
+        - cp_cession
+        - cp_interval_close
+        - "cp_claim_work where observed"
+      output: "one accepted treaty accounting interval"
+      source_ids:
+        - unsd-cpc3-surety-reinsurance-2025
+        - bancinsurance-2007-10k
+    - id: sum_electricity
+      applies_to: "office_electricity"
+      rule: "Sum attributed non-overlapping metered kWh for each matching supply during the scoped delivery. Multiply by 3.6 MJ/kWh. For shared use, reconcile the applied causal share to the matching metered total."
+      inputs:
+        - cp_electricity
+        - "actual delivery point"
+        - "attributable kWh and any causal share evidence"
+      output: "MJ of attributable electricity per reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: quality_coverage
+      applies_to: "assumed treaty and account acceptance"
+      requirement: "Verify identity, effective version, bond subtype, original carrier, assuming reinsurer, eligible exposure, share and one reconciled account interval. Require specific acceptance or an equivalent record for the same boundary."
+      evidence: "effective treaty and endorsements, linked eligible schedule and reconciled statement with cedent confirmation"
+    - id: quality_cutoff
+      applies_to: "activities, delegated roles and temporal coverage"
+      requirement: "Retain verified cutoff, coded work and location scope, direct versus inward responsibility, allocation across intervals and claim activity status. Minimize study data to coded records and aggregates."
+      evidence: "traceable coded task register, cutoff and change records, scoped acceptance and activity reconciliation"
+    - id: quality_physical
+      applies_to: "material exchanges and allocations"
+      requirement: "Retain native identity and physical units, delivery-point records, supplier scope and allocation evidence. Distinguish missing quantities, ranges, native flow identities and supplier data from documented absences."
+      evidence: "site or supplier evidence, item-level records with tested units, and a gap and overlap record"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "reference interval and classification boundary"
+    rule: "Reject the output when an effective assumed quota share, eligible waste surety schedule or matched cedent acceptance is missing. Subdivide mixed accounts where the evidence supports separation. Exclude other bond lines, original issue, brokerage and retrocession."
+    source_ids:
+      - unsd-cpc3-surety-reinsurance-2025
+      - bancinsurance-2007-10k
+      - bancinsurance-2008-10k
+  - rule_id: validate_period
+    applies_to: "cutoff, changes and claim work"
+    rule: "Verify actual coverage and accounting dates, effective terms and attributable completion work. Reconcile changed or corrected statements without adding a count. Check the claim workload or documented absence against the cutoff and separate any later runoff."
+    source_ids:
+      - bancinsurance-2007-10k
+      - ghg-protocol-product-2011
+  - rule_id: validate_physical
+    applies_to: "exchange quantities, native identities and duplication"
+    rule: "Verify actual measurements, attributable services and physical allocations for each material exchange. Reject physical estimates from monetary values or bond terms, covered waste operations and any duplicated third-party inventory. Keep study completeness unresolved where material amounts, ranges or native exchanges lack evidence. Explain documented absences separately."
+    source_ids:
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "Attributional foreground inventory for one accepted inward waste-sector surety quota-share accounting interval"
+  downstream_use: "Model the assuming reinsurer and attributable supplier resources for delivery of the scoped treaty work"
+  allowed_use: "Compare delivery inventories only with aligned portfolio scope and size, share, effective and accounting dates, report acceptance, claim administration and physical boundaries"
+  excluded_use: "Facility or waste lifecycle impacts, financed or avoided emissions, prediction of losses, underwriting or pricing advice, and opinions on regulatory compliance or bond terms"
+  required_metadata: "Coded account and party roles, treaty version, bond class and jurisdiction, actual quota and limit band, coverage and accounting dates, accepted report version and cutoff, claim workload and actual delivery locations"
+  required_quality_disclosure: "Evidence coverage, exclusions, resource attribution, supplier overlap and unresolved material flow identities or amounts"
+  update_trigger: "Change in bond class, party roles, share or eligibility, report scope or cutoff, allocation, delivery technology or supplier coverage"
+data_sources:
+  - id: "unsd-cpc3-surety-reinsurance-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 388, subclass 71436](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=388)"
+    used_for: "Establishes the parent classification and its surety bond reinsurance coverage."
+  - id: "bancinsurance-2007-10k"
+    type: "dataset"
+    reference: "[Bancinsurance Corporation FY2007 Form 10-K, Part I Item 1 pp. 3–5 and 7–8, and Part II Item 8 Note 15 pp. 52–53](https://www.sec.gov/Archives/edgar/data/276400/000095015208001693/l30401ae10vk.htm)"
+    used_for: "Primary evidence of Ohio Indemnity, original carrier and agent roles, actual quota-share assumption dates and terms, separate outward cession of direct business and program-level assumed and ceded earned premiums. It supplies no isolated accepted cedent-account period or physical inventory."
+  - id: "bancinsurance-2008-10k"
+    type: "dataset"
+    reference: "[Bancinsurance Corporation FY2008 Form 10-K, PDF pp. 4, 7, 33 and 48, Items 1 and 8 and Note 15](https://www.sec.gov/Archives/edgar/vprr/0901/09011469.pdf#page=33)"
+    used_for: "Corroborates actual waste surety risk assumption and distinguishes contract and escrow surety arrangements within wider reporting under a common agent. Updated program-level totals supply no unit inventory."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD Product Life Cycle Accounting and Reporting Standard, 2011, chapters 6–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Supports the unit definition, attributable process boundary, inventory collection, allocation and uncertainty disclosures."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f7312b1e3ba5c8cfb5b7998c2c3f962df75ecce9a002b98e383fbed4ddd58f9a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7546"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7546
+          line: 56
+          column: 1
+        end:
+          offset: 11176
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An effective inward proportional treaty, an identifiable original cedent and actual cessions for a separable portfolio of waste-sector surety bonds |\n| starting_condition_role | Establish coverage attachment and opening status at the original surety carrier and the assuming reinsurer's eligible gross share |\n| product_classification_scope | Inward first assumption and attributable delivery work for the qualifying waste surety quota share through one accepted account reconciliation |\n| recursive_input_rule | Use original bond and prior treaty records as evidence of exposure and opening balances. Exclude earlier treaty outputs, underlying direct surety services and outward retrocession from recursive inputs. |\n| upstream_dataset_requirement | Trace site and time-matched utility energy, attributable equipment and materials, document and data services, other attributable purchased work, work travel and treatment of actual waste. Retain actual quantities or match supplier inventories for their scoped delivery. |\n| disclosure | Record roles, bond portfolio and size, dates, effective shares and terms, evidence of acceptance, inventory cutoff, excluded activities, claim or runoff work, shared resource allocation and unresolved foreground evidence. |\n\n### Inclusion and Exclusion Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_assumption` | actual inward cover | Include attributable checks of treaty attachment and bond eligibility, maintenance of effective assumed exposure, endorsements, cancellations and portfolio reconciliation. For changed terms reconcile effective-dated records within the same accounting interval. End at the accepted reconciliation and allocate eligible pre-period or close work uniquely to its receiving interval within the documented observation cutoff. Exclude separate procurement and placement of the treaty. | `unsd-cpc3-surety-reinsurance-2025`, `bancinsurance-2007-10k`, `ghg-protocol-product-2011` |\n| `boundary_claims` | treaty-level administration | Include actual claim review, reporting or settlement administration by the assuming party or its delegate for the scoped bonds when traceable to the delivery. Allocate any work spanning intervals only once. Record later runoff work separately outside the applicable cutoff. A no-claim interval can qualify when effective cover and an accepted reconciliation exist and the activity status is documented. | `bancinsurance-2007-10k`, `ghg-protocol-product-2011` |\n| `boundary_roles` | parties, agent and bonded activities | Distinguish the original carrier, assuming reinsurer, bond principal and obligee, agent and external supplier. Where an agent works in both direct and reinsurance roles, include only evidenced task portions that deliver this inward treaty service. Exclude the original bond and any original claim handling, onward retrocession, other assumed lines and the physical work covered by the bond. | `unsd-cpc3-surety-reinsurance-2025`, `bancinsurance-2007-10k`, `bancinsurance-2008-10k`, `ghg-protocol-product-2011` |\n| `boundary_financial` | scope descriptors and monetary records | Use the dated quota, liability limits, earned premiums, commissions, collateral, balances, payable losses or recoveries only to establish and reconcile the covered scope. Exclude monetary transfers, avoided losses, financed emissions and the environmental inventory of covered facilities from the physical inventory. | `bancinsurance-2007-10k`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 62
+          text: "# Inward quota-share reinsurance of waste-sector surety bonds"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7546
+              line: 56
+              column: 1
+            end:
+              offset: 7567
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16979"
+      family: "allocation"
+      span:
+        start:
+          offset: 16979
+          line: 181
+          column: 1
+        end:
+          offset: 18227
+          line: 188
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_resources` | shared office and supplier resources | Use direct measurement and process subdivision first. For remaining shared quantities, use a measured physical or causal driver tied to the same resource total, activity and observation period, such as metered workloads or verified work time for comparable administrative tasks. If work time is used, justify its relationship to resource use. Reconcile included and excluded shares to the source total and assess sensitivity for material drivers. Quotas, bond limits, premium, settlements and claim counts alone do not establish physical shares. | `ghg-protocol-product-2011` |\n| `allocate_once` | mixed bond lines, delegated work and accounting intervals | Assign tasks once by portfolio, service role, party and relevant interval. Count the scoped supplier inventory or its resource exchanges once. Treat the covered-bond schedule, period statement and attributable claim administration as components of the delivered coverage interval. They generate no additional reference outputs. | `bancinsurance-2007-10k`, `bancinsurance-2008-10k`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 62
+          text: "# Inward quota-share reinsurance of waste-sector surety bonds"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16979
+              line: 181
+              column: 1
+            end:
+              offset: 17019
+              line: 181
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26010"
+      family: "validation"
+      span:
+        start:
+          offset: 26010
+          line: 217
+          column: 1
+        end:
+          offset: 27389
+          line: 225
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | reference interval and classification boundary | Reject the output when an effective assumed quota share, eligible waste surety schedule or matched cedent acceptance is missing. Subdivide mixed accounts where the evidence supports separation. Exclude other bond lines, original issue, brokerage and retrocession. | `unsd-cpc3-surety-reinsurance-2025`, `bancinsurance-2007-10k`, `bancinsurance-2008-10k` |\n| `validate_period` | cutoff, changes and claim work | Verify actual coverage and accounting dates, effective terms and attributable completion work. Reconcile changed or corrected statements without adding a count. Check the claim workload or documented absence against the cutoff and separate any later runoff. | `bancinsurance-2007-10k`, `ghg-protocol-product-2011` |\n| `validate_physical` | exchange quantities, native identities and duplication | Verify actual measurements, attributable services and physical allocations for each material exchange. Reject physical estimates from monetary values or bond terms, covered waste operations and any duplicated third-party inventory. Keep study completeness unresolved where material amounts, ranges or native exchanges lack evidence. Explain documented absences separately. | `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 62
+          text: "# Inward quota-share reinsurance of waste-sector surety bonds"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26010
+              line: 217
+              column: 1
+            end:
+              offset: 26032
+              line: 217
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_assumption"
+      identity_kind: "explicit"
+      unit_id: "normative_7546"
+      source_span:
+        start:
+          offset: 9028
+          line: 73
+          column: 1
+        end:
+          offset: 9648
+          line: 73
+          column: 621
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_7546"
+      source_span:
+        start:
+          offset: 9649
+          line: 74
+          column: 1
+        end:
+          offset: 10161
+          line: 74
+          column: 513
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_7546"
+      source_span:
+        start:
+          offset: 10162
+          line: 75
+          column: 1
+        end:
+          offset: 10733
+          line: 75
+          column: 572
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_financial"
+      identity_kind: "explicit"
+      unit_id: "normative_7546"
+      source_span:
+        start:
+          offset: 10734
+          line: 76
+          column: 1
+        end:
+          offset: 11174
+          line: 76
+          column: 441
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_16979"
+      source_span:
+        start:
+          offset: 17092
+          line: 185
+          column: 1
+        end:
+          offset: 17733
+          line: 185
+          column: 642
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_once"
+      identity_kind: "explicit"
+      unit_id: "normative_16979"
+      source_span:
+        start:
+          offset: 17734
+          line: 186
+          column: 1
+        end:
+          offset: 18225
+          line: 186
+          column: 492
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26010"
+      source_span:
+        start:
+          offset: 26105
+          line: 221
+          column: 1
+        end:
+          offset: 26530
+          line: 221
+          column: 426
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_period"
+      identity_kind: "explicit"
+      unit_id: "normative_26010"
+      source_span:
+        start:
+          offset: 26531
+          line: 222
+          column: 1
+        end:
+          offset: 26901
+          line: 222
+          column: 371
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_26010"
+      source_span:
+        start:
+          offset: 26902
+          line: 223
+          column: 1
+        end:
+          offset: 27387
+          line: 223
+          column: 486
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7546"
+      source_span:
+        start:
+          offset: 7546
+          line: 56
+          column: 1
+        end:
+          offset: 7567
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7546"
+      source_span:
+        start:
+          offset: 7595
+          line: 60
+          column: 1
+        end:
+          offset: 8920
+          line: 67
+          column: 239
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16979"
+      source_span:
+        start:
+          offset: 16979
+          line: 181
+          column: 1
+        end:
+          offset: 17019
+          line: 181
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26010"
+      source_span:
+        start:
+          offset: 26010
+          line: 217
+          column: 1
+        end:
+          offset: 26032
+          line: 217
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f7312b1e3ba5c8cfb5b7998c2c3f962df75ecce9a002b98e383fbed4ddd58f9a"
+  generated_content_sha256: "sha256:1e5fcc8a2504b5c52857ba9ba5010327d614933f83beb38fac25c2fb46afb175"

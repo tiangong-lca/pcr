@@ -1,10 +1,738 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85529"
-  title: "Intermediation services for retail trade of other products"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-other-products"
+  classification_refs: "CPC 3.0 85529 Intermediation services for retail trade of other products, narrower scope"
+  covered_products: "Compensated fixed-price marketplace mediation of one retained and cleared retail order line of loose unworked natural rose quartz specimens"
+  excluded_products: "Worked or mounted goods, manufactured display articles, hardware, wholesale, auction-only or listing-only work, own-goods sales, and independently supplied fulfillment and financial services"
+  representative_product: "One distinct paid marketplace intermediation line with evidenced final ordered, retained and cleared quantity"
+  production_route: "Document marketplace and goods roles, perform fixed-price retail facilitation, reconcile goods clearance and retained fulfillment and record evidenced corrections"
+  market_state: "Platform service supplied and case closed with matched commercial and accepted delivery records"
+functional_unit:
+  what: "Supply and reconcile an independent paid fixed-price marketplace mediation for one retail line of eligible loose rose quartz specimens"
+  how_much: "One distinct eligible cleared and retained order line, regardless of the number of specimens on that line"
+  how_well: "Match the marketplace role and actual paid service to the same line's final agreed eligible quantity, goods payment and accepted retained delivery"
+  how_long_or_cycle: "From attributable marketplace listing work through order facilitation and reconciled retained fulfillment, including actual platform corrections through the declared cut-off"
+  reference_flow_link: "retained_marketplace_line"
+system_boundary:
+  rules:
+    - rule_id: boundary_roles
+      applies_to: "provide_mediation"
+      rule: "Include attributable non-owning marketplace work for fixed-price end-consumer orders of loose rough rose quartz. Separate retail principal sales, business supply, advertising and auction-only activities."
+      source_ids:
+        - unsd-cpc3-85529
+        - unsd-cpc3-intermediation
+        - ebay-item-253090752563
+        - ebay-uk-user-agreement
+    - rule_id: boundary_catalog
+      applies_to: "provide_mediation"
+      rule: "Include marketplace-side eligible catalog work and order facilitation and actual purchased services. Separate merchant listing preparation and independent seller-owned or buyer-owned operations."
+      source_ids:
+        - ebay-item-253090752563
+        - ebay-2025-10k
+        - ghgp-product-standard
+    - rule_id: boundary_reconciliation
+      applies_to: "reconcile_line"
+      rule: "Include attributable provider-side line reconciliation and only documented provider-performed correction, shortfall or exception work. Use independent merchant and receipt records as evidence of physical fulfillment. Keep merchant packing, replacement supply, carrier transport and independent financial clearing outside the platform inventory."
+      source_ids:
+        - ebay-item-253090752563
+        - ebay-uk-user-agreement
+        - ghgp-product-standard
+    - rule_id: boundary_financial
+      applies_to: "reconcile_line"
+      rule: "Use the matched goods and platform payment evidence to establish clearance and remuneration under the applicable dated terms. Subdivide other contracted features by actual scope. Monetary amounts, taxes and fees cannot quantify physical exchanges or serve as physical drivers."
+      source_ids:
+        - ebay-uk-business-fees
+        - ebay-2025-10k
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Documented eligibility for fixed-price retail mediation of an unworked loose natural rose quartz line, with a professional seller, end-consumer role and independently compensated platform"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Attributable platform catalog and order work, acceptance and commercial reconciliation, and any actual platform-side correction work"
+  recursive_input_rule: "Link a purchased component once at its evidenced boundary. A complete marketplace service cannot substitute for a bounded purchased input."
+  upstream_dataset_requirement: "Match the attributable site or supplier, period, physical unit and resource coverage for electricity or purchased services. Reconcile loads already covered by a supplier."
+  disclosure: "Disclose the de-identified service route, agreed and final line status, compensation basis, actual supplier scope, allocation, cut-offs and material gaps. Publish only information needed for environmental accounting."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Retained and cleared retail intermediation line for loose rough rose quartz specimens"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "De-identified order line key and market"
+    - "eligible unworked specimen class"
+    - "professional seller and end consumer and non-owning platform roles"
+    - "evidence of fixed-price order facilitation"
+    - "actual remuneration and payer role"
+    - "final agreed and net retained and cleared specimen quantities"
+    - "correction and acceptance status at declared cut-off"
+    - "resource supplier boundaries and material gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_line
+    applies_to: "retained_marketplace_line"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one eligible reconciled line. Multiple specimens, multiple parcels, replacement pieces, corrected listings and repeated financial entries within the same line add no outputs."
+  - id: measure_specimen_quantities
+    applies_to: "retained_marketplace_line"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Track the original count and the agreed, retained and cleared specimen counts separately from the service reference. Verify nonnegative whole counts and require a positive match between final agreed, net retained and cleared specimen counts."
+  - id: measure_power
+    applies_to: "marketplace_electricity, reconciliation_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Measure electricity or multiply measured operating load by matching logged hours. Ensure the physical resource, period and provider scope match the attributable workload."
+  - id: measure_hosting
+    applies_to: "hosted_compute"
+    required_property_ref:
+      name: "Service time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use actual attributable hosted compute hours with compatible service class, time and supplier boundary. Keep hosted hours separate from the count of compensated lines or physical specimens."
+process_map:
+  - id: provide_mediation
+    name: "Provide fixed-price marketplace mediation"
+    inclusion: "required"
+    inclusion_condition: "From attributable catalog work through documented eligible platform order facilitation"
+    role: "Enable retail purchase for an independent seller and end consumer"
+    quantitative_reference: "Per retained_marketplace_line"
+  - id: reconcile_line
+    name: "Reconcile paid and retained order line"
+    inclusion: "required"
+    inclusion_condition: "Through actual platform reconciliation and evidenced final line disposition"
+    role: "Verify fulfillment and clearance and count one distinct closed line"
+    quantitative_reference: "retained_marketplace_line"
+process_inventory:
+  - id: provide_mediation
+    label: "Provide fixed-price marketplace mediation"
+    inputs:
+      product:
+        - row_id: marketplace_electricity
+          role: "Platform marketplace electricity"
+          name: "Grid electricity delivered to the marketplace operation site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable metered or measured electricity for catalog processing and fixed-price facilitation by platform-operated resources. Reconcile common loads and purchased computing."
+          amount:
+            expression: "Use attributable metered electricity or measured power multiplied by matching logged hours from cp_marketplace_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_marketplace_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_compute
+          role: "Separately supplied marketplace computing"
+          name: "Purchased virtual computing service for marketplace operations"
+          flow_type: "product"
+          property_unit: "Service time / h"
+          description: "Include a purchased virtual compute service when records establish actual attributable supply and an inventory for the matching service class. Reconcile embedded electricity, equipment and other supplier resources."
+          amount:
+            expression: "Use actual attributable instance hours under the matching supplier class and service scope from cp_hosted_compute."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosted_compute
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_line
+    label: "Reconcile paid and retained order line"
+    inputs:
+      product:
+        - row_id: reconciliation_electricity
+          role: "Platform closeout electricity"
+          name: "Grid electricity delivered to the marketplace reconciliation site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include separately attributable electricity for platform-performed line closeout and verified digital correction work. Omit merchant communications or activities outside the provider boundary. Reconcile equipment, meter and supplier coverage with earlier platform work."
+          amount:
+            expression: "Use attributable metered electricity or measured power and matching logged hours from cp_closeout_power for evidenced provider work."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closeout_power
+              source_ids:
+                - ebay-item-253090752563
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retained_marketplace_line
+          role: "Retained and cleared marketplace line"
+          name: "Retained and cleared retail intermediation line for loose rough rose quartz specimens"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record an eligible line only after reconciling its actual compensated marketplace mediation and matching final agreed, retained and cleared specimen quantities. Keep the latest documented disposition of the same line at the cut-off."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_line
+              source_ids:
+                - unsd-cpc3-intermediation
+                - ebay-item-253090752563
+                - ebay-uk-business-fees
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_exclusive
+    applies_to: "direct and purchased platform resources"
+    rule: "Subdivide by provider and actual service. Directly attribute exclusive resources and account for each purchased component or supplier load once. Separate promotion, merchant fulfillment and other services."
+    source_ids:
+      - ebay-2025-10k
+      - ghgp-product-standard
+  - rule_id: allocate_shared
+    applies_to: "common catalog, computation and reconciliation"
+    rule: "Allocate indivisible measured resource totals with a documented causal driver such as matching compute usage for comparable work. Determine the positive denominator across all actual uses and reconcile attributed and residual totals. Count no quantity from price or fee shares."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_corrections
+    applies_to: "shortfalls, cancellations and closed cohort"
+    rule: "Assign actual provider corrections to the original line and charge only the recorded provider contribution. Keep accounted work for in-scope unsuccessful or cancelled lines in the defined closed cohort and record them with zero output. Keep the inventory of separately supplied physical replacements, returns or shipment outside this platform boundary."
+    source_ids:
+      - ebay-item-253090752563
+      - ebay-2025-10k
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_marketplace_power
+      process_id: "provide_mediation"
+      flow_role: "marketplace_electricity"
+      record_type: "Meter and workload evidence"
+      raw_fields: "Resource scope, measured electricity or measured load and matching hours, workload and overlapping supplier scope"
+      collection_method: "Reconcile recorded electricity with attributable catalog and order work and document shared attribution"
+      unit: "kWh"
+      frequency: "Each relevant resource period"
+      temporal_coverage: "Actual attributable marketplace work"
+      site_scope: "Platform electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load record and matching workload evidence"
+    - protocol_id: cp_hosted_compute
+      process_id: "provide_mediation"
+      flow_role: "hosted_compute"
+      record_type: "Supplier resource and coverage record"
+      raw_fields: "Supplier scope, service class, actual attributable compute hours, coverage and overlap"
+      collection_method: "Match provider activity and upstream inventory to documented supplier scope and the same physical basis"
+      unit: "h"
+      frequency: "Each applicable supplier period"
+      temporal_coverage: "Actual purchased compute period"
+      site_scope: "Supplier region and resource boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Activity evidence and compatible linked supplier inventory"
+    - protocol_id: cp_closeout_power
+      process_id: "reconcile_line"
+      flow_role: "reconciliation_electricity"
+      record_type: "Platform meter and case work evidence"
+      raw_fields: "De-identified case or cohort key, measured electricity or measured load and time, evidenced provider closure or correction, overlaps"
+      collection_method: "Attribute confirmed provider resource work and reconcile common loads and prior-stage or supplier electricity"
+      unit: "kWh"
+      frequency: "Each applicable closeout period"
+      temporal_coverage: "Actual work up to the declared cut-off"
+      site_scope: "Platform electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or matched measured load and provider work records"
+    - protocol_id: cp_line
+      process_id: "reconcile_line"
+      flow_role: "retained_marketplace_line"
+      record_type: "Matched marketplace, goods and remuneration records"
+      raw_fields: "De-identified line key, product and participant roles, applicable dated paid terms and payer, order and amendments, accepted and retained goods and confirmed cleared quantity, closure and cut-off"
+      collection_method: "Reconcile the same eligible line against actual platform performance, accepted quantity, goods clearance and remuneration. Deduplicate the line and record evidenced changes."
+      unit: "Item(s)"
+      frequency: "Each closure or evidenced correction"
+      temporal_coverage: "Engagement through reconciled cut-off"
+      site_scope: "Eligible retail market and scoped provider boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched line and provider record, dated payment coverage, retained delivery and correction evidence"
+  calculation_rules:
+    - id: calculate_line_count
+      applies_to: "retained_marketplace_line"
+      rule: "Compare final agreed quantity Qf, net retained quantity Qr and cleared goods quantity Qc for the same line at the declared cut-off. Count 1 Item(s) when Qf = Qr = Qc > 0 and remuneration and provider mediation are evidenced. Keep unresolved cases distinct from confirmed zero outputs."
+      inputs:
+        - "cp_line and matched quantities"
+        - "compensation and provider record"
+      output: "Eligible count of distinct closed marketplace lines"
+      source_ids:
+        - ebay-item-253090752563
+        - ebay-uk-business-fees
+        - ebay-2025-10k
+    - id: calculate_power
+      applies_to: "marketplace_electricity, reconciliation_electricity"
+      rule: "Sum attributable meter kWh or measured kW times matching logged hours. Attribute common nonduplicated electricity according to the supported causal driver share."
+      inputs:
+        - cp_marketplace_power
+        - "cp_closeout_power and physical allocation evidence"
+      output: "Attributable kWh by exchange and supply"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Divide each reconciled physical exchange total once by the matching positive count of distinct retained and cleared lines for the same case or closed cohort. Reconcile different supply scopes individually."
+      inputs:
+        - "Verified physical quantities and eligible line count from cp_line"
+      output: "Environmental inventory per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_item_role
+      applies_to: "provide_mediation"
+      requirement: "Verify the natural unworked specimen, professional seller and end-consumer route, fixed-price marketplace action and distinct non-owning supplier with actual compensation."
+      evidence: "Same-line scope and supply records and applicable dated terms"
+    - id: quality_line_status
+      applies_to: "retained_marketplace_line"
+      requirement: "Match receipt, retention and goods clearing to the final agreed quantity. Treat partial receipt, corrections, changes to price and duplicate records on the same line consistently. Keep private party details and financial values outside published inventory."
+      evidence: "cp_line and recipient, merchant and platform evidence with verified versions"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Verify physical units, data period and supplier overlap. Separate evidenced absence from unresolved resource consumption and distinguish actual provider work from correction performed by another party."
+      evidence: "Site, supplier and confirmed provider work records with documented allocation"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "provide_mediation"
+    rule: "Require fixed-price retail mediation of loose unworked natural rose quartz, separate professional seller and consumer roles, no economic ownership by the platform, and attributable compensated service."
+    source_ids:
+      - unsd-cpc3-85529
+      - unsd-cpc3-intermediation
+      - ebay-item-253090752563
+      - craftmoor-register
+  - rule_id: validate_line
+    applies_to: "retained_marketplace_line"
+    rule: "Require 1 Item(s) only for a distinct and reconciled final retained and cleared line and verify the matched positive specimen quantities, compensation and final disposition. Treat aggregate totals and unverified closure as insufficient."
+    source_ids:
+      - ebay-item-253090752563
+      - ebay-uk-business-fees
+      - ebay-2025-10k
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Verify measurement basis, actual provider and supplier coverage, physical allocation and positive eligible line denominator. Flag unsupported market proxy quantities, duplicated resources and material unknowns."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Environmental inventory for one retained and cleared fixed-price marketplace mediation line of loose rough rose quartz"
+  downstream_use: "background_dataset"
+  allowed_use: "Environmental accounting of comparable compensated retail intermediation with eligible goods, comparable order scope, fulfillment status and supplier boundaries"
+  excluded_use: "Physical specimen production or use, provenance or product efficacy claims, wholesale, financial assessment, own-goods retail, auctions and merchant fulfillment footprints"
+  required_metadata: "De-identified reference qualifiers, commercial service scope, final quantity reconciliation, provider resource coverage and supplier overlap"
+  required_quality_disclosure: "Material quantity and identity gaps, shared allocation basis, closed cohort or single case, disclosures on corrections and supply coverage"
+  update_trigger: "Change in market route, goods eligibility, retention or clearance evidence, scope of actual platform work or resource attribution"
+data_sources:
+  - id: "unsd-cpc3-85529"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 61, 342 and 451, subclasses 16310, 62399 and 85529. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451"
+    used_for: "Unworked semiprecious family, corresponding Internet retail goods and intermediation for other products"
+  - id: "unsd-cpc3-intermediation"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Introduction, paragraphs 33 and 96, PDF pp. 19 and 40. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Introduction.pdf#page=40"
+    used_for: "Compensated facilitation and economic ownership boundary"
+  - id: "ebay-item-253090752563"
+    type: "literature"
+    reference: "eBay UK item 253090752563, Purchase options, Item specifics, Seller business information and Seller Feedback restricted to This item, verified buyer correction and separately displayed automated marker, accessed 3 December 2026. https://www.ebay.co.uk/itm/253090752563"
+    used_for: "Listing, professional seller and actual received quantity after a merchant correction"
+  - id: "craftmoor-register"
+    type: "dataset"
+    reference: "Companies House, Craftmoor Limited, company 10160805, Company Overview and Nature of business. https://find-and-update.company-information.service.gov.uk/company/10160805"
+    used_for: "Matching registered seller and Internet retail business role"
+  - id: "ebay-uk-user-agreement"
+    type: "literature"
+    reference: "eBay UK User Agreement, section 2 About eBay, accessed 3 December 2026. https://www.ebay.co.uk/help/policies/member-behaviour-policies/user-agreement?id=4259"
+    used_for: "Current marketplace and underlying buyer-seller contract boundaries"
+  - id: "ebay-uk-business-fees"
+    type: "literature"
+    reference: "eBay UK, Fees for business sellers, listing and transaction fee sections, accessed 3 December 2026. https://www.ebay.co.uk/help/selling/selling-fees/store-fees?id=4809"
+    used_for: "Current seller compensation categories and difference between listing activity and transaction charges"
+  - id: "ebay-2025-10k"
+    type: "literature"
+    reference: "eBay Inc., FY2025 Form 10-K, Part I Item 1 Business, and Part II Item 7 Net Revenues. https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/ebay-20251231.htm"
+    used_for: "Actual compensated marketplace activity and separation from advertising; aggregate paid transaction values do not reconcile case returns or cancellations"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Physical boundary, evidence, allocation and reporting"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:eefc53b19cc3c90aeb3473555df376d394641786a66428c7aa7f7bf44889e00c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6535"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6535
+          line: 59
+          column: 1
+        end:
+          offset: 9240
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented eligibility for fixed-price retail mediation of an unworked loose natural rose quartz line, with a professional seller, end-consumer role and independently compensated platform |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Attributable platform catalog and order work, acceptance and commercial reconciliation, and any actual platform-side correction work |\n| recursive_input_rule | Link a purchased component once at its evidenced boundary. A complete marketplace service cannot substitute for a bounded purchased input. |\n| upstream_dataset_requirement | Match the attributable site or supplier, period, physical unit and resource coverage for electricity or purchased services. Reconcile loads already covered by a supplier. |\n| disclosure | Disclose the de-identified service route, agreed and final line status, compensation basis, actual supplier scope, allocation, cut-offs and material gaps. Publish only information needed for environmental accounting. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_roles` | provide_mediation | Include attributable non-owning marketplace work for fixed-price end-consumer orders of loose rough rose quartz. Separate retail principal sales, business supply, advertising and auction-only activities. | `unsd-cpc3-85529` `unsd-cpc3-intermediation` `ebay-item-253090752563` `ebay-uk-user-agreement` |\n| `boundary_catalog` | provide_mediation | Include marketplace-side eligible catalog work and order facilitation and actual purchased services. Separate merchant listing preparation and independent seller-owned or buyer-owned operations. | `ebay-item-253090752563` `ebay-2025-10k` `ghgp-product-standard` |\n| `boundary_reconciliation` | reconcile_line | Include attributable provider-side line reconciliation and only documented provider-performed correction, shortfall or exception work. Use independent merchant and receipt records as evidence of physical fulfillment. Keep merchant packing, replacement supply, carrier transport and independent financial clearing outside the platform inventory. | `ebay-item-253090752563` `ebay-uk-user-agreement` `ghgp-product-standard` |\n| `boundary_financial` | reconcile_line | Use the matched goods and platform payment evidence to establish clearance and remuneration under the applicable dated terms. Subdivide other contracted features by actual scope. Monetary amounts, taxes and fees cannot quantify physical exchanges or serve as physical drivers. | `ebay-uk-business-fees` `ebay-2025-10k` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 227
+              line: 9
+              column: 1
+            end:
+              offset: 307
+              line: 9
+              column: 81
+          text: "# Fixed-price online retail intermediation for loose rough rose quartz specimens"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6535
+              line: 59
+              column: 1
+            end:
+              offset: 6556
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14002"
+      family: "allocation"
+      span:
+        start:
+          offset: 14002
+          line: 166
+          column: 1
+        end:
+          offset: 15305
+          line: 174
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_exclusive` | direct and purchased platform resources | Subdivide by provider and actual service. Directly attribute exclusive resources and account for each purchased component or supplier load once. Separate promotion, merchant fulfillment and other services. | `ebay-2025-10k` `ghgp-product-standard` |\n| `allocate_shared` | common catalog, computation and reconciliation | Allocate indivisible measured resource totals with a documented causal driver such as matching compute usage for comparable work. Determine the positive denominator across all actual uses and reconcile attributed and residual totals. Count no quantity from price or fee shares. | `ghgp-product-standard` |\n| `allocate_corrections` | shortfalls, cancellations and closed cohort | Assign actual provider corrections to the original line and charge only the recorded provider contribution. Keep accounted work for in-scope unsuccessful or cancelled lines in the defined closed cohort and record them with zero output. Keep the inventory of separately supplied physical replacements, returns or shipment outside this platform boundary. | `ebay-item-253090752563` `ebay-2025-10k` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 227
+              line: 9
+              column: 1
+            end:
+              offset: 307
+              line: 9
+              column: 81
+          text: "# Fixed-price online retail intermediation for loose rough rose quartz specimens"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14002
+              line: 166
+              column: 1
+            end:
+              offset: 14042
+              line: 166
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21655"
+      family: "validation"
+      span:
+        start:
+          offset: 21655
+          line: 205
+          column: 1
+        end:
+          offset: 22728
+          line: 213
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | provide_mediation | Require fixed-price retail mediation of loose unworked natural rose quartz, separate professional seller and consumer roles, no economic ownership by the platform, and attributable compensated service. | `unsd-cpc3-85529` `unsd-cpc3-intermediation` `ebay-item-253090752563` `craftmoor-register` |\n| `validate_line` | retained_marketplace_line | Require 1 Item(s) only for a distinct and reconciled final retained and cleared line and verify the matched positive specimen quantities, compensation and final disposition. Treat aggregate totals and unverified closure as insufficient. | `ebay-item-253090752563` `ebay-uk-business-fees` `ebay-2025-10k` |\n| `validate_inventory` | all inventory rows | Verify measurement basis, actual provider and supplier coverage, physical allocation and positive eligible line denominator. Flag unsupported market proxy quantities, duplicated resources and material unknowns. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 227
+              line: 9
+              column: 1
+            end:
+              offset: 307
+              line: 9
+              column: 81
+          text: "# Fixed-price online retail intermediation for loose rough rose quartz specimens"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21655
+              line: 205
+              column: 1
+            end:
+              offset: 21677
+              line: 205
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_6535"
+      source_span:
+        start:
+          offset: 7731
+          line: 74
+          column: 1
+        end:
+          offset: 8074
+          line: 74
+          column: 344
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_catalog"
+      identity_kind: "explicit"
+      unit_id: "normative_6535"
+      source_span:
+        start:
+          offset: 8075
+          line: 75
+          column: 1
+        end:
+          offset: 8381
+          line: 75
+          column: 307
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_6535"
+      source_span:
+        start:
+          offset: 8382
+          line: 76
+          column: 1
+        end:
+          offset: 8851
+          line: 76
+          column: 470
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_financial"
+      identity_kind: "explicit"
+      unit_id: "normative_6535"
+      source_span:
+        start:
+          offset: 8852
+          line: 77
+          column: 1
+        end:
+          offset: 9238
+          line: 77
+          column: 387
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_exclusive"
+      identity_kind: "explicit"
+      unit_id: "normative_14002"
+      source_span:
+        start:
+          offset: 14115
+          line: 170
+          column: 1
+        end:
+          offset: 14431
+          line: 170
+          column: 317
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_14002"
+      source_span:
+        start:
+          offset: 14432
+          line: 171
+          column: 1
+        end:
+          offset: 14808
+          line: 171
+          column: 377
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_corrections"
+      identity_kind: "explicit"
+      unit_id: "normative_14002"
+      source_span:
+        start:
+          offset: 14809
+          line: 172
+          column: 1
+        end:
+          offset: 15303
+          line: 172
+          column: 495
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_21655"
+      source_span:
+        start:
+          offset: 21750
+          line: 209
+          column: 1
+        end:
+          offset: 22087
+          line: 209
+          column: 338
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_line"
+      identity_kind: "explicit"
+      unit_id: "normative_21655"
+      source_span:
+        start:
+          offset: 22088
+          line: 210
+          column: 1
+        end:
+          offset: 22441
+          line: 210
+          column: 354
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_21655"
+      source_span:
+        start:
+          offset: 22442
+          line: 211
+          column: 1
+        end:
+          offset: 22726
+          line: 211
+          column: 285
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6535"
+      source_span:
+        start:
+          offset: 6535
+          line: 59
+          column: 1
+        end:
+          offset: 6556
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6535"
+      source_span:
+        start:
+          offset: 6584
+          line: 63
+          column: 1
+        end:
+          offset: 7658
+          line: 70
+          column: 234
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14002"
+      source_span:
+        start:
+          offset: 14002
+          line: 166
+          column: 1
+        end:
+          offset: 14042
+          line: 166
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21655"
+      source_span:
+        start:
+          offset: 21655
+          line: 205
+          column: 1
+        end:
+          offset: 21677
+          line: 205
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:eefc53b19cc3c90aeb3473555df376d394641786a66428c7aa7f7bf44889e00c"
+  generated_content_sha256: "sha256:9bd064302df81edeca15d7ae9b79e124b081783b1a8eb70a6a0922bb73447de7"

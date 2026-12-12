@@ -1,10 +1,926 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85790"
-  title: "Other intermediation service for personal services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.other-intermediation-service-for-personal-services"
+  classification_refs: "CPC 3.0 85790 Other intermediation service for personal services, narrower scope"
+  covered_products: "Fee-bearing online intermediation for one completed and financially reconciled ordinary household wash-and-fold booking with a separate independently contracting provider in the United States"
+  excluded_products: "Principal-sold or direct laundry supply, physical laundering and transport, dry cleaning, self-service laundering, commercial laundry, other personal services and inseparable bundles"
+  representative_product: "One completed and reconciled app booking for a household whose independently contracted provider returns its ordinary washed, dried and folded laundry"
+  production_route: "Verify provider eligibility → receive household request → match and record provider acceptance → confirm return and household receipt → reconcile customer charge, platform fee, provider payout and any linked adjustments"
+  market_state: "Provider fulfilled the accepted booking, household receipt is documented and the separately earned platform fee and provider payout are reconciled"
+functional_unit:
+  what: "Arrange and settle one independent household wash-and-fold marketplace booking with receipt of the completed underlying service"
+  how_much: "1 completed fee-bearing marketplace booking"
+  how_well: "Match the household's request and an independent provider's acceptance to fulfillment, household receipt, the separately earned intermediary fee and the reconciled charge and payout"
+  how_long_or_cycle: "From attributable account verification and booking activity through fulfillment confirmation and financial closeout, including applicable adjustments and disputes through the declared observation cutoff"
+  reference_flow_link: "completed_booking"
+system_boundary:
+  rules:
+    - rule_id: include_mediation
+      applies_to: "Marketplace operation"
+      rule: "Include attributable provider account verification, booking and matching, delivery/receipt status handling, payment capture, payout coordination, support and dispute work. Include the upstream supplies attributed to these activities."
+      source_ids:
+        - poplin-marketplace-terms
+        - poplin-payouts
+        - ghg-product-standard
+    - rule_id: separate_laundry
+      applies_to: "Underlying provider and household"
+      rule: "Keep the independent provider's wash, dry, fold, detergent, water, machines, laundry waste, packaging and collection or shared-route delivery in the underlying laundry supply. A provider's bundled delivery charge or payout establishes neither an exchange nor an allocation driver for platform impacts. Include a role's actual platform-specific activity only when independently evidenced and free of overlap."
+      source_ids:
+        - unsd-cpc-3
+        - poplin-marketplace-terms
+        - poplin-provider-operations
+        - ghg-product-standard
+    - rule_id: separate_supplier_scope
+      applies_to: "Resource and service boundaries"
+      rule: "Identify whether supplier records already cover hosting electricity and cooling, equipment, network or payment functions. Screen for material storage, network traffic, electronic messaging, operator and attributable user devices, office utilities, equipment production and end of life, waste and direct emissions. Add distinct exchanges when material and document justified exclusions or open data gaps."
+      source_ids:
+        - poplin-marketplace-terms
+        - ghg-product-standard
+    - rule_id: close_cohort
+      applies_to: "Market, time and support"
+      rule: "Define the reporting period by fulfillment date and the observation cutoff by evidenced settlement and adjustment timing. Link onboarding, retries and follow-up from outside the reporting dates to the originating orders or resource pool. Assign stand-alone unsuccessful in-scope attempts to the period of the first recorded request on the same service and channel, or use an evidenced causal allocation to a later cohort. Reconcile those attempts against workload totals once. Reattribute or revise later material corrections once, against the same cohort."
+      source_ids:
+        - poplin-receipt
+        - poplin-payouts
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Operating digital marketplace and attributable activity to verify eligible providers or receive a household request in the declared market and reporting cohort"
+  starting_condition_role: "Start of attributable platform foreground work, including a share of reusable verification and shared resources"
+  product_classification_scope: "CPC 3.0 85790 personal-service intermediation narrowed to online booking of ordinary independent residential wash-and-fold"
+  recursive_input_rule: "Recursively model attributable energy, infrastructure, equipment, external digital services and waste with independently verified, non-overlapping bounds"
+  upstream_dataset_requirement: "Match the actual exchange, supplier service definition, region, period, technology, unit and infrastructure coverage. Disclose proxy and allocation uncertainty."
+  disclosure: "Declare the platform and provider roles, channel, fee payer, cohort dates and cutoff, failed work, supplier scopes and material exclusions, missing exchange identities and any unresolved quantities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed and settled independent household wash-and-fold booking intermediation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Platform legal entity with web or app channel and US market"
+    - "Household recipient and independently contracting provider roles with dated terms"
+    - "Masked original order key with receipt evidence"
+    - "Ordinary household wash-and-fold scope with acceptance date and return and receipt dates"
+    - "Separately earned intermediary fee with payer and currency plus adjustments"
+    - "Reconciled independent provider payout with final booking state"
+    - "Reporting cohort with observation cutoff and open-case disclosure"
+    - "Resource sites with supplier coverage plus allocation drivers and evidence gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_booking
+    applies_to: "completed_booking"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one qualifying original booking under cp_orders. Reconcile the total eligible count N for the reporting cohort and use it as the common reference-flow denominator."
+  - id: preserve_numerator
+    applies_to: "Inventory rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Retain the purchased service event, vCPU-hour or metered kWh in its own numerator unit. Divide the attributable total of each exchange by N. Record any conversions and exclude currency and laundry mass from exchange measurements."
+process_map:
+  - id: verify_provider
+    name: "Verify provider eligibility"
+    inclusion: "conditional"
+    inclusion_condition: "Applicable verification is documented and attributable to the cohort"
+    role: "Determine provider eligibility"
+    quantitative_reference: "Verification activity allocated per reference flow"
+  - id: arrange_booking
+    name: "Match, record and settle the booking"
+    inclusion: "required"
+    inclusion_condition: "A marketplace accepts requests and arranges bookings through an independent provider"
+    role: "Operate and deliver intermediation"
+    quantitative_reference: "1 completed and settled booking"
+  - id: support_booking
+    name: "Handle marketplace support and corrections"
+    inclusion: "conditional"
+    inclusion_condition: "Attributable support or corrective work occurs in the reporting or closeout period"
+    role: "Resolve and evidence order and payment states"
+    quantitative_reference: "Support workload allocated per reference flow"
+process_inventory:
+  - id: verify_provider
+    label: "Verify provider eligibility"
+    inputs:
+      product:
+        - row_id: identity_verification
+          role: "Provider identity verification"
+          name: "Provider identity verification service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include a separately purchased completed identity check used to qualify a provider. Use the supplier's actual verification-event definition and map the check to the eligible account period."
+          amount:
+            expression: "Attributable completed verification events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_identity
+              source_ids:
+                - poplin-marketplace-terms
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: arrange_booking
+    label: "Match, record and settle the booking"
+    inputs:
+      product:
+        - row_id: hosted_compute
+          role: "Hosted compute"
+          name: "Hosted virtual compute service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU-hour"
+          description: "Include externally hosted compute used for the marketplace's booking workflow when purchased on a verified vCPU-hour basis. Use the supplier's actual activity basis and map the workload to the booking cohort. If the purchased compute uses a different metering basis, document and model that basis with a matching supplier exchange."
+          amount:
+            expression: "Attributable hosted compute vCPU-hours divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: card_capture
+          role: "Card payment capture"
+          name: "Card payment capture processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the actual purchased service that captures household card payments for these bookings. Distinguish successfully processed captures from retries and record other material processor steps according to their contracted coverage."
+          amount:
+            expression: "Attributable card capture processing events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capture
+              source_ids:
+                - poplin-marketplace-terms
+                - poplin-receipt
+                - ghg-product-standard
+            ranges: []
+        - row_id: payout_processing
+          role: "Provider payout transfer"
+          name: "Provider payout transfer processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include a purchased transfer to the independent provider only to the extent outside the separately modeled card capture service's verified scope. Reconcile each actual batch transfer to the eligible provider balances it settles."
+          amount:
+            expression: "Attributable payout transfer events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_payout
+              source_ids:
+                - poplin-payouts
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_booking
+          role: "Completed intermediation booking"
+          name: "Completed and settled independent household wash-and-fold booking intermediation service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one booking from the matched order, provider acceptance, fulfillment and household receipt, itemized fee, closed adjustments and settled payout."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - poplin-marketplace-terms
+                - poplin-receipt
+                - poplin-payouts
+                - reviewed-poplin-household-order
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support_booking
+    label: "Handle marketplace support and corrections"
+    inputs:
+      product:
+        - row_id: support_electricity
+          role: "Support office electricity"
+          name: "Purchased grid electricity at the platform support office supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include metered electricity consumed by attributable support office equipment. Use recorded equipment use and reconcile the apportioned load against the site meter. Check separately purchased support for overlapping electricity coverage."
+          amount:
+            expression: "Attributable support office electricity kWh divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: refund_processing
+          role: "Refund processing"
+          name: "Card refund processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include any separately recorded and contracted purchased service for refunds related to the booking cohort. Reconcile duplicate or partial refunds and verify which steps are already bundled with other payment processing."
+          amount:
+            expression: "Attributable refund processing events divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refund
+              source_ids:
+                - poplin-marketplace-terms
+                - poplin-receipt
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_resources
+    applies_to: "Dedicated and shared resources"
+    rule: "Subdivide directly traceable use by task, site, supplier or workload. Allocate shared compute using machine counters on the provider's billed activity basis and support electricity using recorded device time and measured draw. Where one verification serves multiple orders or services, allocate it across the evidenced active coverage period using comparable supported order activity or verified account-active days with observed use by scope. Document the driver and balance dedicated, shared, unrelated and unassigned use against each pool total."
+    source_ids:
+      - ghg-product-standard
+      - poplin-marketplace-terms
+  - rule_id: assign_exceptions
+    applies_to: "Retries, cancellations, disputes and batch payout"
+    rule: "Link retries, disputes, corrections and refunds to the original booking. Add attributable work for failed in-scope attempts and verified later adjustments to the originating cohort using audited work or workload records. Separate work for other services or markets. For a pooled provider transfer, allocate a single event across its reconciled orders by verified comparable processing activity or separate measured processing steps. Use the supplier's scope and actual batch key to avoid counting it once for each order."
+    source_ids:
+      - poplin-marketplace-terms
+      - poplin-receipt
+      - poplin-payouts
+      - ghg-product-standard
+  - rule_id: retain_eligible
+    applies_to: "One order, one output"
+    rule: "Count the original booking once only after independent provider acceptance, completed fulfillment, household receipt and reconciled charges, earned fee and provider payout. Declined, abandoned, cancelled, unreceived or still unsettled orders yield zero items. Keep a fulfilled order after a partial correction only if documented service receipt and reconciled earned fee and payout remain. A fully reversed intermediation fee disqualifies the order. A penalty, tip or administrative charge alone never qualifies a booking. Link replacements and reversals to the original."
+    source_ids:
+      - poplin-marketplace-terms
+      - poplin-receipt
+      - poplin-payouts
+  - rule_id: reject_price_allocation
+    applies_to: "Charges, payouts and load"
+    rule: "Treat fees, payout, taxes, tip, adjustments and laundry weight as order and reconciliation evidence where applicable. Use a measured resource or causal activity driver for impact assignment. Disclose material unassigned use and hold quantitative use if a causal driver is missing or N is zero."
+    source_ids:
+      - poplin-marketplace-terms
+      - poplin-receipt
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_orders
+      process_id: "arrange_booking"
+      flow_role: "Eligible reference output"
+      record_type: "Terms, order state, recipient evidence, itemized receipt and settlement"
+      raw_fields: "Masked original and replacement keys, counterpart roles, market and governing terms, service type, acceptance and delivery/receipt evidence, settlement dates, fee payer, separately earned platform fee and currency, payout and adjustment status"
+      collection_method: "Link provider acceptance, fulfillment and household receipt with itemized customer charges, actual fee retained and traced provider payout. Reconcile the captured amount across laundry charge, actual intermediary fee, tax, tip, applicable credits and adjustments, and separately trace cleared provider earnings to the payout. Verify dispute closure under the applicable agreement."
+      unit: "Item(s)"
+      frequency: "Each booking and adjustment"
+      temporal_coverage: "Fulfillment reporting period and declared settlement cutoff"
+      site_scope: "Eligible US platform channel and matched account and processor records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted join keys, recorded dates and status, reconciled ledger totals and applicable terms"
+    - protocol_id: cp_identity
+      process_id: "verify_provider"
+      flow_role: "Purchased identity verification"
+      record_type: "Supplier event export and provider account history"
+      raw_fields: "Masked account and check keys, event type, completion, boundary, market, eligible activity and coverage dates"
+      collection_method: "Match purchased completed checks to provider eligibility logs and scope. Partition reused checks with comparable observed order activity or account-active days over the applicable coverage."
+      unit: "Item(s)"
+      frequency: "Each check and reporting cohort"
+      temporal_coverage: "Applicable account verification period and eligible cohort"
+      site_scope: "Purchased service and verified provider accounts"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier service and event definition, de-duplicated checks, allocation reconciliation"
+    - protocol_id: cp_compute
+      process_id: "arrange_booking"
+      flow_role: "Purchased compute"
+      record_type: "Provider usage and workload export"
+      raw_fields: "Workload, supplier account, region, instance class, time, vCPU-hour definition and allocation key"
+      collection_method: "Match provider-measured or provisioned vCPU-hours, on one consistent recorded basis, to marketplace workflow. Reconcile channel workload and supplier totals."
+      unit: "vCPU-hour"
+      frequency: "Each usage interval"
+      temporal_coverage: "Reporting cohort with linked retries and adjustments"
+      site_scope: "Actual hosting region and account"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched usage records, scope and provisioned or metered basis"
+    - protocol_id: cp_capture
+      process_id: "arrange_booking"
+      flow_role: "Customer payment processing"
+      record_type: "Processor and platform event records"
+      raw_fields: "Masked order and event keys, event type and state, time, supplier scope and bundled steps"
+      collection_method: "Reconcile attributable card capture events to processor records and original orders. Identify separately modeled authorizations and retries where material."
+      unit: "Item(s)"
+      frequency: "Each capture"
+      temporal_coverage: "Reporting and linked closeout activity"
+      site_scope: "Customer processor and eligible platform account"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Event-count reconciliation, duplicate controls and supplier boundary"
+    - protocol_id: cp_payout
+      process_id: "arrange_booking"
+      flow_role: "Provider transfer processing"
+      record_type: "Processor transfer and provider settlement records"
+      raw_fields: "Masked provider, originating order and transfer keys, batch membership, status, date, order balance, purchase scope"
+      collection_method: "Reconcile settled provider balances to actual transfers. Attribute each transfer once across its eligible and other supported activity and check any overlap with capture service."
+      unit: "Item(s)"
+      frequency: "Each transfer and closeout"
+      temporal_coverage: "Reporting cohort through its declared cutoff"
+      site_scope: "Eligible provider accounts and payout processor"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked order-to-payout evidence, batch balancing and contracted coverage"
+    - protocol_id: cp_support_power
+      process_id: "support_booking"
+      flow_role: "Support office electricity"
+      record_type: "Site and device meter logs, time records"
+      raw_fields: "Meter, voltage, electricity kWh, device operating draw and time, site and activity scope"
+      collection_method: "Use the site meter and equipment measurements to allocate loads with cp_work. Account for paid support already covered by another supplier service."
+      unit: "kWh"
+      frequency: "Each covered period"
+      temporal_coverage: "Attributable reporting and later corrective work within cutoff"
+      site_scope: "Actual support sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter totals, observed duty cycles and coverage reconciliation"
+    - protocol_id: cp_refund
+      process_id: "support_booking"
+      flow_role: "Purchased refund processing"
+      record_type: "Processor and order adjustment records"
+      raw_fields: "Masked event, order and dispute keys, refund status, supplier service, date and overlapping product scope"
+      collection_method: "Count distinct attributable purchased refund events, reconcile with the original booking and exclude events already covered by modeled capture or payout service."
+      unit: "Item(s)"
+      frequency: "Each processed refund"
+      temporal_coverage: "Reporting and closeout periods"
+      site_scope: "Actual processor and matching platform account"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched refund records, deduplication and verified purchased service boundary"
+    - protocol_id: cp_work
+      process_id: "support_booking"
+      flow_role: "Shared and corrective workload driver"
+      record_type: "Activity logs, support case history and time records"
+      raw_fields: "Site or system, service scope, masked order or cohort key, case state, device draw or workload counter, period and actual time"
+      collection_method: "Separate dedicated, shared and unassigned workload by process and link failed or corrective work to the original cohort. Reconcile workload and resource pool totals."
+      unit: "min"
+      frequency: "Each recorded task or documented representative sample"
+      temporal_coverage: "Reporting period and declared cohort follow-up"
+      site_scope: "Applicable platform, office and purchased support scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Sampling and logging coverage, evidenced matching and reconciliation"
+  calculation_rules:
+    - id: count_orders
+      applies_to: "completed_booking"
+      rule: "Count unique original bookings satisfying retain_eligible after reconciliation through the declared cutoff. Divide pooled quantities only by a positive count."
+      inputs:
+        - cp_orders
+        - cp_payout
+      output: "Eligible count N"
+      source_ids:
+        - poplin-marketplace-terms
+        - poplin-receipt
+        - poplin-payouts
+    - id: calc_identity
+      applies_to: "identity_verification"
+      rule: "Sum directly attributable and allocated completed verification events and divide by N."
+      inputs:
+        - cp_identity
+        - cp_orders
+        - N
+      output: "Verification events per completed booking"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_compute
+      applies_to: "hosted_compute"
+      rule: "Sum eligible direct and apportioned shared vCPU-hours on one recorded supplier basis and divide by N."
+      inputs:
+        - cp_compute
+        - N
+      output: "vCPU-hour per completed booking"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_capture
+      applies_to: "card_capture"
+      rule: "Sum reconciled and de-duplicated attributable capture events and divide by N."
+      inputs:
+        - cp_capture
+        - cp_orders
+        - N
+      output: "Capture events per completed booking"
+      source_ids:
+        - poplin-marketplace-terms
+        - ghg-product-standard
+    - id: calc_payout
+      applies_to: "payout_processing"
+      rule: "Sum separately covered attributable payout events using the verified batch attribution and divide by N."
+      inputs:
+        - cp_payout
+        - cp_orders
+        - N
+      output: "Payout events per completed booking"
+      source_ids:
+        - poplin-payouts
+        - ghg-product-standard
+    - id: calc_power
+      applies_to: "support_electricity"
+      rule: "Sum direct and causally apportioned support-site kWh and divide by N."
+      inputs:
+        - cp_support_power
+        - cp_work
+        - N
+      output: "kWh per completed booking"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_refund
+      applies_to: "refund_processing"
+      rule: "Sum separately covered, deduplicated attributable refund events and divide by N."
+      inputs:
+        - cp_refund
+        - cp_orders
+        - N
+      output: "Refund events per completed booking"
+      source_ids:
+        - poplin-receipt
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_order
+      applies_to: "Booking and legal scope"
+      requirement: "Verify independent provision, receipt of actual fulfilled service and final financial eligibility on a per-order basis. Keep recipient and provider identities, addresses, payment details and original identifiers in protected records."
+      evidence: "Masked join keys, versioned terms, evidenced role, receipt, order, fee and payout states, and cutoff dates"
+    - id: quality_resource
+      applies_to: "Attributable material resources"
+      requirement: "Reconcile period and scope coverage across all included activities and screen additional material exchanges. Record data source, exchange identity, region, unit, measured or estimated status, any uncertainty and assumptions. Leave unknown activity unquantified."
+      evidence: "Supplier exports, meter or task records, allocation balance and matching background inventory"
+    - id: quality_cutoff
+      applies_to: "Adjustment periods"
+      requirement: "Track unresolved cases, failed attempts and later corrections, showing which numerator and denominator cohort each affects."
+      evidence: "Order-linked event history, closeout log and revision ledger"
+validation_rules:
+  - rule_id: validate_roles
+    applies_to: "Applicability"
+    rule: "Confirm the household directly contracted the independent laundry provider, verify that it received completed ordinary household wash-and-fold, and confirm the platform's limited intermediation role. Exclude mixed bundles with inseparable principal-supplied services."
+    source_ids:
+      - unsd-cpc-3
+      - poplin-marketplace-terms
+      - reviewed-poplin-household-order
+  - rule_id: validate_closeout
+    applies_to: "Output count"
+    rule: "Require one unique original order and matched receipt, attributable earned platform fee, actual settled provider payout and closure evidence for each booking counted. Reconcile any bulk payout and adjusted fee with the original order. Keep failed or unresolved cases out of the denominator while logging attributable workload."
+    source_ids:
+      - poplin-fees
+      - poplin-receipt
+      - poplin-payouts
+  - rule_id: validate_quantities
+    applies_to: "Inventory"
+    rule: "Require N greater than zero, one verified denominator and a separate activity unit for each numerator. Verify measured or supplier activity, allocation reconciliation and supplier nonoverlap, including any provider/platform activity split. Missing material use or exchange identity blocks quantitative use."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "After scientific review and verification of an actual foreground inventory, use as one independently supplied marketplace booking exchange in a compatible study with matched geography, time, channel and service scope. Apply together with a separate underlying service inventory only after resolving shared activities."
+  excluded_use: "Whole-laundry service footprint, comparison per load or kilogram of textiles, other personal services, bundled principal provision or default use of unverified quantities"
+  required_metadata: "Reference qualifiers, reporting and adjustment windows, provider and platform roles, allocation and supplier boundaries, inventory identity and version"
+  required_quality_disclosure: "Receipt, fee and payout completeness, numerator evidence, nonoverlap, excluded activities, proxy uncertainty and unresolved gaps"
+  update_trigger: "Change to applicable contract or remuneration, fulfillment responsibility, technology, supplier scope, geography, observation period or a material resource or settlement correction"
+data_sources:
+  - id: "unsd-cpc-3"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 455–456 and 530–531](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=455)"
+    used_for: "Fee-based personal-service intermediation and separation from household laundering under 97130"
+  - id: "poplin-marketplace-terms"
+    type: "standard"
+    reference: "[Poplin Terms of Service, §§2(a–c), 4(d), 5(c–f), 6(a,c–d,g,i,k), 8(a,c,i–k) and 9(a–e)](https://poplin.co/terms-of-service)"
+    used_for: "Published marketplace roles and direct agreement, identity verification, distinct fees, collection and provider payment, disputed transactions"
+  - id: "poplin-provider-operations"
+    type: "handbook"
+    reference: "[Poplin, Who Does My Laundry — And Where Is It Done?, sections on provider responsibility, location and eligibility](https://poplin.zendesk.com/hc/en-us/articles/23107384510363-Who-Does-My-Laundry-And-Where-Is-It-Done)"
+    used_for: "Division of independent provider labor, laundry equipment and platform verification or support"
+  - id: "poplin-provider-profile"
+    type: "literature"
+    reference: "[Poplin, Stacee Parker provider profile, order count and returned-laundry summary below the introduction](https://poplin.co/laundry-pro-profiles/stacee-parker)"
+    used_for: "Operator-reported completed household supply, without order-level or inventory measurements"
+  - id: "reviewed-poplin-household-order"
+    type: "literature"
+    reference: "[Samantha Mangino, Reviewed, Poplin Laundry Review, 6 March 2024, sections on customizability, communications and returned laundry](https://www.reviewed.com/laundry/content/poplin-laundry-service-review)"
+    used_for: "Recipient's first-person documented household order and received laundry, with no matched monetary records"
+  - id: "poplin-fees"
+    type: "handbook"
+    reference: "[Poplin, Potential Fees, Trust and Safety Fee and Operational Fee sections](https://poplin.zendesk.com/hc/en-us/articles/24436347827995-Potential-Fees)"
+    used_for: "Distinguish actual marketplace fee evidence from supplier earnings or pricing labels"
+  - id: "poplin-receipt"
+    type: "handbook"
+    reference: "[Poplin, Where can I see my order charges and receipt?, sections on viewing and contents of receipts](https://poplin.zendesk.com/hc/en-us/articles/53724187081883-Where-can-I-see-my-order-charges-and-receipt)"
+    used_for: "Final receipt after delivery and separate customer line items for reconciliation"
+  - id: "poplin-payouts"
+    type: "handbook"
+    reference: "[Poplin Laundry Pro, How Payouts Work, updated 13 July 2026, fund states and completed payout history](https://poplin-laundry-pro.zendesk.com/hc/en-us/articles/52878739544347-How-Payouts-Work)"
+    used_for: "Completed delivery earnings, separation of pending transfers from actual payout and payout history"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable processes, primary collection, subdivision and causal resource allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9ca67535853cbe9d12b54c25dd109ffbeedbd7450d67097a0cb6944f1668ad43"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6724"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6724
+          line: 59
+          column: 1
+        end:
+          offset: 10043
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Operating digital marketplace and attributable activity to verify eligible providers or receive a household request in the declared market and reporting cohort |\n| starting_condition_role | Start of attributable platform foreground work, including a share of reusable verification and shared resources |\n| product_classification_scope | CPC 3.0 85790 personal-service intermediation narrowed to online booking of ordinary independent residential wash-and-fold |\n| recursive_input_rule | Recursively model attributable energy, infrastructure, equipment, external digital services and waste with independently verified, non-overlapping bounds |\n| upstream_dataset_requirement | Match the actual exchange, supplier service definition, region, period, technology, unit and infrastructure coverage. Disclose proxy and allocation uncertainty. |\n| disclosure | Declare the platform and provider roles, channel, fee payer, cohort dates and cutoff, failed work, supplier scopes and material exclusions, missing exchange identities and any unresolved quantities. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| include_mediation | Marketplace operation | Include attributable provider account verification, booking and matching, delivery/receipt status handling, payment capture, payout coordination, support and dispute work. Include the upstream supplies attributed to these activities. | poplin-marketplace-terms, poplin-payouts, ghg-product-standard |\n| separate_laundry | Underlying provider and household | Keep the independent provider's wash, dry, fold, detergent, water, machines, laundry waste, packaging and collection or shared-route delivery in the underlying laundry supply. A provider's bundled delivery charge or payout establishes neither an exchange nor an allocation driver for platform impacts. Include a role's actual platform-specific activity only when independently evidenced and free of overlap. | unsd-cpc-3, poplin-marketplace-terms, poplin-provider-operations, ghg-product-standard |\n| separate_supplier_scope | Resource and service boundaries | Identify whether supplier records already cover hosting electricity and cooling, equipment, network or payment functions. Screen for material storage, network traffic, electronic messaging, operator and attributable user devices, office utilities, equipment production and end of life, waste and direct emissions. Add distinct exchanges when material and document justified exclusions or open data gaps. | poplin-marketplace-terms, ghg-product-standard |\n| close_cohort | Market, time and support | Define the reporting period by fulfillment date and the observation cutoff by evidenced settlement and adjustment timing. Link onboarding, retries and follow-up from outside the reporting dates to the originating orders or resource pool. Assign stand-alone unsuccessful in-scope attempts to the period of the first recorded request on the same service and channel, or use an evidenced causal allocation to a later cohort. Reconcile those attempts against workload totals once. Reattribute or revise later material corrections once, against the same cohort. | poplin-receipt, poplin-payouts, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 9
+              column: 1
+            end:
+              offset: 295
+              line: 9
+              column: 77
+          text: "# Online marketplace booking for independent household wash-and-fold laundry"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6724
+              line: 59
+              column: 1
+            end:
+              offset: 6745
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17341"
+      family: "allocation"
+      span:
+        start:
+          offset: 17341
+          line: 218
+          column: 1
+        end:
+          offset: 19881
+          line: 227
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_resources | Dedicated and shared resources | Subdivide directly traceable use by task, site, supplier or workload. Allocate shared compute using machine counters on the provider's billed activity basis and support electricity using recorded device time and measured draw. Where one verification serves multiple orders or services, allocate it across the evidenced active coverage period using comparable supported order activity or verified account-active days with observed use by scope. Document the driver and balance dedicated, shared, unrelated and unassigned use against each pool total. | ghg-product-standard, poplin-marketplace-terms |\n| assign_exceptions | Retries, cancellations, disputes and batch payout | Link retries, disputes, corrections and refunds to the original booking. Add attributable work for failed in-scope attempts and verified later adjustments to the originating cohort using audited work or workload records. Separate work for other services or markets. For a pooled provider transfer, allocate a single event across its reconciled orders by verified comparable processing activity or separate measured processing steps. Use the supplier's scope and actual batch key to avoid counting it once for each order. | poplin-marketplace-terms, poplin-receipt, poplin-payouts, ghg-product-standard |\n| retain_eligible | One order, one output | Count the original booking once only after independent provider acceptance, completed fulfillment, household receipt and reconciled charges, earned fee and provider payout. Declined, abandoned, cancelled, unreceived or still unsettled orders yield zero items. Keep a fulfilled order after a partial correction only if documented service receipt and reconciled earned fee and payout remain. A fully reversed intermediation fee disqualifies the order. A penalty, tip or administrative charge alone never qualifies a booking. Link replacements and reversals to the original. | poplin-marketplace-terms, poplin-receipt, poplin-payouts |\n| reject_price_allocation | Charges, payouts and load | Treat fees, payout, taxes, tip, adjustments and laundry weight as order and reconciliation evidence where applicable. Use a measured resource or causal activity driver for impact assignment. Disclose material unassigned use and hold quantitative use if a causal driver is missing or N is zero. | poplin-marketplace-terms, poplin-receipt, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 9
+              column: 1
+            end:
+              offset: 295
+              line: 9
+              column: 77
+          text: "# Online marketplace booking for independent household wash-and-fold laundry"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17341
+              line: 218
+              column: 1
+            end:
+              offset: 17381
+              line: 218
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28479"
+      family: "validation"
+      span:
+        start:
+          offset: 28479
+          line: 262
+          column: 1
+        end:
+          offset: 29732
+          line: 270
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_roles | Applicability | Confirm the household directly contracted the independent laundry provider, verify that it received completed ordinary household wash-and-fold, and confirm the platform's limited intermediation role. Exclude mixed bundles with inseparable principal-supplied services. | unsd-cpc-3, poplin-marketplace-terms, reviewed-poplin-household-order |\n| validate_closeout | Output count | Require one unique original order and matched receipt, attributable earned platform fee, actual settled provider payout and closure evidence for each booking counted. Reconcile any bulk payout and adjusted fee with the original order. Keep failed or unresolved cases out of the denominator while logging attributable workload. | poplin-fees, poplin-receipt, poplin-payouts |\n| validate_quantities | Inventory | Require N greater than zero, one verified denominator and a separate activity unit for each numerator. Verify measured or supplier activity, allocation reconciliation and supplier nonoverlap, including any provider/platform activity split. Missing material use or exchange identity blocks quantitative use. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 9
+              column: 1
+            end:
+              offset: 295
+              line: 9
+              column: 77
+          text: "# Online marketplace booking for independent household wash-and-fold laundry"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28479
+              line: 262
+              column: 1
+            end:
+              offset: 28501
+              line: 262
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_mediation"
+      identity_kind: "explicit"
+      unit_id: "normative_6724"
+      source_span:
+        start:
+          offset: 7964
+          line: 74
+          column: 1
+        end:
+          offset: 8310
+          line: 74
+          column: 347
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_laundry"
+      identity_kind: "explicit"
+      unit_id: "normative_6724"
+      source_span:
+        start:
+          offset: 8311
+          line: 75
+          column: 1
+        end:
+          offset: 8866
+          line: 75
+          column: 556
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_supplier_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_6724"
+      source_span:
+        start:
+          offset: 8867
+          line: 76
+          column: 1
+        end:
+          offset: 9383
+          line: 76
+          column: 517
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "close_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_6724"
+      source_span:
+        start:
+          offset: 9384
+          line: 77
+          column: 1
+        end:
+          offset: 10041
+          line: 77
+          column: 658
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_17341"
+      source_span:
+        start:
+          offset: 17454
+          line: 222
+          column: 1
+        end:
+          offset: 18107
+          line: 222
+          column: 654
+    - pointer: "/allocation_rules/1"
+      rule_id: "assign_exceptions"
+      identity_kind: "explicit"
+      unit_id: "normative_17341"
+      source_span:
+        start:
+          offset: 18108
+          line: 223
+          column: 1
+        end:
+          offset: 18785
+          line: 223
+          column: 678
+    - pointer: "/allocation_rules/2"
+      rule_id: "retain_eligible"
+      identity_kind: "explicit"
+      unit_id: "normative_17341"
+      source_span:
+        start:
+          offset: 18786
+          line: 224
+          column: 1
+        end:
+          offset: 19462
+          line: 224
+          column: 677
+    - pointer: "/allocation_rules/3"
+      rule_id: "reject_price_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_17341"
+      source_span:
+        start:
+          offset: 19463
+          line: 225
+          column: 1
+        end:
+          offset: 19879
+          line: 225
+          column: 417
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_28479"
+      source_span:
+        start:
+          offset: 28574
+          line: 266
+          column: 1
+        end:
+          offset: 28950
+          line: 266
+          column: 377
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_28479"
+      source_span:
+        start:
+          offset: 28951
+          line: 267
+          column: 1
+        end:
+          offset: 29362
+          line: 267
+          column: 412
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_quantities"
+      identity_kind: "explicit"
+      unit_id: "normative_28479"
+      source_span:
+        start:
+          offset: 29363
+          line: 268
+          column: 1
+        end:
+          offset: 29730
+          line: 268
+          column: 368
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6724"
+      source_span:
+        start:
+          offset: 6724
+          line: 59
+          column: 1
+        end:
+          offset: 6745
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6724"
+      source_span:
+        start:
+          offset: 6773
+          line: 63
+          column: 1
+        end:
+          offset: 7891
+          line: 70
+          column: 216
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17341"
+      source_span:
+        start:
+          offset: 17341
+          line: 218
+          column: 1
+        end:
+          offset: 17381
+          line: 218
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28479"
+      source_span:
+        start:
+          offset: 28479
+          line: 262
+          column: 1
+        end:
+          offset: 28501
+          line: 262
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9ca67535853cbe9d12b54c25dd109ffbeedbd7450d67097a0cb6944f1668ad43"
+  generated_content_sha256: "sha256:2a132c985d16335d860e974b80f4691fa94e5de61bf0a2f6ab221dc3b4d10de3"

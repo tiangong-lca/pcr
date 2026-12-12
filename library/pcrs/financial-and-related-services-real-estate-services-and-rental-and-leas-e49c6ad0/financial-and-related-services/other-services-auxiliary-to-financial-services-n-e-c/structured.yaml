@@ -1,10 +1,921 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71599"
-  title: "Other services auxiliary to financial services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-services-auxiliary-to-financial-services-n-e-c"
+  classification_refs: "CPC 3.0 71599 Other services auxiliary to financial services n.e.c., narrower scope"
+  covered_products: "Completed borrower-engaged UK residential repayment mortgage brokerage with one matched funded mortgage and separately evidenced broker remuneration"
+  excluded_products: "Advice alone, lender origination or underwriting, valuation, conveyancing, insurance intermediation, other lending and servicing"
+  representative_product: "One completed brokerage service for an identified and funded residential repayment mortgage"
+  production_route: "Establish the broker engagement → coordinate and submit the application → verify lender completion and hand off the result"
+  market_state: "Performed separate brokerage through confirmed funding and documented broker handoff, with actual linked remuneration evidence"
+functional_unit:
+  what: "Arrange and complete the documented intermediation for one funded UK residential repayment mortgage"
+  how_much: "1 completed brokerage arrangement for one funded declared mortgage"
+  how_well: "Match the broker mandate, active intermediation and lender funding record to the same scope. Retain dated handoff and actual separate remuneration evidence and identify related services and supplier boundaries."
+  how_long_or_cycle: "From commencement of the arrangement work through funding verification and the broker's completion handoff. Record the work, funding, handoff and remuneration evidence dates separately. A later payment record may qualify the earlier service without extending its physical boundary."
+  reference_flow_link: "completed_repayment_arrangement"
+system_boundary:
+  rules:
+    - rule_id: sb_intake
+      applies_to: "broker_intake"
+      rule: "Include engagement setup and authorized intake and administration of information needed for the arrangement. Exclude production of the original source documents, property valuation and separately identifiable advice. Keep evidence on access and role with privacy-safe identifiers."
+      source_ids:
+        - unsd-cpc3-71599
+        - fos-drn-3029058
+    - rule_id: sb_submission
+      applies_to: "broker_intermediation"
+      rule: "Include broker-side document handling, submission, communication with the lender and borrower and attributable correction or resubmission. Exclude credit checks performed by the lender, underwriting, setting rates or terms, lender processing, and separate legal or protection services."
+      source_ids:
+        - fos-drn-3029058
+        - fos-drn-4566029
+        - ec-pef-2021
+    - rule_id: sb_completion
+      applies_to: "broker_handoff"
+      rule: "Include verifying lender completion, broker handoff and any attributable material disposition through the case endpoint. Exclude transfer of money by the lender, conveyancing, subsequent settlement collection or arrears handling and ongoing servicing. Link later remuneration evidence without including later service operations."
+      source_ids:
+        - fos-drn-3029058
+        - fos-drn-8591442
+        - fos-drn-4566029
+    - rule_id: sb_money
+      applies_to: "all phases"
+      rule: "Use the separate broker fee or commission, the lender's release of funds and other charges as evidence of roles or events. Keep every fee, principal amount, interest, commission, and protection premium outside the physical exchange inventory and allocation drivers."
+      source_ids:
+        - fos-drn-3029058
+        - fos-drn-8591442
+        - fos-drn-4566029
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A borrower engages a separate broker to arrange a specified UK residential repayment mortgage."
+  starting_condition_role: "Record the mandate, permitted brokerage evidence and separate lender. Treat existing borrower and property documentation as evidence inputs and include only in-scope handling."
+  product_classification_scope: "Separate borrower-engaged residential repayment mortgage intermediation through verified funding and broker completion handoff"
+  recursive_input_rule: "Use one case identifier across broker staff and commissioned components. Link any separately supplied in-scope component once and reconcile the underlying resources with the internal and supplier inventory."
+  upstream_dataset_requirement: "Match actual supplier service, included facilities, equipment, energy, storage, network, geography, period and physical unit before linking an upstream dataset."
+  disclosure: "Declare case scope, parties by role, locations and time, permissions, actual completion and remuneration sources, allocations and coverage gaps. Identify any separately required retention."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed borrower-engaged residential repayment mortgage brokerage arrangement"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Pseudonymous case identifier"
+    - "borrower mandate"
+    - "broker and separate lender roles"
+    - "UK residential repayment mortgage scope"
+    - "matched application and arrangement activity"
+    - "lender funds-release evidence"
+    - "broker closeout or completion handoff"
+    - "actual remuneration proof and payer role"
+    - "broker work time and locations"
+    - "inventory and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_completed_case
+    applies_to: "completed_repayment_arrangement"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count a unique financed arrangement once using cp_completion. Require all matched records for that case. Payment and submission without verified funding and broker handoff yield no completed unit."
+  - id: measure_electricity
+    applies_to: "intake_electricity, submission_electricity, handoff_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use physically measured or attributed delivered electricity by site and work phase. Convert at 1 kWh = 3.6 MJ if required by the linked dataset. Reconcile device, site and supplier measurements."
+  - id: measure_portal
+    applies_to: "hosted_broker_submission"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count recorded processed submissions on the matching provider unit and scope. A documented resubmission consuming service capacity may be an input. It does not create an additional brokerage output."
+  - id: measure_storage
+    applies_to: "hosted_case_storage"
+    required_property_ref:
+      name: "Occupied data volume over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Sum actual occupied decimal GB multiplied by elapsed hours. Identify the provider replication boundary and avoid double counting with submission services. Capacity or invoice value cannot quantify storage use."
+process_map:
+  - id: broker_intake
+    name: "Broker engagement and intake"
+    inclusion: "required"
+    inclusion_condition: "From commencement of actual work on the arrangement"
+    role: "Register mandate and authorized case evidence"
+    quantitative_reference: "Matched mandate and intake record"
+  - id: broker_intermediation
+    name: "Application coordination and submission"
+    inclusion: "required"
+    inclusion_condition: "Across actual brokerage submissions and replies"
+    role: "Document the broker's performed case activity"
+    quantitative_reference: "Case activity and submission records"
+  - id: broker_handoff
+    name: "Funding verification and broker handoff"
+    inclusion: "required"
+    inclusion_condition: "Through verified funding and documented broker handoff"
+    role: "Confirm completed case and link separate remuneration evidence"
+    quantitative_reference: "completed_repayment_arrangement"
+process_inventory:
+  - id: broker_intake
+    label: "Broker engagement and intake"
+    inputs:
+      product:
+        - row_id: intake_electricity
+          role: "Broker intake electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity attributable to broker engagement and input handling at actual broker sites."
+          amount:
+            expression: "Sum eligible metered or physically attributed intake electricity by site and period."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_intake_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: brokerage_paper
+          role: "Brokerage paper"
+          name: "Uncoated office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include this grade when actually consumed in broker-side paperwork and outside separately supplied printing."
+          amount:
+            expression: "Sum measured net mass, or use actual sheet counts, area and the documented grammage of the used paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_broker_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: broker_intermediation
+    label: "Application coordination and submission"
+    inputs:
+      product:
+        - row_id: submission_electricity
+          role: "Submission electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage supply for the broker's submission, verification and communications. Distinguish lender and hosting supplier coverage."
+          amount:
+            expression: "Sum metered or physically attributed quantities for eligible broker activity, excluding site or vendor overlaps."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_submission_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: broker_workstation
+          role: "Attributed broker workstation"
+          name: "Desktop workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the attributable production share of a desktop workstation when used by the broker and outside the coverage of a linked service."
+          amount:
+            expression: "Multiply the device count by eligible active device hours divided by evidenced positive lifetime active hours. Collect operating electricity separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_broker_workstation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_broker_submission
+          role: "Hosted mortgage submission service"
+          name: "Hosted mortgage submission processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include a separately supplied and attributable hosted submission service where its processed-submission boundary is verified. Exclude the lender's own application decision systems."
+          amount:
+            expression: "Count verified processed broker submission events on the matching supplier basis. Reconcile duplicates and vendor-included processing."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosted_submission
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_case_storage
+          role: "Hosted case file storage"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Occupied data volume over time / GB·h"
+          description: "Include actual separately supplied hosted object storage for in-scope case files when that storage is outside linked submission or other supplier coverage."
+          amount:
+            expression: "Sum verified occupied data volume-time for the brokerage case by region and interval, accounting for replication once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_case_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: broker_handoff
+    label: "Funding verification and broker handoff"
+    inputs:
+      product:
+        - row_id: handoff_electricity
+          role: "Broker handoff electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity used for case completion verification and communication by the broker."
+          amount:
+            expression: "Sum metered or physically attributed broker handoff electricity and remove overlap with earlier phases or suppliers."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handoff_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_repayment_arrangement
+          role: "Completed funded repayment mortgage arrangement"
+          name: "Completed borrower-engaged residential repayment mortgage brokerage arrangement"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one matched completed intermediation service with verified funding, broker handoff and actual remuneration evidence."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - fos-drn-3029058
+                - fos-drn-4566029
+                - fos-drn-8591442
+            ranges: []
+      waste:
+        - row_id: discarded_broker_paper
+          role: "Discarded brokerage paper"
+          name: "Discarded uncoated office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include actually discarded, separately tracked uncoated office paper arising from the brokerage within the modeled work period."
+          amount:
+            expression: "Sum weighed or traceably attributed mass and identify the actual receiving treatment route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_broker_paper_waste
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_case
+    applies_to: "Direct brokerage work"
+    rule: "Attribute identifiable work to the completed case, including its necessary corrections. Subdivide unrelated loan applications, advice engagements, protection sales, lender activity and conveyancing using activity records before allocating any common resources."
+    source_ids:
+      - fos-drn-3029058
+      - fos-drn-8591442
+      - ec-pef-2021
+  - rule_id: alloc_physical
+    applies_to: "Shared facility, device and service use"
+    rule: "Use a causal driver that matches the physical resource, such as metered device electricity, case-active equipment hours or actual occupied volume-time. Reconcile the defined case portions to the source total. Broker remuneration, loan balance, transaction value and document count alone do not establish a physical allocation share."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_attempts
+    applies_to: "Rework or other abandoned cases"
+    rule: "Include repeat work attributable to the same completed arrangement. Keep unrelated unsuccessful files outside its direct case work and disclose how shared operational overhead was assigned. Keep supplier resources already represented by linked services out of direct totals."
+    source_ids:
+      - fos-drn-4566029
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake_power
+      process_id: "broker_intake"
+      flow_role: "intake_electricity"
+      record_type: "Meter and activity ledger"
+      raw_fields: "Site, supply interface, meter boundary, interval, kWh and broker task attribution"
+      collection_method: "Match metered electricity or evidenced power and duration to intake and reconcile shared site coverage."
+      unit: "kWh"
+      frequency: "Each work or meter interval"
+      temporal_coverage: "Actual engagement and intake"
+      site_scope: "Actual broker intake sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured device evidence and associated activity record"
+    - protocol_id: cp_broker_paper
+      process_id: "broker_intake"
+      flow_role: "brokerage_paper"
+      record_type: "Office material-use record"
+      raw_fields: "Grade, mass or sheet count, area, grammage, job and supplier coverage"
+      collection_method: "Weigh in-scope use or reconcile used sheets with actual grade. Separate linked printing and unused stock."
+      unit: "kg"
+      frequency: "Each use or reconciled stock period"
+      temporal_coverage: "In-scope paperwork handling"
+      site_scope: "Actual broker print and use sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Material specification and measured usage or print log"
+    - protocol_id: cp_submission_power
+      process_id: "broker_intermediation"
+      flow_role: "submission_electricity"
+      record_type: "Meter and workload ledger"
+      raw_fields: "Actual site, supply boundary, interval, kWh, eligible broker activity and supplier coverage"
+      collection_method: "Match eligible work with meter or device records and reconcile site and supplier scope."
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Eligible submission and communication work"
+      site_scope: "Actual broker work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or workload records and boundary reconciliation"
+    - protocol_id: cp_broker_workstation
+      process_id: "broker_intermediation"
+      flow_role: "broker_workstation"
+      record_type: "Verified asset and usage record"
+      raw_fields: "Device, configuration, eligible hours, supported lifetime active hours and supplied asset boundary"
+      collection_method: "Match actual device and lifetime-use evidence to broker activity before attributing manufacturing share."
+      unit: "Item(s)"
+      frequency: "Each relevant device"
+      temporal_coverage: "Actual eligible use periods"
+      site_scope: "Actual equipment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset and workload logs plus supported active-life basis"
+    - protocol_id: cp_hosted_submission
+      process_id: "broker_intermediation"
+      flow_role: "hosted_broker_submission"
+      record_type: "Supplier usage ledger"
+      raw_fields: "Pseudonymous case and event keys, actual type, date, region, supplier unit and included processing"
+      collection_method: "Match processed events to supplier records and reconcile duplicate calls with recorded capacity use."
+      unit: "Item(s)"
+      frequency: "Each verified processed event"
+      temporal_coverage: "In-scope brokerage submission and correction periods"
+      site_scope: "Actual hosted region or supplying site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched submission event and supplier boundary"
+    - protocol_id: cp_case_storage
+      process_id: "broker_intermediation"
+      flow_role: "hosted_case_storage"
+      record_type: "Hosted storage usage record"
+      raw_fields: "Case key, region, tier, occupied GB, interval, replication and overlapping services"
+      collection_method: "Match occupied volume and elapsed time to supplier logs and discount supplier-included replicas or services already counted."
+      unit: "GB·h"
+      frequency: "Each measured occupancy period"
+      temporal_coverage: "Eligible actual storage through broker handoff"
+      site_scope: "Actual hosted region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider usage report and replication and overlap documentation"
+    - protocol_id: cp_handoff_power
+      process_id: "broker_handoff"
+      flow_role: "handoff_electricity"
+      record_type: "Meter and closeout activity record"
+      raw_fields: "Site, interval, meter and supply boundary, kWh, handoff activity and shared coverage"
+      collection_method: "Assign physically evidenced electricity to actual broker funding confirmation and completion communication."
+      unit: "kWh"
+      frequency: "Each applicable interval"
+      temporal_coverage: "Actual funding confirmation through handoff"
+      site_scope: "Actual broker completion sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or device records and handoff confirmation"
+    - protocol_id: cp_broker_paper_waste
+      process_id: "broker_handoff"
+      flow_role: "discarded_broker_paper"
+      record_type: "Disposition record"
+      raw_fields: "Grade, date, weighed mass, attributable share, recipient and treatment"
+      collection_method: "Match actual paper transfers and counted mass to receiving treatment and check collection service coverage."
+      unit: "kg"
+      frequency: "Each documented transfer"
+      temporal_coverage: "In-scope disposal through handoff"
+      site_scope: "Actual origin and treatment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Waste record with mass and route evidence"
+    - protocol_id: cp_completion
+      process_id: "broker_handoff"
+      flow_role: "completed_repayment_arrangement"
+      record_type: "Case, funding and separate broker payment records"
+      raw_fields: "Case key, borrower engagement, distinct broker and lender, application and repayment form, funding date and actual funds release, broker handoff, actual remuneration source and payer"
+      collection_method: "Reconcile the same case across broker work, lender disbursement, handoff and an actual payment record or equivalent confirmation. Retain authorized references without underlying personal or financial data."
+      unit: "Item(s)"
+      frequency: "Once per completed matched case"
+      temporal_coverage: "Broker work and handoff with separately dated payment evidence"
+      site_scope: "Broker, lender and borrower roles and actual work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched records of performed work, funding, handoff and broker remuneration"
+  calculation_rules:
+    - id: calc_completed_case_count
+      applies_to: "completed_repayment_arrangement"
+      rule: "Count each distinct case key with consistent funded repayment mortgage, broker handoff and actual remuneration once. Exclude duplicate versions, applications without funding and additional loans."
+      inputs:
+        - "cp_completion and case-linked evidence"
+      output: "Count in Item(s)"
+      source_ids:
+        - fos-drn-3029058
+        - fos-drn-4566029
+        - fos-drn-8591442
+    - id: calc_physical_share
+      applies_to: "Shared resources"
+      rule: "Multiply each eligible shared quantity by the observed case driver divided by the positive total driver for the matching resource and period. Check allocations are between zero and one and reconcile the parts to the measured total."
+      inputs:
+        - "Metered or supplier quantity and physically matched allocation ledger"
+      output: "Attributed exchange amount in its native physical unit"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_reference_inventory
+      applies_to: "All inventory rows"
+      rule: "Sum allocated amounts without duplicates and divide by the positive matched completed-case count. For one completed arrangement the denominator is 1 Item(s). Preserve the exchange numerator unit and withhold per-case results for unmatched or zero output."
+      inputs:
+        - "Verified case count"
+        - "attributed quantities and supplier records"
+      output: "Physical exchange amount per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_roles
+      applies_to: "Scope and supplier roles"
+      requirement: "Verify borrower engagement and performed broker work separately from lender and ancillary activities."
+      evidence: "Privacy-safe links to mandate, application and task records"
+    - id: dq_completion
+      applies_to: "Same-scope completion and fee"
+      requirement: "Match the actual lender-funded repayment mortgage, broker handoff and separately evidenced payment. Record payer role, confirmation type and date without private terms or balances."
+      evidence: "Lender completion, case handoff and fee settlement or equivalent direct confirmation"
+    - id: dq_inventory
+      applies_to: "Physical inventory"
+      requirement: "Record sites, periods, units, allocation and included services. Identify unresolved amounts or scope and confirm waste disposition where applicable."
+      evidence: "Utility, asset, usage, supplier and disposition records"
+    - id: dq_privacy
+      applies_to: "Evidence package"
+      requirement: "Preserve only authorized case metadata and access-safe provenance sufficient to verify the declared service."
+      evidence: "Approved evidence index and access record"
+validation_rules:
+  - rule_id: val_scope
+    applies_to: "Broker service"
+    rule: "Require a borrower-engaged intermediary and a matched UK residential capital-and-interest repayment mortgage. Confirm performed brokerage and separate lender roles. Advice-only, underwriting, conveyancing, protection and servicing remain separate."
+    source_ids:
+      - unsd-cpc3-71599
+      - fos-drn-3029058
+  - rule_id: val_complete
+    applies_to: "Completed reference"
+    rule: "Require matched records of funding, broker handoff and actual separate remuneration. A quoted fee, a conditional payment notice, an offer and an unfunded case individually fail to prove completion."
+    source_ids:
+      - fos-drn-3029058
+      - fos-drn-4566029
+      - fos-drn-8591442
+  - rule_id: val_physical
+    applies_to: "Measured quantities and allocation"
+    rule: "Verify finite nonnegative amounts, matching units, positive completed count and reconciled physical resource coverage. Reject physical conversion from remuneration, interest, principal or property value. Withhold completeness when important quantities, identities or boundaries remain unresolved."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: val_privacy
+    applies_to: "Evidence disclosure"
+    rule: "Use case keys that do not directly identify individuals and include only authorized provenance. Keep borrower identifiers, property details, financing terms, selection rules, underwriting and advice outside the life-cycle evidence package."
+    source_ids:
+      - fos-drn-3029058
+      - fos-drn-8591442
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory for one completed borrower-engaged residential repayment mortgage brokerage arrangement"
+  downstream_use: "Model a matched purchased brokerage service with verified case, resource and supplier boundaries"
+  allowed_use: "Compare similarly bounded brokerage workloads with comparable case completion and inventory coverage"
+  excluded_use: "Mortgage selection or financing advice, lender footprint, legal or insurance advice, valuations and inference about borrower or property outcomes"
+  required_metadata: "Reference qualifiers, de-identified case scope, broker roles, dated funding and handoff, actual fee evidence, physical coverage, sites, quantities and record links"
+  required_quality_disclosure: "Evidence limits for completion, financial and role separation, physical allocation, supplier coverage, inventory gaps and any separate retention"
+  update_trigger: "Change to completed case scope, lender funding match, brokerage delivery, payer evidence, actual supplier coverage or material inventory"
+data_sources:
+  - id: "unsd-cpc3-71599"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 391–392, subclasses 71591 and 71599, and subclass 71131](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=392)"
+    used_for: "Distinguishes mortgage and loan brokerage from mortgage advice and direct residential mortgage lending."
+  - id: "fos-drn-3029058"
+    type: "official_guidance"
+    reference: "[Financial Ombudsman Service, DRN-3029058, pp. 1–3, What happened, Was the broker an agent for the lender, and Undisclosed commission amount](https://www.financial-ombudsman.org.uk/decision/DRN-3029058.pdf#page=1)"
+    used_for: "Identifies borrower engagement, brokerage application and actual repayment mortgage funding. Distinguishes the successor lender's payment confirmation from unavailable primary payment proof and exact amount."
+  - id: "fos-drn-4566029"
+    type: "official_guidance"
+    reference: "[Financial Ombudsman Service, DRN-4566029, pp. 1–2, What happened and Broker fees](https://www.financial-ombudsman.org.uk/decision/DRN-4566029.pdf#page=1)"
+    used_for: "Documents a separate completed remortgage and the Ombudsman's finding that the borrowers actually paid its distinct broker fee."
+  - id: "fos-drn-8591442"
+    type: "official_guidance"
+    reference: "[Financial Ombudsman Service, DRN8591442, pp. 1–3, background, completion statement and fee records](https://www.financial-ombudsman.org.uk/decision/DRN8591442.pdf#page=1)"
+    used_for: "Distinguishes a received completion statement and already-paid application fee from conditional lender remuneration and a separate protection-related dispute."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 3 and 4](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Supports the reference unit, system boundary, inventory and allocation. Supplies no brokerage-specific quantities or factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:df81789a16d38486366229732c6ea3b5bfd7f6b7c36b89443f42357871b033cd"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7045"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7045
+          line: 61
+          column: 1
+        end:
+          offset: 9867
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A borrower engages a separate broker to arrange a specified UK residential repayment mortgage. |\n| starting_condition_role | Record the mandate, permitted brokerage evidence and separate lender. Treat existing borrower and property documentation as evidence inputs and include only in-scope handling. |\n| product_classification_scope | Separate borrower-engaged residential repayment mortgage intermediation through verified funding and broker completion handoff |\n| recursive_input_rule | Use one case identifier across broker staff and commissioned components. Link any separately supplied in-scope component once and reconcile the underlying resources with the internal and supplier inventory. |\n| upstream_dataset_requirement | Match actual supplier service, included facilities, equipment, energy, storage, network, geography, period and physical unit before linking an upstream dataset. |\n| disclosure | Declare case scope, parties by role, locations and time, permissions, actual completion and remuneration sources, allocations and coverage gaps. Identify any separately required retention. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_intake` | broker_intake | Include engagement setup and authorized intake and administration of information needed for the arrangement. Exclude production of the original source documents, property valuation and separately identifiable advice. Keep evidence on access and role with privacy-safe identifiers. | `unsd-cpc3-71599`, `fos-drn-3029058` |\n| `sb_submission` | broker_intermediation | Include broker-side document handling, submission, communication with the lender and borrower and attributable correction or resubmission. Exclude credit checks performed by the lender, underwriting, setting rates or terms, lender processing, and separate legal or protection services. | `fos-drn-3029058`, `fos-drn-4566029`, `ec-pef-2021` |\n| `sb_completion` | broker_handoff | Include verifying lender completion, broker handoff and any attributable material disposition through the case endpoint. Exclude transfer of money by the lender, conveyancing, subsequent settlement collection or arrears handling and ongoing servicing. Link later remuneration evidence without including later service operations. | `fos-drn-3029058`, `fos-drn-8591442`, `fos-drn-4566029` |\n| `sb_money` | all phases | Use the separate broker fee or commission, the lender's release of funds and other charges as evidence of roles or events. Keep every fee, principal amount, interest, commission, and protection premium outside the physical exchange inventory and allocation drivers. | `fos-drn-3029058`, `fos-drn-8591442`, `fos-drn-4566029`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 283
+              line: 9
+              column: 1
+            end:
+              offset: 345
+              line: 9
+              column: 63
+          text: "# Borrower-engaged UK residential repayment mortgage brokerage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7045
+              line: 61
+              column: 1
+            end:
+              offset: 7066
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18294"
+      family: "allocation"
+      span:
+        start:
+          offset: 18294
+          line: 252
+          column: 1
+        end:
+          offset: 19547
+          line: 260
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_case` | Direct brokerage work | Attribute identifiable work to the completed case, including its necessary corrections. Subdivide unrelated loan applications, advice engagements, protection sales, lender activity and conveyancing using activity records before allocating any common resources. | `fos-drn-3029058`, `fos-drn-8591442`, `ec-pef-2021` |\n| `alloc_physical` | Shared facility, device and service use | Use a causal driver that matches the physical resource, such as metered device electricity, case-active equipment hours or actual occupied volume-time. Reconcile the defined case portions to the source total. Broker remuneration, loan balance, transaction value and document count alone do not establish a physical allocation share. | `ec-pef-2021` |\n| `alloc_attempts` | Rework or other abandoned cases | Include repeat work attributable to the same completed arrangement. Keep unrelated unsuccessful files outside its direct case work and disclose how shared operational overhead was assigned. Keep supplier resources already represented by linked services out of direct totals. | `fos-drn-4566029`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 283
+              line: 9
+              column: 1
+            end:
+              offset: 345
+              line: 9
+              column: 63
+          text: "# Borrower-engaged UK residential repayment mortgage brokerage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18294
+              line: 252
+              column: 1
+            end:
+              offset: 18334
+              line: 252
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26921"
+      family: "validation"
+      span:
+        start:
+          offset: 26921
+          line: 293
+          column: 1
+        end:
+          offset: 28330
+          line: 302
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | Broker service | Require a borrower-engaged intermediary and a matched UK residential capital-and-interest repayment mortgage. Confirm performed brokerage and separate lender roles. Advice-only, underwriting, conveyancing, protection and servicing remain separate. | `unsd-cpc3-71599`, `fos-drn-3029058` |\n| `val_complete` | Completed reference | Require matched records of funding, broker handoff and actual separate remuneration. A quoted fee, a conditional payment notice, an offer and an unfunded case individually fail to prove completion. | `fos-drn-3029058`, `fos-drn-4566029`, `fos-drn-8591442` |\n| `val_physical` | Measured quantities and allocation | Verify finite nonnegative amounts, matching units, positive completed count and reconciled physical resource coverage. Reject physical conversion from remuneration, interest, principal or property value. Withhold completeness when important quantities, identities or boundaries remain unresolved. | `ec-pef-2021` |\n| `val_privacy` | Evidence disclosure | Use case keys that do not directly identify individuals and include only authorized provenance. Keep borrower identifiers, property details, financing terms, selection rules, underwriting and advice outside the life-cycle evidence package. | `fos-drn-3029058`, `fos-drn-8591442` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 283
+              line: 9
+              column: 1
+            end:
+              offset: 345
+              line: 9
+              column: 63
+          text: "# Borrower-engaged UK residential repayment mortgage brokerage"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26921
+              line: 293
+              column: 1
+            end:
+              offset: 26943
+              line: 293
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7045"
+      source_span:
+        start:
+          offset: 8331
+          line: 76
+          column: 1
+        end:
+          offset: 8684
+          line: 76
+          column: 354
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_submission"
+      identity_kind: "explicit"
+      unit_id: "normative_7045"
+      source_span:
+        start:
+          offset: 8685
+          line: 77
+          column: 1
+        end:
+          offset: 9070
+          line: 77
+          column: 386
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_7045"
+      source_span:
+        start:
+          offset: 9071
+          line: 78
+          column: 1
+        end:
+          offset: 9496
+          line: 78
+          column: 426
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_money"
+      identity_kind: "explicit"
+      unit_id: "normative_7045"
+      source_span:
+        start:
+          offset: 9497
+          line: 79
+          column: 1
+        end:
+          offset: 9865
+          line: 79
+          column: 369
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_case"
+      identity_kind: "explicit"
+      unit_id: "normative_18294"
+      source_span:
+        start:
+          offset: 18407
+          line: 256
+          column: 1
+        end:
+          offset: 18764
+          line: 256
+          column: 358
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_18294"
+      source_span:
+        start:
+          offset: 18765
+          line: 257
+          column: 1
+        end:
+          offset: 19178
+          line: 257
+          column: 414
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_18294"
+      source_span:
+        start:
+          offset: 19179
+          line: 258
+          column: 1
+        end:
+          offset: 19545
+          line: 258
+          column: 367
+    - pointer: "/validation_rules/0"
+      rule_id: "val_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26921"
+      source_span:
+        start:
+          offset: 27016
+          line: 297
+          column: 1
+        end:
+          offset: 27337
+          line: 297
+          column: 322
+    - pointer: "/validation_rules/1"
+      rule_id: "val_complete"
+      identity_kind: "explicit"
+      unit_id: "normative_26921"
+      source_span:
+        start:
+          offset: 27338
+          line: 298
+          column: 1
+        end:
+          offset: 27636
+          line: 298
+          column: 299
+    - pointer: "/validation_rules/2"
+      rule_id: "val_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_26921"
+      source_span:
+        start:
+          offset: 27637
+          line: 299
+          column: 1
+        end:
+          offset: 28007
+          line: 299
+          column: 371
+    - pointer: "/validation_rules/3"
+      rule_id: "val_privacy"
+      identity_kind: "explicit"
+      unit_id: "normative_26921"
+      source_span:
+        start:
+          offset: 28008
+          line: 300
+          column: 1
+        end:
+          offset: 28328
+          line: 300
+          column: 321
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7045"
+      source_span:
+        start:
+          offset: 7045
+          line: 61
+          column: 1
+        end:
+          offset: 7066
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7045"
+      source_span:
+        start:
+          offset: 7094
+          line: 65
+          column: 1
+        end:
+          offset: 8258
+          line: 72
+          column: 206
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18294"
+      source_span:
+        start:
+          offset: 18294
+          line: 252
+          column: 1
+        end:
+          offset: 18334
+          line: 252
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26921"
+      source_span:
+        start:
+          offset: 26921
+          line: 293
+          column: 1
+        end:
+          offset: 26943
+          line: 293
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:df81789a16d38486366229732c6ea3b5bfd7f6b7c36b89443f42357871b033cd"
+  generated_content_sha256: "sha256:4df12bfa84819646dc0ffa73f672a89c46fe38f67674edf9a0f795350368b9b3"

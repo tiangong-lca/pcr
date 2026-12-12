@@ -1,10 +1,753 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85962"
-  title: "Tourist guide services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.tourist-guide-services"
+  classification_refs: "CPC 3.0 85962, Tourist guide services (narrower scope)"
+  covered_products: "Provider-led live heritage or architectural interpretation and direction on defined public walking routes"
+  excluded_products: "Package tour operation, tourism promotion, visitor information, self-guided print or audio routes, transport, heritage-site operation, catering, independently delivered activities, and mountain, hunting or fishing guiding"
+  representative_product: "One completed public walking session with live heritage commentary from the designated start to the declared route end"
+  production_route: "Plan route and guiding delivery → assemble and guide one public walking group with live commentary → record session outcome and accept the delivery"
+  market_state: "Delivered identifiable public guiding service, whether free or paid"
+functional_unit:
+  what: "Deliver in-person guidance and live interpretation of the declared heritage or architectural content to a public walking group"
+  how_much: "One distinct completed and accepted group session on the declared walking route"
+  how_well: "The provider records at least one public participant who completed the guided route, live commentary covering the declared minimum content, service to the documented group within the study's evidenced group limit, and completion at the declared end or a documented equivalent route end allowed by the service criteria. Record language and accessibility commitments and any deviations."
+  how_long_or_cycle: "Begins with guiding delivery to the assembled group at the actual departure point and ends when route commentary and guided direction conclude at the actual end point. Declare actual start and end times, elapsed duration and any route deviations."
+  reference_flow_link: "guided_walk_session"
+system_boundary:
+  rules:
+    - rule_id: b_guiding
+      applies_to: "Preparation, delivery and closeout"
+      rule: "Include attributable route and content preparation, necessary reconnaissance, scheduling or attendance administration, guide and co-guide delivery, and related outcome recording and closeout. Capture preparation and readiness for canceled and aborted sessions when part of the assessed offering."
+      source_ids:
+        - unsd-cpc3-85962
+        - nt-bath-history-walk
+        - bathscape-history-walk
+        - ghgp-product
+    - rule_id: b_assets
+      applies_to: "Material operating resources and equipment"
+      rule: "Include attributable premises and charging electricity, equipment manufacture and end-of-life shares, maintenance and repair, material handouts or supplies, and attributable booking or ticketing services where used. Examine each actual layer for additional material exchanges, including heating fuel, refrigerant leakage, batteries, printing materials and separately handled waste. Attach the specific flow, unit and evidence for each relevant exchange."
+      source_ids:
+        - ghgp-product
+    - rule_id: b_travel
+      applies_to: "Provider and participant movement"
+      rule: "Include the evidenced provider or contracted guide travel needed to prepare or deliver the session, including volunteer travel with that purpose. Where a trip serves other work or private purposes, use evidenced dedicated legs or an attributable share and disclose the driver. Record mode, distance and coverage. Independent participant travel, accommodation and the rest of a visitor's trip belong outside this guide service. Separately supplied passenger transport lies outside the walking output."
+      source_ids:
+        - unsd-cpc3-85962
+        - ghgp-product
+    - rule_id: b_adjacent
+      applies_to: "Heritage assets and other offerings"
+      rule: "Exclude ordinary construction, conservation and operation of the attractions being interpreted, independent admission, refreshments, broader festival programming and standalone digital routes. Include an attributable facility share where the guiding provider actually uses the facility for its service. If a separately delivered activity is also studied, define its own output and reconcile shared resources."
+      source_ids:
+        - unsd-cpc3-85962
+        - nt-bath-history-walk
+        - bathscape-history-walk
+        - open-city-impact-2024
+        - ghgp-product
+boundary_abstraction:
+  declared_starting_condition: "The provider has identified a public walking service with a defined route, commentary brief, guiding responsibility and delivery criteria"
+  starting_condition_role: "Trace attributable route preparation and readiness up to guiding delivery, then session completion, verification and associated closeout"
+  product_classification_scope: "Live public heritage or architectural walking guidance within part of CPC 3.0 subclass 85962"
+  recursive_input_rule: "For subcontracted live guiding on the same session, model either the attributable purchased guiding service or its underlying resource inventory. Link the work to the same session and count one provider output."
+  upstream_dataset_requirement: "Match the actual materials, energy, transport, service and equipment types, supplied units, geography, period and covered life-cycle stages. Document equipment production, operation, maintenance and retirement and reconcile overlapping supplier coverage."
+  disclosure: "State the boundary for preparation, delivery and closeout, provider and supplier roles, participant travel treatment, allocation, missing life-cycle layers and separate activities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed live public heritage walking guide session"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Provider and guide or co-guide responsibilities"
+    - "public audience and verified attendance basis"
+    - "date and time zone"
+    - "planned and actual start and end points and times"
+    - "delivered route and distance"
+    - "intended and delivered commentary"
+    - "language and accessibility"
+    - "checked-in count"
+    - "actual departure and completion counts"
+    - "peak concurrent public attendance if it changes"
+    - "offered capacity and documented applicable group limit"
+    - "deviations and delivery acceptance evidence"
+    - "coverage of preparation through delivery and closeout"
+    - "resource and supplier boundaries and excluded activities"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one distinct qualifying group session documented by cp_session. Normalize the inventory per reference flow using the same accepted-session denominator."
+process_map:
+  - id: prepare_walk
+    name: "Prepare route and organize delivery"
+    inclusion: "required"
+    inclusion_condition: "Track attributable work for the declared walking offering, including failed starts"
+    role: "Route, content, guide readiness and session logistics"
+    quantitative_reference: "per reference flow"
+  - id: deliver_walk
+    name: "Deliver and close the guided walk"
+    inclusion: "required"
+    inclusion_condition: "Count a completed session only at the declared delivery gate"
+    role: "Live guiding, attendance and completion evidence"
+    quantitative_reference: "per reference flow"
+  - id: support_walk
+    name: "Account for operating resources"
+    inclusion: "required"
+    inclusion_condition: "Examine actual foreground and procured layers for material attributable exchanges"
+    role: "Quantified operating and upstream inventory"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare_walk
+    label: "Prepare route and organize delivery"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: deliver_walk
+    label: "Deliver and close the guided walk"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: guided_walk_session
+          role: "Completed live public heritage walking session"
+          name: "Completed live public heritage walking guide session"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count a delivered group once after the provider records direction and commentary on the walk, actual departure and completion, attendance and conformance with the documented service criteria. A jointly guided session with one group counts once. Independently led groups count separately only with separate records proving each completed the criteria. Keep cancellations, no-shows and other non-qualifying outcomes with their attributable resources."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_session
+              source_ids:
+                - unsd-cpc3-85962
+                - nt-bath-history-walk
+                - bathscape-history-walk
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support_walk
+    label: "Account for operating resources"
+    inputs:
+      product:
+        - row_id: operations_electricity
+          role: "Guide operations grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Apply where the service draws grid electricity, including attributable operations space and charging where used. Identify the actual supply and reconcile device power-time estimates within the relevant meter coverage. Separate heating, fuel and other forms of supply if material."
+          amount:
+            expression: "Attributable grid electricity divided by the accepted-session count. See cp_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: loudspeaker_share
+          role: "Portable loudspeaker equipment share"
+          name: "Portable loudspeaker"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Apply if a portable loudspeaker is used for the guiding service. Identify the actual apparatus and its supported life-cycle layers. Track other material equipment, such as the administrative laptop, an independent microphone or replaceable battery, as separate exchanges outside the loudspeaker inventory coverage."
+          amount:
+            expression: "Attributable portable loudspeaker life-cycle quantity divided by the accepted-session count. See cp_loudspeaker."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_loudspeaker
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: guide_rail_travel
+          role: "Rail travel by guide for service delivery"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Transport performance / passenger-km"
+          description: "Apply to actual attributable guide or supplier passenger rail travel with a matching supplier service dataset. Apply the dataset's distance basis. Record other actual modes separately with their corresponding units, such as vehicle-distance or fuel use, and reconcile nested supplier coverage."
+          amount:
+            expression: "Attributable passenger rail activity divided by the accepted-session count. See cp_rail."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_rail
+              source_ids:
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "Dedicated activity and shared delivery"
+    rule: "First assign dedicated assets, quantities and journeys by identifiable session, activity or meter. Retain work for canceled, aborted and failed sessions within the matching offering and period. Count jointly led groups once and do not treat co-guide hours as an additional output."
+    source_ids:
+      - ghgp-product
+      - nt-bath-history-walk
+  - rule_id: a_shared
+    applies_to: "Shared premises, guide operations, festival and suppliers"
+    rule: "Subdivide guide delivery from other activities and trace its dedicated inputs first. Allocate residual shared inputs using a measured relation to causation, such as equipment active hours for equipment load, occupied area-time for shared premises, or work logs for shared administration. For variable quantities driven by group size, use actual attendee exposure or counted issue records; use the evidenced service responsibility for fixed preparation. Reconcile shares to the pool. Test reasonable alternative drivers when consequential and disclose unexplained shares. Treat ticket receipts, honoraria, grants and sales as financial records; use measured or otherwise evidenced inventory quantities."
+    source_ids:
+      - bathscape-history-walk
+      - ghgp-product
+  - rule_id: a_assets
+    applies_to: "Equipment, procured guiding and travel"
+    rule: "Attribute equipment manufacture and retirement using documented lifetime and use share. Include recurring maintenance and operational energy only to the extent relevant, with overlaps removed. Reconcile the provider and subcontractor's travel and other resources against the purchased service boundary."
+    source_ids:
+      - ghgp-product
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_session
+      process_id: "deliver_walk"
+      flow_role: "guided_walk_session"
+      record_type: "Schedule, guide completion record and aggregate attendance record"
+      raw_fields: "Session ID and group ID; provider and guide roles; planned and actual route, distance, start and end points, date, time zone and times; commentary delivered against brief; accessibility, language and route deviations; offered capacity, maximum allowed group size, checked-in count, actual departure and completion attendance and peak attendance if changed; quality criteria, disposition and acceptance evidence"
+      collection_method: "Join schedule and guide closeout, verify actual commentary and route completion, and reconcile public attendance and failures. Use anonymized counts; retain enough trace evidence for acceptance."
+      unit: "item"
+      frequency: "Each scheduled group and rework event"
+      temporal_coverage: "Declared observation period and stated closeout cutoff"
+      site_scope: "Declared walking offering and its route variants"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated guide or provider record and qualifying disposition, attendance evidence and dated service criteria"
+    - protocol_id: cp_work
+      process_id: "prepare_walk"
+      flow_role: "guide_and_operations_activity"
+      record_type: "Work log, itinerary, and operations record"
+      raw_fields: "Session or pool ID; role; preparation, reconnaissance, guiding, standby or closeout activity; paid or volunteer status; elapsed hours; pool denominator; cancellation or rework link"
+      collection_method: "Record attributable work and reconcile hours across roles, service lines and periods. Treat the hours as activity data for resource assignment."
+      unit: "h"
+      frequency: "Each activity or matched work interval"
+      temporal_coverage: "Same observation period with preparation and closeout coverage"
+      site_scope: "Provider and supplier work for the walking offering"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Approved rota or work record and causal link to resources"
+    - protocol_id: cp_power
+      process_id: "support_walk"
+      flow_role: "operations_electricity"
+      record_type: "Meter, bill or equipment power log"
+      raw_fields: "Site and electricity supply; meter boundary and interval; kWh or power and measured runtime; shared allocation base; supplier coverage"
+      collection_method: "Determine kWh for equipment from observed watts multiplied by measured hours and divided by 1,000. Reconcile estimates with metered or billed energy. Separate dedicated and shared coverage and confirm actual use or evidenced absence."
+      unit: "kWh"
+      frequency: "Each meter interval and material equipment change"
+      temporal_coverage: "Same observation period"
+      site_scope: "Service preparation and operations sites and charging points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or supplier record, equipment log and allocation reconciliation"
+    - protocol_id: cp_loudspeaker
+      process_id: "support_walk"
+      flow_role: "loudspeaker_share"
+      record_type: "Asset, service, usage and retirement record"
+      raw_fields: "Asset identity and configuration; supplied quantity; time in service; documented useful life in comparable units; use share by offering; repair, replacement and end-of-life coverage"
+      collection_method: "Assign by use register and supported service life. Review whether the linked equipment data already cover maintenance or end-of-life, and model outstanding layers separately if material."
+      unit: "item"
+      frequency: "Deployment, change or retirement, with period reconciliation"
+      temporal_coverage: "Same observation period and linked asset life"
+      site_scope: "Provider and supplier equipment actually used"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Inventory, documented lifetime and utilization, and supply, repair and retirement evidence"
+    - protocol_id: cp_rail
+      process_id: "support_walk"
+      flow_role: "guide_rail_travel"
+      record_type: "Trip log, supplier statement or transport evidence"
+      raw_fields: "Trip and segment IDs; linked preparation or session; mode; documented distance basis; traveller count; trip purpose and attributable fraction; other included service layers"
+      collection_method: "Match trip evidence to the service, divide mixed-purpose trips on a documented basis and reconcile duplicate provider and supplier records."
+      unit: "passenger-km"
+      frequency: "Each qualifying person-trip segment"
+      temporal_coverage: "Same observation period and linked preparation and closeout"
+      site_scope: "Guide and attributable supplier rail segments"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated travel evidence, route distances, documented allocation and supplier coverage"
+  calculation_rules:
+    - id: count_sessions
+      applies_to: "guided_walk_session"
+      rule: "D is the number of distinct qualifying completed group session IDs in the observation period. Count an adjusted route only if documented criteria permit the changes and actual completion passes. Preserve non-qualifying records and their burdens. Withhold a normalized result if D is zero or the output records cannot be reconciled."
+      inputs:
+        - cp_session
+      output: "D"
+      source_ids:
+        - nt-bath-history-walk
+        - bathscape-history-walk
+    - id: normalize_exchange
+      applies_to: "operations_electricity; loudspeaker_share; guide_rail_travel"
+      rule: "For each exchange, divide the attributable resource quantity for the declared offering and observation period by D. Include attributable resources for non-qualifying sessions. Match preparation, delivery and closeout coverage to the same assessed offering and reconcile material carryover."
+      inputs:
+        - cp_session
+        - cp_work
+        - cp_power
+        - cp_loudspeaker
+        - cp_rail
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - ghgp-product
+    - id: allocate_loudspeaker
+      applies_to: "loudspeaker_share"
+      rule: "For each portable loudspeaker, divide measured time in service in the study period by documented service life in the same time unit and multiply by its measured or documented usage fraction attributable to the offering. Sum attributable item fractions across the assets."
+      inputs:
+        - cp_loudspeaker
+      output: "attributable portable loudspeaker items"
+      source_ids:
+        - ghgp-product
+    - id: measure_rail
+      applies_to: "guide_rail_travel"
+      rule: "Sum verified passenger count times documented rail segment distance times the attributable service fraction for each in-scope segment. Reconcile the resulting passenger-km to the scope of the selected supplier inventory."
+      inputs:
+        - cp_rail
+      output: "attributable passenger-km"
+      source_ids:
+        - ghgp-product
+  data_quality_requirements:
+    - id: dq_delivery
+      applies_to: "Session denominator"
+      requirement: "Reconcile every scheduled group to a disjoint outcome and link the accepted outputs to evidence of actual commencement, completed route and live commentary meeting the declared criteria. Retain counts for cancelled, no-show, aborted and unverified sessions."
+      evidence: "Schedule-to-closeout reconciliation and contemporaneous evidence of service delivery"
+    - id: dq_attendance
+      applies_to: "Group-size and delivered profile"
+      requirement: "Report actual attendance distribution, group limit and capacity, duration, delivered route, language, accessibility and commentary requirements. Subdivide materially different group-size or delivery profiles and report each profile's denominator and inventory or test the effect of pooling."
+      evidence: "Provider records, declared acceptance criteria and analysis of comparability"
+    - id: dq_resources
+      applies_to: "Resource numerator"
+      requirement: "Trace every material input to quantity, site, technology, period, owner, allocation and upstream coverage. Disclose missing and estimated layers separately. Require evidence before assigning zero and withhold a completeness or comparative claim where a material gap persists."
+      evidence: "Activity and supplier records, overlap reconciliation and gap and sensitivity assessment"
+validation_rules:
+  - rule_id: v_completed
+    applies_to: "Reference output"
+    rule: "Verify an identifiable provider, at least one public participant completing the guided route, actual route start and finish, live direction and commentary matching the documented requirements, and a qualifying closeout. Reject a booking, schedule, vacant departure, isolated commentary stop, aborted service or unverified completion as evidence of a qualifying output."
+    source_ids:
+      - unsd-cpc3-85962
+      - nt-bath-history-walk
+      - bathscape-history-walk
+  - rule_id: v_unique_profile
+    applies_to: "Output count and comparability"
+    rule: "Verify distinct groups and dates against the source records. Deduplicate rebookings, duplicate reports and co-guides serving the same group. Reconcile actual and offered counts, assess changes in attendance through the route and verify compliance with the documented group limit. Compare like profiles or document the material difference and its effect."
+    source_ids:
+      - nt-bath-history-walk
+      - bathscape-history-walk
+      - ghgp-product
+  - rule_id: v_resources
+    applies_to: "Boundary and inventory coverage"
+    rule: "Reconcile failed service, preparedness, subcontractor coverage, material equipment layers and attributable travel. Check matched quantity and unit evidence, period, scope, driver and duplicate supplier coverage. Flag unverified exchange identities, unresolved quantities and misuse of programme-level attendance or planned event hours as session foreground."
+    source_ids:
+      - bathscape-history-walk
+      - open-city-impact-2024
+      - ghgp-product
+published_dataset_profile:
+  dataset_role: "Production inventory of the qualifying live public walking-guide service for an identifiable provider and declared profile"
+  downstream_use: "Model live heritage or architectural walking commentary as an attributable component of a larger study"
+  allowed_use: "Completed sessions with matched route, commentary coverage, language and access, duration and group-size profiles"
+  excluded_use: "Package tour or attraction footprints, destination marketing or visitor information, self-guided routes, stand-alone transport, visitor itineraries and per-visitor claims inferred from ticket sales"
+  required_metadata: "Reference qualifiers, delivery and closure criteria, route and group profile, provider and supplier scope, resource windows, allocation and travel boundaries"
+  required_quality_disclosure: "Accepted counts and failed outcomes, attendance distribution, material deviations, gaps, non-overlapping supplier layers, attribution and sensitivity"
+  update_trigger: "Material change to route, commentary or accessibility, group-size policy, service duration, travel or resource pattern, provider responsibility or delivery gate"
+data_sources:
+  - id: "unsd-cpc3-85962"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 460–461, subclasses 85961, 85962, 85971 and 85972. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=460"
+    used_for: "Guiding direction and commentary, narrower applicability and neighboring services"
+  - id: "nt-bath-history-walk"
+    type: "literature"
+    reference: "National Trust, Reconnecting the Rooms, Project timeline, September 2025 entry on the Bathscape history walk and its photograph, and August 2025 entry on the Voices of Bath audio trail. https://www.nationaltrust.org.uk/visit/bath-bristol/bath-assembly-rooms/reconnecting-the-rooms"
+    used_for: "Evidence of delivered staff and local historian guidance with historic commentary, route and public group, and distinct audio product"
+  - id: "bathscape-history-walk"
+    type: "literature"
+    reference: "Bathscape Landscape Partnership, Walking through history: Bath Assembly Rooms to Burdall's Yard, 6 September 2025 listing, event description and start, end and duration fields, available in the indexed copy when the live URL was unavailable. https://www.bathscape.co.uk/event/walking-through-history-bath-assembly-rooms-to-burdalls-yard/"
+    used_for: "Identifies the National Trust service and public free-ticket offer, planned route and walk end versus longer event window and refreshments"
+  - id: "open-city-impact-2024"
+    type: "literature"
+    reference: "Open City, Social Impact Report, March 2024, p. 7, Public Urban Tours. https://static1.squarespace.com/static/5ec1071a180f7335c3346217/t/65f9c28b29fd9237043db614/1710867088740/Open%2BCity%2BSocial%2BImpact%2BStudy_24.pdf#page=7"
+    used_for: "Provider's delivered guide-led programme and separately reported print and audio products. The multi-mode aggregate supplies no walking-only or session-level data."
+  - id: "ghgp-product"
+    type: "standard"
+    reference: "WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, 2011, chapters 6–9, scope, boundary, data collection and allocation. https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General methodological evidence for attribution, data collection and allocation. Supplies no tourism-specific flow or coefficient."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c2f33c7a695e5142f3b93ecf4d30f75cff27724105e2862f7aeb097b4bc75c5c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6094"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6094
+          line: 58
+          column: 1
+        end:
+          offset: 9545
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The provider has identified a public walking service with a defined route, commentary brief, guiding responsibility and delivery criteria |\n| starting_condition_role | Trace attributable route preparation and readiness up to guiding delivery, then session completion, verification and associated closeout |\n| product_classification_scope | Live public heritage or architectural walking guidance within part of CPC 3.0 subclass 85962 |\n| recursive_input_rule | For subcontracted live guiding on the same session, model either the attributable purchased guiding service or its underlying resource inventory. Link the work to the same session and count one provider output. |\n| upstream_dataset_requirement | Match the actual materials, energy, transport, service and equipment types, supplied units, geography, period and covered life-cycle stages. Document equipment production, operation, maintenance and retirement and reconcile overlapping supplier coverage. |\n| disclosure | State the boundary for preparation, delivery and closeout, provider and supplier roles, participant travel treatment, allocation, missing life-cycle layers and separate activities. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_guiding | Preparation, delivery and closeout | Include attributable route and content preparation, necessary reconnaissance, scheduling or attendance administration, guide and co-guide delivery, and related outcome recording and closeout. Capture preparation and readiness for canceled and aborted sessions when part of the assessed offering. | unsd-cpc3-85962; nt-bath-history-walk; bathscape-history-walk; ghgp-product |\n| b_assets | Material operating resources and equipment | Include attributable premises and charging electricity, equipment manufacture and end-of-life shares, maintenance and repair, material handouts or supplies, and attributable booking or ticketing services where used. Examine each actual layer for additional material exchanges, including heating fuel, refrigerant leakage, batteries, printing materials and separately handled waste. Attach the specific flow, unit and evidence for each relevant exchange. | ghgp-product |\n| b_travel | Provider and participant movement | Include the evidenced provider or contracted guide travel needed to prepare or deliver the session, including volunteer travel with that purpose. Where a trip serves other work or private purposes, use evidenced dedicated legs or an attributable share and disclose the driver. Record mode, distance and coverage. Independent participant travel, accommodation and the rest of a visitor's trip belong outside this guide service. Separately supplied passenger transport lies outside the walking output. | unsd-cpc3-85962; ghgp-product |\n| b_adjacent | Heritage assets and other offerings | Exclude ordinary construction, conservation and operation of the attractions being interpreted, independent admission, refreshments, broader festival programming and standalone digital routes. Include an attributable facility share where the guiding provider actually uses the facility for its service. If a separately delivered activity is also studied, define its own output and reconcile shared resources. | unsd-cpc3-85962; nt-bath-history-walk; bathscape-history-walk; open-city-impact-2024; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 191
+              line: 9
+              column: 1
+            end:
+              offset: 236
+              line: 9
+              column: 46
+          text: "# Live public heritage walking guide sessions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6094
+              line: 58
+              column: 1
+            end:
+              offset: 6115
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14971"
+      family: "allocation"
+      span:
+        start:
+          offset: 14971
+          line: 166
+          column: 1
+        end:
+          offset: 16649
+          line: 174
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Dedicated activity and shared delivery | First assign dedicated assets, quantities and journeys by identifiable session, activity or meter. Retain work for canceled, aborted and failed sessions within the matching offering and period. Count jointly led groups once and do not treat co-guide hours as an additional output. | ghgp-product; nt-bath-history-walk |\n| a_shared | Shared premises, guide operations, festival and suppliers | Subdivide guide delivery from other activities and trace its dedicated inputs first. Allocate residual shared inputs using a measured relation to causation, such as equipment active hours for equipment load, occupied area-time for shared premises, or work logs for shared administration. For variable quantities driven by group size, use actual attendee exposure or counted issue records; use the evidenced service responsibility for fixed preparation. Reconcile shares to the pool. Test reasonable alternative drivers when consequential and disclose unexplained shares. Treat ticket receipts, honoraria, grants and sales as financial records; use measured or otherwise evidenced inventory quantities. | bathscape-history-walk; ghgp-product |\n| a_assets | Equipment, procured guiding and travel | Attribute equipment manufacture and retirement using documented lifetime and use share. Include recurring maintenance and operational energy only to the extent relevant, with overlaps removed. Reconcile the provider and subcontractor's travel and other resources against the purchased service boundary. | ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 191
+              line: 9
+              column: 1
+            end:
+              offset: 236
+              line: 9
+              column: 46
+          text: "# Live public heritage walking guide sessions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14971
+              line: 166
+              column: 1
+            end:
+              offset: 15011
+              line: 166
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23935"
+      family: "validation"
+      span:
+        start:
+          offset: 23935
+          line: 203
+          column: 1
+        end:
+          offset: 25444
+          line: 211
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_completed | Reference output | Verify an identifiable provider, at least one public participant completing the guided route, actual route start and finish, live direction and commentary matching the documented requirements, and a qualifying closeout. Reject a booking, schedule, vacant departure, isolated commentary stop, aborted service or unverified completion as evidence of a qualifying output. | unsd-cpc3-85962; nt-bath-history-walk; bathscape-history-walk |\n| v_unique_profile | Output count and comparability | Verify distinct groups and dates against the source records. Deduplicate rebookings, duplicate reports and co-guides serving the same group. Reconcile actual and offered counts, assess changes in attendance through the route and verify compliance with the documented group limit. Compare like profiles or document the material difference and its effect. | nt-bath-history-walk; bathscape-history-walk; ghgp-product |\n| v_resources | Boundary and inventory coverage | Reconcile failed service, preparedness, subcontractor coverage, material equipment layers and attributable travel. Check matched quantity and unit evidence, period, scope, driver and duplicate supplier coverage. Flag unverified exchange identities, unresolved quantities and misuse of programme-level attendance or planned event hours as session foreground. | bathscape-history-walk; open-city-impact-2024; ghgp-product |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 191
+              line: 9
+              column: 1
+            end:
+              offset: 236
+              line: 9
+              column: 46
+          text: "# Live public heritage walking guide sessions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23935
+              line: 203
+              column: 1
+            end:
+              offset: 23957
+              line: 203
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_guiding"
+      identity_kind: "explicit"
+      unit_id: "normative_6094"
+      source_span:
+        start:
+          offset: 7440
+          line: 73
+          column: 1
+        end:
+          offset: 7866
+          line: 73
+          column: 427
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_6094"
+      source_span:
+        start:
+          offset: 7867
+          line: 74
+          column: 1
+        end:
+          offset: 8395
+          line: 74
+          column: 529
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_travel"
+      identity_kind: "explicit"
+      unit_id: "normative_6094"
+      source_span:
+        start:
+          offset: 8396
+          line: 75
+          column: 1
+        end:
+          offset: 8978
+          line: 75
+          column: 583
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_adjacent"
+      identity_kind: "explicit"
+      unit_id: "normative_6094"
+      source_span:
+        start:
+          offset: 8979
+          line: 76
+          column: 1
+        end:
+          offset: 9543
+          line: 76
+          column: 565
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_14971"
+      source_span:
+        start:
+          offset: 15084
+          line: 170
+          column: 1
+        end:
+          offset: 15457
+          line: 170
+          column: 374
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_14971"
+      source_span:
+        start:
+          offset: 15458
+          line: 171
+          column: 1
+        end:
+          offset: 16273
+          line: 171
+          column: 816
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_14971"
+      source_span:
+        start:
+          offset: 16274
+          line: 172
+          column: 1
+        end:
+          offset: 16647
+          line: 172
+          column: 374
+    - pointer: "/validation_rules/0"
+      rule_id: "v_completed"
+      identity_kind: "explicit"
+      unit_id: "normative_23935"
+      source_span:
+        start:
+          offset: 24030
+          line: 207
+          column: 1
+        end:
+          offset: 24499
+          line: 207
+          column: 470
+    - pointer: "/validation_rules/1"
+      rule_id: "v_unique_profile"
+      identity_kind: "explicit"
+      unit_id: "normative_23935"
+      source_span:
+        start:
+          offset: 24500
+          line: 208
+          column: 1
+        end:
+          offset: 24970
+          line: 208
+          column: 471
+    - pointer: "/validation_rules/2"
+      rule_id: "v_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_23935"
+      source_span:
+        start:
+          offset: 24971
+          line: 209
+          column: 1
+        end:
+          offset: 25442
+          line: 209
+          column: 472
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6094"
+      source_span:
+        start:
+          offset: 6094
+          line: 58
+          column: 1
+        end:
+          offset: 6115
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6094"
+      source_span:
+        start:
+          offset: 6143
+          line: 62
+          column: 1
+        end:
+          offset: 7367
+          line: 69
+          column: 198
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14971"
+      source_span:
+        start:
+          offset: 14971
+          line: 166
+          column: 1
+        end:
+          offset: 15011
+          line: 166
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23935"
+      source_span:
+        start:
+          offset: 23935
+          line: 203
+          column: 1
+        end:
+          offset: 23957
+          line: 203
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c2f33c7a695e5142f3b93ecf4d30f75cff27724105e2862f7aeb097b4bc75c5c"
+  generated_content_sha256: "sha256:ca811aa3b9ccd38fd6d88f063e65a7ed6dcfebf6bb13bab434a403133ed294a0"

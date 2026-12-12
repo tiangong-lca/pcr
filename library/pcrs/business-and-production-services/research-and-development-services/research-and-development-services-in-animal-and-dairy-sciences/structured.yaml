@@ -1,10 +1,770 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81153"
-  title: "Research and development services in animal and dairy sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-animal-and-dairy-sciences"
+  classification_refs: "CPC 3.0 81153, Research and development services in animal and dairy sciences (narrower scope)"
+  covered_products: "Commissioned comparative research using existing dairy farm data on grazing management and nonclinical observed welfare indicators, through recipient acceptance of the final research report"
+  excluded_products: "Farm operation and milk or animal output; new farm surveys, animal procedures and field interventions; veterinary clinical work and veterinary R&D (81154); genetic engineering and agricultural biotechnology R&D (81151); standalone data supply, generic reporting or compliance assessment; downstream use of findings"
+  representative_product: "One accepted comparative secondary-data research study of dairy grazing management and welfare"
+  production_route: "Agreed scope and data access → intake and provenance reconciliation → comparative analysis → quality review and revisions → final delivery and acceptance"
+  market_state: "Delivered and accepted commissioned study with a matched scope, provider, recipient and final report version"
+functional_unit:
+  what: "Perform one agreed comparative scientific study using existing dairy farm and supporting records to address defined questions about grazing management and nonclinical welfare, and deliver the reviewed results to the commissioning recipient"
+  how_much: "One accepted comparative secondary-data research study"
+  how_well: "Verify scope and provenance, document coverage, overlap, missingness and uncertainty, retain traceable analysis and review evidence, and match the final version to the recipient's documented acceptance"
+  how_long_or_cycle: "From effective authorization of the scoped study through documented acceptance of the final report, including actual in-scope corrections and resubmissions"
+  reference_flow_link: "completed_grazing_study"
+system_boundary:
+  rules:
+    - rule_id: b_existing_data
+      applies_to: "Intake and analysis"
+      rule: "Use authorized existing records. Include current intake, record linkage, overlap and missing-data reconciliation, comparative analysis, review and final delivery. Separate the cost and effort of earlier data creation, original farm surveys and farm operations from current work."
+      source_ids:
+        - unsd-cpc3-81153
+        - thuenen-grazing-2016
+        - ghg-product-standard
+    - rule_id: b_delivery
+      applies_to: "End of the commissioned study"
+      rule: "Require a matching handover and acceptance record or a contract-defined equivalent. Count attributable revisions through acceptance. Exclude later publication or archive storage, downstream application on farms, the recipient's independent review operations, follow-on studies and new field collection."
+      source_ids:
+        - thuenen-grazing-2016
+        - thuenen-grazing-project
+        - ghg-product-standard
+    - rule_id: b_provider
+      applies_to: "Provider, collaborators and suppliers"
+      rule: "Identify who performs, commissions and purchases each activity. Include actual provider and in-scope collaborator work, including report review and delivery. Link an externally licensed or purchased analytic component once when actual use and the applicable resource boundary are knowable. A separately commissioned research deliverable sits under its own scope."
+      source_ids:
+        - thuenen-grazing-2016
+        - ghg-product-standard
+    - rule_id: b_resource_screen
+      applies_to: "Provider-side environmental exchange"
+      rule: "Check actual office and remote energy, equipment, hosted computation and storage, relevant supplies, delivery, transport and waste across the study sites. Add a separate atomic exchange for each applicable material resource or emission. Disclose unknowns, supported zeros and exclusions separately."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Effective authorization of a distinct commissioned comparison on grazing management and welfare using accessible existing dairy farm records"
+  starting_condition_role: "Prior records enter as existing information. Account for attributable new access, licensed acquisition when applicable, transfer, curation, deduplication and reconciliation."
+  product_classification_scope: "A secondary-data comparative study of dairy grazing management and nonclinical welfare within the broader CPC 3.0 81153 subclass"
+  recursive_input_rule: "A previously completed study used only as a data source remains historical background. Link a purchased component of the current scope once at its supplier boundary using a matched unit, documented coverage and procurer."
+  upstream_dataset_requirement: "Match actual energy, equipment, hosting, licenses or provider-procured analysis to time, geography, technology, unit and inventory coverage. Record unresolved material links and exclude duplicated supplier resources."
+  disclosure: "Distinguish commissioner, provider, collaborators and data custodians. Record study phases and sites, historical data coverage, excluded activities, procurement responsibility, acceptance evidence and material inventory gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted comparative dairy grazing management and welfare research study"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "study identifier"
+    - "research provider and commissioning recipient"
+    - "question and comparison scope"
+    - "dairy farm geography and historical observation periods"
+    - "dataset provenance and access rights"
+    - "study start and acceptance dates"
+    - "accepted version"
+    - "provider and collaborator work sites"
+    - "purchased analysis coverage"
+    - "material resource gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_study
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count each eligible study once using cp_close. Match the authorized scope, provider, recipient and accepted version. Express attributable exchanges per reference flow."
+  - id: convert_electricity
+    applies_to: "workplace_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Retain kWh readings, site, supply region and period. Convert attributed electricity using 1 kWh = 3.6 MJ."
+process_map:
+  - id: grazing_research
+    name: "Comparative grazing management and welfare research"
+    inclusion: "required"
+    inclusion_condition: "Matched authorization, authorized existing data, documented performed research, and final report delivered and accepted by the identified recipient"
+    role: "Provider and in-scope collaborator activities through acceptance"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: grazing_research
+    label: "Comparative grazing management and welfare research"
+    inputs:
+      product:
+        - row_id: workplace_electricity
+          role: "Study worksite electricity"
+          name: "Low-voltage alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Cover attributable workplace and remote research electricity. Reconcile equipment already covered by site meters."
+          amount:
+            expression: "Use metered study electricity or a justified fraction of a matched measured load. Convert kWh to MJ."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: study_laptop
+          role: "Manufacture of a laptop used in the study"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Account for the attributable share of the laptop actually used when material. Its operating electricity is covered separately."
+          amount:
+            expression: "Multiply the configured asset mass by study use divided by evidenced lifetime use under the same usage driver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_compute
+          role: "Hosted statistical computation"
+          name: "Hosted virtual CPU computation"
+          flow_type: "product"
+          property_unit: "Virtual CPU occupancy time / vCPU h"
+          description: "Include separately purchased computation only for evidenced use by this study. Identify whether its supplier inventory already covers processing energy and supporting infrastructure."
+          amount:
+            expression: "Sum attributable virtual CPU hours from matched job and supplier usage records for one documented resource class."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: hosted_storage
+          role: "Hosted study file storage"
+          name: "Hosted study file storage"
+          flow_type: "product"
+          property_unit: "Data storage-duration / GB month"
+          description: "Include attributable purchased file storage where material and outside the compute or license supply inventory."
+          amount:
+            expression: "Sum billed or metered GB-months linked to the study and reconcile retained copies and covered backups in the study interval."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: purchased_analysis
+          role: "Purchased statistical analysis delivery"
+          name: "Purchased secondary-data statistical analysis"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include one in-scope type of externally performed statistical analysis only when the provider procured and used it for the commissioned study and its delivered coverage is documented. Document licensed use of analysis software as a scope and procurement record. Link distinct supplier resources only where actual usage and a compatible inventory can be established."
+          amount:
+            expression: "Count verified distinct delivered analysis packages of the documented type attributable to the study using the matching supplier basis. Keep any missing supplier inventory coverage explicit."
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_grazing_study
+          role: "Accepted comparative research study"
+          name: "Accepted comparative dairy grazing management and welfare research study"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the eligible delivered research once for the authorized study and accepted version. Revisions, reports, data extracts and administrative milestones form part of the same delivery."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_close
+              source_ids:
+                - thuenen-grazing-2016
+                - thuenen-grazing-project
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "Direct activity and resources"
+    rule: "Prefer direct attribution using stage, performer, worksite, time and resource records. Keep collaborator supplies, supplier coverage and internal transfers reconciled to their procurer and use. Amounts paid, awarded or invoiced document administration or purchase and cannot establish physical quantities."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: a_shared
+    applies_to: "Shared equipment, electricity and hosting"
+    rule: "Subdivide by site and period where measured. Allocate residual shared loads with a documented causal workload or physical driver such as measured device use, comparable occupied workstation hours, virtual CPU hours for the same class, or observed storage over time. Reconcile measured totals, included shares and unallocated residuals. Test material shares against a plausible alternative driver."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: a_one_output
+    applies_to: "Study, working files and supplier overlap"
+    rule: "Treat the accepted study as the single output. Its tables, scripts, draft versions and supplementary materials are parts of delivery. Separate a genuinely separately commissioned study. Assign overlapping supplier electricity, hosting, labor or equipment once using the actual supply coverage."
+    source_ids:
+      - thuenen-grazing-2016
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_close
+      process_id: "grazing_research"
+      flow_role: "Accepted study"
+      record_type: "Authorization, handover and acceptance trail"
+      raw_fields: "Study key, parties, agreed scope and dates, data rights, performed work, report version, handover timestamp, acceptance evidence and date, correction links"
+      collection_method: "Match the authorized scope and provider's versioned delivery to the recipient's acknowledgement or documented contract-defined acceptance."
+      unit: "Item(s)"
+      frequency: "Each authorization, deliverable or acceptance event"
+      temporal_coverage: "Authorization through acceptance"
+      site_scope: "Provider and commissioning recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Redacted authorization, delivery manifest, matched final report and verified acceptance"
+    - protocol_id: cp_provenance
+      process_id: "grazing_research"
+      flow_role: "Data reconciliation and work attribution"
+      record_type: "Source, processing and activity log"
+      raw_fields: "Study and input keys, source version and observation period, lawful access, site, stage, performer, hours, overlap resolution, missing fields, review and revision records"
+      collection_method: "Reconcile sources, unique analytical coverage and work stages. Trace newly requested existing records and the provenance of re-used records."
+      unit: "h for workload"
+      frequency: "Each intake, work stage or revision"
+      temporal_coverage: "Show observation periods separately from current service interval"
+      site_scope: "Provider, collaborators and recorded data sources"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Versioned source register, verification notes and contemporaneous workload logs"
+    - protocol_id: cp_power
+      process_id: "grazing_research"
+      flow_role: "Worksite electricity"
+      record_type: "Meter and activity records"
+      raw_fields: "Site, electrical supply region and voltage, time and kWh, directly allocated amount, driver numerator and denominator, device coverage"
+      collection_method: "Match study or shared metered electrical loads to the same site and interval and justify any allocation."
+      unit: "kWh"
+      frequency: "Each meter period"
+      temporal_coverage: "Research service interval"
+      site_scope: "In-scope provider and collaborator workplaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or utility records and reconciled resource attribution"
+    - protocol_id: cp_asset
+      process_id: "grazing_research"
+      flow_role: "Laptop use"
+      record_type: "Asset and workload records"
+      raw_fields: "Configuration, measured or documented mass, modeled study use, lifetime use under the same driver, site and lifetime evidence"
+      collection_method: "Match actual used asset to configuration mass and auditable study and lifetime use."
+      unit: "kg"
+      frequency: "Each material asset"
+      temporal_coverage: "Study use and evidenced asset lifetime"
+      site_scope: "Actual asset use site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset records, mass evidence and lifetime and allocation rationale"
+    - protocol_id: cp_compute
+      process_id: "grazing_research"
+      flow_role: "Hosted computation"
+      record_type: "Supplier and job usage logs"
+      raw_fields: "Supplier, reported region, job key, virtual CPU class, runtime, usage, billed period and included facilities"
+      collection_method: "Reconcile job usage to the supplier's reported virtual CPU hours and coverage."
+      unit: "vCPU h"
+      frequency: "Each job or meter period"
+      temporal_coverage: "Research service interval"
+      site_scope: "Actual hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage export, calculator or meter unit definition, and compatible supplier scope"
+    - protocol_id: cp_storage
+      process_id: "grazing_research"
+      flow_role: "Hosted file storage"
+      record_type: "Supplier storage logs"
+      raw_fields: "Supplier and region, study storage key, measured volume and time, metered unit, included copies and associated supplies"
+      collection_method: "Reconcile attributable usage to distinct supplier storage records for the service interval."
+      unit: "GB month"
+      frequency: "Each storage meter period"
+      temporal_coverage: "Research service interval"
+      site_scope: "Actual hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Storage log or invoice quantity and proof of backup coverage"
+    - protocol_id: cp_supplier
+      process_id: "grazing_research"
+      flow_role: "Purchased analysis and licensed software coverage"
+      record_type: "Order, use and supplier delivery records"
+      raw_fields: "Buyer, supplier, scoped analysis or license, period, supplier reference unit and actual usage, delivery evidence, overlap and included resources"
+      collection_method: "Match the purchased delivery or licensed usage to current work and determine the covered supplier unit and scope. Record licensing evidence independently of measured computing."
+      unit: "Item(s) for delivered analysis packages"
+      frequency: "Each order, delivery or license-use record"
+      temporal_coverage: "Research service interval"
+      site_scope: "Actual provider, supplier and applicable supply regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scoped purchase and delivery or usage records, coverage disclosure and supplier inventory link where demonstrated"
+  calculation_rules:
+    - id: normalize_study
+      applies_to: "all inventory rows"
+      rule: "Match study authorization, deliverable and recipient acceptance. Count one output. Sum each distinct exchange attributable to that study in its own unit and divide by the one accepted output. Keep numerator supplier units and study denominator distinct."
+      inputs:
+        - cp_close
+        - cp_provenance
+        - "attributed exchange quantities"
+      output: "quantity per reference flow"
+      source_ids:
+        - thuenen-grazing-2016
+        - ghg-product-standard
+    - id: allocate_shared_resources
+      applies_to: "workplace_electricity, study_laptop, hosted_compute, hosted_storage"
+      rule: "Subtract direct assignments and their drivers from a measured shared pool. Multiply the remainder by the recorded study driver divided by the total residual driver for the same pool and interval, then add the directly assigned study amount. For asset manufacture, apply the supported study share of lifetime use to configured mass. Convert study electricity from kWh to MJ by multiplying by 3.6."
+      inputs:
+        - cp_power
+        - cp_asset
+        - cp_compute
+        - cp_storage
+        - "measured pool and driver"
+      output: "attributed electricity, asset mass or supplier activity per reference flow"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_study
+      applies_to: "Study eligibility and completion"
+      requirement: "Document a scoped comparison, separate commissioning and provider roles, existing data rights, a completed and versioned report, its delivery and its acceptance. Separate funding announcements from performed work and acceptance."
+      evidence: "Scope agreement, authorized provenance, final deliverable and acceptance evidence"
+    - id: dq_provenance
+      applies_to: "Historical observation coverage"
+      requirement: "Record original datasets and observation periods, current additions of existing information, linkage, duplicate handling, missingness and uncertainties. Support interpretation of the comparative scope without disclosing confidential farm or individual identifiers."
+      evidence: "Source register, restricted linkage evidence, aggregate coverage and reviewed provenance"
+    - id: dq_comparison
+      applies_to: "Comparability of reused observations"
+      requirement: "Describe comparison groups, observation periods, indicator definitions, gaps and selection limits. Restrict interpretation to covered and comparable observations. Distinguish observed differences from causal claims."
+      evidence: "Accepted scope, versioned indicator definitions and reviewed coverage statement"
+    - id: dq_physical
+      applies_to: "Environmental data and systems"
+      requirement: "Document actual sites, suppliers, periods, units and coverage. Distinguish measured shares, justified estimates, gaps, evidenced zeros and exclusions. Verify hosting and license coverage separately wherever needed."
+      evidence: "Meter, asset, site, work and supplier activity logs, allocation records and matched inventories"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "Applicability and service boundary"
+    rule: "Verify that an eligible commissioned comparative study addresses dairy grazing management and nonclinical welfare using existing data. Exclude farm production, new farm surveys, veterinary and agricultural biotechnology activities and separately commissioned work."
+    source_ids:
+      - unsd-cpc3-81153
+      - thuenen-grazing-2016
+  - rule_id: v_close
+    applies_to: "Count and acceptance"
+    rule: "Verify a single study key, provider, recipient and matching scoped final report through delivery and acceptance. Resolve corrections and versions under the same study. Grant status, numbers of farms, report copies and separate interim milestones cannot establish reference output count."
+    source_ids:
+      - thuenen-grazing-2016
+      - thuenen-grazing-project
+  - rule_id: v_inventory
+    applies_to: "Physical quantities and overlap"
+    rule: "Require traced period-matched amounts and compatible units and supplier coverage for material exchanges. Reconcile direct and shared portions, collaborators and external purchases without double counting. Record unresolved identity and amount evidence independently."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: v_sources
+    applies_to: "Geographic and temporal provenance"
+    rule: "Verify observation periods, dataset access and analytical coverage independently of study period and worksite geography. Retain shareable aggregate evidence and controlled internal traceability."
+    source_ids:
+      - thuenen-grazing-2016
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "Attributional provider unit process for one accepted comparative dairy grazing management and welfare study using existing data"
+  downstream_use: "Account for environmental exchanges attributable to commissioning or supplying a matching secondary-data research service"
+  allowed_use: "Study-level modelling with matched study scope, delivery evidence, resource coverage and supplier context"
+  excluded_use: "Modelling dairy or farm production, research outcomes or welfare effectiveness, new field work, veterinary services, or extrapolation per farm, animal, hour or grant amount"
+  required_metadata: "Reference qualifiers, sites and providers, procurement and supplier scope, actual study period and observation periods, documented acceptance, amount and allocation provenance"
+  required_quality_disclosure: "Physical coverage, missing identities and quantities, data rights, sample overlap and missingness, supplier exclusions, allocation drivers, and site, geography and time coverage"
+  update_trigger: "Material change in research question, data acquisition route, modelling scope, provider or supplier roles, acceptance boundary or physical resource coverage"
+data_sources:
+  - id: "unsd-cpc3-81153"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=408), PDF p. 408, subclasses 81153 and 81154; p. 407, subclass 81151"
+    used_for: "Broader animal and dairy research scope, including animal management and welfare, and separate veterinary and agricultural biotechnology research scope"
+  - id: "thuenen-grazing-2016"
+    type: "literature"
+    reference: "[March, Brinkmann, Müller and Winckler, Grazingcowhealth final report 12OE006](https://literatur.thuenen.de/digbib_extern/dn059706.pdf), 15 December 2016, PDF pp. 1–2, 14–15, 17–20, 33 and 85–87"
+    used_for: "Provider and funding roles, existing data intake and linkage, deduplication and most analyses using 124 farms, performed research and final report. Archived movement-related observations and limited coverage of wider welfare indicators illustrate the need to declare observation scope. Section 3.1 and tables 1 and 2 describe different counts for the first historical source. They are background and cannot establish coverage of current environmental exchanges or recipient acceptance."
+  - id: "thuenen-grazing-project"
+    type: "literature"
+    reference: "[Thünen Institute project record](https://www.thuenen.de/de/fachinstitute/oekologischer-landbau/projekte/rinderhaltung-1/welchen-einfluss-hat-der-weidegang-auf-gesundheit-und-wohlbefinden-von-milchkuehen), project description and completion status; [Organic Eprints 32174](https://orgprints.org/id/eprint/32174/), author-deposited final report and summary"
+    used_for: "Completed project, authorship and public deposition of the final report, and historical research coverage"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-and-Reporting-Standard_041613.pdf), chapters 7–9"
+    used_for: "General guidance on boundary, resource and data quality, and allocation. No study-specific quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2130946a54e730474d3e529846d0cd13143c4f9c7d565dec89a2daf7c594e61e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5316"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5316
+          line: 56
+          column: 1
+        end:
+          offset: 8413
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Effective authorization of a distinct commissioned comparison on grazing management and welfare using accessible existing dairy farm records |\n| starting_condition_role | Prior records enter as existing information. Account for attributable new access, licensed acquisition when applicable, transfer, curation, deduplication and reconciliation. |\n| product_classification_scope | A secondary-data comparative study of dairy grazing management and nonclinical welfare within the broader CPC 3.0 81153 subclass |\n| recursive_input_rule | A previously completed study used only as a data source remains historical background. Link a purchased component of the current scope once at its supplier boundary using a matched unit, documented coverage and procurer. |\n| upstream_dataset_requirement | Match actual energy, equipment, hosting, licenses or provider-procured analysis to time, geography, technology, unit and inventory coverage. Record unresolved material links and exclude duplicated supplier resources. |\n| disclosure | Distinguish commissioner, provider, collaborators and data custodians. Record study phases and sites, historical data coverage, excluded activities, procurement responsibility, acceptance evidence and material inventory gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_existing_data | Intake and analysis | Use authorized existing records. Include current intake, record linkage, overlap and missing-data reconciliation, comparative analysis, review and final delivery. Separate the cost and effort of earlier data creation, original farm surveys and farm operations from current work. | unsd-cpc3-81153; thuenen-grazing-2016; ghg-product-standard |\n| b_delivery | End of the commissioned study | Require a matching handover and acceptance record or a contract-defined equivalent. Count attributable revisions through acceptance. Exclude later publication or archive storage, downstream application on farms, the recipient's independent review operations, follow-on studies and new field collection. | thuenen-grazing-2016; thuenen-grazing-project; ghg-product-standard |\n| b_provider | Provider, collaborators and suppliers | Identify who performs, commissions and purchases each activity. Include actual provider and in-scope collaborator work, including report review and delivery. Link an externally licensed or purchased analytic component once when actual use and the applicable resource boundary are knowable. A separately commissioned research deliverable sits under its own scope. | thuenen-grazing-2016; ghg-product-standard |\n| b_resource_screen | Provider-side environmental exchange | Check actual office and remote energy, equipment, hosted computation and storage, relevant supplies, delivery, transport and waste across the study sites. Add a separate atomic exchange for each applicable material resource or emission. Disclose unknowns, supported zeros and exclusions separately. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 83
+          text: "# Comparative research on dairy grazing management and welfare using existing data"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5316
+              line: 56
+              column: 1
+            end:
+              offset: 5337
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14515"
+      family: "allocation"
+      span:
+        start:
+          offset: 14515
+          line: 186
+          column: 1
+        end:
+          offset: 15886
+          line: 194
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Direct activity and resources | Prefer direct attribution using stage, performer, worksite, time and resource records. Keep collaborator supplies, supplier coverage and internal transfers reconciled to their procurer and use. Amounts paid, awarded or invoiced document administration or purchase and cannot establish physical quantities. | ghg-product-standard |\n| a_shared | Shared equipment, electricity and hosting | Subdivide by site and period where measured. Allocate residual shared loads with a documented causal workload or physical driver such as measured device use, comparable occupied workstation hours, virtual CPU hours for the same class, or observed storage over time. Reconcile measured totals, included shares and unallocated residuals. Test material shares against a plausible alternative driver. | ghg-product-standard |\n| a_one_output | Study, working files and supplier overlap | Treat the accepted study as the single output. Its tables, scripts, draft versions and supplementary materials are parts of delivery. Separate a genuinely separately commissioned study. Assign overlapping supplier electricity, hosting, labor or equipment once using the actual supply coverage. | thuenen-grazing-2016; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 83
+          text: "# Comparative research on dairy grazing management and welfare using existing data"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14515
+              line: 186
+              column: 1
+            end:
+              offset: 14555
+              line: 186
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23126"
+      family: "validation"
+      span:
+        start:
+          offset: 23126
+          line: 224
+          column: 1
+        end:
+          offset: 24585
+          line: 233
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Applicability and service boundary | Verify that an eligible commissioned comparative study addresses dairy grazing management and nonclinical welfare using existing data. Exclude farm production, new farm surveys, veterinary and agricultural biotechnology activities and separately commissioned work. | unsd-cpc3-81153; thuenen-grazing-2016 |\n| v_close | Count and acceptance | Verify a single study key, provider, recipient and matching scoped final report through delivery and acceptance. Resolve corrections and versions under the same study. Grant status, numbers of farms, report copies and separate interim milestones cannot establish reference output count. | thuenen-grazing-2016; thuenen-grazing-project |\n| v_inventory | Physical quantities and overlap | Require traced period-matched amounts and compatible units and supplier coverage for material exchanges. Reconcile direct and shared portions, collaborators and external purchases without double counting. Record unresolved identity and amount evidence independently. | ghg-product-standard |\n| v_sources | Geographic and temporal provenance | Verify observation periods, dataset access and analytical coverage independently of study period and worksite geography. Retain shareable aggregate evidence and controlled internal traceability. | thuenen-grazing-2016; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 83
+          text: "# Comparative research on dairy grazing management and welfare using existing data"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23126
+              line: 224
+              column: 1
+            end:
+              offset: 23148
+              line: 224
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_existing_data"
+      identity_kind: "explicit"
+      unit_id: "normative_5316"
+      source_span:
+        start:
+          offset: 6755
+          line: 71
+          column: 1
+        end:
+          offset: 7139
+          line: 71
+          column: 385
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_5316"
+      source_span:
+        start:
+          offset: 7140
+          line: 72
+          column: 1
+        end:
+          offset: 7561
+          line: 72
+          column: 422
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_5316"
+      source_span:
+        start:
+          offset: 7562
+          line: 73
+          column: 1
+        end:
+          offset: 8026
+          line: 73
+          column: 465
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_resource_screen"
+      identity_kind: "explicit"
+      unit_id: "normative_5316"
+      source_span:
+        start:
+          offset: 8027
+          line: 74
+          column: 1
+        end:
+          offset: 8411
+          line: 74
+          column: 385
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_14515"
+      source_span:
+        start:
+          offset: 14628
+          line: 190
+          column: 1
+        end:
+          offset: 15003
+          line: 190
+          column: 376
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_14515"
+      source_span:
+        start:
+          offset: 15004
+          line: 191
+          column: 1
+        end:
+          offset: 15482
+          line: 191
+          column: 479
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_one_output"
+      identity_kind: "explicit"
+      unit_id: "normative_14515"
+      source_span:
+        start:
+          offset: 15483
+          line: 192
+          column: 1
+        end:
+          offset: 15884
+          line: 192
+          column: 402
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_23126"
+      source_span:
+        start:
+          offset: 23221
+          line: 228
+          column: 1
+        end:
+          offset: 23576
+          line: 228
+          column: 356
+    - pointer: "/validation_rules/1"
+      rule_id: "v_close"
+      identity_kind: "explicit"
+      unit_id: "normative_23126"
+      source_span:
+        start:
+          offset: 23577
+          line: 229
+          column: 1
+        end:
+          offset: 23948
+          line: 229
+          column: 372
+    - pointer: "/validation_rules/2"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23126"
+      source_span:
+        start:
+          offset: 23949
+          line: 230
+          column: 1
+        end:
+          offset: 24290
+          line: 230
+          column: 342
+    - pointer: "/validation_rules/3"
+      rule_id: "v_sources"
+      identity_kind: "explicit"
+      unit_id: "normative_23126"
+      source_span:
+        start:
+          offset: 24291
+          line: 231
+          column: 1
+        end:
+          offset: 24583
+          line: 231
+          column: 293
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5316"
+      source_span:
+        start:
+          offset: 5316
+          line: 56
+          column: 1
+        end:
+          offset: 5337
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5316"
+      source_span:
+        start:
+          offset: 5365
+          line: 60
+          column: 1
+        end:
+          offset: 6682
+          line: 67
+          column: 243
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14515"
+      source_span:
+        start:
+          offset: 14515
+          line: 186
+          column: 1
+        end:
+          offset: 14555
+          line: 186
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23126"
+      source_span:
+        start:
+          offset: 23126
+          line: 224
+          column: 1
+        end:
+          offset: 23148
+          line: 224
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2130946a54e730474d3e529846d0cd13143c4f9c7d565dec89a2daf7c594e61e"
+  generated_content_sha256: "sha256:a39db52b03492aa7da3ffa674ba6ae765c4815a73c320e7a7b05b55ae17cae89"

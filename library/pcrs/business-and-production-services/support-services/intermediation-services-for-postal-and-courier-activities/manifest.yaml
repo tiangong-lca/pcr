@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-services-for-postal-and-courier-activities
 title:
-  en-US: "Intermediation services for postal and courier activities"
-  zh-CN: null
-status: scaffold
+  en-US: "Independent online booking of one domestic courier parcel in Great Britain"
+  zh-CN: "大不列颠境内单件快递包裹的独立在线预订中介服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: "0.1.0"
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,49 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85640"
     title: "Intermediation services for postal and courier activities"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "Separately remunerated online intermediation for one ordinary tracked parcel from one sender to one destination within Great Britain, with a named independent carrier and verified first physical intake plus order and remuneration reconciliation."
+  classification_review:
+    status: accepted
+    scope: "CPC 3.0 85640 includes paid digital and non-digital postal or courier intermediation. This PCR covers only the defined online single-parcel courier arrangement within Great Britain."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: reconciled_parcel_booking
+      reason: "The native count flow property and unit group do not identify an exchange UUID for this independent parcel booking product."
+    - row_id: office_electricity
+      reason: "Verify actual electricity supply and voltage, site market and matching exchange."
+    - row_id: booking_compute
+      reason: "Verify the hosted service scope, processor-time basis and matching exchange."
+    - row_id: booking_capture
+      reason: "Verify the supplier's separately covered capture activity and matching exchange."
+    - row_id: booking_refund
+      reason: "Verify separately covered refund processing and its matching exchange."
+  unresolved_evidence:
+    - "Public buyer evidence shows actual paid intermediary transactions and, in Broads Authority audit 605659, a named carrier. The public evidence does not join the applicable agency contract, exact domestic route and parcel count, physical intake and remuneration settlement for any one booking."
+    - "No verified eligible per-booking resource quantities, ranges or matched supplier inventories are supplied. Use actual booking cohort, meter and supplier records before quantitative use."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T17:52:49Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-023.md#cpc-85640
+    code: "85640"
+    mapping_type: narrower
+    scope: One independently arranged online domestic courier booking for one ordinary traceable parcel in Great Britain, with distinct carrier and dated separately traceable agent remuneration, matching booking evidence and actual physical intake. Confirm a later delivery or outcome if actual fee terms so require.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-023.json

@@ -1,10 +1,815 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71559"
-  title: "Other financial market administration services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-financial-market-administration-services"
+  classification_refs: "CPC 3.0 71559, narrower than the full subclass"
+  covered_products: "One independent, designated CUSIP assignment for an identified maturity of an actually issued new US municipal bond series"
+  excluded_products: "Reserved or reused identifiers, data licences and queries, securities custody, registration, ratings, market operation and oversight, underwriting, trading, settlement and news"
+  representative_product: "One final new maturity-specific identifier allocated by the designated operator, received by the authorized party and adopted in the issuer's issuance record"
+  production_route: "Intake and verify maturity-specific evidence → assign and verify the new identifier → deliver the confirmation and reconcile authorized adoption and actual issue status"
+  market_state: "Assigned and matched to final issuer adoption for an actually issued maturity"
+functional_unit:
+  what: "Independent assignment and delivery of a new CUSIP for one maturity of a newly issued US municipal bond series"
+  how_much: "One delivered and adopted new maturity identifier with actual issuance established"
+  how_well: "The operator's final assignment, receipt and issuer adoption refer to the same issue and maturity. Verify that the identifier was allocated for that maturity and close unresolved discrepancies before counting."
+  how_long_or_cycle: "Follow actual operator intake through delivery and correction of the initial assignment. Confirm the original adoption and actual issuance through a declared observation cutoff. Later separately supplied activity falls outside the initial assignment."
+  reference_flow_link: "adopted_identifier"
+system_boundary:
+  rules:
+    - rule_id: boundary_assigner_only
+      applies_to: "foreground_system_boundary"
+      rule: "Include the operator's actual review of incoming records, assignment and matching to the declared maturity, authorized delivery and correction. Issuer or delegate evidence verifies receipt and adoption. Include separately procured work attributable to these operator tasks when its activity and coverage are evidenced."
+      source_ids:
+        - msrb-g34
+        - cgs-new-identifier
+        - wisconsin-2025-series1-final
+    - rule_id: boundary_distinct_market_roles
+      applies_to: "foreground_system_boundary"
+      rule: "Exclude exchange operation under 71551, regulation or monitoring under 71552, custody under 71542, trust or registrar administration under 71541 and clearing and settlement under 71523. Exclude issuance or underwriting of the bond, investment decisions, price quoting and financial news. Separate licensing and redistribution of already assigned identifiers."
+      source_ids:
+        - unsd-cpc-market-administration-2025
+        - msrb-g34
+        - spglobal-2022-8k
+    - rule_id: boundary_issuer_adoption
+      applies_to: "foreground_system_boundary"
+      rule: "Use an issuer-authorized original issuance version and evidence of actual issue status as endpoint qualification. Independent production of the offering document, delivery of securities, and subsequent issuer reporting or identifier changes are separate work."
+      source_ids:
+        - wisconsin-2025-series1-final
+        - wisconsin-2025-issue-log
+    - rule_id: boundary_safe_status
+      applies_to: "foreground_system_boundary"
+      rule: "Collect authorized and minimized state and version facts. Use non-revealing keys unrelated to the printed security code. Record no transaction terms, prices, fees, contacts, access routes or market-sensitive information."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "The designated operator actually receives a request record or maturity-specific assignment evidence for the scoped new municipal bond issue"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Independent assignment, verification and recipient handoff of one new municipal bond maturity identifier with verified issuer adoption"
+  recursive_input_rule: "Follow actual request intake, assigned-maturity work and confirmation and initial corrections. Include attributable facility, device, hosting and other purchased resources once."
+  upstream_dataset_requirement: "Match real electricity source and period, equipment, supplier region and included infrastructure and operations. Record whether processing, network and storage are bundled."
+  disclosure: "Role and issue scope, linked maturity evidence, version, observation cutoff, unsuccessful work, real resource period, allocation, supplier overlap and unknowns"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "New municipal bond maturity identifier assignment service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "US municipal bond new issue and matched maturity class"
+    - "authorized issuer or delegate receiving role"
+    - "independent designated assigning operator"
+    - "opaque scoped keys for issue and maturity and assignment"
+    - "final assignment version and recipient evidence"
+    - "actual issue and adoption status and reconciliation cutoff"
+    - "resource period and aggregate geography"
+    - "workload and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: one_adopted_maturity
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_delivery to verify one new maturity-specific assignment and receipt with reconciled final adoption and actual issuance."
+  - id: measure_operator_power
+    applies_to: "intake_power, assignment_power, handoff_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Reconcile measured electricity with actual operator tasks, period, resource geography and shared-load partitions."
+  - id: specify_compute_hours
+    applies_to: "assignment_hosting"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Record the measured duration for the specified computing capacity and match a compatible supplier inventory on the same basis."
+  - id: match_device_lifetime
+    applies_to: "assignment_workstation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Attribute the actual workstation's manufacture using relevant operating use and the same device's supported total lifetime use in equivalent units."
+process_map:
+  - id: intake
+    name: "Receive and verify issue and maturity evidence"
+    inclusion: "required"
+    inclusion_condition: "Actual operator work on the declared assignment queue is documented"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: assign
+    name: "Assign and verify a new maturity identifier"
+    inclusion: "required"
+    inclusion_condition: "Actual independent assignment and its final record are matched"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: handoff
+    name: "Deliver assignment and reconcile evidence of adoption"
+    inclusion: "required"
+    inclusion_condition: "The operator's delivered version matches issuer use and the declared issue outcome"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: intake
+    label: "Receive and verify issue and maturity evidence"
+    inputs:
+      product:
+        - row_id: intake_power
+          role: "Maturity record intake alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record the assigning operator's observed site or device power used to receive and review records for the declared issue and maturity classes. Include only its attributable share of shared queue readiness."
+          amount:
+            expression: "Attributable measured intake electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_intake_power
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: assign
+    label: "Assign and verify a new maturity identifier"
+    inputs:
+      product:
+        - row_id: assignment_power
+          role: "Designation and verification alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity for operating the scoped assignment and checking the association with the authorized maturity record. Reconcile workloads shared with lookups, other identifiers or distribution and exclude power included in a purchased inventory."
+          amount:
+            expression: "Attributable measured assignment and verification electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assignment_power
+              source_ids: []
+            ranges: []
+        - row_id: assignment_hosting
+          role: "Purchased assignment application compute hosting"
+          name: "Identifier assignment application compute hosting service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use when the actual provider separately supplies material computing for the assignment workload. Bind the recorded hours to one specified compute capacity and the compatible supplier inventory. Allocate shared capacity on a comparable basis and record included electricity and hardware."
+          amount:
+            expression: "Attributable measured hours of specified compute capacity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosting
+              source_ids: []
+            ranges: []
+        - row_id: assignment_workstation
+          role: "Operator desktop workstation manufacture"
+          name: "Desktop workstation"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "If material, use the attributable share of manufacture for actual desktop workstations used on the matched service across all its stages. Preserve the measured or supported operating-use and lifetime-use basis for each device. Screen different device types separately where material."
+          amount:
+            expression: "Attributable desktop workstation manufacture share per reference flow."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handoff
+    label: "Deliver assignment and reconcile evidence of adoption"
+    inputs:
+      product:
+        - row_id: handoff_power
+          role: "Assignment handoff and correction alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record the actual operator's power for delivering a confirmation, verifying the link through the cutoff and resolving assignment discrepancies. Segregate later maintenance and any issuer activities outside the supplier's service."
+          amount:
+            expression: "Attributable measured handoff and correction electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff_power
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: adopted_identifier
+          role: "New municipal-bond maturity identifier assigned and adopted"
+          name: "New municipal bond maturity identifier assignment service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the final new identifier once when matched evidence shows the designated operator assigned it for the same maturity, the issuer or authorized delegate received it, the issuer adopted it in the issuance record and the bonds were actually issued by the declared cutoff."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - wisconsin-2025-series1-final
+                - wisconsin-2025-issue-log
+                - cgs-new-identifier
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_maturity_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide issue-wide work, maturity-specific work and unrelated data distribution or ongoing support where possible. For common resources use an observed causal driver such as attributable handling minutes or comparable capacity hours over the same measured resource window. Treat issue-level batch work only once. Avoid assuming equal effort across maturity rows when the actual driver differs."
+    source_ids:
+      - ghg-product-standard-2011
+      - wisconsin-2025-series1-final
+      - spglobal-2022-8k
+  - rule_id: retain_unsuccessful_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Keep actual abandoned, duplicate, unmatched or corrected work and failed handoff loads when causally attributable to the common assignment cohort. Identify independent extra activities separately. Only completed eligible assignments enter the denominator. Keep actual resource use of a cohort with zero verified outputs without normalization."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: reconcile_resource_coverage
+    applies_to: "foreground_burden_allocation"
+    rule: "Keep on-site, supplier and device life-cycle coverage disjoint. Attribute actual incurred work rather than debt amount, number of individual bonds, fees, processing capacity advertised, or number of documents delivered."
+    source_ids:
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake_power
+      process_id: "intake"
+      flow_role: "intake_power"
+      record_type: "Meter or bill and intake workload record"
+      raw_fields: "Actual energy, resource period, queue scope, direct and shared driver totals"
+      collection_method: "Match measured power to actual review and work period and assign a disjoint share of readiness"
+      unit: "kWh"
+      frequency: "Each measured reporting period"
+      temporal_coverage: "Intake and review for declared batch or cohort"
+      site_scope: "Operator workspace or equipment geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or bill plus workload reconciled to covered site and period"
+    - protocol_id: cp_assignment_power
+      process_id: "assign"
+      flow_role: "assignment_power"
+      record_type: "Meter or bill and assignment workload record"
+      raw_fields: "Energy, period, measured resource coverage, appropriate task share and all shared drivers"
+      collection_method: "Match power to verified assignment activity and remove overlaps with actual resource use in other services or suppliers"
+      unit: "kWh"
+      frequency: "Each measured period"
+      temporal_coverage: "Actual assignment and verification work"
+      site_scope: "Covered operator equipment or site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Measured electricity and matched assignment workload and coverage"
+    - protocol_id: cp_hosting
+      process_id: "assign"
+      flow_role: "assignment_hosting"
+      record_type: "Supplier usage and inventory scope"
+      raw_fields: "Observed capacity class and hours, period, workload role, included power and hardware"
+      collection_method: "Match actual capacity hours to the same supplier basis and proportionate observed assignment workload"
+      unit: "h"
+      frequency: "Each supplier usage period"
+      temporal_coverage: "Attributable usage during scoped work and corrections"
+      site_scope: "Verified aggregate hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier resource records and scope and unit match"
+    - protocol_id: cp_workstation
+      process_id: "assign"
+      flow_role: "assignment_workstation"
+      record_type: "Workstation register and attributable usage record"
+      raw_fields: "Equipment type, documented lifecycle, measured attributable device use and supported lifetime use"
+      collection_method: "Reconcile attributable equipment use across stages once and match to actual manufacture inventory"
+      unit: "Item(s)"
+      frequency: "Each applicable device in the period"
+      temporal_coverage: "All attributable stages for each covered workstation"
+      site_scope: "Device asset scope and covered operator usage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Device evidence, comparable use units and documented life assumptions"
+    - protocol_id: cp_handoff_power
+      process_id: "handoff"
+      flow_role: "handoff_power"
+      record_type: "Meter or bill and confirmation workload record"
+      raw_fields: "Energy, period, allocated confirmation and correction use, supplier overlap"
+      collection_method: "Reconcile actual confirmation, rework and closing activity to energy and subtract assigned resource shares"
+      unit: "kWh"
+      frequency: "Each measured period"
+      temporal_coverage: "Initial handoff and correction to the cutoff"
+      site_scope: "Operator or attributable actual service operation"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Physical energy records and separated task coverage"
+    - protocol_id: cp_delivery
+      process_id: "handoff"
+      flow_role: "adopted_identifier"
+      record_type: "Matched operator assignment, recipient receipt and official issuance record"
+      raw_fields: "Independent designation, opaque issue and maturity keys, assigned and received version, issuer adoption version, issue confirmation, cutoff and exception status"
+      collection_method: "Match operator designation and actual final assignment to the authorized recipient's receipt or documented adoption of the same version. Verify original issuer use and independent evidence of actual issuance. Resolve quantity and version discrepancies before counting."
+      unit: "Item(s)"
+      frequency: "One per eligible distinct maturity identifier"
+      temporal_coverage: "Intake to declared cutoff for original assignment and issuance"
+      site_scope: "Designated operator and issuer or authorized delegate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked final assignment and authorized use, matched issuer issuance record and duplicate checks"
+  calculation_rules:
+    - id: count_accepted_assignments
+      applies_to: "adopted_identifier"
+      rule: "Count one for each unique final assignment with linked maturity, operator confirmation, authorized receipt and issuer adoption and actual issuance through the cutoff. Group replacements before issuance and duplicate confirmations with the original assessment case. Track unresolved or abandoned cases separately."
+      inputs:
+        - cp_delivery
+      output: "Accepted assignment count in Item(s)"
+      source_ids:
+        - wisconsin-2025-series1-final
+        - wisconsin-2025-issue-log
+        - cgs-new-identifier
+    - id: normalize_shared_resources
+      applies_to: "intake_power, assignment_power, assignment_hosting, assignment_workstation, handoff_power"
+      rule: "Sum actual directly assigned loads and shared parts computed as measured common amount times the attributable share of the corresponding observed driver. Allocate manufacture for each actual workstation as its attributable use divided by its supported total lifetime use. Divide each compatible per-cohort amount by the verified accepted count when positive."
+      inputs:
+        - cp_intake_power
+        - cp_assignment_power
+        - cp_hosting
+        - cp_workstation
+        - cp_handoff_power
+        - cp_delivery
+      output: "Quantity in the applicable numerator unit per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: quality_version_chain
+      applies_to: "adopted_identifier"
+      requirement: "Confirm one authorized maturity and matched final version across actual assignment, receipt, original issuer adoption and issue status. Disclose interrupted, changed, disputed or missing links."
+      evidence: "Non-identifying linked designation, operator and authorized recipient or issuer evidence and final issuer issuance record"
+    - id: quality_work_and_overlap
+      applies_to: "all inventory rows"
+      requirement: "Match resource periods and equipment and workload boundaries. Reconcile major unknown quantities or upstream overlap with actual records and distinguish exclusions and unsuccessful cases."
+      evidence: "Meter, supplier, equipment and allocation records or declared evidence limits"
+    - id: quality_minimum_disclosure
+      applies_to: "all inventory rows"
+      requirement: "Keep necessary role and status evidence and measured aggregate resources. Remove real codes, contact identifiers, financial values and access or internal configuration details."
+      evidence: "Data scope and disclosure audit"
+validation_rules:
+  - rule_id: validate_initial_designation
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the designated independent operator, eligible new US municipal issue and one original final new identifier specific to the stated maturity. Exclude data lookup and reservation, unissued securities and later maintenance."
+    source_ids:
+      - unsd-cpc-market-administration-2025
+      - msrb-g34
+      - cgs-new-identifier
+  - rule_id: validate_receipt_and_actual_issue
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require matched evidence of delivery and adoption in the issuer's original authorized disclosure or equivalent original issuance record and actual issue status by the cutoff. Do not infer undisclosed work, fee or confirmation time from the public adoption or sale record."
+    source_ids:
+      - wisconsin-2025-series1-final
+      - wisconsin-2025-issue-log
+  - rule_id: validate_quantity_boundary
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify that resource numerators and assignment denominator remain distinct, shared and failed work is reconciled and no independently supplied downstream process is counted again."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: validate_missing_evidence
+    applies_to: "foreground_dataset_conformance"
+    rule: "Disclose unavailable material amounts and exchanges, unsupported source boundaries and any unavailable use or adoption proof. Verify that disclosure avoids actual code and financial or private operational values."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Unit process or linked foreground inventory for one adopted new US municipal bond maturity identifier assignment"
+  downstream_use: "Environmental modelling of comparable initial independent identifier assignments"
+  allowed_use: "Comparable new municipal issue and maturity scope, independent designated roles, verified receipt and original adoption, physical evidence and allocation"
+  excluded_use: "Securities sales or transaction execution, ongoing code distribution, financial advice, regulatory evaluation, price information, custody and settlement"
+  required_metadata: "Scope and designation basis, original assignment and adoption evidence versions, issue status, observation cutoff, cohort count and resource scope and region"
+  required_quality_disclosure: "Unsuccessful and corrected work, supplier coverage, actual usage and uncertainty, unavailable evidence and geographic or period limits"
+  update_trigger: "Actual assignment, recipient or designation role, maturity scope, assignment or evidence cycle, or resource boundary changes"
+data_sources:
+  - id: "unsd-cpc-market-administration-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=391), pp. 390–391, 71541–71559"
+    used_for: "Residual administration subclass and operational, supervisory and custody exclusions"
+  - id: "wisconsin-2025-series1-final"
+    type: "official_guidance"
+    reference: "[State of Wisconsin, Transportation Revenue Refunding Bonds, 2025 Series 1, final Official Statement](https://doa.wi.gov/DEBFCapitalFinance/2025/TRB_2025_1_FOS.pdf#page=18), PDF pp. 2–3 and 18 (printed p. 13)"
+    used_for: "Named actual assigner, State receipt and use by maturity and authority of original version, without a correctness guarantee"
+  - id: "wisconsin-2025-issue-log"
+    type: "official_guidance"
+    reference: "[Wisconsin Department of Administration, Offering Documents for Recently Issued Obligations](https://doa.wi.gov/Pages/StateFinances/OfferingDocumentsForRecentlyIssuedObligations.aspx), Transportation Revenue Bonds, 2025 Series 1 entry"
+    used_for: "Actual sale and delivery dates and matching final statement"
+  - id: "msrb-g34"
+    type: "official_guidance"
+    reference: "[MSRB Rule G-34](https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules/General/Rule-G-34), paragraph (a)(i) and Supplementary Material .01"
+    used_for: "Independent designated assigning role and separation from applicant and oversight"
+  - id: "cgs-new-identifier"
+    type: "official_guidance"
+    reference: "[CUSIP Global Services, Apply for a New Identifier](https://www.us-east-1.cusip.com/apply/index.html), New Identifier overview and confirmation FAQ"
+    used_for: "New identifier assignment and notification of completion to the requestor, without proving an individual historic confirmation"
+  - id: "spglobal-2022-8k"
+    type: "literature"
+    reference: "[S&P Global Inc., Form 8-K, March 1, 2022](https://www.sec.gov/Archives/edgar/data/64040/000119312522061429/d276979d8k.htm), Item 2.01"
+    used_for: "Historical disposition and distinct identifier issuance and data licensing activities"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf#page=65), Ch. 9, tables 9.1–9.2"
+    used_for: "Subdivision and causal resource attribution"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d32cefcc2121587d542b9d7deee0f16ac561ab8ebad99b17a03438df3b770fbb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7804"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7804
+          line: 62
+          column: 1
+        end:
+          offset: 10398
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The designated operator actually receives a request record or maturity-specific assignment evidence for the scoped new municipal bond issue |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Independent assignment, verification and recipient handoff of one new municipal bond maturity identifier with verified issuer adoption |\n| recursive_input_rule | Follow actual request intake, assigned-maturity work and confirmation and initial corrections. Include attributable facility, device, hosting and other purchased resources once. |\n| upstream_dataset_requirement | Match real electricity source and period, equipment, supplier region and included infrastructure and operations. Record whether processing, network and storage are bundled. |\n| disclosure | Role and issue scope, linked maturity evidence, version, observation cutoff, unsuccessful work, real resource period, allocation, supplier overlap and unknowns |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_assigner_only` | Include the operator's actual review of incoming records, assignment and matching to the declared maturity, authorized delivery and correction. Issuer or delegate evidence verifies receipt and adoption. Include separately procured work attributable to these operator tasks when its activity and coverage are evidenced. | msrb-g34, cgs-new-identifier, wisconsin-2025-series1-final |\n| `boundary_distinct_market_roles` | Exclude exchange operation under 71551, regulation or monitoring under 71552, custody under 71542, trust or registrar administration under 71541 and clearing and settlement under 71523. Exclude issuance or underwriting of the bond, investment decisions, price quoting and financial news. Separate licensing and redistribution of already assigned identifiers. | unsd-cpc-market-administration-2025, msrb-g34, spglobal-2022-8k |\n| `boundary_issuer_adoption` | Use an issuer-authorized original issuance version and evidence of actual issue status as endpoint qualification. Independent production of the offering document, delivery of securities, and subsequent issuer reporting or identifier changes are separate work. | wisconsin-2025-series1-final, wisconsin-2025-issue-log |\n| `boundary_safe_status` | Collect authorized and minimized state and version facts. Use non-revealing keys unrelated to the printed security code. Record no transaction terms, prices, fees, contacts, access routes or market-sensitive information. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 55
+          text: "# New US municipal bond maturity identifier assignment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7804
+              line: 62
+              column: 1
+            end:
+              offset: 7825
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16529"
+      family: "allocation"
+      span:
+        start:
+          offset: 16529
+          line: 201
+          column: 1
+        end:
+          offset: 17815
+          line: 209
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocate_maturity_work` | Subdivide issue-wide work, maturity-specific work and unrelated data distribution or ongoing support where possible. For common resources use an observed causal driver such as attributable handling minutes or comparable capacity hours over the same measured resource window. Treat issue-level batch work only once. Avoid assuming equal effort across maturity rows when the actual driver differs. | ghg-product-standard-2011, wisconsin-2025-series1-final, spglobal-2022-8k |\n| `retain_unsuccessful_work` | Keep actual abandoned, duplicate, unmatched or corrected work and failed handoff loads when causally attributable to the common assignment cohort. Identify independent extra activities separately. Only completed eligible assignments enter the denominator. Keep actual resource use of a cohort with zero verified outputs without normalization. | ghg-product-standard-2011 |\n| `reconcile_resource_coverage` | Keep on-site, supplier and device life-cycle coverage disjoint. Attribute actual incurred work rather than debt amount, number of individual bonds, fees, processing capacity advertised, or number of documents delivered. | ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 55
+          text: "# New US municipal bond maturity identifier assignment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16529
+              line: 201
+              column: 1
+            end:
+              offset: 16569
+              line: 201
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23915"
+      family: "validation"
+      span:
+        start:
+          offset: 23915
+          line: 237
+          column: 1
+        end:
+          offset: 25188
+          line: 246
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_initial_designation` | Verify the designated independent operator, eligible new US municipal issue and one original final new identifier specific to the stated maturity. Exclude data lookup and reservation, unissued securities and later maintenance. | unsd-cpc-market-administration-2025, msrb-g34, cgs-new-identifier |\n| `validate_receipt_and_actual_issue` | Require matched evidence of delivery and adoption in the issuer's original authorized disclosure or equivalent original issuance record and actual issue status by the cutoff. Do not infer undisclosed work, fee or confirmation time from the public adoption or sale record. | wisconsin-2025-series1-final, wisconsin-2025-issue-log |\n| `validate_quantity_boundary` | Verify that resource numerators and assignment denominator remain distinct, shared and failed work is reconciled and no independently supplied downstream process is counted again. | ghg-product-standard-2011 |\n| `validate_missing_evidence` | Disclose unavailable material amounts and exchanges, unsupported source boundaries and any unavailable use or adoption proof. Verify that disclosure avoids actual code and financial or private operational values. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 55
+          text: "# New US municipal bond maturity identifier assignment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23915
+              line: 237
+              column: 1
+            end:
+              offset: 23937
+              line: 237
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_assigner_only"
+      identity_kind: "explicit"
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 8919
+          line: 77
+          column: 1
+        end:
+          offset: 9329
+          line: 77
+          column: 411
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_distinct_market_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 9330
+          line: 78
+          column: 1
+        end:
+          offset: 9793
+          line: 78
+          column: 464
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_issuer_adoption"
+      identity_kind: "explicit"
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 9794
+          line: 79
+          column: 1
+        end:
+          offset: 10143
+          line: 79
+          column: 350
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_safe_status"
+      identity_kind: "explicit"
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 10144
+          line: 80
+          column: 1
+        end:
+          offset: 10396
+          line: 80
+          column: 253
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_maturity_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16529"
+      source_span:
+        start:
+          offset: 16623
+          line: 205
+          column: 1
+        end:
+          offset: 17125
+          line: 205
+          column: 503
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_unsuccessful_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16529"
+      source_span:
+        start:
+          offset: 17126
+          line: 206
+          column: 1
+        end:
+          offset: 17529
+          line: 206
+          column: 404
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_resource_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_16529"
+      source_span:
+        start:
+          offset: 17530
+          line: 207
+          column: 1
+        end:
+          offset: 17813
+          line: 207
+          column: 284
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_initial_designation"
+      identity_kind: "explicit"
+      unit_id: "normative_23915"
+      source_span:
+        start:
+          offset: 23991
+          line: 241
+          column: 1
+        end:
+          offset: 24322
+          line: 241
+          column: 332
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_receipt_and_actual_issue"
+      identity_kind: "explicit"
+      unit_id: "normative_23915"
+      source_span:
+        start:
+          offset: 24323
+          line: 242
+          column: 1
+        end:
+          offset: 24693
+          line: 242
+          column: 371
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_quantity_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_23915"
+      source_span:
+        start:
+          offset: 24694
+          line: 243
+          column: 1
+        end:
+          offset: 24936
+          line: 243
+          column: 243
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_missing_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_23915"
+      source_span:
+        start:
+          offset: 24937
+          line: 244
+          column: 1
+        end:
+          offset: 25186
+          line: 244
+          column: 250
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 7804
+          line: 62
+          column: 1
+        end:
+          offset: 7825
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 7853
+          line: 66
+          column: 1
+        end:
+          offset: 8865
+          line: 73
+          column: 177
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16529"
+      source_span:
+        start:
+          offset: 16529
+          line: 201
+          column: 1
+        end:
+          offset: 16569
+          line: 201
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23915"
+      source_span:
+        start:
+          offset: 23915
+          line: 237
+          column: 1
+        end:
+          offset: 23937
+          line: 237
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d32cefcc2121587d542b9d7deee0f16ac561ab8ebad99b17a03438df3b770fbb"
+  generated_content_sha256: "sha256:69208bf2fa10b61403deeb9861c73497c5dd9231224b29050bcc41add72e50c8"

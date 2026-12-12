@@ -2,10 +2,10 @@ schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.factoring-services
 title:
   en-US: "Factoring services"
-  zh-CN: null
-status: scaffold
+  zh-CN: "保理服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +28,65 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71155"
     title: "Factoring services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_review_status: accepted
+  review_scope: "CPC 3.0 71155 narrower, for credit-approved, current US domestic wholesale trade invoices actually bought at a discount by FCC, LLC d/b/a First Capital Western Region, LLC from Guru Denim, Inc. under the signed 2004 agreement, with verified invoice-level closure. Excludes initially full-recourse sales and separate advance-origination services."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  identity_evidence:
+    evidence_kind: historical_authenticated_direct_read
+    evidence_ref: docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json
+    source_sha256: a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145
+    fresh_remote_verification: false
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    semantic_basis: "The group reference unit Item(s) supports counting one unique eligible purchased invoice with verified closure. It does not identify the service exchange."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: purchased_invoice
+        reason_code: lookup_unavailable
+        explanation: "Verify a product flow for this completed discounted invoice purchase service with its count and scope."
+      - row_id: office_electricity
+        reason_code: lookup_unavailable
+        explanation: "Verify the actual factor office grid region, delivery voltage and technology or supplier mix."
+      - row_id: office_water
+        reason_code: lookup_unavailable
+        explanation: "Verify the actual workplace tap-water supply."
+      - row_id: copy_paper
+        reason_code: lookup_unavailable
+        explanation: "Verify the paper grade and supply in the actual office records."
+      - row_id: hosted_compute
+        reason_code: lookup_unavailable
+        explanation: "Verify the actual hosted computing function, region, metered unit and coverage."
+      - row_id: postal_letter
+        reason_code: lookup_unavailable
+        explanation: "Verify the domestic letter service, class and supplier boundary."
+      - row_id: waste_paper
+        reason_code: lookup_unavailable
+        explanation: "Verify the segregated paper stream, handoff and treatment."
+      - row_id: retired_desktop
+        reason_code: lookup_unavailable
+        explanation: "Verify discarded desktop type, asset history and waste route where observed."
+  unresolved_inventory_support: "Public evidence shows actual domestic sales of receivables and aggregate financial positions. Individual acceptance, realized discount and closure, cohort counts, workload, site and supplier activities, physical amounts and defensible ranges require matched authorized seller/factor and operator records."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T15:39:48Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-012.md#cpc-71155
+    code: "71155"
+    mapping_type: narrower
+    scope: 美国独立保理商 FCC 购买并管理 Guru Denim 的一张已核实、起初无争议的本国批发贸易应收账款。按独立发票完成所有权转移、实际折价对价和可核查结案的一项服务计量。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-012.json

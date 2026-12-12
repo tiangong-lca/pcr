@@ -1,10 +1,985 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71154"
-  title: "Securitisation activities"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.securitisation-activities"
+  classification_refs: "CPC 3.0 71154 Securitisation activities (narrower)"
+  covered_products: "Issuing trust's completed initial closing of a debt note series backed by a specified pool of existing US retail motor vehicle instalment receivables"
+  excluded_products: "Original loan granting and ordinary dealer or sponsor loan purchases, standalone advisory work, purchases of invoices at a discount as factoring, operating leases, later servicing and collection, recurring distributions, investor note holding and secondary trading, vehicle activities"
+  representative_product: "One initial US auto instalment receivables securitisation closing with a verified pool transfer, security grant and issued notes"
+  production_route: "Issuance mandate and pool preparation → effective transfer and security grant → authentication, delivery and initial settlement"
+  market_state: "Completed closing and delivered initial debt issuance"
+functional_unit:
+  what: "The initial issuer-side securitisation closing of an assigned receivables pool into one US trust's debt note series"
+  how_much: "One completed closing for the identified trust, issuance series and initial transaction"
+  how_well: "Verify the same authorization, eligible existing pool, legally effective assignment and grant, note authentication and delivery, and acknowledged initial settlement from matched records"
+  how_long_or_cycle: "From authorized work on this issuance through the effective initial transfer, grant and settlement, ending at the latest of these milestones. Include attributable preparation and rework and exclude later servicing."
+  reference_flow_link: "completed_closing"
+system_boundary:
+  rules:
+    - rule_id: boundary_milestones
+      applies_to: "covered issuer work"
+      rule: "Start at authorized, transaction-specific preparation. Include pool selection and reconciliation, documentation, closing-specific setup, effective transfer into the trust, the trust's grant for the secured parties, note authentication and delivery, and actual initial settlement. Stop at the effective initial closing. Use later statements only to corroborate issuance."
+      source_ids:
+        - sec-ford-2025a-sale-servicing
+        - sec-ford-2025a-review-agreement
+        - sec-ford-2025a-issuance
+        - sec-ford-2025a-investor-report
+    - rule_id: boundary_roles
+      applies_to: "related activities"
+      rule: "Identify work by role and recipient. Include work provided on behalf of the issuer, including work delegated to the sponsor, depositor or trustees for the same closing. Exclude dealer and borrower activity, primary credit granting and routine receivables purchasing, standalone advice or brokerage, ordinary custody and collection and ongoing servicing after closing, investor portfolio activity, secondary trades and vehicle life cycles. Initial transfer or eligibility verification performed by a servicer can be in scope if commissioning and task evidence link it to the closing."
+      source_ids:
+        - unsd-cpc3-securitisation-2025
+        - sec-ford-2025a-sale-servicing
+        - sec-ford-2025a-prospectus
+    - rule_id: boundary_supplier
+      applies_to: "purchased closing deliverables"
+      rule: "Include actual delivered issuer-side legal, rating, trust administration, authentication or placement work where attributable to the same closing. Isolate the actual mandate and delivered scope by provider, regardless of whether the issuer, sponsor or depositor paid. The provider's standalone service may be a purchased input when attributable. Exclude independent investor mandates, continuing surveillance and servicing."
+      source_ids:
+        - sec-ford-2025a-review-agreement
+        - sec-ford-2025a-prospectus
+        - sec-ford-2025a-issuance
+        - ghg-protocol-product-2011
+    - rule_id: boundary_financial
+      applies_to: "assets and cash"
+      rule: "Pool balance, financing or settlement amounts, contractual consideration, reserves, discounts, fees, interest and principal explain financial roles and gates. Record them only as context where needed. Exclude these values, receivables or securities holdings and associated financed activity from physical exchanges and amount estimates."
+      source_ids:
+        - sec-ford-2025a-sale-servicing
+        - sec-ford-2025a-prospectus
+        - sec-ford-2025a-investor-report
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Authorized work on an identified initial trust issuance for a pool of already originated US retail motor vehicle instalment receivables"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Issuer-side preparation, transfer, grant and initial issuance and settlement for one US auto instalment receivables closing"
+  recursive_input_rule: "Use the financial contract and pool evidence as context. Include attributable physical inputs and delivered supplier scopes, including issuer work billed through the sponsor or depositor, once. Do not trace through the held receivables into original lending or vehicles."
+  upstream_dataset_requirement: "Match physical inputs and supplier inventory to actual delivery location, period, technology, activity units and covered resources. Disclose material gaps before claiming complete upstream coverage."
+  disclosure: "Declare legal roles, activity control, supplier overlaps, start, cutoff, actual output gates, separately purchased functions, rework and resource coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed initial US auto instalment receivables securitisation closing"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "trust and issuance series and closing identifier"
+    - "jurisdiction and service period and cutoff"
+    - "sponsor and originating party type and immediate seller"
+    - "servicer and owner trustee and indenture trustee roles"
+    - "existing receivables type and pool cutoff and aggregate pool scope"
+    - "effective transfer and grant and initial issuance and settlement evidence"
+    - "offered and retained class scope"
+    - "covered provider functions and delivery sites"
+    - "shared-resource drivers and exclusions and material data gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: closing_count
+    applies_to: "completed_closing"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Reconcile transfer, grant, authentication, initial delivery and closing acknowledgment via cp_completion. One completed series closing is one item, including all classes issued at that closing. Do not count documents, receivables, investors, tranches or cash amounts as reference outputs."
+  - id: electricity_energy
+    applies_to: "prepare_electricity, closing_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Apply 1 kWh = 3.6 MJ to attributable purchased electricity. Resolve the geographic supply and delivery level independently of the issuer's legal domicile."
+process_map:
+  - id: prepare
+    name: "Prepare the issuer structure and transfer pool"
+    inclusion: "required"
+    inclusion_condition: "Authorized work on this issuance, including matching the receivables pool, structure and closing package, plus in-scope rework"
+    role: "foreground preparation"
+    quantitative_reference: "per reference flow"
+  - id: execute
+    name: "Execute and verify the initial closing"
+    inclusion: "required"
+    inclusion_condition: "Executed pool transfer and security grant, issue authentication and delivery, documented initial settlement and one verified closing output"
+    role: "foreground delivery"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare
+    label: "Prepare the issuer structure and transfer pool"
+    inputs:
+      product:
+        - row_id: prepare_electricity
+          role: "Office alternating-current electricity"
+          name: "Office alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Attribute sponsor, depositor or trust-side office electricity used to prepare this closing. Match supply region, voltage and meter boundary to the actual site."
+          amount:
+            expression: "Attributable amount per reference flow from cp_prepare_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_prepare_electricity
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased virtual-machine computing service"
+          name: "Purchased virtual-machine computing service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU*h"
+          description: "Where external compute was used for pool checks or structuring, identify the instance class, region and actual metered CPU time. Record separately any distinct hosting exchanges that are outside the supplier inventory."
+          amount:
+            expression: "Attributable amount per reference flow from cp_compute."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: hosted_storage
+          role: "Purchased secure deal-room data storage"
+          name: "Purchased secure deal-room data storage"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB*h"
+          description: "Collect closing-specific hosted storage capacity and time, with location, service tier and replication coverage. Keep the metered storage and compute scopes distinct."
+          amount:
+            expression: "Attributable amount per reference flow from cp_storage."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: laptop_share
+          role: "Office laptop computer"
+          name: "Office laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Record the attributable manufacturing share of laptops used across the included stages once. Keep device electricity separate where the upstream inventory excludes use."
+          amount:
+            expression: "Attributable amount per reference flow from cp_laptop."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_laptop
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: copy_paper
+          role: "Uncoated office copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include this grade of paper only when actually consumed for closing work. Use actual stock and mass rather than electronic file counts."
+          amount:
+            expression: "Attributable amount per reference flow from cp_paper."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: execute
+    label: "Execute and verify the initial closing"
+    inputs:
+      product:
+        - row_id: closing_electricity
+          role: "Office alternating-current electricity"
+          name: "Office alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Attribute electricity for issuer-side execution, authentication coordination and initial settlement through cutoff. Exclude electricity already covered by an included supplier inventory."
+          amount:
+            expression: "Attributable amount per reference flow from cp_closing_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closing_electricity
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: closing_legal
+          role: "Purchased issuance closing legal service"
+          name: "Purchased issuance closing legal service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Where commissioned on the issuer side, match the actually delivered closing legal scope and opinion. Separate general advice, unperformed scope, and counsel for other parties."
+          amount:
+            expression: "Attributable amount per reference flow from cp_closing_services."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closing_services
+              source_ids:
+                - sec-ford-2025a-issuance
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: initial_rating
+          role: "Purchased initial credit rating service"
+          name: "Purchased initial credit rating service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include only delivered rating work for initial issuance under the issuer-side engagement. Isolate the initial work from ongoing rating surveillance, even when bundled."
+          amount:
+            expression: "Attributable amount per reference flow from cp_closing_services."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closing_services
+              source_ids:
+                - sec-ford-2025a-prospectus
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: owner_trustee_closing
+          role: "Purchased owner trustee closing service"
+          name: "Purchased owner trustee closing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include actual owner trustee work on behalf of the trust through this closing. Isolate it from continuing trust administration and from the indenture trustee's work."
+          amount:
+            expression: "Attributable amount per reference flow from cp_closing_services."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closing_services
+              source_ids:
+                - sec-ford-2025a-issuance
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: indenture_trustee_authentication
+          role: "Purchased indenture trustee note authentication service"
+          name: "Purchased indenture trustee note authentication service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include verified initial note authentication under the indenture on behalf of the issuance. Divide continuing trustee work such as payment distribution from authentication."
+          amount:
+            expression: "Attributable amount per reference flow from cp_closing_services."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closing_services
+              source_ids:
+                - sec-ford-2025a-indenture
+                - sec-ford-2025a-issuance
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: initial_underwriting
+          role: "Purchased primary issue underwriting service"
+          name: "Purchased primary issue underwriting service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include evidence of delivered primary underwriting through initial settlement only to the extent commissioned for, and attributable to, this closing on the issuer side. Exclude secondary market making and unperformed provider scope."
+          amount:
+            expression: "Attributable amount per reference flow from cp_closing_services."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closing_services
+              source_ids:
+                - sec-ford-2025a-prospectus
+                - sec-ford-2025a-issuance
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_closing
+          role: "Completed initial US auto instalment receivables securitisation closing"
+          name: "Completed initial US auto instalment receivables securitisation closing"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the executed closing when all the gates in cp_completion are matched. Keep the initial issued classes together as one completed issuer-side service."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - sec-ford-2025a-sale-servicing
+                - sec-ford-2025a-review-agreement
+                - sec-ford-2025a-issuance
+                - sec-ford-2025a-investor-report
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "all exchanges"
+    rule: "Assign directly measured or separately logged closing activity first. For a material shared resource, subdivide by role, task, meter or supplier inventory boundary where feasible. Otherwise allocate on a causal basis appropriate to the resource, such as metered device use, provider capacity-time or verified comparable task hours for shared facilities. Reconcile numerator and denominator for the same scope and period, with aggregate shares at or below the measured total. Review unresolved allocation and disclose sensitivity."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocate_one_output
+    applies_to: "issued classes and rework"
+    rule: "All offered and retained classes settled under one initial closing belong to the one service output. A preparatory iteration or failed transfer attempt on this closing still consumes resources and yields no extra output. A separately aborted deal yields zero eligible closings and its directly attributed resources are recorded separately. Attribute any common activity only where an evidenced driver links it to the modelled transaction. Pool principal, tranche principal, fees or proceeds are ineligible allocation bases."
+    source_ids:
+      - sec-ford-2025a-issuance
+      - sec-ford-2025a-investor-report
+      - ghg-protocol-product-2011
+  - rule_id: allocate_supplier_once
+    applies_to: "purchased and delegated functions"
+    rule: "For each purchased service, use a scope-matched supplier inventory or a nonoverlapping decomposition into underlying activities, including relevant subcontractors. Deduplicate at the delivered function and covered resource level across purchase, reimbursement, subcontractor and internal records. Keep an unresolved material provider share visible if a split cannot be verified."
+    source_ids:
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_completion
+      process_id: "execute"
+      flow_role: "completed_closing"
+      record_type: "Executed closing record"
+      raw_fields: "Trust, series and closing tags, authorization, party and role, existing pool match and date, executed transfer and grant, note classes, authentication, delivery and settlement acknowledgment, cutoff"
+      collection_method: "Match authorization, effective assignment and grant to the same pool and actual authenticated issue delivery and settlement. Reconcile classes and retries as one closing. Retain only redacted issuer-level evidence."
+      unit: "Item(s)"
+      frequency: "Each candidate closing"
+      temporal_coverage: "Preparation through initial settlement"
+      site_scope: "Issuer, depositor, trustee and settlement records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Closing checklist, executed documents, delivery and initial settlement receipt or equivalent matched evidence"
+    - protocol_id: cp_prepare_electricity
+      process_id: "prepare"
+      flow_role: "prepare_electricity"
+      record_type: "Meter and task ledger"
+      raw_fields: "Site, period, voltage, meter or supported device draw and duration, covered tasks, overlap"
+      collection_method: "Use task-specific readings or allocate a measured total by evidenced device use or comparable task occupancy. Match site, interval and provider coverage."
+      unit: "MJ"
+      frequency: "Each meter period"
+      temporal_coverage: "Authorized preparation and rework"
+      site_scope: "Actual covered preparation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Readings, attribution driver and reconciliation"
+    - protocol_id: cp_closing_electricity
+      process_id: "execute"
+      flow_role: "closing_electricity"
+      record_type: "Meter and task ledger"
+      raw_fields: "Site, period, voltage, meter or supported device draw and duration, task, provider and preparation overlap"
+      collection_method: "Use task-specific readings or evidenced causal allocation of metered totals. Reconcile with preparation and supplier coverage."
+      unit: "MJ"
+      frequency: "Each meter period"
+      temporal_coverage: "Effective transfer and initial execution through cutoff"
+      site_scope: "Actual covered closing sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Readings, attribution driver and reconciliation"
+    - protocol_id: cp_compute
+      process_id: "prepare"
+      flow_role: "hosted_compute"
+      record_type: "Provider compute activity logs"
+      raw_fields: "Provider, region, instance type, billed or metered vCPU hours, affected job tags, inventory coverage"
+      collection_method: "Match recorded compute to closing-specific jobs and a compatible supplier measurement convention. Use recorded duration and processor allocation under that convention."
+      unit: "vCPU*h"
+      frequency: "Each provider reporting interval"
+      temporal_coverage: "Attributable preparation through cutoff"
+      site_scope: "Actual supplying data centres"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered activity and site and boundary reconciliation"
+    - protocol_id: cp_storage
+      process_id: "prepare"
+      flow_role: "hosted_storage"
+      record_type: "Provider storage activity logs"
+      raw_fields: "Region, billed or metered storage capacity and time, service tier and replication, matching deal tag, inventory coverage"
+      collection_method: "Aggregate measured attributable capacity over its actual storage period using the supplier dataset convention."
+      unit: "GB*h"
+      frequency: "Each provider reporting interval"
+      temporal_coverage: "Attributable preparation up to closing"
+      site_scope: "Actual supplying data centres"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Capacity and time records, supplier boundary and overlap review"
+    - protocol_id: cp_laptop
+      process_id: "prepare"
+      flow_role: "laptop_share"
+      record_type: "Asset use ledger"
+      raw_fields: "Asset category and configuration, covered use, supported lifetime use or documented period share, cumulative shares, actual production dataset"
+      collection_method: "Reconcile covered tasks through cutoff with supported device life or use an evidenced manufacturing share already assigned to the measured period. Count use across stages once."
+      unit: "Item(s)"
+      frequency: "Each device at cutoff"
+      temporal_coverage: "All covered stages"
+      site_scope: "Actual delivering sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Activity record, asset ledger, cumulative reconciliation"
+    - protocol_id: cp_paper
+      process_id: "prepare"
+      flow_role: "copy_paper"
+      record_type: "Consumables and task ledger"
+      raw_fields: "Paper grade, sheets used, actual sheet dimensions and grammage or measured mass, task and site"
+      collection_method: "Read measured mass or calculate from the recorded stock. Include printing for superseded versions when attributable."
+      unit: "kg"
+      frequency: "Each recorded use or interval"
+      temporal_coverage: "Attributable use through cutoff"
+      site_scope: "Covered sites consuming paper"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Issue records, product specifications or verified mass readings"
+    - protocol_id: cp_closing_services
+      process_id: "execute"
+      flow_role: "closing_legal, initial_rating, owner_trustee_closing, indenture_trustee_authentication, initial_underwriting"
+      record_type: "Supplier delivery and activity record"
+      raw_fields: "Provider and subprovider, role, purchase or delegated task tag, delivered function, acceptance and date, covered resource inventory and activity units, splits and overlaps"
+      collection_method: "Verify actual delivery and recipient for each scoped purchased service. Link a matched supplier inventory for the confirmed scope or decompose the same share into its activity and physical inputs, once. Split functions and providers where required for identity."
+      unit: "Item(s)"
+      frequency: "Each accepted deliverable"
+      temporal_coverage: "Attributable issuer-side work through initial settlement"
+      site_scope: "Actual delivery sites and suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Delivered artifacts, mandate acceptance, dated supplier work/activity and scope ledger"
+    - protocol_id: cp_other
+      process_id: "execute"
+      flow_role: "additional material exchanges"
+      record_type: "Material activity screen"
+      raw_fields: "Site, specific resource or release, supplier, amount and unit, record time, attribution, direct emission compartment or waste destination, missing evidence"
+      collection_method: "Check site, travel, purchasing, device, waste and operator records for additional material exchanges. Create separate exchange records for distinct identities or destinations, including observed losses, and reconcile overlaps."
+      unit: "actual exchange unit"
+      frequency: "Each occurrence or measurement period"
+      temporal_coverage: "All attributable work through cutoff"
+      site_scope: "Actual covered supplier and controlled sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Primary activity, applicability or release records and coverage review"
+  calculation_rules:
+    - id: count_closing
+      applies_to: "completed_closing"
+      rule: "Match the executed milestones under one trust, series and initial closing. Record 1 Item(s) if complete. A cancelled, merely announced or unmatched transaction supplies no qualifying output."
+      inputs:
+        - cp_completion
+      output: "verified closing count"
+      source_ids:
+        - sec-ford-2025a-sale-servicing
+        - sec-ford-2025a-issuance
+        - sec-ford-2025a-investor-report
+    - id: assign_activity
+      applies_to: "all inventory rows"
+      rule: "For an eligible closing, sum the direct amount and supported shares of actual common activity for each exchange at the matching boundary and unit. Directly measured values enter once. Calculate common shares as actual resource total × in-scope driver amount / total driver amount for the same resource and period. Review any absent or zero denominator. Retain results per reference flow."
+      inputs:
+        - "Primary records"
+        - "measured exchange totals"
+        - "covered and total driver quantities"
+        - "supplier coverage"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: convert_electricity
+      applies_to: "prepare_electricity, closing_electricity"
+      rule: "Convert attributable kWh × 3.6 to MJ."
+      inputs:
+        - cp_prepare_electricity
+        - cp_closing_electricity
+      output: "MJ per reference flow"
+      source_ids: []
+    - id: assign_asset_and_paper
+      applies_to: "laptop_share, copy_paper"
+      rule: "Use the attributable share of the matching laptop manufacturing inventory based on verified use divided by supported lifetime use, or subdivide a documented share for the measured period. For paper with verified stock, calculate mass from sheet count × sheet area × grammage, converting grams to kg."
+      inputs:
+        - cp_laptop
+        - cp_paper
+      output: "Item(s) share or kg per reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: reconcile_supplier
+      applies_to: "hosted_compute, hosted_storage, closing_legal, initial_rating, owner_trustee_closing, indenture_trustee_authentication, initial_underwriting"
+      rule: "Match each usage or purchased service amount to actual delivered scope and the provider inventory's unit. Subdivide a shared delivery using measured activities for the same inventory boundary. For exchange amounts based on a supplier inventory, multiply matched unit inventory by attributable consumption in its documented unit. For a decomposition, aggregate only its independently evidenced, nonoverlapping components."
+      inputs:
+        - cp_compute
+        - cp_storage
+        - cp_closing_services
+      output: "attributable supplier exchange per reference flow"
+      source_ids:
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: quality_closing
+      applies_to: "completed_closing"
+      requirement: "Reconcile series, eligibility, transfer, grant, note authentication and initial settlement to the same date and transaction records. Record the actual cutoff and evidence of completion. Keep issued classes, the offering, and later statements linked to one transaction."
+      evidence: "cp_completion, sec-ford-2025a-sale-servicing, sec-ford-2025a-issuance, sec-ford-2025a-investor-report"
+    - id: quality_attribution
+      applies_to: "controlled and purchased activity"
+      requirement: "Retain site- and time-matched physical logs, resource assignments, exclusions, evidence of actual supplier delivery and treatment of missing records. Document measured, subdivided and allocated amounts and test relevant allocation sensitivity. Public finance and registration data establish transaction context only."
+      evidence: "cp_prepare_electricity, cp_closing_electricity, cp_compute, cp_storage, cp_laptop, cp_paper, cp_closing_services, cp_other, ghg-protocol-product-2011"
+    - id: quality_coverage
+      applies_to: "all material flows"
+      requirement: "Disclose identity, geography, technology, period, supplier coverage, data gaps and assumptions. Material missing or unmatched data require resolution before claiming a complete inventory. Retain only redacted issuer-level and activity evidence for the dataset. Omit borrower and employee identity, account numbers, VINs and loan-level records."
+      evidence: "cp_completion, cp_other, ghg-protocol-product-2011"
+validation_rules:
+  - rule_id: validate_output
+    applies_to: "completed_closing"
+    rule: "Require a trust distinct from the originators, a verified pool transfer and grant, and authenticated initial note delivery and settlement for the same series. The count must equal 1 Item(s). Reject treating a tranche, loan, security holding or amount of financing as the reference output."
+    source_ids:
+      - unsd-cpc3-securitisation-2025
+      - sec-ford-2025a-sale-servicing
+      - sec-ford-2025a-review-agreement
+      - sec-ford-2025a-issuance
+      - sec-ford-2025a-investor-report
+  - rule_id: validate_roles
+    applies_to: "prepare, execute"
+    rule: "Verify operational role, recipient, activity period and cutoff. Reject asset origination and ordinary acquisition, later servicing and note payments, standalone advice or trading and vehicle operations in this inventory. Require scope evidence for issuer-side activity billed to the depositor or serving multiple customers."
+    source_ids:
+      - unsd-cpc3-securitisation-2025
+      - sec-ford-2025a-sale-servicing
+      - sec-ford-2025a-prospectus
+  - rule_id: validate_physical
+    applies_to: "all exchanges"
+    rule: "Verify unit, amount source, site and supplier match, causal shares and overlap reconciliation. Do not estimate physical quantities from proceeds, principal or fees. Stop a complete coverage claim for unresolved material activity or supplier overlap."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: validate_anonymity
+    applies_to: "dataset evidence"
+    rule: "Permit only needed transaction-level identifiers and suitably redacted activity evidence. Reject personal, account and vehicle-level identifiers and confidential loan schedules."
+    source_ids:
+      - sec-ford-2025a-review-agreement
+      - sec-ford-2025a-sale-servicing
+published_dataset_profile:
+  dataset_role: "issuer_securitisation_closing_service_production"
+  downstream_use: "One issuer-side service-production unit process through initial closing"
+  allowed_use: "Product LCA of the documented closing or an equivalent closing with aligned obligations, providers, period and evidence"
+  excluded_use: "Investment, credit or legal advice, financed emissions, vehicle footprint, whole security life cycle and comparisons based only on financing value"
+  required_metadata: "Reference qualifiers, redacted execution evidence, dates, supplying roles and sites, resource coverage, supplier overlap control and allocations"
+  required_quality_disclosure: "Missing activity, unresolved exchanges, upstream representativeness, shared scope and rework, uncertainty and comparability"
+  update_trigger: "Different structure, asset type, jurisdiction or scope, or material change in providers, technology, delivery boundary, measured activity or evidence"
+data_sources:
+  - id: "unsd-cpc3-securitisation-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC 3.0 Explanatory Notes, June 30, 2025, printed p. 383, subclass 71154. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Issuance-related debt securities supported by payments arising from assets originated outside the issuing unit. Applies to a narrower US auto receivables route here."
+  - id: "sec-ford-2025a-sale-servicing"
+    type: "official_guidance"
+    reference: "Ford Credit Auto Owner Trust 2025-A, SEC Exhibit 10.3, Sale and Servicing Agreement, Background, §§2.1–2.4, Article III, §4.3(a), §9.4, signatures and Appendix A definitions of Closing Date, Dealer, Servicer, Custodian and Owner Trustee. https://www.sec.gov/Archives/edgar/data/2057342/000110465925028091/tm258634d11_ex10-3.htm"
+    used_for: "Signed agreement documenting transfer, first deposit, role boundaries, source of existing receivables and March 25, 2025 closing date. The agreement provides no foreground resource amounts."
+  - id: "sec-ford-2025a-review-agreement"
+    type: "official_guidance"
+    reference: "Ford Credit Auto Owner Trust 2025-A, SEC Exhibit 10.6, executed Asset Representations Review Agreement, Background, §§1.1, 4.9–4.10 and signatures. https://www.sec.gov/Archives/edgar/data/2057342/000110465925028091/tm258634d11_ex10-6.htm"
+    used_for: "Records completed chain of sale into the issuer, the issuer's security grant and notes already issued. Separates the reviewer engagement and confidentiality from initial issuance activity."
+  - id: "sec-ford-2025a-prospectus"
+    type: "official_guidance"
+    reference: "Ford Credit Auto Owner Trust 2025-A, SEC Form 424B2 final prospectus, March 18, 2025, cover, Transaction Structure Diagram, Transaction Parties and Documents Diagram, Sponsor and Servicer, Use of Proceeds and Underwriting. https://www.sec.gov/Archives/edgar/data/2057342/000110465925026212/tm258634d6_424b2.htm"
+    used_for: "Identifies initial offered and retained classes, backing assets, original purchasers and institutional roles. Offering terms establish structure. Actual activity and completion require closing evidence."
+  - id: "sec-ford-2025a-issuance"
+    type: "official_guidance"
+    reference: "Ford Credit Auto Owner Trust 2025-A, SEC Form 8-K dated March 25, 2025 and attached Exhibit 5.1, March 25, opening paragraphs. https://www.sec.gov/Archives/edgar/data/1129987/000110465925027675/tm258634d10_ex5-1.htm"
+    used_for: "Exhibit 5.1 identifies the delivered closing legal opinion, issue date and offered classes, the issuer and the two trustees. Financial and legal opinions do not quantify environmental exchanges."
+  - id: "sec-ford-2025a-investor-report"
+    type: "dataset"
+    reference: "Ford Credit Auto Owner Trust 2025-A, SEC Form 10-D accession 0002057342-25-000012, Exhibit 99 Monthly Investor Report, May 2025 collection period, Parts I, III and V. https://www.sec.gov/Archives/edgar/data/2057342/000205734225000012/fcaot2025-a10xdinvestorrep.htm"
+    used_for: "Actual same-series distributions and opening parameters confirm it operated after issuance. These transactions are outside the initial closing inventory and provide no physical quantities."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), Chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Life cycle unit, attributable-process boundary, data quality and subdivision before allocation. No generic securitisation inventory values."
+  - id: "sec-ford-2025a-indenture"
+    type: "official_guidance"
+    reference: "Ford Credit Auto Owner Trust 2025-A, SEC executed Exhibit 4.1, Indenture, Granting Clause, §2.2 and signature pages. https://www.sec.gov/Archives/edgar/data/2057342/000110465925028091/tm258634d11_ex4-1.htm"
+    used_for: "Identifies the security grant to the indenture trustee and the arrangements for note authentication and delivery. Verify actual activity and resource quantities separately."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b795cd7edefc768c4dad80bc4669d47069c6b537ec5091707ec627ae6cd530f9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7712"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7712
+          line: 58
+          column: 1
+        end:
+          offset: 11302
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorized work on an identified initial trust issuance for a pool of already originated US retail motor vehicle instalment receivables |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Issuer-side preparation, transfer, grant and initial issuance and settlement for one US auto instalment receivables closing |\n| recursive_input_rule | Use the financial contract and pool evidence as context. Include attributable physical inputs and delivered supplier scopes, including issuer work billed through the sponsor or depositor, once. Do not trace through the held receivables into original lending or vehicles. |\n| upstream_dataset_requirement | Match physical inputs and supplier inventory to actual delivery location, period, technology, activity units and covered resources. Disclose material gaps before claiming complete upstream coverage. |\n| disclosure | Declare legal roles, activity control, supplier overlaps, start, cutoff, actual output gates, separately purchased functions, rework and resource coverage. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_milestones` | covered issuer work | Start at authorized, transaction-specific preparation. Include pool selection and reconciliation, documentation, closing-specific setup, effective transfer into the trust, the trust's grant for the secured parties, note authentication and delivery, and actual initial settlement. Stop at the effective initial closing. Use later statements only to corroborate issuance. | sec-ford-2025a-sale-servicing, sec-ford-2025a-review-agreement, sec-ford-2025a-issuance, sec-ford-2025a-investor-report |\n| `boundary_roles` | related activities | Identify work by role and recipient. Include work provided on behalf of the issuer, including work delegated to the sponsor, depositor or trustees for the same closing. Exclude dealer and borrower activity, primary credit granting and routine receivables purchasing, standalone advice or brokerage, ordinary custody and collection and ongoing servicing after closing, investor portfolio activity, secondary trades and vehicle life cycles. Initial transfer or eligibility verification performed by a servicer can be in scope if commissioning and task evidence link it to the closing. | unsd-cpc3-securitisation-2025, sec-ford-2025a-sale-servicing, sec-ford-2025a-prospectus |\n| `boundary_supplier` | purchased closing deliverables | Include actual delivered issuer-side legal, rating, trust administration, authentication or placement work where attributable to the same closing. Isolate the actual mandate and delivered scope by provider, regardless of whether the issuer, sponsor or depositor paid. The provider's standalone service may be a purchased input when attributable. Exclude independent investor mandates, continuing surveillance and servicing. | sec-ford-2025a-review-agreement, sec-ford-2025a-prospectus, sec-ford-2025a-issuance, ghg-protocol-product-2011 |\n| `boundary_financial` | assets and cash | Pool balance, financing or settlement amounts, contractual consideration, reserves, discounts, fees, interest and principal explain financial roles and gates. Record them only as context where needed. Exclude these values, receivables or securities holdings and associated financed activity from physical exchanges and amount estimates. | sec-ford-2025a-sale-servicing, sec-ford-2025a-prospectus, sec-ford-2025a-investor-report, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 67
+          text: "# Initial securitisation closing of US auto instalment receivables"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7712
+              line: 58
+              column: 1
+            end:
+              offset: 7733
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21890"
+      family: "allocation"
+      span:
+        start:
+          offset: 21890
+          line: 285
+          column: 1
+        end:
+          offset: 23741
+          line: 293
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | all exchanges | Assign directly measured or separately logged closing activity first. For a material shared resource, subdivide by role, task, meter or supplier inventory boundary where feasible. Otherwise allocate on a causal basis appropriate to the resource, such as metered device use, provider capacity-time or verified comparable task hours for shared facilities. Reconcile numerator and denominator for the same scope and period, with aggregate shares at or below the measured total. Review unresolved allocation and disclose sensitivity. | ghg-protocol-product-2011 |\n| `allocate_one_output` | issued classes and rework | All offered and retained classes settled under one initial closing belong to the one service output. A preparatory iteration or failed transfer attempt on this closing still consumes resources and yields no extra output. A separately aborted deal yields zero eligible closings and its directly attributed resources are recorded separately. Attribute any common activity only where an evidenced driver links it to the modelled transaction. Pool principal, tranche principal, fees or proceeds are ineligible allocation bases. | sec-ford-2025a-issuance, sec-ford-2025a-investor-report, ghg-protocol-product-2011 |\n| `allocate_supplier_once` | purchased and delegated functions | For each purchased service, use a scope-matched supplier inventory or a nonoverlapping decomposition into underlying activities, including relevant subcontractors. Deduplicate at the delivered function and covered resource level across purchase, reimbursement, subcontractor and internal records. Keep an unresolved material provider share visible if a split cannot be verified. | ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 67
+          text: "# Initial securitisation closing of US auto instalment receivables"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21890
+              line: 285
+              column: 1
+            end:
+              offset: 21930
+              line: 285
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33455"
+      family: "validation"
+      span:
+        start:
+          offset: 33455
+          line: 327
+          column: 1
+        end:
+          offset: 35102
+          line: 336
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_output` | completed_closing | Require a trust distinct from the originators, a verified pool transfer and grant, and authenticated initial note delivery and settlement for the same series. The count must equal 1 Item(s). Reject treating a tranche, loan, security holding or amount of financing as the reference output. | unsd-cpc3-securitisation-2025, sec-ford-2025a-sale-servicing, sec-ford-2025a-review-agreement, sec-ford-2025a-issuance, sec-ford-2025a-investor-report |\n| `validate_roles` | prepare, execute | Verify operational role, recipient, activity period and cutoff. Reject asset origination and ordinary acquisition, later servicing and note payments, standalone advice or trading and vehicle operations in this inventory. Require scope evidence for issuer-side activity billed to the depositor or serving multiple customers. | unsd-cpc3-securitisation-2025, sec-ford-2025a-sale-servicing, sec-ford-2025a-prospectus |\n| `validate_physical` | all exchanges | Verify unit, amount source, site and supplier match, causal shares and overlap reconciliation. Do not estimate physical quantities from proceeds, principal or fees. Stop a complete coverage claim for unresolved material activity or supplier overlap. | ghg-protocol-product-2011 |\n| `validate_anonymity` | dataset evidence | Permit only needed transaction-level identifiers and suitably redacted activity evidence. Reject personal, account and vehicle-level identifiers and confidential loan schedules. | sec-ford-2025a-review-agreement, sec-ford-2025a-sale-servicing |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 67
+          text: "# Initial securitisation closing of US auto instalment receivables"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33455
+              line: 327
+              column: 1
+            end:
+              offset: 33477
+              line: 327
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_milestones"
+      identity_kind: "explicit"
+      unit_id: "normative_7712"
+      source_span:
+        start:
+          offset: 8946
+          line: 73
+          column: 1
+        end:
+          offset: 9487
+          line: 73
+          column: 542
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_7712"
+      source_span:
+        start:
+          offset: 9488
+          line: 74
+          column: 1
+        end:
+          offset: 10204
+          line: 74
+          column: 717
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_7712"
+      source_span:
+        start:
+          offset: 10205
+          line: 75
+          column: 1
+        end:
+          offset: 10800
+          line: 75
+          column: 596
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_financial"
+      identity_kind: "explicit"
+      unit_id: "normative_7712"
+      source_span:
+        start:
+          offset: 10801
+          line: 76
+          column: 1
+        end:
+          offset: 11300
+          line: 76
+          column: 500
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_21890"
+      source_span:
+        start:
+          offset: 22003
+          line: 289
+          column: 1
+        end:
+          offset: 22600
+          line: 289
+          column: 598
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_one_output"
+      identity_kind: "explicit"
+      unit_id: "normative_21890"
+      source_span:
+        start:
+          offset: 22601
+          line: 290
+          column: 1
+        end:
+          offset: 23265
+          line: 290
+          column: 665
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_supplier_once"
+      identity_kind: "explicit"
+      unit_id: "normative_21890"
+      source_span:
+        start:
+          offset: 23266
+          line: 291
+          column: 1
+        end:
+          offset: 23739
+          line: 291
+          column: 474
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_33455"
+      source_span:
+        start:
+          offset: 33550
+          line: 331
+          column: 1
+        end:
+          offset: 34035
+          line: 331
+          column: 486
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_33455"
+      source_span:
+        start:
+          offset: 34036
+          line: 332
+          column: 1
+        end:
+          offset: 34491
+          line: 332
+          column: 456
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_33455"
+      source_span:
+        start:
+          offset: 34492
+          line: 333
+          column: 1
+        end:
+          offset: 34811
+          line: 333
+          column: 320
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_anonymity"
+      identity_kind: "explicit"
+      unit_id: "normative_33455"
+      source_span:
+        start:
+          offset: 34812
+          line: 334
+          column: 1
+        end:
+          offset: 35100
+          line: 334
+          column: 289
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7712"
+      source_span:
+        start:
+          offset: 7712
+          line: 58
+          column: 1
+        end:
+          offset: 7733
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7712"
+      source_span:
+        start:
+          offset: 7761
+          line: 62
+          column: 1
+        end:
+          offset: 8873
+          line: 69
+          column: 173
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21890"
+      source_span:
+        start:
+          offset: 21890
+          line: 285
+          column: 1
+        end:
+          offset: 21930
+          line: 285
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33455"
+      source_span:
+        start:
+          offset: 33455
+          line: 327
+          column: 1
+        end:
+          offset: 33477
+          line: 327
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b795cd7edefc768c4dad80bc4669d47069c6b537ec5091707ec627ae6cd530f9"
+  generated_content_sha256: "sha256:2de086eaba3be080652e30da1b441cf24d7c3281f50fe0223f297088095f6ff2"

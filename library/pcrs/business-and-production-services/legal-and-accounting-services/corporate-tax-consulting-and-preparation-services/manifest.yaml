@@ -1,37 +1,70 @@
 schema_version: 1
-id: pcr.business-and-production-services.legal-and-accounting-services.corporate-tax-consulting-and-preparation-services
+id: "pcr.business-and-production-services.legal-and-accounting-services.corporate-tax-consulting-and-preparation-services"
 title:
-  en-US: "Corporate tax consulting and preparation services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Outsourced electronic UK Company Tax Return preparation and filing"
+  zh-CN: "外包英国公司税申报表编制与电子提交服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+version: "0.1.0"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "82310"
     title: "Corporate tax consulting and preparation services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved_flow_identities:
+    - row_id: "accepted_original_return"
+      reason: "Confirm a matching public service flow for the accepted original electronic filing. The generic count support pair is independently evidenced."
+    - row_id: "agent_electricity"
+      reason: "Confirm electricity identity and support records for the actual agent-side region, supply voltage and meter boundary."
+    - row_id: "filing_host_electricity"
+      reason: "When directly measured, confirm electricity identity and support records for the actual filing-site region and supply voltage."
+    - row_id: "purchased_tax_hosting"
+      reason: "Confirm the supplier-defined product, delivered unit and public upstream inventory for the actual hosted service."
+    - row_id: "laptop_manufacture"
+      reason: "Confirm the device configuration, matching upstream identity and support records for the actual equipment."
+  evidence_limitations:
+    - "UNSD p. 413 supports the corporate classification scope. HMRC and the provider engagement schedule support the filing workflow and delimit roles. They supply no case activity measurements or environmental factors."
+    - "The narrow service boundary, reference output gate and sampling method are PCR decisions. An HMRC successful receipt evidences submission only."
+    - "The count property and unit group are supported by retained direct public evidence. Selected exchange identities remain semantic candidates pending verification."
+  unresolved_range_evidence:
+    - "Collect representative case and retry logs, measured agent and host energy and matching supplier activity before setting empirical ranges. No default time, electricity, facility overhead, device life or emissions factor is prescribed."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T11:42:43Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-004.md#cpc-82310
+    code: "82310"
+    mapping_type: narrower
+    scope: 一个独立英国交易公司的常规一年期首次 CT600，由外聘代理在已签核财务报表基础上编制税务报表包，获客户批准版本、取得机关成功回执并交付客户。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-004.json
+updated_at_utc: "2026-12-02T11:37:23.933Z"

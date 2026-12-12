@@ -1,10 +1,734 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85220"
-  title: "Security consulting services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.security-consulting-services"
+  classification_refs: "CPC 3.0 85220, narrower"
+  covered_products: "One external standalone or independently segregated physical security needs consultation for a U.S. public cultural venue with a final deliverable received and accepted by the client"
+  excluded_products: "Internal security work, investigations, cyber services, system engineering and operation, construction and installation, equipment provision and protective operations"
+  representative_product: "One completed external venue consultation with a client-accepted final deliverable and matched closeout"
+  production_route: "Establish advisory assignment → supply commissioned advisory work → submit matched final deliverable → reconcile client receipt, acceptance and closure"
+  market_state: "Commissioned advisory service performed, delivered and accepted"
+functional_unit:
+  what: "Deliver the commissioned external physical security needs consultation for a U.S. public cultural venue"
+  how_much: "One completed and accepted consultation for one distinct coded client assignment and final deliverable"
+  how_well: "Match the external supplier, commissioning recipient, advisory-only remit, performed work, delivered final version, client acceptance and service closure using non-content records."
+  how_long_or_cycle: "From commissioned advisory brief through receipt, acceptance and closeout, including in-scope correction effort. Report accounting periods at coarse resolution."
+  reference_flow_link: "accepted_consultation"
+system_boundary:
+  rules:
+    - rule_id: include_performed_advice
+      applies_to: "foreground_system_boundary"
+      rule: "Include resource use for commissioned advisory work, preparation and delivery and required revisions and closure. Include actual attributable travel and integral purchased support where evidenced. Keep client processes, contents of advice, and systems or facility operations outside the inventory."
+      source_ids:
+        - gao-17-679-consulting
+        - ghgp-product-standard
+    - rule_id: separate_adjacent_supply
+      applies_to: "foreground_system_boundary"
+      rule: "Segregate advice from implementation, engineering, procurement of protective systems, construction, ongoing protective operations, computer security, unrelated consultant contracts and the client's independent activities. No avoided impacts of implementing the advice are assigned to this service."
+      source_ids:
+        - unsd-cpc3-physical-security-consulting
+        - gao-17-679-consulting
+        - ghgp-product-standard
+    - rule_id: link_delivery_and_closeout
+      applies_to: "foreground_system_boundary"
+      rule: "Match the case, authorized advisory scope, actual work, issue and receipt, acceptance and closure. Keep rework and corrections linked to the original service. For canceled, incomplete or unresolved assignments count zero eligible outputs. Use separately reconciled records for actual work on comparable closed unsuccessful assignments where included in a representative resource pool."
+      source_ids:
+        - gao-17-679-consulting
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Identified commissioned external physical security needs consultation with client and provider roles established"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Completed external physical security needs advisory delivery for a U.S. public cultural venue, reconciled through client acceptance"
+  recursive_input_rule: "Treat the venue and commissioning brief as starting conditions. Trace the consultant's attributable office work, travel, verified procured support, preparation, delivery and closeout resources."
+  upstream_dataset_requirement: "Match observed power, device production or treatment, travel, procured services, consumables and waste processing by activity scope, compatible physical unit, coarse geography and accounting period."
+  disclosure: "State service and supplier boundaries, version and acceptance status, coarse accounting period, allocation and physical data gaps using de-identified environmental metadata."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Client-accepted external physical security needs consultation for one public cultural venue"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "coded advisory assignment"
+    - "external supplier and commissioning recipient roles"
+    - "coarse venue type and reporting geography"
+    - "segregated advisory scope"
+    - "coded delivered version"
+    - "receipt and acceptance status"
+    - "service closeout and correction state"
+    - "accounting period"
+    - "resource and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_consultation
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count 1 Item(s) per unique commissioned advisory assignment with matched received final deliverable, acceptance and completed service under cp_consultation. Copies, visits and revisions add no output."
+  - id: measure_aggregate_travel
+    applies_to: "passenger_car_travel"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Use actual attributable aggregate passenger distance. When converting from vehicle distance apply evidenced occupancy, retaining only summed passenger-distance totals at the model reporting resolution."
+process_map:
+  - id: external_venue_consultation
+    name: "Perform and deliver commissioned venue needs consultation"
+    inclusion: "required"
+    inclusion_condition: "Actual external advisory work with client-accepted final deliverable and scoped closeout"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: external_venue_consultation
+    label: "Perform and deliver commissioned venue needs consultation"
+    inputs:
+      product:
+        - row_id: consulting_electricity
+          role: "Attributable office electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual measured office and terminal electricity attributable to this advisory work. Reconcile overlapping meter and supplier coverage."
+          amount:
+            expression: "Attributable metered electricity per reference flow from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_production
+          role: "Attributable laptop production"
+          name: "Laptop computer production"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the production share of actual work equipment used for this service. Account for actual end-of-life treatment separately."
+          amount:
+            expression: "Attributable laptop production-equivalent quantity per reference flow from cp_devices."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_devices
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: passenger_car_travel
+          role: "Attributable passenger car travel"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include actual completed attributable business travel by passenger car where material. Use aggregate mode and distance evidence only."
+          amount:
+            expression: "Attributable passenger car passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: outsourced_advisory_support
+          role: "Purchased advisory support"
+          name: "Contracted support for the commissioned advisory service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include actual purchased support attributable to the assigned consultation where the supplier provides compatible worked service-hours and coverage, separately from direct consultant resources."
+          amount:
+            expression: "Verified supplier service-hours per reference flow from cp_suppliers, for the matched purchased support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_suppliers
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: office_paper
+          role: "Attributed office paper"
+          name: "Office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual office paper used for the advisory service. Distinguish use from general procurement."
+          amount:
+            expression: "Attributable used office paper mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_consultation
+          role: "Completed venue consultation"
+          name: "Client-accepted external physical security needs consultation for one public cultural venue"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count one unique eligible external advisory assignment when the matched final deliverable is received, accepted and closed."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_consultation
+              source_ids:
+                - unsd-cpc3-physical-security-consulting
+                - gao-17-679-consulting
+            ranges: []
+      waste:
+        - row_id: office_paper_waste
+          role: "Separately collected office paper waste"
+          name: "Separately collected office paper waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include attributable separately collected paper waste with evidence of transfer and treatment. Trace other actual waste separately."
+          amount:
+            expression: "Attributable office paper waste mass per reference flow from cp_materials."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_consulting_scope
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign measured direct exchanges to the advisory scope first. Separate other customer or venue operations and the supplier's other contracts, implementation and standalone services. Use evidenced work time, equipment use or area-time to allocate the remaining shared quantities where those drivers represent the relevant exchange. Reconcile direct and assigned totals."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: deduplicate_support
+    applies_to: "foreground_burden_allocation"
+    rule: "Include only attributable procured support verified for this assignment. Compare what the supplier already covers with consultant devices and electricity, staff transport and other purchases. Include overlapping resources only once. Receipts, corrections and repeated deliveries of the same output stay with the original service."
+    source_ids:
+      - gao-17-679-consulting
+      - ghgp-product-standard
+  - rule_id: align_resource_cohort
+    applies_to: "foreground_burden_allocation"
+    rule: "Align the output count and resource population by defined advisory scope, reporting period and supplier coverage. Retain the work for qualifying corrections and any included unsuccessful closed work once. Record purchased coverage without using fees or advice outcomes as proxies for physical quantities."
+    source_ids:
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_consultation
+      process_id: "external_venue_consultation"
+      flow_role: "accepted_consultation"
+      record_type: "Commission, deliverable receipt and service closeout metadata"
+      raw_fields: "Coded assignment and parties, external provider and recipient roles, coded advisory scope, final version and receipt status, acceptance, closeout and correction status"
+      collection_method: "Match authorized work to performed advice and client receipt, acceptance and closure of the final version. Retain restricted evidence links and use only coded status and coarse period in the environmental record."
+      unit: "Item(s)"
+      frequency: "Per assignment and closeout state change"
+      temporal_coverage: "Accounting period for commissioned work and applicable corrections"
+      site_scope: "U.S. public cultural venue class and coarse reporting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Coded commission, delivery and matched client acknowledgment or equivalent acceptance and closeout evidence"
+    - protocol_id: cp_electricity
+      process_id: "external_venue_consultation"
+      flow_role: "consulting_electricity"
+      record_type: "Metered electricity and aggregate office work"
+      raw_fields: "Region and voltage as needed for the inventory, interval, kWh, dedicated share and compatible pool driver"
+      collection_method: "Match measured electricity to the included work. Reconcile devices, submeters and supplier coverage before assigning the remaining pool."
+      unit: "kWh"
+      frequency: "Per reading or accounting period"
+      temporal_coverage: "Actual attributable advisory and closeout work"
+      site_scope: "Coarse included office and remote work regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter record, coverage reconciliation and physical attribution"
+    - protocol_id: cp_devices
+      process_id: "external_venue_consultation"
+      flow_role: "laptop_production"
+      record_type: "Device use and production allocation"
+      raw_fields: "Device type, eligible and total matched use, production boundary, supported lifetime and treatment coverage"
+      collection_method: "Apportion actual device production by documented effective use over its service life. Reconcile total allocation and supplier overlap."
+      unit: "Item(s)"
+      frequency: "Per asset and reporting interval"
+      temporal_coverage: "Included work and documented asset life"
+      site_scope: "Coarse device supply and work regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Device and use records, documented life and allocation coverage"
+    - protocol_id: cp_travel
+      process_id: "external_venue_consultation"
+      flow_role: "passenger_car_travel"
+      record_type: "Aggregate mode-specific completed business travel"
+      raw_fields: "Aggregate passenger-kilometres by mode, or evidenced vehicle-distance and occupancy totals sufficient for the conversion, coverage and period"
+      collection_method: "Verify aggregate completed attributable travel and convert to passenger distance as necessary. Remove overlap with supplier-covered travel. Keep mode and distance aggregates only."
+      unit: "pkm"
+      frequency: "Per accounting period"
+      temporal_coverage: "Actual completed attributable travel"
+      site_scope: "Coarse region appropriate to the transport inventory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Aggregate distance, conversion basis and coverage records"
+    - protocol_id: cp_suppliers
+      process_id: "external_venue_consultation"
+      flow_role: "outsourced_advisory_support"
+      record_type: "Purchased support and activity coverage records"
+      raw_fields: "Coded supplier link, actual attributable service-hours, matched shared workload where relevant, and covered resources"
+      collection_method: "Match verified support activity to the procured scope. Confirm the addressed supplier unit and overlap with consultant and other purchased work. Use separate compatible physical units for materially different services."
+      unit: "h"
+      frequency: "Per supplier reporting interval"
+      temporal_coverage: "Covered service and actual closeout work"
+      site_scope: "Coarse consultant and supplier regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Procurement scope, actual activity evidence and disjoint coverage reconciliation"
+    - protocol_id: cp_materials
+      process_id: "external_venue_consultation"
+      flow_role: "office_paper, office_paper_waste"
+      record_type: "Materials use and waste transfer records"
+      raw_fields: "Paper grade and used mass, waste mass and recorded treatment"
+      collection_method: "Collect actual use and separately transferred mass. Use measured or verified unit mass and reconcile with documented treatment coverage."
+      unit: "kg"
+      frequency: "Per issue and transfer accounting period"
+      temporal_coverage: "Actual use and treatment periods"
+      site_scope: "Coarse supply, operating and treatment regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Use record, mass basis and transfer or treatment record"
+  calculation_rules:
+    - id: count_unique_accepted_consultations
+      applies_to: "accepted_consultation"
+      rule: "Count each unique external advisory assignment once after the matched final deliverable is received and accepted and the service is closed. Count zero for an unresolved, canceled or unaccepted assignment. Reconcile revised issues under the same assignment."
+      inputs:
+        - cp_consultation
+      output: "Eligible consultation count in Item(s)"
+      source_ids:
+        - gao-17-679-consulting
+    - id: assign_physical_use
+      applies_to: "consulting_electricity, laptop_production, passenger_car_travel, outsourced_advisory_support, office_paper, office_paper_waste"
+      rule: "Add the directly traced quantity and the allocated remainder. Calculate the allocated remainder by multiplying the remaining pool quantity by the documented attributable driver divided by the positive matching pool driver total. For device production apply eligible use over evidenced total lifetime use. For passenger distance sum actual mode-specific passenger-kilometres, or calculate vehicle kilometres times matched occupancy before aggregating."
+      inputs:
+        - cp_electricity
+        - cp_devices
+        - cp_travel
+        - cp_suppliers
+        - cp_materials
+      output: "Attributed quantities in each exchange unit"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_per_consultation
+      applies_to: "all inventory flows"
+      rule: "Divide attributable exchange totals by the positive count of eligible consultations in the same resource and service population. For one accepted directly traced service use its actual attributable totals. Validate pool membership, same-period coverage and any linked later correction effort before aggregation."
+      inputs:
+        - cp_consultation
+        - "attributable exchange totals"
+      output: "Exchanges per reference flow in their own units"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_matched_acceptance
+      applies_to: "accepted_consultation"
+      requirement: "Verify the external relationship, separately scoped advice, performed work, matching final delivery and documented client acceptance and completion. Scope and status evidence must be readable without consulting content."
+      evidence: "cp_consultation and matched non-content supporting records"
+    - id: quality_physical_coverage
+      applies_to: "all inventory flows"
+      requirement: "Match physical units, relevant coverage, dates and broad geographic scope. Distinguish documented non-use from inaccessible or unmeasured resources. Confirm aggregate travel conversion and supplier coverage. Disclose material gaps and allocation sensitivity."
+      evidence: "cp_electricity, cp_devices, cp_travel, cp_suppliers and cp_materials"
+    - id: quality_minimal_disclosure
+      applies_to: "all inventory flows"
+      requirement: "Keep coded traceability, aggregate activity and appropriate reporting periods. Do not reproduce personal details, exact facility information, advisory content, operational techniques, routes or visit timing."
+      evidence: "Coded evidence register and review of released model fields"
+validation_rules:
+  - rule_id: validate_advisory_boundary
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm identifiable external physical security needs advice commissioned for one U.S. public cultural venue. Verify separation of advice from technical design, construction, equipment supply, operating services and computer security consulting."
+    source_ids:
+      - unsd-cpc3-physical-security-consulting
+      - gao-17-679-consulting
+  - rule_id: validate_reference_output
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm 1 Item(s) for the unique accepted consultation with matched authorized remit, performance, final delivery, receipt, acceptance and closeout. Verify closure and version lineage without consulting contents."
+    source_ids:
+      - gao-17-679-consulting
+  - rule_id: validate_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require a positive matched denominator, attributable physical exchanges, evidenced aggregate activity and disjoint supplier coverage. Verify separate handling of non-use, missing data and earlier or later work. Review public inventory fields for minimal disclosure."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Environmental background service for one client-accepted and closed external physical security needs consultation for a public cultural venue"
+  downstream_use: "Reference the environmental resources of an equivalent service with comparable remit, work coverage and operating region."
+  allowed_use: "Actual outsourced advisory delivery with matched receipt, acceptance and closeout and documented resources"
+  excluded_use: "Recommendations or security procedures, engineering and construction, operating or guarding services, venue or portfolio footprint and assumed impact reductions"
+  required_metadata: "Coded scope and external roles, version and acceptance status, closure and correction status, coarse periods and geography, physical coverage and supplier boundaries"
+  required_quality_disclosure: "Service scope, aggregation and allocations, actual coverage, overlap controls, data gaps and sensitivity within the public environmental fields"
+  update_trigger: "Material change in service remit, delivery or acceptance model, work regions, resource drivers or supplier boundary"
+data_sources:
+  - id: "unsd-cpc3-physical-security-consulting"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 447–448, subclasses 85220, 85230 and 85250, and the 83131 cross-reference. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=447"
+    used_for: "Identifying needs and providing advice, separate from systems services, guarding and computer security consulting."
+  - id: "gao-17-679-consulting"
+    type: "literature"
+    reference: "U.S. Government Accountability Office, GAO-17-679, July 2017, printed p. 13, PDF p. 17, paragraph describing contractor performance and client use. https://www.gao.gov/assets/690/687039.pdf#page=17"
+    used_for: "Historical evidence of actual external consulting delivery and reported client use. A study needs separate matched appointment, acceptance, closeout and physical resource records. No case quantities supplied."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "World Resources Institute and World Business Council for Sustainable Development, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Unit of analysis, system boundary, inventory quality and physical attribution. No historical or study-specific amounts."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3f6e02ec886b0cf3fa80b66a9017c7dc717995a7c883aa625409d3693d97ea1a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5142"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5142
+          line: 56
+          column: 1
+        end:
+          offset: 7557
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified commissioned external physical security needs consultation with client and provider roles established |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Completed external physical security needs advisory delivery for a U.S. public cultural venue, reconciled through client acceptance |\n| recursive_input_rule | Treat the venue and commissioning brief as starting conditions. Trace the consultant's attributable office work, travel, verified procured support, preparation, delivery and closeout resources. |\n| upstream_dataset_requirement | Match observed power, device production or treatment, travel, procured services, consumables and waste processing by activity scope, compatible physical unit, coarse geography and accounting period. |\n| disclosure | State service and supplier boundaries, version and acceptance status, coarse accounting period, allocation and physical data gaps using de-identified environmental metadata. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `include_performed_advice` | Include resource use for commissioned advisory work, preparation and delivery and required revisions and closure. Include actual attributable travel and integral purchased support where evidenced. Keep client processes, contents of advice, and systems or facility operations outside the inventory. | `gao-17-679-consulting` `ghgp-product-standard` |\n| `separate_adjacent_supply` | Segregate advice from implementation, engineering, procurement of protective systems, construction, ongoing protective operations, computer security, unrelated consultant contracts and the client's independent activities. No avoided impacts of implementing the advice are assigned to this service. | `unsd-cpc3-physical-security-consulting` `gao-17-679-consulting` `ghgp-product-standard` |\n| `link_delivery_and_closeout` | Match the case, authorized advisory scope, actual work, issue and receipt, acceptance and closure. Keep rework and corrections linked to the original service. For canceled, incomplete or unresolved assignments count zero eligible outputs. Use separately reconciled records for actual work on comparable closed unsuccessful assignments where included in a representative resource pool. | `gao-17-679-consulting` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 158
+              line: 8
+              column: 1
+            end:
+              offset: 230
+              line: 8
+              column: 73
+          text: "# External physical security needs consulting for public cultural venues"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5142
+              line: 56
+              column: 1
+            end:
+              offset: 5163
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_13369"
+      family: "allocation"
+      span:
+        start:
+          offset: 13369
+          line: 202
+          column: 1
+        end:
+          offset: 14663
+          line: 210
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `subdivide_consulting_scope` | Assign measured direct exchanges to the advisory scope first. Separate other customer or venue operations and the supplier's other contracts, implementation and standalone services. Use evidenced work time, equipment use or area-time to allocate the remaining shared quantities where those drivers represent the relevant exchange. Reconcile direct and assigned totals. | `ghgp-product-standard` |\n| `deduplicate_support` | Include only attributable procured support verified for this assignment. Compare what the supplier already covers with consultant devices and electricity, staff transport and other purchases. Include overlapping resources only once. Receipts, corrections and repeated deliveries of the same output stay with the original service. | `gao-17-679-consulting` `ghgp-product-standard` |\n| `align_resource_cohort` | Align the output count and resource population by defined advisory scope, reporting period and supplier coverage. Retain the work for qualifying corrections and any included unsuccessful closed work once. Record purchased coverage without using fees or advice outcomes as proxies for physical quantities. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 158
+              line: 8
+              column: 1
+            end:
+              offset: 230
+              line: 8
+              column: 73
+          text: "# External physical security needs consulting for public cultural venues"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 13369
+              line: 202
+              column: 1
+            end:
+              offset: 13409
+              line: 202
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21842"
+      family: "validation"
+      span:
+        start:
+          offset: 21842
+          line: 239
+          column: 1
+        end:
+          offset: 22859
+          line: 247
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_advisory_boundary` | Confirm identifiable external physical security needs advice commissioned for one U.S. public cultural venue. Verify separation of advice from technical design, construction, equipment supply, operating services and computer security consulting. | `unsd-cpc3-physical-security-consulting` `gao-17-679-consulting` |\n| `validate_reference_output` | Confirm 1 Item(s) for the unique accepted consultation with matched authorized remit, performance, final delivery, receipt, acceptance and closeout. Verify closure and version lineage without consulting contents. | `gao-17-679-consulting` |\n| `validate_inventory` | Require a positive matched denominator, attributable physical exchanges, evidenced aggregate activity and disjoint supplier coverage. Verify separate handling of non-use, missing data and earlier or later work. Review public inventory fields for minimal disclosure. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 158
+              line: 8
+              column: 1
+            end:
+              offset: 230
+              line: 8
+              column: 73
+          text: "# External physical security needs consulting for public cultural venues"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21842
+              line: 239
+              column: 1
+            end:
+              offset: 21864
+              line: 239
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "include_performed_advice"
+      identity_kind: "explicit"
+      unit_id: "normative_5142"
+      source_span:
+        start:
+          offset: 6283
+          line: 71
+          column: 1
+        end:
+          offset: 6663
+          line: 71
+          column: 381
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "separate_adjacent_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_5142"
+      source_span:
+        start:
+          offset: 6664
+          line: 72
+          column: 1
+        end:
+          offset: 7085
+          line: 72
+          column: 422
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "link_delivery_and_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_5142"
+      source_span:
+        start:
+          offset: 7086
+          line: 73
+          column: 1
+        end:
+          offset: 7555
+          line: 73
+          column: 470
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_consulting_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_13369"
+      source_span:
+        start:
+          offset: 13463
+          line: 206
+          column: 1
+        end:
+          offset: 13892
+          line: 206
+          column: 430
+    - pointer: "/allocation_rules/1"
+      rule_id: "deduplicate_support"
+      identity_kind: "explicit"
+      unit_id: "normative_13369"
+      source_span:
+        start:
+          offset: 13893
+          line: 207
+          column: 1
+        end:
+          offset: 14300
+          line: 207
+          column: 408
+    - pointer: "/allocation_rules/2"
+      rule_id: "align_resource_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_13369"
+      source_span:
+        start:
+          offset: 14301
+          line: 208
+          column: 1
+        end:
+          offset: 14661
+          line: 208
+          column: 361
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_advisory_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_21842"
+      source_span:
+        start:
+          offset: 21918
+          line: 243
+          column: 1
+        end:
+          offset: 22265
+          line: 243
+          column: 348
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference_output"
+      identity_kind: "explicit"
+      unit_id: "normative_21842"
+      source_span:
+        start:
+          offset: 22266
+          line: 244
+          column: 1
+        end:
+          offset: 22538
+          line: 244
+          column: 273
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_21842"
+      source_span:
+        start:
+          offset: 22539
+          line: 245
+          column: 1
+        end:
+          offset: 22857
+          line: 245
+          column: 319
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5142"
+      source_span:
+        start:
+          offset: 5142
+          line: 56
+          column: 1
+        end:
+          offset: 5163
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5142"
+      source_span:
+        start:
+          offset: 5191
+          line: 60
+          column: 1
+        end:
+          offset: 6229
+          line: 67
+          column: 191
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_13369"
+      source_span:
+        start:
+          offset: 13369
+          line: 202
+          column: 1
+        end:
+          offset: 13409
+          line: 202
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21842"
+      source_span:
+        start:
+          offset: 21842
+          line: 239
+          column: 1
+        end:
+          offset: 21864
+          line: 239
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3f6e02ec886b0cf3fa80b66a9017c7dc717995a7c883aa625409d3693d97ea1a"
+  generated_content_sha256: "sha256:cb76c21c566ece02add952795defd61a571fd601c2c40eed66bac2c49e581754"

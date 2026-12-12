@@ -1,10 +1,647 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71701"
-  title: "Services of holding equity of subsidiary companies"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.services-of-holding-equity-of-subsidiary-companies"
+  classification_refs: "CPC 3.0 71701, narrower mapping"
+  covered_products: "A pure holding company's recurring own-account maintenance of one existing direct controlling equity interest in a named subsidiary with a documented operating company and standalone audited year-end closeout"
+  excluded_products: "Subsidiary operations and active head-office management, treasury or financing conduits, investment or portfolio management, holding assets pooled for fund or trust beneficiaries, standalone trustee or custody services, incorporation, and acquisition, disposal or restructuring projects"
+  representative_product: "One evidenced entity-year of maintaining a controlling subsidiary equity interest, with standalone signed accounts and a signed audit report"
+  production_route: "Maintain and reconcile control records during the year → prepare and reconcile standalone year-end accounts → obtain the entity-specific audit and complete the signed reporting package"
+  market_state: "Completed own-account holding cycle with a documented reporting package for the declared annual period"
+functional_unit:
+  what: "Maintain an existing controlling equity interest in one named subsidiary and complete the holding company's standalone audited annual reporting"
+  how_much: "One completed cycle for one holding entity and one direct controlled subsidiary over one financial year"
+  how_well: "Demonstrate continuous control with ownership and voting-rights records and close the entity's own reporting cycle with signed standalone accounts and a signed audit report. Document where the operating activity sits and the absence of subsidiary management functions in the studied operation."
+  how_long_or_cycle: "One complete 12-month financial year plus the attributable closeout work for that same year through the signed standalone accounts and audit report"
+  reference_flow_link: "holding_cycle_output"
+system_boundary:
+  rules:
+    - rule_id: boundary_holding_activity
+      applies_to: "holding function and period"
+      rule: "Include attributable work to maintain and verify the holding company's own ownership records, reconcile its own ledgers and records, prepare its separate accounts and complete the annual signoff and audit. Assign even post-year closeout work to the year whose accounts it serves, up to signed completion, and reconcile overlapping collection intervals. Evidence of ownership at closing alone is insufficient."
+      source_ids:
+        - unsd-cpc3-2026
+        - fcc-developments-2025
+    - rule_id: boundary_management
+      applies_to: "holder, subsidiaries and suppliers"
+      rule: "Check who sets subsidiary strategy and budgets, makes operational decisions or supplies management and treasury functions. Exclude those functions, operating-company production, independent company formation or trustee service, portfolio management and pooled assets held for fund or trust beneficiaries. If actual functions of the studied operation cannot be distinguished, withhold application of this PCR."
+      source_ids:
+        - unsd-cpc3-2026
+        - unsd-isic5-7010
+        - unsd-sna-2025
+        - fcc-em-operator-2025
+    - rule_id: boundary_financial_records
+      applies_to: "finance and service accounts"
+      rule: "Retain share count, rights, carrying values, dividends, tax, capital and loans only as contextual or reconciliation records where needed. Keep these financial entries, financed or portfolio emissions, and all equity-weighted subsidiary burdens outside the physical-service inventory. The inventory covers real resources consumed by carrying out the holding activity."
+      source_ids:
+        - unsd-sna-2025
+        - fcc-developments-2025
+        - ghgp-product-2011
+    - rule_id: boundary_suppliers
+      applies_to: "evidence and operating support"
+      rule: "Include in-scope inputs paid by the holder, a parent or another entity, when the delivered work is traceable to the holder and the covered cycle. Verify actual use of premises, equipment, document storage and other support before assigning resources. Use either a matching supplier service inventory or an equivalent disaggregation of that same delivery and reconcile overlaps. Keep separately identified group or subsidiary audits beyond the holder's standalone scope outside the study."
+      source_ids:
+        - fcc-developments-2025
+        - ghgp-product-2011
+boundary_abstraction:
+  declared_starting_condition: "A named holding company has one existing, evidenced controlling direct equity interest at opening of the financial year and records its own attributable holding work"
+  starting_condition_role: "The opening equity position defines scope and is retained as evidence"
+  product_classification_scope: "Recurring own-account service of holding one existing controlling subsidiary equity interest with standalone audited annual reporting"
+  recursive_input_rule: "Trace the holder's actual purchased services and direct resources once. Equity tracing ends at ownership records and excludes the operations of entities represented on the register"
+  upstream_dataset_requirement: "Match the auditor's actual standalone engagement boundary and any approved disaggregation, the actual electricity supply and any other material input to an evidenced upstream inventory"
+  disclosure: "Document the control basis and operating entity, annual period and signed closeout, administrative responsibilities, actual activity locations, supply coverage and unresolved gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed annual cycle of pure holding of one controlling subsidiary equity interest"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Holding entity and reporting jurisdiction"
+    - "named direct subsidiary and operating entity"
+    - "equity and voting-control basis"
+    - "financial-year start and end"
+    - "standalone accounts and audit signoff"
+    - "administrative functions performed and who performed them"
+    - "sites and suppliers"
+    - "scope and shared-resource attribution"
+    - "material data gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: holding_cycle_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Use cp_cycle to verify one 12-month period of continuous control and completed standalone reporting. Count the qualifying cycle once."
+  - id: standalone_audit_count
+    applies_to: "standalone_audit"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count an evidenced completed entity-period audit engagement once. Reconcile repeats, amendments, invoices and intercompany payments to the same engagement."
+  - id: office_electricity_unit
+    applies_to: "holding_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Retain the underlying metered kWh, actual supply location and voltage. Use 3.6 MJ/kWh for conversion of the attributed electric energy."
+process_map:
+  - id: holding_cycle
+    name: "Ownership-record maintenance and standalone annual reporting"
+    inclusion: "required"
+    inclusion_condition: "Evidenced complete cycle for an existing direct controlling equity interest"
+    role: "holding service foreground"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: holding_cycle
+    label: "Ownership-record maintenance and standalone annual reporting"
+    inputs:
+      product:
+        - row_id: standalone_audit
+          role: "Standalone statutory financial statement audit"
+          name: "Statutory audit of standalone annual financial statements"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "An external statutory audit of the named holder's standalone financial statements for the declared year. Use the signed auditor's report and engagement evidence to distinguish its scope from group, subsidiary and non-audit work."
+          amount:
+            expression: "Record the completed company-specific engagement via cp_audit and link its delivered scope to one supplier inventory or a supplier-supported disaggregation. Retain fees only to reconcile the scope and payer with the engagement."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_audit
+              source_ids:
+                - fcc-developments-2025
+                - ghgp-product-2011
+            ranges: []
+        - row_id: holding_electricity
+          role: "Electricity for attributable holding administration"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record electricity for verified administrative activity and resource use at the holder's or group's actual work locations. Include this direct or attributed consumption only where the site and workload are evidenced and the supply is outside any already linked supplier inventory. Add individual product inputs for other verified material exchanges. Use actual equipment use, purchased services and consumed supplies where supported by the administrative delivery and coverage records."
+          amount:
+            expression: "Attribute measured electricity to the holding company's recorded work through cp_electricity and convert kWh to MJ. Record the verified absence of direct supply or unknown applicability explicitly."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghgp-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: holding_cycle_output
+          role: "Completed annual holding cycle"
+          name: "Completed annual cycle of pure holding of one controlling subsidiary equity interest"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "The reference product is the complete evidenced period of holding activity with standalone audit and signoff verified through cp_cycle."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cycle
+              source_ids:
+                - unsd-cpc3-2026
+                - fcc-developments-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "attributable work and purchased services"
+    rule: "Assign entity-specific activity and dedicated engagements directly, irrespective of who pays. Record the combined annual holding and closeout work as one service. Treat standalone accounts, audit evidence and any payment records as components or evidence of that cycle. Separate other legal entities and activities before pooling."
+    source_ids:
+      - fcc-developments-2025
+      - ghgp-product-2011
+  - rule_id: allocation_shared
+    applies_to: "shared staff, space, equipment and supplier scope"
+    rule: "Subdivide by task and resource pool first. Attribute common resources with an observed physical driver linked to the pool, such as task-tagged device time with compatible load or occupied area-time for occupancy-driven premises energy. Include all work served by the pool in the driver denominator and reconcile to the measured total. Keep costs, dividends, equity value and financing amounts out of allocation keys. Disclose material residual or unresolved shared coverage."
+    source_ids:
+      - ghgp-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_cycle
+      process_id: "holding_cycle"
+      flow_role: "holding_cycle_output"
+      record_type: "ownership_and_closeout_record"
+      raw_fields: "holder and direct-subsidiary identifiers; financial-year dates; dated share register and movement history; voting rights and agreements; operating entity and its function; holding-work and delegation records; statement and audit report identities and signoff dates"
+      collection_method: "Check opening and closing control against changes during the year. Trace any intermediate holding to the named operating company. Verify entity-only work against functions documented for subsidiaries or providers, then reconcile the signed statements and audit report to the same entity and year."
+      unit: "item"
+      frequency: "each annual closeout and each ownership change"
+      temporal_coverage: "complete year plus recorded closeout"
+      site_scope: "named entity and providers, with legal and actual work locations distinguished"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated control evidence, work and responsibility records, signed standalone accounts and audit report"
+    - protocol_id: cp_audit
+      process_id: "holding_cycle"
+      flow_role: "standalone_audit"
+      record_type: "supplier_record"
+      raw_fields: "covered entity and year; provider; engagement and report ids; hours or other evidenced delivery quantities; scope; payer; shared and excluded resources; inventory unit"
+      collection_method: "Join the signed report and engagement records to the covered cycle. Use supplier work records to separate any shared engagement resources from group, operating subsidiary and non-audit scopes. Check billing and payer records only as reconciliation evidence."
+      unit: "item"
+      frequency: "each engagement and attributable closeout activity"
+      temporal_coverage: "same company year plus attributable closeout"
+      site_scope: "actual provider or group-paid engagement, with delivery locations where known"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed entity-specific report, engagement evidence and supplier inventory coverage"
+    - protocol_id: cp_electricity
+      process_id: "holding_cycle"
+      flow_role: "holding_electricity"
+      record_type: "meter_and_activity_record"
+      raw_fields: "meter and period; site, supply location and voltage; kWh; tagged holding tasks and device use; whole pool load and driver; supplier overlap; dates and related entity-period"
+      collection_method: "Read site or device meters and reconcile direct readings to disjoint shared pools. Match task, resource use and supply interval, including closeout, to the covered entity-year. Distinguish verified absence, attributable supply and missing observations."
+      unit: "kWh"
+      frequency: "each meter interval with attributable work"
+      temporal_coverage: "same year and tagged closeout intervals"
+      site_scope: "all actual applicable holding-work sites, including shared sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter and load records, task logs, reconciliation to comparable totals"
+  calculation_rules:
+    - id: count_complete
+      applies_to: "holding_cycle_output"
+      rule: "Use 1 item only for a unique qualifying entity, direct subsidiary and 12-month financial year with evidenced continuous control and signed closeout. An open or unproven cycle contributes zero eligible output and has no per-cycle intensity."
+      inputs:
+        - cp_cycle
+      output: "eligible cycle count (item)"
+      source_ids:
+        - unsd-cpc3-2026
+        - fcc-developments-2025
+    - id: attribute_audit
+      applies_to: "standalone_audit"
+      rule: "Count the completed standalone engagement once per reference flow. If the provider supplies one shared inventory, subdivide the work with provider-supported delivery records, then attribute the matching portion. Record remaining uncertainty when scope cannot be separated."
+      inputs:
+        - cp_audit
+      output: "attributable completed audit count and linked inventory per reference flow"
+      source_ids:
+        - fcc-developments-2025
+        - ghgp-product-2011
+    - id: attribute_electricity
+      applies_to: "holding_electricity"
+      rule: "Add directly attributable kWh to each disjoint shared pool's kWh multiplied by its evidenced holding-task driver fraction. Use the same driver, interval and resource coverage in numerator and pool denominator, and reconcile all shares before converting attributable kWh to MJ. Assign the resulting quantity to the one completed cycle to which the work belongs."
+      inputs:
+        - cp_cycle
+        - cp_electricity
+      output: "attributable MJ per reference flow"
+      source_ids:
+        - ghgp-product-2011
+  data_quality_requirements:
+    - id: quality_trace
+      applies_to: "output and period"
+      requirement: "Trace actual holding-company work and reporting to one period and one direct equity interest. Reconcile the operational boundary and shared staff responsibilities across entities. Record the closeout overlap treatment and any scope changes."
+      evidence: "share and voting records, task evidence, cp_cycle and signed standalone reporting"
+    - id: quality_inventory
+      applies_to: "direct and externally delivered resources"
+      requirement: "Document measured, allocated and unresolved coverage, actual provider and delivery scope, time and geography, and allocation sensitivity where material. Identify missing upstream data and the status of each conditionally applicable input. Financial publication alone establishes neither resource quantities nor complete inventory coverage."
+      evidence: "meters, task records, supplier service documentation and coverage reconciliation"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "reference and applicability"
+    rule: "Require continuous ownership and control of the single direct subsidiary for a full 12-month year, an identified operating company and matching signed standalone audit and reporting evidence. Reject active subsidiary management, wider investment activities, mere registration and incomplete or duplicate reporting cycles as reference output."
+    source_ids:
+      - unsd-cpc3-2026
+      - unsd-sna-2025
+      - fcc-developments-2025
+  - rule_id: validate_separation
+    applies_to: "financial and operating records"
+    rule: "Check that equity and related monetary entries remain evidence or context, and exclude financed or equity-weighted subsidiary burdens. Require positive evidence for any physical exchange or service attributed to the holding entity."
+    source_ids:
+      - unsd-sna-2025
+      - ghgp-product-2011
+  - rule_id: validate_coverage
+    applies_to: "exchanged resources and supplier inputs"
+    rule: "Verify the matched year and closeout, engagement scope, meter and activity reconciliation, units, driver and quantitative reference. Flag an unsupported split, unverified upstream coverage or other material missing data as incomplete and retain the unresolved quantity or coverage in the dataset."
+    source_ids:
+      - fcc-developments-2025
+      - ghgp-product-2011
+published_dataset_profile:
+  dataset_role: "Own-account holding-service foreground per evidenced annual cycle"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Model the attributable service of maintaining the declared controlling equity interest and completing standalone closeout in a compatible organisational study"
+  excluded_use: "Product or operating footprint of subsidiaries, financed emissions, reporting per currency of equity, portfolio alignment, company formation or head-office services"
+  required_metadata: "Reference qualifiers, verified control chain, actual period and sites, entity-specific audited closeout, direct and shared resource allocation, supplier coverage and validation outcome"
+  required_quality_disclosure: "Missing and excluded resources, measured and attributed coverage, uncertainty, attribution of post-year closeout work and overlap reconciliation"
+  update_trigger: "Changes in voting control, subsidiary or operational responsibility, year-end process, actual sites or resource-sharing or supplier arrangements"
+data_sources:
+  - id: "unsd-cpc3-2026"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, Central Product Classification Version 3.0, October 2026 white cover, 71701 and 71702, PDF pp. 704–705. https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf#page=704"
+    used_for: "Distinction between holding a controlling subsidiary interest and pooling assets for shareholders or beneficiaries."
+  - id: "unsd-isic5-7010"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, ISIC Rev. 5 class 7010. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2095/7010"
+    used_for: "Strategic planning and operational direction as head-office activities, distinct from pure ownership."
+  - id: "unsd-sna-2025"
+    type: "official_guidance"
+    reference: "United Nations, System of National Accounts 2025, white cover, paragraphs 5.72 and 5.76–5.80, PDF pp. 154–156. https://unstats.un.org/unsd/nationalaccount/docs/2025_SNA_Pre-edit.pdf#page=155"
+    used_for: "Role and institutional boundary of subsidiary equity holding and head-office functions. The annual LCI service unit here is a PCR convention."
+  - id: "fcc-developments-2025"
+    type: "dataset"
+    reference: "FCC Environment Developments Limited, annual report and financial statements for the year ended 31 December 2025, strategic report, auditor’s report and notes 4–6. https://find-and-update.company-information.service.gov.uk/company/10325758/filing-history/MzU0NTcwMzkzMWFkaXF6a2N4/document"
+    used_for: "Completed company-only reporting, separately evidenced audit with the fee borne by another group entity, absence of employees, and unchanged controlling investment in one direct subsidiary."
+  - id: "fcc-em-holdings-2025"
+    type: "dataset"
+    reference: "FCC (E&M) Holdings Limited, annual report and financial statements for the year ended 31 December 2025, note 10. https://find-and-update.company-information.service.gov.uk/company/10326352/filing-history/MzU0NTY5ODEyN2FkaXF6a2N4/document#page=22"
+    used_for: "Direct subsidiary’s 100% ownership of the operating company."
+  - id: "fcc-em-operator-2025"
+    type: "dataset"
+    reference: "FCC (E&M) Limited, annual report and financial statements for the year ended 31 December 2025, strategic report. https://find-and-update.company-information.service.gov.uk/company/10327359/filing-history/MzU0NTkzMDQzMGFkaXF6a2N4/document#page=4"
+    used_for: "Evidence of separately operated residual-waste treatment service in the ownership chain."
+  - id: "ghgp-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9. https://ghgprotocol.org/product-standard"
+    used_for: "Collection boundaries, attribution and physical allocation for service inputs."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:1a10dccd54fc7b1bdd91581361e7500e4bd40ccf4c6157c868c9cd3be72b1842"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6234"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6234
+          line: 57
+          column: 1
+        end:
+          offset: 9644
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A named holding company has one existing, evidenced controlling direct equity interest at opening of the financial year and records its own attributable holding work |\n| starting_condition_role | The opening equity position defines scope and is retained as evidence |\n| product_classification_scope | Recurring own-account service of holding one existing controlling subsidiary equity interest with standalone audited annual reporting |\n| recursive_input_rule | Trace the holder's actual purchased services and direct resources once. Equity tracing ends at ownership records and excludes the operations of entities represented on the register |\n| upstream_dataset_requirement | Match the auditor's actual standalone engagement boundary and any approved disaggregation, the actual electricity supply and any other material input to an evidenced upstream inventory |\n| disclosure | Document the control basis and operating entity, annual period and signed closeout, administrative responsibilities, actual activity locations, supply coverage and unresolved gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_holding_activity` | holding function and period | Include attributable work to maintain and verify the holding company's own ownership records, reconcile its own ledgers and records, prepare its separate accounts and complete the annual signoff and audit. Assign even post-year closeout work to the year whose accounts it serves, up to signed completion, and reconcile overlapping collection intervals. Evidence of ownership at closing alone is insufficient. | `unsd-cpc3-2026`; `fcc-developments-2025` |\n| `boundary_management` | holder, subsidiaries and suppliers | Check who sets subsidiary strategy and budgets, makes operational decisions or supplies management and treasury functions. Exclude those functions, operating-company production, independent company formation or trustee service, portfolio management and pooled assets held for fund or trust beneficiaries. If actual functions of the studied operation cannot be distinguished, withhold application of this PCR. | `unsd-cpc3-2026`; `unsd-isic5-7010`; `unsd-sna-2025`; `fcc-em-operator-2025` |\n| `boundary_financial_records` | finance and service accounts | Retain share count, rights, carrying values, dividends, tax, capital and loans only as contextual or reconciliation records where needed. Keep these financial entries, financed or portfolio emissions, and all equity-weighted subsidiary burdens outside the physical-service inventory. The inventory covers real resources consumed by carrying out the holding activity. | `unsd-sna-2025`; `fcc-developments-2025`; `ghgp-product-2011` |\n| `boundary_suppliers` | evidence and operating support | Include in-scope inputs paid by the holder, a parent or another entity, when the delivered work is traceable to the holder and the covered cycle. Verify actual use of premises, equipment, document storage and other support before assigning resources. Use either a matching supplier service inventory or an equivalent disaggregation of that same delivery and reconcile overlaps. Keep separately identified group or subsidiary audits beyond the holder's standalone scope outside the study. | `fcc-developments-2025`; `ghgp-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 66
+          text: "# Annual pure holding of a controlling subsidiary equity interest"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6234
+              line: 57
+              column: 1
+            end:
+              offset: 6255
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14195"
+      family: "allocation"
+      span:
+        start:
+          offset: 14195
+          line: 160
+          column: 1
+        end:
+          offset: 15331
+          line: 167
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct` | attributable work and purchased services | Assign entity-specific activity and dedicated engagements directly, irrespective of who pays. Record the combined annual holding and closeout work as one service. Treat standalone accounts, audit evidence and any payment records as components or evidence of that cycle. Separate other legal entities and activities before pooling. | `fcc-developments-2025`; `ghgp-product-2011` |\n| `allocation_shared` | shared staff, space, equipment and supplier scope | Subdivide by task and resource pool first. Attribute common resources with an observed physical driver linked to the pool, such as task-tagged device time with compatible load or occupied area-time for occupancy-driven premises energy. Include all work served by the pool in the driver denominator and reconcile to the measured total. Keep costs, dividends, equity value and financing amounts out of allocation keys. Disclose material residual or unresolved shared coverage. | `ghgp-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 66
+          text: "# Annual pure holding of a controlling subsidiary equity interest"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14195
+              line: 160
+              column: 1
+            end:
+              offset: 14235
+              line: 160
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20627"
+      family: "validation"
+      span:
+        start:
+          offset: 20627
+          line: 192
+          column: 1
+        end:
+          offset: 21924
+          line: 200
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | reference and applicability | Require continuous ownership and control of the single direct subsidiary for a full 12-month year, an identified operating company and matching signed standalone audit and reporting evidence. Reject active subsidiary management, wider investment activities, mere registration and incomplete or duplicate reporting cycles as reference output. | `unsd-cpc3-2026`; `unsd-sna-2025`; `fcc-developments-2025` |\n| `validate_separation` | financial and operating records | Check that equity and related monetary entries remain evidence or context, and exclude financed or equity-weighted subsidiary burdens. Require positive evidence for any physical exchange or service attributed to the holding entity. | `unsd-sna-2025`; `ghgp-product-2011` |\n| `validate_coverage` | exchanged resources and supplier inputs | Verify the matched year and closeout, engagement scope, meter and activity reconciliation, units, driver and quantitative reference. Flag an unsupported split, unverified upstream coverage or other material missing data as incomplete and retain the unresolved quantity or coverage in the dataset. | `fcc-developments-2025`; `ghgp-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 66
+          text: "# Annual pure holding of a controlling subsidiary equity interest"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20627
+              line: 192
+              column: 1
+            end:
+              offset: 20649
+              line: 192
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_holding_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_6234"
+      source_span:
+        start:
+          offset: 7481
+          line: 72
+          column: 1
+        end:
+          offset: 7997
+          line: 72
+          column: 517
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_management"
+      identity_kind: "explicit"
+      unit_id: "normative_6234"
+      source_span:
+        start:
+          offset: 7998
+          line: 73
+          column: 1
+        end:
+          offset: 8550
+          line: 73
+          column: 553
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_financial_records"
+      identity_kind: "explicit"
+      unit_id: "normative_6234"
+      source_span:
+        start:
+          offset: 8551
+          line: 74
+          column: 1
+        end:
+          offset: 9047
+          line: 74
+          column: 497
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_suppliers"
+      identity_kind: "explicit"
+      unit_id: "normative_6234"
+      source_span:
+        start:
+          offset: 9048
+          line: 75
+          column: 1
+        end:
+          offset: 9642
+          line: 75
+          column: 595
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_14195"
+      source_span:
+        start:
+          offset: 14308
+          line: 164
+          column: 1
+        end:
+          offset: 14754
+          line: 164
+          column: 447
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_14195"
+      source_span:
+        start:
+          offset: 14755
+          line: 165
+          column: 1
+        end:
+          offset: 15329
+          line: 165
+          column: 575
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_20627"
+      source_span:
+        start:
+          offset: 20722
+          line: 196
+          column: 1
+        end:
+          offset: 21177
+          line: 196
+          column: 456
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_separation"
+      identity_kind: "explicit"
+      unit_id: "normative_20627"
+      source_span:
+        start:
+          offset: 21178
+          line: 197
+          column: 1
+        end:
+          offset: 21510
+          line: 197
+          column: 333
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_20627"
+      source_span:
+        start:
+          offset: 21511
+          line: 198
+          column: 1
+        end:
+          offset: 21922
+          line: 198
+          column: 412
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6234"
+      source_span:
+        start:
+          offset: 6234
+          line: 57
+          column: 1
+        end:
+          offset: 6255
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6234"
+      source_span:
+        start:
+          offset: 6283
+          line: 61
+          column: 1
+        end:
+          offset: 7408
+          line: 68
+          column: 197
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14195"
+      source_span:
+        start:
+          offset: 14195
+          line: 160
+          column: 1
+        end:
+          offset: 14235
+          line: 160
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20627"
+      source_span:
+        start:
+          offset: 20627
+          line: 192
+          column: 1
+        end:
+          offset: 20649
+          line: 192
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:1a10dccd54fc7b1bdd91581361e7500e4bd40ccf4c6157c868c9cd3be72b1842"
+  generated_content_sha256: "sha256:b87bab0961adf2f8e6e878a482e8ea1116a55948ef4b1c1995992c445a69b6a0"

@@ -1,10 +1,755 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82120"
-  title: "Legal advisory and representation services concerning other fields of law"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.legal-advisory-and-representation-services-concerning-other-fields-of-law"
+  classification_refs: "CPC 3.0 82120 Legal advisory and representation services concerning other fields of law (narrower scope)"
+  covered_products: "One retained external provider's plaintiff-side civil wage or overtime representation in a U.S. federal district proceeding through court approval and dismissal of the covered negotiated settlement"
+  excluded_products: "Defense-side representation, standalone advice or certification, criminal representation (82110), independent arbitration or conciliation (82191), court operation, separate retaliation work, stand-alone translation procured by a client, merits judgment or non-approved settlement as completion, and later payment administration, enforcement or appeal"
+  representative_product: "One eligible plaintiff-side engagement completed through entered district court approval of a negotiated wage settlement and dismissal of the covered claims"
+  production_route: "Accept the scoped engagement → review records and develop the case → negotiate and submit settlement and handle related matters through docketed approval and dismissal"
+  market_state: "Supplied representation at entry of the final required qualifying order, with the provider's activity and boundaries traceable through that date"
+functional_unit:
+  what: "provide one retained plaintiff-side engagement for the defined civil wage or overtime claims through district court approval of the negotiated settlement and dismissal of the covered claims"
+  how_much: "1 completed eligible engagement"
+  how_well: "Match provider, recipient scope and case to a recorded engagement and actual service records, with signed district approval and entered dismissal covering the same wage claims. For joint representation verify one common service obligation."
+  how_long_or_cycle: "From the accepted engagement's recorded effective start through entry of the qualifying approval and dismissal. Record both dates and verify the later entry if separate."
+  reference_flow_link: "completed_wage_representation"
+system_boundary:
+  rules:
+    - rule_id: b_engagement_cutoff
+      applies_to: "Provider scope and completion"
+      rule: "Include documented engagement work on the covered claims, including case preparation, filing, exchanges, negotiation, handling the approval record, retries and failed steps through the cutoff. Keep work on later settlement administration, payment, enforcement or appeal outside this interval."
+      source_ids:
+        - sdfla-22017-report
+        - sdfla-22017-order
+    - rule_id: b_actor_and_procurement
+      applies_to: "Actors and supplier boundaries"
+      rule: "Include the retained provider and attributable work by its counsel and staff. Include verified upstream services procured within its obligation, even if client funds cover the cost. Model separately procured client translation, the opposing side's representation, independent neutral conciliation or arbitration, and court operation as distinct services. A joint filing counts only as evidence of the selected provider's work where attribution is established."
+      source_ids:
+        - unsd-cpc3-82120
+        - sdfla-22017-report
+        - ec-pef-2021
+    - rule_id: b_money_and_mixed_work
+      applies_to: "Claims and payment records"
+      rule: "Keep counsel fees, reimbursements, court filing fees, taxes, alleged amounts and claimant settlement transfers as financial or administrative information. Use records of work and supplier activity for inventory. Separate other claims, including separately settled retaliation, using protected task records and disclose unresolved mixed work."
+      source_ids:
+        - sdfla-22017-report
+        - sdfla-22017-order
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Provider accepts the scoped plaintiff-side wage engagement, with existing case information available as input to representation"
+  starting_condition_role: "Treat existing payroll, timekeeping and other underlying case records as information. Include provider work and resources for obtaining, reviewing and using them during the declared interval."
+  product_classification_scope: "One plaintiff-side civil wage or overtime representation engagement through entered approval and dismissal. CPC 3.0 82120 covers wider noncriminal judicial and quasi-judicial legal advice, representation and related services, including other civil and administrative matters."
+  recursive_input_rule: "Assign counsel and staff work to the same engagement once. For services procured or subcontracted under the engagement, use either a supplier inventory or its underlying exchanges at the same scope."
+  upstream_dataset_requirement: "Match actual sites, electricity markets, supply and treatment routes, and purchased services by period, geography, technology, amount basis and coverage. Record significant coverage gaps."
+  disclosure: "Record start, end, site, actor, procurer, joint or separate engagement status, mixed-claim splits, route exits, and resource and coverage evidence in privacy-preserving form."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed plaintiff-side wage and overtime representation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Federal district and service jurisdiction"
+    - "provider and plaintiff-side recipient roles"
+    - "de-identified engagement and case keys"
+    - "covered claims and documented joint or individual scope"
+    - "effective start and entered approval and dismissal dates"
+    - "outcome and route exits"
+    - "sites and supplier boundaries"
+    - "attribution of mixed work"
+    - "and significant data gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_completed_engagement
+    applies_to: "completed_wage_representation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count a completed qualifying engagement once under cp_engagement. Claims, plaintiffs within a documented common engagement, filings, document revisions and personnel each have separate record keys where needed for attribution."
+  - id: convert_counsel_electricity
+    applies_to: "counsel_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Preserve the metered amount, electricity source and period. For a compatible upstream inventory in MJ, apply 1 kWh = 3.6 MJ."
+  - id: measure_supplier_storage
+    applies_to: "hosted_matter_storage"
+    required_property_ref:
+      name: "Stored data over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Sum observed occupied byte-hours over covered periods and divide by 10^9 for decimal GB·h. Match the logical or replicated storage basis to the supplier coverage."
+process_map:
+  - id: counsel_representation
+    name: "Plaintiff-side case work and settlement closeout"
+    inclusion: "required"
+    inclusion_condition: "Scoped engagement is accepted on the eligible route"
+    role: "Intake and case preparation, communications, filings, negotiations, and work through entered approval and dismissal"
+    quantitative_reference: "completed_wage_representation"
+  - id: purchased_support
+    name: "Purchased litigation support"
+    inclusion: "conditional"
+    inclusion_condition: "Provider procures an attributable third-party service for covered work through cutoff"
+    role: "Supplier activity supports counsel and is linked once at the documented procurement and attribution boundary"
+    quantitative_reference: "completed_wage_representation"
+process_inventory:
+  - id: counsel_representation
+    label: "Plaintiff-side case work and settlement closeout"
+    inputs:
+      product:
+        - row_id: counsel_electricity
+          role: "Worksite electricity"
+          name: "Low-voltage purchased electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable facility and device electricity at actual work sites. Reconcile measured device usage and allocated facility load, accounting for each measured load once. Assign different supply markets separately."
+          amount:
+            expression: "Meter eligible load or reconcile measured device power by operating state and duration, together with the allocated remainder of the facility meter."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: counsel_paper
+          role: "Office paper"
+          name: "Office printer paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record printer paper consumed on covered work where physical copies are made, including documented duplicates and discarded drafts."
+          amount:
+            expression: "Weigh consumed sheets or multiply the attributable sheet count by measured sheet mass. If using verified area and grammage, multiply sheet count by area per sheet and grammage and convert grams to kilograms."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - sdfla-22017-report
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_wage_representation
+          role: "Completed scoped representation"
+          name: "Completed plaintiff-side wage and overtime representation service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The service is supplied to the retained plaintiff-side client or documented common client group. Entry of the qualifying district court order or orders fixes the end event."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_engagement
+              source_ids:
+                - sdfla-22017-order
+            ranges: []
+      waste:
+        - row_id: counsel_paper_waste
+          role: "Confidential office paper waste"
+          name: "Confidential office paper waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual office paper discarded from in-scope work through cutoff and trace its confidential collection and treatment. Record retained documents separately as stock where relevant to prevent an assumed disposal."
+          amount:
+            expression: "Weigh attributable waste or reconcile supported mass estimates against the actual volume and weight of collected paper, including documented mixed-stream attribution."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+  - id: purchased_support
+    label: "Purchased litigation support"
+    inputs:
+      product:
+        - row_id: purchased_translation
+          role: "Purchased written translation"
+          name: "Contracted human document translation service"
+          flow_type: "product"
+          property_unit: "Number of words / word"
+          description: "Include written translation contracted under the selected provider's obligation when the supplied work is documented and attributable. Track repeated delivered versions if they represent actual extra supplier work."
+          amount:
+            expression: "Count documented source words actually processed for the service, including supported rework. Use a compatible source-word-based supplier inventory or the measured underlying supplier exchanges."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_translation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: process_service_attempt
+          role: "Contracted service of process attempt"
+          name: "Contracted in-person service of process attempt"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include attempts actually performed by a supplier commissioned within the selected provider's obligation. Retain both served and unsuccessful attempts and document the supplier's travel coverage."
+          amount:
+            expression: "Count unique performed attempts by outcome under cp_process_service. Link to supplier inventory with matching activity and outcome coverage, or use the supplier's underlying measurements."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_process_service
+              source_ids:
+                - sdfla-22017-report
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_matter_storage
+          role: "Hosted matter storage"
+          name: "Hosted digital document storage service"
+          flow_type: "product"
+          property_unit: "Stored data over time / GB·h"
+          description: "Collect hosted document storage occupied by the eligible engagement during the defined period when purchased and materially used. Resolve overlap with other supplier inventories. Record additional material exchanges where evidenced, each as a separate atomic row and linked to the actual procurement or operating boundary. Assess provider work travel by mode and distance, mail or courier services, on-site heat or fuel, material equipment use, conferencing and transfer services, and other matter-specific supplier operations. A bundled copying or postage charge establishes neither paper mass nor delivery activity. Attribute captured supplier resources once. For example, an in-person process service inventory may already cover supplier travel."
+          amount:
+            expression: "Apply measure_supplier_storage using cp_storage. A capacity entitlement or bytes transferred does not establish occupied storage time."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_traced_first
+    applies_to: "Case work, other claims and shared resources"
+    rule: "Subdivide and directly assign recorded activity first. Where resources serve multiple matters or purposes, allocate by a supported physical driver, such as metered equipment use, device time or occupied space-time for appropriately shared facility loads. Reconcile assigned totals to meters and activity records. Split mixed claims and distinct engagements using auditable activity. Preserve unbilled, discounted and unsuccessful work actually performed. Disclose unresolved or sensitive assignments and test material driver choices."
+    source_ids:
+      - sdfla-22017-report
+      - ec-pef-2021
+  - rule_id: a_joint_output
+    applies_to: "Reference output and transfer reconciliation"
+    rule: "Count one common engagement when scope records show one retained obligation, with no client-level split of the product. For multiple distinct engagements with shared resources, assign actual work once and verify their scopes separately. Pleadings and interim filings are intermediate work, and settlement transfers, fees, claims and court charges stay in financial records."
+    source_ids:
+      - sdfla-22017-report
+      - sdfla-22017-order
+      - ec-pef-2021
+  - rule_id: a_cohort_losses
+    applies_to: "Route cohort"
+    rule: "For a route-average dataset, use a matched cohort defined at accepted intake. Retain repeat work and resources of eligible failed or abandoned engagements through their documented exit. After a route changes, scope subsequent work to the new route. Disclose open matters and defer complete cohort results until disposition. Identify single-engagement observations as such."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_engagement
+      process_id: "counsel_representation"
+      flow_role: "Engagement and completion"
+      record_type: "Protected engagement register, task records and court entries"
+      raw_fields: "Pseudonymous provider, client or client-group, engagement and case keys, specific obligation, start, task claim tags and actual time, approval entry or exit evidence, dismissal and scope splits"
+      collection_method: "Reconcile all selected intake records to actual activities, approval and dismissal entries or other verified outcomes. Consolidate work records for one jointly retained obligation and reconcile duplicate or interrupted activity."
+      unit: "Item(s)"
+      frequency: "Each activation, material event and end event"
+      temporal_coverage: "From accepted effective start through last qualifying entry or route exit"
+      site_scope: "Selected provider and covered co-counsel, staff and suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scope records, protected activity ledger, event dates and documented outcome reconciliations"
+    - protocol_id: cp_electricity
+      process_id: "counsel_representation"
+      flow_role: "Worksite electricity"
+      record_type: "Meter and activity records"
+      raw_fields: "Site, market, period, meter data, device power and recorded durations, shared load and overlap"
+      collection_method: "Reconcile direct readings or time-weighted measured power and separately traced shared load against the meter. Allocate residual load on an evidenced physical driver."
+      unit: "kWh"
+      frequency: "Each meter interval and work session"
+      temporal_coverage: "Eligible work through cutoff or route exit"
+      site_scope: "Recorded office and remote work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter boundaries, measured device evidence and reconciled allocation"
+    - protocol_id: cp_paper
+      process_id: "counsel_representation"
+      flow_role: "Office paper and waste"
+      record_type: "Print, paper stock and waste records"
+      raw_fields: "Matter or group key, paper grade, sheet count and mass basis, measured waste, retained material and treatment"
+      collection_method: "Reconcile in-scope print and stock records with weighed or supported waste amounts and the actual confidential treatment route."
+      unit: "kg"
+      frequency: "Each print batch, stock period and waste pickup"
+      temporal_coverage: "Eligible use and disposal through cutoff or route exit"
+      site_scope: "Selected work sites and waste handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Print account, measured mass or grammage and treatment ticket"
+    - protocol_id: cp_translation
+      process_id: "purchased_support"
+      flow_role: "Procured written translation"
+      record_type: "Supplier work order, deliveries and quantity record"
+      raw_fields: "Purchaser, supplier, scope, versions, source words actually processed, dates and supplier boundary"
+      collection_method: "Match ordered and delivered work and documented reprocessing to the engagement. Retain separate evidence of incomplete work where underlying resource use is attributable."
+      unit: "word"
+      frequency: "Each submission and delivery"
+      temporal_coverage: "Covered work supplied through cutoff or route exit"
+      site_scope: "Actual supplier operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Protected deliverable or acceptance reference, supplier activity record and inventory coverage"
+    - protocol_id: cp_process_service
+      process_id: "purchased_support"
+      flow_role: "Procured process service"
+      record_type: "Vendor order and service-return or attempt log"
+      raw_fields: "Procurer, recipient scope, supplier, dates, attempt and outcome keys, service mode and travel coverage"
+      collection_method: "Reconcile requested and performed attempts, including unsuccessful work. Match transport and operating inputs to actual coverage and count each attempt once."
+      unit: "Item(s)"
+      frequency: "Each performed attempt"
+      temporal_coverage: "Covered attempts through cutoff or route exit"
+      site_scope: "Place and vendor route of actual service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier log, verified outcome and compatible coverage evidence"
+    - protocol_id: cp_storage
+      process_id: "purchased_support"
+      flow_role: "Hosted document storage"
+      record_type: "Supplier usage and system scope records"
+      raw_fields: "Matter key, actual occupied bytes, interval hours, data region, replication and billing or tenant boundary"
+      collection_method: "Reconcile occupancy by time and relevant scope to supplier operations and coverage."
+      unit: "GB·h"
+      frequency: "Each supplier usage interval"
+      temporal_coverage: "Covered storage through cutoff or route exit"
+      site_scope: "Actual hosting region and service tiers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Provider telemetry with occupancy period and boundary"
+  calculation_rules:
+    - id: normalize_completed_engagements
+      applies_to: "all inventory rows"
+      rule: "Sum each exchange separately across the reconciled intake cohort, including eligible failed or repeated work through the applicable end. Divide once by the positive count of completed qualifying engagements. For a single qualifying case observation use its recorded attributable exchanges and one completed engagement."
+      inputs:
+        - "Traced exchange quantities"
+        - cp_engagement
+        - "qualifying completion count"
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_confidential_evidence
+      applies_to: "Engagement scope and attribution"
+      requirement: "Keep engagement, time and supplier linkage in controlled records accessible only to authorized reviewers. Export pseudonymous keys, aggregate activity and permitted evidence locators. Suppress client names, privileged content, identifying task narratives and confidential settlement terms."
+      evidence: "Protected crosswalk, evidence custodian, scope and claim attribution checks"
+    - id: dq_matched_route
+      applies_to: "Cohort and route comparability"
+      requirement: "Screen cohort at accepted intake before examining outcomes. Disclose start and stop rules, time and geography, client group scope, case and process variation, exit and open counts, major supplier and activity gaps, and cutoffs and attribution uncertainty."
+      evidence: "Intake reconciliations, route/status counts and documented sensitivity analysis"
+    - id: dq_observed_resources
+      applies_to: "Exchange evidence"
+      requirement: "Require actual measured or traceable activity and compatible upstream inventory. Keep unknown material quantities identifiable and substantiate observed absence. A billed amount or headline hours without matching activity coverage cannot establish resource quantities."
+      evidence: "Metering, workflow and supplier use records, material evidence, coverage reconciliations and gap register"
+validation_rules:
+  - rule_id: v_scope_and_endpoint
+    applies_to: "completed_wage_representation"
+    rule: "Verify the retained plaintiff-side scope and supplier/recipient linkage. Match the signed and docketed approval and dismissal for the covered claims. Check the recorded cutoff, separate claims and later enforcement and payment records. Reject recommendation-only, unresolved and out-of-route cases as completions."
+    source_ids:
+      - unsd-cpc3-82120
+      - sdfla-22017-report
+      - sdfla-22017-order
+  - rule_id: v_count_and_allocation
+    applies_to: "Engagement cohort and shared work"
+    rule: "Verify the engagement key, common mandate evidence, positive unique completion count and full intake reconciliation for route averages. Check that repeat and eligible failed activities are retained, distinct claims and actors split, and a physical driver and matched period support shared attribution. Check protected evidence access and release disclosures."
+    source_ids:
+      - sdfla-22017-report
+      - sdfla-22017-order
+      - ec-pef-2021
+  - rule_id: v_material_inventory
+    applies_to: "All inventory rows"
+    rule: "Verify physical amounts and units against collection and calculation records and validate supplier and treatment coverage. Flag observations that apply monetary transfers as amounts or allocation drivers, duplicate procurement or supplier activity, replace missing material quantities with zero, or omit major out-of-boundary distinctions from disclosure."
+    source_ids:
+      - sdfla-22017-report
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory of retained plaintiff-side civil wage and overtime representation to district court approval and dismissal"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Use for a documented equivalent U.S. federal district court settlement route, matched to case mix, client group scope, activity dates, work sites and procurement boundaries."
+  excluded_use: "Other sides or litigation routes, generic legal services, separately procured services, entire-court inventory, case merit or outcomes assessment, and claims of environmental benefits from legal outcomes"
+  required_metadata: "Reference qualifiers, counted completions, observed waste treatment and route outcomes, case or cohort label, sites and mode, physical activity, data origin, procurement and confidentiality controls"
+  required_quality_disclosure: "Identify single-engagement observations and their limits, excluded and open work, material gaps and unresolved identities, attribution basis, sensitivity and restrictions protecting recipients."
+  update_trigger: "Changes in the eligible approval or completion route, provider or procurement scope, data custody, facilities or digital services, or material shifts in cohort outcomes or resource use"
+data_sources:
+  - id: "unsd-cpc3-82120"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 410 subclass 82120 and p. 411 subclass 82191. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=410"
+    used_for: "Civil party representation scope and neutral conciliation and adjacent service boundaries"
+  - id: "sdfla-22017-report"
+    type: "official_guidance"
+    reference: "U.S. District Court, S.D. Fla., case 1:22-cv-22017-KMW, D.E. 35, magistrate judge report and recommendation, 20 January 2023, pp. 1–4 and cited D.E. 33-1 and 33-2. https://www.govinfo.gov/content/pkg/USCOURTS-flsd-1_22-cv-22017/pdf/USCOURTS-flsd-1_22-cv-22017-0.pdf#page=3"
+    used_for: "Evidence of services actually performed, counsel billing and cost scope, settlement filing and recommended disposition"
+  - id: "sdfla-22017-order"
+    type: "official_guidance"
+    reference: "U.S. District Court, S.D. Fla., case 1:22-cv-22017-KMW, D.E. 38, district order entered 30 January 2023, pp. 1–2, p. 1 n. 1 and p. 2 directives 2–5. https://www.govinfo.gov/content/pkg/USCOURTS-flsd-1_22-cv-22017/pdf/USCOURTS-flsd-1_22-cv-22017-1.pdf#page=2"
+    used_for: "Actual approving and dismissing order, covered wage claims and disclosure of separate claims and limited enforcement jurisdiction"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I §§3.2, 4.5 and 4.6.1. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Functional unit, service boundaries, subdivision and physical allocation, and foreground activity data principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:35de810b2141a4a657949188449e3dc63f84427d81a430294d8ba59c9d73d820"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6164"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6164
+          line: 56
+          column: 1
+        end:
+          offset: 9088
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Provider accepts the scoped plaintiff-side wage engagement, with existing case information available as input to representation |\n| starting_condition_role | Treat existing payroll, timekeeping and other underlying case records as information. Include provider work and resources for obtaining, reviewing and using them during the declared interval. |\n| product_classification_scope | One plaintiff-side civil wage or overtime representation engagement through entered approval and dismissal. CPC 3.0 82120 covers wider noncriminal judicial and quasi-judicial legal advice, representation and related services, including other civil and administrative matters. |\n| recursive_input_rule | Assign counsel and staff work to the same engagement once. For services procured or subcontracted under the engagement, use either a supplier inventory or its underlying exchanges at the same scope. |\n| upstream_dataset_requirement | Match actual sites, electricity markets, supply and treatment routes, and purchased services by period, geography, technology, amount basis and coverage. Record significant coverage gaps. |\n| disclosure | Record start, end, site, actor, procurer, joint or separate engagement status, mixed-claim splits, route exits, and resource and coverage evidence in privacy-preserving form. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_engagement_cutoff | Provider scope and completion | Include documented engagement work on the covered claims, including case preparation, filing, exchanges, negotiation, handling the approval record, retries and failed steps through the cutoff. Keep work on later settlement administration, payment, enforcement or appeal outside this interval. | `sdfla-22017-report`, `sdfla-22017-order` |\n| b_actor_and_procurement | Actors and supplier boundaries | Include the retained provider and attributable work by its counsel and staff. Include verified upstream services procured within its obligation, even if client funds cover the cost. Model separately procured client translation, the opposing side's representation, independent neutral conciliation or arbitration, and court operation as distinct services. A joint filing counts only as evidence of the selected provider's work where attribution is established. | `unsd-cpc3-82120`, `sdfla-22017-report`, `ec-pef-2021` |\n| b_money_and_mixed_work | Claims and payment records | Keep counsel fees, reimbursements, court filing fees, taxes, alleged amounts and claimant settlement transfers as financial or administrative information. Use records of work and supplier activity for inventory. Separate other claims, including separately settled retaliation, using protected task records and disclose unresolved mixed work. | `sdfla-22017-report`, `sdfla-22017-order`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 9
+              column: 1
+            end:
+              offset: 344
+              line: 9
+              column: 90
+          text: "# Plaintiff-side civil wage and overtime representation through court-approved settlement"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6164
+              line: 56
+              column: 1
+            end:
+              offset: 6185
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16566"
+      family: "allocation"
+      span:
+        start:
+          offset: 16566
+          line: 209
+          column: 1
+        end:
+          offset: 18247
+          line: 217
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_traced_first | Case work, other claims and shared resources | Subdivide and directly assign recorded activity first. Where resources serve multiple matters or purposes, allocate by a supported physical driver, such as metered equipment use, device time or occupied space-time for appropriately shared facility loads. Reconcile assigned totals to meters and activity records. Split mixed claims and distinct engagements using auditable activity. Preserve unbilled, discounted and unsuccessful work actually performed. Disclose unresolved or sensitive assignments and test material driver choices. | `sdfla-22017-report`, `ec-pef-2021` |\n| a_joint_output | Reference output and transfer reconciliation | Count one common engagement when scope records show one retained obligation, with no client-level split of the product. For multiple distinct engagements with shared resources, assign actual work once and verify their scopes separately. Pleadings and interim filings are intermediate work, and settlement transfers, fees, claims and court charges stay in financial records. | `sdfla-22017-report`, `sdfla-22017-order`, `ec-pef-2021` |\n| a_cohort_losses | Route cohort | For a route-average dataset, use a matched cohort defined at accepted intake. Retain repeat work and resources of eligible failed or abandoned engagements through their documented exit. After a route changes, scope subsequent work to the new route. Disclose open matters and defer complete cohort results until disposition. Identify single-engagement observations as such. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 9
+              column: 1
+            end:
+              offset: 344
+              line: 9
+              column: 90
+          text: "# Plaintiff-side civil wage and overtime representation through court-approved settlement"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16566
+              line: 209
+              column: 1
+            end:
+              offset: 16606
+              line: 209
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24383"
+      family: "validation"
+      span:
+        start:
+          offset: 24383
+          line: 244
+          column: 1
+        end:
+          offset: 25840
+          line: 252
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_and_endpoint | completed_wage_representation | Verify the retained plaintiff-side scope and supplier/recipient linkage. Match the signed and docketed approval and dismissal for the covered claims. Check the recorded cutoff, separate claims and later enforcement and payment records. Reject recommendation-only, unresolved and out-of-route cases as completions. | `unsd-cpc3-82120`, `sdfla-22017-report`, `sdfla-22017-order` |\n| v_count_and_allocation | Engagement cohort and shared work | Verify the engagement key, common mandate evidence, positive unique completion count and full intake reconciliation for route averages. Check that repeat and eligible failed activities are retained, distinct claims and actors split, and a physical driver and matched period support shared attribution. Check protected evidence access and release disclosures. | `sdfla-22017-report`, `sdfla-22017-order`, `ec-pef-2021` |\n| v_material_inventory | All inventory rows | Verify physical amounts and units against collection and calculation records and validate supplier and treatment coverage. Flag observations that apply monetary transfers as amounts or allocation drivers, duplicate procurement or supplier activity, replace missing material quantities with zero, or omit major out-of-boundary distinctions from disclosure. | `sdfla-22017-report`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 255
+              line: 9
+              column: 1
+            end:
+              offset: 344
+              line: 9
+              column: 90
+          text: "# Plaintiff-side civil wage and overtime representation through court-approved settlement"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24383
+              line: 244
+              column: 1
+            end:
+              offset: 24405
+              line: 244
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_engagement_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6164"
+      source_span:
+        start:
+          offset: 7653
+          line: 71
+          column: 1
+        end:
+          offset: 8047
+          line: 71
+          column: 395
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_actor_and_procurement"
+      identity_kind: "explicit"
+      unit_id: "normative_6164"
+      source_span:
+        start:
+          offset: 8048
+          line: 72
+          column: 1
+        end:
+          offset: 8627
+          line: 72
+          column: 580
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_money_and_mixed_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6164"
+      source_span:
+        start:
+          offset: 8628
+          line: 73
+          column: 1
+        end:
+          offset: 9086
+          line: 73
+          column: 459
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_traced_first"
+      identity_kind: "explicit"
+      unit_id: "normative_16566"
+      source_span:
+        start:
+          offset: 16679
+          line: 213
+          column: 1
+        end:
+          offset: 17318
+          line: 213
+          column: 640
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_joint_output"
+      identity_kind: "explicit"
+      unit_id: "normative_16566"
+      source_span:
+        start:
+          offset: 17319
+          line: 214
+          column: 1
+        end:
+          offset: 17819
+          line: 214
+          column: 501
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_cohort_losses"
+      identity_kind: "explicit"
+      unit_id: "normative_16566"
+      source_span:
+        start:
+          offset: 17820
+          line: 215
+          column: 1
+        end:
+          offset: 18245
+          line: 215
+          column: 426
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope_and_endpoint"
+      identity_kind: "explicit"
+      unit_id: "normative_24383"
+      source_span:
+        start:
+          offset: 24478
+          line: 248
+          column: 1
+        end:
+          offset: 24913
+          line: 248
+          column: 436
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count_and_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_24383"
+      source_span:
+        start:
+          offset: 24914
+          line: 249
+          column: 1
+        end:
+          offset: 25396
+          line: 249
+          column: 483
+    - pointer: "/validation_rules/2"
+      rule_id: "v_material_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_24383"
+      source_span:
+        start:
+          offset: 25397
+          line: 250
+          column: 1
+        end:
+          offset: 25838
+          line: 250
+          column: 442
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6164"
+      source_span:
+        start:
+          offset: 6164
+          line: 56
+          column: 1
+        end:
+          offset: 6185
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6164"
+      source_span:
+        start:
+          offset: 6213
+          line: 60
+          column: 1
+        end:
+          offset: 7580
+          line: 67
+          column: 192
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16566"
+      source_span:
+        start:
+          offset: 16566
+          line: 209
+          column: 1
+        end:
+          offset: 16606
+          line: 209
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24383"
+      source_span:
+        start:
+          offset: 24383
+          line: 244
+          column: 1
+        end:
+          offset: 24405
+          line: 244
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:35de810b2141a4a657949188449e3dc63f84427d81a430294d8ba59c9d73d820"
+  generated_content_sha256: "sha256:c4b6270d7d7e5b10bb68fc6d581b53a2616922188d469c1fc016c204a431c631"

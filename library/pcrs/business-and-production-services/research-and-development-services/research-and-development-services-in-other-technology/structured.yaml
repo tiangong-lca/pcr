@@ -1,10 +1,819 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81139"
-  title: "Research and development services in other technology"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-other-technology"
+  classification_refs: "CPC 3.0 81139 Research and development services in other technology, narrower scope"
+  covered_products: "Commissioned comparative research on compatibility and preservation performance of an existing nonliving biotechnology application without genetic modification on inert paper"
+  excluded_products: "Industrial biotechnology development or manufacture, genetic modification, paper materials engineering and production, routine testing or conservation, digitization, and heritage interpretation"
+  representative_product: "One accepted versioned comparative research package with evidence of the observed preservation effects, uncertainty and applicability limits"
+  production_route: "Authorize study and comparison scope, attribute specimen supply and preparation, record comparative observations, review and hand off the analysis for acceptance"
+  market_state: "Completed and versioned research package with recorded acceptance by its designated recipient"
+functional_unit:
+  what: "Supply one original comparative research package on compatibility and preservation performance of a specified existing nonliving biotechnology application on inert paper"
+  how_much: "One distinct research package accepted for an authorized comparison scope and delivery milestone"
+  how_well: "Evidence links the eligible application, comparison groups, observed results, study limitations and quality review to the accepted version"
+  how_long_or_cycle: "From the first attributable work under the research authorization through review, delivery and recorded acceptance. Record later adoption and dissemination separately."
+  reference_flow_link: "accepted_preservation_study"
+system_boundary:
+  rules:
+    - rule_id: boundary_eligibility
+      applies_to: "design_and_supply"
+      rule: "Require original comparative work on an existing commercial nonliving biotechnology application without genetic modification on inert paper. Identify the applicable scope and evidence at research authorization. Substantiate the application separately from upstream provenance."
+      source_ids:
+        - unsd-cpc3-81139
+        - loc-paper-comparison
+    - rule_id: boundary_specimens
+      applies_to: "design_and_supply"
+      rule: "Include attributable research specimens and any separately supplied preparation or transport documented for the research. Segregate specimens, logistics and vendor supply associated with routine or subsequent production treatment. An existing collection or previously produced specimen enters as context unless the study requires a separately evidenced upstream input."
+      source_ids:
+        - loc-paper-comparison
+        - loc-annual-2002
+        - loc-annual-2003
+        - ghgp-product-standard
+    - rule_id: boundary_comparison
+      applies_to: "compare_specimens"
+      rule: "Include research-specific monitoring, measurement and quality checks for comparison groups, with attributable failed or repeated work within the authorized scope. Distinguish observed compatibility and preservation performance from inventory flows and downstream avoided-treatment claims."
+      source_ids:
+        - loc-paper-comparison
+        - loc-annual-2003
+        - ghgp-product-standard
+    - rule_id: boundary_delivery
+      applies_to: "review_and_deliver"
+      rule: "Include attributable analysis, review, preparation and delivery of the accepted version. Separate later treatment of the collection, publication or presentation outside the agreed delivery, and institutional overhead unrelated to the study."
+      source_ids:
+        - loc-annual-2003
+        - loc-paper-comparison
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Documented research authorization identifying the original comparison question, eligible application, responsible supplier and designated accepting recipient"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Comparative research design, attributable specimen preparation and observation, study analysis and verification, transfer and evidenced acceptance"
+  recursive_input_rule: "Link an externally supplied research-specimen treatment or other input once at its evidenced boundary. A purchased component cannot be represented by a complete research package."
+  upstream_dataset_requirement: "Select technology-, period-, geography- and unit-compatible datasets for actual paper stock, transport, electricity and treatment. Verify which resources the supplier inventory includes before adding any other exchanges."
+  disclosure: "Report responsible supplier and recipient, comparable study groups and acquisition routes, study and acceptance dates, work and site coverage, supplier overlaps, allocation bases, cut-offs and material gaps. Keep public metadata at aggregate scope."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted comparative paper preservation research service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Research authorization and roles of the provider and designated recipient"
+    - "study and delivery milestone identifiers"
+    - "aggregate inert specimen and comparison group scope"
+    - "evidence of an existing nonliving commercial input and application without genetic modification"
+    - "research sites and study period"
+    - "observed outcomes with uncertainty and limitations"
+    - "delivered version and dated acceptance evidence"
+    - "scope of contractor and transport coverage and material inventory gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_package
+    applies_to: "accepted_preservation_study"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count a distinct authorized comparison scope and accepted milestone once. Drafts, study arms, specimens, reissued files and presentations are parts or records of the same package."
+  - id: measure_specimen_basis
+    applies_to: "specimen_paper, contracted_specimen_treatment"
+    required_property_ref:
+      name: "Mass or Number of items, as declared for each exchange"
+      uuid: ""
+    required_unit: "kg or Item(s), as declared for each exchange"
+    rule: "Measure independent paper stock as mass. Count purchased treatment using distinct treated specimens when the supplier inventory uses the same specimen basis. Verify its size and material scope, and keep its numerator separate from the number of accepted research packages."
+  - id: measure_energy
+    applies_to: "comparison_electricity, closeout_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Match actual meter readings to site, time and equipment scope. Where direct metering is unavailable, use measured power with logged operating time for the same load. Separate supplier-covered electricity."
+  - id: measure_freight
+    applies_to: "research_road_freight"
+    required_property_ref:
+      name: "Mass-distance"
+      uuid: ""
+    required_unit: "tkm"
+    rule: "Match the transported mass and actual distance to each documented eligible road freight leg and the corresponding supply inventory. Model each other actual mode separately."
+process_map:
+  - id: design_and_supply
+    name: "Study design and specimen supply"
+    inclusion: "required"
+    inclusion_condition: "From authorization through documented acquisition and research-specific preparation, with purchased treatment only when actually supplied"
+    role: "Define eligible comparison and provide attributable test specimens"
+    quantitative_reference: "Per accepted_preservation_study"
+  - id: compare_specimens
+    name: "Comparative observation and assessment"
+    inclusion: "required"
+    inclusion_condition: "For research-specific comparison, including control and treated groups and qualifying repeated measurements"
+    role: "Establish comparable evidence on preservation and compatibility"
+    quantitative_reference: "Per accepted_preservation_study"
+  - id: review_and_deliver
+    name: "Analysis review and delivery"
+    inclusion: "required"
+    inclusion_condition: "Through evidenced review, handoff and acceptance of the declared version"
+    role: "Deliver original comparative evaluation to the accepting recipient"
+    quantitative_reference: "accepted_preservation_study"
+process_inventory:
+  - id: design_and_supply
+    label: "Study design and specimen supply"
+    inputs:
+      product:
+        - row_id: specimen_paper
+          role: "Independently supplied specimen paper"
+          name: "Unprinted paper stock for research specimens"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include demonstrably independent paper stock acquired and consumed for the research specimens. Reconcile any material already covered by the treatment supplier. Track stock preparation losses attributable to the study."
+          amount:
+            expression: "Use the recorded net mass of independently supplied stock attributable to the study from cp_specimen_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_specimen_paper
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: contracted_specimen_treatment
+          role: "Separately supplied research-specimen treatment"
+          name: "Third-party paper preservation treatment of inert research specimens"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include specialist paper treatment only for research specimens with evidenced supplier work and a compatible count-based upstream inventory. Reconcile which material, energy, logistics and repeats the service covers. Account for separately supplied repeat treatment where it falls outside the linked service."
+          amount:
+            expression: "Use the count of distinct in-scope specimens actually treated within each verified supplier order from cp_specimen_treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_specimen_treatment
+              source_ids:
+                - loc-paper-comparison
+                - loc-annual-2003
+                - ghgp-product-standard
+            ranges: []
+        - row_id: research_road_freight
+          role: "Research specimen road freight"
+          name: "Road freight transport of research specimens"
+          flow_type: "product"
+          property_unit: "Mass-distance / tkm"
+          description: "Where actual road freight is independently attributable to specimen supply or transfer, represent the documented road legs and exclude legs already covered by a linked supplier inventory."
+          amount:
+            expression: "Calculate cargo tonnes times actual kilometres for each attributable road segment from cp_road_freight."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_freight
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: compare_specimens
+    label: "Comparative observation and assessment"
+    inputs:
+      product:
+        - row_id: comparison_electricity
+          role: "Comparison laboratory electricity"
+          name: "Grid electricity delivered to the research comparison laboratory"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Count attributable laboratory electricity for research-specific observation and monitoring, including covered control work and attributable repeats. Reconcile common loads and contractor coverage."
+          amount:
+            expression: "Use attributable metered consumption or measured power times logged duration from cp_comparison_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_comparison_power
+              source_ids:
+                - loc-paper-comparison
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: review_and_deliver
+    label: "Analysis review and delivery"
+    inputs:
+      product:
+        - row_id: closeout_electricity
+          role: "Analysis and delivery electricity"
+          name: "Grid electricity delivered to the research analysis site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record separately evidenced electricity attributable to data analysis, review and preparation of the delivered version. Reconcile shared devices and exclude loads already included in the laboratory or hosted services."
+          amount:
+            expression: "Use attributable metered consumption or measured power times logged duration from cp_closeout_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closeout_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_preservation_study
+          role: "Accepted comparative study"
+          name: "Accepted comparative paper preservation research service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the original versioned comparative analysis accepted by the designated recipient. The output expresses a research result and its applicability, with the authorized scope and acceptance linked to the same version."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - unsd-cpc3-81139
+                - loc-annual-2003
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_work
+    applies_to: "research and parallel treatment"
+    rule: "Subdivide by authorized study, comparator work and subsequent treatment. Attribute dedicated direct work, transport and supplier scopes first. Include a supplier treatment exchange once and omit separately modelled resources that its inventory already covers."
+    source_ids:
+      - loc-annual-2002
+      - loc-annual-2003
+      - ghgp-product-standard
+  - rule_id: allocate_shared
+    applies_to: "shared equipment, sites, and transport"
+    rule: "Use measured common load with a documented causal driver, such as measured device use by state for electricity or documented cargo share for matched freight. Reconcile assigned and remaining quantities to the total and disclose sensitivity. Fees and funding do not provide physical allocation factors."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_package
+    applies_to: "iterations, controls, and parallel outputs"
+    rule: "Include attributable controls and iterations in the accepted package. Allocate shared study preparation to independently scoped and evidenced outputs by the attributable work and physical use of common resources. A copy, a presentation, a treated specimen and later restoration do not add package units."
+    source_ids:
+      - loc-paper-comparison
+      - loc-annual-2003
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_specimen_paper
+      process_id: "design_and_supply"
+      flow_role: "specimen_paper"
+      record_type: "Stock and weight records"
+      raw_fields: "Study and stock keys, independent paper supply, net mass, attributable use, losses and overlap"
+      collection_method: "Reconcile weighed or supplier-documented net stock mass to the study record and deduct shared coverage already supplied"
+      unit: "kg"
+      frequency: "For each research stock event"
+      temporal_coverage: "Actual preparation period"
+      site_scope: "In-scope facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Study link and traceable stock records"
+    - protocol_id: cp_specimen_treatment
+      process_id: "design_and_supply"
+      flow_role: "contracted_specimen_treatment"
+      record_type: "Supplier delivery and scope register"
+      raw_fields: "Research lot key, eligible specimen count, aggregate specimen scope, supplier inventory unit, included coverage and delivery date"
+      collection_method: "Reconcile accepted in-scope specimen deliveries and verify the treatment baseline unit and covered operations"
+      unit: "Item(s)"
+      frequency: "For each supplier research delivery"
+      temporal_coverage: "Actual supplier window"
+      site_scope: "Identified supplier site and transfer boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched supplier record, research role and positive proof of unit compatibility"
+    - protocol_id: cp_road_freight
+      process_id: "design_and_supply"
+      flow_role: "research_road_freight"
+      record_type: "Freight activity records"
+      raw_fields: "Shipment key, mode and segment, cargo mass, distance, shared-use attribution and supply overlap"
+      collection_method: "Match invoices and carrier activity records to study shipments and allocate compatible attributable mass-distance only"
+      unit: "tkm"
+      frequency: "For each documented road leg"
+      temporal_coverage: "Actual research freight periods"
+      site_scope: "Actual in-scope road segments"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Mode, route and mass records and supplier reconciliation"
+    - protocol_id: cp_comparison_power
+      process_id: "compare_specimens"
+      flow_role: "comparison_electricity"
+      record_type: "Laboratory meter and equipment logs"
+      raw_fields: "Site and study key, measurement interval, metered consumption or measured load and logged time, control and repeat coverage, common load"
+      collection_method: "Reconcile attributable equipment and monitoring to the comparison activity register and assign shared loads on physical evidence"
+      unit: "kWh"
+      frequency: "For each matching meter period or operating state"
+      temporal_coverage: "Actual comparison and monitoring period"
+      site_scope: "In-scope laboratory sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load records, activity log and allocation denominator"
+    - protocol_id: cp_closeout_power
+      process_id: "review_and_deliver"
+      flow_role: "closeout_electricity"
+      record_type: "Analysis site meter and use logs"
+      raw_fields: "Site, study and load key, measured consumption or measured load and logged time, covered equipment and hosting boundary"
+      collection_method: "Check scope against laboratory and supplier meters and aggregate only separate attributable consumption"
+      unit: "kWh"
+      frequency: "For each matching meter period or operating state"
+      temporal_coverage: "Actual analysis and delivery periods"
+      site_scope: "In-scope analysis and delivery sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or load log and overlap reconciliation"
+    - protocol_id: cp_delivery
+      process_id: "review_and_deliver"
+      flow_role: "accepted_preservation_study"
+      record_type: "Research scope, version and acceptance registers"
+      raw_fields: "Study and milestone key, provider and recipient, eligibility evidence, comparison and review summary, handed-off version, acceptance date and disposition"
+      collection_method: "Verify the designated recipient accepted the exact version under the authorized scope and deduplicate by scope and milestone"
+      unit: "Item(s)"
+      frequency: "For each milestone or closure"
+      temporal_coverage: "Authorization through acceptance or closure"
+      site_scope: "Research provider, supplier roles and designated recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matching original evidence of application eligibility, comparison, review and dated acceptance"
+  calculation_rules:
+    - id: count_packages
+      applies_to: "accepted_preservation_study"
+      rule: "Count 1 for each distinct eligible scope and milestone with documented acceptance of the delivered version. Reconcile deduplicated records before using the positive accepted count."
+      inputs:
+        - "cp_delivery and scope"
+        - "version and acceptance evidence"
+      output: "Accepted packages in Item(s)"
+      source_ids:
+        - loc-annual-2003
+        - ghgp-product-standard
+    - id: sum_electricity
+      applies_to: "comparison_electricity, closeout_electricity"
+      rule: "Sum attributable separately measured kWh or measured kW multiplied by matching recorded hours. Apply evidenced shares to non-overlapping common loads."
+      inputs:
+        - cp_comparison_power
+        - "cp_closeout_power and allocation record"
+      output: "Attributable kWh for each exchange and site"
+      source_ids:
+        - ghgp-product-standard
+    - id: sum_freight
+      applies_to: "research_road_freight"
+      rule: "Multiply documented attributable cargo mass in tonnes by actual matched road distance in kilometres for each segment, then sum compatible segments."
+      inputs:
+        - "cp_road_freight and freight supplier coverage"
+      output: "Attributable tkm for road freight"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "For each non-reference exchange and supply scope, divide its total attributable quantity by the positive count of distinct accepted work packages in the same case or closed cohort."
+      inputs:
+        - cp_delivery
+        - "verified exchange totals and allocation records"
+      output: "Each exchange quantity per accepted package"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_scope
+      applies_to: "entire research service"
+      requirement: "Verify role separation, documented non-genetically modified application, original comparison, study groups and performance uncertainty. Record what the comparison supports and the limitations."
+      evidence: "Research authorization, supplier scope declaration and aggregate study evidence"
+    - id: quality_acceptance
+      applies_to: "accepted_preservation_study"
+      requirement: "Verify the milestone, version and designated recipient acceptance independently of a publication, presentation, procurement award or later treatment."
+      evidence: "cp_delivery and matching delivery and acceptance record"
+    - id: quality_inventory
+      applies_to: "all inventory rows"
+      requirement: "Report actual period, site, exchange scope, measured or estimated basis and unresolved identities or quantities. Distinguish evidenced absence from inability to quantify and keep study outcomes separate from exchange quantities."
+      evidence: "Site and supplier records, compatible datasets, and shared-resource reconciliation"
+validation_rules:
+  - rule_id: validate_application
+    applies_to: "design_and_supply and compare_specimens"
+    rule: "Require recorded eligible nonliving commercial application on inert paper without genetic modification, original comparative question, and actual comparison findings. Reject a routine treatment or testing order, a development project for the input, or a paper materials development project as the scoped research output."
+    source_ids:
+      - unsd-cpc3-81139
+      - loc-paper-comparison
+      - loc-annual-2003
+  - rule_id: validate_reference
+    applies_to: "accepted_preservation_study"
+    rule: "Require 1 Item(s) of accepted_preservation_study per distinct eligible scope and milestone and dated acceptance of the identified version. The supplier specimen numerator, presentation count and published collection treatment totals cannot determine that count."
+    source_ids:
+      - loc-paper-comparison
+      - loc-annual-2003
+      - ghgp-product-standard
+  - rule_id: validate_coverage
+    applies_to: "all inventory rows"
+    rule: "Verify resource records, unit and site compatibility, positive denominator and separation of vendor preparation from later collection work. Report material missing quantities and identities explicitly and prevent claims of complete inventory where any such gap remains."
+    source_ids:
+      - loc-annual-2002
+      - loc-annual-2003
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Attributable inventory for one accepted comparative inert paper preservation research package"
+  downstream_use: "background_dataset"
+  allowed_use: "Model research with comparable question, nonliving biotechnology application, specimen and comparison scope, supplier boundary and acceptance requirement"
+  excluded_use: "Entire other technology R&D class, treatment operations and their adoption, routine conservation, paper or process input production, heritage interpretation and use of research findings as footprint results"
+  required_metadata: "All reference qualifiers, specimen supply boundary, inventory coverage, downstream scope and the versioned research handoff and acceptance"
+  required_quality_disclosure: "Study and inventory uncertainty, attribution basis, upstream coverage, cut-offs, material unresolved quantities and flow identities, and limits on generalization"
+  update_trigger: "Change of eligible application, comparison route, supplier or transport scope, outcome acceptance criteria or shared-resource basis"
+data_sources:
+  - id: "unsd-cpc3-81139"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 406–407 and 409, subclasses 81126, 81132, 81139 and 81222. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=407"
+    used_for: "Other technology scope and separation from industrial biotechnology, materials engineering and museum studies"
+  - id: "loc-paper-comparison"
+    type: "literature"
+    reference: "U.S. Library of Congress, Paper Strengthening through Paper Splitting, Project Description, Outcomes/Findings, Support, and October 2005 and March 2007 updates. https://www.loc.gov/preservation/scientists/projects/paper_split.html"
+    used_for: "Historical performing divisions and commercial treatment role, nonliving application, untreated comparison, completion and public findings"
+  - id: "loc-annual-2002"
+    type: "literature"
+    reference: "U.S. Library of Congress, FY2002 Annual Report, printed p. 148, PDF p. 160, contract award paragraph. https://www.loc.gov/static/portals/about/reports-and-budgets/documents/annual-reports/fy2002.pdf#page=160"
+    used_for: "Award of the distinct commercial paper treatment service"
+  - id: "loc-annual-2003"
+    type: "literature"
+    reference: "U.S. Library of Congress, FY2003 Annual Report, printed p. 96, PDF p. 105, paper strengthening pilot paragraph. https://www.loc.gov/static/portals/about/reports-and-budgets/documents/annual-reports/fy2003.pdf#page=105"
+    used_for: "Completed comparative testing, vendor-treated specimens, transfer of the research result to vendor implementation and distinct production treatments"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Attributable inventory boundaries, data collection, physical allocation and disclosure"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:811888310a72a094c8a1609886141e09cbf7b2b1882b340aa28c7438b1fcc410"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6994"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6994
+          line: 59
+          column: 1
+        end:
+          offset: 9926
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented research authorization identifying the original comparison question, eligible application, responsible supplier and designated accepting recipient |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Comparative research design, attributable specimen preparation and observation, study analysis and verification, transfer and evidenced acceptance |\n| recursive_input_rule | Link an externally supplied research-specimen treatment or other input once at its evidenced boundary. A purchased component cannot be represented by a complete research package. |\n| upstream_dataset_requirement | Select technology-, period-, geography- and unit-compatible datasets for actual paper stock, transport, electricity and treatment. Verify which resources the supplier inventory includes before adding any other exchanges. |\n| disclosure | Report responsible supplier and recipient, comparable study groups and acquisition routes, study and acceptance dates, work and site coverage, supplier overlaps, allocation bases, cut-offs and material gaps. Keep public metadata at aggregate scope. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_eligibility` | design_and_supply | Require original comparative work on an existing commercial nonliving biotechnology application without genetic modification on inert paper. Identify the applicable scope and evidence at research authorization. Substantiate the application separately from upstream provenance. | `unsd-cpc3-81139` `loc-paper-comparison` |\n| `boundary_specimens` | design_and_supply | Include attributable research specimens and any separately supplied preparation or transport documented for the research. Segregate specimens, logistics and vendor supply associated with routine or subsequent production treatment. An existing collection or previously produced specimen enters as context unless the study requires a separately evidenced upstream input. | `loc-paper-comparison` `loc-annual-2002` `loc-annual-2003` `ghgp-product-standard` |\n| `boundary_comparison` | compare_specimens | Include research-specific monitoring, measurement and quality checks for comparison groups, with attributable failed or repeated work within the authorized scope. Distinguish observed compatibility and preservation performance from inventory flows and downstream avoided-treatment claims. | `loc-paper-comparison` `loc-annual-2003` `ghgp-product-standard` |\n| `boundary_delivery` | review_and_deliver | Include attributable analysis, review, preparation and delivery of the accepted version. Separate later treatment of the collection, publication or presentation outside the agreed delivery, and institutional overhead unrelated to the study. | `loc-annual-2003` `loc-paper-comparison` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 239
+              line: 9
+              column: 1
+            end:
+              offset: 311
+              line: 9
+              column: 73
+          text: "# Comparative research on nonliving biotechnology for paper preservation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6994
+              line: 59
+              column: 1
+            end:
+              offset: 7015
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16671"
+      family: "allocation"
+      span:
+        start:
+          offset: 16671
+          line: 203
+          column: 1
+        end:
+          offset: 17997
+          line: 211
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_work` | research and parallel treatment | Subdivide by authorized study, comparator work and subsequent treatment. Attribute dedicated direct work, transport and supplier scopes first. Include a supplier treatment exchange once and omit separately modelled resources that its inventory already covers. | `loc-annual-2002` `loc-annual-2003` `ghgp-product-standard` |\n| `allocate_shared` | shared equipment, sites, and transport | Use measured common load with a documented causal driver, such as measured device use by state for electricity or documented cargo share for matched freight. Reconcile assigned and remaining quantities to the total and disclose sensitivity. Fees and funding do not provide physical allocation factors. | `ghgp-product-standard` |\n| `allocate_package` | iterations, controls, and parallel outputs | Include attributable controls and iterations in the accepted package. Allocate shared study preparation to independently scoped and evidenced outputs by the attributable work and physical use of common resources. A copy, a presentation, a treated specimen and later restoration do not add package units. | `loc-paper-comparison` `loc-annual-2003` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 239
+              line: 9
+              column: 1
+            end:
+              offset: 311
+              line: 9
+              column: 73
+          text: "# Comparative research on nonliving biotechnology for paper preservation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16671
+              line: 203
+              column: 1
+            end:
+              offset: 16711
+              line: 203
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24686"
+      family: "validation"
+      span:
+        start:
+          offset: 24686
+          line: 243
+          column: 1
+        end:
+          offset: 26000
+          line: 251
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_application` | design_and_supply and compare_specimens | Require recorded eligible nonliving commercial application on inert paper without genetic modification, original comparative question, and actual comparison findings. Reject a routine treatment or testing order, a development project for the input, or a paper materials development project as the scoped research output. | `unsd-cpc3-81139` `loc-paper-comparison` `loc-annual-2003` |\n| `validate_reference` | accepted_preservation_study | Require 1 Item(s) of accepted_preservation_study per distinct eligible scope and milestone and dated acceptance of the identified version. The supplier specimen numerator, presentation count and published collection treatment totals cannot determine that count. | `loc-paper-comparison` `loc-annual-2003` `ghgp-product-standard` |\n| `validate_coverage` | all inventory rows | Verify resource records, unit and site compatibility, positive denominator and separation of vendor preparation from later collection work. Report material missing quantities and identities explicitly and prevent claims of complete inventory where any such gap remains. | `loc-annual-2002` `loc-annual-2003` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 239
+              line: 9
+              column: 1
+            end:
+              offset: 311
+              line: 9
+              column: 73
+          text: "# Comparative research on nonliving biotechnology for paper preservation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24686
+              line: 243
+              column: 1
+            end:
+              offset: 24708
+              line: 243
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_6994"
+      source_span:
+        start:
+          offset: 8296
+          line: 74
+          column: 1
+        end:
+          offset: 8664
+          line: 74
+          column: 369
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_specimens"
+      identity_kind: "explicit"
+      unit_id: "normative_6994"
+      source_span:
+        start:
+          offset: 8665
+          line: 75
+          column: 1
+        end:
+          offset: 9165
+          line: 75
+          column: 501
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_6994"
+      source_span:
+        start:
+          offset: 9166
+          line: 76
+          column: 1
+        end:
+          offset: 9569
+          line: 76
+          column: 404
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6994"
+      source_span:
+        start:
+          offset: 9570
+          line: 77
+          column: 1
+        end:
+          offset: 9924
+          line: 77
+          column: 355
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_work"
+      identity_kind: "explicit"
+      unit_id: "normative_16671"
+      source_span:
+        start:
+          offset: 16784
+          line: 207
+          column: 1
+        end:
+          offset: 17161
+          line: 207
+          column: 378
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_16671"
+      source_span:
+        start:
+          offset: 17162
+          line: 208
+          column: 1
+        end:
+          offset: 17554
+          line: 208
+          column: 393
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_package"
+      identity_kind: "explicit"
+      unit_id: "normative_16671"
+      source_span:
+        start:
+          offset: 17555
+          line: 209
+          column: 1
+        end:
+          offset: 17995
+          line: 209
+          column: 441
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_application"
+      identity_kind: "explicit"
+      unit_id: "normative_24686"
+      source_span:
+        start:
+          offset: 24781
+          line: 247
+          column: 1
+        end:
+          offset: 25233
+          line: 247
+          column: 453
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_24686"
+      source_span:
+        start:
+          offset: 25234
+          line: 248
+          column: 1
+        end:
+          offset: 25619
+          line: 248
+          column: 386
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_24686"
+      source_span:
+        start:
+          offset: 25620
+          line: 249
+          column: 1
+        end:
+          offset: 25998
+          line: 249
+          column: 379
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6994"
+      source_span:
+        start:
+          offset: 6994
+          line: 59
+          column: 1
+        end:
+          offset: 7015
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6994"
+      source_span:
+        start:
+          offset: 7043
+          line: 63
+          column: 1
+        end:
+          offset: 8223
+          line: 70
+          column: 266
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16671"
+      source_span:
+        start:
+          offset: 16671
+          line: 203
+          column: 1
+        end:
+          offset: 16711
+          line: 203
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24686"
+      source_span:
+        start:
+          offset: 24686
+          line: 243
+          column: 1
+        end:
+          offset: 24708
+          line: 243
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:811888310a72a094c8a1609886141e09cbf7b2b1882b340aa28c7438b1fcc410"
+  generated_content_sha256: "sha256:a6419229d294dffe8cd8d322cf268c992d2bca0f5faa6ef9d1370de928463edc"

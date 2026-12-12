@@ -1,10 +1,1015 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81213"
-  title: "Research and development services in law"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-law"
+  classification_refs: "CPC 3.0 81213; narrower"
+  covered_products: "Externally commissioned original comparative doctrinal research on gaps or alternative approaches in cross-border private law, delivered in a versioned package"
+  excluded_products: "Case-specific legal practice; legal drafting and certification; legislation and policy implementation; stand-alone translation or database services; empirical-only legal studies; licensing of prior work"
+  representative_product: "One delivered comparative research package with a source register, comparative findings, assessed alternatives and stated limitations"
+  production_route: "Commission and scope, legal-source retrieval and comparison, expert review, synthesis and first qualifying handoff"
+  market_state: "Completed, identifiable version delivered to the named external recipient, with contractual acceptance where the commission requires it"
+functional_unit:
+  what: "Answer the agreed unresolved research question with a documented comparison of cross-border private law sources, gaps and alternatives"
+  how_much: "1 delivered comparative legal research package"
+  how_well: "Agreed coverage, dated and traceable legal authorities, reproducible comparison method, review disposition, documented uncertainty and delivery evidence"
+  how_long_or_cycle: "From first attributable work under the documented commission through the first qualifying handoff, plus linked treatment of waste caused by the work"
+  reference_flow_link: "legal_research_package"
+system_boundary:
+  rules:
+    - rule_id: source_boundary
+      applies_to: "comparative research and historical sources"
+      rule: "Treat pre-existing law, court decisions, literature and prior research as evidence. Include new retrieval, verification and analysis caused by this commission, including unsuccessful searches and revision work. Separate original publication, court activity, later law changes and downstream implementation from this service."
+      source_ids:
+        - ep-private-law-study-2012
+        - oecd-frascati-2015
+    - rule_id: comparative_scope
+      applies_to: "legal-source register and synthesis"
+      rule: "Set the question, legal systems, issue boundaries and law-as-of date before comparison. Preserve authority type and hierarchy, instrument or decision identifier, version and date, citation and territorial applicability. Test apparent gaps against exceptions, overlapping rules and residual national rules. Record inaccessible sources, translation uncertainty, competing authorities and contrary expert views. Distinguish a research finding from an option or recommendation."
+      source_ids:
+        - ep-private-law-study-2012
+        - ep-private-law-workshop-2014
+    - rule_id: handoff_boundary
+      applies_to: "provider, subcontractors and recipient"
+      rule: "Include attributable scoping, source work, synthesis, expert review and rework necessary for the first qualifying version. Include any acceptance steps required by the commission. Exclude separately commissioned summaries, subsequent workshops and updates, the recipient's ordinary use, and legislative approval or adoption."
+      source_ids:
+        - ep-private-law-study-2012
+        - ep-private-law-workshop-2014
+    - rule_id: supplier_boundary
+      applies_to: "equipment, facilities and externally supplied services"
+      rule: "Record actual material resources across participating work sites, including remote work and partner contributions. Identify separately attributable ICT equipment use, network services, facility heating, consumables and resulting treatment when material and outside included inventories. Give each additional exchange its own atomic row and use allocation and overlap checks before attribution."
+      source_ids:
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A documented external commission identifies a comparative research question, coverage and a distinct deliverable. Start with the first work attributable to that scope."
+  starting_condition_role: "Foreground production of new comparative legal research using existing sources, linked upstream supply and actual waste treatment"
+  product_classification_scope: "Externally commissioned comparative doctrinal research on cross-border private law within CPC 3.0 81213"
+  recursive_input_rule: "Represent an attributable supplier input with a scope-matched service inventory or with separately modelled supplier exchanges. Use one representation for the same coverage. Apply this also to documented in-kind partner work."
+  upstream_dataset_requirement: "Match the electricity market and voltage, transport mode and geography, legal-database service, storage scope, and other actual supplier and treatment interfaces. Retain a gap where no defensible dataset exists."
+  disclosure: "State the research and resource periods separately, research jurisdictions and actual work locations, version and handoff evidence, contribution and supply boundaries, explicit exclusions and unresolved inventory."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered comparative research package on cross-border private law"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "provider and external recipient"
+    - "commission scope and completion criteria"
+    - "research question and original contribution"
+    - "legal systems and topics covered"
+    - "law-as-of date and period"
+    - "source hierarchy with versions and access limits"
+    - "comparison method"
+    - "disagreements and uncertainty"
+    - "version and handoff date with recipient evidence"
+    - "contractual acceptance status"
+    - "work sites and dates"
+    - "supplier boundaries and allocation"
+    - "inventory gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "legal_research_package"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one qualifying package using cp_delivery, including all drafts and revisions needed for the same handoff."
+  - id: same_reference
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared research package count"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Aggregate per reference flow. Retain each exchange numerator in its declared unit."
+  - id: energy_unit
+    applies_to: "scoping_power; analysis_power; handoff_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert attributable electricity once using 1 kWh = 3.6 MJ. Retain original reading, site, period and basis of attribution."
+  - id: travel_unit
+    applies_to: "research_rail; research_air"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "passenger-km"
+    rule: "Sum completed route distance for attributable passengers and record shared-trip attribution. Match the supply dataset's distance basis without applying occupancy again."
+process_map:
+  - id: scoping
+    name: "Commission and study design"
+    inclusion: "required"
+    inclusion_condition: "Documented commission and attributable start of work"
+    role: "Fix the unresolved question, source coverage, work assignments and deliverable criteria"
+    quantitative_reference: "per reference flow"
+  - id: analysis
+    name: "Legal-source retrieval and comparative analysis"
+    inclusion: "required"
+    inclusion_condition: "Attributable work under the comparative remit"
+    role: "Retrieve and check authorities, compare jurisdictional coverage and alternatives, and integrate expert evidence"
+    quantitative_reference: "per reference flow"
+  - id: handoff
+    name: "Review, synthesis and qualifying delivery"
+    inclusion: "required"
+    inclusion_condition: "Completed deliverable with version-specific handoff evidence"
+    role: "Check authorities and conclusions, resolve or disclose review findings and transfer the complete package"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: scoping
+    label: "Commission and study design"
+    inputs:
+      product:
+        - row_id: scoping_power
+          role: "Study design electricity"
+          name: "Electricity supplied to research workspace"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable electricity for workstations and shared workspaces used to define the method and coordinate the project."
+          amount:
+            expression: "Use attributed scoping electricity from cp_scoping_energy and convert once to MJ."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_scoping_energy
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: analysis
+    label: "Legal-source retrieval and comparative analysis"
+    inputs:
+      product:
+        - row_id: analysis_power
+          role: "Comparative analysis electricity"
+          name: "Electricity supplied to research workspace"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable workstation and workspace electricity for searches, source verification and comparative analysis. Keep any separately metered or modelled supplier service outside this meter boundary."
+          amount:
+            expression: "Use attributed analysis electricity from cp_analysis_energy and convert once to MJ."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis_energy
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: expert_input
+          role: "External comparative expert contribution"
+          name: "External comparative legal research contribution"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the delivered contribution of an outside expert to the study. Record in-kind work using the same boundary as purchased work. If no suitable composite service inventory exists, model the contributor's resource exchanges directly and prevent overlap with the parent provider's records."
+          amount:
+            expression: "Count each attributable scoped contribution once using cp_expert. Link a service inventory only when its scope and unit match."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_expert
+              source_ids:
+                - ep-private-law-study-2012
+                - eu-pef-2021
+            ranges: []
+        - row_id: legal_database
+          role: "Legal database access"
+          name: "Hosted legal-database access service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include actual attributable hosted legal-database access used in research where material. Distinguish the access service from the legal texts themselves and from storage or network capacity already included in the service dataset."
+          amount:
+            expression: "Sum attributable access hours from cp_database and match the same access basis in the upstream service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_database
+              source_ids:
+                - ep-private-law-study-2012
+                - eu-pef-2021
+            ranges: []
+        - row_id: research_rail
+          role: "Passenger rail travel"
+          name: "Passenger railway transport"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Record actual, attributable rail trips for legal-source consultation or expert work before handoff. For trips serving several projects, assign the observed project share."
+          amount:
+            expression: "Sum attributable completed rail passenger-km using cp_rail."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rail
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: research_air
+          role: "Passenger air travel"
+          name: "Passenger air transport"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Record actual, attributable air travel where used for this commission. Record route and cabin class and exclude subsequent dissemination trips."
+          amount:
+            expression: "Sum attributable completed air passenger-km using cp_air."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: source_translation
+          role: "Source translation"
+          name: "Outsourced translation of a legal research source"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include a separately supplied translation needed to interpret named source material when used. Record the source-language word count and rights or access limits. A translation sold as the principal output lies outside this PCR."
+          amount:
+            expression: "Count delivered translation packages scoped by source and version using cp_translation. Treat word count as a workload driver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_translation
+              source_ids:
+                - unsd-cpc3-2025
+                - oecd-frascati-2015
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handoff
+    label: "Review, synthesis and qualifying delivery"
+    inputs:
+      product:
+        - row_id: handoff_power
+          role: "Review and handoff electricity"
+          name: "Electricity supplied to research workspace"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable electricity for citation and interpretation review, handling corrections, finalizing the version and completing handoff. Separate it from previous work with the time or submeter records."
+          amount:
+            expression: "Use attributed handoff electricity from cp_handoff_energy and convert once to MJ."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handoff_energy
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: project_storage
+          role: "Hosted project storage"
+          name: "Hosted project file storage service"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB-month"
+          description: "Include separately attributable hosted storage used for review and transfer up to handoff where material. Declare region, storage class and retention period. Keep any coverage already counted in another supplier inventory out of this row."
+          amount:
+            expression: "Sum actual project GB-month through handoff from cp_storage using the provider's stated GB-month basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: print_paper
+          role: "Office printing paper"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual material paper use attributable to reviewing, revising or delivering the package where paper is used. Estimate mass from recorded sheets only with verified sheet area and grammage for the same grade."
+          amount:
+            expression: "Use measured or verified converted paper mass from cp_print_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_print_paper
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: legal_research_package
+          role: "Delivered comparative legal research package"
+          name: "Delivered comparative research package on cross-border private law"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count the agreed study report with traceable sources and comparisons after verified recipient handoff. Record contractual acceptance separately when stipulated."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - ep-private-law-study-2012
+                - ep-private-law-workshop-2014
+            ranges: []
+      waste:
+        - row_id: waste_paper
+          role: "Waste office printing paper"
+          name: "Waste office printing paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include attributable discarded paper from the study and link the actual treatment route, including approved destruction if required for confidential material. Keep retained or delivered copies out of study-generated waste unless documented discard occurs within the study boundary."
+          amount:
+            expression: "Use attributable discarded paper mass from cp_waste_paper."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_paper
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_assignment
+    applies_to: "provider and partner resources"
+    rule: "Assign separately measured work, trips, supplies and equipment use to the relevant deliverable first. Deduplicate records across authors, partners and purchased service inventories. Count required revisions within the same output."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: shared_assignment
+    applies_to: "shared workspace, devices and supplier resources"
+    rule: "Split common resources by a measured causal driver for the same pool, site and period, such as attributable workstation operating time or serviced floor-area-hours for facility use. Use measured project work hours only where they represent the shared resource and explain the relationship. Reconcile allocated shares to the pool and disclose residual use and uncertainty."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: independent_outputs
+    applies_to: "distinct research deliverables and contract payments"
+    rule: "Assign separately commissioned outputs such as policy briefings independently. Separate project price, salaries, paid fees and in-kind valuations from physical exchange quantities. Use records and measured activity drivers to attribute environmental burdens."
+    source_ids:
+      - ep-private-law-briefing-2012
+      - ep-private-law-workshop-2014
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_scoping_energy
+      process_id: "scoping"
+      flow_role: "scoping electricity"
+      record_type: "meter and site log"
+      raw_fields: "meter, voltage, kWh, interval, work sites, causal driver and pool boundary"
+      collection_method: "Match meter or submeter and scoped work records. Assign the measured site or device share to scoping."
+      unit: "kWh"
+      frequency: "each metered interval"
+      temporal_coverage: "attributable scoping"
+      site_scope: "each actual workspace"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings and signed-off allocation records"
+    - protocol_id: cp_analysis_energy
+      process_id: "analysis"
+      flow_role: "analysis electricity"
+      record_type: "meter and site log"
+      raw_fields: "meter, voltage, kWh, interval, work sites, causal driver and supplier overlap"
+      collection_method: "Match meter or submeter and analysis records. Track shared sites and exclude already modelled supplier consumption."
+      unit: "kWh"
+      frequency: "each metered interval"
+      temporal_coverage: "attributable analysis"
+      site_scope: "provider and partner workspaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings, work logs and overlap reconciliation"
+    - protocol_id: cp_expert
+      process_id: "analysis"
+      flow_role: "expert contribution"
+      record_type: "work assignment and handoff record"
+      raw_fields: "provider, remit, jurisdiction, dates, contribution version, included inputs, activity records and supplier inventory scope"
+      collection_method: "Verify actual contribution and unit against assignment and project record. If needed collect disaggregated provider resources in their own units."
+      unit: "Item(s)"
+      frequency: "each contribution"
+      temporal_coverage: "attributable expert work through handoff"
+      site_scope: "expert production locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "assignment, contribution evidence and supplier inventory or disaggregated records"
+    - protocol_id: cp_database
+      process_id: "analysis"
+      flow_role: "database access"
+      record_type: "access log and service scope"
+      raw_fields: "provider, subscribed service, session, attributable use hours, geography and included infrastructure"
+      collection_method: "Reconcile usage to project sessions and a matching upstream access boundary."
+      unit: "h"
+      frequency: "each session or auditable billing interval"
+      temporal_coverage: "attributable research access"
+      site_scope: "actual supplier scope and user sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "access log or supplier statement and overlap check"
+    - protocol_id: cp_rail
+      process_id: "analysis"
+      flow_role: "rail travel"
+      record_type: "trip and attendance record"
+      raw_fields: "leg, mode, completed passenger count, route distance, purpose, dates and project share"
+      collection_method: "Match actual legs and study records and assign shared travel once."
+      unit: "passenger-km"
+      frequency: "each completed rail leg"
+      temporal_coverage: "attributable trips before handoff"
+      site_scope: "actual routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "journey evidence and source of route distance"
+    - protocol_id: cp_air
+      process_id: "analysis"
+      flow_role: "air travel"
+      record_type: "trip and attendance record"
+      raw_fields: "leg, cabin, completed passenger count, route distance, purpose, dates and project share"
+      collection_method: "Match actual tickets or equivalent completion records and study purpose."
+      unit: "passenger-km"
+      frequency: "each completed air leg"
+      temporal_coverage: "attributable trips before handoff"
+      site_scope: "actual routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "journey evidence, cabin and source of route distance"
+    - protocol_id: cp_translation
+      process_id: "analysis"
+      flow_role: "source translation"
+      record_type: "order and verified delivery"
+      raw_fields: "supplier, source and version, languages, word count, delivery and resource coverage"
+      collection_method: "Verify delivery against ordered scope and tie the translation to the source register."
+      unit: "Item(s)"
+      frequency: "each delivered translation"
+      temporal_coverage: "translation attributable to the package"
+      site_scope: "supplier work sites and covered services"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "order, versioned delivery and matching supplier inventory or disaggregated resources"
+    - protocol_id: cp_handoff_energy
+      process_id: "handoff"
+      flow_role: "review and handoff electricity"
+      record_type: "meter and site log"
+      raw_fields: "meter, voltage, kWh, interval, work sites, causal driver and pool boundary"
+      collection_method: "Assign recorded review and handoff work to measured site or device demand without overlap with scoping and analysis."
+      unit: "kWh"
+      frequency: "each metered interval"
+      temporal_coverage: "final review through qualifying handoff"
+      site_scope: "actual review and delivery work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "readings and phase-level allocation reconciliation"
+    - protocol_id: cp_storage
+      process_id: "handoff"
+      flow_role: "project file storage"
+      record_type: "project-tagged usage record"
+      raw_fields: "provider, storage class, region, covered dates, GB-month basis, replication and supplier coverage"
+      collection_method: "Reconcile usage with project storage records through the handoff cutoff."
+      unit: "GB-month"
+      frequency: "each supplier reporting interval"
+      temporal_coverage: "attributable staging and handoff"
+      site_scope: "hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier usage report and documented boundary"
+    - protocol_id: cp_print_paper
+      process_id: "handoff"
+      flow_role: "office printing paper"
+      record_type: "print and material records"
+      raw_fields: "grade, recycled content, measured mass or sheet count, verified sheet area and grammage"
+      collection_method: "Reconcile scoped use to print or issue logs by grade. If weighed mass is unavailable, convert sheets using verified area and grammage."
+      unit: "kg"
+      frequency: "each issue or print batch"
+      temporal_coverage: "attributable review and delivery"
+      site_scope: "sites printing project materials"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "print records, paper specification and conversion worksheet if used"
+    - protocol_id: cp_waste_paper
+      process_id: "handoff"
+      flow_role: "waste printing paper"
+      record_type: "waste collection and treatment records"
+      raw_fields: "source, waste mass, discard date, assigned share, treatment and any custody restrictions"
+      collection_method: "Match attributable paper waste to waste handling evidence and check against quantities issued, kept or delivered."
+      unit: "kg"
+      frequency: "each applicable collection"
+      temporal_coverage: "study-generated waste through linked treatment"
+      site_scope: "actual collection and treatment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "collected mass record and treatment or destruction evidence"
+    - protocol_id: cp_delivery
+      process_id: "handoff"
+      flow_role: "reference research package"
+      record_type: "commission and delivery record"
+      raw_fields: "recipient, scope and completion criteria, research question, source periods, report version, completeness, handoff date and evidence, stipulated sign-off"
+      collection_method: "Match the exact delivered version to the agreed criteria and recipient-facing record. Obtain evidence of authorized sign-off when required. Identify repeated copies and dependent translations by the same original package."
+      unit: "Item(s)"
+      frequency: "once per qualifying package"
+      temporal_coverage: "first attributable work through qualifying handoff"
+      site_scope: "provider and authorized recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "commission, versioned deliverable, recipient evidence and sign-off where stipulated"
+  calculation_rules:
+    - id: aggregate_reference
+      applies_to: "all inventory rows"
+      rule: "Sum attributable exchanges with matching flow and scope per reference flow. Keep unique records and original readings. Apply the electricity conversion in the measurement rules to the assigned electricity amount."
+      inputs:
+        - "cp_delivery and linked exchange records"
+      output: "inventory per delivered package"
+      source_ids:
+        - ep-private-law-study-2012
+        - eu-pef-2021
+    - id: paper_mass
+      applies_to: "print_paper"
+      rule: "If needed, compute kg as the recorded sheet count times the verified area in m² and grammage in g/m², divided by 1,000 g/kg. Apply separately by grade."
+      inputs:
+        - cp_print_paper
+      output: "office paper mass in kg"
+      source_ids:
+        - eu-pef-2021
+    - id: allocate_common
+      applies_to: "shared supplier and workspace pools"
+      rule: "Use the measured project driver share for the same pool and interval to assign the corresponding exchange. Reconcile assigned project quantities and other use to the source total."
+      inputs:
+        - "measured total"
+        - "project driver and total driver"
+      output: "attributable exchange amount"
+      source_ids:
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: research_trace
+      applies_to: "legal analysis"
+      requirement: "Trace principal comparisons to dated authorities in each covered system and preserve disagreements, exceptions and omissions. Distinguish research uncertainty from inventory uncertainty."
+      evidence: "Approved remit, versioned source register, comparative workpapers and review disposition"
+    - id: delivery_trace
+      applies_to: "reference package"
+      requirement: "Trace receipt of the completed version to the authorized recipient, with the commission's separate acceptance record when required."
+      evidence: "Dated version or checksum, handoff record and applicable sign-off"
+    - id: inventory_trace
+      applies_to: "foreground and supplier exchanges"
+      requirement: "Reconcile sites, periods, allocation, physical quantities and service boundaries. Distinguish demonstrated absence from an unresolved gap. Preserve evidence and uncertainty for each material amount."
+      evidence: "Meters, usage and travel records, supplier interfaces and allocation worksheets"
+validation_rules:
+  - rule_id: eligible_research
+    applies_to: "scope and intended use"
+    rule: "Require an externally scoped unresolved question and a documented original comparative analysis across specified legal systems. Reject routine lookup, legal advice for a live case, document drafting and stand-alone source services as reference outputs."
+    source_ids:
+      - unsd-cpc3-2025
+      - oecd-frascati-2015
+      - ep-private-law-study-2012
+  - rule_id: comparison_evidence
+    applies_to: "research content"
+    rule: "Require a law-as-of date, traceable authorities and comparable issue coverage. Require recorded treatment of opposing interpretations and missing material sources."
+    source_ids:
+      - ep-private-law-study-2012
+      - ep-private-law-workshop-2014
+  - rule_id: single_delivery
+    applies_to: "reference output and normalization"
+    rule: "Verify one agreed deliverable with its version, actual recipient handoff and applicable sign-off. Reconcile all rows per reference flow and prevent duplicate counts for copies, drafts and presentations. Keep legal or policy adoption separate from package delivery."
+    source_ids:
+      - ep-private-law-study-2012
+      - ep-private-law-workshop-2014
+      - eu-pef-2021
+  - rule_id: inventory_integrity
+    applies_to: "environmental inventory"
+    rule: "Check actual applicable sites and material exchange coverage, assignments that reconcile to shared pools, unique supplier boundaries and observable evidence for quantities. Treat missing material UUIDs, quantities or matching supply inventories as unresolved for dataset release. Historical study facts, labor hours and payments alone establish no environmental quantities."
+    source_ids:
+      - ep-private-law-study-2012
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Inventory of one completed commissioned comparative research package for an assessment with a matching research remit, production route and resource scope"
+  allowed_use: "Model procurement of a comparable external research service where jurisdiction coverage, work intensity, delivery conditions and upstream interfaces match or are adjusted with records"
+  excluded_use: "Current legal guidance; client representation, policy adoption or courts; generic cost-to-impact factors; translation, ordinary database provision or other unrelated research services"
+  required_metadata: "Qualifiers in Section 3, applied boundary, resolved exchange identities and units, inventory period, source references and allocation choices"
+  required_quality_disclosure: "Legal evidence coverage and as-of date, separate handoff and approval evidence, foreground and supplier coverage, material gaps and uncertainty, access restrictions and representativeness"
+  update_trigger: "Material change to the research scope, authorities or date limit, production method, delivery criteria, work sites, digital supply or material inventory evidence"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 explanatory notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 408, 410–411"
+    used_for: "Scope of 81213 and distinction from 821 legal services"
+  - id: "oecd-frascati-2015"
+    type: "official_guidance"
+    reference: "[OECD Frascati Manual 2015](https://doi.org/10.1787/9789264239012-en), §§ 2.5–2.21, 2.101–2.104, Table 2.2"
+    used_for: "Criteria for original R&D, treatment of routine collection in the social sciences and identification of law as a research field"
+  - id: "ep-private-law-study-2012"
+    type: "literature"
+    reference: "[European Parliament, A European Framework for Private International Law: Current Gaps and Future Perspectives](https://pure.uva.nl/ws/files/187043452/a_european_framework_for_private_international_law-gp_daily_WEB_BA0313690ENN_002.pdf), PE 462.487, IP/C/JURI/IC/2012-009, DOI 10.2861/42538, printed pp. 1–2, 7–9, 12–14, 21–22, §§ 2.6–2.7 and Part II"
+    used_for: "Commission and contractor, completed report, source and expert methods, comparative findings and alternatives. No per-package environmental values or contractual sign-off are supplied."
+  - id: "ep-private-law-workshop-2014"
+    type: "literature"
+    reference: "[European Parliament, Upcoming Issues of EU Law, workshop of 24 September 2014](https://www.europarl.europa.eu/document/activities/cont/201409/20140924ATT89662/20140924ATT89662EN.pdf#page=83), printed pp. 80–81, especially notes 2–4, and § 4.2"
+    used_for: "Presentation to JURI on 17 December 2012, subsequent reuse and distinction from the briefing note and cost analysis. Presentation evidence is distinct from contractual acceptance and legislative adoption."
+  - id: "ep-private-law-briefing-2012"
+    type: "literature"
+    reference: "[European Parliament, Current Gaps and Future Perspectives in European Private International Law](https://www.europarl.europa.eu/thinktank/en/document/IPOL-JURI_NT%282012%29462476), PE 462.476, cover and executive summary"
+    used_for: "Distinct briefing note that builds on the full commissioned study"
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng), Annex I §§ 3.2–3.3, 4.2, 4.4.2, 4.4.3, 4.5–4.6"
+    used_for: "Functional unit, boundary, inventory collection, energy, transport, shared-process allocation and data quality"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7148651a8a99eef227ea8ba1e5fd5314f4bbb64189e549ce341819ae72c45689"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7512"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7512
+          line: 61
+          column: 1
+        end:
+          offset: 10869
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A documented external commission identifies a comparative research question, coverage and a distinct deliverable. Start with the first work attributable to that scope. |\n| starting_condition_role | Foreground production of new comparative legal research using existing sources, linked upstream supply and actual waste treatment |\n| product_classification_scope | Externally commissioned comparative doctrinal research on cross-border private law within CPC 3.0 81213 |\n| recursive_input_rule | Represent an attributable supplier input with a scope-matched service inventory or with separately modelled supplier exchanges. Use one representation for the same coverage. Apply this also to documented in-kind partner work. |\n| upstream_dataset_requirement | Match the electricity market and voltage, transport mode and geography, legal-database service, storage scope, and other actual supplier and treatment interfaces. Retain a gap where no defensible dataset exists. |\n| disclosure | State the research and resource periods separately, research jurisdictions and actual work locations, version and handoff evidence, contribution and supply boundaries, explicit exclusions and unresolved inventory. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| source_boundary | comparative research and historical sources | Treat pre-existing law, court decisions, literature and prior research as evidence. Include new retrieval, verification and analysis caused by this commission, including unsuccessful searches and revision work. Separate original publication, court activity, later law changes and downstream implementation from this service. | ep-private-law-study-2012; oecd-frascati-2015 |\n| comparative_scope | legal-source register and synthesis | Set the question, legal systems, issue boundaries and law-as-of date before comparison. Preserve authority type and hierarchy, instrument or decision identifier, version and date, citation and territorial applicability. Test apparent gaps against exceptions, overlapping rules and residual national rules. Record inaccessible sources, translation uncertainty, competing authorities and contrary expert views. Distinguish a research finding from an option or recommendation. | ep-private-law-study-2012; ep-private-law-workshop-2014 |\n| handoff_boundary | provider, subcontractors and recipient | Include attributable scoping, source work, synthesis, expert review and rework necessary for the first qualifying version. Include any acceptance steps required by the commission. Exclude separately commissioned summaries, subsequent workshops and updates, the recipient's ordinary use, and legislative approval or adoption. | ep-private-law-study-2012; ep-private-law-workshop-2014 |\n| supplier_boundary | equipment, facilities and externally supplied services | Record actual material resources across participating work sites, including remote work and partner contributions. Identify separately attributable ICT equipment use, network services, facility heating, consumables and resulting treatment when material and outside included inventories. Give each additional exchange its own atomic row and use allocation and overlap checks before attribution. | eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 9
+              column: 1
+            end:
+              offset: 289
+              line: 9
+              column: 64
+          text: "# Commissioned comparative research on cross-border private law"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7512
+              line: 61
+              column: 1
+            end:
+              offset: 7533
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21629"
+      family: "allocation"
+      span:
+        start:
+          offset: 21629
+          line: 295
+          column: 1
+        end:
+          offset: 22920
+          line: 303
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_assignment | provider and partner resources | Assign separately measured work, trips, supplies and equipment use to the relevant deliverable first. Deduplicate records across authors, partners and purchased service inventories. Count required revisions within the same output. | eu-pef-2021 |\n| shared_assignment | shared workspace, devices and supplier resources | Split common resources by a measured causal driver for the same pool, site and period, such as attributable workstation operating time or serviced floor-area-hours for facility use. Use measured project work hours only where they represent the shared resource and explain the relationship. Reconcile allocated shares to the pool and disclose residual use and uncertainty. | eu-pef-2021 |\n| independent_outputs | distinct research deliverables and contract payments | Assign separately commissioned outputs such as policy briefings independently. Separate project price, salaries, paid fees and in-kind valuations from physical exchange quantities. Use records and measured activity drivers to attribute environmental burdens. | ep-private-law-briefing-2012; ep-private-law-workshop-2014; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 9
+              column: 1
+            end:
+              offset: 289
+              line: 9
+              column: 64
+          text: "# Commissioned comparative research on cross-border private law"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21629
+              line: 295
+              column: 1
+            end:
+              offset: 21669
+              line: 295
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31089"
+      family: "validation"
+      span:
+        start:
+          offset: 31089
+          line: 338
+          column: 1
+        end:
+          offset: 32680
+          line: 347
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| eligible_research | scope and intended use | Require an externally scoped unresolved question and a documented original comparative analysis across specified legal systems. Reject routine lookup, legal advice for a live case, document drafting and stand-alone source services as reference outputs. | unsd-cpc3-2025; oecd-frascati-2015; ep-private-law-study-2012 |\n| comparison_evidence | research content | Require a law-as-of date, traceable authorities and comparable issue coverage. Require recorded treatment of opposing interpretations and missing material sources. | ep-private-law-study-2012; ep-private-law-workshop-2014 |\n| single_delivery | reference output and normalization | Verify one agreed deliverable with its version, actual recipient handoff and applicable sign-off. Reconcile all rows per reference flow and prevent duplicate counts for copies, drafts and presentations. Keep legal or policy adoption separate from package delivery. | ep-private-law-study-2012; ep-private-law-workshop-2014; eu-pef-2021 |\n| inventory_integrity | environmental inventory | Check actual applicable sites and material exchange coverage, assignments that reconcile to shared pools, unique supplier boundaries and observable evidence for quantities. Treat missing material UUIDs, quantities or matching supply inventories as unresolved for dataset release. Historical study facts, labor hours and payments alone establish no environmental quantities. | ep-private-law-study-2012; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 9
+              column: 1
+            end:
+              offset: 289
+              line: 9
+              column: 64
+          text: "# Commissioned comparative research on cross-border private law"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31089
+              line: 338
+              column: 1
+            end:
+              offset: 31111
+              line: 338
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "source_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7512"
+      source_span:
+        start:
+          offset: 8897
+          line: 76
+          column: 1
+        end:
+          offset: 9337
+          line: 76
+          column: 441
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "comparative_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7512"
+      source_span:
+        start:
+          offset: 9338
+          line: 77
+          column: 1
+        end:
+          offset: 9931
+          line: 77
+          column: 594
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "handoff_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7512"
+      source_span:
+        start:
+          offset: 9932
+          line: 78
+          column: 1
+        end:
+          offset: 10378
+          line: 78
+          column: 447
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "supplier_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7512"
+      source_span:
+        start:
+          offset: 10379
+          line: 79
+          column: 1
+        end:
+          offset: 10867
+          line: 79
+          column: 489
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_21629"
+      source_span:
+        start:
+          offset: 21742
+          line: 299
+          column: 1
+        end:
+          offset: 22043
+          line: 299
+          column: 302
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_21629"
+      source_span:
+        start:
+          offset: 22044
+          line: 300
+          column: 1
+        end:
+          offset: 22504
+          line: 300
+          column: 461
+    - pointer: "/allocation_rules/2"
+      rule_id: "independent_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_21629"
+      source_span:
+        start:
+          offset: 22505
+          line: 301
+          column: 1
+        end:
+          offset: 22918
+          line: 301
+          column: 414
+    - pointer: "/validation_rules/0"
+      rule_id: "eligible_research"
+      identity_kind: "explicit"
+      unit_id: "normative_31089"
+      source_span:
+        start:
+          offset: 31184
+          line: 342
+          column: 1
+        end:
+          offset: 31549
+          line: 342
+          column: 366
+    - pointer: "/validation_rules/1"
+      rule_id: "comparison_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_31089"
+      source_span:
+        start:
+          offset: 31550
+          line: 343
+          column: 1
+        end:
+          offset: 31816
+          line: 343
+          column: 267
+    - pointer: "/validation_rules/2"
+      rule_id: "single_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_31089"
+      source_span:
+        start:
+          offset: 31817
+          line: 344
+          column: 1
+        end:
+          offset: 32211
+          line: 344
+          column: 395
+    - pointer: "/validation_rules/3"
+      rule_id: "inventory_integrity"
+      identity_kind: "explicit"
+      unit_id: "normative_31089"
+      source_span:
+        start:
+          offset: 32212
+          line: 345
+          column: 1
+        end:
+          offset: 32678
+          line: 345
+          column: 467
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7512"
+      source_span:
+        start:
+          offset: 7512
+          line: 61
+          column: 1
+        end:
+          offset: 7533
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7512"
+      source_span:
+        start:
+          offset: 7561
+          line: 65
+          column: 1
+        end:
+          offset: 8824
+          line: 72
+          column: 231
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21629"
+      source_span:
+        start:
+          offset: 21629
+          line: 295
+          column: 1
+        end:
+          offset: 21669
+          line: 295
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31089"
+      source_span:
+        start:
+          offset: 31089
+          line: 338
+          column: 1
+        end:
+          offset: 31111
+          line: 338
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7148651a8a99eef227ea8ba1e5fd5314f4bbb64189e549ce341819ae72c45689"
+  generated_content_sha256: "sha256:fcc202b6bb15ed3a780b0b906b81774a8f5186a65c2e691e039ac57aff0fe56f"

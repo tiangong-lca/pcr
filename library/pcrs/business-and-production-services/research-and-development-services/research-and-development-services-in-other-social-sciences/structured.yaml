@@ -1,10 +1,927 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81219"
-  title: "Research and development services in other social sciences"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-other-social-sciences"
+  classification_refs: "CPC 3.0 81219 Research and development services in other social sciences, narrower scope"
+  covered_products: "Externally supplied original comparative cohort population projection research for one declared scope, delivered as a versioned, recipient-accepted evidence package"
+  excluded_products: "Census and survey production, routine statistics and education, adjacent research categories and downstream activities listed in section 1"
+  representative_product: "One accepted original comparative cohort population projection package containing base and comparison scenario results and supporting evidence"
+  production_route: "Define the research scope → prepare authorized aggregate inputs → conduct and check original comparative analysis → deliver the versioned package for acceptance"
+  market_state: "Supplied research service at documented acceptance by the distinct recipient"
+functional_unit:
+  what: "Produce and deliver an original comparative cohort population projection research package to the distinct recipient"
+  how_much: "1 accepted projection package for one independently scoped research deliverable"
+  how_well: "Deliver the base and comparison scenarios with common scope or declared exceptions, traceable input versions and assumptions, quality checks, uncertainty and limitations, and a durable recipient acceptance record matching the package version"
+  how_long_or_cycle: "From provider initiation of the scoped research to recipient acceptance. Record the observation window, projection baseline and horizon, and actual production and acceptance dates separately."
+  reference_flow_link: "accepted_projection_package"
+system_boundary:
+  rules:
+    - rule_id: sb_prepare
+      applies_to: "scope_preparation"
+      rule: "Include research-specific scoping, permissions, selection, receipt and harmonization of authorized aggregate observations and checks for comparability and coverage. Exclude the original production of census, survey and administrative records. Include only any incremental extraction or preparation purchased or performed for this scope."
+      source_ids:
+        - pew-2015-projection-methods
+        - unsd-cpc3-81219
+    - rule_id: sb_model
+      applies_to: "projection_analysis"
+      rule: "Include the provider's design, adaptation, checked base and comparison scenarios, verification, corrections and unsuccessful or repeated runs attributable to the accepted scope. Record the analytic contribution and supplier boundaries explicitly when recipient and provider share a project."
+      source_ids:
+        - pew-2015-projection-report
+        - pew-2015-projection-methods
+        - cordis-cohort-241003
+    - rule_id: sb_handoff
+      applies_to: "acceptance_handoff"
+      rule: "Include provider-side checks, documentation, approved transfer and revisions through recipient acceptance, and actual material disposition in this interval. Exclude unrelated recipient data work, layout, publicity and subsequent public distribution, downstream policy action and independent post-acceptance applications. Disclose any post-acceptance retention required by the service terms separately."
+      source_ids:
+        - pew-2015-projection-report
+        - ec-pef-2021
+    - rule_id: sb_exchange
+      applies_to: "all covered phases"
+      rule: "Keep observed population values, projected populations, demographic rates, grant amounts and service fees outside the physical exchange totals. Account for actual research resources with matched units and evidence. The research geography does not determine the geography of electricity or hosted services."
+      source_ids:
+        - pew-2015-projection-methods
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "A distinct recipient agrees to a defined comparative cohort research contribution and existing observations are available for authorized aggregate use."
+  starting_condition_role: "Treat the agreed scope and existing population observations as starting conditions. Include the provider's research-specific selection, authorized preparation and analysis."
+  product_classification_scope: "Original comparative cohort population projection research for an external recipient through recorded acceptance"
+  recursive_input_rule: "Use one study identifier across provider and partners. Link a purchased modeling or research component once and reconcile tasks and exchanges against the provider inventory for the exact component and version. Internal transfers use stage identifiers within the same scope."
+  upstream_dataset_requirement: "Verify technology, geography, period, service unit and supplier scope before linking power, equipment, hosting, materials or treatment. State infrastructure, energy, replication, cooling or other material components already represented by each supplier."
+  disclosure: "Record provider and recipient roles, observed and modeled windows, phase and site coverage, supplier scope and resource gaps. Show where the declared handoff ends and identify any separately required retention."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted original comparative cohort population projection package"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Provider and distinct recipient"
+    - "deliverable scope and unresolved question"
+    - "population and cohort definitions"
+    - "included geography and exclusions"
+    - "aggregate observation window and input versions"
+    - "projection baseline and horizon"
+    - "base and comparison scenario identifiers and assumptions"
+    - "deliverable version and acceptance evidence"
+    - "study-specific supplier roles and inventory coverage"
+    - "aggregate-use permissions and limitations"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_package_count
+    applies_to: "accepted_projection_package"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count each unique accepted scope once using the matching package version and recipient record from cp_acceptance. A corrected version for the same scope replaces the prior version."
+  - id: measure_electricity
+    applies_to: "preparation_electricity, modeling_electricity, handoff_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use measured or physically attributed delivered electricity by site and phase. Convert 1 kWh to 3.6 MJ where the linked dataset requires it. Reconcile device, whole-site and supplier readings before normalization."
+  - id: measure_compute
+    applies_to: "hosted_projection_compute"
+    required_property_ref:
+      name: "Virtual processor time"
+      uuid: ""
+    required_unit: "vCPU·h"
+    rule: "Sum attributed allocated virtual processors multiplied by recorded runtime in hours within the supplier's documented service boundary. Run count, billing total and physical processor time cannot substitute for this measure."
+  - id: measure_storage
+    applies_to: "hosted_projection_storage"
+    required_property_ref:
+      name: "Occupied data volume over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Sum occupied decimal GB multiplied by measured hours over intervals and apply only evidenced replication outside the supplier's unit boundary. Quota or instantaneous file size alone is insufficient."
+process_map:
+  - id: scope_preparation
+    name: "Scope definition and aggregate input preparation"
+    inclusion: "required"
+    inclusion_condition: "From agreed study initiation"
+    role: "Define unknowns and scope, approve aggregate intake and prepare inputs"
+    quantitative_reference: "Preparation record linked to accepted study scope"
+  - id: projection_analysis
+    name: "Comparative cohort projection analysis"
+    inclusion: "required"
+    inclusion_condition: "Across base and comparison scenarios and provider corrections"
+    role: "Produce and check original scenario analysis and preserve versioned evidence"
+    quantitative_reference: "Run and review records linked to accepted study scope"
+  - id: acceptance_handoff
+    name: "Versioned handoff and recipient acceptance"
+    inclusion: "required"
+    inclusion_condition: "Through documented acceptance of the scoped contribution"
+    role: "Verify deliverables, transfer approved evidence, track dispositions and obtain acceptance"
+    quantitative_reference: "accepted_projection_package"
+process_inventory:
+  - id: scope_preparation
+    label: "Scope definition and aggregate input preparation"
+    inputs:
+      product:
+        - row_id: preparation_electricity
+          role: "Preparation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable electricity for research-specific preparation at confirmed low-voltage interfaces."
+          amount:
+            expression: "Sum eligible measured or physically attributed electricity at preparation sites."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_preparation_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: projection_analysis
+    label: "Comparative cohort projection analysis"
+    inputs:
+      product:
+        - row_id: modeling_electricity
+          role: "Modeling electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity used for provider-operated modeling and checks outside hosting supplier coverage."
+          amount:
+            expression: "Sum eligible measured or physically attributed modeling electricity by site and separate supplier-covered demand."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_modeling_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: modeling_workstation
+          role: "Attributed modeling workstation"
+          name: "Desktop workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the use share of a provider-operated desktop workstation's production only when documented and outside a linked service or infrastructure dataset."
+          amount:
+            expression: "For each physical workstation multiply its count by eligible active device hours divided by evidenced total lifetime active hours. Keep actual operating electricity separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_workstation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_projection_compute
+          role: "Purchased hosted projection compute"
+          name: "Hosted virtual compute instance service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU·h"
+          description: "Include actual virtual compute service bought for projection workloads within the evidenced service scope."
+          amount:
+            expression: "Sum verified allocated vCPU and runtime products for eligible jobs by instance and provider region."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted_compute
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_projection_storage
+          role: "Purchased hosted projection storage"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Occupied data volume over time / GB·h"
+          description: "Include actual separately covered persistent storage provision for eligible research evidence, files and versions."
+          amount:
+            expression: "Sum eligible occupied volume-time by site and account for replication once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: acceptance_handoff
+    label: "Versioned handoff and recipient acceptance"
+    inputs:
+      product:
+        - row_id: handoff_electricity
+          role: "Handoff electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed low-voltage electricity attributable to final review, approved transfer and acceptance corrections."
+          amount:
+            expression: "Sum eligible measured or physically attributed electricity by handoff site, reconciled against earlier phases and linked services."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handoff_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: handoff_paper
+          role: "Handoff paper"
+          name: "Uncoated office paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include this grade of paper when used for the provider's in-scope review or delivery and outside a third-party print dataset."
+          amount:
+            expression: "Sum measured net mass or derive it using sheet count, sheet area and documented grammage for the actual grade."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_projection_package
+          role: "Accepted original comparative projection package"
+          name: "Accepted original comparative cohort population projection package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one version-matched accepted scope from the provider to the distinct recipient."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - pew-2015-projection-report
+            ranges: []
+      waste:
+        - row_id: discarded_handoff_paper
+          role: "Separately discarded office paper"
+          name: "Discarded uncoated office paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include this separately tracked stream when actually discarded during in-scope review and handoff."
+          amount:
+            expression: "Use weighed or records-based attributable paper mass and document the receiving treatment route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_disposition
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_direct
+    applies_to: "single deliverable and separate scope"
+    rule: "Assign measured dedicated activity, corrections and failed runs directly to the research scope that caused them. Treat the documented scenarios and evidence formats as parts of that scope. For distinct deliverables, subdivide by traceable activity first."
+    source_ids:
+      - pew-2015-projection-report
+      - ec-pef-2021
+  - rule_id: alloc_shared
+    applies_to: "shared sites, assets and services"
+    rule: "For residual shared exchanges, use a causal physical driver covering the same equipment, sites and period, such as measured task energy, occupied area-time for shared room services, device-hours within documented lifetime activity or workload telemetry for the relevant provider unit. Record the numerator and denominator, reconcile the parts to the total and assess sensitivity where the choice matters. Scope and procurement records identify work and supplier coverage. Grant totals, price, publication pages and country counts provide no physical allocation basis."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_reuse
+    applies_to: "inputs, software and reused evidence"
+    rule: "Carry forward scope-matched attributable share where a documented shared study asset serves multiple independent deliverables. Include actual adaptation and operation for this service. Keep routine source data generation and unrelated historical development outside the foreground. If allocation or supplier overlap remains unresolved, flag the affected inventory and withhold a completeness claim."
+    source_ids:
+      - pew-2015-projection-methods
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_preparation_power
+      process_id: "scope_preparation"
+      flow_role: "preparation_electricity"
+      record_type: "Meter and activity ledger"
+      raw_fields: "site, meter boundary, supply interface, interval, kWh, eligible share"
+      collection_method: "Capture meter readings and reconcile phase-level attribution with device or site activity records. Deduplicate intervals and apply supported physical shares."
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Scope initiation to prepared input freeze, including corrections assigned to this phase"
+      site_scope: "Actual preparation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration or utility record and activity log"
+    - protocol_id: cp_modeling_power
+      process_id: "projection_analysis"
+      flow_role: "modeling_electricity"
+      record_type: "Meter and activity ledger"
+      raw_fields: "site, meter boundary, supply interface, interval, kWh, activity and supplier coverage"
+      collection_method: "Reconcile provider-operated modeling consumption with site meters and supplier exclusions. Assign attributable intervals once across phases."
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Eligible analysis and corrections through acceptance"
+      site_scope: "Actual local modeling sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and run logs and scope reconciliation"
+    - protocol_id: cp_workstation
+      process_id: "projection_analysis"
+      flow_role: "modeling_workstation"
+      record_type: "Asset register and usage logs"
+      raw_fields: "asset identifier, configuration, eligible active hours, lifetime active hours, linked dataset scope"
+      collection_method: "Verify asset identity and lifetime hours and link attributable use logs. Sum verified asset production shares by configuration."
+      unit: "Item(s)"
+      frequency: "Per asset and study scope"
+      temporal_coverage: "Eligible analysis through acceptance"
+      site_scope: "Actual provider-operated workstation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset and activity register with lifetime and supplier evidence"
+    - protocol_id: cp_hosted_compute
+      process_id: "projection_analysis"
+      flow_role: "hosted_projection_compute"
+      record_type: "Provider workload ledger"
+      raw_fields: "study key, instance class, region, allocated vCPU, start and stop, supplier coverage"
+      collection_method: "Export workload telemetry and reconcile it to provider service scope. Sum vCPU multiplied by hours for eligible jobs including attributable retries."
+      unit: "vCPU·h"
+      frequency: "Each eligible job"
+      temporal_coverage: "Actual compute intervals through acceptance"
+      site_scope: "Actual hosted region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Job logs, service specifications and usage reconciliation"
+    - protocol_id: cp_hosted_storage
+      process_id: "projection_analysis"
+      flow_role: "hosted_projection_storage"
+      record_type: "Provider storage ledger"
+      raw_fields: "study key, region, occupied GB, interval, replication, provider unit"
+      collection_method: "Export occupied-volume intervals and confirm included copies against supplier terms. Sum occupied GB multiplied by elapsed hours without duplicating included replicas."
+      unit: "GB·h"
+      frequency: "Each measured interval"
+      temporal_coverage: "In-scope occupancy through acceptance"
+      site_scope: "Actual hosted region and service tier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage export and provider replication description"
+    - protocol_id: cp_handoff_power
+      process_id: "acceptance_handoff"
+      flow_role: "handoff_electricity"
+      record_type: "Meter and activity ledger"
+      raw_fields: "site, meter boundary, supply interface, interval, kWh, eligible share"
+      collection_method: "Reconcile review and transfer with electricity records across stages and supplier boundaries. Deduplicate intervals and apply supported physical shares."
+      unit: "kWh"
+      frequency: "Each measured interval"
+      temporal_coverage: "Final review, corrections and transfer through acceptance"
+      site_scope: "Actual provider handoff sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter records, handoff activity and boundary reconciliation"
+    - protocol_id: cp_paper
+      process_id: "acceptance_handoff"
+      flow_role: "handoff_paper"
+      record_type: "Material use record"
+      raw_fields: "paper grade, mass or sheets, sheet area, grammage, job and supplier scope"
+      collection_method: "Weigh or reconcile print job counts with the actual material specification. Sum net mass used by grade and reconcile waste and delivery."
+      unit: "kg"
+      frequency: "Per eligible print job"
+      temporal_coverage: "Review and handoff through acceptance"
+      site_scope: "Actual provider print site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Grade specification, count or mass record and print job evidence"
+    - protocol_id: cp_paper_disposition
+      process_id: "acceptance_handoff"
+      flow_role: "discarded_handoff_paper"
+      record_type: "Waste disposition record"
+      raw_fields: "paper grade, weight, allocated study share, date, receiver and route"
+      collection_method: "Weigh or reconcile verified disposition mass to segregated collection records. Sum attributable transfer mass without duplicate collection and treatment accounting."
+      unit: "kg"
+      frequency: "Per disposal transfer"
+      temporal_coverage: "Actual disposition through acceptance"
+      site_scope: "Generating site and documented receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Waste transfer record and weighed mass or justified share"
+    - protocol_id: cp_acceptance
+      process_id: "acceptance_handoff"
+      flow_role: "accepted_projection_package"
+      record_type: "Versioned handoff and recipient record"
+      raw_fields: "scope key, provider, recipient, geographic and cohort coverage, observation and projection windows, scenarios, version, quality review, acceptance date and evidence"
+      collection_method: "Match recipient confirmation or equivalent durable acceptance to the scoped deliverable and version using an aggregate-safe index. Count one qualifying accepted scope, reconciling copies and replacements."
+      unit: "Item(s)"
+      frequency: "Each proposed acceptance"
+      temporal_coverage: "Agreement through accepted handoff"
+      site_scope: "Performing organizations and recipient handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched recipient record, versioned contents index and approved access record"
+  calculation_rules:
+    - id: calc_scope_count
+      applies_to: "Accepted scoped output"
+      rule: "Count eligible unique accepted scope keys with a matching accepted version once. A rejected or incomplete package contributes no accepted output."
+      inputs:
+        - "cp_acceptance and verified deliverable records"
+      output: "Accepted output count in Item(s)"
+      source_ids:
+        - pew-2015-projection-report
+    - id: calc_shared_share
+      applies_to: "Shared physical activities"
+      rule: "Multiply a finite shared quantity by the eligible evidenced driver divided by the positive matching total driver. Use the same boundary and unit for both driver values. Shares must fall within zero and one and reconcile to the source total across the included and separately attributed activity."
+      inputs:
+        - "Meter or supplier total and matched causal activity ledger"
+      output: "Attributed exchange in its physical unit"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_hosted_usage
+      applies_to: "Purchased compute and storage"
+      rule: "Sum allocated vCPU multiplied by hours for eligible jobs and separately sum occupied decimal GB multiplied by elapsed hours for eligible intervals. Count each supplier-covered instance, interval and replica once."
+      inputs:
+        - "cp_hosted_compute and cp_hosted_storage"
+      output: "vCPU·h and GB·h per eligible scope"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_per_reference_flow
+      applies_to: "All physical exchanges"
+      rule: "Divide each attributable total by the positive count of matched accepted packages after subdivision or allocation. For one accepted package the denominator is 1 Item(s). Retain each exchange's numerator unit. A zero accepted count precludes per-package reporting for that scope."
+      inputs:
+        - "Matched accepted scope count and reconciled attributed exchange totals"
+      output: "Exchange quantities per 1 accepted package"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_projection
+      applies_to: "Research contribution"
+      requirement: "Distinguish observed inputs from scenario outputs. Document cohort and geographic comparability, assumption changes, source gaps, quality checks and uncertainty."
+      evidence: "Versioned aggregate source index, assumptions, scenario coverage, limitations and check results"
+    - id: dq_provenance
+      applies_to: "Source authorization and disclosure"
+      requirement: "Verify permissions for aggregate analysis and handoff. Use aggregate-safe evidence references and suppress restricted details."
+      evidence: "Authorization ledger and review of use, disclosure risk and scope"
+    - id: dq_roles_and_acceptance
+      applies_to: "Provider and recipient"
+      requirement: "Identify who performed each material task and preserve distinct receipt and acceptance evidence for the exact scope and version. Public use alone does not establish contractual or financial acceptance."
+      evidence: "Scope agreement, role register, handoff receipt and recipient acceptance record"
+    - id: dq_resources
+      applies_to: "Physical inventory"
+      requirement: "Document study and physical site dates, upstream match, allocation evidence, material omissions and actual disposition. Record missing or unmatched services and amounts as gaps."
+      evidence: "Reconciled meter, asset, supplier, delivery and disposition records"
+validation_rules:
+  - rule_id: val_scope
+    applies_to: "Research category"
+    rule: "Require a documented novel demographic question or inference, a defined aggregate cohort population and geographic scope and at least one substantive comparison to a base scenario. Route a separate census, healthcare, epidemiological, education, spatial planning or routine statistics service elsewhere."
+    source_ids:
+      - unsd-cpc3-81219
+      - oecd-frascati-2015
+      - pew-2015-projection-methods
+  - rule_id: val_acceptance
+    applies_to: "Reference flow and package"
+    rule: "Require an identifiable provider contribution, distinct recipient, matched deliverable version and documented recipient acceptance. Reject duplicate versions, copies and scenario runs as separate outputs for the same scope."
+    source_ids:
+      - pew-2015-projection-report
+      - cordis-cohort-241003
+  - rule_id: val_evidence
+    applies_to: "Aggregate evidence"
+    rule: "Require authorized input provenance, population and cohort coverage, observation and modeled windows, quality checks and limitations. Keep restricted records, executable demographic reproduction instructions and individual attributes outside the LCA evidence package."
+    source_ids:
+      - pew-2015-projection-methods
+  - rule_id: val_reconciliation
+    applies_to: "Inventory and completeness"
+    rule: "Verify nonnegative, finite quantities and compatible units, attributable scope and positive count for normalization. Check duplicate physical exchanges across stages, providers and services. Reject completeness claims with unresolved material quantities, supplier coverage or identities."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory of production and accepted handoff of one original comparative cohort population projection research package"
+  downstream_use: "Model the scoped contribution as a purchased research service after verifying scope, geography, quality and supplier coverage"
+  allowed_use: "Compare resource burdens of similarly bounded research packages after checking observation and projection coverage and methodology comparability"
+  excluded_use: "Forecasting populations, assessing people, interpreting religious beliefs, evaluating health or policy outcomes, and claiming performance of census, publishing or unrelated research services"
+  required_metadata: "Reference qualifier set, site and supply periods, provider and recipient role boundary, acceptance and deliverable version, record sources and inventory links"
+  required_quality_disclosure: "Observation versus modeled values, provenance and limitations, shared burden and supplier coverage, gaps, data quality and any separate retention"
+  update_trigger: "Change in accepted research scope or reference count, population or projection definition, provider site or supplier coverage, or evidence affecting material inventory"
+data_sources:
+  - id: "unsd-cpc3-81219"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, p. 409](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=409)"
+    used_for: "Includes demography in the broader other social-science research subclass."
+  - id: "pew-2015-projection-report"
+    type: "literature"
+    reference: "[Pew Research Center, 2 April 2015, The Future of World Religions, pp. 21 and 183–185](https://assets.pewresearch.org/wp-content/uploads/sites/11/2015/03/PF_15.04.02_ProjectionsFullReport.pdf#page=21)"
+    used_for: "Credits the IIASA provider's separate contribution and shows recipient use in an identified edition with base and alternative scenarios."
+  - id: "pew-2015-projection-methods"
+    type: "literature"
+    reference: "[Pew Research Center, 2 April 2015, Appendix A, Projection Method, Assumptions and Disclaimers](https://www.pewresearch.org/religion/2015/04/02/appendix-a-methodology-2-3/)"
+    used_for: "Establishes the actual contribution and geotemporal coverage, and distinguishes historical inputs, modeled scenarios and limitations."
+  - id: "cordis-cohort-241003"
+    type: "official_guidance"
+    reference: "[European Commission CORDIS, COHORT final report, grant 241003, standalone description and outcomes](https://cordis.europa.eu/project/id/241003/reporting)"
+    used_for: "Identifies IIASA as coordinator and reports the completed cohort projections and Pew collaboration."
+  - id: "wic-2022-cohort"
+    type: "literature"
+    reference: "[Wittgenstein Centre, Report of Activities 2018–2022, p. 31, Past ERC Grant](https://www.wittgensteincentre.org/Jacomo/upload/about/wic_report_2022.pdf#page=31)"
+    used_for: "Corroborates COHORT grant identity and the population dynamics and projection research purpose, including other work outside the service scope."
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD, Frascati Manual 2015, chapter 2](https://doi.org/10.1787/9789264239012-en)"
+    used_for: "Supports distinction between original R&D and routine statistical work."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 3 and 4](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Supports functional unit and system boundary, inventory quality and allocation principles. Supplies no study-specific amounts."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:85d54aa4dd1e8160ac09788fb8e3bdcce6a427725464e015f16c3729a9257150"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7805"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7805
+          line: 61
+          column: 1
+        end:
+          offset: 11039
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A distinct recipient agrees to a defined comparative cohort research contribution and existing observations are available for authorized aggregate use. |\n| starting_condition_role | Treat the agreed scope and existing population observations as starting conditions. Include the provider's research-specific selection, authorized preparation and analysis. |\n| product_classification_scope | Original comparative cohort population projection research for an external recipient through recorded acceptance |\n| recursive_input_rule | Use one study identifier across provider and partners. Link a purchased modeling or research component once and reconcile tasks and exchanges against the provider inventory for the exact component and version. Internal transfers use stage identifiers within the same scope. |\n| upstream_dataset_requirement | Verify technology, geography, period, service unit and supplier scope before linking power, equipment, hosting, materials or treatment. State infrastructure, energy, replication, cooling or other material components already represented by each supplier. |\n| disclosure | Record provider and recipient roles, observed and modeled windows, phase and site coverage, supplier scope and resource gaps. Show where the declared handoff ends and identify any separately required retention. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_prepare` | scope_preparation | Include research-specific scoping, permissions, selection, receipt and harmonization of authorized aggregate observations and checks for comparability and coverage. Exclude the original production of census, survey and administrative records. Include only any incremental extraction or preparation purchased or performed for this scope. | `pew-2015-projection-methods`, `unsd-cpc3-81219` |\n| `sb_model` | projection_analysis | Include the provider's design, adaptation, checked base and comparison scenarios, verification, corrections and unsuccessful or repeated runs attributable to the accepted scope. Record the analytic contribution and supplier boundaries explicitly when recipient and provider share a project. | `pew-2015-projection-report`, `pew-2015-projection-methods`, `cordis-cohort-241003` |\n| `sb_handoff` | acceptance_handoff | Include provider-side checks, documentation, approved transfer and revisions through recipient acceptance, and actual material disposition in this interval. Exclude unrelated recipient data work, layout, publicity and subsequent public distribution, downstream policy action and independent post-acceptance applications. Disclose any post-acceptance retention required by the service terms separately. | `pew-2015-projection-report`, `ec-pef-2021` |\n| `sb_exchange` | all covered phases | Keep observed population values, projected populations, demographic rates, grant amounts and service fees outside the physical exchange totals. Account for actual research resources with matched units and evidence. The research geography does not determine the geography of electricity or hosted services. | `pew-2015-projection-methods`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 313
+              line: 9
+              column: 70
+          text: "# Original comparative cohort population projection research services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7805
+              line: 61
+              column: 1
+            end:
+              offset: 7826
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19512"
+      family: "allocation"
+      span:
+        start:
+          offset: 19512
+          line: 252
+          column: 1
+        end:
+          offset: 21134
+          line: 260
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct` | single deliverable and separate scope | Assign measured dedicated activity, corrections and failed runs directly to the research scope that caused them. Treat the documented scenarios and evidence formats as parts of that scope. For distinct deliverables, subdivide by traceable activity first. | `pew-2015-projection-report`, `ec-pef-2021` |\n| `alloc_shared` | shared sites, assets and services | For residual shared exchanges, use a causal physical driver covering the same equipment, sites and period, such as measured task energy, occupied area-time for shared room services, device-hours within documented lifetime activity or workload telemetry for the relevant provider unit. Record the numerator and denominator, reconcile the parts to the total and assess sensitivity where the choice matters. Scope and procurement records identify work and supplier coverage. Grant totals, price, publication pages and country counts provide no physical allocation basis. | `ec-pef-2021` |\n| `alloc_reuse` | inputs, software and reused evidence | Carry forward scope-matched attributable share where a documented shared study asset serves multiple independent deliverables. Include actual adaptation and operation for this service. Keep routine source data generation and unrelated historical development outside the foreground. If allocation or supplier overlap remains unresolved, flag the affected inventory and withhold a completeness claim. | `pew-2015-projection-methods`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 313
+              line: 9
+              column: 70
+          text: "# Original comparative cohort population projection research services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19512
+              line: 252
+              column: 1
+            end:
+              offset: 19552
+              line: 252
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29414"
+      family: "validation"
+      span:
+        start:
+          offset: 29414
+          line: 294
+          column: 1
+        end:
+          offset: 30958
+          line: 303
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | Research category | Require a documented novel demographic question or inference, a defined aggregate cohort population and geographic scope and at least one substantive comparison to a base scenario. Route a separate census, healthcare, epidemiological, education, spatial planning or routine statistics service elsewhere. | `unsd-cpc3-81219`, `oecd-frascati-2015`, `pew-2015-projection-methods` |\n| `val_acceptance` | Reference flow and package | Require an identifiable provider contribution, distinct recipient, matched deliverable version and documented recipient acceptance. Reject duplicate versions, copies and scenario runs as separate outputs for the same scope. | `pew-2015-projection-report`, `cordis-cohort-241003` |\n| `val_evidence` | Aggregate evidence | Require authorized input provenance, population and cohort coverage, observation and modeled windows, quality checks and limitations. Keep restricted records, executable demographic reproduction instructions and individual attributes outside the LCA evidence package. | `pew-2015-projection-methods` |\n| `val_reconciliation` | Inventory and completeness | Verify nonnegative, finite quantities and compatible units, attributable scope and positive count for normalization. Check duplicate physical exchanges across stages, providers and services. Reject completeness claims with unresolved material quantities, supplier coverage or identities. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 9
+              column: 1
+            end:
+              offset: 313
+              line: 9
+              column: 70
+          text: "# Original comparative cohort population projection research services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29414
+              line: 294
+              column: 1
+            end:
+              offset: 29436
+              line: 294
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_prepare"
+      identity_kind: "explicit"
+      unit_id: "normative_7805"
+      source_span:
+        start:
+          offset: 9313
+          line: 76
+          column: 1
+        end:
+          offset: 9739
+          line: 76
+          column: 427
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_model"
+      identity_kind: "explicit"
+      unit_id: "normative_7805"
+      source_span:
+        start:
+          offset: 9740
+          line: 77
+          column: 1
+        end:
+          offset: 10155
+          line: 77
+          column: 416
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7805"
+      source_span:
+        start:
+          offset: 10156
+          line: 78
+          column: 1
+        end:
+          offset: 10643
+          line: 78
+          column: 488
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_exchange"
+      identity_kind: "explicit"
+      unit_id: "normative_7805"
+      source_span:
+        start:
+          offset: 10644
+          line: 79
+          column: 1
+        end:
+          offset: 11037
+          line: 79
+          column: 394
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_19512"
+      source_span:
+        start:
+          offset: 19625
+          line: 256
+          column: 1
+        end:
+          offset: 19986
+          line: 256
+          column: 362
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_19512"
+      source_span:
+        start:
+          offset: 19987
+          line: 257
+          column: 1
+        end:
+          offset: 20627
+          line: 257
+          column: 641
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_reuse"
+      identity_kind: "explicit"
+      unit_id: "normative_19512"
+      source_span:
+        start:
+          offset: 20628
+          line: 258
+          column: 1
+        end:
+          offset: 21132
+          line: 258
+          column: 505
+    - pointer: "/validation_rules/0"
+      rule_id: "val_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_29414"
+      source_span:
+        start:
+          offset: 29509
+          line: 298
+          column: 1
+        end:
+          offset: 29923
+          line: 298
+          column: 415
+    - pointer: "/validation_rules/1"
+      rule_id: "val_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_29414"
+      source_span:
+        start:
+          offset: 29924
+          line: 299
+          column: 1
+        end:
+          offset: 30254
+          line: 299
+          column: 331
+    - pointer: "/validation_rules/2"
+      rule_id: "val_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_29414"
+      source_span:
+        start:
+          offset: 30255
+          line: 300
+          column: 1
+        end:
+          offset: 30596
+          line: 300
+          column: 342
+    - pointer: "/validation_rules/3"
+      rule_id: "val_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_29414"
+      source_span:
+        start:
+          offset: 30597
+          line: 301
+          column: 1
+        end:
+          offset: 30956
+          line: 301
+          column: 360
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7805"
+      source_span:
+        start:
+          offset: 7805
+          line: 61
+          column: 1
+        end:
+          offset: 7826
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7805"
+      source_span:
+        start:
+          offset: 7854
+          line: 65
+          column: 1
+        end:
+          offset: 9240
+          line: 72
+          column: 228
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19512"
+      source_span:
+        start:
+          offset: 19512
+          line: 252
+          column: 1
+        end:
+          offset: 19552
+          line: 252
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29414"
+      source_span:
+        start:
+          offset: 29414
+          line: 294
+          column: 1
+        end:
+          offset: 29436
+          line: 294
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:85d54aa4dd1e8160ac09788fb8e3bdcce6a427725464e015f16c3729a9257150"
+  generated_content_sha256: "sha256:47d94214ea61825f0738e1e396b17a424953688735d52c5e193dd6cd1a44909c"

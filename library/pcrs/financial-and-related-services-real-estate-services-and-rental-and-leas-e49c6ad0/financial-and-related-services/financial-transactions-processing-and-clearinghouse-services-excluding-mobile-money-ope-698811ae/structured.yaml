@@ -1,10 +1,903 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71593"
-  title: "Financial transactions processing and clearinghouse services, excluding mobile money operators and digital wallets"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.financial-transactions-processing-and-clearinghouse-services-excluding-mobile-money-ope-698811ae"
+  classification_refs: "CPC 3.0 71593; narrower mapping"
+  covered_products: "Operator-side batch clearing for domestic interbank customer credit transfers in one currency, with scheduled net-position handoff"
+  excluded_products: "Direct debits, cheque clearing, merchant card acquiring and processing, instant payments, cross-border transfers, foreign exchange, securities clearance and settlement, mobile money operator and digital wallet services, retail banking, and final funds settlement"
+  representative_product: "One distinct forward customer credit-transfer instruction cleared in a scheduled batch with documented inclusion in an accepted net-position handoff"
+  production_route: "Operator receipt and validation → batch processing and participant distribution → multilateral netting, reconciliation and accepted handoff"
+  market_state: "Clearing delivered to the declared handoff boundary, with participant distribution evidenced for the completed instruction"
+functional_unit:
+  what: "Provide scheduled batch clearing by the payment-clearing operator for one eligible domestic customer credit-transfer instruction"
+  how_much: "One distinct forward instruction with receiving-participant distribution evidenced and included in an accepted net-position handoff"
+  how_well: "Meet the declared scheme and cut-off rules with operator validation, batch reconciliation, participant distribution evidence and the settlement interface's recorded acceptance of the net-position handoff"
+  how_long_or_cycle: "One declared clearing cycle from operator receipt to the qualifying handoff, including any preceding operator rework; annual or other representative periods may group completed cycles"
+  reference_flow_link: "cleared_credit_output"
+system_boundary:
+  rules:
+    - rule_id: boundary_clearing
+      applies_to: "eligible operator work"
+      rule: "Include gateway receipt and validation, sorting and distribution, calculating and reconciling net positions, and acceptance of the final operative handoff. Include attributable retries, rejects, duplicates, pre-handoff cancellations, corrected batches and recovery work in resource quantities. Subsequent settlement account posting, beneficiary account crediting and handling post-handoff returns fall outside this service. This PCR's acceptance cutoff is an LCI convention established from the operator's records."
+      source_ids:
+        - payuk-bacs-direct-credit-2020
+        - bis-retail-payments-2020
+        - boe-rtgs-retail-systems
+    - rule_id: boundary_product
+      applies_to: "function and classification"
+      rule: "Apply to the payment order clearing function. Exclude securities processing, digital wallet and mobile money operator services, and the other payment products in Section 2. A bank customer's use of a mobile interface to originate an otherwise qualifying credit transfer leaves the operator's clearing function within scope."
+      source_ids:
+        - unsd-cpc3-2026
+        - bis-retail-payments-2020
+    - rule_id: boundary_finance
+      applies_to: "records and inventory"
+      rule: "Use payment amount and net position only to verify the operational reconciliation where needed. Keep principals, balances, fees, collateral, liquidity, and offsetting debit and credit entries out of the physical LCI. Treat batch files, delivery messages and acceptance acknowledgements as operational evidence. Use measured resources and actual upstream products and services for exchanges."
+      source_ids:
+        - bis-retail-payments-2020
+        - itu-l1410-2024
+    - rule_id: boundary_infrastructure
+      applies_to: "operator and suppliers"
+      rule: "Include attributable ICT compute, storage, network interfaces, logs, retention during the declared service, cooling, backup and reserve equipment and attributable maintenance. Include required testing, failover and standby capacity for this service. Attribute shared equipment manufacture and treatment through compatible upstream inventories. Reconcile facility meter overlap, supplier coverage, services and direct exchanges once. Where actual activity adds a physical input, waste or elementary flow, give each verified exchange its own row, amount, evidence and upstream process or compartment."
+      source_ids:
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "An eligible domestic single-currency credit transfer is submitted by a participant to the operator gateway within the observed clearing service; capture all in-scope attempts at receipt"
+  starting_condition_role: "Separates participant-side origination, account management and customer authentication from operator-side intake and validation"
+  product_classification_scope: "Scheduled batch clearing of domestic interbank customer credit transfers through a documented accepted net-position handoff"
+  recursive_input_rule: "Trace internal processing and outsourced tasks once across the declared operator boundary; link an actual upstream delivery if used, and reconcile overlapping utility and equipment coverage"
+  upstream_dataset_requirement: "Match each actual grid region and supply voltage, server configuration and lifetime model, supplier service unit and delivered scope, and waste-treatment route; disclose unresolved upstream gaps"
+  disclosure: "Declare the scheme, receipt and handoff criteria, time zone, included sites, coverage of failures, route boundaries, operator and provider resources, and unresolved exclusions"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Domestic batch-cleared customer credit-transfer instruction"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Scheme and operator role"
+    - "domestic jurisdiction and single settlement currency"
+    - "eligible credit entry types"
+    - "batch cycle and cut-offs"
+    - "participant distribution and handoff acceptance criteria"
+    - "observation period and time zone"
+    - retry
+    - "cancellation and return policy"
+    - equipment
+    - "provider and recovery-site coverage"
+    - "shared-resource allocation and missing-data disclosure"
+reference_flows:
+  []
+measurement_rules:
+  - id: credit_instruction_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one distinct completed instruction through cp_handoff. Use stable instruction identity and linked batch, distribution and handoff records to deduplicate. Count qualifying instructions by accepted handoff timestamp in the declared time zone."
+  - id: electricity_unit
+    applies_to: "electricity exchanges"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Retain metered kWh, meter boundary, location and voltage before converting by 3.6 MJ/kWh. Keep electricity quantity distinct from an emissions factor or a provider emissions estimate."
+  - id: hardware_mass
+    applies_to: "server manufacture share"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use the net mass of the actual server configuration, its allocated capacity-time and an evidenced installed service life to attribute manufacture. The service denominator remains one completed instruction."
+process_map:
+  - id: intake
+    name: "Operator receipt and validity checks"
+    inclusion: "required"
+    inclusion_condition: "Eligible service attempts reaching the gateway"
+    role: "clearing foreground"
+    quantitative_reference: "per reference flow"
+  - id: batch
+    name: "Batch processing and participant distribution"
+    inclusion: "required"
+    inclusion_condition: "Batch processing of eligible attempts"
+    role: "clearing foreground"
+    quantitative_reference: "per reference flow"
+  - id: handoff
+    name: "Net positions, reconciliation and handoff"
+    inclusion: "required"
+    inclusion_condition: "Netting and settlement-interface output for covered batches"
+    role: "clearing foreground"
+    quantitative_reference: "per reference flow"
+  - id: infrastructure
+    name: "Shared infrastructure and external hosting"
+    inclusion: "conditional"
+    inclusion_condition: "Separate attributable supporting resources or separately sourced hosting with a verified boundary"
+    role: "supporting clearing foreground"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: intake
+    label: "Operator receipt and validity checks"
+    inputs:
+      product:
+        - row_id: intake_electricity
+          role: "Gateway electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Electricity drawn by the operator's gateway to receive and validate covered submissions. Separate by actual supply and exclude shared infrastructure reported elsewhere."
+          amount:
+            expression: "Use the allocated gateway kWh through cp_energy. Attribute all in-scope receipt, security validation and duplicate-screening attempts to their measured workload."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: batch
+    label: "Batch processing and participant distribution"
+    inputs:
+      product:
+        - row_id: batch_electricity
+          role: "Batch processing electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Electricity drawn by the batch-processing and participant-distribution systems at their actual supply sites."
+          amount:
+            expression: "Use the allocated batch kWh through cp_energy. Include routine calculation, participant distribution and in-scope retries and failed transmissions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handoff
+    label: "Net positions, reconciliation and handoff"
+    inputs:
+      product:
+        - row_id: handoff_electricity
+          role: "Netting and handoff electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Electricity drawn by the clearing operator's netting and interface functions, excluding the settlement provider's execution of the funds transfer."
+          amount:
+            expression: "Use the allocated netting and handoff kWh through cp_energy. Include position calculation, reconciliation, corrected batches and delivery attempts up to the acceptance cutoff."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: cleared_credit_output
+          role: "Completed credit-transfer clearing"
+          name: "Domestic batch-cleared customer credit-transfer instruction"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "The completed clearing service documented for one eligible forward credit transfer at the accepted handoff boundary."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff
+              source_ids:
+                - payuk-bacs-direct-credit-2020
+                - boe-rtgs-retail-systems
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: infrastructure
+    label: "Shared infrastructure and external hosting"
+    inputs:
+      product:
+        - row_id: shared_facility_electricity
+          role: "Residual electrical supply for shared facilities"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Allocated electricity from metered shared overhead that supports clearing at operational, storage and reserve locations."
+          amount:
+            expression: "Use only the attributable meter residual for shared cooling, storage, network and standby after excluding tracked stage loads and provider-included electricity. Apply cp_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: hosted_compute
+          role: "Reserved virtual compute hosting"
+          name: "Reserved virtual server hosting"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "A purchased hosting delivery for one declared virtual server and provider inventory boundary."
+          amount:
+            expression: "Use cp_hosting for confirmed allocated hours of one declared virtual server configuration. Use a separate row for each materially different delivered configuration. Retain this input only for supplier coverage evidenced by a compatible inventory. If supplier records permit decomposition, model those atomic quantities and remove the overlapping hosting input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: server_manufacture
+          role: "Clearing server manufacture share"
+          name: "Rack-mounted clearing server"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Allocated life-cycle manufacture of a complete configured server, linked to compatible upstream equipment inventory."
+          amount:
+            expression: "Model the allocated kg of a configured rack-mounted server through cp_asset. Include reserve servers where actually needed. Other equipment configurations or types require separate rows when in scope."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cooling_tap_water
+          role: "Municipal make-up water for cooling"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Purchased municipal tap water delivered for covered cooling and entering the operator's physical supply boundary."
+          amount:
+            expression: "Apply only to actual purchased municipal tap water used for attributable facility cooling. Use cp_water to reconcile separately metered delivered mass and convert volume using evidenced density. Check supplier coverage before adding this input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: spent_ups_battery
+          role: "Spent UPS lead-acid battery sent to treatment"
+          name: "Spent lead-acid battery"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Observed net mass of spent lead-acid batteries from covered standby power equipment delivered to the declared treatment route."
+          amount:
+            expression: "For documented removals from in-scope uninterruptible power supplies, use cp_battery for actual shipped net kg and the attributable UPS capacity share. Count this transfer once across the operator's asset and waste records or the provider inventory; link the actual external treatment route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_battery
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "attributable work"
+    rule: "Use direct service and stage meters/job records before splitting shared pools. Assign attributable rejected, duplicate, corrected and retried work to the service use that caused it, including work on instructions with no accepted handoff. If attribution is only possible at service level, keep the unassigned share visible and do not move it across the service boundary arbitrarily."
+    source_ids:
+      - itu-l1410-2024
+      - ghgp-product-2011
+  - rule_id: allocate_shared
+    applies_to: "shared active and standby resources"
+    rule: "Separate observed active load from common baseline, standby and reserved capacity. Use measured job resource-time with demonstrated energy relationship for active pools. Use installed reserved capacity-time or measured provisioned capacity-time for baseline and availability pools. Reconcile shares to the actual metered total. Count-based sharing requires measured equivalence of workload, including failed attempts and batch overhead. Currency, fees, revenue, and byte counts alone cannot establish electricity or asset share."
+    source_ids:
+      - itu-l1410-2024
+      - ghgp-product-2011
+  - rule_id: allocate_joint_batch
+    applies_to: "mixed rail, message or payment types"
+    rule: "Partition other rails and direct debits from the clearing cohort. For mixed netting jobs include all active processing in the pool denominator before assigning the credit-transfer share; separate the share used by other services. Distribution records, position files and acknowledgement messages are elements of one clearing function without distinct co-product allocation. A jointly delivered service with inadequate allocation evidence remains incomplete."
+    source_ids:
+      - payuk-bacs-direct-credit-2020
+      - ghgp-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_handoff
+      process_id: "intake_batch_handoff"
+      flow_role: "cleared_credit_output"
+      record_type: "acceptance_record"
+      raw_fields: "scope and class; pseudonymous instruction identity; attempt and replacement ids; received timestamp; applicable cut-off; batch id and version; validation disposition; distribution evidence; net-position handoff version, acceptance status and timestamp; tie to open cohorts"
+      collection_method: "Join the gateway and distribution ledgers and the accepted net-position handoff to the same instruction. Trace all retries and cancellations and confirm the operative batch version at cutoff. Reconcile carry-in and carry-out when the reporting period splits cycles. Retain aggregated audit counts without exporting customer account details."
+      unit: "item"
+      frequency: "each attempt and batch handoff"
+      temporal_coverage: "full reporting period and boundary-crossing cycles"
+      site_scope: "operator and settlement-interface acceptance records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "linked audit logs; timestamp coverage; duplicate and open-cycle reconciliation"
+    - protocol_id: cp_energy
+      process_id: "intake_batch_handoff_infrastructure"
+      flow_role: "intake_electricity; batch_electricity; handoff_electricity; shared_facility_electricity"
+      record_type: "meter_record"
+      raw_fields: "site; interval; meter; kWh; grid and voltage; meter hierarchy; stage and service; workload and capacity-time; idle and cooling inclusion; residual and unassigned loads"
+      collection_method: "Read time-aligned calibrated meters or reconciled primary provider energy telemetry. Map each kWh to a disjoint direct or shared pool and assign supported shares to all services. Separate ICT submeters from facility totals and record outages, failovers and reserve loads."
+      unit: "kWh"
+      frequency: "per meter interval and service cycle"
+      temporal_coverage: "same reporting period with documented carry-over adjustment"
+      site_scope: "each production, reserve and supplier site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter calibration; job logs; total-meter reconciliation; site and supply labels"
+    - protocol_id: cp_hosting
+      process_id: "infrastructure"
+      flow_role: "hosted_compute"
+      record_type: "supplier_record"
+      raw_fields: "supplier and delivery id; configuration; region; allocated hours; covered capacity, power, cooling, assets, and network; excluded inventories"
+      collection_method: "Reconcile provisioning and delivery records and confirm the provider inventory unit and physical boundary. Split mixed workloads by an evidenced driver. Where disaggregated data are used, reconcile each overlapping resource before adding an uncovered component."
+      unit: "h"
+      frequency: "per provisioned interval"
+      temporal_coverage: "same reporting period"
+      site_scope: "actual provider region and service instance"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "contract; usage measure; inventory boundary and version"
+    - protocol_id: cp_asset
+      process_id: "infrastructure"
+      flow_role: "server_manufacture"
+      record_type: "device_record"
+      raw_fields: "asset id and configuration; net kg; installed date and lifetime evidence; total and assigned capacity-time; supporting upstream dataset"
+      collection_method: "Weigh the identified device or obtain its configuration-specific supplier net mass. Use inventory records to document life and provisioned capacity. Account for reserve equipment and verify no overlap with provider inventories."
+      unit: "kg"
+      frequency: "per device or configuration change"
+      temporal_coverage: "reporting period and supported asset service life"
+      site_scope: "included owned or separately decomposed assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset record; weighing or specification; life and capacity reconciliation"
+    - protocol_id: cp_water
+      process_id: "infrastructure"
+      flow_role: "cooling_tap_water"
+      record_type: "utility_record"
+      raw_fields: "site; interval; delivered volume or net mass; density and conditions for volume conversion; supply quality; coverage and shared cooling demand"
+      collection_method: "Read water supply meters and supplier evidence. For volumetric records multiply by evidenced density in matching units before attribution. Reconcile supply, evaporation, discharge and stock changes where material and add each material discharge in its own row."
+      unit: "kg"
+      frequency: "each applicable meter interval"
+      temporal_coverage: "same reporting period"
+      site_scope: "included cooling facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meters; density or supplier data; water balance and attribution evidence"
+    - protocol_id: cp_battery
+      process_id: "infrastructure"
+      flow_role: "spent_ups_battery"
+      record_type: "waste_transfer_record"
+      raw_fields: "device and battery id; chemistry; removal and collection date; shipped net kg; served loads; allocation share; treatment destination and provider coverage"
+      collection_method: "Check battery type against asset records and waste handover against scale or consignee records. Attribute the observed waste using the UPS physical capacity shares for the serviced populations over the relevant battery use period. Record replacement timing and any lack of period representativeness."
+      unit: "kg"
+      frequency: "each removal and waste transfer"
+      temporal_coverage: "reporting period and battery use period for attribution"
+      site_scope: "in-scope UPS equipment and actual consignee"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset record; net weighing; treatment manifest; capacity evidence"
+  calculation_rules:
+    - id: eligible_count
+      applies_to: "cleared_credit_output"
+      rule: "N = count of distinct eligible forward instructions with evidenced receiving-participant distribution and inclusion in the operative net-position handoff accepted in the declared period. Superseded versions, failed attempts, duplicate submissions, control records, debit entries, instructions cancelled before the qualifying handoff, and standalone returns contribute no output. A later return does not create another completed forward instruction or retroactively alter the earlier handoff count."
+      inputs:
+        - cp_handoff
+      output: "N (item)"
+      source_ids:
+        - payuk-bacs-direct-credit-2020
+        - boe-rtgs-retail-systems
+    - id: pool_attribution
+      applies_to: "electricity and shared utilities"
+      rule: "Quantity attributable to the service = directly measured service quantity + sum of each disjoint shared pool quantity × the service's share of that pool. Each share is the service's measured driver quantity divided by the pool-wide driver quantity with the same configuration, site and interval. Use consistent driver units and nonzero pool denominators. Reconcile all service shares and explicitly disclose any residual. An unresolved material residual prevents a complete intensity claim."
+      inputs:
+        - cp_energy
+        - cp_water
+      output: "attributed period quantity"
+      source_ids:
+        - itu-l1410-2024
+        - ghgp-product-2011
+    - id: electricity_conversion
+      applies_to: "intake_electricity; batch_electricity; handoff_electricity; shared_facility_electricity"
+      rule: "MJ = attributable kWh × 3.6. Convert electricity once, preserving distinct actual supply locations and voltages."
+      inputs:
+        - cp_energy
+      output: "attributed period MJ"
+      source_ids:
+        - itu-l1410-2024
+    - id: server_share
+      applies_to: "server_manufacture"
+      rule: "Attributed manufacture kg = net device kg × included period time / evidenced service-life time × period capacity-time share. Compute each consistent device/site configuration separately. Capacity-time share is covered resource capacity-time divided by total provisioned resource capacity-time for the same device and interval. Sum eligible owned and decomposed supplier devices and avoid duplicate asset coverage."
+      inputs:
+        - cp_asset
+      output: "attributed period kg"
+      source_ids:
+        - itu-l1410-2024
+        - gsf-sci-1-1
+    - id: normalize_period
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable period exchange total by N to express quantity per reference flow. Include all attributable in-scope workload and overhead for the same observed period, including attempts with no output. Reconcile work for cycles spanning the period using recorded carry-in and carry-out workload to align numerator and denominator. Disclose any material timing residual or use complete matched cycles. For zero accepted output, report the observed resource totals and the undefined intensity."
+      inputs:
+        - cp_handoff
+        - cp_energy
+        - cp_hosting
+        - cp_asset
+        - cp_water
+        - cp_battery
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - itu-l1410-2024
+        - ghgp-product-2011
+  data_quality_requirements:
+    - id: quality_records
+      applies_to: "acceptance and throughput"
+      requirement: "Reconcile intake attempts and dispositions, delivery records, batch versions and accepted handoff, including missing or open-cycle records. Report completed count, rejected and retried workload, and the time-window adjustments. Reconcile non-sensitive audit totals with protected detailed source records."
+      evidence: "cp_handoff and validity, distribution and settlement-interface logs"
+    - id: quality_resource
+      applies_to: "physical inventory"
+      requirement: "Record observed versus estimated coverage, meter boundaries, actual site grid, installed or modelled asset life, workload equivalence, idle and standby scope, missing supplier coverage and omitted material exchanges. Preserve uncertainty and test sensitivity to plausible alternative approved drivers and low versus high throughput intervals where allocation materially changes results."
+      evidence: "site meters; provider records; matched allocations; measurement range and coverage"
+    - id: quality_comparability
+      applies_to: "study and downstream reuse"
+      requirement: "Compare only boundaries with comparable credit-entry populations, clearing cycles, declared distribution and handoff criteria, resource coverage, availability and reserve architecture, and treatment of exceptions. Report the actual geography, period, scheme and throughput profile. Industry timing examples are illustrative."
+      evidence: "declared qualifiers, period ledger and infrastructure profile"
+validation_rules:
+  - rule_id: validate_reference
+    applies_to: "reference output"
+    rule: "Require exactly one reference item with the Section 3 qualifiers. Use an auditable distinct instruction count with distribution and final operative net-position handoff acceptance evidence. Reject a batch count, messages, financial value, settlement legs or a payment amount as the reference; reject period intensity when N is zero."
+    source_ids:
+      - payuk-bacs-direct-credit-2020
+      - boe-rtgs-retail-systems
+  - rule_id: validate_workload
+    applies_to: "inventory accounts"
+    rule: "Reconcile resource totals and disjoint meter/provider boundaries. Verify retained attributable unsuccessful and duplicate workload, idle, disaster recovery and reserve resources. Review capacity-time and service-life support and reconcile cross-period records and electricity conversion. Identify any materially unassigned share as unresolved."
+    source_ids:
+      - itu-l1410-2024
+      - ghgp-product-2011
+  - rule_id: validate_inventory
+    applies_to: "scope and completeness"
+    rule: "Reject currency balances, liquidity and monetary movements as physical exchanges. Check applicable site supplies and upstream datasets against actual location, voltage, device configuration and provider scope. A material missing identity, unresolved provider overlap, or missing resource observation prevents a complete LCI claim. Record the limitation and its effect in the dataset metadata."
+    source_ids:
+      - bis-retail-payments-2020
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "Operator-side batch clearing foreground per completed credit-transfer instruction"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Use as one clearing input in a wider payment model with matching boundaries and explicit handoff; use for compatible route comparisons after checking qualifiers"
+  excluded_use: "Whole bank or payment operation, final settlement, monetary footprint per currency unit, other payment rails, regulatory approval or service-level guarantee"
+  required_metadata: "Reference qualifiers, same-period completed volume and measured scope, site and provider coverage, shared-resource keys, included overhead and state of upstream linkage"
+  required_quality_disclosure: "Meter calibration and representativeness, observed/estimated split, role of exceptions, carry-over adjustments, overlaps, unassigned resources and sensitivity"
+  update_trigger: "Material changes in rail, throughput mix, cutoffs, hosting architecture, power sourcing, reserve design, or supplier boundary and allocation evidence"
+data_sources:
+  - id: "unsd-cpc3-2026"
+    type: "official_guidance"
+    reference: "UN Statistics Division, Central Product Classification Version 3.0, October 2026 white cover, 71593 and 71594, PDF pp. 702–703. https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf#page=702"
+    used_for: "Clearing payment orders, alternative products included in the wider subclass, and the separate securities processing, mobile money and digital wallet categories."
+  - id: "bis-retail-payments-2020"
+    type: "literature"
+    reference: "Bank for International Settlements, Innovations in payments, BIS Quarterly Review, March 2020, section on retail payment systems. https://www.bis.org/publications/innovations-payments"
+    used_for: "Distinction between customer-facing channel, clearing and final settlement, and examples of batches and deferred net settlement."
+  - id: "payuk-bacs-direct-credit-2020"
+    type: "handbook"
+    reference: "Pay.UK / Bacs, The Service User's Guide and Rules to the Bacs Direct Credit Scheme, December 2020, sections 3.2.1, 4 and 5.1–5.2. https://www.bacs.co.uk/media/0hjhjca2/sugr_bdc.pdf"
+    used_for: "Operating example for electronic batch processing, participant distribution, and distinct rejected, amended and returned items. No universal timetable or acceptance code is inferred."
+  - id: "boe-rtgs-retail-systems"
+    type: "official_guidance"
+    reference: "Bank of England, Payment and settlement, Net settlement systems, Bacs. https://www.bankofengland.co.uk/payments/payment-settlement"
+    used_for: "Real separation between batch payment processing operated by Pay.UK and the Bank's final settlement of net obligations. The study operator must evidence its own handoff event."
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "International Telecommunication Union, ITU-T Recommendation L.1410 (November 2024), §§ 7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT service inventory boundary and allocation principles. The service's resource pools, drivers and measurement data must be established from actual operations."
+  - id: "ghgp-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapter 9. https://ghgprotocol.org/product-standard"
+    used_for: "Subdivision and physical allocation hierarchy, adapted here to clearing workloads with local evidence; no per-instruction intensity supplied."
+  - id: "gsf-sci-1-1"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification 1.1.0, Embodied emissions. https://sci.greensoftware.foundation/"
+    used_for: "Time and resource share of equipment availability, adapted here to apportion upstream device manufacture inventory."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e2b0ef870282047800d747681377a2ea3d86f535650a7e3ea786954e7f641fba"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5459"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5459
+          line: 55
+          column: 1
+        end:
+          offset: 9033
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An eligible domestic single-currency credit transfer is submitted by a participant to the operator gateway within the observed clearing service; capture all in-scope attempts at receipt |\n| starting_condition_role | Separates participant-side origination, account management and customer authentication from operator-side intake and validation |\n| product_classification_scope | Scheduled batch clearing of domestic interbank customer credit transfers through a documented accepted net-position handoff |\n| recursive_input_rule | Trace internal processing and outsourced tasks once across the declared operator boundary; link an actual upstream delivery if used, and reconcile overlapping utility and equipment coverage |\n| upstream_dataset_requirement | Match each actual grid region and supply voltage, server configuration and lifetime model, supplier service unit and delivered scope, and waste-treatment route; disclose unresolved upstream gaps |\n| disclosure | Declare the scheme, receipt and handoff criteria, time zone, included sites, coverage of failures, route boundaries, operator and provider resources, and unresolved exclusions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_clearing` | eligible operator work | Include gateway receipt and validation, sorting and distribution, calculating and reconciling net positions, and acceptance of the final operative handoff. Include attributable retries, rejects, duplicates, pre-handoff cancellations, corrected batches and recovery work in resource quantities. Subsequent settlement account posting, beneficiary account crediting and handling post-handoff returns fall outside this service. This PCR's acceptance cutoff is an LCI convention established from the operator's records. | `payuk-bacs-direct-credit-2020`; `bis-retail-payments-2020`; `boe-rtgs-retail-systems` |\n| `boundary_product` | function and classification | Apply to the payment order clearing function. Exclude securities processing, digital wallet and mobile money operator services, and the other payment products in Section 2. A bank customer's use of a mobile interface to originate an otherwise qualifying credit transfer leaves the operator's clearing function within scope. | `unsd-cpc3-2026`; `bis-retail-payments-2020` |\n| `boundary_finance` | records and inventory | Use payment amount and net position only to verify the operational reconciliation where needed. Keep principals, balances, fees, collateral, liquidity, and offsetting debit and credit entries out of the physical LCI. Treat batch files, delivery messages and acceptance acknowledgements as operational evidence. Use measured resources and actual upstream products and services for exchanges. | `bis-retail-payments-2020`; `itu-l1410-2024` |\n| `boundary_infrastructure` | operator and suppliers | Include attributable ICT compute, storage, network interfaces, logs, retention during the declared service, cooling, backup and reserve equipment and attributable maintenance. Include required testing, failover and standby capacity for this service. Attribute shared equipment manufacture and treatment through compatible upstream inventories. Reconcile facility meter overlap, supplier coverage, services and direct exchanges once. Where actual activity adds a physical input, waste or elementary flow, give each verified exchange its own row, amount, evidence and upstream process or compartment. | `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 288
+              line: 8
+              column: 1
+            end:
+              offset: 342
+              line: 8
+              column: 55
+          text: "# Domestic batch clearing of customer credit transfers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5459
+              line: 55
+              column: 1
+            end:
+              offset: 5480
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21578"
+      family: "allocation"
+      span:
+        start:
+          offset: 21578
+          line: 337
+          column: 1
+        end:
+          offset: 23371
+          line: 345
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | attributable work | Use direct service and stage meters/job records before splitting shared pools. Assign attributable rejected, duplicate, corrected and retried work to the service use that caused it, including work on instructions with no accepted handoff. If attribution is only possible at service level, keep the unassigned share visible and do not move it across the service boundary arbitrarily. | `itu-l1410-2024`; `ghgp-product-2011` |\n| `allocate_shared` | shared active and standby resources | Separate observed active load from common baseline, standby and reserved capacity. Use measured job resource-time with demonstrated energy relationship for active pools. Use installed reserved capacity-time or measured provisioned capacity-time for baseline and availability pools. Reconcile shares to the actual metered total. Count-based sharing requires measured equivalence of workload, including failed attempts and batch overhead. Currency, fees, revenue, and byte counts alone cannot establish electricity or asset share. | `itu-l1410-2024`; `ghgp-product-2011` |\n| `allocate_joint_batch` | mixed rail, message or payment types | Partition other rails and direct debits from the clearing cohort. For mixed netting jobs include all active processing in the pool denominator before assigning the credit-transfer share; separate the share used by other services. Distribution records, position files and acknowledgement messages are elements of one clearing function without distinct co-product allocation. A jointly delivered service with inadequate allocation evidence remains incomplete. | `payuk-bacs-direct-credit-2020`; `ghgp-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 288
+              line: 8
+              column: 1
+            end:
+              offset: 342
+              line: 8
+              column: 55
+          text: "# Domestic batch clearing of customer credit transfers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21578
+              line: 337
+              column: 1
+            end:
+              offset: 21618
+              line: 337
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32728"
+      family: "validation"
+      span:
+        start:
+          offset: 32728
+          line: 376
+          column: 1
+        end:
+          offset: 34187
+          line: 384
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | reference output | Require exactly one reference item with the Section 3 qualifiers. Use an auditable distinct instruction count with distribution and final operative net-position handoff acceptance evidence. Reject a batch count, messages, financial value, settlement legs or a payment amount as the reference; reject period intensity when N is zero. | `payuk-bacs-direct-credit-2020`; `boe-rtgs-retail-systems` |\n| `validate_workload` | inventory accounts | Reconcile resource totals and disjoint meter/provider boundaries. Verify retained attributable unsuccessful and duplicate workload, idle, disaster recovery and reserve resources. Review capacity-time and service-life support and reconcile cross-period records and electricity conversion. Identify any materially unassigned share as unresolved. | `itu-l1410-2024`; `ghgp-product-2011` |\n| `validate_inventory` | scope and completeness | Reject currency balances, liquidity and monetary movements as physical exchanges. Check applicable site supplies and upstream datasets against actual location, voltage, device configuration and provider scope. A material missing identity, unresolved provider overlap, or missing resource observation prevents a complete LCI claim. Record the limitation and its effect in the dataset metadata. | `bis-retail-payments-2020`; `itu-l1410-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 288
+              line: 8
+              column: 1
+            end:
+              offset: 342
+              line: 8
+              column: 55
+          text: "# Domestic batch clearing of customer credit transfers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32728
+              line: 376
+              column: 1
+            end:
+              offset: 32750
+              line: 376
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_clearing"
+      identity_kind: "explicit"
+      unit_id: "normative_5459"
+      source_span:
+        start:
+          offset: 6789
+          line: 70
+          column: 1
+        end:
+          offset: 7443
+          line: 70
+          column: 655
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_product"
+      identity_kind: "explicit"
+      unit_id: "normative_5459"
+      source_span:
+        start:
+          offset: 7444
+          line: 71
+          column: 1
+        end:
+          offset: 7869
+          line: 71
+          column: 426
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_finance"
+      identity_kind: "explicit"
+      unit_id: "normative_5459"
+      source_span:
+        start:
+          offset: 7870
+          line: 72
+          column: 1
+        end:
+          offset: 8356
+          line: 72
+          column: 487
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_infrastructure"
+      identity_kind: "explicit"
+      unit_id: "normative_5459"
+      source_span:
+        start:
+          offset: 8357
+          line: 73
+          column: 1
+        end:
+          offset: 9031
+          line: 73
+          column: 675
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_21578"
+      source_span:
+        start:
+          offset: 21691
+          line: 341
+          column: 1
+        end:
+          offset: 22157
+          line: 341
+          column: 467
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_21578"
+      source_span:
+        start:
+          offset: 22158
+          line: 342
+          column: 1
+        end:
+          offset: 22788
+          line: 342
+          column: 631
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_joint_batch"
+      identity_kind: "explicit"
+      unit_id: "normative_21578"
+      source_span:
+        start:
+          offset: 22789
+          line: 343
+          column: 1
+        end:
+          offset: 23369
+          line: 343
+          column: 581
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_32728"
+      source_span:
+        start:
+          offset: 32823
+          line: 380
+          column: 1
+        end:
+          offset: 33262
+          line: 380
+          column: 440
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_workload"
+      identity_kind: "explicit"
+      unit_id: "normative_32728"
+      source_span:
+        start:
+          offset: 33263
+          line: 381
+          column: 1
+        end:
+          offset: 33693
+          line: 381
+          column: 431
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_32728"
+      source_span:
+        start:
+          offset: 33694
+          line: 382
+          column: 1
+        end:
+          offset: 34185
+          line: 382
+          column: 492
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5459"
+      source_span:
+        start:
+          offset: 5459
+          line: 55
+          column: 1
+        end:
+          offset: 5480
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5459"
+      source_span:
+        start:
+          offset: 5508
+          line: 59
+          column: 1
+        end:
+          offset: 6716
+          line: 66
+          column: 193
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21578"
+      source_span:
+        start:
+          offset: 21578
+          line: 337
+          column: 1
+        end:
+          offset: 21618
+          line: 337
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32728"
+      source_span:
+        start:
+          offset: 32728
+          line: 376
+          column: 1
+        end:
+          offset: 32750
+          line: 376
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e2b0ef870282047800d747681377a2ea3d86f535650a7e3ea786954e7f641fba"
+  generated_content_sha256: "sha256:af7b5daa681644991132aa4ff52fe17f57dc7e2826606857977bd9404515932c"

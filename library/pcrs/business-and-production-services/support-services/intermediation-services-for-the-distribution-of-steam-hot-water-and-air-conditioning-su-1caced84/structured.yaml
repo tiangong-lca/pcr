@@ -1,10 +1,801 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85685"
-  title: "Intermediation services for the distribution of steam, hot water and air-conditioning supply through mains"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-steam-hot-water-and-air-conditioning-su-1caced84"
+  classification_refs: "CPC 3.0 85685, Intermediation services for the distribution of steam, hot water and air-conditioning supply through mains (narrower scope)"
+  covered_products: "One completed third-party match reassigning geothermal hot-water delivery between eligible greenhouse growers through the same heat network"
+  excluded_products: "Standalone software, listings alone, own-account resale, direct heat supply, network engineering or physical control, other utility markets and off-mains supply"
+  representative_product: "Reconciled geothermal hot-water trade matching service"
+  production_route: "Receive eligible participant orders → match assignable surplus to demand → transmit confirmation → reconcile allocation with meter-backed delivery and final settlement evidence"
+  market_state: "Operational mains network with separate third-party matching, connected seller and buyer, and recorded delivery and case closure"
+functional_unit:
+  what: "Facilitate and close one geothermal hot-water trade match between two connected greenhouse growers on the same mains network"
+  how_much: "One unique completed match for one selling participant, one buying participant and its documented delivery interval"
+  how_well: "Reconcile the mandate, remuneration basis, trade key, parties, accepting order records, final delivered allocation, meter records and settlement status. Use recorded authority and ownership to distinguish matching and physical supply."
+  how_long_or_cycle: "From eligible order intake through final reconciliation and handoff of the match. Include attributable corrections up to recorded closure. Declare the delivery interval and closure cutoff individually."
+  reference_flow_link: "matched_trade"
+system_boundary:
+  rules:
+    - rule_id: b_matching
+      applies_to: "eligible matching work"
+      rule: "Include scope and entitlement checks, order handling, automated or assisted matching, notifications and the intermediary's share of delivery reconciliation and dispute correction through closure. Retain proof of delivery to the participant and of the settlement handoff."
+      source_ids:
+        - anexo-trias-live
+        - trias-team
+        - unsd-cpc3-heat-2025
+    - rule_id: b_heat
+      applies_to: "physical supply and financial records"
+      rule: "Exclude extraction, heat production, pumping, network construction and maintenance, heat losses, network dispatch and valve control, greenhouse heat use, direct heat supply and the source holder's ongoing billing. Use the network's existing meter records as evidence. Treat the attributed delivered heat, its cash value and any tariff or subsidy as qualifiers. Exclude modelled savings and avoided heat credits."
+      source_ids:
+        - juva-2019
+        - anexo-trias-live
+        - trias-team
+        - trias-mains
+        - unsd-cpc3-intro
+    - rule_id: b_resources
+      applies_to: "matching support resources"
+      rule: "Include attributable operating electricity, data processing, storage and connectivity, staff workstation use and equipment manufacturing as used. Separate network control telemetry from platform data processing even if the same system hosts both. Reconcile facility cooling and other overhead with the metered or purchased scope. Screen for separate storage and connectivity services, premises heating or cooling, travel, dedicated equipment and associated end-of-life exchanges. Record each material exchange separately in its native unit, or disclose the missing layer."
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+boundary_abstraction:
+  declared_starting_condition: "The platform receives an eligible order from an authorized connected participant for assignable geothermal hot-water entitlement within one heat network"
+  starting_condition_role: "Starts order handling. The pre-existing mains connection, heat supply entitlement and matching mandate establish eligibility."
+  product_classification_scope: "Third-party matching of reconciled geothermal hot-water trades between growers through mains, a subset of CPC 3.0 85685"
+  recursive_input_rule: "Include attributable purchased hosting or other delegated matching services as verified inputs, or inventory the same provider activities explicitly. Reconcile included layers and assign each resource or service once."
+  upstream_dataset_requirement: "Match the observed supplier, geography, period, service unit and covered infrastructure. Record unavailable links or layers as inventory gaps."
+  disclosure: "Declare party roles, service fee basis, meter and settlement linkage, interval and cutoff, service task split, resource coverage and allocation evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled geothermal hot-water trade matching service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Network and jurisdiction"
+    - "geothermal hot-water source and role links to the physical distributor and participants"
+    - "matching mandate and fee or commission basis and payer"
+    - "participant connection and delivery point scope"
+    - "trading procedure and delivery interval"
+    - "final match version and metered allocation and settlement status"
+    - "observation and closure dates"
+    - "resource and supplier scope"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one unique eligible completed match per reference flow. Reconcile final records through cp_trade before counting."
+  - id: electricity_units
+    applies_to: "office_electricity; platform_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Record electricity in metered kWh and convert using 3.6 MJ per kWh. Retain supplier region, supply interface and interval."
+process_map:
+  - id: intake
+    name: "Validate participant orders and eligibility"
+    inclusion: "required"
+    inclusion_condition: "Identify distinct eligible participants, delivery points and authorization"
+    role: "Order handling"
+    quantitative_reference: "per reference flow"
+  - id: matching
+    name: "Match surplus and demand and confirm allocation"
+    inclusion: "required"
+    inclusion_condition: "Retain final eligible match and order linkage"
+    role: "Matching operations"
+    quantitative_reference: "per reference flow"
+  - id: closure
+    name: "Reconcile delivery and hand off final match"
+    inclusion: "required"
+    inclusion_condition: "Confirm matching record, metered allocation and settlement status at closure"
+    role: "Matching output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Provide the resources used by matching operations"
+    inclusion: "required"
+    inclusion_condition: "Collect attributable workplace, platform and equipment use for included activities"
+    role: "Foreground support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: intake
+    label: "Validate participant orders and eligibility"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: matching
+    label: "Match surplus and demand and confirm allocation"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: closure
+    label: "Reconcile delivery and hand off final match"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: matched_trade
+          role: "Reconciled geothermal hot-water trade matching service"
+          name: "Reconciled geothermal hot-water trade matching service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use final platform records and meter-backed allocated delivery to close the match. Link the final settlement or documented zero-value closure to the same trade."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trade
+              source_ids:
+                - unsd-cpc3-heat-2025
+                - juva-2019
+                - anexo-trias-live
+                - trias-team
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Provide the resources used by matching operations"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Matching office electricity"
+          name: "Grid electricity supplied to the matching office"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use actual office electricity attributable to order support, exception resolution and reconciliation. Include workstation demand within the matching office meter once."
+          amount:
+            expression: "Attributable office electricity converted from kWh to MJ per reference flow. See cp_office."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ghg-product-standard-2011
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: platform_electricity
+          role: "Separately metered platform electricity"
+          name: "Grid electricity supplied to operator-controlled platform equipment"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use for matching workloads on operator-controlled equipment outside the office meter and outside purchased hosting. Use measured facility energy or evidenced overhead with the matching boundary."
+          amount:
+            expression: "Attributable operator-controlled platform electricity converted from kWh to MJ per reference flow. See cp_platform."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform
+              source_ids:
+                - ghg-product-standard-2011
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: purchased_compute
+          role: "Purchased virtual compute service"
+          name: "Virtual CPU compute service"
+          flow_type: "product"
+          property_unit: "Provisioned virtual compute capacity over time / vCPU-hour"
+          description: "Use when the service is billed or metered in provisioned vCPU-hours. Preserve provider, region, instance class and included layers. If the actual contract uses a different native unit, match a separate actual supplier exchange and reconcile overlapping layers."
+          amount:
+            expression: "Attributable provisioned vCPU-hours per reference flow. See cp_cloud."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cloud
+              source_ids:
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: laptop_share
+          role: "Matching work laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where laptops support matching, collect actual model and mass and attribute their manufacturing burden by service life and use. Assess other ICT devices individually."
+          amount:
+            expression: "Attributable laptop net mass per reference flow. See cp_asset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - gsf-sci-1-1-0
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_shared
+    applies_to: "platform and office resource pools"
+    rule: "Subdivide and assign observed matching workloads directly. Allocate supported residual pools using drivers related to resource use, such as hardware- and load-matched compute time, storage volume-duration for storage, or power-weighted staff workstation time for office equipment. Include all beneficiaries in the denominator and disclose idle, unmatched and inseparable loads."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+  - rule_id: a_attempts
+    applies_to: "cancelled, rejected and revised work"
+    rule: "Assign corrections to the final match. Link unmatched or cancelled work with no output to the comparable matching operation and observation window that generated it, when supported by the workload records. Reconcile remaining work as a gap."
+    source_ids:
+      - ghg-product-standard-2011
+      - anexo-trias-live
+  - rule_id: a_service_split
+    applies_to: "bundled platform and thermal operations"
+    rule: "Subdivide software development, matching, network engineering, dispatch and billing by observed functions, data paths and task/resource records. Hold inseparable material pools as gaps. Heat MWh, offer prices, provider fees and downstream crop outputs do not allocate the matching inventory."
+    source_ids:
+      - unsd-cpc3-intro
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_trade
+      process_id: "closure"
+      flow_role: "matched_trade"
+      record_type: "Controlled trade and delivery records"
+      raw_fields: "Pseudonymous trade and parent order keys; versions and timeline; participant roles and delivery points; intermediary's mandate, payer and remuneration basis; source and physical operator; delivery interval and timezone; allocation volume or energy and unit; meter-backed reconciliation, disputes, settlement and closure status"
+      collection_method: "Cross-check final eligible order match against the contract and network handoff. Reconcile delivery using final allocations and the operator's interval meter records. Link signed settlement or equivalent confirmed zero-value closure. Resolve missing mappings or timestamp offsets before counting."
+      unit: "item"
+      frequency: "Each attempt, version and closure"
+      temporal_coverage: "Order intake through observation cutoff and final closure"
+      site_scope: "One eligible mains network and its matching supplier and interfaces"
+      aggregation_rule: "Count one unique eligible completed match per reference flow."
+      quality_evidence: "Restricted audit trail covering separate roles, fee scope, allocation, delivery and closure"
+    - protocol_id: cp_office
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "Meter and work records"
+      raw_fields: "Meter interval, site, voltage, kWh, load boundary, operator work time, workload and direct/shared portions"
+      collection_method: "Reconcile meters and bills. Match office load, workstation power and operating time to scoped tasks."
+      unit: "kWh"
+      frequency: "Each meter interval and matching workload"
+      temporal_coverage: "Full intervals supporting included trade operations"
+      site_scope: "Matching office and evidenced remote sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or invoice and documented activity shares"
+    - protocol_id: cp_platform
+      process_id: "support"
+      flow_role: "platform_electricity"
+      record_type: "Meter and compute activity logs"
+      raw_fields: "Meter kWh and time; facility and equipment; IT and cooling scope; tagged jobs, workload and equipment load; control system and other load boundary"
+      collection_method: "Reconcile facility and equipment totals and tie measured resources to matching jobs within the same period. Apply a matching overhead factor only to IT-only energy where supported."
+      unit: "kWh"
+      frequency: "Each meter interval and matched workload"
+      temporal_coverage: "Intervals supporting live matching and closure"
+      site_scope: "Operator-controlled platform sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter totals, job logs and facility overhead evidence"
+    - protocol_id: cp_cloud
+      process_id: "support"
+      flow_role: "purchased_compute"
+      record_type: "Usage and supplier inventory"
+      raw_fields: "Provider, region, instance class, vCPU count, provisioned hours, matching job tags, included layers and aggregation interval"
+      collection_method: "Reconcile billed usage and job tags. Link the purchase to its inventory boundary and identify separate storage, network and overhead coverage."
+      unit: "vCPU-hour"
+      frequency: "Each billed interval and matched workload"
+      temporal_coverage: "Intervals supporting live matching and closure"
+      site_scope: "Relevant provider regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier invoice or usage records and matched dataset scope"
+    - protocol_id: cp_asset
+      process_id: "support"
+      flow_role: "laptop_share"
+      record_type: "Equipment and usage records"
+      raw_fields: "Asset ID, observed model, net kg, expected total useful service hours and matching hours"
+      collection_method: "Verify mass from actual measurement or manufacturer specification for the configuration. Reconcile logged matching workload with asset lifetime use."
+      unit: "kg"
+      frequency: "Each asset and observed use interval"
+      temporal_coverage: "Observed fleet and verified useful service life"
+      site_scope: "Equipment serving matching activities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset register, configuration mass and use records"
+  calculation_rules:
+    - id: shared_amount
+      applies_to: "shared resources"
+      rule: "Subtract direct uses from each observed exchange pool. Multiply its supported residual by the matching workload driver divided by the driver for all users of that pool and period. Add direct use. Keep a reconciliation of residual and unallocated use."
+      inputs:
+        - cp_trade
+        - cp_office
+        - cp_platform
+        - cp_cloud
+      output: "Attributed amount per exchange for included matching work"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: convert_energy
+      applies_to: "office_electricity; platform_electricity"
+      rule: "Multiply attributable kWh by 3.6 MJ per kWh. Count any separately justified facility overhead once."
+      inputs:
+        - cp_office
+        - cp_platform
+      output: "MJ per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: asset_share
+      applies_to: "laptop_share"
+      rule: "Multiply the actual net laptop mass by matching use hours divided by total useful service hours. Reconcile total allocated manufacturing share across uses."
+      inputs:
+        - cp_asset
+      output: "kg per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: match_normalization
+      applies_to: "completed match cohort"
+      rule: "Define a comparable group by network, trading route, delivery interval length and order-entry period. Follow orders to a documented closure or failed cutoff. Sum scoped direct and attributable shared quantities for each exchange, including attributable failed work, and divide by the positive count of unique completed reconciled matches from that group. Track pending orders and associated resources explicitly."
+      inputs:
+        - cp_trade
+        - cp_office
+        - cp_platform
+        - cp_cloud
+        - cp_asset
+      output: "Per reference flow in each exchange's native unit"
+      source_ids:
+        - ghg-product-standard-2011
+        - anexo-trias-live
+  data_quality_requirements:
+    - id: dq_trade
+      applies_to: "matched_trade"
+      requirement: "Preserve restricted audit links among mandate, fee record, parties, orders, matched allocation, interval meter evidence and settlement records. Report de-identified dates, counts and coverage. Explain meter aggregation, timezone, corrections and any rounding or delivery tolerance using the applicable operating rules."
+      evidence: "cp_trade"
+    - id: dq_resources
+      applies_to: "support"
+      requirement: "Reconcile direct and shared resources to actual meter and supplier totals. Identify gaps in resource coverage, observed activity, supplier inventories and flow identities separately. Test sensitivity to material differences in workload and asset-life attribution."
+      evidence: "cp_office; cp_platform; cp_cloud; cp_asset"
+    - id: dq_population
+      applies_to: "match_normalization"
+      requirement: "Document accepted, failed and pending cases, inclusion dates, delivery interval lengths and observed workload. Screen representativeness by workload, season and market procedure."
+      evidence: "cp_trade; cp_office; cp_platform; cp_cloud; cp_asset"
+validation_rules:
+  - rule_id: v_market
+    applies_to: "matched_trade"
+    rule: "Require distinct connected seller and buyer, separate physical supply and attributable matching roles, authority and documented matching fee or commission scope. Reject own-account sales, mere software access, unpaid matching without a fee basis and an inseparable service bundle. A zero heat-offer price alone neither qualifies nor disqualifies the match."
+    source_ids:
+      - unsd-cpc3-heat-2025
+      - unsd-cpc3-intro
+      - juva-2019
+      - trias-team
+  - rule_id: v_delivery_count
+    applies_to: "matched_trade; match_normalization"
+    rule: "Verify that the final accepted allocation reconciles to actual interval delivery and settlement or an equivalent zero-value closure. Use metering at the participant interface and the operator's allocation records, without inferring that a specific parcel of hot water moved from seller to buyer. Exclude unfilled, cancelled, pending or fully reversed matches from the count. Deduplicate splits and corrections by match key and require a positive completed count."
+    source_ids:
+      - anexo-trias-live
+      - trias-mains
+      - ghg-product-standard-2011
+  - rule_id: v_inventory
+    applies_to: "support"
+    rule: "Check that actual attributable inputs use the reference basis, conversion is explicit, hosting, electricity and overhead have no duplicated layers, and material missing amounts, identities or attribution are disclosed. Confirm that heat quantities, payments and subsidy stay in evidence records and that pump and valve energy belong to physical supply."
+    source_ids:
+      - juva-2019
+      - trias-mains
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+published_dataset_profile:
+  dataset_role: "Attributable cradle-to-service inventory for one completed and reconciled geothermal hot-water trade match"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Separately evidenced matching service in a comparable physical mains heat market with connected greenhouse participants and auditable delivery reconciliation"
+  excluded_use: "Direct heat supply, heat network operation, an upstream heat production dataset, standalone software, a savings estimate or a factor per MWh of traded or generated heat"
+  required_metadata: "Reference qualifiers, role, authority and remuneration evidence, matched delivery and closure rules, observation scope, case counts, process and resource boundaries, supplier identities and allocation drivers"
+  required_quality_disclosure: "Incomplete resource or match evidence, unresolved identities, facility and purchased service overlaps, uncertainty of attribution and temporal and geographic representativeness"
+  update_trigger: "Material change to trade eligibility, authority or fee structure, matching mechanism, meter-to-settlement reconciliation, hosting, case mix or resource evidence"
+data_sources:
+  - id: "unsd-cpc3-heat-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 explanatory notes, 30 June 2025, p.454, subclasses 85684–85686, particularly 85685; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=454"
+    used_for: "Classification scope of intermediation through mains for steam, hot water or air-conditioning supply"
+  - id: "unsd-cpc3-intro"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 introduction, paragraphs 33 and 96; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Introduction.pdf"
+    used_for: "Fee or commission and separation from economic ownership and underlying supply"
+  - id: "juva-2019"
+    type: "literature"
+    reference: "N.V. Juva, Jaarverslag 2019, printed pp.5 and 7, maintenance and management contract and November entry; https://jaarverslag.juva.nl/external/asset/download/project/f91ff20a-03eb-0000-6bab-ce0637085b8d/name/Juva%20jaarverslag%202019.pdf#page=7"
+    used_for: "Actual 2019 hot-water supply, surplus offers at zero and E-Web Geo facilitation by Anexo; the maintenance and management contract does not disclose matching scope or fee"
+  - id: "anexo-trias-live"
+    type: "literature"
+    reference: "Anexo, Anexo live met thermal smart grid bij aardwarmteproject Trias Westland, opening and Wat is E-Web Geo?; https://anexo.energy/nieuws/anexo-live-met-thermal-smart-grid-bij-aardwarmteproject-trias-westland/"
+    used_for: "Actual participant matching, control-system delivery, participant buy/sell activity and facilitation of the source holder's settlement"
+  - id: "trias-team"
+    type: "literature"
+    reference: "Trias Westland, Projectteam, Nico Tielens and Stijn Wolterink entries; https://www.triaswestland.nl/project/projectteam"
+    used_for: "Participant trading, project delivery agreements, and distinct physical operations and platform roles"
+  - id: "trias-mains"
+    type: "literature"
+    reference: "Trias Westland, Nieuwbouwwoningen Lierkwartier aangesloten op warmte Trias Westland, 23 February 2022, Hoe werkt het?; https://www.triaswestland.nl/nieuws/nieuwbouwwoningen-lierkwartier-aangesloten-op-warmte-trias-westland"
+    used_for: "Geothermal hot water conveyed through insulated underground mains to growers; residential supply is outside this method"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9; https://ghgprotocol.org/product-standard"
+    used_for: "Inventory boundaries, primary evidence and resource attribution principles"
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity specification v1.1.0; https://sci.greensoftware.foundation/"
+    used_for: "Energy, equipment and infrastructure attribution concepts without imported default factors"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:628a98e69ca80f3f49412e6b1761c426de2840e7d30c6b0c212c7c65db14e94c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6548"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6548
+          line: 59
+          column: 1
+        end:
+          offset: 9358
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The platform receives an eligible order from an authorized connected participant for assignable geothermal hot-water entitlement within one heat network |\n| starting_condition_role | Starts order handling. The pre-existing mains connection, heat supply entitlement and matching mandate establish eligibility. |\n| product_classification_scope | Third-party matching of reconciled geothermal hot-water trades between growers through mains, a subset of CPC 3.0 85685 |\n| recursive_input_rule | Include attributable purchased hosting or other delegated matching services as verified inputs, or inventory the same provider activities explicitly. Reconcile included layers and assign each resource or service once. |\n| upstream_dataset_requirement | Match the observed supplier, geography, period, service unit and covered infrastructure. Record unavailable links or layers as inventory gaps. |\n| disclosure | Declare party roles, service fee basis, meter and settlement linkage, interval and cutoff, service task split, resource coverage and allocation evidence. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_matching | eligible matching work | Include scope and entitlement checks, order handling, automated or assisted matching, notifications and the intermediary's share of delivery reconciliation and dispute correction through closure. Retain proof of delivery to the participant and of the settlement handoff. | anexo-trias-live; trias-team; unsd-cpc3-heat-2025 |\n| b_heat | physical supply and financial records | Exclude extraction, heat production, pumping, network construction and maintenance, heat losses, network dispatch and valve control, greenhouse heat use, direct heat supply and the source holder's ongoing billing. Use the network's existing meter records as evidence. Treat the attributed delivered heat, its cash value and any tariff or subsidy as qualifiers. Exclude modelled savings and avoided heat credits. | juva-2019; anexo-trias-live; trias-team; trias-mains; unsd-cpc3-intro |\n| b_resources | matching support resources | Include attributable operating electricity, data processing, storage and connectivity, staff workstation use and equipment manufacturing as used. Separate network control telemetry from platform data processing even if the same system hosts both. Reconcile facility cooling and other overhead with the metered or purchased scope. Screen for separate storage and connectivity services, premises heating or cooling, travel, dedicated equipment and associated end-of-life exchanges. Record each material exchange separately in its native unit, or disclose the missing layer. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 265
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 77
+          text: "# Third-party matching of geothermal hot-water trades through a heat network"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6548
+              line: 59
+              column: 1
+            end:
+              offset: 6569
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15287"
+      family: "allocation"
+      span:
+        start:
+          offset: 15287
+          line: 194
+          column: 1
+        end:
+          offset: 16640
+          line: 202
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | platform and office resource pools | Subdivide and assign observed matching workloads directly. Allocate supported residual pools using drivers related to resource use, such as hardware- and load-matched compute time, storage volume-duration for storage, or power-weighted staff workstation time for office equipment. Include all beneficiaries in the denominator and disclose idle, unmatched and inseparable loads. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n| a_attempts | cancelled, rejected and revised work | Assign corrections to the final match. Link unmatched or cancelled work with no output to the comparable matching operation and observation window that generated it, when supported by the workload records. Reconcile remaining work as a gap. | ghg-product-standard-2011; anexo-trias-live |\n| a_service_split | bundled platform and thermal operations | Subdivide software development, matching, network engineering, dispatch and billing by observed functions, data paths and task/resource records. Hold inseparable material pools as gaps. Heat MWh, offer prices, provider fees and downstream crop outputs do not allocate the matching inventory. | unsd-cpc3-intro; ghg-product-standard-2011; gsf-sci-1-1-0 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 265
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 77
+          text: "# Third-party matching of geothermal hot-water trades through a heat network"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15287
+              line: 194
+              column: 1
+            end:
+              offset: 15327
+              line: 194
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23014"
+      family: "validation"
+      span:
+        start:
+          offset: 23014
+          line: 231
+          column: 1
+        end:
+          offset: 24590
+          line: 239
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_market | matched_trade | Require distinct connected seller and buyer, separate physical supply and attributable matching roles, authority and documented matching fee or commission scope. Reject own-account sales, mere software access, unpaid matching without a fee basis and an inseparable service bundle. A zero heat-offer price alone neither qualifies nor disqualifies the match. | unsd-cpc3-heat-2025; unsd-cpc3-intro; juva-2019; trias-team |\n| v_delivery_count | matched_trade; match_normalization | Verify that the final accepted allocation reconciles to actual interval delivery and settlement or an equivalent zero-value closure. Use metering at the participant interface and the operator's allocation records, without inferring that a specific parcel of hot water moved from seller to buyer. Exclude unfilled, cancelled, pending or fully reversed matches from the count. Deduplicate splits and corrections by match key and require a positive completed count. | anexo-trias-live; trias-mains; ghg-product-standard-2011 |\n| v_inventory | support | Check that actual attributable inputs use the reference basis, conversion is explicit, hosting, electricity and overhead have no duplicated layers, and material missing amounts, identities or attribution are disclosed. Confirm that heat quantities, payments and subsidy stay in evidence records and that pump and valve energy belong to physical supply. | juva-2019; trias-mains; ghg-product-standard-2011; gsf-sci-1-1-0 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 265
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 77
+          text: "# Third-party matching of geothermal hot-water trades through a heat network"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23014
+              line: 231
+              column: 1
+            end:
+              offset: 23036
+              line: 231
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_matching"
+      identity_kind: "explicit"
+      unit_id: "normative_6548"
+      source_span:
+        start:
+          offset: 7793
+          line: 74
+          column: 1
+        end:
+          offset: 8157
+          line: 74
+          column: 365
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_heat"
+      identity_kind: "explicit"
+      unit_id: "normative_6548"
+      source_span:
+        start:
+          offset: 8158
+          line: 75
+          column: 1
+        end:
+          offset: 8694
+          line: 75
+          column: 537
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6548"
+      source_span:
+        start:
+          offset: 8695
+          line: 76
+          column: 1
+        end:
+          offset: 9356
+          line: 76
+          column: 662
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_15287"
+      source_span:
+        start:
+          offset: 15400
+          line: 198
+          column: 1
+        end:
+          offset: 15879
+          line: 198
+          column: 480
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_15287"
+      source_span:
+        start:
+          offset: 15880
+          line: 199
+          column: 1
+        end:
+          offset: 16222
+          line: 199
+          column: 343
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_service_split"
+      identity_kind: "explicit"
+      unit_id: "normative_15287"
+      source_span:
+        start:
+          offset: 16223
+          line: 200
+          column: 1
+        end:
+          offset: 16638
+          line: 200
+          column: 416
+    - pointer: "/validation_rules/0"
+      rule_id: "v_market"
+      identity_kind: "explicit"
+      unit_id: "normative_23014"
+      source_span:
+        start:
+          offset: 23109
+          line: 235
+          column: 1
+        end:
+          offset: 23558
+          line: 235
+          column: 450
+    - pointer: "/validation_rules/1"
+      rule_id: "v_delivery_count"
+      identity_kind: "explicit"
+      unit_id: "normative_23014"
+      source_span:
+        start:
+          offset: 23559
+          line: 236
+          column: 1
+        end:
+          offset: 24140
+          line: 236
+          column: 582
+    - pointer: "/validation_rules/2"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_23014"
+      source_span:
+        start:
+          offset: 24141
+          line: 237
+          column: 1
+        end:
+          offset: 24588
+          line: 237
+          column: 448
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6548"
+      source_span:
+        start:
+          offset: 6548
+          line: 59
+          column: 1
+        end:
+          offset: 6569
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6548"
+      source_span:
+        start:
+          offset: 6597
+          line: 63
+          column: 1
+        end:
+          offset: 7720
+          line: 70
+          column: 171
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15287"
+      source_span:
+        start:
+          offset: 15287
+          line: 194
+          column: 1
+        end:
+          offset: 15327
+          line: 194
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23014"
+      source_span:
+        start:
+          offset: 23014
+          line: 231
+          column: 1
+        end:
+          offset: 23036
+          line: 231
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:628a98e69ca80f3f49412e6b1761c426de2840e7d30c6b0c212c7c65db14e94c"
+  generated_content_sha256: "sha256:dd3ba9aefd29c2804be900d023be3ff85f63a28db5702b8526f26275ee0cba71"

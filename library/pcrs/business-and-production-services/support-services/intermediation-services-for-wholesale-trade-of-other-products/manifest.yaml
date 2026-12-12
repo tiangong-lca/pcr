@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-other-products
 title:
-  en-US: "Intermediation services for wholesale trade of other products"
-  zh-CN: null
-status: scaffold
+  en-US: "Fee-based wholesale procurement agency for recovered paper"
+  zh-CN: "回收废纸批发采购代理服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: "0.1.0"
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,51 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85519"
     title: "Intermediation services for wholesale trade of other products"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "One approved, received and financially reconciled wholesale lot of ordinary recovered paper or paperboard for use as papermaking feedstock. A legally separate buying agent earns a separately evidenced commission, acts within the professional buyer's mandate, and neither takes beneficial title nor carries principal inventory risk."
+  classification_review:
+    status: accepted
+    scope: "CPC 85519 residual wholesale trade intermediation, limited to the defined performed fee-based procurement agency for a received recovered-paper lot."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: accepted_procurement_lot
+      reason: "Native count property and unit group are verified. The scoped accepted procurement agency output exchange UUID is unverified."
+    - row_id: brokerage_office_power
+      reason: "Verify supply point, meter scope, voltage and matching grid electricity exchange."
+    - row_id: order_record_storage
+      reason: "Verify actual purchased storage and supplier usage boundary and matching exchange."
+    - row_id: agent_site_travel
+      reason: "Verify actually purchased inspection-related passenger car service and matching vehicle-distance exchange."
+    - row_id: purchased_acceptance_check
+      reason: "Verify actual separately purchased inspection scope, unit and matching exchange."
+    - row_id: supplier_payment_processing
+      reason: "Verify actual purchased supplier transfer service, relevant batch scope and matching exchange."
+  unresolved_evidence:
+    - "The HKEX records establish an executed paid procurement route and review of sample orders, with actual Winfibre US fees in the historical period. Public documents do not bind a specific Winfibre US lot to its complete supplier, title, physical receipt, acceptance, fee and supplier remittance records."
+    - "Actual site, travel and supplier activity data, compatible exchange identities, amounts, and causal allocations are unverified. The company disclosures provide no foreground resource quantity or amount range."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:04:03Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-038.md#cpc-85519
+    code: "85519"
+    mapping_type: narrower
+    scope: 一个单独收取佣金的购买代理，代表造纸专业购买方实际完成一批普通废纸/废纸板的授权采购、工业原料收货、验收和对账。代理角色不承担该货物的受益所有权或库存商业风险。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-038.json

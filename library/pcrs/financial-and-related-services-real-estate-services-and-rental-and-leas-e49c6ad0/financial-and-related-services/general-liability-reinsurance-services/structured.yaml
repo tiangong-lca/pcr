@@ -1,10 +1,909 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71435"
-  title: "General liability reinsurance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.general-liability-reinsurance-services"
+  classification_refs: "CPC 3.0 71435 General liability reinsurance services, narrower scope"
+  covered_products: "One reconciled reporting interval of actually performed original commercial general liability quota-share protection with verified attached policy exposure"
+  excluded_products: "Direct underwriting and claims handling, separate excess and umbrella layers, professional liability and surety, auto, aviation, freight, workers' compensation and employer liability, personal lines, fixed property, retrocession and inseparable cover"
+  representative_product: "One completed CGL quota-share reporting interval, with effective original policy cohort and matched handoff to the originating insurer"
+  production_route: "Verify original policy and endorsement eligibility → administer assumed protection and report movements → reconcile the period and hand over the agreed close"
+  market_state: "Covered service actually assumed and elapsed for the agreed period, with a documented reconciled close"
+functional_unit:
+  what: "Provide and reconcile the agreed reporting interval of actual original CGL quota-share protection"
+  how_much: "1 interval for one cedant, assuming reinsurer, CGL quota-share scope and agreed reporting window, using one recorded version sequence"
+  how_well: "Match effective terms, qualifying policy and endorsement records, evidence of assumption, reconciled report and cedant acknowledgment. Record the status and inventory cut-off for claim follow-up."
+  how_long_or_cycle: "Declare window dates, report and close dates and the cut-off for included follow-up. Include attributable preparation, elapsed service and close."
+  reference_flow_link: "reconciled_cgl_protection_interval"
+system_boundary:
+  rules:
+    - rule_id: sb_effective_cohort
+      applies_to: "cgl_attachment"
+      rule: "Include agreement setup and verification of the eligible original policy and endorsement cohort on the assuming side. Track effective exposure movements by reporting window and isolate the quota-share section from separate excess and other cover."
+      source_ids:
+        - unsd-cpc3-71435
+        - nydfs-kingstone-2011
+        - kingstone-sec-2011
+        - penn-sec-agreement-2003
+    - rule_id: sb_report
+      applies_to: "cgl_administration"
+      rule: "Include actual coverage administration, distinct assumed-side follow-up on eligible cedant notices, and preparing regular reports and version corrections. Keep a report of zero losses, an open or notified status and a missing status distinct."
+      source_ids:
+        - kingstone-sec-2013
+        - first-acceptance-sec-q3-2015
+        - ec-pef-2021
+    - rule_id: sb_reconcile
+      applies_to: "cgl_reconciliation"
+      rule: "Reconcile the admitted cohort, exclusions, changes and claims status across both parties' evidence for the declared window. Include the matched handoff and attributable late work only through the stated cut-off. Record open work and later adjustments with the existing interval link."
+      source_ids:
+        - nydfs-kingstone-2011
+        - kingstone-sec-2013
+        - ec-pef-2021
+    - rule_id: sb_financial_evidence
+      applies_to: "all processes"
+      rule: "Use premium, reserve, loss and other settlement records to corroborate roles, movement and status. Collect physical activity and supplied service quantities independently of monetary values."
+      source_ids:
+        - first-acceptance-sec-q3-2015
+        - first-acceptance-sec-fy2015
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The originating insurer has placed eligible commercial general liability policies and separately agreed effective CGL quota-share coverage with the assuming entity."
+  starting_condition_role: "Use original policy classes, effective records and endorsements as evidence. Include the assuming-side setup and eligible scope intake activities."
+  product_classification_scope: "Original CGL quota-share protection under one effective agreement scope and reconciled reporting window"
+  recursive_input_rule: "Model attributable resources once across the assuming entity and suppliers. Link any other reinsurance level or reported product separately."
+  upstream_dataset_requirement: "Match actual service roles, units, sites and periods. Verify embedded electricity, equipment, compute, storage and premises before adding separately measured resources."
+  disclosure: "Disclose covered policy class, versions, linked aggregate reports, period, actual assumption, status of claim follow-up, cut-offs, mixed-layer separation, scope revisions and gaps. Keep supporting records subject to access controls."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Reconciled commercial general liability quota-share reinsurance protection interval"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Cedant and distinct assuming reinsurer"
+    - "agreement section and version sequence"
+    - "underlying policy cohort and CGL exposure class"
+    - "reporting window and effective cover"
+    - "actual attached policy evidence"
+    - "endorsement and correction status"
+    - "report version and cedant acknowledgment"
+    - "claims status and cut-off"
+    - "provider sites and workload period"
+    - "physical inventory and supplier coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_interval
+    applies_to: "reconciled_cgl_protection_interval"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count the completed and reconciled scope once using cp_interval_close. Require actual attached protection and documented reporting status."
+  - id: measure_electricity
+    applies_to: "attachment_power, reporting_power, reconciliation_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use supplier- and site-matched measured or physically attributed quantities. Convert 1 kWh to 3.6 MJ when required by the linked data. Reconcile supplier and on-site coverage."
+  - id: measure_storage
+    applies_to: "cgl_record_storage"
+    required_property_ref:
+      name: "Occupied data volume over time"
+      uuid: ""
+    required_unit: "GB·h"
+    rule: "Multiply occupied decimal GB by elapsed hours for each matching segment and sum. Capacity or transfers alone cannot establish occupied volume-time. Record the included replication."
+  - id: measure_delegated_review
+    applies_to: "delegated_cgl_case_review"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count each evidenced completed and supplied review once using the matched supplier unit. A case identifier alone does not establish performed review."
+process_map:
+  - id: cgl_attachment
+    name: "CGL agreement and policy cohort setup"
+    inclusion: "required"
+    inclusion_condition: "Include attributable setup and verification of actually attached eligible policy and endorsement exposure"
+    role: "Assign to the in-force CGL quota-share section and reporting window"
+    quantitative_reference: "Accepted agreement revision and effective exposure records"
+  - id: cgl_administration
+    name: "CGL reporting and liability case administration"
+    inclusion: "required"
+    inclusion_condition: "Include actual report and scope maintenance, with case follow-up when performed and attributable"
+    role: "Maintain eligible scope and account for actual assuming-side case workload"
+    quantitative_reference: "Matched reporting and case work records"
+  - id: cgl_reconciliation
+    name: "CGL interval reconciliation and handoff"
+    inclusion: "required"
+    inclusion_condition: "Include the effective period close and matched cedant acknowledgment with declared follow-up cut-off"
+    role: "Clear or document differences and verify the reconciled output"
+    quantitative_reference: "reconciled_cgl_protection_interval"
+process_inventory:
+  - id: cgl_attachment
+    label: "CGL agreement and policy cohort setup"
+    inputs:
+      product:
+        - row_id: attachment_power
+          role: "Policy cohort setup electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed electricity delivered to actual assuming-side set-up locations."
+          amount:
+            expression: "Sum metered or physically attributed electricity for agreement, policy cohort and endorsement setup."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_attachment_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: cgl_record_processing
+          role: "Hosted CGL policy record processing"
+          name: "Hosted CGL policy record processing service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include independently supplied processing of eligible policy and endorsement records on behalf of the assuming reinsurer."
+          amount:
+            expression: "Count verified supplier processing events in the matching unit. Record corrections as actual work events."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cgl_record_processing
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cgl_administration
+    label: "CGL reporting and liability case administration"
+    inputs:
+      product:
+        - row_id: reporting_power
+          role: "CGL administration electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include confirmed power for CGL report production and attributable assuming-side case administration."
+          amount:
+            expression: "Sum actual electricity and remove overlap across devices, premises and linked services."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reporting_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: reporting_workstation
+          role: "Attributed CGL reporting workstation"
+          name: "Desktop workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the attributable manufacturing share of the desktop used for reporting and case work when supplier coverage is separate."
+          amount:
+            expression: "Multiply device count by eligible active hours divided by evidenced positive lifetime active hours. Record operating power separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reporting_workstation
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: cgl_record_storage
+          role: "Hosted CGL report storage"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Occupied data volume over time / GB·h"
+          description: "Include separately supplied storage for actual eligible CGL reports and case records outside included processing."
+          amount:
+            expression: "Sum occupied volume-time on the compatible supplier boundary and count included replication once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cgl_record_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: delegated_cgl_case_review
+          role: "Delegated CGL case administration review"
+          name: "Delegated assumed-side CGL case administration review service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include a separately supplied and completed administrative review of an eligible cedant notice on behalf of the assuming reinsurer."
+          amount:
+            expression: "Count verified completed reviews that match the delivered unit, attributable case and layer. Preserve the cut-off."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delegated_cgl_case_review
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cgl_reconciliation
+    label: "CGL interval reconciliation and handoff"
+    inputs:
+      product:
+        - row_id: reconciliation_power
+          role: "CGL interval reconciliation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include verified electricity for effective period reconciliation and handoff."
+          amount:
+            expression: "Sum metered or physically attributed electricity after checking earlier and embedded supplier coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_reconciliation_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reconciled_cgl_protection_interval
+          role: "Reconciled CGL quota-share protection interval"
+          name: "Reconciled commercial general liability quota-share reinsurance protection interval"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the window once when eligible exposure, actual effective assumed cover and dated cedant acknowledgment are matched."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_interval_close
+              source_ids:
+                - nydfs-kingstone-2011
+                - kingstone-sec-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_cgl_layers
+    applies_to: "Shared activities across policy classes or reinsurance sections"
+    rule: "Subdivide activities by policy class, agreement section, committed version and assuming-side obligation before allocating. A policy can appear in both proportional and excess records. Attribute each resource once across those sections and never count the same protected share twice."
+    source_ids:
+      - nydfs-kingstone-2011
+      - penn-sec-agreement-2003
+      - ec-pef-2021
+  - rule_id: alloc_physical
+    applies_to: "Shared digital, workplace and equipment inputs"
+    rule: "Use verified causal quantities such as metered electricity, active device hours, occupied workspace time or occupied GB·h. Reconcile included shares and other uses to the supplier or measured input total. Exclude financial values and quota-share percentages from physical allocation."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_case_period
+    applies_to: "Actual liability case administration and subsequent corrections"
+    rule: "Match covered case work and later corrections to the identified policy cohort and assumed obligation. Use a once-only activity key where the same case involves direct insurance, separate layers or multiple periods. State which later work is reported separately and reconcile revisions without adding outputs."
+    source_ids:
+      - kingstone-sec-2013
+      - first-acceptance-sec-q3-2015
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_attachment_power
+      process_id: "cgl_attachment"
+      flow_role: "attachment_power"
+      record_type: "Meter and setup work logs"
+      raw_fields: "Site, supply, meter scope, period, kWh and linked task"
+      collection_method: "Match the reading or measured activity share to the versioned setup and check overlap."
+      unit: "kWh"
+      frequency: "Each covered meter segment"
+      temporal_coverage: "Actual agreement and exposure setup"
+      site_scope: "Assuming-side setup sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated meter and activity records"
+    - protocol_id: cp_cgl_record_processing
+      process_id: "cgl_attachment"
+      flow_role: "cgl_record_processing"
+      record_type: "Supplier usage log"
+      raw_fields: "Event key, record version, function, unit, period, region and bundled coverage"
+      collection_method: "Match supplied events to authorized policy or endorsement records and remove other lines and duplicate billing."
+      unit: "Item(s)"
+      frequency: "Each eligible event"
+      temporal_coverage: "Actual processing of eligible records"
+      site_scope: "Actual supplier region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified usage and supplier scope"
+    - protocol_id: cp_reporting_power
+      process_id: "cgl_administration"
+      flow_role: "reporting_power"
+      record_type: "Meter and report activity records"
+      raw_fields: "Site, meter boundary, period, kWh, reporting and case work, embedded coverage"
+      collection_method: "Link metered electricity or verified use shares to eligible jobs and reconcile supplier coverage."
+      unit: "kWh"
+      frequency: "Each covered meter segment"
+      temporal_coverage: "Actual reporting and follow-up through the cut-off"
+      site_scope: "Actual administration sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified readings and accountable work logs"
+    - protocol_id: cp_reporting_workstation
+      process_id: "cgl_administration"
+      flow_role: "reporting_workstation"
+      record_type: "Asset and device usage records"
+      raw_fields: "Device key, configuration, eligible active hours, lifetime active hours and embedded manufacture"
+      collection_method: "Verify asset and supplier coverage and allocate by compatible recorded active hours."
+      unit: "Item(s)"
+      frequency: "Each used device"
+      temporal_coverage: "Actual reporting and eligible follow-up work"
+      site_scope: "Actual workstation site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset and lifetime use evidence"
+    - protocol_id: cp_cgl_record_storage
+      process_id: "cgl_administration"
+      flow_role: "cgl_record_storage"
+      record_type: "Provider occupied volume time series"
+      raw_fields: "Covered scope, region, tier, occupied decimal GB, duration and replication"
+      collection_method: "Match occupied storage segments to eligible records, covered replication and bundled compute."
+      unit: "GB·h"
+      frequency: "Each usage interval"
+      temporal_coverage: "Actual storage through stated cut-off"
+      site_scope: "Actual hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Storage telemetry and documented coverage"
+    - protocol_id: cp_delegated_cgl_case_review
+      process_id: "cgl_administration"
+      flow_role: "delegated_cgl_case_review"
+      record_type: "Delegated appointment and delivery log"
+      raw_fields: "Authorized case key, event, accepted deliverable, unit, duty, layer, date and coverage"
+      collection_method: "Match assignment, actual completion and layer. Exclude direct claims handling and overlapping services."
+      unit: "Item(s)"
+      frequency: "Each actually delivered review"
+      temporal_coverage: "Attributable delegated review through cut-off"
+      site_scope: "Actual review site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Appointment, accepted delivery and covered scope"
+    - protocol_id: cp_reconciliation_power
+      process_id: "cgl_reconciliation"
+      flow_role: "reconciliation_power"
+      record_type: "Meter and close task records"
+      raw_fields: "Site, period, meter scope, kWh, close activities and supplier coverage"
+      collection_method: "Link readings or use shares to reconciliation and handoff and reconcile earlier stages."
+      unit: "kWh"
+      frequency: "Each covered meter segment"
+      temporal_coverage: "Actual reconciliation and handoff"
+      site_scope: "Actual close sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated metering and matched close work"
+    - protocol_id: cp_interval_close
+      process_id: "cgl_reconciliation"
+      flow_role: "reconciled_cgl_protection_interval"
+      record_type: "Versioned treaty, effective cohort, report and close records"
+      raw_fields: "Party roles, treaty section, versions, classes, effective records, dates, claims status, report and acknowledgment"
+      collection_method: "Match effective assumed coverage and eligible changes and claims status to the reconciled report and cedant acknowledgment. Retain authorized references and aggregate status only."
+      unit: "Item(s)"
+      frequency: "Once per qualifying reconciled window"
+      temporal_coverage: "Effective period, actual close and follow-up cut-off"
+      site_scope: "Assuming-side work sites and cedant handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched actual assumption, report version, dated acknowledgment and claims status"
+  calculation_rules:
+    - id: calc_interval_count
+      applies_to: "reconciled_cgl_protection_interval"
+      rule: "Count each matched and reconciled scope once if the interval has qualifying attached coverage, effective terms and a documented close. Reported zero losses with verified status qualifies. Missing exposure or unmatched close does not qualify."
+      inputs:
+        - "cp_interval_close and matched records"
+      output: "Count of reconciled protection intervals in Item(s)"
+      source_ids:
+        - nydfs-kingstone-2011
+        - kingstone-sec-2011
+    - id: calc_physical_share
+      applies_to: "Physically shared exchanges including workstation manufacture"
+      rule: "Multiply the shared quantity by recorded eligible use and divide by the compatible positive use total. For device manufacture use the eligible share of evidenced lifetime active use. Reconcile allocations to the shared total."
+      inputs:
+        - "Resource total and compatible use evidence"
+      output: "Allocated exchange amount in its own unit"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_reference_quantities
+      applies_to: "All inventory rows"
+      rule: "Deduplicate and sum compatible attributable quantities. Divide by the verified positive interval count, equal to 1 Item(s) for one qualifying interval. Preserve each exchange numerator and withhold per-interval results when the denominator is unverified."
+      inputs:
+        - "Reconciled quantities and verified interval count"
+      output: "Quantities per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_role_version
+      applies_to: "Original insurance and assumed protection"
+      requirement: "Verify separate parties and the actual CGL quota-share scope and version sequence. Verify the coverage boundaries of endorsements and separate treaty layers."
+      evidence: "Controlled contracts and matched role and version registers"
+    - id: dq_coverage_window
+      applies_to: "Effective exposure and reporting window"
+      requirement: "Verify eligible policy class, actual attachment and coverage overlap with the elapsed window. Require nonoverlapping counted scopes and identify corrections to prior intervals."
+      evidence: "Matched anonymized policy and endorsement evidence and effective-date ledger"
+    - id: dq_close_status
+      applies_to: "Close and claims"
+      requirement: "Verify matching report and acknowledgment and a dated actual claims status for the chosen cut-off. Distinguish evidence of reported zero losses, actual case work, open work and missing evidence."
+      evidence: "Versioned report, dated cedant acknowledgment and authorized status references"
+    - id: dq_inventory
+      applies_to: "Physical work and confidentiality"
+      requirement: "Verify sites, quantities, units, material supplier coverage and role boundaries. Restrict evidence to authorized references and aggregate claims status."
+      evidence: "Resource and supplier records, inventory coverage and controlled evidence references"
+validation_rules:
+  - rule_id: val_scope
+    applies_to: "Product boundary"
+    rule: "Require actual originator-to-reinsurer commercial general liability and a separable in-force quota-share section. Separate underlying insurance, a separate excess layer, other insurance classes and retrocession."
+    source_ids:
+      - unsd-cpc3-71435
+      - nydfs-kingstone-2011
+      - kingstone-sec-2011
+      - penn-sec-agreement-2003
+  - rule_id: val_reconciliation
+    applies_to: "Reference quantity"
+    rule: "Require compatible version, effective exposures, declared window, reconciled report and dated cedant acknowledgment. Verify claim status at the explicit cut-off. Program-level financial filings or payment records alone cannot establish the reference output."
+    source_ids:
+      - nydfs-kingstone-2011
+      - kingstone-sec-2013
+      - first-acceptance-sec-q3-2015
+  - rule_id: val_case_layer
+    applies_to: "Report and claims work"
+    rule: "Reconcile policy class and layers before counting work. Verify activities and supplier responsibility, eliminate duplication with direct or other layer work, and preserve the original interval link for revisions."
+    source_ids:
+      - kingstone-sec-2011
+      - kingstone-sec-2013
+      - ec-pef-2021
+  - rule_id: val_physical
+    applies_to: "Inventory completeness"
+    rule: "Require finite nonnegative physical quantities, compatible units, a verified positive count, attributable work and no duplicated supply. Disclose material unresolved flow identity, quantity and supplier coverage."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Life-cycle inventory for one reconciled interval of original CGL quota-share protection"
+  downstream_use: "Model assuming-side service where the effective cohort, reporting window, claim follow-up and physical inputs are evidenced"
+  allowed_use: "Compare compatible reconciled periods when duration, covered scope, case follow-up, cut-offs and resource boundaries are disclosed"
+  excluded_use: "Legal, financial or insurance pricing advice, actual losses or claim outcomes, underlying business footprints, direct insurance, other layers and retrocession"
+  required_metadata: "Reference qualifiers, exposure class, role and version evidence, period and matched acknowledgment, claims status and cut-off, work sites and supplier boundaries"
+  required_quality_disclosure: "Reconciliation status, coverage and allocation evidence, overlapping roles or layers, actual later work, unresolved material quantities and uncertainty"
+  update_trigger: "Change to agreement scope or versions, eligible coverage, period, amendments, close, claims status or cut-off, suppliers or material inventory evidence"
+data_sources:
+  - id: "unsd-cpc3-71435"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 explanatory notes, 30 June 2025, PDF p. 388 and subclass 71335](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=388)"
+    used_for: "Distinguishes liability reinsurance and direct liability insurance and locates adjacent reinsurance classes."
+  - id: "nydfs-kingstone-2011"
+    type: "official_guidance"
+    reference: "[NYDFS Kingstone Insurance Company examination as of 31 December 2011, §2.C, printed pp. 7–8, PDF pp. 9–10](https://www.dfs.ny.gov/system/files/documents/2021/11/13668f11.pdf#page=9)"
+    used_for: "Identifies actual distinct CGL quota share and excess treaties and program-level review of in-force agreements, Schedule F and risk transfer."
+  - id: "kingstone-sec-2011"
+    type: "literature"
+    reference: "[Kingstone Companies FY2011 Form 10-K, Commercial Lines and Note 7, pp. F-26–F-27](https://www.sec.gov/Archives/edgar/data/33992/000135448812001575/kins_10k.htm)"
+    used_for: "Corroborates performed original CGL cession and separately arranged excess cover, with commercial auto handled separately."
+  - id: "kingstone-sec-2013"
+    type: "literature"
+    reference: "[Kingstone Companies FY2013 Form 10-K, Commercial Lines Quota Share, pp. F-28–F-30](https://www.sec.gov/Archives/edgar/data/33992/000135448814001549/kins_10k.htm)"
+    used_for: "Records actual commercial treaty-transition activity in distinct later periods and identifies documented revisions as a separate administrative event."
+  - id: "first-acceptance-sec-q3-2015"
+    type: "literature"
+    reference: "[First Acceptance Form 10-Q at 30 September 2015, Part I item 2, Gross Premiums Ceded and Losses and Loss Adjustment Expenses](https://www.sec.gov/Archives/edgar/data/1069996/000114036115040238/form10q.htm)"
+    used_for: "Provides independent CGL line reporting and a distinct adjustment disclosure. The adjustment is not assigned to CGL."
+  - id: "first-acceptance-sec-fy2015"
+    type: "literature"
+    reference: "[First Acceptance FY2015 Form 10-K, Reinsurance and Commercial General Liability Insurance disclosures](https://www.sec.gov/Archives/edgar/data/1069996/000114036116057540/form10k.htm)"
+    used_for: "Distinguishes the referenced annual homeowners agreements from the CGL reporting example."
+  - id: "penn-sec-agreement-2003"
+    type: "literature"
+    reference: "[Penn-America and Penn-Star signed reinsurance agreement, preamble and articles I–III](https://www.sec.gov/Archives/edgar/data/910110/000095015903000649/exhibit10-2.txt)"
+    used_for: "Establishes distinct contracting roles and a liability section with an excess threshold, separate from the governed standalone quota-share boundary."
+  - id: "penn-sec-index-2003"
+    type: "literature"
+    reference: "[Penn-America Group FY2003 Form 10-K exhibit index, exhibit 10.21 and listed amendments](https://www.sec.gov/Archives/edgar/data/910110/000119312504038449/d10k.htm)"
+    used_for: "Corroborates the signed source and scope and the existence of later versions."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, sections 3–4](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Supports reference-unit boundaries, inventory and physically attributable allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d604a02a1bdef326fafb0a9ae450e3aecb08be96ab122bb6c406ead371b92333"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8156"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8156
+          line: 63
+          column: 1
+        end:
+          offset: 10888
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The originating insurer has placed eligible commercial general liability policies and separately agreed effective CGL quota-share coverage with the assuming entity. |\n| starting_condition_role | Use original policy classes, effective records and endorsements as evidence. Include the assuming-side setup and eligible scope intake activities. |\n| product_classification_scope | Original CGL quota-share protection under one effective agreement scope and reconciled reporting window |\n| recursive_input_rule | Model attributable resources once across the assuming entity and suppliers. Link any other reinsurance level or reported product separately. |\n| upstream_dataset_requirement | Match actual service roles, units, sites and periods. Verify embedded electricity, equipment, compute, storage and premises before adding separately measured resources. |\n| disclosure | Disclose covered policy class, versions, linked aggregate reports, period, actual assumption, status of claim follow-up, cut-offs, mixed-layer separation, scope revisions and gaps. Keep supporting records subject to access controls. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_effective_cohort` | cgl_attachment | Include agreement setup and verification of the eligible original policy and endorsement cohort on the assuming side. Track effective exposure movements by reporting window and isolate the quota-share section from separate excess and other cover. | `unsd-cpc3-71435`, `nydfs-kingstone-2011`, `kingstone-sec-2011`, `penn-sec-agreement-2003` |\n| `sb_report` | cgl_administration | Include actual coverage administration, distinct assumed-side follow-up on eligible cedant notices, and preparing regular reports and version corrections. Keep a report of zero losses, an open or notified status and a missing status distinct. | `kingstone-sec-2013`, `first-acceptance-sec-q3-2015`, `ec-pef-2021` |\n| `sb_reconcile` | cgl_reconciliation | Reconcile the admitted cohort, exclusions, changes and claims status across both parties' evidence for the declared window. Include the matched handoff and attributable late work only through the stated cut-off. Record open work and later adjustments with the existing interval link. | `nydfs-kingstone-2011`, `kingstone-sec-2013`, `ec-pef-2021` |\n| `sb_financial_evidence` | all processes | Use premium, reserve, loss and other settlement records to corroborate roles, movement and status. Collect physical activity and supplied service quantities independently of monetary values. | `first-acceptance-sec-q3-2015`, `first-acceptance-sec-fy2015`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 269
+              line: 9
+              column: 1
+            end:
+              offset: 309
+              line: 9
+              column: 41
+          text: "# General liability reinsurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8156
+              line: 63
+              column: 1
+            end:
+              offset: 8177
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18601"
+      family: "allocation"
+      span:
+        start:
+          offset: 18601
+          line: 237
+          column: 1
+        end:
+          offset: 19999
+          line: 245
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_cgl_layers` | Shared activities across policy classes or reinsurance sections | Subdivide activities by policy class, agreement section, committed version and assuming-side obligation before allocating. A policy can appear in both proportional and excess records. Attribute each resource once across those sections and never count the same protected share twice. | `nydfs-kingstone-2011`, `penn-sec-agreement-2003`, `ec-pef-2021` |\n| `alloc_physical` | Shared digital, workplace and equipment inputs | Use verified causal quantities such as metered electricity, active device hours, occupied workspace time or occupied GB·h. Reconcile included shares and other uses to the supplier or measured input total. Exclude financial values and quota-share percentages from physical allocation. | `ec-pef-2021` |\n| `alloc_case_period` | Actual liability case administration and subsequent corrections | Match covered case work and later corrections to the identified policy cohort and assumed obligation. Use a once-only activity key where the same case involves direct insurance, separate layers or multiple periods. State which later work is reported separately and reconcile revisions without adding outputs. | `kingstone-sec-2013`, `first-acceptance-sec-q3-2015`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 269
+              line: 9
+              column: 1
+            end:
+              offset: 309
+              line: 9
+              column: 41
+          text: "# General liability reinsurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18601
+              line: 237
+              column: 1
+            end:
+              offset: 18641
+              line: 237
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26903"
+      family: "validation"
+      span:
+        start:
+          offset: 26903
+          line: 277
+          column: 1
+        end:
+          offset: 28322
+          line: 286
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | Product boundary | Require actual originator-to-reinsurer commercial general liability and a separable in-force quota-share section. Separate underlying insurance, a separate excess layer, other insurance classes and retrocession. | `unsd-cpc3-71435`, `nydfs-kingstone-2011`, `kingstone-sec-2011`, `penn-sec-agreement-2003` |\n| `val_reconciliation` | Reference quantity | Require compatible version, effective exposures, declared window, reconciled report and dated cedant acknowledgment. Verify claim status at the explicit cut-off. Program-level financial filings or payment records alone cannot establish the reference output. | `nydfs-kingstone-2011`, `kingstone-sec-2013`, `first-acceptance-sec-q3-2015` |\n| `val_case_layer` | Report and claims work | Reconcile policy class and layers before counting work. Verify activities and supplier responsibility, eliminate duplication with direct or other layer work, and preserve the original interval link for revisions. | `kingstone-sec-2011`, `kingstone-sec-2013`, `ec-pef-2021` |\n| `val_physical` | Inventory completeness | Require finite nonnegative physical quantities, compatible units, a verified positive count, attributable work and no duplicated supply. Disclose material unresolved flow identity, quantity and supplier coverage. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 269
+              line: 9
+              column: 1
+            end:
+              offset: 309
+              line: 9
+              column: 41
+          text: "# General liability reinsurance services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26903
+              line: 277
+              column: 1
+            end:
+              offset: 26925
+              line: 277
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_effective_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_8156"
+      source_span:
+        start:
+          offset: 9446
+          line: 78
+          column: 1
+        end:
+          offset: 9830
+          line: 78
+          column: 385
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_report"
+      identity_kind: "explicit"
+      unit_id: "normative_8156"
+      source_span:
+        start:
+          offset: 9831
+          line: 79
+          column: 1
+        end:
+          offset: 10182
+          line: 79
+          column: 352
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_8156"
+      source_span:
+        start:
+          offset: 10183
+          line: 80
+          column: 1
+        end:
+          offset: 10570
+          line: 80
+          column: 388
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_financial_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_8156"
+      source_span:
+        start:
+          offset: 10571
+          line: 81
+          column: 1
+        end:
+          offset: 10886
+          line: 81
+          column: 316
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_cgl_layers"
+      identity_kind: "explicit"
+      unit_id: "normative_18601"
+      source_span:
+        start:
+          offset: 18714
+          line: 241
+          column: 1
+        end:
+          offset: 19154
+          line: 241
+          column: 441
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_18601"
+      source_span:
+        start:
+          offset: 19155
+          line: 242
+          column: 1
+        end:
+          offset: 19526
+          line: 242
+          column: 372
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_case_period"
+      identity_kind: "explicit"
+      unit_id: "normative_18601"
+      source_span:
+        start:
+          offset: 19527
+          line: 243
+          column: 1
+        end:
+          offset: 19997
+          line: 243
+          column: 471
+    - pointer: "/validation_rules/0"
+      rule_id: "val_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26903"
+      source_span:
+        start:
+          offset: 26998
+          line: 281
+          column: 1
+        end:
+          offset: 27339
+          line: 281
+          column: 342
+    - pointer: "/validation_rules/1"
+      rule_id: "val_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_26903"
+      source_span:
+        start:
+          offset: 27340
+          line: 282
+          column: 1
+        end:
+          offset: 27724
+          line: 282
+          column: 385
+    - pointer: "/validation_rules/2"
+      rule_id: "val_case_layer"
+      identity_kind: "explicit"
+      unit_id: "normative_26903"
+      source_span:
+        start:
+          offset: 27725
+          line: 283
+          column: 1
+        end:
+          offset: 28045
+          line: 283
+          column: 321
+    - pointer: "/validation_rules/3"
+      rule_id: "val_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_26903"
+      source_span:
+        start:
+          offset: 28046
+          line: 284
+          column: 1
+        end:
+          offset: 28320
+          line: 284
+          column: 275
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8156"
+      source_span:
+        start:
+          offset: 8156
+          line: 63
+          column: 1
+        end:
+          offset: 8177
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8156"
+      source_span:
+        start:
+          offset: 8205
+          line: 67
+          column: 1
+        end:
+          offset: 9373
+          line: 74
+          column: 250
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18601"
+      source_span:
+        start:
+          offset: 18601
+          line: 237
+          column: 1
+        end:
+          offset: 18641
+          line: 237
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26903"
+      source_span:
+        start:
+          offset: 26903
+          line: 277
+          column: 1
+        end:
+          offset: 26925
+          line: 277
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d604a02a1bdef326fafb0a9ae450e3aecb08be96ab122bb6c406ead371b92333"
+  generated_content_sha256: "sha256:03bf5c24c42ff447209b8e779094fc4f22b9873f72ae1c35ba4185d7872f07a2"

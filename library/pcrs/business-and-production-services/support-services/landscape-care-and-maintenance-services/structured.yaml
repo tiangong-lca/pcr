@@ -1,10 +1,891 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85950"
-  title: "Landscape care and maintenance services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.landscape-care-and-maintenance-services"
+  classification_refs: "CPC 3.0 85950, narrower relationship"
+  covered_products: "Contracted routine battery-electric rotary mowing of established non-sports amenity turf, with in-place clipping return"
+  excluded_products: "New turf and planting; turf renovation; separate edging and trimming; sports and conservation mowing; general property cleaning and litter collection; separate clipping haulage and treatment; all other landscaping work"
+  representative_product: "One accepted square metre mown in a specified contract round, with clippings returned to the same turf"
+  production_route: "Mobilize as required, mow and mulch with a walk-behind battery-electric rotary mower, inspect and correct, accept the service"
+  market_state: "Completed and accepted site maintenance service delivered to the client"
+functional_unit:
+  what: "Routine mowing and in-place clipping return on established non-sports amenity turf"
+  how_much: "1 m2 of accepted horizontal plan area"
+  how_well: "Achieve the contract's cut height and tolerance at the declared inspection timing, leave a uniform cut without missed strips or scalping, and leave clippings evenly distributed on the same turf and clear of adjacent hard surfaces"
+  how_long_or_cycle: "One scheduled round including actual corrections through final acceptance"
+  reference_flow_link: "accepted_mowing"
+system_boundary:
+  rules:
+    - rule_id: boundary_round
+      applies_to: "mobilize; mow; accept"
+      rule: "Include attributable depot and site preparation, mobilization, charger supply, mowing and any repeat passes, clipping redistribution and final inspection. Include all accepted-round corrective mobilization and work, including when recorded on different dates. Record unrelated work separately. Existing turf establishment, prior rounds and separate future maintenance sit outside this service."
+      source_ids:
+        - unsd-cpc3
+        - coxhoe-tender
+        - ghgp-product
+    - rule_id: boundary_assets
+      applies_to: "mow"
+      rule: "Include the applicable service shares of mower, battery and charger manufacture, actual component replacement and applicable end of life. Where lifecycle or rental datasets already include an asset, replacement, charging or disposal, include that contribution once. Expand material replacements, wastes and direct releases into individually supported exchanges when they occur."
+      source_ids:
+        - stihl-rma765
+        - ghgp-product
+    - rule_id: boundary_clippings
+      applies_to: "mow; accept"
+      rule: "Confirm all clippings from the qualifying round return to its turf. Treat the return as an internal material fate. Report any actual off-site transfer by quantity, basis and receiver and assess that round outside this profile. Evaluate potentially material emissions arising from on-site decomposition under the declared soil, weather and time boundary. Keep attributable emissions separate from baseline turf and overlapping rounds."
+      source_ids:
+        - coxhoe-tender
+        - novello-mulch
+boundary_abstraction:
+  declared_starting_condition: "Established, accessible ground-level non-sports amenity turf already under a regular mowing schedule"
+  starting_condition_role: "Existing client site condition with mapped boundaries, vegetation state and prior cut interval"
+  product_classification_scope: "Routine mowing and in-place clipping return represent one bounded landscape maintenance service"
+  recursive_input_rule: "Keep any separately verified subcontracted qualifying mowing service as a linked product input with its own scope and matched service basis. Include its embedded burdens once."
+  upstream_dataset_requirement: "Match electricity geography, supply and period, actual mobilization vehicle and energy pathway, and mower, battery and charger technology and life cycle data. Identify each provider's included stages."
+  disclosure: "Report the service source period, area convention, route, shared-burden drivers, clipping fate, prior turf condition and any evidence gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Routine battery-electric mowing of established amenity turf"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-19da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-18da-a746-0800200c9a66"
+  reference_unit: "m2"
+  required_qualifiers:
+    - "Site and mapped turf boundary"
+    - "amenity use and initial turf condition"
+    - "round ID"
+    - "actual dates and time since previous cut"
+    - "mowing height and tolerance"
+    - "inspection timing and finish criteria"
+    - mower
+    - battery
+    - "charger and mulching configuration"
+    - "clipping route"
+    - "responsible acceptance party"
+    - date
+    - "accepted polygons and correction records"
+    - "actual electricity supply location and reporting period"
+    - "mobilization mode and shared-route attribution if applicable"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_area_basis
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "m2"
+    rule: "A is the positive horizontal plan area of the union of accepted polygons for this round from cp_accept. Exclude obstacles, uncut areas, rejected areas and overlaps. Record and include corrections for the same accepted round."
+  - id: wall_energy_basis
+    applies_to: "charger_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record AC energy at the charger supply, including the charger losses and attributable standby. Convert measured Wh to kWh by dividing by 1000. DC discharge is a shared-charge attribution driver."
+process_map:
+  - id: mobilize
+    name: "Dispatch the crew and equipment"
+    inclusion: "conditional"
+    inclusion_condition: "Verified service-attributable travel, including correction and inspection trips"
+    role: "Separate dedicated trips and attributable shares of shared tours"
+    quantitative_reference: "actual attributable vehicle-km per reference flow"
+  - id: mow
+    name: "Mow and return clippings in place"
+    inclusion: "required"
+    inclusion_condition: "Each qualifying round"
+    role: "Charge, mow, mulch and correct the specified turf"
+    quantitative_reference: "exchanges per reference flow"
+  - id: accept
+    name: "Inspect and accept the completed round"
+    inclusion: "required"
+    inclusion_condition: "Every declared reference outflow"
+    role: "Confirm finished quality, clipping fate and accepted extent"
+    quantitative_reference: "1 m2 reference flow"
+process_inventory:
+  - id: mobilize
+    label: "Dispatch the crew and equipment"
+    inputs:
+      product:
+        - row_id: diesel_van_travel
+          role: "Diesel van operation"
+          name: "Diesel light service van operation"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Include when a diesel light service van moves the contractor's crew or equipment for this round. Match vehicle class, fuel type, load, geography and included stages to the actual vehicle operations inventory."
+          amount:
+            expression: "Eligible diesel vehicle-km attributed to the round divided by A as described in Section 8"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product
+            ranges: []
+        - row_id: battery_van_travel
+          role: "Battery-electric van operation"
+          name: "Battery-electric light service van operation"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Include when a battery-electric light service van moves the contractor's crew or equipment for this round. Match vehicle class, charging supply, load, geography and included stages to the actual vehicle operations inventory."
+          amount:
+            expression: "Eligible battery-electric vehicle-km attributed to the round divided by A as described in Section 8"
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: mow
+    label: "Mow and return clippings in place"
+    inputs:
+      product:
+        - row_id: charger_electricity
+          role: "Mains electricity at the charger"
+          name: "Low-voltage mains electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include measured low-voltage mains electricity drawn at each charger serving the mowing round. Use the actual supply at the charging location. Battery-side discharge supports attribution of wall electricity."
+          amount:
+            expression: "Metered charger AC electricity attributable to the round divided by A as described in Section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_charge
+              source_ids:
+                - stihl-rma765
+                - ghgp-product
+            ranges: []
+        - row_id: mower_body
+          role: "Mower body"
+          name: "Cordless walk-behind rotary lawn mower body"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the service share of the actual mower body configured for rotary mulch mowing, excluding a separately represented battery pack or charger."
+          amount:
+            expression: "Mower body equivalent attributable to the round divided by A as described in Section 8"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mower
+              source_ids:
+                - stihl-rma765
+                - ghgp-product
+            ranges: []
+        - row_id: mower_battery
+          role: "Mower battery pack"
+          name: "Rechargeable lithium-ion mower battery pack"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include each separately modelled, rechargeable lithium-ion mower battery pack in proportion to actual service draw. Record pack replacements by identity."
+          amount:
+            expression: "Battery pack equivalent attributable to the round divided by A as described in Section 8"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_battery
+              source_ids:
+                - stihl-rma765
+                - ghgp-product
+            ranges: []
+        - row_id: mower_charger
+          role: "Mains-powered battery charger"
+          name: "Mains-powered lithium-ion mower battery charger"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the applicable upstream equipment share of each separately modelled charger. Its operation's AC input is recorded in charger_electricity."
+          amount:
+            expression: "Charger equivalent attributable to the round divided by A as described in Section 8"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_charger
+              source_ids:
+                - stihl-rma765
+                - ghgp-product
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: clipping_nitrous_oxide
+          role: "Attributable soil nitrous oxide release"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Where the clipping return causes an attributable release, include nitrous oxide to air on an explicit N2O mass basis. Evaluate net additional release against a matched turf baseline over a justified observation period, with independent evidence. A local agronomic trial is evidence for investigating the fate, and supplies no default emission factor."
+          amount:
+            expression: "Evidenced mass of attributable nitrous oxide released divided by A as described in Section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_clipping_fate
+              source_ids:
+                - novello-mulch
+                - ghgp-product
+            ranges: []
+  - id: accept
+    label: "Inspect and accept the completed round"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_mowing
+          role: "Accepted mowing service"
+          name: "Routine battery-electric mowing of established amenity turf"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Record one completed service after the client or named acceptance party verifies area, cut quality and clipping fate."
+          amount:
+            expression: "1 m2"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              collection_protocol_id: cp_accept
+              source_ids:
+                - coxhoe-tender
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_travel
+    applies_to: "mobilize"
+    rule: "Assign measured kilometres for dedicated trips directly to the round. For a shared tour, retain measured distance including deadhead and return plus every beneficiary. Use the documented route-distance reduction from omitting each beneficiary stop as the physical weight only where the comparison explains the dispatch. Keep depot endpoints, remaining stop order, vehicle constraints and routing method fixed. Group jobs at the same indivisible stop. Subdivide its share by logged crew-and-equipment deployment minutes only for comparable service tasks with an evidenced relationship. Missing or non-explanatory drivers require a traceable alternative split or a reported gap."
+    source_ids:
+      - ghgp-product
+  - rule_id: allocate_charging
+    applies_to: "charger_electricity"
+    rule: "Link dedicated charger-meter windows directly where the identified pack and work are exclusive. When packs are used by multiple jobs or tools, reconcile AC charging windows to comparable opening and closing states of charge and allocate total measured AC kWh by verified DC discharge Wh for corresponding devices and events. Include all pack users, charge losses and attributable standby in the once-recorded total. Report unresolved charge windows, unassigned draws or unjustified shares as data gaps."
+    source_ids:
+      - stihl-rma765
+      - ghgp-product
+  - rule_id: allocate_assets
+    applies_to: "mower_body; mower_battery; mower_charger"
+    rule: "Subdivide by equipment ID. Use actual mower operating hours, battery discharge throughput and active charger time against the matching asset's supported lifetime operating hours, discharge throughput and active charging hours respectively. Support life totals with fleet histories or technology-matched supplier data. For shared active charger sessions, use the evidenced share of matched battery draw. Document replacements and end-of-life coverage once. Treat rental or bundled provision with an equivalent supplier scope as an alternative inventory."
+    source_ids:
+      - stihl-rma765
+      - ghgp-product
+  - rule_id: allocate_clippings
+    applies_to: "mow; accept"
+    rule: "The accepted mowing service is the sole intended output. On-site mulch remains within the delivered service. Assign no sellable co-product, avoided fertilizer or avoided treatment credit to it. Distinguish fertilizer or soil processes actually measured within a separately declared maintenance scope."
+    source_ids:
+      - coxhoe-tender
+      - novello-mulch
+      - ghgp-product
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_accept
+      process_id: "accept"
+      flow_role: "accepted mowing"
+      record_type: "contract and acceptance record"
+      raw_fields: "round ID; polygon IDs; area; inspection timing; cut height and finish; clipping fate; acceptance disposition; correction events"
+      collection_method: "Reconcile the signed service or equivalent acceptance record with surveyed or GIS-measured plan polygons, merging accepted overlaps within the round"
+      unit: "m2"
+      frequency: "each round"
+      temporal_coverage: "through acceptance and corrections"
+      site_scope: "contracted turf polygons"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed acceptance, measurements and extent map"
+    - protocol_id: cp_travel
+      process_id: "mobilize"
+      flow_role: "service mobilization"
+      record_type: "vehicle and dispatch log"
+      raw_fields: "vehicle ID and powertrain; ordered stops; visit beneficiaries; leg distance; depot and return; deployed crew and equipment; route model input and any stop allocation"
+      collection_method: "Reconcile GPS or odometer distance with the dispatch and visit logs. Retain actual and omitted-stop routes and the driver basis for shared distance."
+      unit: "vehicle-km"
+      frequency: "each trip"
+      temporal_coverage: "entire round including corrections"
+      site_scope: "depot and all relevant stops"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched vehicle, trip and job IDs; reconciled actual distance"
+    - protocol_id: cp_charge
+      process_id: "mow"
+      flow_role: "charger AC input"
+      record_type: "calibrated meter and equipment records"
+      raw_fields: "charging location and time; meter and charger IDs; AC Wh; pack ID; opening and closing state of charge; DC Wh and device, job and round IDs; standby window"
+      collection_method: "Read AC input at the charger and match pack telemetry over a closed or reconciled window covering all users"
+      unit: "kWh"
+      frequency: "each charge and device use"
+      temporal_coverage: "matched charging and discharge windows for the round"
+      site_scope: "actual charging and mowing locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibrated meter log, linked pack and tool records, supply evidence"
+    - protocol_id: cp_mower
+      process_id: "mow"
+      flow_role: "mower body share"
+      record_type: "asset and runtime log"
+      raw_fields: "mower model and ID; configuration; round operating hours; life operating hours; included components and life cycle stages"
+      collection_method: "Derive operating hours from verified machine telemetry or time logs and check the asset life denominator"
+      unit: "item"
+      frequency: "each round and asset revision"
+      temporal_coverage: "round activity and evidenced asset life"
+      site_scope: "mower fleet used for the work"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset inventory, device use record and life evidence"
+    - protocol_id: cp_battery
+      process_id: "mow"
+      flow_role: "battery pack share"
+      record_type: "asset and throughput log"
+      raw_fields: "pack model and ID; round DC Wh; life discharge Wh; replacement and life cycle stage records"
+      collection_method: "Link pack telemetry to the round and check technology-matched life throughput per pack"
+      unit: "item"
+      frequency: "each pack use and replacement"
+      temporal_coverage: "round draw and evidenced pack life"
+      site_scope: "packs used for the work"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "pack-specific throughput and life evidence"
+    - protocol_id: cp_charger
+      process_id: "mow"
+      flow_role: "charger share"
+      record_type: "asset and charge session log"
+      raw_fields: "charger model and ID; active hours; pack IDs; corresponding device draw; life active hours; life cycle scope"
+      collection_method: "Link charger session time to pack and device records and confirm the charger life denominator"
+      unit: "item"
+      frequency: "each charging session and asset revision"
+      temporal_coverage: "matched session and evidenced charger life"
+      site_scope: "chargers servicing equipment used for the round"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "charger logs and asset life evidence"
+    - protocol_id: cp_clipping_fate
+      process_id: "mow"
+      flow_role: "clipping return and soil release"
+      record_type: "site inspection and emissions evidence"
+      raw_fields: "clipping fate; sampled clipping amount and moisture basis where used; turf and soil condition; climate and time window; field measurements or compatible site model; matched reference turf; attributable N2O mass"
+      collection_method: "Confirm physical disposition. Evaluate possible soil emissions with traceable matched field observations or a fit-for-site documented model; record uncertainty and overlap with adjacent rounds."
+      unit: "kg N2O"
+      frequency: "each round and supporting measurement series"
+      temporal_coverage: "clipping return and justified decomposition period"
+      site_scope: "accepted turf and matched baseline"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "clipping inspection, attribution evidence, observation period and overlap review"
+  calculation_rules:
+    - id: calc_accepted_area
+      applies_to: "accepted_mowing"
+      rule: "A is the union area of accepted turf polygons within one round, measured in m2. A must be finite and positive. Divide accepted area A by A to report the unit output."
+      inputs:
+        - cp_accept
+      output: "1 m2 accepted mowing"
+      source_ids:
+        - coxhoe-tender
+    - id: calc_travel_share
+      applies_to: "diesel_van_travel; battery_van_travel"
+      rule: "Add directly assigned dedicated vehicle-km and each shared tour's measured distance D times the round's physical weight share. The share for a stop j is w_j divided by the sum of eligible w across that tour, where w_j is its nonnegative supported omission-distance reduction in km. Weights must explain the dispatch, have a positive total and reconcile the full tour without double counting direct legs. Subdivide jointly served stop shares under allocate_travel. Divide the round total by A separately for each vehicle pathway."
+      inputs:
+        - cp_travel
+        - cp_accept
+      output: "vehicle-km per reference flow by pathway"
+      source_ids:
+        - ghgp-product
+    - id: calc_charge_share
+      applies_to: "charger_electricity"
+      rule: "Sum AC kWh assigned directly and the attributable share of each separate shared AC measurement window. The shared fraction is measured DC Wh for the included events divided by matched DC Wh for all events served by the window. Use a positive denominator, reconcile stored energy and partition windows to avoid overlap. Divide the assigned AC total by A."
+      inputs:
+        - cp_charge
+        - cp_accept
+      output: "kWh per reference flow"
+      source_ids:
+        - ghgp-product
+    - id: calc_asset_share
+      applies_to: "mower_body; mower_battery; mower_charger"
+      rule: "For each asset, divide round operating hours, DC throughput or attributed charger active hours by the corresponding positive lifetime total in the same unit. Apply asset contributions separately and divide each flow's sum by A."
+      inputs:
+        - cp_mower
+        - cp_battery
+        - cp_charger
+        - cp_accept
+      output: "asset equivalents per reference flow"
+      source_ids:
+        - stihl-rma765
+        - ghgp-product
+    - id: calc_soil_release
+      applies_to: "clipping_nitrous_oxide"
+      rule: "Use the supported attributable emitted N2O mass, already expressed as kg N2O after accounting for the matched baseline, and divide by A. Record uncertainty with no negative burden or avoidance credit."
+      inputs:
+        - cp_clipping_fate
+        - cp_accept
+      output: "kg N2O per reference flow"
+      source_ids:
+        - novello-mulch
+        - ghgp-product
+  data_quality_requirements:
+    - id: quality_round
+      applies_to: "accept"
+      requirement: "Use contract-specific acceptance thresholds, actual mapped extent and visit dates. Keep failed and corrective activity visible."
+      evidence: "contract scope, dated quality check and accepted-area record"
+    - id: quality_ledger
+      applies_to: "mobilize; mow"
+      requirement: "Keep complete and non-overlapping trip, meter, equipment and job records for each numerator. Require physical support and positive finite denominators for every shared split."
+      evidence: "dated GPS, meter and equipment logs with reconciliation; lifecycle documentation"
+    - id: quality_clippings
+      applies_to: "mow"
+      requirement: "Confirm in-place return and disclose soil effect assessment, time attribution, background conditions and any gap."
+      evidence: "inspection, matched soil evidence and uncertainty record"
+validation_rules:
+  - rule_id: validate_scope_and_acceptance
+    applies_to: "accepted_mowing"
+    rule: "Confirm the starting turf, battery-electric rotary mulching route, contract quality and actual acceptance including clipping distribution. Confirm A is finite and positive and repeats do not inflate it. Retain correction burdens."
+    source_ids:
+      - unsd-cpc3
+      - coxhoe-tender
+      - stihl-rma765
+  - rule_id: validate_charging_and_assets
+    applies_to: "mow"
+    rule: "Reconcile shared-charge windows and meters against tool and pack use. Check supply date and location, compatible denominators, asset IDs and supplier coverage. Count measured AC consumption and the applicable equipment stage burdens once."
+    source_ids:
+      - stihl-rma765
+      - ghgp-product
+  - rule_id: validate_mobilization
+    applies_to: "mobilize"
+    rule: "Confirm actual trip occurrence, mode, distance and full allocation across stops and tasks. Check return and correction trips. Reject arbitrary per-area travel factors and unsupported route weights."
+    source_ids:
+      - ghgp-product
+  - rule_id: validate_clipping_fate
+    applies_to: "mow; accept"
+    rule: "Confirm on-site clipping return. Reject the service profile for a round with collected off-site clippings. Where relevant soil effects lack site-compatible evidence or time allocation, disclose the gap and withhold complete inventory status."
+    source_ids:
+      - coxhoe-tender
+      - novello-mulch
+published_dataset_profile:
+  dataset_role: "Unit service process for one accepted m2 of contracted mowing in the declared round"
+  downstream_use: "Link actual ordered service rounds and accepted areas in a grounds maintenance study"
+  allowed_use: "Sites, technology, quality, timing and clipping-fate conditions matching the declared profile"
+  excluded_use: "Annual turf management without visit accounting, new planting, sports turf, property cleaning, collection and off-site treatment, and universal electricity or travel factors"
+  required_metadata: "Reference-flow qualifiers, foreground records and attribution rules, site and charging geography, equipment and travel dataset boundaries, and acceptance evidence"
+  required_quality_disclosure: "Coverage of shared charge and travel, life denominators, clipping assessment, any omissions and remaining uncertainty"
+  update_trigger: "Changes in cut specification, round pattern, equipment or supply, travel pattern, clipping fate or quality evidence"
+data_sources:
+  - id: "unsd-cpc3"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, subclass 85950 p. 460](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Classifies park and municipal landscape care and maintenance."
+  - id: "coxhoe-tender"
+    type: "official_guidance"
+    reference: "[Coxhoe Parish Council, Grounds Maintenance Contract General Specification of Works 2026–29, January 2026, §§3.4–3.10](https://coxhoeparishcouncil.gov.uk/wp-content/uploads/2026/01/2.-Coxhoe-Parish-Council-Grounds-Maintenance-Tender-Part-2-Gen-Spec-of-Works.pdf)"
+    used_for: "Contract example of cut height, finish, inspection and distinct clipping routes."
+  - id: "stihl-rma765"
+    type: "handbook"
+    reference: "[STIHL, RMA 765 V Cordless Lawn Mower](https://www.stihl.co.uk/en/p/lawn-mowers-rma-765-allpro-system-107817)"
+    used_for: "Professional walk-behind battery mower and optional mulching configuration."
+  - id: "mississauga-pilot"
+    type: "official_guidance"
+    reference: "[City of Mississauga, electric grass cutting tools pilot, 18 June 2021](https://www.mississauga.ca/city-of-mississauga-news/news/mississauga-introduces-electric-grass-cutting-tools-pilot-to-trim-carbon-emissions/)"
+    used_for: "Municipal parks use case for battery-powered mowing equipment, including a push mower."
+  - id: "ghgp-product"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 6–9](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Service functional basis, life cycle boundaries, data quality and allocation by physical relationship. The specific dispatch weights are this PCR's method."
+  - id: "novello-mulch"
+    type: "literature"
+    reference: "[Novello et al., Response of Perennial Ryegrass/Kentucky Bluegrass Mixture to Mulching Mower Under Different Nitrogen Fertilisation Levels, 2025](https://doi.org/10.1111/gfs.70002)"
+    used_for: "Primary field evidence for in-place clipping return and site-dependent agronomic effects. It supplies no soil emission factor for this PCR."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:24ffc7c7813aceac5853462a5c5eb813956cb90b7a2a1b5c47d836f8e77aa4c9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5110"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5110
+          line: 56
+          column: 1
+        end:
+          offset: 7690
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Established, accessible ground-level non-sports amenity turf already under a regular mowing schedule |\n| starting_condition_role | Existing client site condition with mapped boundaries, vegetation state and prior cut interval |\n| product_classification_scope | Routine mowing and in-place clipping return represent one bounded landscape maintenance service |\n| recursive_input_rule | Keep any separately verified subcontracted qualifying mowing service as a linked product input with its own scope and matched service basis. Include its embedded burdens once. |\n| upstream_dataset_requirement | Match electricity geography, supply and period, actual mobilization vehicle and energy pathway, and mower, battery and charger technology and life cycle data. Identify each provider's included stages. |\n| disclosure | Report the service source period, area convention, route, shared-burden drivers, clipping fate, prior turf condition and any evidence gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_round` | mobilize; mow; accept | Include attributable depot and site preparation, mobilization, charger supply, mowing and any repeat passes, clipping redistribution and final inspection. Include all accepted-round corrective mobilization and work, including when recorded on different dates. Record unrelated work separately. Existing turf establishment, prior rounds and separate future maintenance sit outside this service. | `unsd-cpc3`; `coxhoe-tender`; `ghgp-product` |\n| `boundary_assets` | mow | Include the applicable service shares of mower, battery and charger manufacture, actual component replacement and applicable end of life. Where lifecycle or rental datasets already include an asset, replacement, charging or disposal, include that contribution once. Expand material replacements, wastes and direct releases into individually supported exchanges when they occur. | `stihl-rma765`; `ghgp-product` |\n| `boundary_clippings` | mow; accept | Confirm all clippings from the qualifying round return to its turf. Treat the return as an internal material fate. Report any actual off-site transfer by quantity, basis and receiver and assess that round outside this profile. Evaluate potentially material emissions arising from on-site decomposition under the declared soil, weather and time boundary. Keep attributable emissions separate from baseline turf and overlapping rounds. | `coxhoe-tender`; `novello-mulch` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 169
+              line: 8
+              column: 1
+            end:
+              offset: 230
+              line: 8
+              column: 62
+          text: "# Routine battery-electric mowing of established amenity turf"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5110
+              line: 56
+              column: 1
+            end:
+              offset: 5131
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15569"
+      family: "allocation"
+      span:
+        start:
+          offset: 15569
+          line: 229
+          column: 1
+        end:
+          offset: 18042
+          line: 238
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_travel` | mobilize | Assign measured kilometres for dedicated trips directly to the round. For a shared tour, retain measured distance including deadhead and return plus every beneficiary. Use the documented route-distance reduction from omitting each beneficiary stop as the physical weight only where the comparison explains the dispatch. Keep depot endpoints, remaining stop order, vehicle constraints and routing method fixed. Group jobs at the same indivisible stop. Subdivide its share by logged crew-and-equipment deployment minutes only for comparable service tasks with an evidenced relationship. Missing or non-explanatory drivers require a traceable alternative split or a reported gap. | `ghgp-product` |\n| `allocate_charging` | charger_electricity | Link dedicated charger-meter windows directly where the identified pack and work are exclusive. When packs are used by multiple jobs or tools, reconcile AC charging windows to comparable opening and closing states of charge and allocate total measured AC kWh by verified DC discharge Wh for corresponding devices and events. Include all pack users, charge losses and attributable standby in the once-recorded total. Report unresolved charge windows, unassigned draws or unjustified shares as data gaps. | `stihl-rma765`; `ghgp-product` |\n| `allocate_assets` | mower_body; mower_battery; mower_charger | Subdivide by equipment ID. Use actual mower operating hours, battery discharge throughput and active charger time against the matching asset's supported lifetime operating hours, discharge throughput and active charging hours respectively. Support life totals with fleet histories or technology-matched supplier data. For shared active charger sessions, use the evidenced share of matched battery draw. Document replacements and end-of-life coverage once. Treat rental or bundled provision with an equivalent supplier scope as an alternative inventory. | `stihl-rma765`; `ghgp-product` |\n| `allocate_clippings` | mow; accept | The accepted mowing service is the sole intended output. On-site mulch remains within the delivered service. Assign no sellable co-product, avoided fertilizer or avoided treatment credit to it. Distinguish fertilizer or soil processes actually measured within a separately declared maintenance scope. | `coxhoe-tender`; `novello-mulch`; `ghgp-product` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 169
+              line: 8
+              column: 1
+            end:
+              offset: 230
+              line: 8
+              column: 62
+          text: "# Routine battery-electric mowing of established amenity turf"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15569
+              line: 229
+              column: 1
+            end:
+              offset: 15609
+              line: 229
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25339"
+      family: "validation"
+      span:
+        start:
+          offset: 25339
+          line: 270
+          column: 1
+        end:
+          offset: 26661
+          line: 279
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_and_acceptance` | accepted_mowing | Confirm the starting turf, battery-electric rotary mulching route, contract quality and actual acceptance including clipping distribution. Confirm A is finite and positive and repeats do not inflate it. Retain correction burdens. | `unsd-cpc3`; `coxhoe-tender`; `stihl-rma765` |\n| `validate_charging_and_assets` | mow | Reconcile shared-charge windows and meters against tool and pack use. Check supply date and location, compatible denominators, asset IDs and supplier coverage. Count measured AC consumption and the applicable equipment stage burdens once. | `stihl-rma765`; `ghgp-product` |\n| `validate_mobilization` | mobilize | Confirm actual trip occurrence, mode, distance and full allocation across stops and tasks. Check return and correction trips. Reject arbitrary per-area travel factors and unsupported route weights. | `ghgp-product` |\n| `validate_clipping_fate` | mow; accept | Confirm on-site clipping return. Reject the service profile for a round with collected off-site clippings. Where relevant soil effects lack site-compatible evidence or time allocation, disclose the gap and withhold complete inventory status. | `coxhoe-tender`; `novello-mulch` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 169
+              line: 8
+              column: 1
+            end:
+              offset: 230
+              line: 8
+              column: 62
+          text: "# Routine battery-electric mowing of established amenity turf"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25339
+              line: 270
+              column: 1
+            end:
+              offset: 25361
+              line: 270
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_round"
+      identity_kind: "explicit"
+      unit_id: "normative_5110"
+      source_span:
+        start:
+          offset: 6250
+          line: 71
+          column: 1
+        end:
+          offset: 6737
+          line: 71
+          column: 488
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_5110"
+      source_span:
+        start:
+          offset: 6738
+          line: 72
+          column: 1
+        end:
+          offset: 7178
+          line: 72
+          column: 441
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_clippings"
+      identity_kind: "explicit"
+      unit_id: "normative_5110"
+      source_span:
+        start:
+          offset: 7179
+          line: 73
+          column: 1
+        end:
+          offset: 7688
+          line: 73
+          column: 510
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_travel"
+      identity_kind: "explicit"
+      unit_id: "normative_15569"
+      source_span:
+        start:
+          offset: 15682
+          line: 233
+          column: 1
+        end:
+          offset: 16410
+          line: 233
+          column: 729
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_charging"
+      identity_kind: "explicit"
+      unit_id: "normative_15569"
+      source_span:
+        start:
+          offset: 16411
+          line: 234
+          column: 1
+        end:
+          offset: 16994
+          line: 234
+          column: 584
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_15569"
+      source_span:
+        start:
+          offset: 16995
+          line: 235
+          column: 1
+        end:
+          offset: 17647
+          line: 235
+          column: 653
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_clippings"
+      identity_kind: "explicit"
+      unit_id: "normative_15569"
+      source_span:
+        start:
+          offset: 17648
+          line: 236
+          column: 1
+        end:
+          offset: 18040
+          line: 236
+          column: 393
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope_and_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_25339"
+      source_span:
+        start:
+          offset: 25434
+          line: 274
+          column: 1
+        end:
+          offset: 25766
+          line: 274
+          column: 333
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_charging_and_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_25339"
+      source_span:
+        start:
+          offset: 25767
+          line: 275
+          column: 1
+        end:
+          offset: 26081
+          line: 275
+          column: 315
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_mobilization"
+      identity_kind: "explicit"
+      unit_id: "normative_25339"
+      source_span:
+        start:
+          offset: 26082
+          line: 276
+          column: 1
+        end:
+          offset: 26337
+          line: 276
+          column: 256
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_clipping_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_25339"
+      source_span:
+        start:
+          offset: 26338
+          line: 277
+          column: 1
+        end:
+          offset: 26659
+          line: 277
+          column: 322
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5110"
+      source_span:
+        start:
+          offset: 5110
+          line: 56
+          column: 1
+        end:
+          offset: 5131
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5110"
+      source_span:
+        start:
+          offset: 5159
+          line: 60
+          column: 1
+        end:
+          offset: 6177
+          line: 67
+          column: 157
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15569"
+      source_span:
+        start:
+          offset: 15569
+          line: 229
+          column: 1
+        end:
+          offset: 15609
+          line: 229
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25339"
+      source_span:
+        start:
+          offset: 25339
+          line: 270
+          column: 1
+        end:
+          offset: 25361
+          line: 270
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:24ffc7c7813aceac5853462a5c5eb813956cb90b7a2a1b5c47d836f8e77aa4c9"
+  generated_content_sha256: "sha256:81a572946edb3074f1754861ba0b7a70da55b866700941ac17d05e0695d8cc16"

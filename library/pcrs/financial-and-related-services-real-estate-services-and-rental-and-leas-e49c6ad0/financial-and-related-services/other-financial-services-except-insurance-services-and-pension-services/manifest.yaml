@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-financial-services-except-insurance-services-and-pension-services
 title:
-  en-US: "Other financial services, except insurance services and pension services"
-  zh-CN: null
-status: scaffold
+  en-US: "Completed viatical settlement service for one existing life insurance policy"
+  zh-CN: "一份既有寿险保单的已完成保单转让结算服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,42 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71190"
     title: "Other financial services, except insurance services and pension services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  translation_review: pending
+  classification_review:
+    status: accepted
+    reason: CPC 71190 expressly includes viatical settlement services. The actual historical Life Partners service and a separate federal court record support a narrower single-policy closing service with effective ownership change, original policyholder receipt and recorded closure.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: completed_viatical_settlement
+      reason: Match a native product exchange for the specific delivered settlement service. The count property and unit group identify measurement only.
+    - row_id: settlement_office_electricity
+      reason: Verify actual electricity supply technology, voltage and geography.
+    - row_id: settlement_laptop_manufacture
+      reason: Verify the actual laptop product exchange and upstream manufacturing inventory.
+    - row_id: settlement_hosted_archive
+      reason: Verify the actual archive service, its reference unit and supplier boundary.
+    - row_id: settlement_document_post
+      reason: Verify the purchased document delivery exchange and compatible supplier reference unit where physical delivery is used.
+  unresolved_evidence:
+    - Historical public records verify actual transfer and receipt for a specific case and closing activity at provider level. Obtain study-specific de-identified matched effective transfer, paid receipt, close and delivery evidence from the responsible record custodians.
+    - No attributable physical amounts, ranges, locations or supplier inventory boundaries are established for that case. Obtain compatible measured activities and supplier data for the studied route.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:00:30Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-037.md#cpc-71190
+    code: "71190"
+    mapping_type: narrower
+    scope: 一宗实际已进行转让生效、原持有人收到结算且已交付闭合文证的既有寿险保单 viatical settlement 行政服务，仅归集可归属资源。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-037.json

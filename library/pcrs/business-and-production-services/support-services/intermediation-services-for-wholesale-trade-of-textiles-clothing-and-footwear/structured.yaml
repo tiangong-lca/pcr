@@ -1,10 +1,1083 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85513"
-  title: "Intermediation services for wholesale trade of textiles, clothing and footwear"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-textiles-clothing-and-footwear"
+  classification_refs: "CPC 3.0 85513, Intermediation services for wholesale trade of textiles, clothing and footwear (narrower scope)"
+  covered_products: "Online, fee-paid wholesale transaction intermediation for a seller order of new ready-to-wear clothing sold by one brand or apparel wholesaler to one independent retailer"
+  excluded_products: "Title-taking wholesale, retail or consumer intermediation, clothing supply, raw or intermediate textiles, footwear, fashion accessories, used clothing, mixed seller orders outside scope, stand-alone directories or advertising, separate financing, and physical fulfillment"
+  representative_product: "Settled wholesale intermediation service for one new ready-to-wear seller order"
+  production_route: "Maintain relevant seller listing and access → route retailer order to seller → coordinate acceptance and exceptions → document accepted receipt and reconcile seller and service-fee settlement"
+  market_state: "Seller order accepted by the seller and closed with evidenced retailer acceptance of the final retained lines, seller settlement and a settled positive intermediation fee"
+functional_unit:
+  what: "Facilitate one direct wholesale seller order of new finished ready-to-wear clothing between one seller and one independent retailer, with accepted receipt and reconciled seller and service-fee settlement"
+  how_much: "One qualifying seller order. Record the actual line count and accepted garment quantity by style, colour and size."
+  how_well: "Trace the same seller-order key through the seller's acceptance, the retailer's acceptance of the final retained lines or the applicable evidenced contractual closure, final invoice and credits, seller payout and retained or paid service fee. Resolve all open claims affecting these records. At least one clothing line has retained units and the final net intermediation fee is positive."
+  how_long_or_cycle: "From submission of the seller order to documented closure including material corrections and final fee reconciliation by the declared cutoff. Include attributable preparatory and shared platform activity in the inventory. Multiple parcels, adjustments or payment events for the same order remain one service output."
+  reference_flow_link: "settled_order"
+system_boundary:
+  rules:
+    - rule_id: b_matching
+      applies_to: "platform listing and transaction"
+      rule: "Include the intermediary's supplier and retailer verification, active listing validation and indexing, order routing, acceptance messaging, status tracking, and case handling. Attribute the relevant annual or shorter period of shared work, including demand generation within the core marketplace. Partition separately sold advertising and unused or out-of-scope listings where evidence supports subdivision."
+      source_ids:
+        - pfs-terms
+        - ankor-historic-terms
+        - ghg-product-standard-2011
+    - rule_id: b_title
+      applies_to: "garment and fulfillment boundary"
+      rule: "The seller and retailer have the goods sale. Keep production, seller stocks and stock losses, picking, packing, carrier movements, optional consolidation or storage, physical returns and downstream retail outside this service. Verify a route without intermediary title and separate physical fulfillment activity and burdens even when another service of the same provider performs them. Include only the intermediary's digital status and exception work for those interfaces. A bundled route without a defensible split falls outside this method."
+      source_ids:
+        - unsd-cpc3-85513
+        - pfs-terms
+        - ankor-historic-terms
+        - pfs-claims
+    - rule_id: b_settlement
+      applies_to: "records and financial flows"
+      rule: "Include the attributable electronic invoice, payout and fee reconciliation and technical processing needed to close the platform order. Charge, discount, tax, payout, financing principal and interest are monetary records. Separate standalone credit, payment products and their charges from the reference service. Use the price and seller records to demonstrate the service transaction."
+      source_ids:
+        - pfs-terms
+        - pfs-commission
+        - pfs-settlement
+    - rule_id: b_resources
+      applies_to: "owned and purchased infrastructure"
+      rule: "Bring in actual intermediary workstations, electricity, hosting and attributable storage, backup and network resources. Screen separately for measured heat, cooling water, backup fuel, refrigerant loss, printing, electronic waste and other material resources. For each applicable layer add individual exchanges with evidence and corresponding upstream links. Leave unresolved layers visible. Never infer physical flows or direct emissions from an invoice, an event count or electronic delivery."
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Eligible professional parties, a versioned seller garment listing, and a retailer's submitted wholesale seller-order request with traceable style, colour, size and quantity lines"
+  starting_condition_role: "The request starts the attributable transaction. Include the evidenced share of eligibility checks, seller listing maintenance, catalogue/search and other supporting platform work serving the scoped orders."
+  product_classification_scope: "Paid no-title online intermediation for new finished ready-to-wear garments for independent retailer resale, a subset of CPC 3.0 85513"
+  recursive_input_rule: "Record an attributable outsourced technical operation once as a matched upstream service or replace it with its disaggregated inventory. Reconcile embedded facility, equipment, network and operational layers."
+  upstream_dataset_requirement: "Match the energy market, voltage, time, technology, equipment configuration, service unit and included processes as applicable. Disclose any unmatched layer and its expected significance."
+  disclosure: "Identify the actual contract, title and handling separation, evidence of closure, resource and supplier boundaries, retained records, allocation choices, cutoff and unresolved layers."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Settled wholesale intermediation service for one new ready-to-wear seller order"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - Intermediary
+    - "contractual seller and independent retailer roles"
+    - "sales and fee agreement versions and geography"
+    - "no intermediary title"
+    - "seller-order key or controlled reference"
+    - "declared garment and size/colour-line profile and final retained quantities"
+    - "initial order or reorder"
+    - "support and logistics responsibility"
+    - "acceptance and settlement dates and evidence references"
+    - "treatment of disputes/credits"
+    - cutoff
+    - "sample selection and platform operation and hosting regions"
+reference_flows:
+  []
+measurement_rules:
+  - id: order_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one distinct qualifying seller-order key from cp_order after acceptance and fee settlement. Use per reference flow normalization."
+  - id: electricity_conversion
+    applies_to: "office_electricity; hosting_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Collect metered electricity in kWh and convert 1 kWh to 3.6 MJ. Retain the site, supply and voltage."
+  - id: hardware_mass
+    applies_to: "laptop_share; server_share; retired_laptop"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use actual configuration-specific net mass in kg. Apply lifetime use share to manufactured equipment and a separately evidenced waste allocation to actual retirement."
+  - id: cloud_usage
+    applies_to: "hosted_compute"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use recorded instance-hours for the specified configuration and region. Convert instance-minutes to hours by dividing by 60. Use a matched service dataset on the same basis."
+  - id: storage_usage
+    applies_to: "hosted_storage"
+    required_property_ref:
+      name: "Storage capacity-time"
+      uuid: ""
+    required_unit: "GB h"
+    rule: "Multiply capacity by elapsed hours at the same storage tier and location. State whether the provider reports decimal or binary capacity and convert consistently using bytes."
+  - id: transfer_usage
+    applies_to: "hosted_data_transfer"
+    required_property_ref:
+      name: "Transferred data volume"
+      uuid: ""
+    required_unit: "GB"
+    rule: "Use actual transferred bytes divided by one billion for decimal GB, matched by direction and network path. Keep incompatible usage bases separate."
+  - id: payment_events
+    applies_to: "payment_processing"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count billable technical events by the supplier's documented unit. Split authorization, capture and refund where their units or resource profiles differ."
+process_map:
+  - id: prepare
+    name: "Maintain scoped participants and garment listings"
+    inclusion: "required"
+    inclusion_condition: "Assign the documented share of onboarding, listing and search work supporting this service"
+    role: "pre-order support"
+    quantitative_reference: "per reference flow"
+  - id: route
+    name: "Route order and coordinate seller acceptance"
+    inclusion: "required"
+    inclusion_condition: "Trace versioned SKU and size lines, seller acceptance, fulfilment status messaging and exceptions"
+    role: "transaction work"
+    quantitative_reference: "per reference flow"
+  - id: close
+    name: "Reconcile receipt, credits and fee settlement"
+    inclusion: "required"
+    inclusion_condition: "Resolve claims affecting accepted lines, invoices or settlement before counting the output"
+    role: "final order intermediation output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Supply platform and operator resources"
+    inclusion: "required"
+    inclusion_condition: "Include disjoint resources of the applicable owned and supplier routes"
+    role: "shared or dedicated supporting inventory"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare
+    label: "Maintain scoped participants and garment listings"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: route
+    label: "Route order and coordinate seller acceptance"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close
+    label: "Reconcile receipt, credits and fee settlement"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: settled_order
+          role: "Settled wholesale intermediation service"
+          name: "Settled wholesale intermediation service for one new ready-to-wear seller order"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "The closed seller order, accepted final lines, seller settlement record and paid or retained fee together evidence one service. Full cancellations, wholly returned orders, trials and unresolved orders contribute no completed service at the cutoff."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_order
+              source_ids:
+                - unsd-cpc3-85513
+                - pfs-terms
+                - pfs-commission
+                - pfs-settlement
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - pfs-terms
+                  - pfs-settlement
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Supply platform and operator resources"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Intermediary office electricity"
+          name: "Office-supply alternating current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Include metered electricity attributable to staff processing and the relevant share of office loads. Select the electricity exchange only after confirming the office supply and voltage."
+          amount:
+            expression: "Attributable metered office electricity converted from kWh to MJ per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: hosting_electricity
+          role: "Operator-hosted site electricity"
+          name: "Hosting-site-supply alternating current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use when the intermediary operates the host facility. Partition attributable IT and overhead loads once. Verify the delivered electricity supply, voltage and geographic market."
+          amount:
+            expression: "Attributable metered hosting-site electricity converted from kWh to MJ per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased virtual compute instance service"
+          name: "Purchased virtual compute instance service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use an evidenced supplier instance configuration, ordered service and actual instance-hours. Check the supplier data's energy, cooling and equipment coverage. Separately measure purchased storage or data transfer omitted from this compute service and link each distinct exchange once."
+          amount:
+            expression: "Attributable instance-hours of the configured service per reference flow."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cloud
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: hosted_storage
+          role: "Purchased hosted object storage service"
+          name: "Purchased hosted object storage service"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB h"
+          description: "Use when the intermediary purchases object storage outside the matching compute service. Track actual provider-metered capacity, storage tier, region, attributable copies and their billed duration. Include replicas or backups only to the extent the provider's unit and linked service inventory do not already account for them."
+          amount:
+            expression: "Attributable storage capacity multiplied by hours, in decimal GB h per reference flow."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: hosted_data_transfer
+          role: "Purchased outbound platform data transfer"
+          name: "Purchased outbound platform data transfer service"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Use when the intermediary buys separately recorded outbound delivery of catalogue, order or support data. Match the provider's served network segment and region. Add a separate exchange for other material network paths that the purchased outbound service does not include."
+          amount:
+            expression: "Attributable decimal GB of data transferred on the matched path per reference flow."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transfer
+              source_ids:
+                - gsf-sci-1-1-0
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: payment_processing
+          role: "Purchased electronic payment transaction processing"
+          name: "Purchased electronic payment transaction processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Include the intermediary's attributable purchased technical processing of qualifying order events, including actual reversals. A provider handling a batched payment can serve several seller orders; attribute each event only once using representative event workload. Exclude separate credit provision and avoid duplicating the supplier's embedded layers."
+          amount:
+            expression: "Attributable processed events by supplier scope and unit per reference flow."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_payment
+              source_ids:
+                - pfs-settlement
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: laptop_share
+          role: "Operator laptop manufacture share"
+          name: "Portable laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for the configured operator-owned laptop when its manufacture is not included in a purchased service. Attribute by observed use and supported service life."
+          amount:
+            expression: "Attributable net laptop mass per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: server_share
+          role: "Operator-owned rack server manufacture share"
+          name: "Rack-mounted server computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for the configured server owned by the intermediary. Separately account for material storage appliances and network equipment where they are not part of its manufactured configuration."
+          amount:
+            expression: "Attributable net server mass per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - gsf-sci-1-1-0
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_laptop
+          role: "Separately collected retired operator laptop"
+          name: "Separately collected waste laptop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use documented retirement and weigh the whole device as transferred to the treatment route. Keep a removed battery or other separately transferred component in its own row and reconcile weights. Where no retirement occurred in the observation record, disclose the coverage of equipment retirement when reporting life-cycle completeness."
+          amount:
+            expression: "Attributable measured net mass of separately collected waste laptop per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_separate
+    applies_to: "platform, fulfillment and other services"
+    rule: "First subdivide workload, meters, supplier records and operator time by service activity. Match the intermediation activity ledger with its cost centre or equivalent operating records. Reconcile that attribution with charges for physical fulfillment, advertising, credit and other services. Monetary ledgers delimit service responsibility; use measured activity or physically motivated drivers to allocate environmental quantities. Garment value, commission rates and margin do not estimate physical load."
+    source_ids:
+      - pfs-terms
+      - pfs-commission
+      - ghg-product-standard-2011
+  - rule_id: a_pool
+    applies_to: "shared equipment, staff, and platform load"
+    rule: "Directly assign dedicated measurements first. Attribute the remaining office loads by evidenced power-weighted workstation time and applicable facility drivers; compute by measured energy or configuration and load-adjusted compute time; storage by allocated capacity-time; network by transfer volume within a comparable network path. For order review, support and shared payments use measured handling effort or calibrated events weighted by resource demand. Share listing/search work across all measured beneficiary categories with evidenced workload. Reconcile included, other-beneficiary and unresolved idle shares to each original pool."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+  - rule_id: a_attempts
+    applies_to: "retries, complaints, cancelled and fully returned orders"
+    rule: "Attach amendments, support tickets, substitutions, refunds and retry work to the originating seller-order key. Retain the environmental load of a zero-output attempt in the matched service cohort when it was undertaken to deliver that service. Attribute abandoned search and verification work when an evidenced cohort-level link exists. Disclose orphan workload and unresolved shares explicitly."
+    source_ids:
+      - pfs-ef-buyers
+      - pfs-claims
+      - pfs-commission
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "close"
+      flow_role: "settled_order"
+      record_type: "order event, acceptance, invoice and payout ledger"
+      raw_fields: "coded party and seller-order keys; listing version; each SKU/style/colour/size; ordered/accepted/returned quantities; acceptance, claims and credits; line totals, fees and seller settlement references; payout batch; cutoff and logistics role"
+      collection_method: "Join versioned seller, buyer and platform records and reconcile separate service fee and seller order invoice to the seller payout. Validate explicit acceptance or the documented contract rule and actual closure evidence. Retain links to unsuccessful attempts. One count per eligible closed seller-order key; work normalized per reference flow."
+      unit: "item"
+      frequency: "each submitted seller order and case event"
+      temporal_coverage: "submission window plus follow-up to declared cutoff"
+      site_scope: "applicable market, platform and professional counterparties"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "applicable contracts and redacted acceptance/order, invoice, fee, payout and correction records"
+    - protocol_id: cp_tasks
+      process_id: "prepare"
+      flow_role: "transaction workload"
+      record_type: "service activity ledger"
+      raw_fields: "listing/party/category keys; event type; order ID where applicable; staff minutes; measured or calibrated resource driver; cost centre and exclusions"
+      collection_method: "Tag task and platform workload by commercial service and reconcile the responsibility split and operating pools, including work with no order output."
+      unit: "min"
+      frequency: "each workload interval and manual task"
+      temporal_coverage: "same observation and follow-up intervals as the resource pools"
+      site_scope: "actual operator teams and technical sites"
+      aggregation_rule: "maintain separate pools by supported service and resource"
+      quality_evidence: "logged driver, task tags and reconciled scope"
+    - protocol_id: cp_office
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "meter and workplace records"
+      raw_fields: "office site, supply and voltage; period kWh and task/device use; other beneficiaries"
+      collection_method: "Read calibrated submeter or bounded office meter and compare dedicated and shared quantities. Sum disjoint shares per reference flow."
+      unit: "kWh"
+      frequency: "each meter period"
+      temporal_coverage: "actual workflow observation and follow-up"
+      site_scope: "provider office sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter records and driver reconciliation"
+    - protocol_id: cp_host
+      process_id: "support"
+      flow_role: "hosting_electricity"
+      record_type: "facility and infrastructure logs"
+      raw_fields: "actual region, voltage, facility and ICT kWh, meter boundary, compute load, storage capacity-time and network scope"
+      collection_method: "Prefer facility/submeter reconciliation. Apply verified same-site/same-period PUE once only to measured ICT electricity lacking the facility overhead layer. Keep measured and estimated layers distinguishable. Sum by resource and supply per reference flow."
+      unit: "kWh"
+      frequency: "each period and hosting workload"
+      temporal_coverage: "observation and allocated availability, retries, backups and retention"
+      site_scope: "operator-hosted sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured electricity, dispatch/usage tags and overhead evidence"
+    - protocol_id: cp_cloud
+      process_id: "support"
+      flow_role: "hosted_compute"
+      record_type: "supplier usage and boundary evidence"
+      raw_fields: "supplier instance type, region, allocated instance time and utilization, reserved capacity, cooling, equipment, electricity and separately served resources"
+      collection_method: "Reconcile the allocated runtime and evidenced reservations against the actual supplier-metered pool. Check embedded and omitted layers against supplier inventory. Aggregate the same configuration and region per reference flow."
+      unit: "h"
+      frequency: "each workload and supplier period"
+      temporal_coverage: "observation, follow-up and attributable provisioned capacity"
+      site_scope: "actual purchased hosting regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier usage export and matched background service"
+    - protocol_id: cp_storage
+      process_id: "support"
+      flow_role: "hosted_storage"
+      record_type: "supplier storage usage and service inventory"
+      raw_fields: "storage tier, account, object and region; timestamp; allocated capacity in bytes; duration in hours; copies and retention; supplier unit and included layers"
+      collection_method: "Match order/service tags or evidenced shared capacity use. Integrate metered capacity over the relevant period, then convert the reported capacity consistently to decimal GB."
+      unit: "GB h"
+      frequency: "each usage interval and supplier period"
+      temporal_coverage: "storage through the declared cutoff, including attributable backups and retention"
+      site_scope: "actual purchased storage regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured capacity, allocation evidence and matched inventory"
+    - protocol_id: cp_transfer
+      process_id: "support"
+      flow_role: "hosted_data_transfer"
+      record_type: "supplier network transfer logs"
+      raw_fields: "time, bytes, direction, path and region; service and activity tag; cache/replica boundary and supplier coverage"
+      collection_method: "Match attributable bytes to the provider-billed boundary, including relevant retries. Convert to decimal GB and reconcile byte counts without counting the same network layer twice."
+      unit: "GB"
+      frequency: "each measured interval and supplier reporting period"
+      temporal_coverage: "observation and follow-up through the cutoff"
+      site_scope: "purchased network path and actual supplier regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier usage statement, disjoint path and matching inventory evidence"
+    - protocol_id: cp_payment
+      process_id: "support"
+      flow_role: "payment_processing"
+      record_type: "processor event and service ledger"
+      raw_fields: "hashed event ID, event type and date, seller-order and batch linkage, provider service unit, embedded inventory, refunds and reversals"
+      collection_method: "Match processor records to the order through controlled references; split batched event quantities with a supported workload driver. Establish supplier inventory on the same scope. Sum like event quantities per reference flow."
+      unit: "item"
+      frequency: "each attributable event and provider reporting period"
+      temporal_coverage: "order intake through documented closure"
+      site_scope: "contracted provider and applicable processing locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "redacted event trace, service unit and supplier inventory"
+    - protocol_id: cp_assets
+      process_id: "support"
+      flow_role: "laptop_share; server_share"
+      record_type: "asset and utilization ledger"
+      raw_fields: "site, asset and hardware configuration; net kg; measured use or capacity-time; lifetime pool and evidence"
+      collection_method: "Weigh actual configuration or use traceable configuration-specific mass; estimate lifetime only from supported equipment records. Preserve allocation totals over all beneficiaries. Aggregate allocated mass by equipment type per reference flow."
+      unit: "kg"
+      frequency: "each configuration and share period"
+      temporal_coverage: "installed life with observed and projected intervals distinguished"
+      site_scope: "operator-owned sites and devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset records, mass and driver evidence"
+    - protocol_id: cp_waste
+      process_id: "support"
+      flow_role: "retired_laptop"
+      record_type: "retirement and transfer ledger"
+      raw_fields: "retirement date; configured device mass; route and receiver; components removed; allocation across device use"
+      collection_method: "Read mass and treatment from actual transfer record and reconcile the device's recorded use. Account separately for differences in waste-treatment scope. Aggregate attributed waste mass per reference flow."
+      unit: "kg"
+      frequency: "each retirement event"
+      temporal_coverage: "evidenced retirement and relevant service-life allocation"
+      site_scope: "actual operator and treatment location"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "transfer evidence and reconciled mass ledger"
+  calculation_rules:
+    - id: seller_reconciliation
+      applies_to: "settled_order"
+      rule: "Match accepted and retained quantities by versioned SKU. Reconcile the final seller invoice and credit records to the seller net payout after actual documented fee and other deductions or additions. Trace order shares of batched payouts and resolve unexplained differences before counting. Count one distinct key only if all closure conditions are met."
+      inputs:
+        - cp_order
+      output: "item per reference flow"
+      source_ids:
+        - pfs-terms
+        - pfs-commission
+        - pfs-settlement
+    - id: asset_pool
+      applies_to: "laptop_share; server_share; retired_laptop"
+      rule: "Multiply the evidenced configuration mass or actual waste mass by the attributable share of the corresponding lifetime use pool. Check that fractions across disjoint uses sum to at most one; disclose residual or future uses."
+      inputs:
+        - cp_assets
+        - cp_waste
+        - cp_tasks
+      output: "kg per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+    - id: apportioned_pool
+      applies_to: "shared pools"
+      rule: "Subtract direct assignments from each measured resource pool. Multiply its shared remainder by the in-scope driver divided by the compatible driver for all beneficiaries in the same interval. Add direct quantities. Keep resource pools and sites disjoint and report unexplained residuals."
+      inputs:
+        - cp_tasks
+        - cp_office
+        - cp_host
+        - cp_cloud
+        - cp_payment
+      output: "resource quantities in original units per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: electricity_mj
+      applies_to: "office_electricity; hosting_electricity"
+      rule: "Use attributable office and facility kWh; apply substantiated same-site and same-period dimensionless PUE once only if the hosting data meter ICT load without overhead. Multiply by 3.6 MJ/kWh for each electricity supply."
+      inputs:
+        - cp_office
+        - cp_host
+      output: "MJ per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+    - id: separate_items
+      applies_to: "hosted_compute; payment_processing"
+      rule: "Use actual supplier-region instance-hours or distinct processor-event counts, partitioned using evidenced workload. Match the service units and omit stand-alone resource exchanges already covered by the selected supplier service."
+      inputs:
+        - cp_cloud
+        - cp_payment
+        - cp_tasks
+      output: "h of configured service or item of processing per reference flow, respectively"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: storage_capacity_time
+      applies_to: "hosted_storage"
+      rule: "Convert attributable measured storage capacity to decimal GB and multiply by the hours in each same-tier interval. Sum compatible intervals. Account for copies and equipment overhead once across the provider and separate supply."
+      inputs:
+        - cp_storage
+        - cp_tasks
+      output: "GB h per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+    - id: outbound_transfer
+      applies_to: "hosted_data_transfer"
+      rule: "Divide attributable outbound bytes by one billion and sum by comparable purchased path and region. Reconcile with supplier scope and do not add overlapping compute or purchased network layers."
+      inputs:
+        - cp_transfer
+        - cp_tasks
+      output: "GB per reference flow"
+      source_ids:
+        - gsf-sci-1-1-0
+        - ghg-product-standard-2011
+    - id: cohort_mean
+      applies_to: "repeated orders"
+      rule: "Select comparable seller requests by submission date, keep all relevant attempts in that cohort and follow them to the common declared closure policy. For each exchange divide the attributable cohort quantity, including unfinished or rejected work by the cutoff, by the positive count of unique eligible settled orders from the same cohort. Record outstanding work and recalculate if a material late adjustment changes acceptance or inventory."
+      inputs:
+        - cp_order
+        - cp_tasks
+        - cp_office
+        - cp_host
+        - cp_cloud
+        - cp_storage
+        - cp_transfer
+        - cp_payment
+        - cp_assets
+        - cp_waste
+      output: "each exchange quantity in its own unit per reference flow"
+      source_ids:
+        - pfs-claims
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: dq_order_trace
+      applies_to: "settled_order"
+      requirement: "Preserve an auditable chain from style/colour/size quantities and acceptance through final credits, seller settlement and fee. Retain only pseudonymous or aggregate references in shared datasets. Buyer reports, a pro forma invoice, or a fee schedule cannot substitute for the actual closure trail."
+      evidence: "cp_order"
+    - id: dq_coverage
+      applies_to: "shared and purchased operations"
+      requirement: "Reconcile platform activity and resource pools, disclose measurement versus estimation, incomplete supplier coverage and uncertainty. Test material shared allocations against a plausible alternative and record sensitivity."
+      evidence: "cp_tasks; cp_office; cp_host; cp_cloud; cp_storage; cp_transfer; cp_payment; cp_assets; cp_waste"
+    - id: dq_comparability
+      applies_to: "repeated orders"
+      requirement: "Disclose distribution of lines, garment units, first orders and reorders, cancellation and dispute intensity, service boundary and geography. Use a separate cohort where materially different workload or included services would obscure the ratio."
+      evidence: "cp_order; cp_tasks"
+validation_rules:
+  - rule_id: v_title_order
+    applies_to: "applicability and settled_order"
+    rule: "Verify professional parties, independent retailer resale, seller title chain, fee agreement and all in-scope style/colour/size lines. Check the final accepted quantities, closure records, settlement and separate fee under the agreement applicable to that order. Reject mixed seller orders, non-qualifying outputs, duplicates and any intermediary title."
+    source_ids:
+      - unsd-cpc3-85513
+      - pfs-terms
+      - pfs-commission
+      - pfs-settlement
+  - rule_id: v_attempts
+    applies_to: "numerator and denominator"
+    rule: "Require the same eligible cohort and cutoff for work and orders. Check partial returns or split shipments remain attached to the original key and fully returned, rejected or open orders contribute zero to the count. Check late-event disclosure."
+    source_ids:
+      - pfs-ef-buyers
+      - pfs-claims
+      - ghg-product-standard-2011
+  - rule_id: v_layers
+    applies_to: "operational inventories and allocations"
+    rule: "Verify physically meaningful drivers, amounts and unit conversions, partitioned meter and supplier boundaries, no double accounting of logistics and hosting, valid numerator and positive denominator, and treatment of unresolved layers. Check evidence before deriving empirical ranges; a commission or gross merchandise amount cannot validate energy or materials."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+      - pfs-commission
+published_dataset_profile:
+  dataset_role: "Foreground inventory for one settled online wholesale intermediation service for a new ready-to-wear seller order, with matched upstream links"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Input representing a comparable paid order-level intermediation service with matched scope, workload, exceptions, sites and settlement boundary"
+  excluded_use: "Garment production, wholesale margin or garment value proxy, parcels or transportation, physical fulfillment, financial products, consumer retail, broader mixed trade and unlike service configurations"
+  required_metadata: "Reference qualifiers, sampled requests and closure counts, acceptance and settlement evidence references, accounting split, qualification date and source period, applicable rules, site and supplier scopes, and allocation/normalization drivers"
+  required_quality_disclosure: "Observed and estimated shares, unresolved identities or layers, excluded workloads, evidence limitations, uncertainty, and equivalence or coverage limitations"
+  update_trigger: "Material changes to order eligibility, participant/title or handling responsibilities, payment/closure rules, architecture, fees and separately supplied services, allocation drivers, order profile or actual lifecycle inventory"
+data_sources:
+  - id: "unsd-cpc3-85513"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, p. 450, division 85, group 855, class 8551 and subclass 85513, adjacent class 8552 p. 451; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=450"
+    used_for: "Trade intermediation at wholesale, goods scope and separation from retail; the subclass entry gives its title without further detailed inclusions"
+  - id: "pfs-ef-buyers"
+    type: "literature"
+    reference: "Paris Fashion Shops, E&F seller reviews under ROBE PULL, review eligibility and entries dated 17 August, 22 October and 6 November 2026; https://parisfashionshops.com/fr/femme/produit/ef-robe-pull_6af36a48e2c0d?color=ECRU"
+    used_for: "Actual finished garment purchases and receipt in the wholesale channel and an example of a same-order shipment shortfall, based on seller-level reports without displayed SKU, agreed fee, logistics path or private acceptance evidence"
+  - id: "pfs-terms"
+    type: "handbook"
+    reference: "Paris Fashion Shops, general terms and terms of sale dated 26 October 2026, GTU preamble and sales terms preamble and sections 2.3–2.4 and 7; https://parisfashionshops.com/fr/conditions"
+    used_for: "Professional access, bilateral brand/wholesaler to retailer sale, intermediary role, marketplace order workflow, and seller responsibility; apply the actual dated agreement for a given order"
+  - id: "pfs-commission"
+    type: "handbook"
+    reference: "Paris Fashion Shops seller help, Est-ce que vous prenez des commissions ? fee, full withdrawal refund and timing provisions; https://faq-wholesaler.parisfashionshops.com/fr/inscription/est-ce-que-vous-prenez-des-commissions"
+    used_for: "Separate seller commission, refund treatment and net payout; collect the actual applicable fee rather than importing a rate"
+  - id: "pfs-settlement"
+    type: "handbook"
+    reference: "Paris Fashion Shops seller help, Quand puis-je recevoir les virements de mes commandes ?, sections on commission invoice and payouts; https://faq-wholesaler.parisfashionshops.com/fr/inscription/quand-puis-je-recevoir-les-virements-de-mes-commandes"
+    used_for: "Documents gross orders, marketplace commissions, net payout, suspension pending dispute resolution, settlement linkage and the separate PFS warehouse interface"
+  - id: "pfs-claims"
+    type: "handbook"
+    reference: "Paris Fashion Shops retailer help, Comment effectuer une réclamation ?, procedure for an order-specific claim after delivery; https://faq.parisfashionshops.com/fr/reclamation/detaillants/comment-effectuer-une-reclamation/"
+    used_for: "Order-specific exception case and closure dependency; use the actual contractual window"
+  - id: "ankor-lfc-2024"
+    type: "literature"
+    reference: "Ankorstore interview with Robin Chauvin, LFC, 26 February 2024, questions on brand selection, placing initial orders, restocking and payment; https://blog.ankorstore.com/retailers-stories-robin/"
+    used_for: "Actual wholesale service use in a men's ready-to-wear retail context, with other categories also stocked and no disclosed seller-order or fee record"
+  - id: "ankor-historic-terms"
+    type: "handbook"
+    reference: "Ankorstore, historical retailer terms, sections 2.1–2.4; https://www.ankorstore.com/docs/legal/en/20211209_TOS_Retailer_EN.pdf#page=2"
+    used_for: "Historical no-title and no-stock participant model, brand-paid purchase commission and professional eligibility"
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification v1.1.0, software boundary, energy, embodied emissions and quantification; https://sci.greensoftware.foundation/"
+    used_for: "Software energy, evidence-based resource and hardware attribution; no default utilization, PUE or service life"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9; https://ghgprotocol.org/product-standard"
+    used_for: "Inventory boundary, activity collection and allocation, without asserting conformity"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:fd6b3992948ed5b2c9a9e9d79270ed2507ed9881d6f70e024db7ef491330b28a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8369"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8369
+          line: 64
+          column: 1
+        end:
+          offset: 12052
+          line: 84
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Eligible professional parties, a versioned seller garment listing, and a retailer's submitted wholesale seller-order request with traceable style, colour, size and quantity lines |\n| starting_condition_role | The request starts the attributable transaction. Include the evidenced share of eligibility checks, seller listing maintenance, catalogue/search and other supporting platform work serving the scoped orders. |\n| product_classification_scope | Paid no-title online intermediation for new finished ready-to-wear garments for independent retailer resale, a subset of CPC 3.0 85513 |\n| recursive_input_rule | Record an attributable outsourced technical operation once as a matched upstream service or replace it with its disaggregated inventory. Reconcile embedded facility, equipment, network and operational layers. |\n| upstream_dataset_requirement | Match the energy market, voltage, time, technology, equipment configuration, service unit and included processes as applicable. Disclose any unmatched layer and its expected significance. |\n| disclosure | Identify the actual contract, title and handling separation, evidence of closure, resource and supplier boundaries, retained records, allocation choices, cutoff and unresolved layers. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_matching | platform listing and transaction | Include the intermediary's supplier and retailer verification, active listing validation and indexing, order routing, acceptance messaging, status tracking, and case handling. Attribute the relevant annual or shorter period of shared work, including demand generation within the core marketplace. Partition separately sold advertising and unused or out-of-scope listings where evidence supports subdivision. | pfs-terms; ankor-historic-terms; ghg-product-standard-2011 |\n| b_title | garment and fulfillment boundary | The seller and retailer have the goods sale. Keep production, seller stocks and stock losses, picking, packing, carrier movements, optional consolidation or storage, physical returns and downstream retail outside this service. Verify a route without intermediary title and separate physical fulfillment activity and burdens even when another service of the same provider performs them. Include only the intermediary's digital status and exception work for those interfaces. A bundled route without a defensible split falls outside this method. | unsd-cpc3-85513; pfs-terms; ankor-historic-terms; pfs-claims |\n| b_settlement | records and financial flows | Include the attributable electronic invoice, payout and fee reconciliation and technical processing needed to close the platform order. Charge, discount, tax, payout, financing principal and interest are monetary records. Separate standalone credit, payment products and their charges from the reference service. Use the price and seller records to demonstrate the service transaction. | pfs-terms; pfs-commission; pfs-settlement |\n| b_resources | owned and purchased infrastructure | Bring in actual intermediary workstations, electricity, hosting and attributable storage, backup and network resources. Screen separately for measured heat, cooling water, backup fuel, refrigerant loss, printing, electronic waste and other material resources. For each applicable layer add individual exchanges with evidence and corresponding upstream links. Leave unresolved layers visible. Never infer physical flows or direct emissions from an invoice, an event count or electronic delivery. | gsf-sci-1-1-0; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 310
+              line: 9
+              column: 65
+          text: "# Online wholesale intermediation for new ready-to-wear clothing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8369
+              line: 64
+              column: 1
+            end:
+              offset: 8390
+              line: 64
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23133"
+      family: "allocation"
+      span:
+        start:
+          offset: 23133
+          line: 286
+          column: 1
+        end:
+          offset: 25153
+          line: 294
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_separate | platform, fulfillment and other services | First subdivide workload, meters, supplier records and operator time by service activity. Match the intermediation activity ledger with its cost centre or equivalent operating records. Reconcile that attribution with charges for physical fulfillment, advertising, credit and other services. Monetary ledgers delimit service responsibility; use measured activity or physically motivated drivers to allocate environmental quantities. Garment value, commission rates and margin do not estimate physical load. | pfs-terms; pfs-commission; ghg-product-standard-2011 |\n| a_pool | shared equipment, staff, and platform load | Directly assign dedicated measurements first. Attribute the remaining office loads by evidenced power-weighted workstation time and applicable facility drivers; compute by measured energy or configuration and load-adjusted compute time; storage by allocated capacity-time; network by transfer volume within a comparable network path. For order review, support and shared payments use measured handling effort or calibrated events weighted by resource demand. Share listing/search work across all measured beneficiary categories with evidenced workload. Reconcile included, other-beneficiary and unresolved idle shares to each original pool. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n| a_attempts | retries, complaints, cancelled and fully returned orders | Attach amendments, support tickets, substitutions, refunds and retry work to the originating seller-order key. Retain the environmental load of a zero-output attempt in the matched service cohort when it was undertaken to deliver that service. Attribute abandoned search and verification work when an evidenced cohort-level link exists. Disclose orphan workload and unresolved shares explicitly. | pfs-ef-buyers; pfs-claims; pfs-commission; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 310
+              line: 9
+              column: 65
+          text: "# Online wholesale intermediation for new ready-to-wear clothing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23133
+              line: 286
+              column: 1
+            end:
+              offset: 23173
+              line: 286
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36969"
+      family: "validation"
+      span:
+        start:
+          offset: 36969
+          line: 332
+          column: 1
+        end:
+          offset: 38357
+          line: 340
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_title_order | applicability and settled_order | Verify professional parties, independent retailer resale, seller title chain, fee agreement and all in-scope style/colour/size lines. Check the final accepted quantities, closure records, settlement and separate fee under the agreement applicable to that order. Reject mixed seller orders, non-qualifying outputs, duplicates and any intermediary title. | unsd-cpc3-85513; pfs-terms; pfs-commission; pfs-settlement |\n| v_attempts | numerator and denominator | Require the same eligible cohort and cutoff for work and orders. Check partial returns or split shipments remain attached to the original key and fully returned, rejected or open orders contribute zero to the count. Check late-event disclosure. | pfs-ef-buyers; pfs-claims; ghg-product-standard-2011 |\n| v_layers | operational inventories and allocations | Verify physically meaningful drivers, amounts and unit conversions, partitioned meter and supplier boundaries, no double accounting of logistics and hosting, valid numerator and positive denominator, and treatment of unresolved layers. Check evidence before deriving empirical ranges; a commission or gross merchandise amount cannot validate energy or materials. | ghg-product-standard-2011; gsf-sci-1-1-0; pfs-commission |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 310
+              line: 9
+              column: 65
+          text: "# Online wholesale intermediation for new ready-to-wear clothing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36969
+              line: 332
+              column: 1
+            end:
+              offset: 36991
+              line: 332
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_matching"
+      identity_kind: "explicit"
+      unit_id: "normative_8369"
+      source_span:
+        start:
+          offset: 9802
+          line: 79
+          column: 1
+        end:
+          offset: 10322
+          line: 79
+          column: 521
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_title"
+      identity_kind: "explicit"
+      unit_id: "normative_8369"
+      source_span:
+        start:
+          offset: 10323
+          line: 80
+          column: 1
+        end:
+          offset: 10978
+          line: 80
+          column: 656
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_settlement"
+      identity_kind: "explicit"
+      unit_id: "normative_8369"
+      source_span:
+        start:
+          offset: 10979
+          line: 81
+          column: 1
+        end:
+          offset: 11457
+          line: 81
+          column: 479
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_8369"
+      source_span:
+        start:
+          offset: 11458
+          line: 82
+          column: 1
+        end:
+          offset: 12050
+          line: 82
+          column: 593
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_23133"
+      source_span:
+        start:
+          offset: 23246
+          line: 290
+          column: 1
+        end:
+          offset: 23866
+          line: 290
+          column: 621
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_23133"
+      source_span:
+        start:
+          offset: 23867
+          line: 291
+          column: 1
+        end:
+          offset: 24608
+          line: 291
+          column: 742
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_23133"
+      source_span:
+        start:
+          offset: 24609
+          line: 292
+          column: 1
+        end:
+          offset: 25151
+          line: 292
+          column: 543
+    - pointer: "/validation_rules/0"
+      rule_id: "v_title_order"
+      identity_kind: "explicit"
+      unit_id: "normative_36969"
+      source_span:
+        start:
+          offset: 37064
+          line: 336
+          column: 1
+        end:
+          offset: 37531
+          line: 336
+          column: 468
+    - pointer: "/validation_rules/1"
+      rule_id: "v_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_36969"
+      source_span:
+        start:
+          offset: 37532
+          line: 337
+          column: 1
+        end:
+          offset: 37876
+          line: 337
+          column: 345
+    - pointer: "/validation_rules/2"
+      rule_id: "v_layers"
+      identity_kind: "explicit"
+      unit_id: "normative_36969"
+      source_span:
+        start:
+          offset: 37877
+          line: 338
+          column: 1
+        end:
+          offset: 38355
+          line: 338
+          column: 479
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8369"
+      source_span:
+        start:
+          offset: 8369
+          line: 64
+          column: 1
+        end:
+          offset: 8390
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8369"
+      source_span:
+        start:
+          offset: 8418
+          line: 68
+          column: 1
+        end:
+          offset: 9729
+          line: 75
+          column: 201
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23133"
+      source_span:
+        start:
+          offset: 23133
+          line: 286
+          column: 1
+        end:
+          offset: 23173
+          line: 286
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36969"
+      source_span:
+        start:
+          offset: 36969
+          line: 332
+          column: 1
+        end:
+          offset: 36991
+          line: 332
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:fd6b3992948ed5b2c9a9e9d79270ed2507ed9881d6f70e024db7ef491330b28a"
+  generated_content_sha256: "sha256:0f552eee8186f955f5a34fa737472875728f22d6230d26bc323648339e8c449e"

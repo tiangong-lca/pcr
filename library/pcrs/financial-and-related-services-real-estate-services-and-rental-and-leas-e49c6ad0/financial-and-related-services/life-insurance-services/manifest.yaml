@@ -2,10 +2,10 @@ schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.life-insurance-services
 title:
   en-US: "Life insurance services"
-  zh-CN: null
-status: scaffold
+  zh-CN: "人寿保险服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +28,58 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71311"
     title: "Life insurance services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  identity_evidence:
+    evidence_kind: historical_authenticated_direct_read
+    evidence_ref: "docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json"
+    source_sha256: a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145
+    fresh_remote_verification: false
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    semantic_basis: "The recorded item is one defined in-force protection policy-day equivalent. The retained count property links to Units of items and its reference unit Item(s). This verifies quantity support only."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: underwriting_exam
+        reason_code: lookup_unavailable
+        explanation: "Match the insurer-procured examination service to a verified flow only after the service scope is known."
+      - row_id: life_cover_day
+        reason_code: lookup_unavailable
+        explanation: "No verified product flow for the defined single-life level-term protection exposure. A policy document, general service, financial amount or generic time flow does not establish identity."
+      - row_id: consultant_report
+        reason_code: lookup_unavailable
+        explanation: "Verify an exact purchased treating consultant report service and its service boundary."
+      - row_id: office_electricity
+        reason_code: lookup_unavailable
+        explanation: "Verify actual voltage, geographic supply and matching product flow."
+      - row_id: office_gas
+        reason_code: lookup_unavailable
+        explanation: "Verify the actual workplace natural gas flow and compatible supplier energy basis."
+      - row_id: office_water
+        reason_code: lookup_unavailable
+        explanation: "Verify actual tap-water supply and the matching product flow for the site."
+  unresolved_inventory_support: "Verify numerator property and unit links for observed energy or volume exchanges before linked export."
+  review_scope: "Narrower CPC 3.0 71311 candidate for Aviva Life & Pensions UK Limited's UK retail direct-online single-life level-term protection without activated pre-inception or additional contractual cover. Independent scientific and classification review pending. Actual disaggregated policy, claims, activity and resource records are needed for foreground data production."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T12:30:09Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-005.md#cpc-71311
+    code: "71311"
+    mapping_type: narrower
+    scope: 英国个人线上渠道销售、Aviva Life & Pensions UK Limited 实际承保的一人保额固定定期寿险，包含同一保额的提前末期疾病给付。按同质保额与保期区间的在险保单日计量。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-005.json

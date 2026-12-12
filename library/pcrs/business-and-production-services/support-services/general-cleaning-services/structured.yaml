@@ -1,10 +1,941 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85330"
-  title: "General cleaning services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.general-cleaning-services"
+  classification_refs: "CPC 3.0 85330, narrower service subset"
+  covered_products: "Scheduled, separately identifiable manual damp mopping of established office and indoor common-area hard floors using reusable microfiber pads and diluted cleaning product"
+  excluded_products: "Exclusions in Section 1 and inseparable whole-building or bundled janitorial services"
+  representative_product: "Accepted routine damp mopping of one square metre of accessible, installed interior hard floor in one scheduled clean"
+  production_route: "Record eligible area and starting condition, make the documented dilution, manually damp mop, close corrective work, and account for equipment cleanup and pad care"
+  market_state: "Completed, accepted contracted service event"
+functional_unit:
+  what: "Accepted routine manual damp-mopping service on installed interior hard floors"
+  how_much: "1 m2 of unique accepted floor area"
+  how_well: "After drying, the full declared area meets the contract inspection criteria for visible soil, debris, streaks, cleaning film and standing water. Record acceptance and any closed defects."
+  how_long_or_cycle: "One declared scheduled clean through acceptance, with linked attributable cleanup and pad care. Record the event and actual interval or schedule separately."
+  reference_flow_link: "accepted_floor_clean"
+system_boundary:
+  rules:
+    - rule_id: eligible_route
+      applies_to: "service"
+      rule: "Apply only to eligible floors and the separately evidenced scheduled manual damp-mop task. Include in-task manual loose-soil pickup, preparation, application, drying, corrections, equipment rinsing and pad care. Standalone dry tasks and all Section 1 exclusions remain separate."
+      source_ids:
+        - unsd-cpc-3-notes-2025
+        - ny-ogs-floor-care-2021
+        - polk-janitorial-24-610
+    - rule_id: contract_service
+      applies_to: "service"
+      rule: "Record the customer work order and acceptance. Ownership does not determine inclusion: account for resources consumed by this task even when the client supplies them. Separate ordinary office utilities, floor production and other building operations from attributable cleaning resources."
+      source_ids:
+        - wa-des-janitorial-24723
+        - polk-janitorial-24-610
+    - rule_id: close_treatment
+      applies_to: "mop; pad_care"
+      rule: "Follow discarded solution, bucket rinse and pad-wash effluent to the documented receiving drain or collection and treatment route. Include applicable downstream treatment and keep any observed direct environmental release distinct. A treatment transfer is a waste exchange. Never infer sewer connection, complete removal or an elementary emission from a water fill."
+      source_ids:
+        - ny-ogs-floor-care-2021
+        - eu-indoor-cleaning-2018
+    - rule_id: include_support
+      applies_to: "mop; pad_care"
+      rule: "Include task-attributable supply transport and contractor mobilization, durable assets, packaging and other foreground support when present. Keep actual utilities, material types, waste streams and evidenced releases separate. For external pad washing, use either a matching supplier process with declared coverage or a verified foreground breakdown."
+      source_ids:
+        - wa-des-janitorial-24723
+        - polk-janitorial-24-610
+        - eu-indoor-cleaning-2018
+boundary_abstraction:
+  declared_starting_condition: "Installed, intact, accessible hard floor suitable for routine damp mopping of ordinary soil, on a documented office or indoor common-area work order"
+  starting_condition_role: "Client-owned floor and pre-existing soil define the starting condition; the flooring is neither consumed nor delivered by the service"
+  product_classification_scope: "Narrower service within CPC 3.0 85330"
+  recursive_input_rule: "When a subcontractor performs the same work, use the verified service bundle or its foreground decomposition once. Reconcile covered events and supporting inputs at the handoff."
+  upstream_dataset_requirement: "Link the as-supplied formulation, tap water, pad and tool manufacture, attributable energy and transport, packaging and waste treatment to compatible datasets. Record supplier coverage and gaps."
+  disclosure: "State the area and acceptance boundary, materials and soil, delivery schedule, client-supplied inputs, pad care route, waste destinations, and treatment of shared assets and mobilization."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted manual damp-mopping service for interior hard flooring"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-19da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-18da-a746-0800200c9a66"
+  reference_unit: "m2"
+  required_qualifiers:
+    - "site and contract/task ID"
+    - "unique zone and scheduled clean IDs and dates"
+    - "qualifying floor material/finish and initial soil condition"
+    - "accessible net area and measurement method"
+    - "declared scope and frequency"
+    - "actual mop/agent and dosing method"
+    - "dry preparation and rework scope"
+    - "purchaser acceptance criterion and evidence"
+    - "pad care and wastewater destinations"
+    - "material shared-burden drivers"
+reference_flows:
+  []
+measurement_rules:
+  - id: net_accepted_area
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "m2"
+    rule: "Measure net accessible horizontal hard-floor area on the same zone plan or field survey used for work and acceptance. Deduct inaccessible, skipped, non-hard-floor and unaccepted area. Merge overlapping swaths and correction passes within each scheduled event. Distinct scheduled events may count a zone again only with their own acceptance. Divide covered quantities by the positive sum A of these accepted zone-event areas for the same collection period and scope."
+  - id: formulated_mass
+    applies_to: "mop_product; care_detergent"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record the supplied formulated product separately from dilution water and finished mixture. Use a measured net dose or measured dose volume times a formulation- and temperature-compatible supplier or measured density. Keep the distinction between product-to-water and product-to-final-mixture dose definitions."
+  - id: route_water
+    applies_to: "mop_water; care_water; mop_effluent; care_effluent"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "L"
+    rule: "Track each external fill or collected discharge once and preserve the receiving route. Record retained liquid and documented evaporation separately in the water check. Do not substitute supply volume for measured wastewater."
+  - id: pad_dry_mass
+    applies_to: "microfiber_pad; retired_microfiber_pad"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record dry pad input and retired textile on a documented dry basis. Retain pad model and service/use history so differing materials or lifetimes are visible."
+process_map:
+  - id: mop
+    name: "Scheduled manual damp mopping and inspection"
+    inclusion: "required"
+    inclusion_condition: "Every covered service event"
+    role: "Record actual preparation, solution batches, mopping, drying, corrective work, bucket cleanup and acceptance"
+    quantitative_reference: "accepted_floor_clean"
+  - id: pad_care
+    name: "Wash, rinse and dry reusable microfiber pads"
+    inclusion: "required"
+    inclusion_condition: "Care linked to pads used by the covered service, including an attributable share of shared loads"
+    role: "Capture actual manual treatment or laundry resources and discharge, or link a substantiated purchased service"
+    quantitative_reference: "accepted_floor_clean"
+process_inventory:
+  - id: mop
+    label: "Scheduled manual damp mopping and inspection"
+    inputs:
+      product:
+        - row_id: mop_water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Meter or measure actual fresh water withdrawn for floor-solution batches, corrective floor rinse and bucket washing. Track these uses separately within the batch log."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mop
+              source_ids:
+                - ny-ogs-floor-care-2021
+            ranges: []
+        - row_id: mop_product
+          role: "Dilutable liquid hard-floor cleaner"
+          name: "Dilutable liquid hard-floor cleaner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Sum actual as-supplied doses of the identified floor-cleaner formulation and keep the label and recorded dispenser setting. Add a separate exchange if equipment washing uses a different formulation."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mop
+              source_ids:
+                - ny-ogs-floor-care-2021
+                - eu-indoor-cleaning-2018
+            ranges: []
+        - row_id: microfiber_pad
+          role: "Reusable flat microfiber mop pad"
+          name: "Reusable flat microfiber mop pad"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Attribute dry pad manufacture or replacement from actual pad use and verified life by type. Internal return of a used or cleaned pad is a stock movement."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pads
+              source_ids:
+                - ny-ogs-floor-care-2021
+                - eu-indoor-cleaning-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_floor_clean
+          role: "Accepted manual damp-mopping service for interior hard flooring"
+          name: "Accepted manual damp-mopping service for interior hard flooring"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Deliver one square metre of unique net floor area accepted for one scheduled clean."
+          amount:
+            expression: "1 m2"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_area
+              source_ids:
+                - wa-des-janitorial-24723
+                - polk-janitorial-24-610
+            ranges: []
+      waste:
+        - row_id: floor_sweepings
+          role: "Collected floor sweepings"
+          name: "Collected floor sweepings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the net collected solid waste from integral manual dry preparation when it occurs, and its destination. Exclude waste from unrelated bins and any soil already included in effluent."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mop
+              source_ids:
+                - ny-ogs-floor-care-2021
+            ranges: []
+        - row_id: mop_effluent
+          role: "Spent hard-floor mopping liquor"
+          name: "Spent hard-floor mopping liquor"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Measure discarded wet-mopping liquid, including floor correction rinse and bucket rinse if they join the same recorded stream. Track separate receiving routes as distinct exchanges."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mop
+              source_ids:
+                - ny-ogs-floor-care-2021
+            ranges: []
+        - row_id: retired_microfiber_pad
+          role: "Discarded microfiber mop pad"
+          name: "Discarded microfiber mop pad"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use dry material basis, retired-pad condition and documented destination. Attribute observed retirement by type and deployed share. Keep residual water or contamination separately evidenced if it changes disposal mass or route."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pads
+              source_ids:
+                - ny-ogs-floor-care-2021
+                - eu-indoor-cleaning-2018
+            ranges: []
+      elementary:
+        []
+  - id: pad_care
+    label: "Wash, rinse and dry reusable microfiber pads"
+    inputs:
+      product:
+        - row_id: care_water
+          role: "Tap water for pad washing"
+          name: "Tap water for pad washing"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Meter or measure wash and rinse fills per actual manual or machine load. Where pre-existing moisture stays on a used pad, account for it as an internal transfer."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wash
+              source_ids:
+                - ny-ogs-floor-care-2021
+            ranges: []
+        - row_id: care_detergent
+          role: "Liquid detergent for microfiber pad washing"
+          name: "Liquid detergent for microfiber pad washing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure actual as-supplied detergent per wash load when used. Use a distinct formulation-specific row when the recorded detergent differs from this flow."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wash
+              source_ids:
+                - ny-ogs-floor-care-2021
+                - eu-indoor-cleaning-2018
+            ranges: []
+        - row_id: care_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter washer or dryer electricity for applicable equipment and cycles, including integral electric heat if already metered. Record an external heat carrier separately if used."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wash
+              source_ids:
+                - eu-indoor-cleaning-2018
+            ranges: []
+        - row_id: laundry_service
+          role: "Contract washing and drying of reusable microfiber pads"
+          name: "Contract washing and drying of reusable microfiber pads"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use accepted dry pad load sent for contracted washing and drying when this is the purchased exchange. Obtain the supplier's process coverage and allocate sharing by the evidenced load basis."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wash
+              source_ids:
+                - eu-indoor-cleaning-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: care_effluent
+          role: "Spent microfiber mop-pad wash water"
+          name: "Spent microfiber mop-pad wash water"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Measure wash and rinse discharge when it is a foreground transfer and identify the real route and receiving treatment. A supplier model that already contains the transfer owns it."
+          amount:
+            expression: "Attributable amount per reference flow under the collection and calculation rules"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wash
+              source_ids:
+                - ny-ogs-floor-care-2021
+                - eu-indoor-cleaning-2018
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_jobs
+    applies_to: "all processes"
+    rule: "Subdivide using the work order, batch or meter first. Assign dedicated work and its actual corrective effort directly to the relevant task. Charge failed attempts ending in eventual acceptance once to that event. If a covered attempt never passes, keep its resources in the declared period for the same service stratum and record zero accepted area for it. Disclose such effort and keep unrelated tasks outside. A bundled bill alone gives no resource share."
+    source_ids:
+      - wa-des-janitorial-24723
+      - polk-janitorial-24-610
+  - rule_id: shared_batches
+    applies_to: "mop; pad_care"
+    rule: "Use actual dispensed solution volume for common mop batches and documented dry pad load share for like items on the same wash settings. Use metered cycle splits for different settings or treatment intensities. For task-specific travel and durable equipment, use actual attributable trips, dedicated consumption or logged task-use share on a documented full trip or use-life basis. Record every co-user and the shared denominator. If no justified driver exists, retain an unresolved allocation gap."
+    source_ids:
+      - ny-ogs-floor-care-2021
+      - eu-indoor-cleaning-2018
+  - rule_id: one_output
+    applies_to: "accepted_floor_clean"
+    rule: "The contract task delivers a single accepted cleaning service. Wastewater, sweepings and discarded pads are waste exchanges, with no assumed avoided-product or recycling credit."
+    source_ids:
+      - wa-des-janitorial-24723
+      - ny-ogs-floor-care-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_area
+      process_id: "mop"
+      flow_role: "accepted_floor_clean"
+      record_type: "Survey, schedule, task and acceptance record"
+      raw_fields: "Site; surface and finish; initial soil; zone footprint; net exclusions; scheduled event key and date; inspection criterion and status; rework and release timestamps"
+      collection_method: "Cross-check verified zone plans or field measurements with scheduled task log and purchaser sign-off or contract-recognized acceptance record"
+      unit: "m2"
+      frequency: "Each scheduled clean"
+      temporal_coverage: "Same explicit reporting window as the inventory, with identified linked care beyond the window"
+      site_scope: "Eligible contract zones"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Revision-controlled plan, traceable event and inspection, linked deficiency closure"
+    - protocol_id: cp_mop
+      process_id: "mop"
+      flow_role: "mop water, formulation, sweepings and mopping discharge"
+      record_type: "Meter, batch log and treatment records"
+      raw_fields: "Event and batch IDs; fresh water by use; actual product mass or volume and density; dosing convention; aliquots by task; waste quantities; hold-up; receiving route and service ID"
+      collection_method: "Observe fills and doses or reconcile dispensing meters and product stock; weigh collected sweepings and measure each liquid transfer independently using a meter or verified vessel"
+      unit: "L; kg"
+      frequency: "Each batch, collection or discharge"
+      temporal_coverage: "Same service events as cp_area, including attributable rework and cleanup"
+      site_scope: "Contractor service site, including client-supplied utilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Unit and meter checks, product label, dispenser log, treatment receipt or verified drain"
+    - protocol_id: cp_pads
+      process_id: "mop"
+      flow_role: "microfiber_pad; retired_microfiber_pad"
+      record_type: "Pad use and stock records"
+      raw_fields: "Pad type, dry mass, assignment and deployment counts; acquisition and retirement dates; retired dry mass; transfer destination; relevant tool-use logs"
+      collection_method: "Inspect measured dry weights and tracking records for same-specification comparable pad cohorts from acquisition to retirement; capture asset use for other durable tools separately"
+      unit: "kg; deployments"
+      frequency: "Each pad deployment and retirement, linked to stock records"
+      temporal_coverage: "Current service events and verified cohort history"
+      site_scope: "Eligible task and documented pad pool"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock reconciliation, observed deployment life, retirement and treatment records"
+    - protocol_id: cp_wash
+      process_id: "pad_care"
+      flow_role: "pad-care inputs and discharge"
+      record_type: "Wash load, utility, dose and discharge records, or supplier inventory"
+      raw_fields: "Load IDs; linked task and pad IDs; in-scope and total dry load; manual/machine route; settings; fresh fills; actual wash dose; electricity; discharge and treatment route; carryover moisture; missing supplier coverage"
+      collection_method: "Weigh dry loads and track each cycle or soak; meter water and applicable electricity, measure doses and discharge, or verify a supplier inventory with the same boundary"
+      unit: "kg; L; kWh"
+      frequency: "Each actual load"
+      temporal_coverage: "Same service-event attribution, including identified care completed outside the reporting window"
+      site_scope: "Actual wash site or supplier and receiving treatment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Load ticket, cycle/meter record and supplier process coverage or drainage evidence"
+    - protocol_id: cp_support
+      process_id: "mop"
+      flow_role: "Other actual support exchanges"
+      record_type: "Delivery, trip, equipment and treatment records"
+      raw_fields: "Task and shared event IDs; actual product and provider coverage; packaging material and destination; total and attributable distance or carrier activity; asset model, attributable uses and verified life; native units"
+      collection_method: "Inspect delivery, dispatch and equipment logs, verify existing supplier coverage, and assign each real exchange to its process"
+      unit: "Native exchange unit"
+      frequency: "Each support event or verified shared split"
+      temporal_coverage: "Same service events and linked support"
+      site_scope: "Real supplier, service site or receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dispatch record, shared users, asset acquisition and retirement, and supplier boundary"
+  calculation_rules:
+    - id: unique_event_area
+      applies_to: "accepted_floor_clean"
+      rule: "A = sum of accepted unique net areas within each event, then across eligible events. Within an event, union overlapping footprints and link all correction passes to the original event."
+      inputs:
+        - cp_area
+      output: "accepted m2 across declared events"
+      source_ids:
+        - wa-des-janitorial-24723
+        - polk-janitorial-24-610
+    - id: dose_conversion
+      applies_to: "mop_product; care_detergent"
+      rule: "Prefer the weighed net as-supplied dose. Otherwise mass in kg equals dose in L times density in kg/L. Use dispenser logs and verify whether a stated dose ratio uses water or final mixture as its denominator. Multiply a verified dose per litre of water or per litre of finished solution by the corresponding actual volume. Check units and retain the observed dose verification. Treat fresh water separately."
+      inputs:
+        - cp_mop
+        - cp_wash
+      output: "kg as supplied per batch or wash load"
+      source_ids:
+        - ny-ogs-floor-care-2021
+        - eu-indoor-cleaning-2018
+    - id: load_attribution
+      applies_to: "care_water; care_detergent; care_electricity; laundry_service; care_effluent"
+      rule: "For documented homogeneous shared loads use the load quantity times attributable dry pad mass divided by total dry load mass. For a purchased service valued per dry kg, use the attributable dry mass without reapplying that share. For unlike settings or wash burdens use subdivision or measured differential use."
+      inputs:
+        - cp_wash
+      output: "attributable quantity by wash exchange"
+      source_ids:
+        - eu-indoor-cleaning-2018
+        - ny-ogs-floor-care-2021
+    - id: pad_attribution
+      applies_to: "microfiber_pad; retired_microfiber_pad"
+      rule: "For each comparable pad cohort, multiply observed cohort dry input mass and observed retired dry mass separately by the study's eligible pad deployments divided by all verified lifetime deployments for that cohort. Use a same-model and same-duty verified completed cohort for a representative lifetime when required. Keep early loss and damaged pads in the observed denominator and stock balance. Disclose representativeness and uncertainty of an incomplete or unmatched cohort."
+      inputs:
+        - cp_pads
+      output: "attributable dry mass of pad supply and retirement separately"
+      source_ids:
+        - eu-indoor-cleaning-2018
+        - ny-ogs-floor-care-2021
+    - id: shared_mop_solution
+      applies_to: "mop_water; mop_product; mop_effluent"
+      rule: "For a shared batch of the same formulation and concentration, allocate common inputs and heel by the volume each task actually draws divided by the total volume drawn by all tasks. Directly assign separately identifiable rinse and discarded liquid. Attribute a batch that was mixed but never drawn to the intended tasks if documented; otherwise keep an allocation gap. Account for the purchased formulation once without repurchasing its contained constituents in the model."
+      inputs:
+        - cp_mop
+      output: "attributable batch inputs and shared residual liquid"
+      source_ids:
+        - ny-ogs-floor-care-2021
+        - eu-indoor-cleaning-2018
+    - id: service_normalization
+      applies_to: "all inventory rows"
+      rule: "For each exchange total the observed attributable quantities of covered events and linked support, then divide by A per reference flow. Keep units of each exchange. A = 0 means the period has no defined reference inventory."
+      inputs:
+        - cp_area
+        - cp_mop
+        - cp_pads
+        - cp_wash
+        - cp_support
+      output: "quantity of each exchange per reference flow"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_service
+      applies_to: "service"
+      requirement: "Cover a coherent declared operating period and floor/soil/service stratum. Document scheduled and accepted area, missed work, failed or corrective attempts and resource use, and link each included zone-event to the acceptance scheme."
+      evidence: "Work order, floor plan, clean log and sign-off or contract-recognized record"
+    - id: quality_water
+      applies_to: "mop; pad_care"
+      requirement: "Check recorded fills, transfers, discharge, retained liquid and evidenced evaporation on a consistent water basis. Document the contribution of product water if needed for the check, soil pickup and uncertainty instead of forcing an equality. Keep dose and concentration evidence separate from liquid fate. Explain material differences."
+      evidence: "Bucket/utility measurements, label or SDS, charge and discharge records, route confirmation"
+    - id: quality_attribution
+      applies_to: "mop; pad_care"
+      requirement: "Show direct assignments and reproducible physical shares using measured site, task or supplier records. Record actual periods and routes, excluded service strata, data gaps and proxies. The public procurement and training documents establish process and record logic but supply no reusable intensity values for this unit."
+      evidence: "Batch and pad logs, wash sheets, dispatch records, supplier inventory and background metadata"
+validation_rules:
+  - rule_id: check_eligibility
+    applies_to: "service"
+    rule: "Require separately identified manual damp-mop work and the declared qualifying surface and operating scope, an eligible positive accepted area, and complete scope qualifiers. Nominal contract area, visit count and a generic janitorial invoice are insufficient."
+    source_ids:
+      - unsd-cpc-3-notes-2025
+      - wa-des-janitorial-24723
+      - polk-janitorial-24-610
+  - rule_id: check_denominator
+    applies_to: "accepted_floor_clean"
+    rule: "Require one accepted zone-event area only once for every scheduled clean, independently of swaths, attempts or faults. Confirm that collection and allocation use the same site, event, acceptance and temporal bases."
+    source_ids:
+      - wa-des-janitorial-24723
+      - polk-janitorial-24-610
+  - rule_id: check_dose_and_water
+    applies_to: "mop; pad_care"
+    rule: "Require traceable input/product and independent discharge quantities and route, reconcile water storage and carryover, and flag unresolved dosing, material balance or treatment gaps. Do not copy batch water to wastewater by assumption."
+    source_ids:
+      - ny-ogs-floor-care-2021
+      - eu-indoor-cleaning-2018
+  - rule_id: check_reuse
+    applies_to: "mop; pad_care"
+    rule: "Check pad application and care links, recorded use life and actual allocations; avoid counting internal pad circulation as new purchases or duplicating bought laundry and internal burdens. Flag undocumented care or unattributed shared resources before study use."
+    source_ids:
+      - ny-ogs-floor-care-2021
+      - eu-indoor-cleaning-2018
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Model separately evidenced routine custodial mopping in an office operations study"
+  allowed_use: "Match manual damp-mop route, accepted net area per scheduled clean, starting condition, actual scope and representative time/geography"
+  excluded_use: "Whole janitorial contracts, aggregate building use, other floor-care routes, clinical efficacy, antimicrobial, certification or environmental superiority claims"
+  required_metadata: "Required reference qualifiers, event and site coverage, background links, care/disposal route and allocation basis"
+  required_quality_disclosure: "Deduplicated acceptance coverage, actual product dosages and quantities, wash cycle and pad life, waste route, sources and all missing data or proxies"
+  update_trigger: "Change to floor/soil or operations mix, product/dosing, pad or laundry route, acceptance boundary, attribution, or receiving treatment"
+data_sources:
+  - id: "unsd-cpc-3-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 449](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=449)"
+    used_for: "Scope of general cleaning and neighboring services, including the separate window-cleaning subclass"
+  - id: "wa-des-janitorial-24723"
+    type: "standard"
+    reference: "[Washington Department of Enterprise Services, awarded Contract 24723 for Janitorial Services, 2024, section 8 and Exhibit A, Category 1, item 1.5](https://apps.des.wa.gov/contracting/24723ContractAeonConstruction.pdf)"
+    used_for: "Evidence of procured damp-mopping task, quality and inspections, acceptance and correction"
+  - id: "polk-janitorial-24-610"
+    type: "standard"
+    reference: "[Polk County, Bid 24-610 Janitorial Services, 2024, pp. 55–56 and 71–73](https://www.polkfl.gov/wp-content/uploads/2024/08/Bid-24-610-Bid-Package.pdf)"
+    used_for: "Microfiber option for damp mopping, task quality, scheduled work and deficiency inspection"
+  - id: "ny-ogs-floor-care-2021"
+    type: "handbook"
+    reference: "[New York State Office of General Services, Floor Care and Maintenance Training Manual, 2021, sections 2-13 to 2-15 and 2-18 to 2-21](https://ogs.ny.gov/green-cleaning/floor-care-and-maintenance-training-manual)"
+    used_for: "Dilution, wet microfiber use, floor corrective rinse, pad wash and rinse, bucket cleanup"
+  - id: "eu-indoor-cleaning-2018"
+    type: "standard"
+    reference: "[Commission Decision (EU) 2018/680, Annex criteria M2–M4 and O10](https://eur-lex.europa.eu/eli/dec/2018/680/oj)"
+    used_for: "Examples of documented dosing, reusable accessory records and laundry scope"
+  - id: "jrc-ilcd-area"
+    type: "dataset"
+    reference: "[European Commission JRC, ILCD area property](https://eplca.jrc.ec.europa.eu/EF-SDP/datasetdetail/flowproperty.xhtml?uuid=93a60a56-a3c8-19da-a746-0800200c9a66) and [units of area](https://eplca.jrc.ec.europa.eu/EF-node/datasetdetail/unitgroup.xhtml?uuid=93a60a57-a3c8-18da-a746-0800200c9a66)"
+    used_for: "Area property and m2 unit for the reference flow"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f34a252223b098bfd355fb8ea4a8712e12a8e8a3aa1ea3d3e2f883da9b131292"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5458"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5458
+          line: 56
+          column: 1
+        end:
+          offset: 8391
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Installed, intact, accessible hard floor suitable for routine damp mopping of ordinary soil, on a documented office or indoor common-area work order |\n| starting_condition_role | Client-owned floor and pre-existing soil define the starting condition; the flooring is neither consumed nor delivered by the service |\n| product_classification_scope | Narrower service within CPC 3.0 85330 |\n| recursive_input_rule | When a subcontractor performs the same work, use the verified service bundle or its foreground decomposition once. Reconcile covered events and supporting inputs at the handoff. |\n| upstream_dataset_requirement | Link the as-supplied formulation, tap water, pad and tool manufacture, attributable energy and transport, packaging and waste treatment to compatible datasets. Record supplier coverage and gaps. |\n| disclosure | State the area and acceptance boundary, materials and soil, delivery schedule, client-supplied inputs, pad care route, waste destinations, and treatment of shared assets and mobilization. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_route` | service | Apply only to eligible floors and the separately evidenced scheduled manual damp-mop task. Include in-task manual loose-soil pickup, preparation, application, drying, corrections, equipment rinsing and pad care. Standalone dry tasks and all Section 1 exclusions remain separate. | `unsd-cpc-3-notes-2025`, `ny-ogs-floor-care-2021`, `polk-janitorial-24-610` |\n| `contract_service` | service | Record the customer work order and acceptance. Ownership does not determine inclusion: account for resources consumed by this task even when the client supplies them. Separate ordinary office utilities, floor production and other building operations from attributable cleaning resources. | `wa-des-janitorial-24723`, `polk-janitorial-24-610` |\n| `close_treatment` | mop; pad_care | Follow discarded solution, bucket rinse and pad-wash effluent to the documented receiving drain or collection and treatment route. Include applicable downstream treatment and keep any observed direct environmental release distinct. A treatment transfer is a waste exchange. Never infer sewer connection, complete removal or an elementary emission from a water fill. | `ny-ogs-floor-care-2021`, `eu-indoor-cleaning-2018` |\n| `include_support` | mop; pad_care | Include task-attributable supply transport and contractor mobilization, durable assets, packaging and other foreground support when present. Keep actual utilities, material types, waste streams and evidenced releases separate. For external pad washing, use either a matching supplier process with declared coverage or a verified foreground breakdown. | `wa-des-janitorial-24723`, `polk-janitorial-24-610`, `eu-indoor-cleaning-2018` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 155
+              line: 8
+              column: 1
+            end:
+              offset: 208
+              line: 8
+              column: 54
+          text: "# Routine manual damp mopping of interior hard floors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5458
+              line: 56
+              column: 1
+            end:
+              offset: 5479
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19051"
+      family: "allocation"
+      span:
+        start:
+          offset: 19051
+          line: 292
+          column: 1
+        end:
+          offset: 20580
+          line: 300
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_jobs` | all processes | Subdivide using the work order, batch or meter first. Assign dedicated work and its actual corrective effort directly to the relevant task. Charge failed attempts ending in eventual acceptance once to that event. If a covered attempt never passes, keep its resources in the declared period for the same service stratum and record zero accepted area for it. Disclose such effort and keep unrelated tasks outside. A bundled bill alone gives no resource share. | `wa-des-janitorial-24723`, `polk-janitorial-24-610` |\n| `shared_batches` | mop; pad_care | Use actual dispensed solution volume for common mop batches and documented dry pad load share for like items on the same wash settings. Use metered cycle splits for different settings or treatment intensities. For task-specific travel and durable equipment, use actual attributable trips, dedicated consumption or logged task-use share on a documented full trip or use-life basis. Record every co-user and the shared denominator. If no justified driver exists, retain an unresolved allocation gap. | `ny-ogs-floor-care-2021`, `eu-indoor-cleaning-2018` |\n| `one_output` | accepted_floor_clean | The contract task delivers a single accepted cleaning service. Wastewater, sweepings and discarded pads are waste exchanges, with no assumed avoided-product or recycling credit. | `wa-des-janitorial-24723`, `ny-ogs-floor-care-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 155
+              line: 8
+              column: 1
+            end:
+              offset: 208
+              line: 8
+              column: 54
+          text: "# Routine manual damp mopping of interior hard floors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19051
+              line: 292
+              column: 1
+            end:
+              offset: 19091
+              line: 292
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29248"
+      family: "validation"
+      span:
+        start:
+          offset: 29248
+          line: 331
+          column: 1
+        end:
+          offset: 30726
+          line: 340
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_eligibility` | service | Require separately identified manual damp-mop work and the declared qualifying surface and operating scope, an eligible positive accepted area, and complete scope qualifiers. Nominal contract area, visit count and a generic janitorial invoice are insufficient. | `unsd-cpc-3-notes-2025`, `wa-des-janitorial-24723`, `polk-janitorial-24-610` |\n| `check_denominator` | accepted_floor_clean | Require one accepted zone-event area only once for every scheduled clean, independently of swaths, attempts or faults. Confirm that collection and allocation use the same site, event, acceptance and temporal bases. | `wa-des-janitorial-24723`, `polk-janitorial-24-610` |\n| `check_dose_and_water` | mop; pad_care | Require traceable input/product and independent discharge quantities and route, reconcile water storage and carryover, and flag unresolved dosing, material balance or treatment gaps. Do not copy batch water to wastewater by assumption. | `ny-ogs-floor-care-2021`, `eu-indoor-cleaning-2018` |\n| `check_reuse` | mop; pad_care | Check pad application and care links, recorded use life and actual allocations; avoid counting internal pad circulation as new purchases or duplicating bought laundry and internal burdens. Flag undocumented care or unattributed shared resources before study use. | `ny-ogs-floor-care-2021`, `eu-indoor-cleaning-2018` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 155
+              line: 8
+              column: 1
+            end:
+              offset: 208
+              line: 8
+              column: 54
+          text: "# Routine manual damp mopping of interior hard floors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29248
+              line: 331
+              column: 1
+            end:
+              offset: 29270
+              line: 331
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "eligible_route"
+      identity_kind: "explicit"
+      unit_id: "normative_5458"
+      source_span:
+        start:
+          offset: 6691
+          line: 73
+          column: 1
+        end:
+          offset: 7080
+          line: 73
+          column: 390
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "contract_service"
+      identity_kind: "explicit"
+      unit_id: "normative_5458"
+      source_span:
+        start:
+          offset: 7081
+          line: 74
+          column: 1
+        end:
+          offset: 7457
+          line: 74
+          column: 377
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "close_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_5458"
+      source_span:
+        start:
+          offset: 7458
+          line: 75
+          column: 1
+        end:
+          offset: 7917
+          line: 75
+          column: 460
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "include_support"
+      identity_kind: "explicit"
+      unit_id: "normative_5458"
+      source_span:
+        start:
+          offset: 7918
+          line: 76
+          column: 1
+        end:
+          offset: 8389
+          line: 76
+          column: 472
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_jobs"
+      identity_kind: "explicit"
+      unit_id: "normative_19051"
+      source_span:
+        start:
+          offset: 19164
+          line: 296
+          column: 1
+        end:
+          offset: 19713
+          line: 296
+          column: 550
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_batches"
+      identity_kind: "explicit"
+      unit_id: "normative_19051"
+      source_span:
+        start:
+          offset: 19714
+          line: 297
+          column: 1
+        end:
+          offset: 20304
+          line: 297
+          column: 591
+    - pointer: "/allocation_rules/2"
+      rule_id: "one_output"
+      identity_kind: "explicit"
+      unit_id: "normative_19051"
+      source_span:
+        start:
+          offset: 20305
+          line: 298
+          column: 1
+        end:
+          offset: 20578
+          line: 298
+          column: 274
+    - pointer: "/validation_rules/0"
+      rule_id: "check_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_29248"
+      source_span:
+        start:
+          offset: 29343
+          line: 335
+          column: 1
+        end:
+          offset: 29718
+          line: 335
+          column: 376
+    - pointer: "/validation_rules/1"
+      rule_id: "check_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_29248"
+      source_span:
+        start:
+          offset: 29719
+          line: 336
+          column: 1
+        end:
+          offset: 30036
+          line: 336
+          column: 318
+    - pointer: "/validation_rules/2"
+      rule_id: "check_dose_and_water"
+      identity_kind: "explicit"
+      unit_id: "normative_29248"
+      source_span:
+        start:
+          offset: 30037
+          line: 337
+          column: 1
+        end:
+          offset: 30371
+          line: 337
+          column: 335
+    - pointer: "/validation_rules/3"
+      rule_id: "check_reuse"
+      identity_kind: "explicit"
+      unit_id: "normative_29248"
+      source_span:
+        start:
+          offset: 30372
+          line: 338
+          column: 1
+        end:
+          offset: 30724
+          line: 338
+          column: 353
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5458"
+      source_span:
+        start:
+          offset: 5458
+          line: 56
+          column: 1
+        end:
+          offset: 5479
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5458"
+      source_span:
+        start:
+          offset: 5507
+          line: 60
+          column: 1
+        end:
+          offset: 6598
+          line: 67
+          column: 205
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19051"
+      source_span:
+        start:
+          offset: 19051
+          line: 292
+          column: 1
+        end:
+          offset: 19091
+          line: 292
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29248"
+      source_span:
+        start:
+          offset: 29248
+          line: 331
+          column: 1
+        end:
+          offset: 29270
+          line: 331
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f34a252223b098bfd355fb8ea4a8712e12a8e8a3aa1ea3d3e2f883da9b131292"
+  generated_content_sha256: "sha256:707679f2a85ecd51ef266dd86a05116ff70210d26840609743888d0577c27811"

@@ -1,10 +1,839 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85525"
-  title: "Intermediation services for retail trade of miscellaneous consumer goods"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-miscellaneous-consumer-goods"
+  classification_refs: "CPC 3.0 85525 Intermediation services for retail trade of miscellaneous consumer goods, narrower scope"
+  covered_products: "Commission-based digital intermediation of one completed U.S. domestic consumer retail sale of a single complete playable guitar from an independent merchant"
+  excluded_products: "Title-taking and own-stock retail, B2B and private resale, unrelated goods, mixed or multiple-item orders, advertising alone, independently supplied payment processing and transport, and the guitar's life cycle"
+  representative_product: "One completed and accepted U.S. retail sale of a single guitar with positive net commission settled to a third-party marketplace"
+  production_route: "Qualify merchant and guitar listing → enable matching and order → verify acceptance or other disposition → reconcile the merchant commission and any adjustments"
+  market_state: "Accepted completed sale with verified net marketplace commission settlement by the reporting cut-off"
+functional_unit:
+  what: "Complete the intermediary service for a single-guitar retail sale between a U.S. independent merchant and a U.S. end consumer, with a separately evidenced seller commission"
+  how_much: "1 completed commission-bearing retail intermediation service"
+  how_well: "Link the eligible listing, parties and one-guitar order to acceptance and final disposition evidence. Verify the platform's intermediary role and positive net seller commission settled for the same order. At the evidence cut-off the accepted guitar must remain with the buyer and material disputes must be resolved."
+  how_long_or_cycle: "From eligible listing intake through matching and order handling to the later of accepted sale and reconciled commission settlement. Follow commission adjustments, refunds and dispute outcomes through the declared cut-off. For attempts without an accepted sale, track resources through disposition of the case or the cut-off."
+  reference_flow_link: "completed_guitar_sale_intermediation"
+system_boundary:
+  rules:
+    - rule_id: sb_listing_order
+      applies_to: "listing_and_order"
+      rule: "Include platform operation of eligible listing intake and checks, organic marketplace discovery, matching, checkout orchestration and accepted order confirmation. Include attributable application and operator work for these activities. Exclude seller merchandising and separately supplied advertising."
+      source_ids:
+        - unsd-cpc3-85525
+        - reverb-seller-terms
+        - etsy-fy2024-10k
+    - rule_id: sb_close
+      applies_to: "closure_and_commission"
+      rule: "Include platform verification of a completed sale, commission accounting, order status and customer support, and attributable corrective handling through the cut-off. Use dispatch, delivery or pickup status as evidence as needed. Exclude carrier transport, seller fulfillment and the payment processor's authorization, funds handling and bank settlement."
+      source_ids:
+        - reverb-seller-terms
+        - reverb-us-direct-checkout
+        - reverb-fee-breakdown
+        - etsy-fy2024-10k
+    - rule_id: sb_operations
+      applies_to: "digital_operations"
+      rule: "Include attributable digital and workplace infrastructure, workstations, utility use and material support operated or purchased for the service. Subdivide external payment, shipping-label, advertising and similar separate services. Include jointly used systems only in the share demonstrated for this service and count the same underlying load once."
+      source_ids:
+        - etsy-fy2024-10k
+        - ec-pef-2021
+        - gsf-sci-1-1-0
+    - rule_id: sb_exchanges
+      applies_to: "monetary and physical boundaries"
+      rule: "Use sale value, taxes, commission, payout and optional fees as financial evidence. Keep the independent merchant's stock, seller and consumer devices and activities on their own account, guitar and packaging, logistics and returns, repairs, use and disposal outside this inventory. The platform's own administration of an eligible return or dispute remains in scope."
+      source_ids:
+        - unsd-cpc3-85525
+        - reverb-seller-terms
+        - reverb-us-direct-checkout
+        - etsy-fy2024-10k
+boundary_abstraction:
+  declared_starting_condition: "A U.S. independent retail merchant submits an eligible guitar listing and authorizes the platform to facilitate the retail sale under applicable terms."
+  starting_condition_role: "Record the merchant's role, stock and title responsibility, eligible item, listing processing and consumer channel. The guitar is the subject of the transaction."
+  product_classification_scope: "Third-party digital retail intermediation for one accepted sale of one playable guitar to a U.S. end consumer by an independent U.S. retailer, with seller-paid commission and no platform title or stock."
+  recursive_input_rule: "Trace material purchased platform work and supporting digital capacity to the actual supplier activity. For overlapping services or metering, assign each material exchange once and document covered components."
+  upstream_dataset_requirement: "Match electricity, computing, storage, transmission and other material resources to evidenced technology, geography, time and coverage. Check supplier bundles for embedded energy, hardware, cooling and network use."
+  disclosure: "Report parties' roles, eligibility, fee terms, channel, cohort and cut-off, handling and dispute coverage, actual resource drivers, supplier coverage, exclusions and unresolved evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed commission-bearing marketplace intermediation for one retail guitar sale"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "U.S. domestic market and reporting period"
+    - "independent merchant and end-consumer roles"
+    - "platform role and stock boundary"
+    - "one complete guitar and condition"
+    - "transaction channel and applicable fee terms"
+    - "linked order and acceptance evidence"
+    - "net commission settlement and adjustment status"
+    - "cohort and evidence cut-off"
+    - "resource coverage and evidence gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_service
+    applies_to: "completed_guitar_sale_intermediation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count eligible distinct completed orders from cp_close reconciled to cp_order. Consolidate split settlements, status events, retries and re-listings that represent the same sale."
+  - id: measure_energy
+    applies_to: "platform_site_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Collect metered electricity by site and period. If using measured device wattage by operating state and recorded hours, multiply watts by hours and divide by 1000 to get kWh. Reconcile against the matching meter boundary."
+  - id: measure_processing
+    applies_to: "hosted_virtual_processing"
+    required_property_ref:
+      name: "Virtual processor time"
+      uuid: ""
+    required_unit: "vCPU·h"
+    rule: "Sum metered virtual processor time for compatible service configurations and locations. Convert vCPU seconds to vCPU hours by dividing by 3600. Track idle or reserved capacity separately when attributable."
+  - id: measure_storage
+    applies_to: "hosted_object_storage"
+    required_property_ref:
+      name: "Storage capacity-time"
+      uuid: ""
+    required_unit: "GB h"
+    rule: "Multiply attributed decimal gigabytes by recorded elapsed hours within each storage tier and region. Document allocation, replicas and retention and reconcile the metering convention before aggregation."
+  - id: measure_transmission
+    applies_to: "platform_data_transmission"
+    required_property_ref:
+      name: "Transferred data volume"
+      uuid: ""
+    required_unit: "GB"
+    rule: "Use transferred bytes for the actual metered service segment and document ingress and egress conventions. For decimal GB divide bytes by one billion. Reconcile duplicate recording of the same segment."
+process_map:
+  - id: listing_and_order
+    name: "Eligible guitar listing, matching and order"
+    inclusion: "required"
+    inclusion_condition: "Eligible listing or attributable attempt in the defined intake cohort"
+    role: "Supplies merchant onboarding attributable to the cohort, listing checks, matching and order confirmation"
+    quantitative_reference: "Linked listing, attempt and order events"
+  - id: closure_and_commission
+    name: "Sale acceptance, correction and commission"
+    inclusion: "required"
+    inclusion_condition: "Track each attributable order through acceptance or another disposition and through the declared adjustment cut-off"
+    role: "Confirms accepted sale, resolves eligible exceptions and reconciles the commission"
+    quantitative_reference: "1 Item(s) of completed guitar sale intermediation"
+  - id: digital_operations
+    name: "Platform infrastructure and workplace operations"
+    inclusion: "conditional"
+    inclusion_condition: "Material support used by listing, matching, order, closure or corrective work"
+    role: "Captures attributable on-site and purchased resource exchanges for the service"
+    quantitative_reference: "Separate resource quantities per reference flow"
+process_inventory:
+  - id: listing_and_order
+    label: "Eligible guitar listing, matching and order"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: digital_operations
+    label: "Platform infrastructure and workplace operations"
+    inputs:
+      product:
+        - row_id: platform_site_electricity
+          role: "Platform site electricity"
+          name: "Platform site electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include metered electricity for platform-operated workplaces or infrastructure used by the service. Subdivide site and device loads. Exclude supplier-side electricity already represented in a linked service inventory."
+          amount:
+            expression: "Divide attributable electricity for the reconciled cohort by the positive count of eligible completed sale services."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ec-pef-2021
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: hosted_virtual_processing
+          role: "Purchased hosted virtual processor service"
+          name: "Hosted virtual processor service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU·h"
+          description: "Use supplier-metered virtual processor time attributable to the covered application and supporting work when independently quantified. Link a compatible infrastructure inventory and remove overlaps with a supplier bundle covering the same workload."
+          amount:
+            expression: "Divide attributable metered virtual processor time for the reconciled cohort by the positive count of eligible completed sale services."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_processor
+              source_ids:
+                - etsy-fy2024-10k
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: hosted_object_storage
+          role: "Purchased hosted object storage service"
+          name: "Hosted object storage service"
+          flow_type: "product"
+          property_unit: "Storage capacity-time / GB h"
+          description: "Include separately metered storage of eligible listing, order and resolution records and attributable retention when material. Record supplier coverage of replicas and backup, and remove overlaps against the processing service."
+          amount:
+            expression: "Divide attributable storage capacity-time for the reconciled cohort by the positive count of eligible completed sale services."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids:
+                - ec-pef-2021
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: platform_data_transmission
+          role: "Purchased data transmission service"
+          name: "Purchased data transmission service"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Include material separately supplied platform transmission attributable to this service. Check actual network segments and their supplier inventory before adding a separately modelled segment."
+          amount:
+            expression: "Divide attributable metered transferred data for the reconciled cohort by the positive count of eligible completed sale services."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_transmission
+              source_ids:
+                - etsy-fy2024-10k
+                - gsf-sci-1-1-0
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: closure_and_commission
+    label: "Sale acceptance, correction and commission"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_guitar_sale_intermediation
+          role: "Completed commission-bearing marketplace intermediation for one retail guitar sale"
+          name: "Completed commission-bearing marketplace intermediation for one retail guitar sale"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Qualify the service only after the independent merchant's sale to the end consumer has been accepted and the seller-side commission has been reconciled to the settled positive net amount for that order. Use the actual records applicable to the service period."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_close
+              source_ids:
+                - unsd-cpc3-85525
+                - reverb-seller-terms
+                - etsy-fy2024-10k
+                - reverb-fee-breakdown
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - unsd-cpc3-85525
+                  - ec-pef-2021
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_direct
+    applies_to: "platform work and supplier resources"
+    rule: "Subdivide by site, supplier, workload and activity. Assign measurable dedicated consumption directly, using tagged processing time, storage capacity-time, transferred bytes or measured energy as appropriate. For remaining shared resources, use causal drivers such as operator task time by activity together with measured workstation power, or matching shared capacity utilization. Reconcile across eligible and other service lines and test sensitivity to material choices."
+    source_ids:
+      - ec-pef-2021
+      - gsf-sci-1-1-0
+  - rule_id: alloc_attempts
+    applies_to: "eligible listing and order cohort"
+    rule: "Define the eligible intake population before filtering by outcome. Keep the attributable work of organic browsing and unsuccessful, cancelled, returned and disputed cases in the resource numerator, including shared overhead attributable to the cohort. Count only verified accepted, net commission-bearing outcomes. Use compatible time windows for resources and outcomes and disclose any unclosed work."
+    source_ids:
+      - reverb-seller-terms
+      - etsy-fy2024-10k
+      - ec-pef-2021
+  - rule_id: alloc_separate
+    applies_to: "shared marketplace and separate services"
+    rule: "Separate other goods, payment processing, seller merchandise activity, advertising and optional shipping-label or carrier services before attribution. Where they share platform infrastructure, document the source boundary, assign only the evidenced marketplace-intermediation share, and check that allocated amounts across all uses reconcile to the measured total. Commission or merchandise value supplies no physical allocation basis."
+    source_ids:
+      - etsy-fy2024-10k
+      - reverb-us-direct-checkout
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "listing_and_order"
+      flow_role: "Listing and order eligibility and workload"
+      record_type: "Protected merchant, catalog, order and platform operations records"
+      raw_fields: "Pseudonymous listing, attempt, item and order keys, country and role classifications, title and stock responsibility, guitar type and condition, quantity, channel, event and workload tags, status and disposition, operator task and measured duration"
+      collection_method: "Join eligibility and activity records to the order where one exists. Verify U.S. retail roles, one guitar and applicable terms. Retain linked failed attempts and attributable work without an order."
+      unit: "Item(s)"
+      frequency: "Each listing, attempt, support task and status event"
+      temporal_coverage: "Listing intake through order or other disposition or cut-off"
+      site_scope: "Covered U.S. marketplace route and actual platform operating sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Protected source records, activity counts and time reconciled to system and operator logs"
+    - protocol_id: cp_close
+      process_id: "closure_and_commission"
+      flow_role: "Accepted sale with reconciled commission"
+      record_type: "Protected order, acceptance or fulfillment evidence and seller settlement records"
+      raw_fields: "Pseudonymous order and item keys, acceptance or receipt evidence, dates and final disposition, terms, seller commission line, processing and optional fees separately, settlement, refunds, reversals and dispute outcomes"
+      collection_method: "Join the merchant's accepted order and receipt or pickup evidence to the itemized fee ledger and settled merchant payout deduction or settled direct fee receipt. Confirm the positive net commission through the cut-off, resolve adjustments and aggregate only eligible orders. A partial adjustment can qualify only when the accepted guitar remains with the buyer and the settled net commission is still positive."
+      unit: "Item(s)"
+      frequency: "Each order closure, settlement and adjustment"
+      temporal_coverage: "From order to acceptance and reconciled fee or other disposition, including adjustments to cut-off"
+      site_scope: "Covered U.S. marketplace route and relevant support and reconciliation sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Linked acceptance and order records, effective terms and itemized reconciliation to settled entries"
+    - protocol_id: cp_electricity
+      process_id: "digital_operations"
+      flow_role: "Platform site electricity"
+      record_type: "Site meter or power measurement plus workplace activity"
+      raw_fields: "Meter or equipment identifier, site and grid, operating state, wattage and duration or kWh, period, site total, measured allocation inputs"
+      collection_method: "Read relevant submeters or measure equipment load and record operating time. Subdivide the service share and reconcile to the metered site total in the same interval."
+      unit: "kWh"
+      frequency: "Each meter interval or measured operating period"
+      temporal_coverage: "Full attributable service work through disposition or cut-off"
+      site_scope: "Actual offices and platform-operated infrastructure locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load records, driver coverage and reconciled totals"
+    - protocol_id: cp_processor
+      process_id: "digital_operations"
+      flow_role: "Hosted virtual processor time"
+      record_type: "Supplier usage exports and workload telemetry"
+      raw_fields: "Supplier and region, service configuration, metering period and basis, workload, vCPU duration, idle share, covered energy, equipment and cooling"
+      collection_method: "Join workload and capacity records to supplier meters. Attribute relevant active and idle capacity and match included inventory layers."
+      unit: "vCPU·h"
+      frequency: "Each usage interval and supplier period"
+      temporal_coverage: "Full attributable service work through disposition or cut-off"
+      site_scope: "Actual hosted infrastructure region and technology"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Compatible supplier meter, inventory and reconciliation records"
+    - protocol_id: cp_storage
+      process_id: "digital_operations"
+      flow_role: "Hosted storage capacity-time"
+      record_type: "Supplier storage export and attributable capacity records"
+      raw_fields: "Supplier, configuration and region, storage tier, metered byte capacity and interval, replicas, backup and retention, included service inventory"
+      collection_method: "Match storage to covered activity or a documented shared driver. Calculate decimal GB and elapsed hours within each tier. Reconcile capacity and supplier overlaps."
+      unit: "GB h"
+      frequency: "Each storage interval and supplier period"
+      temporal_coverage: "Attributable storage through the declared retention and reporting boundary"
+      site_scope: "Actual storage regions and tiers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier usage report, retention and allocation evidence"
+    - protocol_id: cp_transmission
+      process_id: "digital_operations"
+      flow_role: "Purchased data transmission"
+      record_type: "Supplier traffic metering and application log"
+      raw_fields: "Supplier, network segment, ingress and egress convention, period, geography, transferred bytes, workload tag and bundled transport scope"
+      collection_method: "Match separately supplied segments to scoped events. Attribute measured shared traffic if needed, and reconcile duplicate metering and bundled network coverage."
+      unit: "GB"
+      frequency: "Each traffic interval and supplier period"
+      temporal_coverage: "Full attributable service work through disposition or cut-off"
+      site_scope: "Documented network segments and supplier service regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier metering and network boundary reconciliation"
+  calculation_rules:
+    - id: count_completed_sales
+      applies_to: "completed_guitar_sale_intermediation"
+      rule: "Count one per distinct accepted single-guitar order with verified independent merchant and consumer roles, U.S. domestic scope, platform intermediation and reconciled positive net commission through the cut-off. Consolidate duplicate keys, split payouts and retry events. Exclude unresolved, cancelled, returned and fully reversed outcomes."
+      inputs:
+        - cp_order
+        - cp_close
+      output: "Eligible completed service count in Item(s)"
+      source_ids:
+        - unsd-cpc3-85525
+        - reverb-seller-terms
+        - etsy-fy2024-10k
+        - reverb-fee-breakdown
+    - id: normalize_resources
+      applies_to: "platform_site_electricity, hosted_virtual_processing, hosted_object_storage, platform_data_transmission"
+      rule: "Divide each separately attributed resource quantity for the declared intake cohort by the positive count from count_completed_sales. Keep attributable unsuccessful and corrective work in the numerator and require reconciled resource boundaries."
+      inputs:
+        - cp_electricity
+        - cp_processor
+        - cp_storage
+        - cp_transmission
+        - cp_order
+        - count_completed_sales
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-2021
+        - gsf-sci-1-1-0
+  data_quality_requirements:
+    - id: dq_transaction
+      applies_to: "completed_guitar_sale_intermediation"
+      requirement: "Verify merchant and consumer roles, domestic scope, one eligible guitar, order acceptance and net commission settlement with matched sources. Audit the time-specific terms and the separate categories of fee and adjustments. Protect personal records and disclose only qualification and coverage summaries."
+      evidence: "Protected linked listing, merchant, order, acceptance and itemized commission settlement records"
+    - id: dq_workload
+      applies_to: "attribution and devices"
+      requirement: "Check that logs and metered activities cover successful and failed routes and corrective work. Check all material electricity, digital supplier loads, equipment capital, utilities, consumables and waste for actual inclusion, match and overlap. Disclose justified omissions and sensitivity."
+      evidence: "Time-bound platform logs, measured devices and meters, supplier reports, resource boundary and allocation reconciliation"
+    - id: dq_cohort
+      applies_to: "sample and publication"
+      requirement: "Report route, cohort dates, evidence cut-off, final states, sampling, missing coverage, supplier conditions and allocation. Withhold a representative result if transaction or resource gaps materially affect completeness."
+      evidence: "Reconciled cohort and coverage record with protected evidence and auditable quantities"
+validation_rules:
+  - rule_id: vr_service
+    applies_to: "completed_guitar_sale_intermediation"
+    rule: "Require the domestic independent-merchant and end-consumer relationship, one documented guitar and no platform title or stock. Verify accepted sale and settled positive net commission for the same order. A sold label, checkout authorization, aggregate rank or posted fee schedule cannot qualify an individual case."
+    source_ids:
+      - unsd-cpc3-85525
+      - reverb-seller-terms
+      - reverb-2024-guitar-orders
+      - reverb-sold-81951609
+      - huber-breese-retail
+      - reverb-fee-breakdown
+  - rule_id: vr_count
+    applies_to: "cohort and conversion"
+    rule: "Check deduplication and count only accepted distinct orders meeting the terms. Exclude open, cancelled, returned and fully reversed outcomes. Verify that the reporting cut-off covers material adjustments and that all attributable failed and corrective work remains in the numerator. Withhold normalization for a zero or materially uncertain eligible count."
+    source_ids:
+      - reverb-us-direct-checkout
+      - etsy-fy2024-10k
+      - ec-pef-2021
+  - rule_id: vr_boundaries
+    applies_to: "platform resources and supplier links"
+    rule: "Reconcile each material quantity, unit, period, site or supplier, allocation driver and shared inventory scope. Verify that related cloud, network, equipment, payment, advertising and delivery scope contributes only the evidenced in-scope platform resource share. Check for omitted material exchanges and prevent monetary values from entering the physical inventory."
+    source_ids:
+      - etsy-fy2024-10k
+      - ec-pef-2021
+      - gsf-sci-1-1-0
+published_dataset_profile:
+  dataset_role: "Foreground inventory for one completed commission-bearing third-party U.S. retail guitar sale intermediation service"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Comparable domestic, single-guitar digital retail intermediation with comparable merchant and consumer roles, closure evidence, geographic and temporal coverage and supplier resource boundaries"
+  excluded_use: "CPC 85525 as a whole, principal or wholesale trade, standalone advertising and payment or transport services, and proxy inventory for the guitar or its lifecycle"
+  required_metadata: "Reference qualifiers, cut-off and cohort definition, actual operating and supplier boundaries, allocation drivers, and documented exclusions"
+  required_quality_disclosure: "Verified order, acceptance and fee evidence coverage, unsuccessful work, sample limits, missing or uncertain activity, case and supplier coverage, and material boundary and allocation choices"
+  update_trigger: "Changes to sale and settlement terms, roles, order and return paths, reporting periods or places, platform architecture, supplier coverage or key resource drivers"
+data_sources:
+  - id: "unsd-cpc3-85525"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 190, 327 and 450–451, group 383, subclasses 38320, 38340, 62259 and 85525. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451"
+    used_for: "Musical instruments as the goods family, companion miscellaneous retail scope, and the separate broader category of retail intermediation"
+  - id: "reverb-2024-guitar-orders"
+    type: "literature"
+    reference: "Reverb, The Best-Selling Guitars of 2024, 10 December 2024, opening notes and Overall Best-Selling Electric Guitars of 2024 table. https://reverb.com/news/best-selling-guitars-of-2024"
+    used_for: "Marketplace actual sold-item ranking and named guitar models. The ranking provides no individual eligibility, settlement or resource quantities."
+  - id: "reverb-sold-81951609"
+    type: "literature"
+    reference: "Reverb, Fender Player Telecaster Electric Guitar - Polar White, listing 81951609, sold status and About the seller. https://reverb.com/item/81951609-fender-player-telecaster-electric-guitar-polar-white"
+    used_for: "Public sold marker for a named guitar and a Michigan merchant. No verified buyer location, acceptance, date, fee or cohort link."
+  - id: "huber-breese-retail"
+    type: "literature"
+    reference: "Huber Breese Music, About Us, opening description of the Fraser store and guitar specialty. https://huberbreese.com/pages/about-us"
+    used_for: "Merchant's primary corroboration of the independent retail business and electric and acoustic guitar offering"
+  - id: "etsy-fy2024-10k"
+    type: "literature"
+    reference: "Etsy, Inc., FY2024 Form 10-K, filed 19 February 2025, Part I Item 1 The Reverb Marketplace and Part II Item 8 Note 1 Revenue Recognition, pp. 6–7 and 93–94. https://investors.etsy.com/sec-filings/all-sec-filings/content/0001370637-25-000017/etsy-20241231.htm"
+    used_for: "Actual two-sided marketplace and U.S. customer base, seller transaction and payment fee recognition net of refunds, and separate optional advertising and shipping labels. No order-level reconciliation or physical inventory."
+  - id: "reverb-seller-terms"
+    type: "standard"
+    reference: "Reverb, Community Rules for Sellers, §5 Binding Sale and Shipping Obligations. https://reverb.com/legal/reverbcom-sellers"
+    used_for: "Distinguishes the binding merchant-consumer sale and platform facilitation, and assigns shipping responsibility to the seller"
+  - id: "reverb-us-direct-checkout"
+    type: "standard"
+    reference: "Reverb, Direct Checkout Terms & Conditions - United States, §§1–6 including payment transactions, deposits, recoupment and checkout fees. https://reverb.com/page/us-direct-checkout-terms"
+    used_for: "Distinguishes payment and deposit roles and identifies adjustments and service boundaries. Apply actual period-specific terms and records."
+  - id: "reverb-fee-breakdown"
+    type: "handbook"
+    reference: "Reverb Help Center, How can I view the fee breakdown on my Reverb orders?, individual payout view and CSV export instructions. https://help.reverb.com/hc/en-us/articles/41988510920475-How-can-I-view-the-fee-breakdown-on-my-Reverb-orders"
+    used_for: "Identifies the seller-side order and payout reconciliation records to obtain. The public instructions supply no case-specific data."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I §§3.2.1, 4.5 and 4.6.1. https://environment.ec.europa.eu/document/download/680503dc-5a19-4f6a-bb92-84d9bfc8f312_en?filename=Annexes+1+to+2.pdf"
+    used_for: "Functional unit, subdivision, physical attribution drivers and company-specific data"
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification v1.1.0, Software Boundary, Energy, and Hardware Embodied Emissions. https://sci.greensoftware.foundation/"
+    used_for: "Relevant digital system components and measurement of energy and hardware shares. Use for boundary and resource evidence only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:06db5683ff70d91cd8d762d507e5cb466fb2bbc52da56bb4ab674d3945ebbd99"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7710"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7710
+          line: 62
+          column: 1
+        end:
+          offset: 11024
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A U.S. independent retail merchant submits an eligible guitar listing and authorizes the platform to facilitate the retail sale under applicable terms. |\n| starting_condition_role | Record the merchant's role, stock and title responsibility, eligible item, listing processing and consumer channel. The guitar is the subject of the transaction. |\n| product_classification_scope | Third-party digital retail intermediation for one accepted sale of one playable guitar to a U.S. end consumer by an independent U.S. retailer, with seller-paid commission and no platform title or stock. |\n| recursive_input_rule | Trace material purchased platform work and supporting digital capacity to the actual supplier activity. For overlapping services or metering, assign each material exchange once and document covered components. |\n| upstream_dataset_requirement | Match electricity, computing, storage, transmission and other material resources to evidenced technology, geography, time and coverage. Check supplier bundles for embedded energy, hardware, cooling and network use. |\n| disclosure | Report parties' roles, eligibility, fee terms, channel, cohort and cut-off, handling and dispute coverage, actual resource drivers, supplier coverage, exclusions and unresolved evidence. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| sb_listing_order | listing_and_order | Include platform operation of eligible listing intake and checks, organic marketplace discovery, matching, checkout orchestration and accepted order confirmation. Include attributable application and operator work for these activities. Exclude seller merchandising and separately supplied advertising. | `unsd-cpc3-85525`, `reverb-seller-terms`, `etsy-fy2024-10k` |\n| sb_close | closure_and_commission | Include platform verification of a completed sale, commission accounting, order status and customer support, and attributable corrective handling through the cut-off. Use dispatch, delivery or pickup status as evidence as needed. Exclude carrier transport, seller fulfillment and the payment processor's authorization, funds handling and bank settlement. | `reverb-seller-terms`, `reverb-us-direct-checkout`, `reverb-fee-breakdown`, `etsy-fy2024-10k` |\n| sb_operations | digital_operations | Include attributable digital and workplace infrastructure, workstations, utility use and material support operated or purchased for the service. Subdivide external payment, shipping-label, advertising and similar separate services. Include jointly used systems only in the share demonstrated for this service and count the same underlying load once. | `etsy-fy2024-10k`, `ec-pef-2021`, `gsf-sci-1-1-0` |\n| sb_exchanges | monetary and physical boundaries | Use sale value, taxes, commission, payout and optional fees as financial evidence. Keep the independent merchant's stock, seller and consumer devices and activities on their own account, guitar and packaging, logistics and returns, repairs, use and disposal outside this inventory. The platform's own administration of an eligible return or dispute remains in scope. | `unsd-cpc3-85525`, `reverb-seller-terms`, `reverb-us-direct-checkout`, `etsy-fy2024-10k` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 241
+              line: 9
+              column: 1
+            end:
+              offset: 317
+              line: 9
+              column: 77
+          text: "# Commission-based marketplace intermediation for single-guitar retail sales"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7710
+              line: 62
+              column: 1
+            end:
+              offset: 7731
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18226"
+      family: "allocation"
+      span:
+        start:
+          offset: 18226
+          line: 194
+          column: 1
+        end:
+          offset: 19985
+          line: 202
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_direct | platform work and supplier resources | Subdivide by site, supplier, workload and activity. Assign measurable dedicated consumption directly, using tagged processing time, storage capacity-time, transferred bytes or measured energy as appropriate. For remaining shared resources, use causal drivers such as operator task time by activity together with measured workstation power, or matching shared capacity utilization. Reconcile across eligible and other service lines and test sensitivity to material choices. | `ec-pef-2021`, `gsf-sci-1-1-0` |\n| alloc_attempts | eligible listing and order cohort | Define the eligible intake population before filtering by outcome. Keep the attributable work of organic browsing and unsuccessful, cancelled, returned and disputed cases in the resource numerator, including shared overhead attributable to the cohort. Count only verified accepted, net commission-bearing outcomes. Use compatible time windows for resources and outcomes and disclose any unclosed work. | `reverb-seller-terms`, `etsy-fy2024-10k`, `ec-pef-2021` |\n| alloc_separate | shared marketplace and separate services | Separate other goods, payment processing, seller merchandise activity, advertising and optional shipping-label or carrier services before attribution. Where they share platform infrastructure, document the source boundary, assign only the evidenced marketplace-intermediation share, and check that allocated amounts across all uses reconcile to the measured total. Commission or merchandise value supplies no physical allocation basis. | `etsy-fy2024-10k`, `reverb-us-direct-checkout`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 241
+              line: 9
+              column: 1
+            end:
+              offset: 317
+              line: 9
+              column: 77
+          text: "# Commission-based marketplace intermediation for single-guitar retail sales"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18226
+              line: 194
+              column: 1
+            end:
+              offset: 18266
+              line: 194
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28477"
+      family: "validation"
+      span:
+        start:
+          offset: 28477
+          line: 232
+          column: 1
+        end:
+          offset: 30026
+          line: 240
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| vr_service | completed_guitar_sale_intermediation | Require the domestic independent-merchant and end-consumer relationship, one documented guitar and no platform title or stock. Verify accepted sale and settled positive net commission for the same order. A sold label, checkout authorization, aggregate rank or posted fee schedule cannot qualify an individual case. | `unsd-cpc3-85525`, `reverb-seller-terms`, `reverb-2024-guitar-orders`, `reverb-sold-81951609`, `huber-breese-retail`, `reverb-fee-breakdown` |\n| vr_count | cohort and conversion | Check deduplication and count only accepted distinct orders meeting the terms. Exclude open, cancelled, returned and fully reversed outcomes. Verify that the reporting cut-off covers material adjustments and that all attributable failed and corrective work remains in the numerator. Withhold normalization for a zero or materially uncertain eligible count. | `reverb-us-direct-checkout`, `etsy-fy2024-10k`, `ec-pef-2021` |\n| vr_boundaries | platform resources and supplier links | Reconcile each material quantity, unit, period, site or supplier, allocation driver and shared inventory scope. Verify that related cloud, network, equipment, payment, advertising and delivery scope contributes only the evidenced in-scope platform resource share. Check for omitted material exchanges and prevent monetary values from entering the physical inventory. | `etsy-fy2024-10k`, `ec-pef-2021`, `gsf-sci-1-1-0` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 241
+              line: 9
+              column: 1
+            end:
+              offset: 317
+              line: 9
+              column: 77
+          text: "# Commission-based marketplace intermediation for single-guitar retail sales"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28477
+              line: 232
+              column: 1
+            end:
+              offset: 28499
+              line: 232
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_listing_order"
+      identity_kind: "explicit"
+      unit_id: "normative_7710"
+      source_span:
+        start:
+          offset: 9170
+          line: 77
+          column: 1
+        end:
+          offset: 9576
+          line: 77
+          column: 407
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_close"
+      identity_kind: "explicit"
+      unit_id: "normative_7710"
+      source_span:
+        start:
+          offset: 9577
+          line: 78
+          column: 1
+        end:
+          offset: 10067
+          line: 78
+          column: 491
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_7710"
+      source_span:
+        start:
+          offset: 10068
+          line: 79
+          column: 1
+        end:
+          offset: 10510
+          line: 79
+          column: 443
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_7710"
+      source_span:
+        start:
+          offset: 10511
+          line: 80
+          column: 1
+        end:
+          offset: 11022
+          line: 80
+          column: 512
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_18226"
+      source_span:
+        start:
+          offset: 18339
+          line: 198
+          column: 1
+        end:
+          offset: 18902
+          line: 198
+          column: 564
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_18226"
+      source_span:
+        start:
+          offset: 18903
+          line: 199
+          column: 1
+        end:
+          offset: 19419
+          line: 199
+          column: 517
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_18226"
+      source_span:
+        start:
+          offset: 19420
+          line: 200
+          column: 1
+        end:
+          offset: 19983
+          line: 200
+          column: 564
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_service"
+      identity_kind: "explicit"
+      unit_id: "normative_28477"
+      source_span:
+        start:
+          offset: 28572
+          line: 236
+          column: 1
+        end:
+          offset: 29085
+          line: 236
+          column: 514
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_count"
+      identity_kind: "explicit"
+      unit_id: "normative_28477"
+      source_span:
+        start:
+          offset: 29086
+          line: 237
+          column: 1
+        end:
+          offset: 29545
+          line: 237
+          column: 460
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_boundaries"
+      identity_kind: "explicit"
+      unit_id: "normative_28477"
+      source_span:
+        start:
+          offset: 29546
+          line: 238
+          column: 1
+        end:
+          offset: 30024
+          line: 238
+          column: 479
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7710"
+      source_span:
+        start:
+          offset: 7710
+          line: 62
+          column: 1
+        end:
+          offset: 7731
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7710"
+      source_span:
+        start:
+          offset: 7759
+          line: 66
+          column: 1
+        end:
+          offset: 9097
+          line: 73
+          column: 204
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18226"
+      source_span:
+        start:
+          offset: 18226
+          line: 194
+          column: 1
+        end:
+          offset: 18266
+          line: 194
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28477"
+      source_span:
+        start:
+          offset: 28477
+          line: 232
+          column: 1
+        end:
+          offset: 28499
+          line: 232
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:06db5683ff70d91cd8d762d507e5cb466fb2bbc52da56bb4ab674d3945ebbd99"
+  generated_content_sha256: "sha256:51683210260dc59ebab4dac7e9b35f07f46c7ca67c691b4826a3372fc6354970"

@@ -1,10 +1,848 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81217"
-  title: "Research and development services in social and economic geography"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-social-and-economic-geography"
+  classification_refs: "CPC 3.0 81217 Research and development services in social and economic geography, narrower scope"
+  covered_products: "Original authorized comparative research on how potential access to specified civic or community services varies across geographic areas and travel modes, with delivered aggregate findings and methods"
+  excluded_products: "Routine cartography or GIS operation, data supply on its own, transport or operation of the services studied, unrelated policy advice, individual or household inference, and other geography research routes"
+  representative_product: "One completed and released study comparing potential access to recreational services across areas and travel modes"
+  production_route: "Authorize comparison and assemble evidence → run and verify research analysis → disclose aggregate findings and methods and document handoff or release"
+  market_state: "Completed research service evidenced by delivery of final aggregate findings and methods to the named recipient or authorized release"
+functional_unit:
+  what: "Deliver one original comparative social and economic geography study of potential access to civic or community services, with aggregate findings and supporting methods"
+  how_much: "1 completed and delivered study"
+  how_well: "Document authorization, defined service categories, geographic coverage, comparable modes and thresholds, aggregation, input and model versions, coverage and uncertainty, and verifiable final handoff or authorized release"
+  how_long_or_cycle: "From authorized study work through documented handoff or authorized release. Record grant, observation, activity and release periods separately."
+  reference_flow_link: "completed_geography_study"
+system_boundary:
+  rules:
+    - rule_id: sb_inputs
+      applies_to: "prepare_evidence"
+      rule: "Include research design and attributable preparation, harmonization and quality control of study inputs. Include actual research-only field or aggregate survey work only when directly needed for the selected aggregate comparison and evidenced. Describe reused data and state how any incremental third-party processing was covered."
+      source_ids:
+        - recreation-2023
+        - ukds-857599
+        - ec-pef-2021
+    - rule_id: sb_analysis
+      applies_to: "model_compare"
+      rule: "Include geographic computation, sensitivity and repeat runs, checking and aggregation carried out for the research. Reconcile distinct in-house and purchased computing. Keep simulated routes, transit schedules, catchment minutes, potential trips and facility use as research context. Exclude transport services and facility operations represented in the model."
+      source_ids:
+        - recreation-2023
+        - ukds-857599
+        - ec-pef-2021
+    - rule_id: sb_release
+      applies_to: "verify_release"
+      rule: "Include verification, preparation, necessary revisions and producer-side handoff of the aggregate package. Record release or receipt evidence separately from formal acceptance. Exclude post-delivery hosting, republication, subsequent policy implementation and downstream use."
+      source_ids:
+        - recreation-2023
+        - ukri-es-s012435-1
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Documented study authorization with the research question, study area, relevant service opportunities and intended analytical release or recipient"
+  starting_condition_role: "Existing network, service location, timetable and aggregate population inputs support research. Their use does not bring the operation or construction of the observed services into this foreground."
+  product_classification_scope: "Authorized comparative geographic research, including attributable design, evidence preparation, model development and checks, aggregate analysis and delivery"
+  recursive_input_rule: "Reconcile collaborators and subcontractors under a single study key. Include distinct purchased inputs once and avoid a full upstream research service for an already counted component."
+  upstream_dataset_requirement: "Match electricity, digital suppliers, physical travel, equipment and any other material exchange to actual service regions, periods, units and supplier coverage. Declare data-source use and model input processing separately from upstream physical quantities."
+  disclosure: "State actual activity and supply geography, dates, aggregate reporting scale, release evidence, case or cohort basis, and the treatment of equipment, facilities, purchased services, omissions and shared resources."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed comparative geographic research service on access to civic services"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Study authorization and producer"
+    - "recipient or authorized release channel"
+    - "geographic coverage and aggregate reporting scale"
+    - "service categories and compared modes"
+    - "time thresholds and model and input versions"
+    - "observation and research dates"
+    - "final release identifier and date"
+    - "delivery and acceptance evidence as applicable"
+    - "included producers and supplier scopes"
+    - "limitations and material gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_study
+    applies_to: "completed_geography_study"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count once when the authorized study's original aggregate findings and methods are handed to the recipient or released through its authorized channel. Multiple areas, modes, drafts, versions, files and dissemination events do not increase the count."
+  - id: measure_energy
+    applies_to: "input_electricity, analysis_electricity, delivery_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use electricity measurements or measured power integrated over logged operating time. Reconcile each supply and activity interval once. Convert with 1 kWh = 3.6 MJ where required by the matched upstream dataset."
+  - id: measure_field_transport
+    applies_to: "field_rail"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Sum physically attributable research passenger distances by actual mode. Use rail passenger-kilometres for the specified rail exchange. Keep modelled travel and public mobility observations out of the resource quantities."
+process_map:
+  - id: prepare_evidence
+    name: "Research design and geographic evidence preparation"
+    inclusion: "required"
+    inclusion_condition: "Authorized research design, input preparation and any separately evidenced research-only collection"
+    role: "Define the comparison and prepare the supporting evidence"
+    quantitative_reference: "Evidence preparation attributable to the study"
+  - id: model_compare
+    name: "Geographic modelling and comparison"
+    inclusion: "required"
+    inclusion_condition: "Original comparative calculations across defined areas and modes"
+    role: "Run and check the geographic comparison"
+    quantitative_reference: "Modelled results for the same study"
+  - id: verify_release
+    name: "Verification and delivery of aggregate research"
+    inclusion: "required"
+    inclusion_condition: "Verify, prepare and hand off the aggregate study"
+    role: "Disclose aggregate findings and methods and reconcile final delivery"
+    quantitative_reference: "completed_geography_study"
+process_inventory:
+  - id: prepare_evidence
+    label: "Research design and geographic evidence preparation"
+    inputs:
+      product:
+        - row_id: input_electricity
+          role: "Input preparation electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity used to scope the study, obtain, prepare and check source data and support evidenced collection at research sites."
+          amount:
+            expression: "Research-attributable metered or measured electricity for this stage divided by the matching positive delivered study count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_input_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_questionnaire
+          role: "Hosted digital questionnaire processing"
+          name: "Hosted digital questionnaire processing service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include externally supplied questionnaire processing only if the attributable collection actually supported the aggregate comparison and the provider evidence defines the processed questionnaire unit. Check separately supplied hosting and equipment boundaries."
+          amount:
+            expression: "Attributable supplier-recorded count of processed questionnaires divided by the matching positive delivered study count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_questionnaire
+              source_ids:
+                - ukds-857599
+                - ec-pef-2021
+            ranges: []
+        - row_id: field_rail
+          role: "Research fieldwork by passenger rail"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include actual rail travel necessary for documented research-only field observations or checks if performed. Use a distinct compatible exchange for another actual mode. Keep participant travel, routine commuting and modelled journeys outside this row."
+          amount:
+            expression: "Actual rail passenger-kilometres attributable to the research divided by the matching positive delivered study count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_research_rail
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: model_compare
+    label: "Geographic modelling and comparison"
+    inputs:
+      product:
+        - row_id: analysis_electricity
+          role: "In-house modelling electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity for actual research-side geographic processing, including test, repeat and sensitivity runs. Purchased compute and its electricity follow the provider boundary."
+          amount:
+            expression: "Attributable measured or allocated in-house electricity divided by the matching positive delivered study count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_analysis_power
+              source_ids:
+                - recreation-2023
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_cpu
+          role: "Externally supplied CPU computation"
+          name: "Hosted CPU computation service"
+          flow_type: "product"
+          property_unit: "Virtual processor capacity and time / vCPU h"
+          description: "Include documented CPU processing purchased separately for the research. A matched upstream service must use the same CPU service configuration and duration basis. Reconcile included electricity, hardware, storage and data transfer."
+          amount:
+            expression: "Attributable virtual CPU-hours on the supplier's matched usage basis divided by the matching positive delivered study count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted_cpu
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: verify_release
+    label: "Verification and delivery of aggregate research"
+    inputs:
+      product:
+        - row_id: delivery_electricity
+          role: "Verification and delivery electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity for the producer's checks, report preparation, revisions and handoff. Separate verification runs already recorded under modelling."
+          amount:
+            expression: "Attributable metered or measured electricity for this stage divided by the matching positive delivered study count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: release_storage
+          role: "Separately purchased digital storage through delivery"
+          name: "Hosted digital storage service"
+          flow_type: "product"
+          property_unit: "Data storage capacity and time / GB h"
+          description: "Include separately purchased temporary storage for the research package through handoff, when evidenced. Avoid overlap with storage bundled into compute service or with post-delivery archiving."
+          amount:
+            expression: "Covered study gigabyte-hours on the matched provider basis divided by the matching positive delivered study count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release_storage
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_geography_study
+          role: "Completed and delivered geographic study"
+          name: "Completed comparative geographic research service on access to civic services"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record one study with its aggregate analysis and methods delivered to the identified recipient or through an authorized release. Add other material exchanges as individually identified rows where they occur. These can include equipment provision and end-of-life, actual field consumables, purchased data preparation, service-specific network transfer, fuel, waste and direct emissions. Record upstream electricity generation, external platform equipment and operator energy within matched upstream boundaries. The historical sources support the research boundary. Obtain actual foreground quantities and ranges from study and supplier evidence."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_study
+              source_ids:
+                - unsd-cpc3-81217
+                - ukri-es-s012435-1
+                - recreation-2023
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_resource
+    applies_to: "shared facility, device and supplier resources"
+    rule: "Subdivide by measured study or stage first. For a shared resource, use a physically related measured driver with the same pool, provider, region and period as the total. Examples are measured load and logged operating time for workstations, and occupied storage integrated over time for a covered storage pool. Check assigned shares against the measured total and disclose unassigned amounts and sensitivity. Use staff time only where a measured physical relationship supports it."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_deliverables
+    applies_to: "research outputs, suppliers and mixed workstreams"
+    rule: "Count analysis, methods files and dissemination copies of the same study once. Separate independently supplied policy work, software products, surveys and other studies by attributable work before allocating any remaining shared pool. Reconcile supplier records with in-house and consortium inventories. Award value, publication counts, analysed population and modelled trips are not physical allocation drivers. Treat unresolved material attribution as a gap."
+    source_ids:
+      - ukri-es-s012435-1
+      - recreation-2023
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_input_power
+      process_id: "prepare_evidence"
+      flow_role: "evidence preparation electricity"
+      record_type: "meter and activity records"
+      raw_fields: "supply site and period, supply boundary, kWh or measured power and logged duration, research stage and allocation share"
+      collection_method: "Record direct metering or integrate measured device loads over logged time and reconcile covered site totals."
+      unit: "kWh"
+      frequency: "each covered meter period"
+      temporal_coverage: "authorized design and evidence preparation"
+      site_scope: "actual research operating sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measurement or meter records, time and allocation reconciliation"
+    - protocol_id: cp_questionnaire
+      process_id: "prepare_evidence"
+      flow_role: "hosted processing of study questionnaires"
+      record_type: "aggregate provider record and study scope"
+      raw_fields: "processed questionnaire count, supplier, covered tenancy and period, activity unit and service inclusions"
+      collection_method: "Match documented upstream service and tally to collection used in the aggregate comparison. Keep raw survey responses and mobility traces outside the dataset."
+      unit: "item"
+      frequency: "each applicable supplier period"
+      temporal_coverage: "actual research-only collection"
+      site_scope: "actual supplying provider and region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "aggregate provider tally, attribution and scope reconciliation"
+    - protocol_id: cp_research_rail
+      process_id: "prepare_evidence"
+      flow_role: "research rail travel"
+      record_type: "aggregate research travel and operator evidence"
+      raw_fields: "mode, cumulative eligible passenger-distance, research purpose and attributable share"
+      collection_method: "Verify actual fieldwork travel against records of transport use and distance. Aggregate before reporting and remove any overlap with a purchased field service."
+      unit: "pkm"
+      frequency: "each covered research travel period"
+      temporal_coverage: "research-only fieldwork through closure"
+      site_scope: "actual travel supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "research purpose, mode and distance evidence"
+    - protocol_id: cp_analysis_power
+      process_id: "model_compare"
+      flow_role: "in-house model and data-processing electricity"
+      record_type: "meter, device load and run records"
+      raw_fields: "site, supply period, study run identifiers, kWh or measured load and duration, covered hardware and allocation share"
+      collection_method: "Reconcile metered or measured power over actually run workloads and retry intervals. Separate purchased compute and other stages."
+      unit: "kWh"
+      frequency: "each covered meter period"
+      temporal_coverage: "actual modelling and test intervals"
+      site_scope: "research compute sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "run logs, measured loads or metering, and non-overlap evidence"
+    - protocol_id: cp_hosted_cpu
+      process_id: "model_compare"
+      flow_role: "purchased CPU computation"
+      record_type: "supplier usage records"
+      raw_fields: "study job key, provider and region, instance class and basis, vCPU entitlement and runtime or supplier vCPU-hour total, coverage exclusions"
+      collection_method: "Reconcile the recorded supplier usage to actual runs and measured resource shares, using a scale and configuration consistent with its upstream inventory."
+      unit: "vCPU h"
+      frequency: "each usage period"
+      temporal_coverage: "covered research simulations and reruns"
+      site_scope: "actual supplier and region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider records and covered service configuration"
+    - protocol_id: cp_release_power
+      process_id: "verify_release"
+      flow_role: "verification and delivery electricity"
+      record_type: "meter and stage records"
+      raw_fields: "supply site and period, kWh or measured load and duration, stage and attributed share"
+      collection_method: "Reconcile reported producer-side electricity to verification, drafting, revisions and handoff activities."
+      unit: "kWh"
+      frequency: "each covered meter period"
+      temporal_coverage: "verification through delivery or closure"
+      site_scope: "actual preparation and handoff sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter or device measurements and stage reconciliation"
+    - protocol_id: cp_release_storage
+      process_id: "verify_release"
+      flow_role: "purchased temporary storage"
+      record_type: "supplier usage records"
+      raw_fields: "study allocation, provider region, capacity basis, period, accounted bytes and durations, included infrastructure"
+      collection_method: "Integrate measured or accounted capacity across covered intervals and match the provider's GB definition and service boundary."
+      unit: "GB h"
+      frequency: "each covered usage period"
+      temporal_coverage: "package preparation through handoff or closure"
+      site_scope: "actual storage provider and region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "usage statement, compatible capacity basis and non-overlap evidence"
+    - protocol_id: cp_study
+      process_id: "verify_release"
+      flow_role: "reference output and disposition"
+      record_type: "authorization, final methods and aggregate results, dated evidence of delivery or released output"
+      raw_fields: "study key, authorization ID and producer, recipient or authorized channel, package ID and dates, methods and aggregate scope, final disposition"
+      collection_method: "Reconcile documented authorization, final study and release or receipt proof. Record formal acceptance where independently documented and count each delivered study once."
+      unit: "item"
+      frequency: "each study and disposition"
+      temporal_coverage: "authorization through handoff, closure or exit"
+      site_scope: "research producer and identified recipient or authorized release channel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated matching evidence, status records and deduplication"
+  calculation_rules:
+    - id: normalize_studies
+      applies_to: "all inventory rows"
+      rule: "Sum the attributable quantity for each distinct exchange across the covered case or reconciled cohort. Divide once by the positive count of qualifying delivered studies from the same scope. The normalized reference output is one item."
+      inputs:
+        - "cp_study and supported exchange records"
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - recreation-2023
+        - ec-pef-2021
+    - id: allocate_pool
+      applies_to: "shared resources"
+      rule: "Multiply the covered pool total by the study's measured share of the physically relevant driver in that same pool and period. Verify that the denominator includes all jointly served uses. Reconcile attributed amounts, unassigned use and the total before normalization."
+      inputs:
+        - "measured pool total and underlying driver records"
+      output: "attributable exchange quantity for the study or cohort"
+      source_ids:
+        - ec-pef-2021
+    - id: rail_passenger_distance
+      applies_to: "field_rail"
+      rule: "Sum actual mode-specific leg distances multiplied by eligible passenger count and the evidenced research share. Aggregate without retaining personal or itinerary details in the delivered inventory."
+      inputs:
+        - cp_research_rail
+      output: "study rail passenger-kilometres"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_geographic_comparison
+      applies_to: "geographic evidence and analysis"
+      requirement: "Document source and network vintages, model configuration and version, common study area and time assumptions, service definitions, handling of missing or unreachable locations, geographic aggregation and weighting, and sensitivity to mode, threshold and scale. Publish only non-disclosive aggregate descriptions and state limitations on inference."
+      evidence: "versioned method description, aggregate output and input provenance, aggregate comparison checks and sensitivity summary"
+    - id: dq_release
+      applies_to: "completed_geography_study"
+      requirement: "Verify that the authorized comparative study, final aggregate findings and methods, and release or recipient evidence refer to the same output. Distinguish observation, award, production and release dates and formal acceptance when available."
+      evidence: "dated authorization, release or receipt, final study identifier and disposition records"
+    - id: dq_inventory
+      applies_to: "all inventory rows"
+      requirement: "State for each material resource whether it was measured, allocated, absent on evidence or unresolved. Match supplier coverage, physical units, time and place. Check material omissions, uncertainty, sensitivity and duplicate use of resource pools."
+      evidence: "meter, run, activity and supplier records, allocation and coverage reconciliation"
+validation_rules:
+  - rule_id: vr_original_access
+    applies_to: "completed_geography_study"
+    rule: "Verify original comparison of potential access to defined civic or community services across geographic areas and travel modes, reproducible methods at the aggregate reporting boundary, and documented delivery. Reject a routine map or an individual inference as the reference output."
+    source_ids:
+      - unsd-cpc3-81217
+      - ukri-es-s012435-1
+      - recreation-2023
+      - ukds-857599
+  - rule_id: vr_denominator
+    applies_to: "reference output and collection"
+    rule: "Verify the study key, distinct positive delivered count, actual production boundary and matching scope of resource numerator and output denominator. Reject additional counts for parallel maps, release copies or briefings."
+    source_ids:
+      - recreation-2023
+      - ec-pef-2021
+  - rule_id: vr_resource_boundary
+    applies_to: "all inventory rows"
+    rule: "Check electricity, purchased computing and storage, actual field and questionnaire activity and other material exchanges against supplier and physical activity records. Reject transport quantities inferred from modelled access, resource amounts inferred only from fees and unsupported zeroes or default ranges. Retain material unresolved gaps explicitly."
+    source_ids:
+      - recreation-2023
+      - ukds-857599
+      - ec-pef-2021
+  - rule_id: vr_disclosure
+    applies_to: "dataset and accompanying evidence"
+    rule: "Check that published metadata and supporting evidence use aggregate, non-disclosive reporting. Exclude household or participant records, full small-area identifiers, granular journeys, protected files and targeting outputs."
+    source_ids:
+      - recreation-2023
+      - ukds-857599
+published_dataset_profile:
+  dataset_role: "Foreground life-cycle inventory of a completed comparative geographic research service on potential access to civic services"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Environmental modelling of comparable original geographic research services with aligned evidence, modelling and release boundaries and matched supplier coverage"
+  excluded_use: "Physical operation of the observed services or transport, generalized GIS production, individual access or health inference, policy targeting, and modelled transport impacts or avoided journeys"
+  required_metadata: "Reference qualifiers, final delivery or authorized release proof, study scope and disposition, site and supplier coverage, method and aggregate output scope, outcome count, dates and sources"
+  required_quality_disclosure: "Case or reconciled cohort, completeness, actual stage and resource coverage, allocation method, geography and period matches, uncertainty, material omissions and unresolved identities"
+  update_trigger: "Changed access comparison scope or release obligation, or materially changed field collection, supply topology, computing, storage or data preparation resources"
+data_sources:
+  - id: "unsd-cpc3-81217"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 409, subclass 81217. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=409"
+    used_for: "Coverage of research and development in social and economic geography"
+  - id: "ukri-es-s012435-1"
+    type: "official_guidance"
+    reference: "UKRI Gateway to Research, WISERD Civil Society: Changing perspectives on Civic Stratification and Civil Repair, ES/S012435/1, award header, organisations and publications entry for Price (2023). https://gtr.ukri.org/project/30F7609F-6DC1-4BD3-8362-102DC88799BA?fetchSize=25&pn=3&selectedSortOrder=DESC&selectedSortableField=title"
+    used_for: "Award, lead and collaborator, closure and attribution of the research paper"
+  - id: "recreation-2023"
+    type: "literature"
+    reference: "Price, A., Langford, M. and Higgs, G. (2023), Quantifying disparities in access to recreational opportunities by alternative modes of transport, Case Studies on Transport Policy 11, 100949, pp. 1, 3–10, sections 3 and 4, and acknowledgements, DOI 10.1016/j.cstp.2023.100949. https://pure.southwales.ac.uk/ws/portalfiles/portal/10401742/1_s2.0_S2213624X23000032_main.pdf"
+    used_for: "Published example of original comparative geographic research with aggregate results, research stages and funding disclosures"
+  - id: "ukds-857599"
+    type: "dataset"
+    reference: "Higgs, G., Langford, M. and Price, A. (2025), Inequalities, Civic Loss and Well-Being, 2021–2023, UK Data Service 10.5255/UKDA-SN-857599, Coverage and Methodology and Access and Administration metadata. https://reshare.ukdataservice.ac.uk/857599/"
+    used_for: "Related project activities, place-based comparison method, collection and deposit dates, and access limitations"
+  - id: "wiserd-senedd-2023"
+    type: "literature"
+    reference: "WISERD, WISERD research presented at the Senedd, 13 December 2023, account of the 30 November presentation. https://wiserd.ac.uk/news/wiserd-research-presented-at-the-senedd/"
+    used_for: "Corroboration of policy-facing dissemination of the related workstream"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279, Annex I sections 3.2, 4.5 and 4.6.5. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Functional unit, allocation hierarchy and foreground data-quality principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:49edee09f3f62437706f1320e545fb423990060887a0b1f21bc61f3ca908a7b8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7350"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7350
+          line: 62
+          column: 1
+        end:
+          offset: 10077
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented study authorization with the research question, study area, relevant service opportunities and intended analytical release or recipient |\n| starting_condition_role | Existing network, service location, timetable and aggregate population inputs support research. Their use does not bring the operation or construction of the observed services into this foreground. |\n| product_classification_scope | Authorized comparative geographic research, including attributable design, evidence preparation, model development and checks, aggregate analysis and delivery |\n| recursive_input_rule | Reconcile collaborators and subcontractors under a single study key. Include distinct purchased inputs once and avoid a full upstream research service for an already counted component. |\n| upstream_dataset_requirement | Match electricity, digital suppliers, physical travel, equipment and any other material exchange to actual service regions, periods, units and supplier coverage. Declare data-source use and model input processing separately from upstream physical quantities. |\n| disclosure | State actual activity and supply geography, dates, aggregate reporting scale, release evidence, case or cohort basis, and the treatment of equipment, facilities, purchased services, omissions and shared resources. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_inputs` | prepare_evidence | Include research design and attributable preparation, harmonization and quality control of study inputs. Include actual research-only field or aggregate survey work only when directly needed for the selected aggregate comparison and evidenced. Describe reused data and state how any incremental third-party processing was covered. | `recreation-2023`, `ukds-857599`, `ec-pef-2021` |\n| `sb_analysis` | model_compare | Include geographic computation, sensitivity and repeat runs, checking and aggregation carried out for the research. Reconcile distinct in-house and purchased computing. Keep simulated routes, transit schedules, catchment minutes, potential trips and facility use as research context. Exclude transport services and facility operations represented in the model. | `recreation-2023`, `ukds-857599`, `ec-pef-2021` |\n| `sb_release` | verify_release | Include verification, preparation, necessary revisions and producer-side handoff of the aggregate package. Record release or receipt evidence separately from formal acceptance. Exclude post-delivery hosting, republication, subsequent policy implementation and downstream use. | `recreation-2023`, `ukri-es-s012435-1`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 313
+              line: 9
+              column: 62
+          text: "# Comparative geographic research on access to civic services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7350
+              line: 62
+              column: 1
+            end:
+              offset: 7371
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18477"
+      family: "allocation"
+      span:
+        start:
+          offset: 18477
+          line: 235
+          column: 1
+        end:
+          offset: 19756
+          line: 242
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_resource` | shared facility, device and supplier resources | Subdivide by measured study or stage first. For a shared resource, use a physically related measured driver with the same pool, provider, region and period as the total. Examples are measured load and logged operating time for workstations, and occupied storage integrated over time for a covered storage pool. Check assigned shares against the measured total and disclose unassigned amounts and sensitivity. Use staff time only where a measured physical relationship supports it. | `ec-pef-2021` |\n| `alloc_deliverables` | research outputs, suppliers and mixed workstreams | Count analysis, methods files and dissemination copies of the same study once. Separate independently supplied policy work, software products, surveys and other studies by attributable work before allocating any remaining shared pool. Reconcile supplier records with in-house and consortium inventories. Award value, publication counts, analysed population and modelled trips are not physical allocation drivers. Treat unresolved material attribution as a gap. | `ukri-es-s012435-1`, `recreation-2023`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 313
+              line: 9
+              column: 62
+          text: "# Comparative geographic research on access to civic services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18477
+              line: 235
+              column: 1
+            end:
+              offset: 18517
+              line: 235
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27958"
+      family: "validation"
+      span:
+        start:
+          offset: 27958
+          line: 275
+          column: 1
+        end:
+          offset: 29554
+          line: 284
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_original_access` | completed_geography_study | Verify original comparison of potential access to defined civic or community services across geographic areas and travel modes, reproducible methods at the aggregate reporting boundary, and documented delivery. Reject a routine map or an individual inference as the reference output. | `unsd-cpc3-81217`, `ukri-es-s012435-1`, `recreation-2023`, `ukds-857599` |\n| `vr_denominator` | reference output and collection | Verify the study key, distinct positive delivered count, actual production boundary and matching scope of resource numerator and output denominator. Reject additional counts for parallel maps, release copies or briefings. | `recreation-2023`, `ec-pef-2021` |\n| `vr_resource_boundary` | all inventory rows | Check electricity, purchased computing and storage, actual field and questionnaire activity and other material exchanges against supplier and physical activity records. Reject transport quantities inferred from modelled access, resource amounts inferred only from fees and unsupported zeroes or default ranges. Retain material unresolved gaps explicitly. | `recreation-2023`, `ukds-857599`, `ec-pef-2021` |\n| `vr_disclosure` | dataset and accompanying evidence | Check that published metadata and supporting evidence use aggregate, non-disclosive reporting. Exclude household or participant records, full small-area identifiers, granular journeys, protected files and targeting outputs. | `recreation-2023`, `ukds-857599` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 313
+              line: 9
+              column: 62
+          text: "# Comparative geographic research on access to civic services"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27958
+              line: 275
+              column: 1
+            end:
+              offset: 27980
+              line: 275
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_inputs"
+      identity_kind: "explicit"
+      unit_id: "normative_7350"
+      source_span:
+        start:
+          offset: 8843
+          line: 77
+          column: 1
+        end:
+          offset: 9260
+          line: 77
+          column: 418
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_analysis"
+      identity_kind: "explicit"
+      unit_id: "normative_7350"
+      source_span:
+        start:
+          offset: 9261
+          line: 78
+          column: 1
+        end:
+          offset: 9707
+          line: 78
+          column: 447
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_release"
+      identity_kind: "explicit"
+      unit_id: "normative_7350"
+      source_span:
+        start:
+          offset: 9708
+          line: 79
+          column: 1
+        end:
+          offset: 10075
+          line: 79
+          column: 368
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_resource"
+      identity_kind: "explicit"
+      unit_id: "normative_18477"
+      source_span:
+        start:
+          offset: 18590
+          line: 239
+          column: 1
+        end:
+          offset: 19158
+          line: 239
+          column: 569
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_deliverables"
+      identity_kind: "explicit"
+      unit_id: "normative_18477"
+      source_span:
+        start:
+          offset: 19159
+          line: 240
+          column: 1
+        end:
+          offset: 19754
+          line: 240
+          column: 596
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_original_access"
+      identity_kind: "explicit"
+      unit_id: "normative_27958"
+      source_span:
+        start:
+          offset: 28053
+          line: 279
+          column: 1
+        end:
+          offset: 28466
+          line: 279
+          column: 414
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_27958"
+      source_span:
+        start:
+          offset: 28467
+          line: 280
+          column: 1
+        end:
+          offset: 28780
+          line: 280
+          column: 314
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_resource_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_27958"
+      source_span:
+        start:
+          offset: 28781
+          line: 281
+          column: 1
+        end:
+          offset: 29235
+          line: 281
+          column: 455
+    - pointer: "/validation_rules/3"
+      rule_id: "vr_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_27958"
+      source_span:
+        start:
+          offset: 29236
+          line: 282
+          column: 1
+        end:
+          offset: 29552
+          line: 282
+          column: 317
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7350"
+      source_span:
+        start:
+          offset: 7350
+          line: 62
+          column: 1
+        end:
+          offset: 7371
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7350"
+      source_span:
+        start:
+          offset: 7399
+          line: 66
+          column: 1
+        end:
+          offset: 8770
+          line: 73
+          column: 231
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18477"
+      source_span:
+        start:
+          offset: 18477
+          line: 235
+          column: 1
+        end:
+          offset: 18517
+          line: 235
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27958"
+      source_span:
+        start:
+          offset: 27958
+          line: 275
+          column: 1
+        end:
+          offset: 27980
+          line: 275
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:49edee09f3f62437706f1320e545fb423990060887a0b1f21bc61f3ca908a7b8"
+  generated_content_sha256: "sha256:c17ed0e7bbb53807a251357fe8a9252102bdacfaf14ba83e6ca300cdb18be63e"

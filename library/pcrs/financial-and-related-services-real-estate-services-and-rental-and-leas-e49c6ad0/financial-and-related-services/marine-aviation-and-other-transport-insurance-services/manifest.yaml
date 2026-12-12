@@ -1,11 +1,12 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.marine-aviation-and-other-transport-insurance-services
 title:
-  en-US: "Marine, aviation, and other transport insurance services"
-  zh-CN: null
-status: scaffold
+  en-US: Direct hull insurance for commercial freight vessels
+  zh-CN: 商业货运船舶直接船体保险服务
+version: 0.1.0
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +29,65 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71332"
     title: "Marine, aviation, and other transport insurance services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  translation_review: pending
+  classification_review:
+    status: accepted
+    reason: CPC 3.0 subclass 71332 includes hull risk underwriting for commercial freight vessels. The Fifth Circuit record demonstrates actual direct commercial barge hull cover and identifies the owner as an additional assured. This methodology covers an independently attributable effective hull coverage interval for one commercial freight vessel.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  verified_identity_support:
+    lookup_mode: archived_direct_read
+    source_ref: docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json
+    source_sha256: a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    reference_unit: Item(s)
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: hull_cover_interval
+        reason_code: lookup_unavailable
+        explanation: Confirm an exchange for the effective direct commercial freight vessel hull coverage interval. The count property and unit group establish only measurement support.
+      - row_id: bind_power
+        reason_code: lookup_unavailable
+        explanation: Confirm the power supply dataset for the actual underwriting site, geography, voltage, supply boundary, flow property and unit group.
+      - row_id: admin_power
+        reason_code: lookup_unavailable
+        explanation: Confirm the power supply dataset for the actual administration site, geography, voltage, supply boundary, flow property and unit group.
+      - row_id: claims_power
+        reason_code: lookup_unavailable
+        explanation: Confirm the power supply dataset for the actual claim servicing site, geography, voltage, supply boundary, flow property and unit group.
+      - row_id: policy_paper
+        reason_code: lookup_unavailable
+        explanation: Confirm the paper product, mass property and unit group using actual procurement where the exchange is material.
+      - row_id: waste_policy_paper
+        reason_code: lookup_unavailable
+        explanation: Confirm the waste paper identity, mass property, unit group and treatment using actual records where material.
+      - row_id: hull_damage_survey
+        reason_code: lookup_unavailable
+        explanation: Confirm the scoped insurer-commissioned hull damage survey service, its unit basis and provider boundary where actually delivered and material.
+  unresolved_evidence:
+    - The public case establishes actual direct hull cover and the additional assured's entitlement. Obtain the studied coverage component, effective dates, limit and deductible, premium or premium status where needed for reconciliation, and evidence of final disposition or payment when reporting it. The opinion does not establish a hull payment amount or final settlement.
+    - Obtain actual insurer and commissioned provider resource quantities and document relevant exchanges, allocation, study geography and follow-up. The primary case supplies no physical insurer inventory amounts, site profiles, supplier delivery evidence for a hull survey, or ranges.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T18:25:14Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-025.md#cpc-71332
+    code: "71332"
+    mapping_type: narrower
+    scope: One evidenced, effective direct hull coverage term for one specifically identified commercial freight vessel. Quantify attributable acceptance, term administration and observed eligible hull claim work, with actual risk and role defined and conditional follow-up separately reported.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-025.json

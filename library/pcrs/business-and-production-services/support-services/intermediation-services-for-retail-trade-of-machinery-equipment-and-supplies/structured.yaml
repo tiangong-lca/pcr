@@ -1,10 +1,732 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85528"
-  title: "Intermediation services for retail trade of machinery, equipment and supplies"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-retail-trade-of-machinery-equipment-and-supplies"
+  classification_refs: "CPC 3.0 85528 Intermediation services for retail trade of machinery, equipment and supplies, narrower scope"
+  covered_products: "Compensated fixed-price online intermediation of one completed domestic retail sale of a used passenger vehicle by an independent professional dealer to a consumer"
+  excluded_products: "Principal retail sale, wholesale, standalone advertising or listing, financing, separately supplied payment and delivery services, inspection, repair and the vehicle lifecycle"
+  representative_product: "One completed and reconciled compensated dealer-to-consumer retail mediation with documented order, sale and accepted handoff"
+  production_route: "Activate eligible platform engagement, facilitate the retail order, reconcile separate sale and handoff, close corrections at the declared evidence cut-off"
+  market_state: "Completed mediation with evidenced buyer handoff and reconciled compensated platform engagement"
+functional_unit:
+  what: "Complete and reconcile an independently supplied compensated fixed-price online mediation of a used passenger vehicle retail sale"
+  how_much: "One distinct completed mediation for one vehicle transfer from a professional dealer to a domestic consumer"
+  how_well: "Link the eligible platform engagement and action to the executed sale and accepted handoff, verify the payer role and remuneration basis, and reconcile any documented correction"
+  how_long_or_cycle: "From the eligible mediation engagement through verified sale and handoff and attributable reconciliation at a declared evidence cut-off"
+  reference_flow_link: "completed_mediation"
+system_boundary:
+  rules:
+    - rule_id: boundary_roles
+      applies_to: "facilitate_order"
+      rule: "Include the work of the platform for the eligible direct dealer-consumer sale. Verify the provider's non-owning role and the independent dealer's principal role. Separate wholesale, direct platform sales and standalone advertising."
+      source_ids:
+        - unsd-cpc3-intermediation
+        - unsd-cpc3-85528
+        - mo-sc93984
+    - rule_id: boundary_order
+      applies_to: "facilitate_order"
+      rule: "Include attributable digital listing work within the mediation engagement, fixed-price order facilitation, and compatible purchased hosting. Separate independently supplied listings or media impressions and generic platform operations outside the declared scope."
+      source_ids:
+        - ebay-10k-2011
+        - ebay-motors-2010
+        - ghgp-product-standard
+    - rule_id: boundary_closeout
+      applies_to: "reconcile_mediation"
+      rule: "Include attributable platform reconciliation of the executed sale and accepted handoff, compensated basis and documented corrections within the evidence cut-off. Use dealer and handoff records to verify completion and leave the dealer vehicle inventory, carrier transport, lending or payment services, and vehicle use outside the platform supply boundary."
+      source_ids:
+        - mo-sc93984
+        - ebay-10k-2011
+        - ghgp-product-standard
+    - rule_id: boundary_data
+      applies_to: "all stages"
+      rule: "Use authorized underlying records to substantiate the service. Publish de-identified counts, attribution and evidence scope. Keep buyer identifiers, vehicle-specific details and financial values out of the published inventory."
+      source_ids:
+        - mo-sc93984
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Documented engagement of a non-owning platform to facilitate an eligible fixed-price domestic used passenger vehicle sale under applicable compensated terms"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Platform-side ordering and transaction work attributable to the mediation and reconciliation of dealer sale, handoff and compensation evidence"
+  recursive_input_rule: "Link each bounded supplier component once. Subdivide the platform's own workload and purchased operations before linking compatible upstream inventories. Avoid representing an input by a complete mediation service."
+  upstream_dataset_requirement: "Align direct electricity and any purchased resource inventory to actual geography, service unit, time and allocation scope. Reconcile supplier-covered energy, assets and support."
+  disclosure: "Preserve role and remuneration evidence in authorized records. Disclose non-identifying route, case or cohort boundary, accepted output counts, relevant corrections, geographic inventory scope, allocation and material gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed compensated used passenger vehicle retail mediation"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "De-identified case key and domestic market"
+    - "independent professional dealer and consumer and platform roles"
+    - "used ordinary passenger vehicle class"
+    - "fixed-price platform ordering action"
+    - "actual remuneration basis and payer role"
+    - "separate retail contract and accepted handoff evidence"
+    - "completion and correction status at the declared evidence cut-off"
+    - "direct and upstream supplier boundaries and material inventory gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_completed_case
+    applies_to: "completed_mediation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count each distinct eligible platform-mediated sale and accepted handoff once. A listing, order click, subscription, invoice or vehicle movement alone adds no output."
+  - id: measure_electricity
+    applies_to: "platform_electricity, closeout_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use attributable metered electricity or measured load multiplied by matching logged operating hours. Match period, provider and resource scope before aggregating or attributing shared electricity."
+  - id: measure_hosted_service
+    applies_to: "hosted_compute"
+    required_property_ref:
+      name: "Service time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use the supply's actual attributable compute-instance hours only with a supplier inventory for the same service unit and resource scope. Keep a purchased service hour separate from environmental allocation and output counts."
+process_map:
+  - id: facilitate_order
+    name: "Provide fixed-price marketplace mediation"
+    inclusion: "required"
+    inclusion_condition: "Documented compensated platform engagement and attributable eligible work from activation through order facilitation"
+    role: "Facilitate the eligible dealer-to-consumer order without economic ownership"
+    quantitative_reference: "Per completed_mediation"
+  - id: reconcile_mediation
+    name: "Reconcile completion and disposition"
+    inclusion: "required"
+    inclusion_condition: "Verify the separate sale and handoff and reconcile evidence through the declared cut-off"
+    role: "Verify and count completed mediation, including evidenced corrections"
+    quantitative_reference: "completed_mediation"
+process_inventory:
+  - id: facilitate_order
+    label: "Provide fixed-price marketplace mediation"
+    inputs:
+      product:
+        - row_id: platform_electricity
+          role: "Platform operation electricity"
+          name: "Grid electricity delivered to the platform-operated site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable electricity from platform-operated equipment and premises supplying the declared work. Reconcile common electricity and purchased hosting boundaries before adding exchanges."
+          amount:
+            expression: "Use attributable metered consumption or measured power multiplied by matching logged hours according to cp_platform_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_platform_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_compute
+          role: "Purchased virtual computing"
+          name: "Purchased virtual computing service"
+          flow_type: "product"
+          property_unit: "Service time / h"
+          description: "Include actual documented purchased virtual compute-instance time associated with marketplace work. Link a matching supplier inventory and account separately for material services outside its boundary."
+          amount:
+            expression: "Measure the attributable supplier instance hours on the same capacity and service basis as the linked inventory according to cp_hosted_compute."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hosted_compute
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_mediation
+    label: "Reconcile completion and disposition"
+    inputs:
+      product:
+        - row_id: closeout_electricity
+          role: "Closeout electricity"
+          name: "Grid electricity delivered to the platform reconciliation site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include separately attributable platform electricity for verifying completion, compensation evidence and corrections. Reconcile electricity already allocated to the active platform workload."
+          amount:
+            expression: "Use attributable metered consumption or measured power multiplied by matching logged hours according to cp_closeout_power."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_closeout_power
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_mediation
+          role: "Completed compensated intermediation"
+          name: "Completed compensated used passenger vehicle retail mediation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the independently supplied mediation when its actual role and compensation are evidenced, the separate retail sale and accepted handoff reconcile, and the final status at the evidence cut-off is eligible. Preserve the latest verified disposition of the same case."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - unsd-cpc3-intermediation
+                - mo-sc93984
+                - ebay-10k-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "provider and upstream supply"
+    rule: "Subdivide by supplier, marketplace scope and actual work. Assign exclusive resources directly and reconcile embedded supplier resources. Keep independent advertising, principal sales, carrier transport and related service inventories separate."
+    source_ids:
+      - unsd-cpc3-intermediation
+      - mo-sc93984
+      - ebay-10k-2011
+      - ghgp-product-standard
+  - rule_id: allocate_shared
+    applies_to: "shared compute, energy and support"
+    rule: "Allocate measured shared resources on documented causal physical drivers such as matched compute-instance use or time attributable to comparable resource use. Use a positive total over all uses of the measured resource and reconcile assigned and unassigned portions. Report uncertainty for material shared resources. Sale value and fees supply no physical allocation factors."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: allocate_cohort
+    applies_to: "closed eligible cohort and corrections"
+    rule: "Include the attributable work of unsuccessful or reversed attempts from the same in-scope cohort and keep their output count at zero. Charge each revision or relisting to its verified origin, including work in the same cohort only once. Separate independently supplied returns and repair and keep verified excluded cases outside the cohort boundary."
+    source_ids:
+      - ebay-10k-2011
+      - usndca-doc70-2014
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_platform_power
+      process_id: "facilitate_order"
+      flow_role: "platform_electricity"
+      record_type: "Platform meter and workload records"
+      raw_fields: "Meter and workload references, measured electricity or measured load and matched time, provider and supplier boundaries, shared load"
+      collection_method: "Reconcile platform operation to actual eligible work and attribute the exclusive and shared electricity once"
+      unit: "kWh"
+      frequency: "Each resource reporting period"
+      temporal_coverage: "Actual periods of attributable platform operation"
+      site_scope: "Platform electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load record and documented workload or other physical driver"
+    - protocol_id: cp_hosted_compute
+      process_id: "facilitate_order"
+      flow_role: "hosted_compute"
+      record_type: "Supplier workload and resource boundary records"
+      raw_fields: "Supplier and workload keys, same-class attributable running instance hours, resource coverage, allocation and overlaps"
+      collection_method: "Reconcile resource use to supplier data for the actual service class and aggregate only matching units and resource coverage"
+      unit: "h"
+      frequency: "Each relevant supplier period"
+      temporal_coverage: "Actual hosting window included in the case or cohort"
+      site_scope: "Supplier region and service scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual usage record and linked upstream inventory using the same basis"
+    - protocol_id: cp_closeout_power
+      process_id: "reconcile_mediation"
+      flow_role: "closeout_electricity"
+      record_type: "Closeout work and meter records"
+      raw_fields: "De-identified case or cohort key, electricity or measured load and time, closeout work coverage, overlaps"
+      collection_method: "Attribute evidenced closeout electricity and cross-check the platform operation and supplier resource boundaries"
+      unit: "kWh"
+      frequency: "Each relevant closeout reporting period"
+      temporal_coverage: "Actual closeout work through the declared evidence cut-off"
+      site_scope: "Platform electricity supply region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or measured load and attribution records"
+    - protocol_id: cp_completion
+      process_id: "reconcile_mediation"
+      flow_role: "completed_mediation"
+      record_type: "Linked platform, dealer, handoff and compensation records"
+      raw_fields: "De-identified case key, eligible roles and used vehicle class evidence, evidence of ordering action, independent sale and handoff, payer role and applicable fee or compensated agreement, correction status and evidence cut-off"
+      collection_method: "Reconcile independently traceable platform action, separate sale and accepted handoff to the compensated engagement and latest eligible disposition. Deduplicate actions and corrections."
+      unit: "Item(s)"
+      frequency: "Each closure or evidenced correction"
+      temporal_coverage: "Engagement through the declared reconciliation cut-off"
+      site_scope: "Domestic market and scoped provider roles"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched engagement, dealer and handoff evidence and compensated service record"
+  calculation_rules:
+    - id: count_completed_mediation
+      applies_to: "completed_mediation"
+      rule: "Count 1 for each distinct eligible completed case at the evidence cut-off. Count zero for known non-completions and confirmed reversals. Retain unresolved cases as unknown and reconcile any later evidenced change to the original cohort."
+      inputs:
+        - "cp_completion and evidence of compensated scope"
+        - ordering
+        - "sale and accepted handoff"
+      output: "Distinct eligible completed output count in Item(s)"
+      source_ids:
+        - mo-sc93984
+        - ebay-10k-2011
+        - usndca-doc70-2014
+    - id: calculate_electricity
+      applies_to: "platform_electricity, closeout_electricity"
+      rule: "Sum compatible non-overlapping attributable meter totals, or measured kW multiplied by corresponding logged hours. For shared electricity multiply exclusive common consumption by the evidenced causal driver share."
+      inputs:
+        - cp_platform_power
+        - "cp_closeout_power and physical allocation records"
+      output: "Attributable kWh by exchange and supply"
+      source_ids:
+        - ghgp-product-standard
+    - id: normalize_inventory
+      applies_to: "all inventory rows"
+      rule: "Sum the evidenced quantities for each separate flow and supply scope. Divide each total once by the positive number of distinct completed mediations for the matching case or closed cohort."
+      inputs:
+        - "Validated physical inventory totals"
+        - "allocation records and cp_completion"
+      output: "Each exchange quantity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_transaction
+      applies_to: "completed_mediation"
+      requirement: "Confirm independent platform and dealer roles, eligibility and same-case links across order, contract, handoff and disposition. A sale listing or gross marketplace completion marker alone is insufficient."
+      evidence: "cp_completion and independently matched platform, dealer and handoff records"
+    - id: quality_remuneration
+      applies_to: "completed_mediation"
+      requirement: "Record the actual applicable fee or compensated agreement and evidenced payer role. Reconcile waived charges and credits and verify continuing contract coverage where applicable."
+      evidence: "Period-specific fee, invoice or compensated agreement and case attribution"
+    - id: quality_inventory
+      applies_to: "all inventory rows"
+      requirement: "Verify measurement period, geography, physical basis and supplier overlap. Distinguish measured values, permitted estimates, confirmed absence and unresolved quantities. Report material incomplete inventory."
+      evidence: "Physical records, compatible supply and allocation reconciliation"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "facilitate_order"
+    rule: "Require fixed-price domestic professional-dealer-to-consumer retail mediation of a used ordinary passenger vehicle. Verify independent compensated platform supply, the platform's role in placing the order and the dealer's principal status."
+    source_ids:
+      - unsd-cpc3-85528
+      - unsd-cpc3-intermediation
+      - mo-sc93984
+      - ebay-motors-2010
+  - rule_id: validate_completed_count
+    applies_to: "completed_mediation"
+    rule: "Require 1 Item(s) for one eligible reconciled mediation and link the executed sale, final handoff, remuneration basis and correction state. An unresolved case cannot be counted. Disclose any unclosed eligible attempts and use a positive reconciled denominator."
+    source_ids:
+      - mo-sc93984
+      - ebay-10k-2011
+      - usndca-doc70-2014
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Verify separate resource coverage, compatible units and a documented physical allocation driver for shared use. Flag duplicated supplier burdens, financial substitutions and unresolved material quantities."
+    source_ids:
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Environmental inventory for one completed compensated fixed-price used passenger vehicle retail mediation"
+  downstream_use: "background_dataset"
+  allowed_use: "Model comparable third-party dealer-to-consumer passenger vehicle mediation with matched marketplace route, closure evidence, supply and geography"
+  excluded_use: "Vehicle or dealer lifecycle, wholesale or principal sales, standalone listing, financing, transport, claims about vehicle condition, and attribution of consumer identifiers"
+  required_metadata: "De-identified reference qualifiers, eligibility and compensation basis, aggregate disposition and corrections, actual resource scope and supplier boundary"
+  required_quality_disclosure: "Missing physical data, flow identities, allocation, cut-offs and supplier overlap, and whether the result represents one case or a comparable closed cohort"
+  update_trigger: "Change in compensated terms, platform or dealer role, closure evidence, supplier resource coverage or allocation drivers"
+data_sources:
+  - id: "unsd-cpc3-85528"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 271, 322, 329, 332 and 451, classes 4911, 6228 and 8552 and subclasses 49113, 62281 and 85528. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451"
+    used_for: "Passenger vehicle category, specialized retail product scope for used goods, and distinct goods intermediation"
+  - id: "unsd-cpc3-intermediation"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Introduction, paragraphs 33 and 96, PDF pp. 19 and 40. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Introduction.pdf#page=40"
+    used_for: "Compensated transaction facilitation and intermediary's separate economic role"
+  - id: "mo-sc93984"
+    type: "literature"
+    reference: "Supreme Court of Missouri, SC93984, 24 February 2015, Factual and Procedural Background, pp. 2–4, original opinion reproduced by Justia. https://law.justia.com/cases/missouri/supreme-court/2015/sc93984.html"
+    used_for: "Historical fixed-price ordering, independent dealer sale, handoff and registration"
+  - id: "ebay-10k-2011"
+    type: "literature"
+    reference: "eBay Inc., FY2011 Form 10-K, Part I Item 1 Marketplaces and Part II Item 7 Net Revenues. https://www.sec.gov/Archives/edgar/data/1065088/000106508812000006/ebay2011q4_10k.htm"
+    used_for: "Historical marketplace, motors category, fee types and difference between successfully closed listings and consummated transactions"
+  - id: "ebay-motors-2010"
+    type: "literature"
+    reference: "eBay, 2010 Spring Seller Update, eBay Motors Vehicles Fee Update, Highlights and Frequently Asked Questions, effective 30 March 2010. https://pages.ebay.com/sellerinformation/news/VehiclesFeeUpdate2010.html"
+    used_for: "Historical independent vehicle marketplace and distinction between insertion and successful listing fees"
+  - id: "usndca-doc70-2014"
+    type: "literature"
+    reference: "U.S. District Court for the Northern District of California, No. 5:12-cv-04005-EJD, Docket 70, 30 June 2014, pp. 2–3, order on motion to dismiss reproduced by Justia. https://law.justia.com/cases/federal/district-courts/california/candce/5%3A2012cv04005/257606/70/"
+    used_for: "Procedural account of a separate paid listing dispute in which a marketplace action was alleged to have occurred without a sale"
+  - id: "vroom-declaration-2024"
+    type: "literature"
+    reference: "Vroom chief restructuring officer declaration filed in U.S. Bankruptcy Court for the Southern District of Texas, No. 24-90571, Docket 10, 13 November 2024, p. 8, paragraph 14. https://bankruptcy-proxy-api.dowjones.ai/cases/Texas_Southern_Bankruptcy_Court/9--24-bk-90571/Vroom_Inc/docs/10.pdf#page=8"
+    used_for: "Separately corroborates Texas Direct Auto's used-vehicle dealer activity on eBay at its 2015 acquisition, with no case-specific remuneration or ownership inference"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Resource coverage, data collection, physical allocation and disclosure"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:bbd75cc49668769af0dbfda99b069cf52387f37299d059f2fdb1ffc173608509"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6789"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6789
+          line: 58
+          column: 1
+        end:
+          offset: 9516
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented engagement of a non-owning platform to facilitate an eligible fixed-price domestic used passenger vehicle sale under applicable compensated terms |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Platform-side ordering and transaction work attributable to the mediation and reconciliation of dealer sale, handoff and compensation evidence |\n| recursive_input_rule | Link each bounded supplier component once. Subdivide the platform's own workload and purchased operations before linking compatible upstream inventories. Avoid representing an input by a complete mediation service. |\n| upstream_dataset_requirement | Align direct electricity and any purchased resource inventory to actual geography, service unit, time and allocation scope. Reconcile supplier-covered energy, assets and support. |\n| disclosure | Preserve role and remuneration evidence in authorized records. Disclose non-identifying route, case or cohort boundary, accepted output counts, relevant corrections, geographic inventory scope, allocation and material gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_roles` | facilitate_order | Include the work of the platform for the eligible direct dealer-consumer sale. Verify the provider's non-owning role and the independent dealer's principal role. Separate wholesale, direct platform sales and standalone advertising. | `unsd-cpc3-intermediation` `unsd-cpc3-85528` `mo-sc93984` |\n| `boundary_order` | facilitate_order | Include attributable digital listing work within the mediation engagement, fixed-price order facilitation, and compatible purchased hosting. Separate independently supplied listings or media impressions and generic platform operations outside the declared scope. | `ebay-10k-2011` `ebay-motors-2010` `ghgp-product-standard` |\n| `boundary_closeout` | reconcile_mediation | Include attributable platform reconciliation of the executed sale and accepted handoff, compensated basis and documented corrections within the evidence cut-off. Use dealer and handoff records to verify completion and leave the dealer vehicle inventory, carrier transport, lending or payment services, and vehicle use outside the platform supply boundary. | `mo-sc93984` `ebay-10k-2011` `ghgp-product-standard` |\n| `boundary_data` | all stages | Use authorized underlying records to substantiate the service. Publish de-identified counts, attribution and evidence scope. Keep buyer identifiers, vehicle-specific details and financial values out of the published inventory. | `mo-sc93984` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 303
+              line: 9
+              column: 59
+          text: "# Online retail intermediation for used passenger vehicles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6789
+              line: 58
+              column: 1
+            end:
+              offset: 6810
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14169"
+      family: "allocation"
+      span:
+        start:
+          offset: 14169
+          line: 165
+          column: 1
+        end:
+          offset: 15604
+          line: 173
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | provider and upstream supply | Subdivide by supplier, marketplace scope and actual work. Assign exclusive resources directly and reconcile embedded supplier resources. Keep independent advertising, principal sales, carrier transport and related service inventories separate. | `unsd-cpc3-intermediation` `mo-sc93984` `ebay-10k-2011` `ghgp-product-standard` |\n| `allocate_shared` | shared compute, energy and support | Allocate measured shared resources on documented causal physical drivers such as matched compute-instance use or time attributable to comparable resource use. Use a positive total over all uses of the measured resource and reconcile assigned and unassigned portions. Report uncertainty for material shared resources. Sale value and fees supply no physical allocation factors. | `ghgp-product-standard` |\n| `allocate_cohort` | closed eligible cohort and corrections | Include the attributable work of unsuccessful or reversed attempts from the same in-scope cohort and keep their output count at zero. Charge each revision or relisting to its verified origin, including work in the same cohort only once. Separate independently supplied returns and repair and keep verified excluded cases outside the cohort boundary. | `ebay-10k-2011` `usndca-doc70-2014` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 303
+              line: 9
+              column: 59
+          text: "# Online retail intermediation for used passenger vehicles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14169
+              line: 165
+              column: 1
+            end:
+              offset: 14209
+              line: 165
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21767"
+      family: "validation"
+      span:
+        start:
+          offset: 21767
+          line: 202
+          column: 1
+        end:
+          offset: 22871
+          line: 210
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | facilitate_order | Require fixed-price domestic professional-dealer-to-consumer retail mediation of a used ordinary passenger vehicle. Verify independent compensated platform supply, the platform's role in placing the order and the dealer's principal status. | `unsd-cpc3-85528` `unsd-cpc3-intermediation` `mo-sc93984` `ebay-motors-2010` |\n| `validate_completed_count` | completed_mediation | Require 1 Item(s) for one eligible reconciled mediation and link the executed sale, final handoff, remuneration basis and correction state. An unresolved case cannot be counted. Disclose any unclosed eligible attempts and use a positive reconciled denominator. | `mo-sc93984` `ebay-10k-2011` `usndca-doc70-2014` |\n| `validate_inventory` | all inventory rows | Verify separate resource coverage, compatible units and a documented physical allocation driver for shared use. Flag duplicated supplier burdens, financial substitutions and unresolved material quantities. | `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 303
+              line: 9
+              column: 59
+          text: "# Online retail intermediation for used passenger vehicles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21767
+              line: 202
+              column: 1
+            end:
+              offset: 21789
+              line: 202
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_6789"
+      source_span:
+        start:
+          offset: 8055
+          line: 73
+          column: 1
+        end:
+          offset: 8388
+          line: 73
+          column: 334
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_order"
+      identity_kind: "explicit"
+      unit_id: "normative_6789"
+      source_span:
+        start:
+          offset: 8389
+          line: 74
+          column: 1
+        end:
+          offset: 8754
+          line: 74
+          column: 366
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_6789"
+      source_span:
+        start:
+          offset: 8755
+          line: 75
+          column: 1
+        end:
+          offset: 9213
+          line: 75
+          column: 459
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_data"
+      identity_kind: "explicit"
+      unit_id: "normative_6789"
+      source_span:
+        start:
+          offset: 9214
+          line: 76
+          column: 1
+        end:
+          offset: 9514
+          line: 76
+          column: 301
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_14169"
+      source_span:
+        start:
+          offset: 14282
+          line: 169
+          column: 1
+        end:
+          offset: 14662
+          line: 169
+          column: 381
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_14169"
+      source_span:
+        start:
+          offset: 14663
+          line: 170
+          column: 1
+        end:
+          offset: 15125
+          line: 170
+          column: 463
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_14169"
+      source_span:
+        start:
+          offset: 15126
+          line: 171
+          column: 1
+        end:
+          offset: 15602
+          line: 171
+          column: 477
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_21767"
+      source_span:
+        start:
+          offset: 21862
+          line: 206
+          column: 1
+        end:
+          offset: 22222
+          line: 206
+          column: 361
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_completed_count"
+      identity_kind: "explicit"
+      unit_id: "normative_21767"
+      source_span:
+        start:
+          offset: 22223
+          line: 207
+          column: 1
+        end:
+          offset: 22589
+          line: 207
+          column: 367
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_21767"
+      source_span:
+        start:
+          offset: 22590
+          line: 208
+          column: 1
+        end:
+          offset: 22869
+          line: 208
+          column: 280
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6789"
+      source_span:
+        start:
+          offset: 6789
+          line: 58
+          column: 1
+        end:
+          offset: 6810
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6789"
+      source_span:
+        start:
+          offset: 6838
+          line: 62
+          column: 1
+        end:
+          offset: 7982
+          line: 69
+          column: 241
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14169"
+      source_span:
+        start:
+          offset: 14169
+          line: 165
+          column: 1
+        end:
+          offset: 14209
+          line: 165
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21767"
+      source_span:
+        start:
+          offset: 21767
+          line: 202
+          column: 1
+        end:
+          offset: 21789
+          line: 202
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:bbd75cc49668769af0dbfda99b069cf52387f37299d059f2fdb1ffc173608509"
+  generated_content_sha256: "sha256:6916fab9ee660815525aa4a8561ba22c7c04774a56c22c010cd75aa1bb6ac14a"

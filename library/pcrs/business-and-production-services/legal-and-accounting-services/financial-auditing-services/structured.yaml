@@ -1,10 +1,814 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82210"
-  title: "Financial auditing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.financial-auditing-services"
+  classification_refs: "CPC 3.0 82210, narrower"
+  covered_products: "Independent statutory external audit of one UK-registered private limited company's own annual financial statements, ending in an issued report to its members and controlled file assembly"
+  excluded_products: "Consolidated group audit, component work solely for a group audit, bookkeeping, preparing financial statements, standalone accounting review and agreed-upon procedures, internal or management audit, and separate income tax preparation or filing"
+  representative_product: "Completed entity-level annual statutory external audit with a dated and signed independent auditor's report issued to the members"
+  production_route: "Agree engagement and independence → plan and assess risk → obtain evidence and resolve review points → sign and issue report → assemble and close the audit file"
+  market_state: "Issued report for the agreed annual financial statement scope with documented initial administrative file closeout"
+functional_unit:
+  what: "Produce one completed external statutory audit of the company's own annual financial statements and issue the independent auditor's report to the members"
+  how_much: "One issued audit per legal entity, annual financial reporting period and declared statutory statement scope"
+  how_well: "Audit procedures, reviews and conclusions are documented against the applicable standards. The dated and signed report identifies the audited statements and the actual reporting outcome. The issued version is traceable and the initial audit file assembly is closed."
+  how_long_or_cycle: "One declared annual financial reporting period. Include actual attributable engagement work from agreement and independence checks through signed report issue and documented initial file assembly, including work outside the financial year."
+  reference_flow_link: "issued_statutory_audit"
+system_boundary:
+  rules:
+    - rule_id: boundary_planning
+      applies_to: "statutory_audit"
+      rule: "Include engagement acceptance, independence and terms, risk and materiality planning, and setup of the evidence request and workpaper environment for this audit. Treat client source records and financial statements as evidence. Include the incremental effort to retrieve, clarify and transmit them for this audit."
+      source_ids:
+        - frc-isa300
+        - fcc-statutory-audit-2025
+    - rule_id: boundary_evidence
+      applies_to: "statutory_audit"
+      rule: "Include examination and corroboration, applicable sampling or other selection, workpapers, client inquiries, audit specialists, review, follow-up, attributable rework and the auditor's assessment of the final statements and disclosures. Include work performed at the client site or remotely if attributable. Exclude the client's underlying bookkeeping, preparation and amendment of accounts, ordinary IT operations and later use of statements."
+      source_ids:
+        - fcc-statutory-audit-2025
+        - frc-isa530
+        - frc-isa230
+        - ghgp-product-standard
+    - rule_id: boundary_closeout
+      applies_to: "statutory_audit"
+      rule: "Include opinion formation, final review and communication, report signing and documented issue, and initial administrative file assembly and lock. Record issue and closeout as separate dates. Exclude routine long-term statutory retention after initial assembly and separately commissioned later work. Disclose any post-issue event affecting the output or inventory and trace applicable amendments to the original key."
+      source_ids:
+        - frc-isa230
+        - frc-isa700
+        - frc-isa705
+    - rule_id: boundary_resources
+      applies_to: "statutory_audit"
+      rule: "Screen attributable provider and client office, home, field and hosted activity. Include actual electricity, device manufacture share, hosted audit workpaper resources and attributable field travel when present. Add separately identified atomic exchanges for further relevant resources or wastes, including other travel modes, networks, consumables and relevant direct releases with a supported substance and compartment. Reconcile supplier coverage and distinguish evidenced absence, justified omission and unknown activity."
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Agreed reporting period and entity-level scope, recorded engagement acceptance and independence checks, and access to the client's existing statements and accounting records as they become available"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "One company's own annual statutory external financial statement audit through report issue and initial administrative audit file assembly"
+  recursive_input_rule: "Treat a prior-year audit report as evidence, not an additional current output or a default current input inventory. Where documented prior or shared audit work is used, include only the separable work or share attributable to this engagement under the allocation rules. Reject inseparable group or component work as a standalone dataset."
+  upstream_dataset_requirement: "Match actual energy supply, device production, external hosted services, travel and other material flows to the relevant technology, geography, unit, interval and upstream coverage. Include no inventory already present in another supply or transport dataset."
+  disclosure: "State the reporting year and actual activity dates, issue and file assembly evidence, version and opinion category, separation from group and other services, provider and client contributions, work locations and travel, digital supplier coverage, omissions and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Issued single-entity statutory financial statement audit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "pseudonymous entity identifier and private-company status"
+    - "reporting period start and end"
+    - "entity-only statutory statement scope"
+    - "financial reporting framework"
+    - "applicable audit standards"
+    - "engagement and report version identifiers"
+    - "actual audit outcome"
+    - "report addressee"
+    - "report signature date"
+    - "report issue date"
+    - "initial file assembly date"
+    - "workload by engagement stage"
+    - "division of client and provider responsibilities"
+    - "work mode and sites"
+    - "coverage of shared work and travel and digital services"
+reference_flows:
+  []
+measurement_rules:
+  - id: audit_count
+    applies_to: "issued_statutory_audit"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count each legal entity, annual period and statutory statement scope key once using cp_completion. Multiple copies, draft or superseded versions, amendments for the same key, sampled items and hours are not extra output. Track any attributable replacement effort once under the same key and disclose the dataset cutoff."
+  - id: trip_basis
+    applies_to: "rail_field_trip, petrol_car_field_trip"
+    required_property_ref:
+      name: "Transport performance"
+      uuid: ""
+    required_unit: "passenger-km or vehicle-km by exchange"
+    rule: "Count actual legs once. Use traveller count with leg distance for rail. Count vehicle distance once for a shared car and allocate the vehicle trip across the served engagements. Match each amount to an upstream dataset with the same mode and transport basis."
+process_map:
+  - id: statutory_audit
+    name: "Conduct and report on the entity's annual statutory audit"
+    inclusion: "required"
+    inclusion_condition: "Record actual engagement acceptance, planning, evidence work, review, report issue and initial file assembly by stage"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: statutory_audit
+    label: "Conduct and report on the entity's annual statutory audit"
+    inputs:
+      product:
+        - row_id: work_electricity
+          role: "Worksite electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable electricity at provider and client sites and home workstations. Reconcile endpoint meters, office meters and supplier inventories. Use a separate exchange for each distinct supply technology or geography."
+          amount:
+            expression: "Attributable metered or calculated electricity from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_share
+          role: "Laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Include when a laptop is used and its manufacture is outside supplied inventories. Select the manufacturing inventory for the device and split other device types into distinct exchanges. Count operating electricity through its actual supply once."
+          amount:
+            expression: "Attributable manufacturing inventory share from cp_device."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_device
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_workpapers
+          role: "Hosted audit workpaper application"
+          name: "Hosted audit workpaper application service"
+          flow_type: "product"
+          property_unit: "Tenant service time / tenant-month"
+          description: "Include when an external supplier hosts the secure audit workpaper application. This row uses a supplier inventory for one tenant-month with documented coverage. If the supplier inventory has a different unit or separate measured components, model those actual units and components as distinct exchanges. For on-premises use, screen its electricity and equipment as separate exchanges. Sufficient activity and coverage evidence is required to quantify a share."
+          amount:
+            expression: "Attributable tenant service share from cp_host for the covered supplier interval."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_host
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: rail_field_trip
+          role: "Passenger rail field visit"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger transport performance / passenger-km"
+          description: "Use for an actual rail leg to carry out included audit duties. Split rail supplies when the verified dataset requires different technology or regional coverage."
+          amount:
+            expression: "Attributable rail passenger-distance from cp_rail."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_rail
+              source_ids:
+                - ghgp-product-standard
+                - ghgp-business-travel
+            ranges: []
+        - row_id: petrol_car_field_trip
+          role: "Petrol passenger-car field visit"
+          name: "Petrol passenger-car transport service"
+          flow_type: "product"
+          property_unit: "Vehicle transport performance / vehicle-km"
+          description: "Use for an actual petrol car leg with a verified vehicle-distance inventory covering operations and its declared upstream scope. Record other powertrains separately. Where actual fuel or electricity is modelled directly, use its specific exchanges and reconcile or replace overlapping parts of the vehicle-distance inventory."
+          amount:
+            expression: "Attributable petrol passenger-car vehicle distance from cp_car."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_car
+              source_ids:
+                - ghgp-product-standard
+                - ghgp-business-travel
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: issued_statutory_audit
+          role: "Issued entity-level statutory audit"
+          name: "Issued single-entity statutory financial statement audit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Require the report issued to the company's members and an engagement record identifying the same signed version and the closeout. Record the report outcome and retain separate comparison groups where the audit scope, qualifications or disclaimer are materially different."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - fcc-statutory-audit-2025
+                - frc-isa700
+                - frc-isa705
+                - frc-isa230
+                - uk-act-audit-signature
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_engagements
+    applies_to: "statutory_audit"
+    rule: "Subdivide actual activities by audit key and stage before allocating. Assign attributable third-party specialist and client response work once. Allocate shared procedures reused for other audits or non-audit services only from contemporaneous records that show what work each service uses. Identify and reconcile shared group-level work across engagement records. Exclude group-only work and place unresolved material shared work under review."
+    source_ids:
+      - ghgp-product-standard
+      - frc-isa230
+  - rule_id: resource_allocation
+    applies_to: "work_electricity, laptop_share, hosted_workpapers, rail_field_trip, petrol_car_field_trip"
+    rule: "Directly attribute measured activity where possible. For each shared site, device, supplier component or trip, use a documented physical driver for the same resource and interval. Use recorded time only where it represents the resource driver or measured equipment operating state. For shared travel, allocate one trip across its documented audit purposes. Record the covered total, all recipient shares and the excluded share. Reject fee, wage, billed seats and financial balance as physical drivers."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+  - rule_id: single_output
+    applies_to: "issued_statutory_audit"
+    rule: "Treat workpapers, required communications, samples, report copies and reissued versions for the same key as part of one service. Recognise no co-product for management letters or group support created by required steps of the audit. Separately commissioned outputs require separate records and inventories."
+    source_ids:
+      - fcc-statutory-audit-2025
+      - frc-isa700
+      - frc-isa230
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_completion
+      process_id: "statutory_audit"
+      flow_role: "issued_statutory_audit"
+      record_type: "Terms and engagement register, restricted workpaper metadata and issue and closeout log"
+      raw_fields: "pseudonymous key, period, framework and standards, stage dates, planned and actual procedure types, selection records where used, review or rework status, approved report version and outcome, signatory role, member addressee, signature, issue and assembly dates, amendment status"
+      collection_method: "Cross-check the agreed scope against the report, signature and issue evidence and versioned file assembly record. Record control metadata only. Keep the audit evidence under restricted access."
+      unit: "Item(s)"
+      frequency: "each engagement and report version"
+      temporal_coverage: "acceptance to verified initial file assembly; track amendments by cutoff"
+      site_scope: "auditor and directly supporting client work"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "reconciled engagement key, sign-off, issue and file lock metadata with a protected version locator"
+    - protocol_id: cp_electricity
+      process_id: "statutory_audit"
+      flow_role: "work_electricity"
+      record_type: "Meter, supplier and activity records"
+      raw_fields: "site, supply, metering period, measured electricity or measured device power and time by state, audited engagement and stage, shared-driver totals and supplier overlap"
+      collection_method: "Match measured increments or time in measured operating states. Separate submeter and premises values, then attribute documented shared electricity with the applicable physical driver."
+      unit: "kWh"
+      frequency: "daily activity and each metering interval"
+      temporal_coverage: "actual activities through initial file assembly"
+      site_scope: "provider sites, client support and home work where applicable"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter and time reconciliation, supply geography and boundary"
+    - protocol_id: cp_device
+      process_id: "statutory_audit"
+      flow_role: "laptop_share"
+      record_type: "Asset register, use records and manufacturing inventory"
+      raw_fields: "asset model, usage by engagement and total, actual or substantiated expected lifetime use, manufacturing inventory boundary and uncertainty"
+      collection_method: "Tie device activity to the asset register and calculate the manufacturing share from cumulative use with a documented lifetime basis."
+      unit: "Item(s)"
+      frequency: "per asset and work interval"
+      temporal_coverage: "actual device use through initial file assembly"
+      site_scope: "sites where the device is used"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "manufacture-only upstream inventory and traceable lifetime and use basis"
+    - protocol_id: cp_host
+      process_id: "statutory_audit"
+      flow_role: "hosted_workpapers"
+      record_type: "Supplier inventory and secure workspace activity metadata"
+      raw_fields: "supplier and tenant identifier, hosting region, interval, applicable components and units, engagement and total compute or storage activity, infrastructure and backup coverage"
+      collection_method: "Link the actual component activity to the supplier's declared tenant-period inventory. Verify location and coverage for operating electricity, equipment, processing, storage and backup and keep different component shares separate."
+      unit: "tenant-month"
+      frequency: "each provider interval"
+      temporal_coverage: "actual covered workspace use through initial file assembly"
+      site_scope: "supplier region and included workspace"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "scope statement and attributable-to-total activity reconciliation"
+    - protocol_id: cp_rail
+      process_id: "statutory_audit"
+      flow_role: "rail_field_trip"
+      record_type: "Ticket, itinerary and work log"
+      raw_fields: "unique leg, date, rail mode and route, actual leg distance, number of travellers, engagement purpose and shared allocation evidence"
+      collection_method: "Reconcile ticketed and actually travelled legs to the recorded visit and count each travelled passenger leg once."
+      unit: "passenger-km"
+      frequency: "each leg"
+      temporal_coverage: "actual engagement fieldwork"
+      site_scope: "actual itinerary"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "trip ledger, ticket or route evidence and work log"
+    - protocol_id: cp_car
+      process_id: "statutory_audit"
+      flow_role: "petrol_car_field_trip"
+      record_type: "Vehicle and mileage log plus work log"
+      raw_fields: "unique leg, date, car powertrain, travelled distance, passengers, engagement purpose and shared allocation evidence"
+      collection_method: "Trace actual vehicle mileage per leg to the audit visit. Record car sharing and remove duplicate mileage claims before attributing the trip."
+      unit: "vehicle-km"
+      frequency: "each leg"
+      temporal_coverage: "actual engagement fieldwork"
+      site_scope: "actual itinerary"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "mileage evidence, vehicle type and allocation record"
+  calculation_rules:
+    - id: count_outputs
+      applies_to: "issued_statutory_audit"
+      rule: "Count one unique key when an eligible signed report is issued and initial file assembly is evidenced. Reconcile any amended report with the original key and preserve one counted output."
+      inputs:
+        - cp_completion
+      output: "positive count of completed, issued audits"
+      source_ids:
+        - frc-isa700
+        - uk-act-audit-signature
+        - frc-isa230
+    - id: attribute_resources
+      applies_to: "work_electricity, laptop_share, hosted_workpapers"
+      rule: "Add directly attributable quantities to the nonoverlapping shared resource totals multiplied by the engagement's covered driver share for the same component and interval. For laptops, use attributable lifetime workload fraction on the manufacturing inventory. Require a positive and reconciled total and disclose any extrapolated lifetime use."
+      inputs:
+        - cp_electricity
+        - cp_device
+        - cp_host
+        - "measured resource and driver totals"
+      output: "resource amount attributed to the audit key"
+      source_ids:
+        - itu-ict-lca-2024
+        - ghgp-product-standard
+    - id: attribute_trips
+      applies_to: "rail_field_trip, petrol_car_field_trip"
+      rule: "For actual rail legs, multiply travelled leg distance by included traveller count and apply the attributable share. For each car leg, multiply travelled vehicle distance by the engagement share once. Sum in the matched mode and unit separately."
+      inputs:
+        - cp_rail
+        - cp_car
+        - "leg distances and recorded shares"
+      output: "travel quantities attributed to the audit key"
+      source_ids:
+        - ghgp-product-standard
+        - ghgp-business-travel
+    - id: normalize_engagements
+      applies_to: "all inventory rows"
+      rule: "For one audit use its attributed total by exchange. For an intentionally grouped dataset, first demonstrate comparable service scope and resource coverage, then divide each matching exchange total by the positive count of unique eligible audits. Declare the scope, workload and outcome mix and never normalize using fees, counts of sampled items or audit hours."
+      inputs:
+        - cp_completion
+        - "attributed quantities"
+        - "scope and outcome records"
+      output: "quantities per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_engagement
+      applies_to: "issued_statutory_audit"
+      requirement: "Check traceability from agreed scope and audit stages through issue, report version and initial closeout. Record documented selection approach and actual testing workload when available, including other risk-based selection where sampling is not used. Include actual rework and identify evidence gaps. Publish no client workpapers or identifiable account records."
+      evidence: "cp_completion, access-controlled workpaper index, review logs and release metadata"
+    - id: quality_resources
+      applies_to: "all inventory rows"
+      requirement: "Match supplier boundary, timing, technology, geography and units. Reconcile site, system and trip records to the engagement activity window. Keep evidenced zero use distinct from unknown quantities and disclose material gaps and effects on results."
+      evidence: "cp_electricity, cp_device, cp_host, cp_rail, cp_car and completeness screen"
+    - id: quality_comparability
+      applies_to: "issued_statutory_audit"
+      requirement: "Compare only audits with comparable statement scope, size and risk-related workload, reporting outcome, scope changes, work mode and site, and included physical systems. Report start and end dates and account for setup, interim work, follow-up and rework."
+      evidence: "agreed scope, metadata, stage records and disclosed comparison groups"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "statutory_audit"
+    rule: "Require one UK-registered private limited company, its own annual financial statements, the applicable statutory and standards basis, and an independent report to its members. Reject consolidated or component-only products and indistinguishable accounting, internal audit, non-audit review or tax bundles."
+    source_ids:
+      - unsd-cpc3-audit
+      - uk-act-audit-report
+      - frc-isa700
+      - fcc-statutory-audit-2025
+  - rule_id: validate_count
+    applies_to: "issued_statutory_audit"
+    rule: "Require 1 Item(s) at issued_statutory_audit, matching the entity, period and statutory statement scope in the signed report, documented issue and initial administrative file closeout. Require version, actual opinion category or disclaimer and evidence of applicable review. Do not count drafts, unsigned or unissued work, duplicate keys, copies or replacements."
+    source_ids:
+      - uk-act-audit-signature
+      - frc-isa700
+      - frc-isa705
+      - frc-isa230
+  - rule_id: validate_inventory
+    applies_to: "all inventory rows"
+    rule: "Require traceable activity and matching upstream units, reconcile allocated resource shares, check repeat trips, nested meters, duplicate supplier coverage and shared audit work, and distinguish unknown or omitted inputs from verified absence. Unresolved material quantities or allocations prevent a complete inventory claim."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+published_dataset_profile:
+  dataset_role: "Statutory external financial statement audit service inventory"
+  downstream_use: "background_dataset"
+  allowed_use: "Model a purchased standalone UK private-company statutory audit with comparable scope, workload, work mode, reporting outcome and upstream coverage"
+  excluded_use: "Group audit, internal audit, other assurances, non-audit services, fee-based footprinting, audit-quality or legal-compliance conclusions and the audited company's own production footprint"
+  required_metadata: "Reference qualifiers, pseudonymous audit key, applicable standards, versioned issue and completion evidence, workload and stage scope, supplier and physical inventory boundaries"
+  required_quality_disclosure: "Relevant omissions, unsupported or unavailable measures, proportions and allocation driver limitations, report changes, timing, uncertainty and limits of comparison"
+  update_trigger: "Change to audit requirements, statement scope or engagement strategy, fieldwork and staffing model, digital system or supplier coverage, or attributed physical resource use"
+data_sources:
+  - id: "unsd-cpc3-audit"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, p. 411, subclass 82210. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=411"
+    used_for: "Classification, examination of accounting records and evidence for an opinion, and exclusions for accounting review and management audits."
+  - id: "fcc-statutory-audit-2025"
+    type: "literature"
+    reference: "FCC Environment Developments Limited, Annual report and financial statements for the year ended 31 December 2025, directors' responsibilities p. 6, independent auditor's report pp. 7–9 and notes 4–6 on p. 17, Companies House filing. https://find-and-update.company-information.service.gov.uk/company/10325758/filing-history/MzU0NTcwMzkzMWFkaXF6a2N4/document"
+    used_for: "Actual entity-level report, addressee, dated signatory attribution and reported procedures. The notes distinguish the separate company audit and indicate that a fellow group company met the fee. No environmental quantities or travel records."
+  - id: "uk-act-audit-report"
+    type: "standard"
+    reference: "Companies Act 2006, s. 495. https://www.legislation.gov.uk/ukpga/2006/46/section/495"
+    used_for: "Statutory report to company members and its underlying annual accounts."
+  - id: "uk-act-audit-signature"
+    type: "standard"
+    reference: "Companies Act 2006, s. 503. https://www.legislation.gov.uk/ukpga/2006/46/section/503"
+    used_for: "Name, signature and report date requirements."
+  - id: "uk-act-published-copy"
+    type: "standard"
+    reference: "Companies Act 2006, s. 505. https://www.legislation.gov.uk/ukpga/2006/46/section/505"
+    used_for: "Distinction between signatory attribution in published copies and the required signed report."
+  - id: "frc-isa300"
+    type: "standard"
+    reference: "FRC, ISA (UK) 300, Planning an Audit of Financial Statements, paras. 5–12. https://www.frc.org.uk/library/standards-codes-policy/audit-assurance-and-ethics/auditing-standards/isa-uk-300/"
+    used_for: "Preliminary engagement activities, strategy, plan and documentation."
+  - id: "frc-isa530"
+    type: "standard"
+    reference: "FRC, ISA (UK) 530, Audit Sampling, paras. 6–15. https://www.frc.org.uk/library/standards-codes-policy/audit-assurance-and-ethics/auditing-standards/isa-uk-530/"
+    used_for: "Workload and documentation when sampling is actually used. No universal sample size or evidence of statistical sampling in the FCC example."
+  - id: "frc-isa230"
+    type: "standard"
+    reference: "FRC, ISA (UK) 230, Audit Documentation, paras. 7–16 and related application material. https://www.frc.org.uk/library/standards-codes-policy/audit-assurance-and-ethics/auditing-standards/isa-uk-230/"
+    used_for: "Reviewable workpapers, significant matters and final audit file assembly after the report date."
+  - id: "frc-isa700"
+    type: "standard"
+    reference: "FRC, ISA (UK) 700, Forming an Opinion and Reporting on Financial Statements. Apply the edition effective for the reporting period or document permissible early adoption. https://www.frc.org.uk/library/standards-codes-policy/audit-assurance-and-ethics/auditing-standards/isa-uk-700/"
+    used_for: "Opinion formation, report contents, addressee and issue controls."
+  - id: "frc-isa705"
+    type: "standard"
+    reference: "FRC, ISA (UK) 705, Modifications to the Opinion in the Independent Auditor's Report. https://www.frc.org.uk/library/standards-codes-policy/audit-assurance-and-ethics/auditing-standards/isa-uk-705/"
+    used_for: "Scope of qualified or adverse opinions and disclaimers as different report outcomes."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Functional unit, boundary, activity collection and allocation by subdivision and documented physical relationships. Greenhouse gas method with no audit-specific quantities."
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410 (11/2024), clauses 7.2.3.5 and 7.3.3.9 and Annex E. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT device and service boundaries, shared infrastructure and supplier inventories. No audit-specific device, platform or workload factors."
+  - id: "ghgp-business-travel"
+    type: "method_factor"
+    reference: "WRI/WBCSD, Technical Guidance for Calculating Scope 3 Emissions, Category 6, pp. 81–84. https://ghgprotocol.org/sites/default/files/2022-12/Chapter6.pdf"
+    used_for: "Trip distance, mode, vehicle type and vehicle- versus passenger-distance activity collection. No default travel or environmental factors are adopted here."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:fdb80a167fe47faf6eff075ac7be6a2933befdb00149516a0d3f601bbe9e7ce0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6132"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6132
+          line: 56
+          column: 1
+        end:
+          offset: 9775
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Agreed reporting period and entity-level scope, recorded engagement acceptance and independence checks, and access to the client's existing statements and accounting records as they become available |\n| starting_condition_role | foreground_start |\n| product_classification_scope | One company's own annual statutory external financial statement audit through report issue and initial administrative audit file assembly |\n| recursive_input_rule | Treat a prior-year audit report as evidence, not an additional current output or a default current input inventory. Where documented prior or shared audit work is used, include only the separable work or share attributable to this engagement under the allocation rules. Reject inseparable group or component work as a standalone dataset. |\n| upstream_dataset_requirement | Match actual energy supply, device production, external hosted services, travel and other material flows to the relevant technology, geography, unit, interval and upstream coverage. Include no inventory already present in another supply or transport dataset. |\n| disclosure | State the reporting year and actual activity dates, issue and file assembly evidence, version and opinion category, separation from group and other services, provider and client contributions, work locations and travel, digital supplier coverage, omissions and uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_planning` | statutory_audit | Include engagement acceptance, independence and terms, risk and materiality planning, and setup of the evidence request and workpaper environment for this audit. Treat client source records and financial statements as evidence. Include the incremental effort to retrieve, clarify and transmit them for this audit. | `frc-isa300` `fcc-statutory-audit-2025` |\n| `boundary_evidence` | statutory_audit | Include examination and corroboration, applicable sampling or other selection, workpapers, client inquiries, audit specialists, review, follow-up, attributable rework and the auditor's assessment of the final statements and disclosures. Include work performed at the client site or remotely if attributable. Exclude the client's underlying bookkeeping, preparation and amendment of accounts, ordinary IT operations and later use of statements. | `fcc-statutory-audit-2025` `frc-isa530` `frc-isa230` `ghgp-product-standard` |\n| `boundary_closeout` | statutory_audit | Include opinion formation, final review and communication, report signing and documented issue, and initial administrative file assembly and lock. Record issue and closeout as separate dates. Exclude routine long-term statutory retention after initial assembly and separately commissioned later work. Disclose any post-issue event affecting the output or inventory and trace applicable amendments to the original key. | `frc-isa230` `frc-isa700` `frc-isa705` |\n| `boundary_resources` | statutory_audit | Screen attributable provider and client office, home, field and hosted activity. Include actual electricity, device manufacture share, hosted audit workpaper resources and attributable field travel when present. Add separately identified atomic exchanges for further relevant resources or wastes, including other travel modes, networks, consumables and relevant direct releases with a supported substance and compartment. Reconcile supplier coverage and distinguish evidenced absence, justified omission and unknown activity. | `itu-ict-lca-2024` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 170
+              line: 8
+              column: 1
+            end:
+              offset: 250
+              line: 8
+              column: 81
+          text: "# Statutory external audit of a UK private company's annual financial statements"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6132
+              line: 56
+              column: 1
+            end:
+              offset: 6153
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15864"
+      family: "allocation"
+      span:
+        start:
+          offset: 15864
+          line: 194
+          column: 1
+        end:
+          offset: 17584
+          line: 202
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_engagements` | statutory_audit | Subdivide actual activities by audit key and stage before allocating. Assign attributable third-party specialist and client response work once. Allocate shared procedures reused for other audits or non-audit services only from contemporaneous records that show what work each service uses. Identify and reconcile shared group-level work across engagement records. Exclude group-only work and place unresolved material shared work under review. | `ghgp-product-standard` `frc-isa230` |\n| `resource_allocation` | work_electricity, laptop_share, hosted_workpapers, rail_field_trip, petrol_car_field_trip | Directly attribute measured activity where possible. For each shared site, device, supplier component or trip, use a documented physical driver for the same resource and interval. Use recorded time only where it represents the resource driver or measured equipment operating state. For shared travel, allocate one trip across its documented audit purposes. Record the covered total, all recipient shares and the excluded share. Reject fee, wage, billed seats and financial balance as physical drivers. | `ghgp-product-standard` `itu-ict-lca-2024` |\n| `single_output` | issued_statutory_audit | Treat workpapers, required communications, samples, report copies and reissued versions for the same key as part of one service. Recognise no co-product for management letters or group support created by required steps of the audit. Separately commissioned outputs require separate records and inventories. | `fcc-statutory-audit-2025` `frc-isa700` `frc-isa230` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 170
+              line: 8
+              column: 1
+            end:
+              offset: 250
+              line: 8
+              column: 81
+          text: "# Statutory external audit of a UK private company's annual financial statements"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15864
+              line: 194
+              column: 1
+            end:
+              offset: 15904
+              line: 194
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25394"
+      family: "validation"
+      span:
+        start:
+          offset: 25394
+          line: 232
+          column: 1
+        end:
+          offset: 26814
+          line: 240
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | statutory_audit | Require one UK-registered private limited company, its own annual financial statements, the applicable statutory and standards basis, and an independent report to its members. Reject consolidated or component-only products and indistinguishable accounting, internal audit, non-audit review or tax bundles. | `unsd-cpc3-audit` `uk-act-audit-report` `frc-isa700` `fcc-statutory-audit-2025` |\n| `validate_count` | issued_statutory_audit | Require 1 Item(s) at issued_statutory_audit, matching the entity, period and statutory statement scope in the signed report, documented issue and initial administrative file closeout. Require version, actual opinion category or disclaimer and evidence of applicable review. Do not count drafts, unsigned or unissued work, duplicate keys, copies or replacements. | `uk-act-audit-signature` `frc-isa700` `frc-isa705` `frc-isa230` |\n| `validate_inventory` | all inventory rows | Require traceable activity and matching upstream units, reconcile allocated resource shares, check repeat trips, nested meters, duplicate supplier coverage and shared audit work, and distinguish unknown or omitted inputs from verified absence. Unresolved material quantities or allocations prevent a complete inventory claim. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 170
+              line: 8
+              column: 1
+            end:
+              offset: 250
+              line: 8
+              column: 81
+          text: "# Statutory external audit of a UK private company's annual financial statements"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25394
+              line: 232
+              column: 1
+            end:
+              offset: 25416
+              line: 232
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_planning"
+      identity_kind: "explicit"
+      unit_id: "normative_6132"
+      source_span:
+        start:
+          offset: 7688
+          line: 71
+          column: 1
+        end:
+          offset: 8087
+          line: 71
+          column: 400
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_6132"
+      source_span:
+        start:
+          offset: 8088
+          line: 72
+          column: 1
+        end:
+          offset: 8654
+          line: 72
+          column: 567
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_6132"
+      source_span:
+        start:
+          offset: 8655
+          line: 73
+          column: 1
+        end:
+          offset: 9157
+          line: 73
+          column: 503
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6132"
+      source_span:
+        start:
+          offset: 9158
+          line: 74
+          column: 1
+        end:
+          offset: 9773
+          line: 74
+          column: 616
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_engagements"
+      identity_kind: "explicit"
+      unit_id: "normative_15864"
+      source_span:
+        start:
+          offset: 15977
+          line: 198
+          column: 1
+        end:
+          offset: 16506
+          line: 198
+          column: 530
+    - pointer: "/allocation_rules/1"
+      rule_id: "resource_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_15864"
+      source_span:
+        start:
+          offset: 16507
+          line: 199
+          column: 1
+        end:
+          offset: 17173
+          line: 199
+          column: 667
+    - pointer: "/allocation_rules/2"
+      rule_id: "single_output"
+      identity_kind: "explicit"
+      unit_id: "normative_15864"
+      source_span:
+        start:
+          offset: 17174
+          line: 200
+          column: 1
+        end:
+          offset: 17582
+          line: 200
+          column: 409
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_25394"
+      source_span:
+        start:
+          offset: 25489
+          line: 236
+          column: 1
+        end:
+          offset: 25917
+          line: 236
+          column: 429
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_count"
+      identity_kind: "explicit"
+      unit_id: "normative_25394"
+      source_span:
+        start:
+          offset: 25918
+          line: 237
+          column: 1
+        end:
+          offset: 26393
+          line: 237
+          column: 476
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_25394"
+      source_span:
+        start:
+          offset: 26394
+          line: 238
+          column: 1
+        end:
+          offset: 26812
+          line: 238
+          column: 419
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6132"
+      source_span:
+        start:
+          offset: 6132
+          line: 56
+          column: 1
+        end:
+          offset: 6153
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6132"
+      source_span:
+        start:
+          offset: 6181
+          line: 60
+          column: 1
+        end:
+          offset: 7615
+          line: 67
+          column: 291
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15864"
+      source_span:
+        start:
+          offset: 15864
+          line: 194
+          column: 1
+        end:
+          offset: 15904
+          line: 194
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25394"
+      source_span:
+        start:
+          offset: 25394
+          line: 232
+          column: 1
+        end:
+          offset: 25416
+          line: 232
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:fdb80a167fe47faf6eff075ac7be6a2933befdb00149516a0d3f601bbe9e7ce0"
+  generated_content_sha256: "sha256:deaa70e501563f9e5e9be49aeb809ef2ca03f03fd55a7b7bf981980f00d44e07"

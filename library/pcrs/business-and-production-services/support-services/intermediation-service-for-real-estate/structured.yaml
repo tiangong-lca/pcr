@@ -1,10 +1,777 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85830"
-  title: "Intermediation service for real estate"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-service-for-real-estate"
+  classification_refs: "CPC 3.0 85830 Intermediation service for real estate, narrower scope"
+  covered_products: "Seller-to-listing-broker introductions for existing dwellings with a separately confirmed engagement, independently evidenced completed sale and positive net receipt of the associated referral fee"
+  excluded_products: "Buyer-only, rental and commercial referrals, listing and property brokerage as the supplied output, standalone advertising and leads, valuation, mortgage, insurance and settlement services, and property supplied on the intermediary's own account"
+  representative_product: "A verified paid seller referral for an existing dwelling that closed"
+  production_route: "Record seller request → qualify seller and brokerage → deliver and confirm handoff → verify listing engagement and sale closing → reconcile the broker-side fee"
+  market_state: "Completed referral service evidenced by independent closing and cleared positive net referral payment"
+functional_unit:
+  what: "Deliver one confirmed introduction of an authorized home seller to an independent listing brokerage, followed by an independently verified sale and positive net referral fee paid by that brokerage"
+  how_much: "1 completed paid seller referral service"
+  how_well: "Link the original seller request, qualifying brokerage and delivered handoff to the signed listing engagement, independent closing record and reconciled positive net payment for the same referral. Verify the parties' capacity for the role and period."
+  how_long_or_cycle: "From recorded seller-side intake, or the documented beginning of authorized referral activity after a change in intent, through the later of verified closing and cleared referral-fee settlement. Track subsequent adjustments through the declared evidence cut-off."
+  reference_flow_link: "completed_paid_seller_referral"
+system_boundary:
+  rules:
+    - rule_id: sb_handoff
+      applies_to: "intake_handoff"
+      rule: "Include intermediary case intake, authority and intent checks, eligibility and acceptance by the independent listing brokerage and delivery of the introduction. Preserve the distinction between a sent alert and mutually confirmed contact."
+      source_ids:
+        - unsd-cpc3-85830
+        - il-united-investors-1988
+        - realtor-concierge-service
+    - rule_id: sb_close
+      applies_to: "close_fee"
+      rule: "Include intermediary follow-up, verification of listing engagement and closing, fee administration and resolution of adjustments and disputes through the cut-off. Exclude independent closing and title transfer operations."
+      source_ids:
+        - il-united-investors-1988
+        - news-corp-fy2020-10k
+        - realtor-concierge-close
+    - rule_id: sb_resources
+      applies_to: "referral_operations"
+      rule: "Include attributable local and supplier operations throughout the referral. Separate services and boundaries before attribution. Match material consumables, devices, journeys and waste to actual individual exchanges and document any lack of evidence."
+      source_ids:
+        - ec-pef-2021
+    - rule_id: sb_capacity
+      applies_to: "actors and sale"
+      rule: "Record evidence of both firms' brokerage capacity under the applicable place and period. Exclude previous listing work, current seller or buyer representation, showings, appraisals, mortgage and title work, property life cycle and actors' independent resources. Treat fee, home price, deposits and commissions as financial evidence."
+      source_ids:
+        - unsd-cpc3-85830
+        - il-united-investors-1988
+        - cfpb-regx-brokerage
+boundary_abstraction:
+  declared_starting_condition: "A recorded request from an existing dwelling's authorized seller reaches the referral service, including a separately recorded seller-side request following a change in the client's intent."
+  starting_condition_role: "The dwelling and sale intent identify the eligible request and linked closing evidence. Record these through protected case references and general scope descriptors."
+  product_classification_scope: "Separately supplied sale referrals to an independent listing brokerage with a verified closing and a positive net fee paid by that brokerage."
+  recursive_input_rule: "Link retries and duplicate records to the underlying case. For sub-supplied referral work, trace the actual work and its boundary once and consolidate if already included in another supplier record."
+  upstream_dataset_requirement: "Match intermediary electricity, independently purchased compute and voice service to actual technology, location, period, metrics and inventory boundaries. Identify material capital, consumables, travel and waste separately where evidenced."
+  disclosure: "Describe applicable roles and fee terms, operational route, evidence and cohort period, unresolved outcomes, resource and supplier coverage, allocation and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed paid seller referral service for an existing dwelling"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Dwelling and seller-side scope"
+    - "market and period"
+    - "seller authority"
+    - "referring party and independent listing brokerage capacities"
+    - "applicable fee terms"
+    - "intake and handoff channel and dates"
+    - "linked listing and independent closing evidence"
+    - "brokerage payer and net settlement status"
+    - "cohort and evidence cut-off"
+    - "resource coverage and missing evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_referral
+    applies_to: "completed_paid_seller_referral"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count only verified completed seller referrals from cp_referral_close after reconciliation with cp_handoff. Consolidate records for the same sold dwelling and listing engagement."
+  - id: measure_electricity
+    applies_to: "intermediary_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use disaggregated meter readings or measured power and recorded operating durations. Convert Wh to kWh by dividing by 1000. Reconcile use to the site's metered total."
+  - id: measure_compute
+    applies_to: "hosted_processor_time"
+    required_property_ref:
+      name: "Virtual processor time"
+      uuid: ""
+    required_unit: "vCPU·h"
+    rule: "Sum metered virtual processor use for the documented region and configuration. Confirm compatible usage and upstream coverage."
+  - id: measure_voice
+    applies_to: "purchased_voice_call"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "min"
+    rule: "Use actual purchased connected call-leg durations across intake, handoff, follow-up and settlement. Keep repeat in-scope calls and reconcile legs and units to the provider usage boundary."
+process_map:
+  - id: referral_operations
+    name: "Intermediary facility and digital operations"
+    inclusion: "conditional"
+    inclusion_condition: "Evidence shows material use by the covered referral line"
+    role: "Supplies common operational resources to case delivery and reconciliation"
+    quantitative_reference: "Attributed consumption normalized to the verified paid referral count"
+  - id: intake_handoff
+    name: "Seller intake, qualification and handoff"
+    inclusion: "required"
+    inclusion_condition: "Recorded attempt in the declared seller-referral cohort"
+    role: "Screens requests, secures acceptance and delivers the handoff"
+    quantitative_reference: "Case and attempt records, with separately purchased voice use when applicable"
+  - id: close_fee
+    name: "Closing and referral-fee reconciliation"
+    inclusion: "required"
+    inclusion_condition: "Track referred cases through independent closing confirmation or another documented disposition"
+    role: "Reconciles closing and payment and delivers the reference service"
+    quantitative_reference: "1 Item(s) of completed paid seller referral service"
+process_inventory:
+  - id: referral_operations
+    label: "Intermediary facility and digital operations"
+    inputs:
+      product:
+        - row_id: intermediary_electricity
+          role: "Attributable site electricity"
+          name: "Intermediary site electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include metered site electricity for material intermediary workplaces and devices serving the referral operation. Subdivide shared metered use across service lines before attribution."
+          amount:
+            expression: "Divide attributable metered electricity for the reconciled cohort by its positive verified completed paid seller referral count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_processor_time
+          role: "Independently purchased hosted virtual processor service"
+          name: "Hosted virtual processor service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU·h"
+          description: "Include externally metered processor usage when material and measured for this route. Link compatible hosting inventory. Use a verified supplier bundle once for the same workload if its covered components overlap with separately recorded processor or electricity use. Add material services outside the bundle as separate exchanges."
+          amount:
+            expression: "Divide attributable metered processor time for the reconciled cohort by its positive verified completed paid seller referral count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - realtor-concierge-service
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: intake_handoff
+    label: "Seller intake, qualification and handoff"
+    inputs:
+      product:
+        - row_id: purchased_voice_call
+          role: "Purchased managed voice calls"
+          name: "Purchased managed voice call service"
+          flow_type: "product"
+          property_unit: "Time / min"
+          description: "Include material purchased voice communications operated by the intermediary for this cohort. Reconcile case-level call legs to the carrier boundary and cover follow-up calls only once. Exclude voice use by the receiving broker or customers on their own account."
+          amount:
+            expression: "Divide attributed purchased voice-call minutes of the reconciled cohort by its positive verified completed paid seller referral count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_voice
+              source_ids:
+                - realtor-concierge-service
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: close_fee
+    label: "Closing and referral-fee reconciliation"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_paid_seller_referral
+          role: "Completed paid seller referral service for an existing dwelling"
+          name: "Completed paid seller referral service for an existing dwelling"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the verified referral after protected records link seller eligibility, brokerage acceptance, delivered handoff, listing engagement, closing and positive net fee settlement."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_referral_close
+              source_ids:
+                - unsd-cpc3-85830
+                - il-united-investors-1988
+                - realtor-concierge-close
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - il-united-investors-1988
+                  - ec-pef-2021
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_shared
+    applies_to: "common intermediary resources"
+    rule: "Subdivide by measured process, device, supplier and case. Allocate remaining material shared load by measured drivers such as power by work state and time or comparable hosted workload. Reconcile to source totals across covered and other service lines and disclose material sensitivity."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_attempts
+    applies_to: "eligible intake cohort"
+    rule: "Define the cohort before outcomes are known. Include attributable contacts, duplicate attempts, unmatched, rejected, abandoned and adjusted cases through recorded disposition. Exclude nonqualifying outcomes from the denominator. Withhold representative results while material cases or resource data are unresolved."
+    source_ids:
+      - realtor-concierge-close
+      - ec-pef-2021
+  - rule_id: alloc_separate
+    applies_to: "advertising, actual brokerage, fees and volumes"
+    rule: "Separate advertising, listing operations and other services before attributing any shared resources. Keep sale price, listing commission, compensation split, credits and referrals' gross count as distinct record fields. Use physical attribution to assign inventory."
+    source_ids:
+      - il-united-investors-1988
+      - news-corp-fy2020-10k
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_handoff
+      process_id: "intake_handoff"
+      flow_role: "Authorized request, qualification and confirmed handoff"
+      record_type: "Protected case, consent, eligibility and introduction records"
+      raw_fields: "Case and attempt key, seller authority and consent, existing dwelling and seller-side scope, independent brokerage and local capacity evidence, route, time, acceptance and handoff confirmations, retries and disposition"
+      collection_method: "Verify both sides and link the authorized request to the accepted introduction and subsequent cp_referral_close record. Retain dispositions for unsuccessful attempts."
+      unit: "Item(s)"
+      frequency: "Each request, attempt and status change"
+      temporal_coverage: "Intake through handoff or disposition"
+      site_scope: "Intermediary contact operations and market"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Protected original records and both parties' acknowledgments"
+    - protocol_id: cp_electricity
+      process_id: "referral_operations"
+      flow_role: "Site electricity"
+      record_type: "Meter data and site activity records"
+      raw_fields: "Site, meter, voltage and grid region, period, kWh or measured watts and time by operating state, allocation inputs and source totals"
+      collection_method: "Attribute submetered loads or use measured operating state data and time. Reconcile to the same site period."
+      unit: "kWh"
+      frequency: "Meter interval and activity period"
+      temporal_coverage: "Full cohort including closing administration"
+      site_scope: "Intermediary-operated sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Metered totals, equipment measurements and allocation reconciliation"
+    - protocol_id: cp_hosting
+      process_id: "referral_operations"
+      flow_role: "Hosted virtual processor time"
+      record_type: "Supplier usage export and attributable workload"
+      raw_fields: "Service scope, site or region, configuration, covered workload, metered processor hours, period and supplier overhead or bundle scope"
+      collection_method: "Collect supplier usage and inventory scope for the corresponding configurations. Remove duplicated coverage of bundled exchanges."
+      unit: "vCPU·h"
+      frequency: "Meter interval and reconciliation period"
+      temporal_coverage: "Full cohort through disposition"
+      site_scope: "Processing and storage locations as applicable"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Usage records with compatible inventory boundary and documented allocation"
+    - protocol_id: cp_voice
+      process_id: "intake_handoff"
+      flow_role: "Purchased managed voice use"
+      record_type: "Supplier and intermediary call records"
+      raw_fields: "Protected case key, channel, purchased leg, connected duration, supplier infrastructure and period, included overlap and totals"
+      collection_method: "Aggregate linked caller legs, including in-scope repeat and fee-verification calls. Reconcile the same call identifier and metering convention to avoid counting duplicate legs."
+      unit: "min"
+      frequency: "Each connected leg and reporting period"
+      temporal_coverage: "Intake through settlement or other disposition"
+      site_scope: "Intermediary-operated calls and supplier service area"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Case-level call measures and reconciled supplier report"
+    - protocol_id: cp_referral_close
+      process_id: "close_fee"
+      flow_role: "Verified completed paid seller referral"
+      record_type: "Protected terms, listing engagement, independent settlement and payment records"
+      raw_fields: "Case, dwelling and sale keys, recipient, signed seller engagement, independent closing date and final status, fee payer and contractual basis, itemized fee, cleared payment, refunds, adjustments, dispute and final disposition"
+      collection_method: "Join the signed engagement and independent closing evidence to the same seller handoff. Reconcile the fee paid by the receiving brokerage to actual positive net settlement through the cut-off."
+      unit: "Item(s)"
+      frequency: "Each engagement, closing, settlement and adjustment"
+      temporal_coverage: "Intake cohort through verified sale and cleared payment or disposition, and declared adjustment cut-off"
+      site_scope: "Referral administration and applicable market"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed engagement, protected third-party closing record and reconciled clearing ledger"
+  calculation_rules:
+    - id: count_completed_referrals
+      applies_to: "completed_paid_seller_referral"
+      rule: "Count one for each distinct seller-side referral with a confirmed handoff, signed independent listing engagement, independently verified sale closing and positive reconciled net fee from the receiving brokerage. Deduplicate retries and records for the same dwelling, listing engagement and closing."
+      inputs:
+        - cp_handoff
+        - cp_referral_close
+      output: "Count of eligible referral services"
+      source_ids:
+        - il-united-investors-1988
+        - realtor-concierge-close
+    - id: normalize_quantities
+      applies_to: "intermediary_electricity, hosted_processor_time, purchased_voice_call"
+      rule: "Divide each separately attributed exchange quantity for the reconciled cohort by the positive count from count_completed_referrals. Retain resource use from nonqualifying outcomes in its numerator."
+      inputs:
+        - cp_electricity
+        - cp_hosting
+        - cp_voice
+        - count_completed_referrals
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_complete_chain
+      applies_to: "seller, handoff, closing and fee"
+      requirement: "Inspect matching eligibility and role, two-sided confirmation, independent sale evidence and positive net settled referral. Limit access to identifiable documents and publish de-identified or aggregated scope and uncertainty."
+      evidence: "Linked original listing and closing records, fee terms and payment reconciliation"
+    - id: dq_representativeness
+      applies_to: "case population and operational resources"
+      requirement: "Report route, region, service period, case outcomes, sample, missing cases, allocation drivers, resource and supplier coverage and cut-off. State when one case is illustrative and withhold a representative result for unresolved material gaps."
+      evidence: "Cohort case ledger and documented supplier and meter reconciliation"
+    - id: dq_units_and_overlap
+      applies_to: "material foreground and linked background"
+      requirement: "Confirm scope, unit matching, geography and period. Assess actual devices, consumables, intermediary travel and waste. Supply exchange-level records where material and document remaining omissions and likely significance."
+      evidence: "Meter and supplier records, matching background inventory and materiality rationale"
+validation_rules:
+  - rule_id: vr_referral
+    applies_to: "completed_paid_seller_referral"
+    rule: "Verify the authorized seller, independent receiving listing brokerage, eligible roles, confirmed introduction, actual listing engagement, independently verified sale and positive net paid referral fee for that sale. Reject mismatched sale, unsettled or fully reversed fee, and unresolved fee dispute."
+    source_ids:
+      - unsd-cpc3-85830
+      - il-united-investors-1988
+      - realtor-concierge-close
+      - cfpb-regx-brokerage
+  - rule_id: vr_cohort
+    applies_to: "intake cohort and reference count"
+    rule: "Reconcile dispositions, duplicates, multiple outcomes and evidence cut-off, count each verified seller referral once and include in-scope unsuccessful resources. Withhold normalization for zero verified count or unresolved material data."
+    source_ids:
+      - realtor-may-2021
+      - realtor-concierge-close
+      - ec-pef-2021
+  - rule_id: vr_inventory
+    applies_to: "all material exchange quantities and sources"
+    rule: "Confirm activity-specific supplier and site coverage, units, attributions and absence of duplicate linked inventories. Flag gaps for material exchanges and check for excluded listing, buyer, seller and settlement operations or monetary amounts recorded as exchanges."
+    source_ids:
+      - il-united-investors-1988
+      - news-corp-fy2020-10k
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory for one verified seller referral service to an independent listing brokerage with a closed sale and paid referral"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Comparable paid existing-home seller referrals with comparable supplier roles, operating route, market and period, closing and settlement evidence, and foreground and upstream scope"
+  excluded_use: "Broader CPC 85830 coverage, provision of real estate or an appraisal, underlying listing or buyer brokerage, mortgage or title services, and proxy data for property use or transfer"
+  required_metadata: "Reference qualifiers, eligible case and supplier definitions, documented cohort, disposition and cut-off, attributed resources, geography and technology"
+  required_quality_disclosure: "Evidence of actual completion and broker-side payment, temporal and market representativeness, gaps and uncertainties, allocation and material supplier coverage"
+  update_trigger: "Changes to brokerage eligibility, terms, closing or reconciliation trigger, referral channel, service mix, resource technology or material suppliers"
+data_sources:
+  - id: "unsd-cpc3-85830"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 456–457, subclass 85830. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=456"
+    used_for: "Broker and platform intermediation, fee or commission and broader listing, sale, purchase and rental coverage"
+  - id: "il-united-investors-1988"
+    type: "official_guidance"
+    reference: "Appellate Court of Illinois, United Investors, Inc. v. Koenig & Strey, Inc., 167 Ill. App. 3d 31, 32–36, 520 N.E.2d 1055, 26 February 1988. https://openjurist.org/167/illapp3d/31/united-investors-inc-v-koenig-strey-inc-7115644"
+    used_for: "Actual residential referral between licensed brokerages, signed April 1986 terms, third-party buyer sourcing, closing, listing-side payment and affirmed fee basis. No physical inventory."
+  - id: "news-corp-fy2020-10k"
+    type: "literature"
+    reference: "News Corp, FY2020 Form 10-K, Part I Item 1, Digital Real Estate Services, and Part II Item 8, Note 2, Real Estate revenues, p. 86. https://www.sec.gov/Archives/edgar/data/1564708/000156470820000022/nws-20200630.htm"
+    used_for: "Aggregate revenue mechanism for screened Opcity referrals with no upfront charge and recognition at closing. Separates listing advertisements and other channels."
+  - id: "realtor-may-2021"
+    type: "literature"
+    reference: "Realtor.com, NYC agent turns one Concierge introduction into three closed transactions, 18 June 2021, Tracey May account of October 2018 introduction, listing agreement and sale. https://www.realtor.com/marketing/resources/nyc-agent-turns-one-opcity-introduction-into-three-closed-transactions/"
+    used_for: "Named receiving agent's account of actual live handoff and seller-side sale. No independent closing document, per-case fee evidence or physical inventory."
+  - id: "realtor-concierge-service"
+    type: "literature"
+    reference: "Realtor.com PRO, ReadyConnect Concierge, Pay zero upfront costs and FAQs on routing and vetting, as accessed 3 December 2026. https://www.realtor.com/marketing/real-estate-managed-services/concierge/"
+    used_for: "Current screening, confirmed live transfer process and fee trigger context. Supplies no historical case terms or resource quantities."
+  - id: "realtor-concierge-close"
+    type: "literature"
+    reference: "Realtor.com Support, Managing Your First Contract & Close, Congratulations on your first close and Who is responsible for sending payment and closing documentation, as accessed 3 December 2026. https://support.realtor.com/s/article/What-s-Expected-of-Me-When-I-Close"
+    used_for: "Current broker documentation, payment and provider confirmation procedure. Illustrates the evidence chain without verifying any historical case."
+  - id: "cfpb-regx-brokerage"
+    type: "standard"
+    reference: "Consumer Financial Protection Bureau, Regulation X, 12 CFR 1024.14(g)(1)(v). https://www.consumerfinance.gov/rules-policy/regulations/1024/14/#g-1-v"
+    used_for: "Brokerage-capacity distinction for applicable US referral arrangements and separation of mortgage broker fees"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I §§ 3.2.1, 4.5 and 4.6.1. https://environment.ec.europa.eu/document/download/680503dc-5a19-4f6a-bb92-84d9bfc8f312_en?filename=Annexes+1+to+2.pdf"
+    used_for: "Functional unit, physical subdivision and company-specific inventory"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ada54fbbb70a094706eab046e508993c6e07a0633e7278c652b9d81c453aad3d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7700"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7700
+          line: 63
+          column: 1
+        end:
+          offset: 10565
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A recorded request from an existing dwelling's authorized seller reaches the referral service, including a separately recorded seller-side request following a change in the client's intent. |\n| starting_condition_role | The dwelling and sale intent identify the eligible request and linked closing evidence. Record these through protected case references and general scope descriptors. |\n| product_classification_scope | Separately supplied sale referrals to an independent listing brokerage with a verified closing and a positive net fee paid by that brokerage. |\n| recursive_input_rule | Link retries and duplicate records to the underlying case. For sub-supplied referral work, trace the actual work and its boundary once and consolidate if already included in another supplier record. |\n| upstream_dataset_requirement | Match intermediary electricity, independently purchased compute and voice service to actual technology, location, period, metrics and inventory boundaries. Identify material capital, consumables, travel and waste separately where evidenced. |\n| disclosure | Describe applicable roles and fee terms, operational route, evidence and cohort period, unresolved outcomes, resource and supplier coverage, allocation and exclusions. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| sb_handoff | intake_handoff | Include intermediary case intake, authority and intent checks, eligibility and acceptance by the independent listing brokerage and delivery of the introduction. Preserve the distinction between a sent alert and mutually confirmed contact. | `unsd-cpc3-85830`, `il-united-investors-1988`, `realtor-concierge-service` |\n| sb_close | close_fee | Include intermediary follow-up, verification of listing engagement and closing, fee administration and resolution of adjustments and disputes through the cut-off. Exclude independent closing and title transfer operations. | `il-united-investors-1988`, `news-corp-fy2020-10k`, `realtor-concierge-close` |\n| sb_resources | referral_operations | Include attributable local and supplier operations throughout the referral. Separate services and boundaries before attribution. Match material consumables, devices, journeys and waste to actual individual exchanges and document any lack of evidence. | `ec-pef-2021` |\n| sb_capacity | actors and sale | Record evidence of both firms' brokerage capacity under the applicable place and period. Exclude previous listing work, current seller or buyer representation, showings, appraisals, mortgage and title work, property life cycle and actors' independent resources. Treat fee, home price, deposits and commissions as financial evidence. | `unsd-cpc3-85830`, `il-united-investors-1988`, `cfpb-regx-brokerage` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 207
+              line: 9
+              column: 1
+            end:
+              offset: 269
+              line: 9
+              column: 63
+          text: "# Paid referral of home sellers to independent listing brokers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7700
+              line: 63
+              column: 1
+            end:
+              offset: 7721
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16262"
+      family: "allocation"
+      span:
+        start:
+          offset: 16262
+          line: 182
+          column: 1
+        end:
+          offset: 17539
+          line: 190
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_shared | common intermediary resources | Subdivide by measured process, device, supplier and case. Allocate remaining material shared load by measured drivers such as power by work state and time or comparable hosted workload. Reconcile to source totals across covered and other service lines and disclose material sensitivity. | `ec-pef-2021` |\n| alloc_attempts | eligible intake cohort | Define the cohort before outcomes are known. Include attributable contacts, duplicate attempts, unmatched, rejected, abandoned and adjusted cases through recorded disposition. Exclude nonqualifying outcomes from the denominator. Withhold representative results while material cases or resource data are unresolved. | `realtor-concierge-close`, `ec-pef-2021` |\n| alloc_separate | advertising, actual brokerage, fees and volumes | Separate advertising, listing operations and other services before attributing any shared resources. Keep sale price, listing commission, compensation split, credits and referrals' gross count as distinct record fields. Use physical attribution to assign inventory. | `il-united-investors-1988`, `news-corp-fy2020-10k`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 207
+              line: 9
+              column: 1
+            end:
+              offset: 269
+              line: 9
+              column: 63
+          text: "# Paid referral of home sellers to independent listing brokers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16262
+              line: 182
+              column: 1
+            end:
+              offset: 16302
+              line: 182
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24289"
+      family: "validation"
+      span:
+        start:
+          offset: 24289
+          line: 219
+          column: 1
+        end:
+          offset: 25589
+          line: 227
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| vr_referral | completed_paid_seller_referral | Verify the authorized seller, independent receiving listing brokerage, eligible roles, confirmed introduction, actual listing engagement, independently verified sale and positive net paid referral fee for that sale. Reject mismatched sale, unsettled or fully reversed fee, and unresolved fee dispute. | `unsd-cpc3-85830`, `il-united-investors-1988`, `realtor-concierge-close`, `cfpb-regx-brokerage` |\n| vr_cohort | intake cohort and reference count | Reconcile dispositions, duplicates, multiple outcomes and evidence cut-off, count each verified seller referral once and include in-scope unsuccessful resources. Withhold normalization for zero verified count or unresolved material data. | `realtor-may-2021`, `realtor-concierge-close`, `ec-pef-2021` |\n| vr_inventory | all material exchange quantities and sources | Confirm activity-specific supplier and site coverage, units, attributions and absence of duplicate linked inventories. Flag gaps for material exchanges and check for excluded listing, buyer, seller and settlement operations or monetary amounts recorded as exchanges. | `il-united-investors-1988`, `news-corp-fy2020-10k`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 207
+              line: 9
+              column: 1
+            end:
+              offset: 269
+              line: 9
+              column: 63
+          text: "# Paid referral of home sellers to independent listing brokers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24289
+              line: 219
+              column: 1
+            end:
+              offset: 24311
+              line: 219
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7700"
+      source_span:
+        start:
+          offset: 9137
+          line: 78
+          column: 1
+        end:
+          offset: 9486
+          line: 78
+          column: 350
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_close"
+      identity_kind: "explicit"
+      unit_id: "normative_7700"
+      source_span:
+        start:
+          offset: 9487
+          line: 79
+          column: 1
+        end:
+          offset: 9815
+          line: 79
+          column: 329
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_7700"
+      source_span:
+        start:
+          offset: 9816
+          line: 80
+          column: 1
+        end:
+          offset: 10123
+          line: 80
+          column: 308
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_capacity"
+      identity_kind: "explicit"
+      unit_id: "normative_7700"
+      source_span:
+        start:
+          offset: 10124
+          line: 81
+          column: 1
+        end:
+          offset: 10563
+          line: 81
+          column: 440
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_16262"
+      source_span:
+        start:
+          offset: 16375
+          line: 186
+          column: 1
+        end:
+          offset: 16728
+          line: 186
+          column: 354
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_16262"
+      source_span:
+        start:
+          offset: 16729
+          line: 187
+          column: 1
+        end:
+          offset: 17132
+          line: 187
+          column: 404
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_16262"
+      source_span:
+        start:
+          offset: 17133
+          line: 188
+          column: 1
+        end:
+          offset: 17537
+          line: 188
+          column: 405
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_referral"
+      identity_kind: "explicit"
+      unit_id: "normative_24289"
+      source_span:
+        start:
+          offset: 24384
+          line: 223
+          column: 1
+        end:
+          offset: 24833
+          line: 223
+          column: 450
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_24289"
+      source_span:
+        start:
+          offset: 24834
+          line: 224
+          column: 1
+        end:
+          offset: 25186
+          line: 224
+          column: 353
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_24289"
+      source_span:
+        start:
+          offset: 25187
+          line: 225
+          column: 1
+        end:
+          offset: 25587
+          line: 225
+          column: 401
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7700"
+      source_span:
+        start:
+          offset: 7700
+          line: 63
+          column: 1
+        end:
+          offset: 7721
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7700"
+      source_span:
+        start:
+          offset: 7749
+          line: 67
+          column: 1
+        end:
+          offset: 9064
+          line: 74
+          column: 185
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16262"
+      source_span:
+        start:
+          offset: 16262
+          line: 182
+          column: 1
+        end:
+          offset: 16302
+          line: 182
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24289"
+      source_span:
+        start:
+          offset: 24289
+          line: 219
+          column: 1
+        end:
+          offset: 24311
+          line: 219
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ada54fbbb70a094706eab046e508993c6e07a0633e7278c652b9d81c453aad3d"
+  generated_content_sha256: "sha256:d7fb2d2dc21424e42cf9c8a4c6d6604c967f790e7227cbbbeb37c90bb141b18e"

@@ -1,37 +1,68 @@
 schema_version: 1
-id: pcr.business-and-production-services.legal-and-accounting-services.bookkeeping-services
+id: "pcr.business-and-production-services.legal-and-accounting-services.bookkeeping-services"
 title:
-  en-US: "Bookkeeping services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Outsourced month-end ledger posting and bank reconciliation"
+  zh-CN: "外包电子账簿月末入账与银行对账服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "82222"
     title: "Bookkeeping services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved_flow_identities:
+    - row_id: "accepted_month_end_close"
+      reason: "Verify a public service-flow identity that represents the accepted single ledger-period close."
+    - row_id: "work_electricity"
+      reason: "Verify the public flow and energy property for actual supply region, voltage and supply type."
+    - row_id: "laptop_share"
+      reason: "Verify the public product flow for the device model and its production-only dataset coverage."
+    - row_id: "hosted_ledger_service"
+      reason: "Verify the provider-specific hosting scope and dataset unit for the documented tenant-month and component activity."
+    - row_id: "access_service"
+      reason: "Verify the public access network flow identity and the provider-inventory unit and boundary."
+  evidence_limitations:
+    - "Public evidence supports the scoped workflow and allocation principles. It supplies no representative bookkeeping energy, device lifetime, workload or hosting coefficient."
+    - "Fresh public Tiangong service and input flow lookup requires an authenticated session. Retained native public records establish the generic count property and unit group. Specific exchange identities remain unresolved."
+    - "The Intuit workflow is a provider example. The Fidelis contract is broader accounting evidence for split responsibilities, exception handling and sign-off."
+    - "First-dataset qualification requires actual close acceptance and exception records, attributable resource measurements, supplier inventories and cumulative asset allocation evidence."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T09:36:26Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-002.md#cpc-82222
+    code: "82222"
+    mapping_type: narrower
+    scope: 受托方为一个实体、一个账套和一个明确会计月完成电子交易归类、记账、银行对账和异常处理，并提交获验收的账套结账资料。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-002.json
+updated_at_utc: "2026-12-02T09:26:12.721Z"

@@ -1,10 +1,784 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "81211"
-  title: "Research and development services in economics and business"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-economics-and-business"
+  classification_refs: "CPC 3.0 81211 Research and development services in economics and business, narrower scope"
+  covered_products: "Commissioned causal evaluation of one employment-assistance intervention using linked administrative employment and wage records and delivered to a named sponsor"
+  excluded_products: "Routine programme monitoring and reporting, market research, standalone advisory or implementation services, educational research as the main purpose, the intervention itself, unrelated comparisons and outputs, and standalone own-account research originals"
+  representative_product: "One commissioned evidence package on the employment and earnings effects of access to one employment intervention, delivered to and accepted by the designated sponsor"
+  production_route: "Agree the research question and protocol → establish assignment or comparison and secure record access → prepare and link records → estimate and test results → review and transfer the accepted version"
+  market_state: "Completed commissioned research with documented acceptance by the named sponsor or authorised delegate"
+functional_unit:
+  what: "Produce and transfer one causal evidence package for the effect of offering access to a single employment intervention on employment and earnings relative to the specified comparator"
+  how_much: "1 accepted evidence package for one agreed question and reporting window"
+  how_well: "Meet the sponsor's agreed deliverable criteria. The accepted version identifies the study population and comparator, analysis plan or design, data provenance and coverage, estimation method, results with uncertainty, sensitivity checks, limitations, and the permitted route for verification."
+  how_long_or_cycle: "From authorised start of research to documented sponsor acceptance of the specified version, including work contributing to that version before release. State the separate outcome follow-up window."
+  reference_flow_link: "accepted_labour_evaluation"
+system_boundary:
+  rules:
+    - rule_id: sb_design_and_records
+      applies_to: "record_preparation"
+      rule: "Include authorised study-specific protocol design, study recruitment or assignment work when required, secure receipt or access, extract preparation, linkage, and coverage and linkage checks. Record dataset vintage, linkage losses and coverage limits. Keep routine wage record generation and ordinary programme intake outside, except additional work performed for the evaluation."
+      source_ids:
+        - dol-wia-technical-2017
+        - oecd-frascati-2015
+    - rule_id: sb_analysis_and_handoff
+      applies_to: "analysis_and_delivery"
+      rule: "Include workspace use, attributable secure storage during the service, preprocessing as applicable, estimation, robustness or replication runs, consultation on the agreed deliverable, disclosure checks, assembly, and corrections through sponsor acceptance. Exclude post-acceptance distribution, reading and policy implementation."
+      source_ids:
+        - dol-wia-technical-2017
+        - ec-pef-2021
+    - rule_id: sb_survey_branch
+      applies_to: "record_preparation"
+      rule: "Include study-specific follow-up survey effort only when records show that the survey was conducted for, or provided documented evidence used by, the accepted evaluation. Trace the attributable wave and resources, including failed contacts. Existing survey material used as a citation establishes no new fieldwork."
+      source_ids:
+        - oecd-frascati-2015
+        - dol-wia-main-2017
+        - dol-wia-technical-2017
+        - ec-pef-2021
+    - rule_id: sb_separate_programme
+      applies_to: "mixed commissions"
+      rule: "Separate documented evaluation effort from operating the employment intervention, unrelated analyses, independent surveys and routine compliance reporting. Do not measure impact estimates, participants' wages, programme payments, or avoided future burdens as inventory exchanges."
+      source_ids:
+        - unsd-cpc3-81211
+        - dol-wia-technical-2017
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The sponsor authorises an evaluation work order defining the question, target population, intervention, comparator and deliverable. Record approvals for administrative access before processing the data."
+  starting_condition_role: "The work order initiates the service. The intervention and ordinary administrative record creation already belong to their own systems. Include the resources for evaluation-specific data acquisition, linkage and analysis."
+  product_classification_scope: "Commissioned labour economics research for the employment and earnings contrast of offering access to one employment intervention, ending at sponsor acceptance"
+  recursive_input_rule: "Cite prior research and register existing administrative extracts as evidence. Link separately supplied study-specific research or record preparation once using its attributable supplier inventory. Avoid re-creating entire earlier studies or recording repeated transfers as new research products."
+  upstream_dataset_requirement: "Use time- and location-matched electricity, supplier compute and record-service datasets or substantiated supplier inventories. Track upstream scope and disaggregate shared service only where supported. Identify significant data gaps."
+  disclosure: "Declare producer locations, provider and supplier responsibility, time interval, treatment of common work, any capital equipment or premises cut-offs, and any work outside the package boundary."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted commissioned labour economics impact evaluation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Commission or work order and provider"
+    - "named sponsor and authorised approver"
+    - "acceptance criteria and dated record"
+    - "intervention and comparator"
+    - "population and participating sites"
+    - "observation and research periods"
+    - "assignment or identification design"
+    - "outcome definitions and administrative source coverage"
+    - "document version and component register"
+    - "data and methods access conditions"
+    - "survey role if present"
+    - "activity boundary and allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_accepted_evaluation
+    applies_to: "accepted_labour_evaluation"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use cp_acceptance to verify one authorised sponsor acceptance for the stated question and package version. Use that accepted-package basis for inputs and output. A page, respondent, observation, analysis run or hour cannot substitute for it."
+  - id: measure_electricity
+    applies_to: "foreground_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record attributable kWh by supply and site, distinguishing office loads and provider-operated secure hardware. Convert kWh to MJ by multiplying by 3.6 if required by the matched supply dataset. Nameplate power or staff hours alone cannot establish kWh."
+process_map:
+  - id: record_preparation
+    name: "Study design and research record preparation"
+    inclusion: "required"
+    inclusion_condition: "All covered evaluations, with survey work only where documented"
+    role: "foreground activity"
+    quantitative_reference: "per reference flow"
+  - id: analysis_and_delivery
+    name: "Estimation, review and sponsor handoff"
+    inclusion: "required"
+    inclusion_condition: "All covered evaluations, including attributable computing and desk work from both phases"
+    role: "foreground service"
+    quantitative_reference: "1 item accepted commissioned labour economics impact evaluation service"
+process_inventory:
+  - id: record_preparation
+    label: "Study design and research record preparation"
+    inputs:
+      product:
+        - row_id: wage_extract_service
+          role: "Commissioned wage-record extraction service"
+          name: "Commissioned administrative wage-record extraction service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use this row when an external custodian provides an attributable study-specific extraction service for wage records. Record the requested extract vintage and receipt. An existing extract available under a data access agreement may require attributable preparation or hosting but carries no new extraction service if none was performed."
+          amount:
+            expression: "Count documented discrete supplier extraction orders fulfilled for the evaluation, with an attributable share for common orders. Retain resources from attributable failed preparation via the supplier scope or separate evidence, as applicable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_record_order
+              source_ids:
+                - dol-wia-technical-2017
+                - ec-pef-2021
+            ranges: []
+        - row_id: survey_interview_service
+          role: "Commissioned telephone interviewing service"
+          name: "Commissioned follow-up telephone interviewing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Use this row for outsourced telephone survey work within the documented survey branch. Track qualifying attempted contacts and interviewing effort even where it yields no usable response. Record the electricity and other observed resources for internally conducted surveys through the provider's own inventory."
+          amount:
+            expression: "Sum attributable and verified interview-service hours, including unsuccessful contact attempts billed or logged as part of the work."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_survey_work
+              source_ids:
+                - dol-wia-main-2017
+                - dol-wia-technical-2017
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: analysis_and_delivery
+    label: "Estimation, review and sponsor handoff"
+    inputs:
+      product:
+        - row_id: foreground_electricity
+          role: "Provider-operated electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Collect electricity for attributable desk work, provider-operated secure storage and computing, and support load within the selected system boundary. Use job metering or measured device demand by operating state and recorded activity with reconciliation to the host meter. Keep site and supply quantities identifiable."
+          amount:
+            expression: "Sum site-specific measured or attributed kWh used by the producer-controlled resources across both phases, including justified shares of common load."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: hosted_processor_service
+          role: "Hosted processor execution service"
+          name: "Hosted virtual CPU execution service"
+          flow_type: "product"
+          property_unit: "Virtual processor time / vCPU-h"
+          description: "Use this row when attributable compute is purchased as hosted virtual CPU execution. Include eligible jobs for record preparation or estimation, repeated checks and aborted jobs with actual billed or metered usage. Track the instance class, hosting geography, period and whether the matched supplier inventory includes support energy or storage. Account for separately supplied storage or other compute types by distinct exchange if present. For storage, collect region, reserved or metered capacity and its duration, and separate the scope of the hosting inventory from the provider’s own equipment."
+          amount:
+            expression: "Sum recorded vCPU-h for eligible workloads, including failed attempts. Split materially different instances; use matching supplier intensity for each. Log actual reserved but unused capacity where attributable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosted_execution
+              source_ids:
+                - dol-wia-technical-2017
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_labour_evaluation
+          role: "Accepted commissioned evaluation service"
+          name: "Accepted commissioned labour economics impact evaluation service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The package includes a scoped results report and the supporting material defined in the work order. Link the accepted version and the named, authorised recipient's acceptance. Preserve reproducibility through the permitted access route without including protected microdata in the handoff by default."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids:
+                - dol-wia-main-2017
+                - dol-wia-technical-2017
+                - dol-wia-release-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_task_split
+    applies_to: "shared research activities"
+    rule: "Use directly tagged work, supplier orders, sessions and runs first. For remaining shared activity, use a causal, measured driver by resource and reconcile to the shared total. Examples include occupied device-hours with state-specific load for common desk energy and measured workload share for the same hosted resource class. If material common work for multiple research questions cannot be separated on an evidenced basis, withhold a complete result for this reference flow."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_reruns
+    applies_to: "corrections and unusable attempts"
+    rule: "Assign observed in-scope protocol corrections, failed linkage attempts, reruns, unused sensitivity work and failed fieldwork that contributed to or were necessary attempts for the accepted question to that package. Use logs to tie them to the question and limit the numerator to incurred resources. Publication copies, report sections and run counts create no co-product. Retain inventories for abandoned commissions separately with zero accepted output and no per-item result."
+    source_ids:
+      - dol-wia-technical-2017
+      - ec-pef-2021
+  - rule_id: alloc_supplier_boundary
+    applies_to: "supplier services"
+    rule: "Confirm whether the supplier dataset already includes equipment operation, cooling, storage or subcontracted work. Count bundled resources through that dataset once. Add only independently evidenced resources outside it. Participant counts and budget shares alone cannot demonstrate resource causality."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_acceptance
+      process_id: "analysis_and_delivery"
+      flow_role: "reference service output"
+      record_type: "commission and acceptance register"
+      raw_fields: "work order, research question, acceptance criteria, version and component identifiers, submitting provider, named recipient, approver role, handoff and approval timestamps, revisions and status"
+      collection_method: "Match accepted version to the work order and attributable task register. Verify acceptance from the authorised party and discard duplicate copies or revisions of the same accepted output from the count."
+      unit: "item"
+      frequency: "at each handoff and acceptance"
+      temporal_coverage: "full commissioned cycle"
+      site_scope: "producer and named sponsor"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "work order, version register and signed acceptance or equivalent attributable approval"
+    - protocol_id: cp_activity
+      process_id: "analysis_and_delivery"
+      flow_role: "resource attribution driver"
+      record_type: "work ledger and execution log"
+      raw_fields: "work package, phase, role and hours, site, task or run ID, purpose, attempt status, change reason, device or hosting reference"
+      collection_method: "Reconcile design, desk, record linkage, estimation, failed attempts, review and delivery to contemporaneous task and run records. Hours are drivers when supported by resource evidence."
+      unit: "h"
+      frequency: "each logged task or run"
+      temporal_coverage: "from authorisation through acceptance"
+      site_scope: "provider and identifiable supplier tasks"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "timesheets or work logs, version history and run ledger"
+    - protocol_id: cp_record_order
+      process_id: "record_preparation"
+      flow_role: "external wage-record extraction"
+      record_type: "authorised access, order and receipt records"
+      raw_fields: "custodian, permitted scope, administrative source and vintage, geographic and period coverage, order and receipt IDs, data linkage key specification, retry status, linkage completeness and supplier scope"
+      collection_method: "Reconcile externally prepared extracts to unique study-specific orders. Document required corrections and the attribution of common extract preparation. Record record access and linkage evidence even when no extraction service is purchased."
+      unit: "item"
+      frequency: "each access, order and extract revision"
+      temporal_coverage: "agreed administrative window and processing cycle"
+      site_scope: "authorised applicant and custodian"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "approval record, count reconciliation, receipt and supplier scope records"
+    - protocol_id: cp_survey_work
+      process_id: "record_preparation"
+      flow_role: "follow-up telephone interviewing"
+      record_type: "fieldwork log and supplier activity statement"
+      raw_fields: "wave and questionnaire, role in evaluation, project tag, attempt disposition, attributable interviewer hours, mode and dates, provider scope"
+      collection_method: "Verify fieldwork purpose and use. Reconcile reported time, including abandoned or unsuccessful contacts, to logs by wave and provider. Identify nontelephone work separately when it occurs."
+      unit: "h"
+      frequency: "each survey wave or supplier billing interval"
+      temporal_coverage: "authorised data collection and pre-acceptance review"
+      site_scope: "actual investigating locations and outsourced service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "survey protocol and linkage to accepted version, provider logs and invoice scope"
+    - protocol_id: cp_electricity
+      process_id: "analysis_and_delivery"
+      flow_role: "attributable producer electricity"
+      record_type: "meter and power records"
+      raw_fields: "site, supply type, opening and closing meter or interval kWh, loads, operating-state power, active and idle hours, allocation share"
+      collection_method: "Submeter or allocate measured demand with recorded operating time. Reconcile with the relevant meter and separate hosted loads. Include producer-operated support for both phases as warranted."
+      unit: "kWh"
+      frequency: "each meter interval or workload change"
+      temporal_coverage: "from project start through acceptance"
+      site_scope: "offices and provider-operated equipment sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "checked meter record, measured load profile and task attribution"
+    - protocol_id: cp_hosted_execution
+      process_id: "analysis_and_delivery"
+      flow_role: "outsourced CPU execution"
+      record_type: "supplier usage log"
+      raw_fields: "supplier, site or region, resource class, billed or metered vCPU-h, job tag, run status and timestamps, reservation, support scope"
+      collection_method: "Reconcile usage to attributable job and reservation logs. Split resource classes and retain consumed usage of timed-out or rejected runs. Match supplier coverage before adding separate storage, networking or other resources."
+      unit: "vCPU-h"
+      frequency: "each job or billing interval"
+      temporal_coverage: "preparation and analysis through approval"
+      site_scope: "verified hosting region and supplier"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "tagged billing and scheduler records, supplier method and scope"
+  calculation_rules:
+    - id: normalize_accepted_package
+      applies_to: "all inventory rows"
+      rule: "For one scoped commission, sum directly attributable exchange quantities and justified shared shares. Divide by the unique accepted package count of one for that question. If acceptance is absent, retain absolute activity and withhold the normalized result."
+      inputs:
+        - cp_acceptance
+        - cp_activity
+        - "exchange records"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: allocate_shared_meter
+      applies_to: "foreground_electricity"
+      rule: "Use separate readings first. Within a shared meter interval, multiply the measured in-boundary electricity by the package's share of measured load-weighted operating time for the same interval. Cover operating states and justified common load. Reconcile all assigned shares and explicitly unassigned load with the measured total."
+      inputs:
+        - cp_electricity
+        - cp_activity
+        - "measured load by operating state"
+      output: "attributed kWh per reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: reconcile_attempts
+      applies_to: "analysis_and_delivery"
+      rule: "Reconcile activity and execution evidence against the version and task register. Tag failed, superseded and sensitivity runs and determine attributable consumption for each. Count each measured interval once, including work shared across accepted artifacts of the same package."
+      inputs:
+        - cp_activity
+        - cp_hosted_execution
+        - cp_acceptance
+      output: "reconciled task and usage totals with unresolved differences"
+      source_ids:
+        - dol-wia-technical-2017
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_research_and_boundary
+      applies_to: "scope and reference flow"
+      requirement: "Show a documented original, uncertain research question about labour market outcomes and a systematic comparison plan. Specify study sites, the follow-up window, outcome definitions, linkage coverage, missingness and authorised reproducibility."
+      evidence: "award or work order, protocol, source versions, linkage and nonresponse evidence, release package"
+    - id: dq_resource_completeness
+      applies_to: "all inventory rows"
+      requirement: "Reconcile provider, sponsor-performed evaluation work and supplier contributions. Report primary coverage, geographic and temporal matching, failed work, shared drivers, unassigned amounts and uncertainty. A missing meter, time record or supplier footprint establishes no zero."
+      evidence: "resource ledger, site and supplier coverage, reconciliation and sensitivity records"
+    - id: dq_data_custody
+      applies_to: "administrative data and optional survey"
+      requirement: "Maintain extract scope, version, access and linkage trail in authorised systems. Retain aggregate coverage and provenance in the LCA evidence. Model resource quantities separately from study observations or inference."
+      evidence: "access approval, extract metadata and linkage audit, disclosed exclusions"
+validation_rules:
+  - rule_id: vr_eligibility
+    applies_to: "commission"
+    rule: "Require the named provider and sponsor, authorised work order, one defined intervention and comparator, evidence for all five R&D criteria, and use of linked administrative employment and wage records. Confirm separability from programme delivery and other contract outputs."
+    source_ids:
+      - unsd-cpc3-81211
+      - oecd-frascati-2015
+      - dol-wia-technical-2017
+  - rule_id: vr_accepted_version
+    applies_to: "accepted_labour_evaluation"
+    rule: "Verify one qualifying approval for the asserted version, population, question and follow-up scope. Submission, publication, a valid report title or an observed impact do not establish acceptance by the designated authority."
+    source_ids:
+      - dol-wia-main-2017
+      - dol-wia-technical-2017
+      - dol-wia-release-2018
+  - rule_id: vr_flows_and_allocation
+    applies_to: "all inventory rows"
+    rule: "Verify each attributable resource and its basis, actual survey role if used, documented reruns and shared drivers, separation of local electricity from hosted resource usage, and protection against supplier double counts. Mark material gaps and withhold a complete result when material allocation remains unsubstantiated."
+    source_ids:
+      - dol-wia-technical-2017
+      - ec-pef-2021
+  - rule_id: vr_interpretation
+    applies_to: "dataset claim"
+    rule: "Verify that the estimate describes resources to produce the evaluation. Attach no intervention-effect, programme-delivery or avoided-burden claim to the reference output."
+    source_ids:
+      - unsd-cpc3-81211
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Research-service input with matching commission scope and acceptance basis"
+  allowed_use: "Modelling the resource use of comparable commissioned evaluations when research design, administrative coverage, survey mode and role, compute route and scale, and acceptance scope are representative"
+  excluded_use: "Footprint or efficacy of the employment intervention, forecasts of earnings, a default factor for all economic and business R&D, or comparison of evaluations with materially different scope or case mix"
+  required_metadata: "All reference qualifiers, reference count, work and run logs by phase, physical resource and supplier coverage, site and period, and approved version identifier"
+  required_quality_disclosure: "Boundaries, fit of background supply datasets, common work and corrections, empirical coverage, omissions, and representativeness limits"
+  update_trigger: "Change in the accepted research purpose, study design, record linkage, survey role, computing supply, deliverable scope, or resource attribution basis"
+data_sources:
+  - id: "unsd-cpc3-81211"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, p. 408, subclass 81211](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=408)"
+    used_for: "Source classification and limits of the narrower relationship"
+  - id: "oecd-frascati-2015"
+    type: "handbook"
+    reference: "[OECD Frascati Manual 2015, chapter 2, paragraphs 2.5–2.8 and 2.102–2.103](https://doi.org/10.1787/9789264239012-en)"
+    used_for: "Five research criteria and application in social sciences"
+  - id: "dol-wia-main-2017"
+    type: "literature"
+    reference: "[Fortson et al., 30-Month Impact Findings on the WIA Adult and Dislocated Worker Programs, Final Report, May 2017](https://www.dol.gov/resource-library/providing-public-workforce-services-job-seekers-30-month-impact-findings-wia-adult)"
+    used_for: "Commissioned WIA research, intervention contrast, study population, administrative data and follow-up surveys"
+  - id: "dol-wia-technical-2017"
+    type: "literature"
+    reference: "[Rotz et al., WIA 30-Month Impact Findings Technical Supplement, May 2017, cover and appendices A, B and F](https://www.dol.gov/sites/dolgov/files/ETA/publications/ETAOP_2018-04_2-WIA-30m-TechSupplement_508_compliant.pdf)"
+    used_for: "Contract and recipient, research design, sensitivity work and NDNH employment and earnings analysis. Tables F.VI.1 and F.VI.2 document the selected contrast."
+  - id: "dol-wia-release-2018"
+    type: "official_guidance"
+    reference: "[U.S. Department of Labor ETA Training and Employment Notice 10-18](https://www.dol.gov/agencies/eta/advisories/training-and-employment-notice-no-10-18)"
+    used_for: "Sponsor's public release notice for the final report"
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
+    used_for: "Inventory, allocation hierarchy, data quality and representativeness principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b2fbfdacf6249be49ad340aa858d09639669ef13ac49c847bd448db88575be8d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6656"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6656
+          line: 59
+          column: 1
+        end:
+          offset: 10044
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The sponsor authorises an evaluation work order defining the question, target population, intervention, comparator and deliverable. Record approvals for administrative access before processing the data. |\n| starting_condition_role | The work order initiates the service. The intervention and ordinary administrative record creation already belong to their own systems. Include the resources for evaluation-specific data acquisition, linkage and analysis. |\n| product_classification_scope | Commissioned labour economics research for the employment and earnings contrast of offering access to one employment intervention, ending at sponsor acceptance |\n| recursive_input_rule | Cite prior research and register existing administrative extracts as evidence. Link separately supplied study-specific research or record preparation once using its attributable supplier inventory. Avoid re-creating entire earlier studies or recording repeated transfers as new research products. |\n| upstream_dataset_requirement | Use time- and location-matched electricity, supplier compute and record-service datasets or substantiated supplier inventories. Track upstream scope and disaggregate shared service only where supported. Identify significant data gaps. |\n| disclosure | Declare producer locations, provider and supplier responsibility, time interval, treatment of common work, any capital equipment or premises cut-offs, and any work outside the package boundary. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_design_and_records` | record_preparation | Include authorised study-specific protocol design, study recruitment or assignment work when required, secure receipt or access, extract preparation, linkage, and coverage and linkage checks. Record dataset vintage, linkage losses and coverage limits. Keep routine wage record generation and ordinary programme intake outside, except additional work performed for the evaluation. | `dol-wia-technical-2017`, `oecd-frascati-2015` |\n| `sb_analysis_and_handoff` | analysis_and_delivery | Include workspace use, attributable secure storage during the service, preprocessing as applicable, estimation, robustness or replication runs, consultation on the agreed deliverable, disclosure checks, assembly, and corrections through sponsor acceptance. Exclude post-acceptance distribution, reading and policy implementation. | `dol-wia-technical-2017`, `ec-pef-2021` |\n| `sb_survey_branch` | record_preparation | Include study-specific follow-up survey effort only when records show that the survey was conducted for, or provided documented evidence used by, the accepted evaluation. Trace the attributable wave and resources, including failed contacts. Existing survey material used as a citation establishes no new fieldwork. | `oecd-frascati-2015`, `dol-wia-main-2017`, `dol-wia-technical-2017`, `ec-pef-2021` |\n| `sb_separate_programme` | mixed commissions | Separate documented evaluation effort from operating the employment intervention, unrelated analyses, independent surveys and routine compliance reporting. Do not measure impact estimates, participants' wages, programme payments, or avoided future burdens as inventory exchanges. | `unsd-cpc3-81211`, `dol-wia-technical-2017`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 319
+              line: 9
+              column: 75
+          text: "# Commissioned labour economics impact evaluation of employment assistance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6656
+              line: 59
+              column: 1
+            end:
+              offset: 6677
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16661"
+      family: "allocation"
+      span:
+        start:
+          offset: 16661
+          line: 181
+          column: 1
+        end:
+          offset: 18271
+          line: 189
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_task_split` | shared research activities | Use directly tagged work, supplier orders, sessions and runs first. For remaining shared activity, use a causal, measured driver by resource and reconcile to the shared total. Examples include occupied device-hours with state-specific load for common desk energy and measured workload share for the same hosted resource class. If material common work for multiple research questions cannot be separated on an evidenced basis, withhold a complete result for this reference flow. | `ec-pef-2021` |\n| `alloc_reruns` | corrections and unusable attempts | Assign observed in-scope protocol corrections, failed linkage attempts, reruns, unused sensitivity work and failed fieldwork that contributed to or were necessary attempts for the accepted question to that package. Use logs to tie them to the question and limit the numerator to incurred resources. Publication copies, report sections and run counts create no co-product. Retain inventories for abandoned commissions separately with zero accepted output and no per-item result. | `dol-wia-technical-2017`, `ec-pef-2021` |\n| `alloc_supplier_boundary` | supplier services | Confirm whether the supplier dataset already includes equipment operation, cooling, storage or subcontracted work. Count bundled resources through that dataset once. Add only independently evidenced resources outside it. Participant counts and budget shares alone cannot demonstrate resource causality. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 319
+              line: 9
+              column: 75
+          text: "# Commissioned labour economics impact evaluation of employment assistance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16661
+              line: 181
+              column: 1
+            end:
+              offset: 16701
+              line: 181
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25616"
+      family: "validation"
+      span:
+        start:
+          offset: 25616
+          line: 218
+          column: 1
+        end:
+          offset: 27109
+          line: 227
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_eligibility` | commission | Require the named provider and sponsor, authorised work order, one defined intervention and comparator, evidence for all five R&D criteria, and use of linked administrative employment and wage records. Confirm separability from programme delivery and other contract outputs. | `unsd-cpc3-81211`, `oecd-frascati-2015`, `dol-wia-technical-2017` |\n| `vr_accepted_version` | accepted_labour_evaluation | Verify one qualifying approval for the asserted version, population, question and follow-up scope. Submission, publication, a valid report title or an observed impact do not establish acceptance by the designated authority. | `dol-wia-main-2017`, `dol-wia-technical-2017`, `dol-wia-release-2018` |\n| `vr_flows_and_allocation` | all inventory rows | Verify each attributable resource and its basis, actual survey role if used, documented reruns and shared drivers, separation of local electricity from hosted resource usage, and protection against supplier double counts. Mark material gaps and withhold a complete result when material allocation remains unsubstantiated. | `dol-wia-technical-2017`, `ec-pef-2021` |\n| `vr_interpretation` | dataset claim | Verify that the estimate describes resources to produce the evaluation. Attach no intervention-effect, programme-delivery or avoided-burden claim to the reference output. | `unsd-cpc3-81211`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 319
+              line: 9
+              column: 75
+          text: "# Commissioned labour economics impact evaluation of employment assistance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25616
+              line: 218
+              column: 1
+            end:
+              offset: 25638
+              line: 218
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_design_and_records"
+      identity_kind: "explicit"
+      unit_id: "normative_6656"
+      source_span:
+        start:
+          offset: 8298
+          line: 74
+          column: 1
+        end:
+          offset: 8777
+          line: 74
+          column: 480
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_analysis_and_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6656"
+      source_span:
+        start:
+          offset: 8778
+          line: 75
+          column: 1
+        end:
+          offset: 9205
+          line: 75
+          column: 428
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_survey_branch"
+      identity_kind: "explicit"
+      unit_id: "normative_6656"
+      source_span:
+        start:
+          offset: 9206
+          line: 76
+          column: 1
+        end:
+          offset: 9651
+          line: 76
+          column: 446
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_separate_programme"
+      identity_kind: "explicit"
+      unit_id: "normative_6656"
+      source_span:
+        start:
+          offset: 9652
+          line: 77
+          column: 1
+        end:
+          offset: 10042
+          line: 77
+          column: 391
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_task_split"
+      identity_kind: "explicit"
+      unit_id: "normative_16661"
+      source_span:
+        start:
+          offset: 16774
+          line: 185
+          column: 1
+        end:
+          offset: 17321
+          line: 185
+          column: 548
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_reruns"
+      identity_kind: "explicit"
+      unit_id: "normative_16661"
+      source_span:
+        start:
+          offset: 17322
+          line: 186
+          column: 1
+        end:
+          offset: 17898
+          line: 186
+          column: 577
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_supplier_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_16661"
+      source_span:
+        start:
+          offset: 17899
+          line: 187
+          column: 1
+        end:
+          offset: 18269
+          line: 187
+          column: 371
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_25616"
+      source_span:
+        start:
+          offset: 25711
+          line: 222
+          column: 1
+        end:
+          offset: 26089
+          line: 222
+          column: 379
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_accepted_version"
+      identity_kind: "explicit"
+      unit_id: "normative_25616"
+      source_span:
+        start:
+          offset: 26090
+          line: 223
+          column: 1
+        end:
+          offset: 26442
+          line: 223
+          column: 353
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_flows_and_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_25616"
+      source_span:
+        start:
+          offset: 26443
+          line: 224
+          column: 1
+        end:
+          offset: 26859
+          line: 224
+          column: 417
+    - pointer: "/validation_rules/3"
+      rule_id: "vr_interpretation"
+      identity_kind: "explicit"
+      unit_id: "normative_25616"
+      source_span:
+        start:
+          offset: 26860
+          line: 225
+          column: 1
+        end:
+          offset: 27107
+          line: 225
+          column: 248
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6656"
+      source_span:
+        start:
+          offset: 6656
+          line: 59
+          column: 1
+        end:
+          offset: 6677
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6656"
+      source_span:
+        start:
+          offset: 6705
+          line: 63
+          column: 1
+        end:
+          offset: 8225
+          line: 70
+          column: 211
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16661"
+      source_span:
+        start:
+          offset: 16661
+          line: 181
+          column: 1
+        end:
+          offset: 16701
+          line: 181
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25616"
+      source_span:
+        start:
+          offset: 25616
+          line: 218
+          column: 1
+        end:
+          offset: 25638
+          line: 218
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b2fbfdacf6249be49ad340aa858d09639669ef13ac49c847bd448db88575be8d"
+  generated_content_sha256: "sha256:69d8d163111fff55a30549c9591b2f7b9e839ede18539747c926235cee57d7b0"

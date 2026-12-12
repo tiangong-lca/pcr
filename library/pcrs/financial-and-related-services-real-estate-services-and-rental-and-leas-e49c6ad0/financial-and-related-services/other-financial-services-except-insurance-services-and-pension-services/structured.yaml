@@ -1,10 +1,703 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "71190"
-  title: "Other financial services, except insurance services and pension services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.other-financial-services-except-insurance-services-and-pension-services"
+  classification_refs: "CPC 3.0 71190, narrower"
+  covered_products: "One delivered and reconciled existing-policy viatical settlement closing service with effective ownership transfer and actual original-holder receipt"
+  excluded_products: "New insurance, other life settlements, related policy investment, advances or loans, unrelated financial services, later insurance administration and death-benefit claims"
+  representative_product: "One accepted viatical settlement completion for a distinct existing policy, documented by issuer-effective ownership change, actual original-holder receipt and delivered closing record"
+  production_route: "Accepted administrative case → attributable records work → verification of effective transfer and actual received payment → reconciled closing delivery"
+  market_state: "Actual completed and delivered single-policy service with reconciled status and an observation cutoff"
+functional_unit:
+  what: "Deliver one completed and reconciled viatical settlement closing service for an existing life insurance policy"
+  how_much: "One service per unique qualifying original policy and accepted closing"
+  how_well: "Match the accepted administrative case, issuer-effective transfer, actual original-holder receipt and delivered closing record within one protected case and policy linkage"
+  how_long_or_cycle: "From first recorded work on the accepted administrative case through confirmed closing delivery and reconciliation at a declared cutoff. Record actual milestone dates and any unresolved cancellation or reversal."
+  reference_flow_link: "completed_viatical_settlement"
+system_boundary:
+  rules:
+    - rule_id: boundary_accepted_file
+      applies_to: "viatical_settlement_closing"
+      rule: "Include administrative work on the accepted settlement closing record, its existing-policy documentation and attributable reconciliation correspondence. Exclude sourcing or client acquisition, health assessment, valuation and advice, including shared work streams performing those activities. Do not collect personal, medical, balance or price data."
+      source_ids:
+        - life-partners-annual-2003
+        - dminn-viatical-case-2008
+        - ghgp-product-standard
+    - rule_id: boundary_effective_close
+      applies_to: "viatical_settlement_closing"
+      rule: "Include the provider, issuer and any closing custodian's evidence matching, confirmation and attributable closing archival work. Require actual effective transfer and original-holder receipt, delivered closing evidence and reconciled status. A funded holding account, signature, recognition event or provisional transfer alone cannot qualify. Close-related rework for the same service counts once."
+      source_ids:
+        - life-partners-annual-2003
+        - life-partners-quarter-2004
+        - dminn-viatical-case-2008
+    - rule_id: boundary_later_and_failed
+      applies_to: "viatical_settlement_closing"
+      rule: "Close the service boundary at reconciled closing delivery. Separate later policy monitoring, premium administration, secondary disposition and death benefits. Keep failed or unclosed case workload distinct from the accepted service and from its output count. Account for all use of a shared component in its allocation denominator."
+      source_ids:
+        - life-partners-annual-2003
+        - life-partners-quarter-2004
+        - ghgp-product-standard
+    - rule_id: boundary_resources
+      applies_to: "viatical_settlement_closing"
+      rule: "Include measured or documented attributable office, device, digital archive and physical document delivery activities. Screen paper, packaging, data transfer, travel, other storage, waste and direct releases. Keep funds, fees, asset rights and financial quantities in separate status evidence only."
+      source_ids:
+        - ghgp-product-standard
+        - itu-ict-lca-2024
+boundary_abstraction:
+  declared_starting_condition: "An existing policy identified in an accepted viatical administrative case, with the service and supporting process roles recorded"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Attributable administrative work on one actually completed and delivered original-holder to new-owner viatical settlement closing"
+  recursive_input_rule: "Account for the provider, issuer and custodian work once where each supports this closing. Separately supplied work enters only to the extent linked to this case. Keep underlying insurance, ownership interests, financing and later policy work outside."
+  upstream_dataset_requirement: "Match compatible physical electricity, equipment, external archives, mail and other suppliers to observed use, technology, reporting period and geography. Reconcile scopes before adding independent exchanges."
+  disclosure: "Retain protected linkage across role, activity, effective date, receipt and close. Publish only de-identified or aggregate evidence, reporting scope, time, location, exclusions and data quality."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed and reconciled viatical settlement closing service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "pseudonymous case and policy linkage"
+    - "confirmed service subtype and already issued policy"
+    - "roles of the provider and all other transacting or administering parties"
+    - "evidenced effective transfer and receipt"
+    - "closing delivery and reconciled status"
+    - "activity dates and observation cutoff"
+    - "actor and supplier scope"
+    - "allocation and material data gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_viatical_closing
+    applies_to: "completed_viatical_settlement"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Use cp_closing to count one service only when all closure conditions match one policy and original transfer. Multiple files, actors, payment records, revisions or copied confirmations add no units. Exclude failed, pending, cancelled or reversed closures at cutoff."
+process_map:
+  - id: viatical_settlement_closing
+    name: "Reconcile and deliver one completed viatical settlement closing"
+    inclusion: "required"
+    inclusion_condition: "Actual accepted closing for one existing policy with effective transfer, receipt and reconciled closing delivery"
+    role: "foreground_production"
+    quantitative_reference: "per declared reference flow"
+process_inventory:
+  - id: viatical_settlement_closing
+    label: "Reconcile and deliver one completed viatical settlement closing"
+    inputs:
+      product:
+        - row_id: settlement_office_electricity
+          role: "Grid electricity for closing work"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Match measured premises and self-operated equipment electricity to included closing work. Remove supply already represented in another inventory."
+          amount:
+            expression: "Attributable electricity calculated from cp_electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: settlement_laptop_manufacture
+          role: "Laptop manufacturing share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use for a matched device used in closing work when its manufacture is outside another included supplier inventory. Keep operating energy and other device types separate."
+          amount:
+            expression: "Attributable laptop manufacturing share calculated from cp_device."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_device
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: settlement_hosted_archive
+          role: "Hosted closing-record storage service"
+          name: "Hosted settlement closing-record storage service"
+          flow_type: "product"
+          property_unit: "Stored data volume multiplied by time / GB-hour"
+          description: "Use only for measured external storage attributable to case work through closing and covered by an inventory per GB-hour. Keep later retention outside. Verify relevant storage hardware, electricity, transfer and redundancy scope before adding other ICT exchanges."
+          amount:
+            expression: "Attributable storage data-time from cp_archive."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_archive
+              source_ids:
+                - itu-ict-lca-2024
+                - ghgp-product-standard
+            ranges: []
+        - row_id: settlement_document_post
+          role: "Purchased delivery of closing documents"
+          name: "Postal delivery service for one closing document consignment"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Use only for actual physical consignments attributable to closing and a compatible carrier inventory for one consignment by route, service and shipment class. Verify packaging and carrier inclusion. Cover additional material legs separately only when absent from the matched provider inventory."
+          amount:
+            expression: "Direct consignment count or attributable share of a shared consignment from cp_post."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_post
+              source_ids:
+                - life-partners-annual-2003
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_viatical_settlement
+          role: "Reconciled viatical settlement closing delivered"
+          name: "Completed and reconciled viatical settlement closing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count one accepted service with de-identified compatible effective transfer, actual paid receipt and closing delivery records. Multiple parties and multiple receipt or closing documents belong to the same delivered service."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_closing
+              source_ids:
+                - unsd-cpc3-viatical
+                - life-partners-annual-2003
+                - dminn-viatical-case-2008
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_settlement_work
+    applies_to: "viatical_settlement_closing"
+    rule: "Subdivide observed activities by performing party, stage and compatible period. Attribute the incremental closing work of each provider or delegate once. Separately identify unrelated cases, prospecting, valuation, investment distribution and post-closing work."
+    source_ids:
+      - life-partners-annual-2003
+      - life-partners-quarter-2004
+      - ghgp-product-standard
+  - rule_id: allocate_settlement_resources
+    applies_to: "viatical_settlement_closing"
+    rule: "For a measured shared resource, choose a supported physical driver for the same pool and period. Examples include measured workload or metered time for ICT, documented occupied time for office energy and consignment mass for a shared postal service where applicable. Require a positive total and verify the attributed driver is within it. Use the complete pool, including out-of-scope workload. Financial amounts and policy values are documentary context only."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_closing
+      process_id: "viatical_settlement_closing"
+      flow_role: "completed_viatical_settlement"
+      record_type: "Protected administrative status extracts"
+      raw_fields: "pseudonymous case and original policy linkage, source category, actor roles, administrative acceptance and status dates, effective issuer transfer evidence, received-payment confirmation, closing delivery channel and authorized recipient role, reconciled status, reversals and cutoff"
+      collection_method: "Match dates and de-identified attestations held by provider, issuing insurer and where applicable closing custodian to the same case. Verify original-holder receipt and confirmed closing delivery to an authorized recipient. Resolve exceptions before counting. Keep documents with their custodians."
+      unit: "Item(s)"
+      frequency: "each case and material status update"
+      temporal_coverage: "accepted administrative work through reconciled delivery and declared cutoff"
+      site_scope: "performing actors and matched status custodians"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "matching effective transfer, received-payment and delivery evidence and de-identified audit linkage"
+    - protocol_id: cp_electricity
+      process_id: "viatical_settlement_closing"
+      flow_role: "settlement_office_electricity"
+      record_type: "Energy and workload records"
+      raw_fields: "measured supply, meter period, kWh or measured state power and runtime, activity scope and covered and total driver, overlap"
+      collection_method: "Match energy and included work to the same supply and period. Match logged use to measured power where needed and reconcile upstream or nested meters."
+      unit: "kWh"
+      frequency: "per site and metered interval"
+      temporal_coverage: "included administrative work during the study boundary"
+      site_scope: "worksites and self-operated equipment"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter or measured-power logs and driver and scope record"
+    - protocol_id: cp_device
+      process_id: "viatical_settlement_closing"
+      flow_role: "settlement_laptop_manufacture"
+      record_type: "Asset and use record and upstream inventory"
+      raw_fields: "actual device type, site, covered and total use, evidenced lifetime use, manufacturing scope"
+      collection_method: "Match documented closing activity to the actual device and allocate manufacture using a compatible lifetime-use basis. Inventory operating electricity separately."
+      unit: "Item(s)"
+      frequency: "per device and activity interval"
+      temporal_coverage: "actual covered device activity"
+      site_scope: "work sites using matched equipment"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "matched asset, use and lifetime records, and manufacturing dataset"
+    - protocol_id: cp_archive
+      process_id: "viatical_settlement_closing"
+      flow_role: "settlement_hosted_archive"
+      record_type: "Aggregate storage activity and supplier inventory"
+      raw_fields: "storage account scope, region, measured stored GB and hours, supplied unit, included hardware, energy, redundancy and transport data scope"
+      collection_method: "Integrate eligible stored data volume over actual time through closing. Match supplier scope and separate any material components the supplier inventory excludes from those it already models."
+      unit: "GB-hour"
+      frequency: "each matched supplier interval"
+      temporal_coverage: "observed closing-related storage through service end"
+      site_scope: "matched hosting service and region"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "supplier service-unit and coverage statement, and aggregate usage log"
+    - protocol_id: cp_post
+      process_id: "viatical_settlement_closing"
+      flow_role: "settlement_document_post"
+      record_type: "De-identified dispatch summaries and supplier inventory"
+      raw_fields: "recorded outbound consignment count, delivery status, carrier service, region or route class, actual mass band, covered and total shared load, provider inclusion"
+      collection_method: "Match actual physical delivery to a carrier inventory per compatible consignment. Derive any shared fraction from measured compatible service data. Distinguish paper and packaging already included from separately supplied material. Keep individual addresses in the source system."
+      unit: "Item(s)"
+      frequency: "each identifiable delivery or carrier reporting interval"
+      temporal_coverage: "document delivery attributable to accepted closing"
+      site_scope: "carrier and actual matched delivery route class"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "delivery evidence, compatible unit, matched service scope and documented shared fraction"
+  calculation_rules:
+    - id: reconcile_accepted_closing
+      applies_to: "completed_viatical_settlement"
+      rule: "Count one unique service after accepted scope, issuer-effective change, cleared and received original-holder payment, delivered closing record and reconciled status match. Count no additional units for revisions, recipients or delegated activities."
+      inputs:
+        - cp_closing
+      output: "accepted closing count in Item(s)"
+      source_ids:
+        - life-partners-annual-2003
+        - dminn-viatical-case-2008
+    - id: attribute_physical_resources
+      applies_to: "settlement_office_electricity, settlement_laptop_manufacture, settlement_hosted_archive, settlement_document_post"
+      rule: "Add observed direct quantities and nonoverlapping shared shares. Each shared share equals the documented pool quantity times the physical driver for covered work divided by the positive total driver for that pool and period. Use documented lifetime shares for manufacture and integrate measured data volume over in-scope storage time."
+      inputs:
+        - cp_electricity
+        - cp_device
+        - cp_archive
+        - "cp_post and matched direct and shared measures"
+      output: "attributable physical or purchased service quantity per exchange"
+      source_ids:
+        - ghgp-product-standard
+        - itu-ict-lca-2024
+    - id: normalize_settlement
+      applies_to: "all inventory rows"
+      rule: "For one accepted closing, report the attributable quantity per exchange. For a comparable cohort, sum like, nonoverlapping quantities and divide by the positive count of unique qualifying closings. Report failed, cancelled, reversed or pending cases separately. Do not extrapolate their number or activity into completed outputs."
+      inputs:
+        - "cp_closing and attributed quantities in compatible units"
+      output: "quantity per declared reference flow"
+      source_ids:
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: quality_verified_closing
+      applies_to: "completed_viatical_settlement"
+      requirement: "Require matching occurrence, effective transfer, actual receipt, closing delivery and reconciled status. Maintain authenticated but de-identified, access-controlled linkage. Keep personal, health and transaction value information outside the inventory."
+      evidence: "cp_closing matched status attestations and audit trail"
+    - id: quality_activity_match
+      applies_to: "all inventory rows"
+      requirement: "Reconcile geography, time, role, physical unit, collection trace and supplier scope. Distinguish evidenced absence, justified exclusions and unavailable quantities. Document unresolved material inputs and avoid estimating from financial data."
+      evidence: "primary activity logs, matched upstream scope and physical allocation evidence"
+    - id: quality_cohort_scope
+      applies_to: "viatical_settlement_closing"
+      requirement: "Compare only consistent service boundaries with compatible party roles, process periods, administration channels and scope of supplied work and documentation. Report material differences and ascertain coverage for decentralized or outsourced work."
+      evidence: "service and cohort scope, supplier statements and activity record"
+validation_rules:
+  - rule_id: validate_settlement_scope
+    applies_to: "viatical_settlement_closing"
+    rule: "Verify actual administrative closing for an existing insurance policy under the named viatical service subtype. Exclude new issuance or underwriting, advice, loan or asset purchase as inventory exchange, investment distribution, later administration or claims."
+    source_ids:
+      - unsd-cpc3-viatical
+      - life-partners-annual-2003
+      - dminn-viatical-case-2008
+  - rule_id: validate_paid_closing
+    applies_to: "completed_viatical_settlement"
+    rule: "Confirm exactly 1 Item(s) for each eligible accepted closing with matched issuer-effective change, actual original-holder receipt and closing delivery evidence. Reject proposed, reversed, pending or merely funded escrows, inconsistent record links and duplicate service outputs."
+    source_ids:
+      - life-partners-annual-2003
+      - life-partners-quarter-2004
+      - dminn-viatical-case-2008
+  - rule_id: validate_physical_model
+    applies_to: "all inventory rows"
+    rule: "Verify measured numerator units, positive unique closing denominator, physical drivers, supplier unit and coverage, and protected evidence. Reject duplicate components and use of fees, policy values, premiums or settlement amounts as physical exchanges or allocation drivers."
+    source_ids:
+      - ghgp-product-standard
+      - itu-ict-lca-2024
+published_dataset_profile:
+  dataset_role: "Service inventory for one completed and reconciled administrative viatical closing"
+  downstream_use: "background_dataset"
+  allowed_use: "Environmental measurement for an evidenced single-policy closing or a matched comparable cohort"
+  excluded_use: "Financial, medical, insurance or legal advice, valuation, asset acquisition or marketing, premium servicing, claims or personal data processing"
+  required_metadata: "Reference qualifiers, role and service scope, pseudonymous matched effective dates, status and close, geographic and temporal activity scope, upstream data and allocation boundaries"
+  required_quality_disclosure: "Unknown physical quantities and ranges, omitted material activity, supplier and allocation limits, separate non-completed status, and comparability limits"
+  update_trigger: "Change in service scope, actor or supplier role, documentation channel, reconciliation criteria or physical resource coverage"
+data_sources:
+  - id: "unsd-cpc3-viatical"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, subclass 71190, p. 384. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=384"
+    used_for: "Viatical settlement services within other financial services."
+  - id: "life-partners-annual-2003"
+    type: "literature"
+    reference: "Life Partners Holdings, Inc., February 2003 Annual Report, Item 1, PDF pp. 4–6, particularly p. 5. https://www.sec.gov/Archives/edgar/vprr/0302/03026490.pdf#page=5"
+    used_for: "Actual closed viatical cohort and general description of the operating provider, custodian, acknowledged transfer, original-holder payment and purchaser confirmation. No transaction-level supporting physical amounts."
+  - id: "life-partners-quarter-2004"
+    type: "literature"
+    reference: "Life Partners Holdings, Inc., Form 10-QSB for August 31, 2004, Item 2, Critical Accounting Policies and The Viatical and Life Settlement Business, printed pp. 13–14. https://www.sec.gov/Archives/edgar/data/49534/000106083004000341/mainbody.htm"
+    used_for: "Actual historical facilitation service and distinction between combined reporting, accounting stage and subsequent monitoring. No separate row for confirmed payment receipt by selected prior holder."
+  - id: "dminn-viatical-case-2008"
+    type: "literature"
+    reference: "U.S. District Court, D. Minn., Civil No. 07-3507 (DWF/SRN), Doc. 51, May 8, 2008, PDF pp. 6–8 and 13. https://www.govinfo.gov/content/pkg/USCOURTS-mnd-0_07-cv-03507/pdf/USCOURTS-mnd-0_07-cv-03507-0.pdf#page=8 and https://www.govinfo.gov/content/pkg/USCOURTS-mnd-0_07-cv-03507/pdf/USCOURTS-mnd-0_07-cv-03507-0.pdf#page=13"
+    used_for: "Case-specific executed viatical agreement, funded escrow and effective ownership change (pp. 6–8), then court acknowledgment of actual original-holder receipt (p. 13). Closing-delivery receipt and measured activities still need separate foreground evidence."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Physical activity data, declared unit, boundary, subdivision and compatible allocation. No numeric foreground values for this service."
+  - id: "itu-ict-lca-2024"
+    type: "standard"
+    reference: "ITU-T L.1410, November 2024, Part I, section 7 and Annex E. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT equipment, energy, supplier scope and activity data. No numeric foreground values for this service."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:612cd1b20ddd78c16dda46a98eda4418d134f6252e0d17e72ea24ff85a8a9023"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5934"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5934
+          line: 55
+          column: 1
+        end:
+          offset: 9118
+          line: 75
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An existing policy identified in an accepted viatical administrative case, with the service and supporting process roles recorded |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Attributable administrative work on one actually completed and delivered original-holder to new-owner viatical settlement closing |\n| recursive_input_rule | Account for the provider, issuer and custodian work once where each supports this closing. Separately supplied work enters only to the extent linked to this case. Keep underlying insurance, ownership interests, financing and later policy work outside. |\n| upstream_dataset_requirement | Match compatible physical electricity, equipment, external archives, mail and other suppliers to observed use, technology, reporting period and geography. Reconcile scopes before adding independent exchanges. |\n| disclosure | Retain protected linkage across role, activity, effective date, receipt and close. Publish only de-identified or aggregate evidence, reporting scope, time, location, exclusions and data quality. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_accepted_file` | viatical_settlement_closing | Include administrative work on the accepted settlement closing record, its existing-policy documentation and attributable reconciliation correspondence. Exclude sourcing or client acquisition, health assessment, valuation and advice, including shared work streams performing those activities. Do not collect personal, medical, balance or price data. | `life-partners-annual-2003` `dminn-viatical-case-2008` `ghgp-product-standard` |\n| `boundary_effective_close` | viatical_settlement_closing | Include the provider, issuer and any closing custodian's evidence matching, confirmation and attributable closing archival work. Require actual effective transfer and original-holder receipt, delivered closing evidence and reconciled status. A funded holding account, signature, recognition event or provisional transfer alone cannot qualify. Close-related rework for the same service counts once. | `life-partners-annual-2003` `life-partners-quarter-2004` `dminn-viatical-case-2008` |\n| `boundary_later_and_failed` | viatical_settlement_closing | Close the service boundary at reconciled closing delivery. Separate later policy monitoring, premium administration, secondary disposition and death benefits. Keep failed or unclosed case workload distinct from the accepted service and from its output count. Account for all use of a shared component in its allocation denominator. | `life-partners-annual-2003` `life-partners-quarter-2004` `ghgp-product-standard` |\n| `boundary_resources` | viatical_settlement_closing | Include measured or documented attributable office, device, digital archive and physical document delivery activities. Screen paper, packaging, data transfer, travel, other storage, waste and direct releases. Keep funds, fees, asset rights and financial quantities in separate status evidence only. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 263
+              line: 8
+              column: 1
+            end:
+              offset: 341
+              line: 8
+              column: 79
+          text: "# Completed viatical settlement service for one existing life insurance policy"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5934
+              line: 55
+              column: 1
+            end:
+              offset: 5955
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14219"
+      family: "allocation"
+      span:
+        start:
+          offset: 14219
+          line: 178
+          column: 1
+        end:
+          offset: 15311
+          line: 185
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| separate_settlement_work | viatical_settlement_closing | Subdivide observed activities by performing party, stage and compatible period. Attribute the incremental closing work of each provider or delegate once. Separately identify unrelated cases, prospecting, valuation, investment distribution and post-closing work. | `life-partners-annual-2003` `life-partners-quarter-2004` `ghgp-product-standard` |\n| allocate_settlement_resources | viatical_settlement_closing | For a measured shared resource, choose a supported physical driver for the same pool and period. Examples include measured workload or metered time for ICT, documented occupied time for office energy and consignment mass for a shared postal service where applicable. Require a positive total and verify the attributed driver is within it. Use the complete pool, including out-of-scope workload. Financial amounts and policy values are documentary context only. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 263
+              line: 8
+              column: 1
+            end:
+              offset: 341
+              line: 8
+              column: 79
+          text: "# Completed viatical settlement service for one existing life insurance policy"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14219
+              line: 178
+              column: 1
+            end:
+              offset: 14259
+              line: 178
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22442"
+      family: "validation"
+      span:
+        start:
+          offset: 22442
+          line: 213
+          column: 1
+        end:
+          offset: 23736
+          line: 221
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_settlement_scope | viatical_settlement_closing | Verify actual administrative closing for an existing insurance policy under the named viatical service subtype. Exclude new issuance or underwriting, advice, loan or asset purchase as inventory exchange, investment distribution, later administration or claims. | `unsd-cpc3-viatical` `life-partners-annual-2003` `dminn-viatical-case-2008` |\n| validate_paid_closing | completed_viatical_settlement | Confirm exactly 1 Item(s) for each eligible accepted closing with matched issuer-effective change, actual original-holder receipt and closing delivery evidence. Reject proposed, reversed, pending or merely funded escrows, inconsistent record links and duplicate service outputs. | `life-partners-annual-2003` `life-partners-quarter-2004` `dminn-viatical-case-2008` |\n| validate_physical_model | all inventory rows | Verify measured numerator units, positive unique closing denominator, physical drivers, supplier unit and coverage, and protected evidence. Reject duplicate components and use of fees, policy values, premiums or settlement amounts as physical exchanges or allocation drivers. | `ghgp-product-standard` `itu-ict-lca-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 263
+              line: 8
+              column: 1
+            end:
+              offset: 341
+              line: 8
+              column: 79
+          text: "# Completed viatical settlement service for one existing life insurance policy"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22442
+              line: 213
+              column: 1
+            end:
+              offset: 22464
+              line: 213
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_accepted_file"
+      identity_kind: "explicit"
+      unit_id: "normative_5934"
+      source_span:
+        start:
+          offset: 7198
+          line: 70
+          column: 1
+        end:
+          offset: 7689
+          line: 70
+          column: 492
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_effective_close"
+      identity_kind: "explicit"
+      unit_id: "normative_5934"
+      source_span:
+        start:
+          offset: 7690
+          line: 71
+          column: 1
+        end:
+          offset: 8236
+          line: 71
+          column: 547
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_later_and_failed"
+      identity_kind: "explicit"
+      unit_id: "normative_5934"
+      source_span:
+        start:
+          offset: 8237
+          line: 72
+          column: 1
+        end:
+          offset: 8715
+          line: 72
+          column: 479
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_5934"
+      source_span:
+        start:
+          offset: 8716
+          line: 73
+          column: 1
+        end:
+          offset: 9116
+          line: 73
+          column: 401
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_settlement_work"
+      identity_kind: "explicit"
+      unit_id: "normative_14219"
+      source_span:
+        start:
+          offset: 14332
+          line: 182
+          column: 1
+        end:
+          offset: 14737
+          line: 182
+          column: 406
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_settlement_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_14219"
+      source_span:
+        start:
+          offset: 14738
+          line: 183
+          column: 1
+        end:
+          offset: 15309
+          line: 183
+          column: 572
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_settlement_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_22442"
+      source_span:
+        start:
+          offset: 22537
+          line: 217
+          column: 1
+        end:
+          offset: 22937
+          line: 217
+          column: 401
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_paid_closing"
+      identity_kind: "explicit"
+      unit_id: "normative_22442"
+      source_span:
+        start:
+          offset: 22938
+          line: 218
+          column: 1
+        end:
+          offset: 23362
+          line: 218
+          column: 425
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical_model"
+      identity_kind: "explicit"
+      unit_id: "normative_22442"
+      source_span:
+        start:
+          offset: 23363
+          line: 219
+          column: 1
+        end:
+          offset: 23734
+          line: 219
+          column: 372
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5934"
+      source_span:
+        start:
+          offset: 5934
+          line: 55
+          column: 1
+        end:
+          offset: 5955
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5934"
+      source_span:
+        start:
+          offset: 5983
+          line: 59
+          column: 1
+        end:
+          offset: 7125
+          line: 66
+          column: 212
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14219"
+      source_span:
+        start:
+          offset: 14219
+          line: 178
+          column: 1
+        end:
+          offset: 14259
+          line: 178
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22442"
+      source_span:
+        start:
+          offset: 22442
+          line: 213
+          column: 1
+        end:
+          offset: 22464
+          line: 213
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:612cd1b20ddd78c16dda46a98eda4418d134f6252e0d17e72ea24ff85a8a9023"
+  generated_content_sha256: "sha256:8d8d54f0ea9df8b6ab667aa465431944bb06015a4c64d08040f5d7b53f31bf16"

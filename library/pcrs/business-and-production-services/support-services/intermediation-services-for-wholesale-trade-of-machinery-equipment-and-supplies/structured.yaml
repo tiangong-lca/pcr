@@ -1,10 +1,776 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85518"
-  title: "Intermediation services for wholesale trade of machinery, equipment and supplies"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-machinery-equipment-and-supplies"
+  classification_refs: "CPC 3.0 85518 Intermediation services for wholesale trade of machinery, equipment and supplies, narrower scope"
+  covered_products: "An auctioneer's straight-commission intermediation of a live sale by the principal seller of one complete used non-road tracked construction excavator to an independent business buyer, through settlement and physical handoff"
+  excluded_products: "Own-account wholesale of construction machinery (CPC 61087 where applicable), retail machinery intermediation (85528), construction materials and hardware intermediation (85516), underwritten or other fee routes, highway vehicles, small tools, parts, new or multi-machine lots, weapons and military equipment, repair, appraisal, credit and freight as separate services"
+  representative_product: "One completed and reconciled business-to-business excavator auction intermediation service"
+  production_route: "Accept a seller mandate → check in and catalogue the excavator → run live bidding and award → reconcile ownership transfer, buyer payment and seller settlement → document physical handoff at the yard"
+  market_state: "Supplied auction intermediation recorded at completion of all award, net settlement, transfer and physical handoff conditions"
+functional_unit:
+  what: "Act as the seller's straight-commission auction agent for one used tracked construction excavator sold to an independent business buyer and delivered at the auctioneer's yard"
+  how_much: "1 completed auction intermediation service"
+  how_well: "The same machine and engagement link the valid award, principal ownership and direct transfer to the independent business buyer, reconciled seller commission and proceeds, and documented physical handoff to the buyer or its authorized carrier."
+  how_long_or_cycle: "From recorded acceptance of the eligible seller mandate to the last qualifying award, transfer, settlement or physical handoff event. Reconcile outcomes and later adjustments through the study evidence cut-off."
+  reference_flow_link: "completed_excavator_auction"
+system_boundary:
+  rules:
+    - rule_id: sb_yard
+      applies_to: "yard_preparation_handoff"
+      rule: "Include attributable in-gate check-in, temporary lot staging and viewing access, visual condition records and photo work, and loading assistance or gate handoff performed within the agent service. Include a start-up, functional check or machine move solely when the actual role, activity and physical use are evidenced. Document any agent-provided site support for these activities."
+      source_ids:
+        - rb-orlando-2025-event
+        - rb-orlando-2025-guide
+        - rb-orlando-2025-lot-2435
+        - rb-seller-terms-2025-02
+    - rule_id: sb_auction
+      applies_to: "auction_award_settlement"
+      rule: "Include mandate verification and cataloguing, bidder verification and live bidding administration, hosted activity where used, award record and invoice, evidence of clearance and transfer, payment and seller ledger reconciliation, and release authorization. For each attempt end at completion, terminal failure or documented route exit."
+      source_ids:
+        - rb-orlando-2025-event
+        - rb-seller-terms-2025-02
+        - rb-2025-form-10k
+    - rule_id: sb_exclusions
+      applies_to: "goods, distinct services and financial transfers"
+      rule: "Exclude excavator manufacture, previous use, ordinary repair, later use and end of life, inbound and outbound freight arranged independently by the parties, independent bidder travel, separate inspection certification, refurbishment, financing, separately contracted transport or freight brokerage, and post-handoff storage. Count only the agent's part of the yard handoff when a carrier collects. Separate the sale consideration, seller remittance, fees, taxes, deposits and refunds from physical exchanges."
+      source_ids:
+        - rb-seller-terms-2025-02
+        - rb-2025-form-10k
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The agent accepts and records an eligible principal's mandate for the live sale of an existing used excavator."
+  starting_condition_role: "The existing excavator is the subject of intermediation. Record its identity and custody in the lot ledger and account for actual resources used in supplying the service."
+  product_classification_scope: "Agent services for a wholesale business purchase, including attributable listing, in-yard preparation, live award, commission settlement and yard handoff"
+  recursive_input_rule: "Associate internal handoffs and repeat attempts with the same engagement. For an outsourced in-scope component, link its bounded activity dataset once and remove overlap with the agent's own inventory."
+  upstream_dataset_requirement: "Match electricity supply to site, voltage and period, and fuel to actual grade, geography and combustion boundary. Match hosted services to the represented region, configuration and activity. Link actual consumables, material equipment shares and waste treatment at their supplier or treatment boundaries."
+  disclosure: "Record the contract and ownership boundary, mandate and completion events, yard and digital locations, in-yard activities, resource attribution, shared capital coverage and cut-offs. Disclose the missing lot-level and environmental information in the historical example."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed straight-commission excavator auction intermediation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Market and governing contract editions"
+    - "agent and independent business counterparties"
+    - "consigned machine type and condition"
+    - "event and lot"
+    - "yard and auction channel"
+    - "agent capacity and commission basis"
+    - "award and transfer evidence"
+    - "settlement and adjustments"
+    - "release and actual handoff"
+    - "start and end dates"
+    - "matched cohort and cut-off"
+    - "condition-report scope"
+    - "servicing sites and digital suppliers"
+    - "coverage and unresolved evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_completion
+    applies_to: "completed_excavator_auction"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count each qualifying engagement and pre-existing machine once using cp_lot. Related relistings, duplicate channels, multiple invoices or documents, and retries do not add outputs."
+  - id: measure_electricity
+    applies_to: "yard_electricity, auction_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered kWh or integrate measured power by actual operating state and duration. Reconcile each attributed load to its meter boundary."
+  - id: measure_diesel
+    applies_to: "yard_handling_diesel, excavator_check_diesel"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "L"
+    rule: "Use recorded litres consumed, with fuel type, attribution and activity matched to the lot or yard equipment. Convert to other units only using the documented properties of the supplied fuel and the matching upstream dataset."
+  - id: measure_compute
+    applies_to: "auction_hosting_compute"
+    required_property_ref:
+      name: "Virtual compute time"
+      uuid: ""
+    required_unit: "vCPU·h"
+    rule: "Sum the supplier-metered virtual processor count multiplied by hours for each measured active or provisioned service interval, by instance type and stated metering convention, reconciled to the declared shared or dedicated boundary. Use this unit only with compatible hosting data."
+process_map:
+  - id: yard_preparation_handoff
+    name: "Yard lot preparation and handoff"
+    inclusion: "required"
+    inclusion_condition: "Actual agent in-yard work, from first attributable yard activity to actual handoff or terminal disposition for an attempt"
+    role: "Check-in, records, staging, attributable condition capture and physical handoff"
+    quantitative_reference: "Link lot activity to completed_excavator_auction"
+  - id: auction_award_settlement
+    name: "Auction award, settlement and release"
+    inclusion: "required"
+    inclusion_condition: "From eligible mandate acceptance to completed settlement and handoff or attempt disposition"
+    role: "Catalogue, administer and record bidding and award, reconcile settlement and authorize release"
+    quantitative_reference: "completed_excavator_auction"
+process_inventory:
+  - id: yard_preparation_handoff
+    label: "Yard lot preparation and handoff"
+    inputs:
+      product:
+        - row_id: yard_electricity
+          role: "Yard electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable yard lighting, inspection devices, gate equipment and electrically powered on-site handling when used. Reconcile any shared feed with auction premises electricity."
+          amount:
+            expression: "Attributed yard electricity for the reconciled cohort divided by its positive completed service count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_yard_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: yard_handling_diesel
+          role: "Diesel consumed by agent yard-handling equipment"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Include actual diesel used by the agent's handling equipment for in-yard staging, movement and handoff."
+          amount:
+            expression: "Attributed handling equipment diesel consumption for the reconciled cohort divided by its positive completed service count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_yard_fuel
+              source_ids:
+                - rb-seller-terms-2025-02
+                - ec-pef-2021
+            ranges: []
+        - row_id: excavator_check_diesel
+          role: "Diesel consumed by the consigned excavator during the service"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Include actual diesel consumed by the consigned excavator during the agent's evidenced checks or necessary in-yard moves, including fuel drawn from its existing tank. Unconsumed fuel remaining in the tank stays with the machine. A listed engine-hour reading does not measure the agent's activity."
+          amount:
+            expression: "Attributed diesel consumption by consigned excavators for the reconciled cohort divided by its positive completed service count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_yard_fuel
+              source_ids:
+                - rb-seller-terms-2025-02
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: yard_fossil_carbon_dioxide
+          role: "Direct fossil carbon dioxide from in-yard diesel combustion"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record attributable fossil carbon dioxide released to air by in-scope combustion. Count the direct emission once across the foreground and any linked combustion process. Evaluate other material exhaust species as individual exchanges."
+          amount:
+            expression: "Measured or documented fuel-based fossil carbon dioxide mass for the reconciled cohort divided by its positive completed service count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_yard_emissions
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+  - id: auction_award_settlement
+    label: "Auction award, settlement and release"
+    inputs:
+      product:
+        - row_id: auction_electricity
+          role: "Auction premises electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include the attributable electricity for catalogue preparation, live ring and local digital equipment, settlement desks and release administration."
+          amount:
+            expression: "Attributed auction premises electricity for the reconciled cohort divided by its positive completed service count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_auction_power
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: auction_hosting_compute
+          role: "Separately observable hosted auction compute"
+          name: "Hosted virtual processor compute service"
+          flow_type: "product"
+          property_unit: "Virtual compute time / vCPU·h"
+          description: "Record purchased virtual compute for in-scope cataloguing, bidding or settlement where it is observable separately. For a bundled platform with an evidenced bounded inventory, model the acquired service once and reconcile its components. If actual activity uses another hosting measure, declare that atomic exchange and the matching supplier metric and dataset. Capture separately purchased storage or data transfer where material and outside the same upstream boundary."
+          amount:
+            expression: "Attributed hosted virtual processor hours for the reconciled cohort divided by its positive completed service count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - rb-2025-form-10k
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_excavator_auction
+          role: "Completed excavator auction intermediation"
+          name: "Completed straight-commission excavator auction intermediation service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "An evidenced qualifying award, reconciled seller commission and settlement, ownership transfer and actual handoff together establish one service output."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lot
+              source_ids:
+                - unsd-cpc3-85518
+                - rb-seller-terms-2025-02
+                - rb-2025-form-10k
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_physical
+    applies_to: "shared yard, auction and digital loads"
+    rule: "Subdivide using lot, equipment, meter and supplier boundaries first. For residual loads use an evidenced physical relationship, such as occupied area-hours for comparable yard space, measured device power weighted by logged time by state, logged handling equipment operation split by activity and consumption, or metered hosted processor hours by comparable configuration. Separate other lots and distinct services even when the same site, staff or platform supports them. Reconcile shares to source totals and test allocation sensitivity where material."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: alloc_attempts
+    applies_to: "eligible mandates and settlement outcomes"
+    rule: "Retain the in-scope resources of failed, withdrawn, cancelled, disputed or reversed attempts on the intended route up to documented disposition. Retain same-route relisting and refund administration once under the same engagement. Give zero outputs to failed and reversed attempts. One completed intermediation is the only reference output, including when the auctioneer receives both seller commission and a buyer transaction fee. Sale price, gross transaction value, fees and machine mass do not allocate service loads."
+    source_ids:
+      - rb-seller-terms-2025-02
+      - rb-2025-form-10k
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_lot
+      process_id: "auction_award_settlement"
+      flow_role: "route eligibility and qualifying service output"
+      record_type: "restricted mandate, award, ownership, financial, release and gate records"
+      raw_fields: "engagement, event, lot and serial keys, roles and business status, agency contract edition and terms, seller title and direct transfer evidence, award, payment and invoice, gross proceeds and itemized commission and deductions, seller settlement, release authorization, signed handoff or gate departure receipt, adjustment and status dates"
+      collection_method: "Reconcile equivalent records for the same machine and parties. Confirm the pre-agreed percentage commission, no agent title or economic ownership, actual positive earned fee after adjustments, and physical collection. Carry linked retries and terminal status under the same engagement."
+      unit: "item"
+      frequency: "each mandate, disposition, handoff and settlement adjustment"
+      temporal_coverage: "intake through disposition and disclosed evidence cut-off"
+      site_scope: "declared auctioneer yard and settlement operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled lot ledger, signed contract, blinded validation of financial and physical evidence, recorded exceptions"
+    - protocol_id: cp_yard_power
+      process_id: "yard_preparation_handoff"
+      flow_role: "yard electricity and comparable shared site resources"
+      record_type: "electricity submeter, measured load, lot activity and occupancy logs"
+      raw_fields: "meter and location, kWh, measured device power by operating state, recorded duration, occupied yard area and time, lot key, total load and excluded coverage"
+      collection_method: "Submeter where feasible. Otherwise use measured loads and actual occupancy or operating intervals with an evidenced relationship to the measured equipment or physical area. Reconcile to meter totals, separating auction building and non-route loads."
+      unit: "kWh"
+      frequency: "meter interval and logged yard activity"
+      temporal_coverage: "matched cohort operations through disposition"
+      site_scope: "agent yard, gate and lot handling equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter and load readings, yard occupancy records and reconciled allocations"
+    - protocol_id: cp_yard_fuel
+      process_id: "yard_preparation_handoff"
+      flow_role: "diesel consumed by handling equipment or consigned excavator"
+      record_type: "machine use, calibrated fuel readings or issue and stock balance records"
+      raw_fields: "lot and machine key, machine role, fuel and grade, opening and closing fuel or actual issue, net litres, activity and time by state, credible fuel consumption measurements for those states"
+      collection_method: "Match actual fuel consumption to in-scope activities. Where subdivision is necessary use measured consumption by operating state and recorded timing, and reconcile to source totals. Separate the agent's equipment and the consigned machine, and exclude unconsumed fuel."
+      unit: "L"
+      frequency: "each in-scope fuel or machine activity record"
+      temporal_coverage: "matched cohort yard activity through disposition"
+      site_scope: "in-gate operation only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measured consumption or reconciled balances, machine-task logs, exclusions and uncertainty"
+    - protocol_id: cp_yard_emissions
+      process_id: "yard_preparation_handoff"
+      flow_role: "direct fossil carbon dioxide emissions"
+      record_type: "emissions measurement or fuel and factor records"
+      raw_fields: "direct measured mass or matched fuel consumed, grade, fossil fraction, conversion factor, factor source, jurisdiction and year, compartment, boundary and uncertainty"
+      collection_method: "Use attributable measurements or calculate from actual in-scope combustion and a compatible documented fuel factor. Confirm the direct emission is represented once."
+      unit: "kg"
+      frequency: "each applicable activity or matching factor coverage period"
+      temporal_coverage: "same period and activities as matched fuel coverage"
+      site_scope: "in-gate combustion only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "measurement record or fuel evidence and verified factor provenance, duplication check"
+    - protocol_id: cp_auction_power
+      process_id: "auction_award_settlement"
+      flow_role: "auction premises electricity"
+      record_type: "electricity submeter data, timed equipment and activity records"
+      raw_fields: "meter site and kWh, measured device power by state and duration, auction or lot key, room and facility coverage, supplier overlap"
+      collection_method: "Submeter or integrate measured load and actual time by state. Subdivide live ring and admin resources and reconcile to site totals, including the yard interface."
+      unit: "kWh"
+      frequency: "meter interval and logged auction or admin activity"
+      temporal_coverage: "matched cohort activities through disposition"
+      site_scope: "local auction production and settlement sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "submeter or measured loads, recorded activities and reconciled attribution"
+    - protocol_id: cp_hosting
+      process_id: "auction_award_settlement"
+      flow_role: "hosted virtual compute"
+      record_type: "supplier metering and platform workload records"
+      raw_fields: "region, instance and virtual processor count, hours by metered activity or billable interval, tenancy, in-scope services and overlap, cohort share"
+      collection_method: "Obtain supplier usage and boundary. For a compatible compute dataset, reconcile attributable virtual processor hours by matching instance type, region and measured period. Avoid adding component activities already included in the supplier inventory."
+      unit: "vCPU·h"
+      frequency: "measured interval and supplier reporting period"
+      temporal_coverage: "digital activity matched to observed cohort"
+      site_scope: "service tenancy and reported hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "provider telemetry and coverage, documented configuration and unit compatibility"
+  calculation_rules:
+    - id: normalize_services
+      applies_to: "all inventory rows"
+      rule: "For each applicable exchange, divide the total evidenced quantity attributable to the reconciled intake cohort by the positive count of completed services. Retain evidenced eligible failed and reversed attempt resources in the numerator."
+      inputs:
+        - "cp_lot and matched exchange records"
+        - "reconciled completion count"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: estimate_direct_carbon
+      applies_to: "yard_fossil_carbon_dioxide"
+      rule: "If direct mass measurements are unavailable, sum each measured and attributed fuel quantity multiplied by a documented compatible factor for direct fossil carbon dioxide, with the relevant unit conversions and fossil fraction where the factor does not already account for it."
+      inputs:
+        - "cp_yard_fuel and cp_yard_emissions"
+      output: "attributed direct fossil carbon dioxide mass before normalization"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_trace
+      applies_to: "eligibility, cohort and settlement"
+      requirement: "Link protected records to the same machine, mandate and sale. Release only de-identified qualifiers and auditable references. Report the complete cohort and counts and resources by disposition, together with the evidence cut-off and unresolved amounts."
+      evidence: "restricted documents and reconciled lot, fee and gate ledgers"
+    - id: dq_activity
+      applies_to: "physical exchanges and attribution"
+      requirement: "Record each activity boundary, unit, measured or supplier-recorded amount, source and treatment. Report actual load or time drivers and coverage of yard support, hardware, operational emissions and purchased digital services. Treat unexplained absence or missing material activity data as incomplete."
+      evidence: "meter, activity, supplier, duration, equipment and emissions records"
+    - id: dq_comparability
+      applies_to: "cohort representativeness"
+      requirement: "Disclose process and background geography and period, utilization and auction format, mix of lot handling and test activities, unresolved identities and amounts, data gaps, uncertainty and sensitivity. Identify a one-lot observation as such. Event totals and historical hours are contextual evidence only."
+      evidence: "coverage and uncertainty register, reconciled cohort and source boundaries"
+validation_rules:
+  - rule_id: vr_roles_completion
+    applies_to: "completed_excavator_auction"
+    rule: "Verify a single eligible machine, seller principal, no-title straight-commission agent, independent business buyer, valid award, direct seller-to-buyer conveyance, reconciled buyer payment and seller settlement with positive net seller commission, and actual physical handoff. Verify the incorporated versions of sale and bidding terms. Flag unresolved ownership, buyer status, fees or handoff."
+    source_ids:
+      - unsd-cpc3-85518
+      - rb-seller-terms-2025-02
+      - rb-orlando-2025-event
+      - rb-2025-form-10k
+  - rule_id: vr_cohort
+    applies_to: "transactions and normalization"
+    rule: "Reconcile the full intake cohort to its observed outcomes and adjustments. Count linked listings once, verify treatment of withdrawn and reversed lots and later fees, and reject representative normalization with a zero denominator or unresolved cohort."
+    source_ids:
+      - rb-seller-terms-2025-02
+      - ec-pef-2021
+  - rule_id: vr_inventory
+    applies_to: "all inventory rows"
+    rule: "Reconcile yard, auction and supplier activity to source totals and the same cohort. Verify measured amounts, compatible background links and material direct emissions and waste. Flag duplicate facility power, hosting, combustion, downstream machine operation, independent freight and use of monetary amounts as inventory or allocation factors."
+    source_ids:
+      - rb-orlando-2025-event
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground inventory for one completed straight-commission wholesale auction intermediation service for a used tracked construction excavator"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Use for a demonstrably equivalent live business-to-business agency route and yard handoff, matching cohort definition, lot handling, operating geography, platform and period."
+  excluded_use: "All wholesale intermediation, consumer retail, principal resale, separately supplied transport or repair, manufacturing or using the excavator, and estimates of an avoided new machine or other reuse benefit"
+  required_metadata: "Reference qualifiers, documented ownership and settlement boundary, yard handoff and site boundary, mandate cohort and evidence cut-off, completion count and dispositions, yard and platform inventory and allocation basis, background datasets"
+  required_quality_disclosure: "Disclose single-lot versus cohort coverage, lot and supplier activity completeness, unresolved flow identities or amounts, allocation sensitivity, infrastructure and actual background coverage, and applicable exclusions."
+  update_trigger: "Changes to the operating contract, lot or buyer eligibility, in-yard handling and condition capture, live auction or hosting arrangements, settlement and release workflow, or material utilization and outcome frequencies"
+data_sources:
+  - id: "unsd-cpc3-85518"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 451, subclasses 85516, 85518 and 85528, and p. 308, subclass 61087. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=451"
+    used_for: "Wholesale intermediation scope and the narrower machine auction route"
+  - id: "rb-orlando-2025-event"
+    type: "handbook"
+    reference: "Ritchie Bros. Auctioneers, Orlando FL auction no. 2025101, February 17–21, 2025, Items lot 2175, About this event, Additional info, and Schedule, Day 4 Ring 1. https://www.rbauction.com/heavy-equipment-auctions/orlando-fl-2025101"
+    used_for: "Sold lot, location, live format, photo-based auction, viewing, buyer fee requirement, payment and release conditions. No signed lot contract or buyer receipt."
+  - id: "rb-orlando-2025-guide"
+    type: "handbook"
+    reference: "Ritchie Bros., Orlando 25 Welcome Guide, February 17–21, 2025, Day 4 Ring 1, important dates and times, yard map and loadout instructions. https://www.rbauction.com/cms_assets/pdf/auctions/orlando-2025101/welcome-guide.pdf"
+    used_for: "Event-issued yard and auction operating instructions. Verify actual collection from yard records because published guidance and the event page give different removal dates."
+  - id: "rb-orlando-2025-lot-2435"
+    type: "handbook"
+    reference: "Ritchie Bros. Auctioneers, Orlando auction lot 2435, 2019 Cat 315F L CR tracked excavator, Detailed equipment information and Engine, Terms of Bidding and Sale, Payment, and Shipping and pick up. https://www.rbauction.com/pdp/2019-cat-315f-lcr-tracked-excavator/12898403"
+    used_for: "Actual limited engine and component checks, and stated invoice-payment and release-ticket conditions. The page does not give test fuel and duration or verify collection or the February 2025 edition of the buyer's signed terms."
+  - id: "rb-orlando-2025-result"
+    type: "literature"
+    reference: "RB Global, Orlando auction results announcement, February 26, 2025, opening paragraphs and featured equipment. https://investor.rbglobal.com/news/news-details/2025/Ritchie-Bros--Sells-US-250-Million-of-Heavy-Equipment-Assets-and-Vehicles-in-its-2025-Premier-Global-Auction-Event-in-Orlando-FL/default.aspx"
+    used_for: "Corroborates the completed event and sale of that model at Davenport, with no lot identifier or verified lot-specific fee, ownership and handoff."
+  - id: "rb-seller-terms-2025-02"
+    type: "standard"
+    reference: "Ritchie Bros., Seller Terms and Conditions, February 2025, §§ A.1, A.4–5, B.1.1–1.4, B.2.1–2.2 and B.3.2–3.7. https://www.rbauction.com/cms_assets/pdf/legal-policies/Ritchie-Bros-Seller-Terms-and-Conditions-English_FEB-2025.pdf"
+    used_for: "Published contemporaneous terms supplement applicable signed agreements. Identify Ritchie Bros. Auctioneers (America) Inc. as the default US live-auction contracting entity, and describe seller ownership and delivery documentation, agency, demonstration and net remittance. Verify incorporation and any variations from the actual mandate and buyer records."
+  - id: "rb-2025-form-10k"
+    type: "literature"
+    reference: "RB Global, Inc., Form 10-K for year ended December 31, 2025, Part I Item 1 Contract options, Item 1A pp. 16–17 on guarantee and inventory contracts and IT systems, and Note 2 Revenue recognition. https://www.sec.gov/Archives/edgar/data/1046102/000162828026011682/rba-20251231.htm"
+    used_for: "Actual portfolio straight-commission agency model, alternative contracts, seller proceeds, digital infrastructure and separate optional services. The aggregate filing does not identify eligible individual lots or environmental inventory."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I §§ 3.2, 4.5, 4.6.1. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Declared function and system boundary, physical subdivision and allocation, and company-specific activity data"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b3cfe7b166adc217a6e28f6a8ed3e453bf26b820a6dd5679bd634be20d9847fb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7804"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7804
+          line: 61
+          column: 1
+        end:
+          offset: 10984
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The agent accepts and records an eligible principal's mandate for the live sale of an existing used excavator. |\n| starting_condition_role | The existing excavator is the subject of intermediation. Record its identity and custody in the lot ledger and account for actual resources used in supplying the service. |\n| product_classification_scope | Agent services for a wholesale business purchase, including attributable listing, in-yard preparation, live award, commission settlement and yard handoff |\n| recursive_input_rule | Associate internal handoffs and repeat attempts with the same engagement. For an outsourced in-scope component, link its bounded activity dataset once and remove overlap with the agent's own inventory. |\n| upstream_dataset_requirement | Match electricity supply to site, voltage and period, and fuel to actual grade, geography and combustion boundary. Match hosted services to the represented region, configuration and activity. Link actual consumables, material equipment shares and waste treatment at their supplier or treatment boundaries. |\n| disclosure | Record the contract and ownership boundary, mandate and completion events, yard and digital locations, in-yard activities, resource attribution, shared capital coverage and cut-offs. Disclose the missing lot-level and environmental information in the historical example. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_yard` | yard_preparation_handoff | Include attributable in-gate check-in, temporary lot staging and viewing access, visual condition records and photo work, and loading assistance or gate handoff performed within the agent service. Include a start-up, functional check or machine move solely when the actual role, activity and physical use are evidenced. Document any agent-provided site support for these activities. | `rb-orlando-2025-event`, `rb-orlando-2025-guide`, `rb-orlando-2025-lot-2435`, `rb-seller-terms-2025-02` |\n| `sb_auction` | auction_award_settlement | Include mandate verification and cataloguing, bidder verification and live bidding administration, hosted activity where used, award record and invoice, evidence of clearance and transfer, payment and seller ledger reconciliation, and release authorization. For each attempt end at completion, terminal failure or documented route exit. | `rb-orlando-2025-event`, `rb-seller-terms-2025-02`, `rb-2025-form-10k` |\n| `sb_exclusions` | goods, distinct services and financial transfers | Exclude excavator manufacture, previous use, ordinary repair, later use and end of life, inbound and outbound freight arranged independently by the parties, independent bidder travel, separate inspection certification, refurbishment, financing, separately contracted transport or freight brokerage, and post-handoff storage. Count only the agent's part of the yard handoff when a carrier collects. Separate the sale consideration, seller remittance, fees, taxes, deposits and refunds from physical exchanges. | `rb-seller-terms-2025-02`, `rb-2025-form-10k`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 333
+              line: 9
+              column: 86
+          text: "# Straight-commission auction intermediation for used tracked construction excavators"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7804
+              line: 61
+              column: 1
+            end:
+              offset: 7825
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18791"
+      family: "allocation"
+      span:
+        start:
+          offset: 18791
+          line: 216
+          column: 1
+        end:
+          offset: 20192
+          line: 223
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_physical` | shared yard, auction and digital loads | Subdivide using lot, equipment, meter and supplier boundaries first. For residual loads use an evidenced physical relationship, such as occupied area-hours for comparable yard space, measured device power weighted by logged time by state, logged handling equipment operation split by activity and consumption, or metered hosted processor hours by comparable configuration. Separate other lots and distinct services even when the same site, staff or platform supports them. Reconcile shares to source totals and test allocation sensitivity where material. | `ec-pef-2021` |\n| `alloc_attempts` | eligible mandates and settlement outcomes | Retain the in-scope resources of failed, withdrawn, cancelled, disputed or reversed attempts on the intended route up to documented disposition. Retain same-route relisting and refund administration once under the same engagement. Give zero outputs to failed and reversed attempts. One completed intermediation is the only reference output, including when the auctioneer receives both seller commission and a buyer transaction fee. Sale price, gross transaction value, fees and machine mass do not allocate service loads. | `rb-seller-terms-2025-02`, `rb-2025-form-10k`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 333
+              line: 9
+              column: 86
+          text: "# Straight-commission auction intermediation for used tracked construction excavators"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18791
+              line: 216
+              column: 1
+            end:
+              offset: 18831
+              line: 216
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29242"
+      family: "validation"
+      span:
+        start:
+          offset: 29242
+          line: 253
+          column: 1
+        end:
+          offset: 30657
+          line: 261
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_roles_completion` | completed_excavator_auction | Verify a single eligible machine, seller principal, no-title straight-commission agent, independent business buyer, valid award, direct seller-to-buyer conveyance, reconciled buyer payment and seller settlement with positive net seller commission, and actual physical handoff. Verify the incorporated versions of sale and bidding terms. Flag unresolved ownership, buyer status, fees or handoff. | `unsd-cpc3-85518`, `rb-seller-terms-2025-02`, `rb-orlando-2025-event`, `rb-2025-form-10k` |\n| `vr_cohort` | transactions and normalization | Reconcile the full intake cohort to its observed outcomes and adjustments. Count linked listings once, verify treatment of withdrawn and reversed lots and later fees, and reject representative normalization with a zero denominator or unresolved cohort. | `rb-seller-terms-2025-02`, `ec-pef-2021` |\n| `vr_inventory` | all inventory rows | Reconcile yard, auction and supplier activity to source totals and the same cohort. Verify measured amounts, compatible background links and material direct emissions and waste. Flag duplicate facility power, hosting, combustion, downstream machine operation, independent freight and use of monetary amounts as inventory or allocation factors. | `rb-orlando-2025-event`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 333
+              line: 9
+              column: 86
+          text: "# Straight-commission auction intermediation for used tracked construction excavators"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29242
+              line: 253
+              column: 1
+            end:
+              offset: 29264
+              line: 253
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_yard"
+      identity_kind: "explicit"
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 9350
+          line: 76
+          column: 1
+        end:
+          offset: 9881
+          line: 76
+          column: 532
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_auction"
+      identity_kind: "explicit"
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 9882
+          line: 77
+          column: 1
+        end:
+          offset: 10337
+          line: 77
+          column: 456
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 10338
+          line: 78
+          column: 1
+        end:
+          offset: 10982
+          line: 78
+          column: 645
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_18791"
+      source_span:
+        start:
+          offset: 18904
+          line: 220
+          column: 1
+        end:
+          offset: 19538
+          line: 220
+          column: 635
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_18791"
+      source_span:
+        start:
+          offset: 19539
+          line: 221
+          column: 1
+        end:
+          offset: 20190
+          line: 221
+          column: 652
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_roles_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_29242"
+      source_span:
+        start:
+          offset: 29337
+          line: 257
+          column: 1
+        end:
+          offset: 29881
+          line: 257
+          column: 545
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_29242"
+      source_span:
+        start:
+          offset: 29882
+          line: 258
+          column: 1
+        end:
+          offset: 30228
+          line: 258
+          column: 347
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_29242"
+      source_span:
+        start:
+          offset: 30229
+          line: 259
+          column: 1
+        end:
+          offset: 30655
+          line: 259
+          column: 427
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 7804
+          line: 61
+          column: 1
+        end:
+          offset: 7825
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7804"
+      source_span:
+        start:
+          offset: 7853
+          line: 65
+          column: 1
+        end:
+          offset: 9277
+          line: 72
+          column: 288
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18791"
+      source_span:
+        start:
+          offset: 18791
+          line: 216
+          column: 1
+        end:
+          offset: 18831
+          line: 216
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29242"
+      source_span:
+        start:
+          offset: 29242
+          line: 253
+          column: 1
+        end:
+          offset: 29264
+          line: 253
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b3cfe7b166adc217a6e28f6a8ed3e453bf26b820a6dd5679bd634be20d9847fb"
+  generated_content_sha256: "sha256:2819facd929613cb16afe87ac488753a33b3ccc965fe8ee0d037a7882bf5f605"

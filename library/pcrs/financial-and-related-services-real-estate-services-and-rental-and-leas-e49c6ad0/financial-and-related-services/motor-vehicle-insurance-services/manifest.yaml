@@ -2,10 +2,10 @@ schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.motor-vehicle-insurance-services
 title:
   en-US: "Motor vehicle insurance services"
-  zh-CN: null
-status: scaffold
+  zh-CN: "机动车辆保险服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +28,63 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71331"
     title: "Motor vehicle insurance services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_review:
+    status: accepted
+    scope: "Separable direct first-party collision cover for one UK private passenger car under a comprehensive policy for one verified completed term, with attributable claims activity through the cohort cutoff where applicable."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  identity_evidence:
+    evidence_kind: historical_authenticated_direct_read
+    evidence_ref: docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json
+    source_sha256: a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145
+    fresh_remote_verification: false
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    semantic_basis: "The group reference unit Item(s) with factor 1 supports counting one eligible policy–vehicle term. It does not identify the collision cover exchange."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: collision_cover_term
+        reason_code: lookup_unavailable
+        explanation: "Verify a product flow corresponding to one completed term of separately evidenced first-party collision damage insurance for one UK private passenger car."
+      - row_id: damage_inspection
+        reason_code: lookup_unavailable
+        explanation: "Confirm the actual commissioned damage inspection scope, unit and supplier boundary."
+      - row_id: office_electricity
+        reason_code: lookup_unavailable
+        explanation: "Confirm the actual insurer site grid region, delivery voltage and supplied electricity mix."
+      - row_id: hosted_compute
+        reason_code: lookup_unavailable
+        explanation: "Confirm actual compute function, region, usage unit and supplier coverage."
+      - row_id: office_water
+        reason_code: lookup_unavailable
+        explanation: "Confirm actual office tap water supply."
+      - row_id: copy_paper
+        reason_code: lookup_unavailable
+        explanation: "Confirm the type and origin of office copy paper used."
+      - row_id: waste_paper
+        reason_code: lookup_unavailable
+        explanation: "Confirm actual segregated waste stream and local handoff and treatment route."
+  unresolved_inventory_support: "Public case records verify the collision claim and initial split settlement payments and the later required adjustment. Effective term dates and separability evidence for a cohort, final adjustment payment evidence, incurred work, real suppliers and physical exchanges, quantities and ranges, and defensible shared pool drivers require authorized policy, claim, operator and supplier records."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T17:09:25Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-019.md#cpc-71331
+    code: "71331"
+    mapping_type: narrower
+    scope: 英国一辆私人乘用车的已验证完整保单期间中可独立归属的第一方碰撞车损承保与管理，纳入有观察证据的无索赔期间以及截至声明日期的有条件理赔作业。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-019.json

@@ -1,37 +1,68 @@
 schema_version: 1
-id: pcr.business-and-production-services.legal-and-accounting-services.payroll-services
+id: "pcr.business-and-production-services.legal-and-accounting-services.payroll-services"
 title:
-  en-US: "Payroll services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Outsourced electronic payroll run"
+  zh-CN: "外包电子薪资核算批次"
+status: "candidate"
+pcr_kind: "product_category_rule"
+version: "0.1.0"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "82223"
     title: "Payroll services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved_flow_identities:
+    - row_id: "accepted_run"
+      reason: "No verified Tiangong flow for one accepted outsourced electronic payroll run for the declared cohort and period. Retain the specific count-based service definition."
+    - row_id: "purchased_hosting"
+      reason: "Confirm the actual purchased hosting scope, reference unit and matching public identity with supplier evidence."
+    - row_id: "laptop_share"
+      reason: "Confirm the public manufactured laptop flow for the actual hardware configuration and applicable reference property."
+    - row_id: "server_share"
+      reason: "Confirm the public manufactured rack server flow for the actual hardware configuration and applicable reference property."
+  evidence_limitations:
+    - "The present method specifies a standalone digital subset of CPC 3.0 subclass 82223. UNSD editions corroborate one classification source; supplier, UK and US material support workflow examples and evidence concepts without asserting legal compliance elsewhere."
+    - "Retained Tiangong public electricity identity is specific to user-side Chinese grid-average alternating current below 1 kV. Other interfaces require their own matched records."
+    - "No monitored cohort inventory, empirically supported energy intensity range, PUE, service life, device mass, default correction window or supplier factor is supplied. Collect primary data and disclose unsupported layers before completeness claims."
+  unresolved_range_evidence:
+    - The reference quantity is prescribed as one accepted run. Collect representative calibrated office and hosting meter intervals and matched supplier service volumes before deriving any route-specific empirical ranges for office_electricity, hosted_site_electricity or purchased_hosting.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T09:04:59Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-001.md#cpc-82223
+    code: "82223"
+    mapping_type: narrower
+    scope: 独立供应商为同一雇主、同一辖区及同一常规计薪周期的可比人群完成电子工资计算，交付已核对登记簿和电子工资单并取得雇主验收。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-001.json
+updated_at_utc: "2026-12-02T08:59:23.821Z"

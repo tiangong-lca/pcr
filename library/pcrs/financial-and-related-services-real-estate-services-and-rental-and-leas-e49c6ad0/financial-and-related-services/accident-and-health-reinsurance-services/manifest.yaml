@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.accident-and-health-reinsurance-services
 title:
-  en-US: "Accident and health reinsurance services"
-  zh-CN: null
-status: scaffold
+  en-US: Accidental death and dismemberment excess-of-loss treaty reinsurance services
+  zh-CN: 意外身故及伤残超额赔款合约再保险服务
+version: 0.1.0
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,46 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71420"
-    title: "Accident and health reinsurance services"
-    mapping_type: exact
+    title: Accident and health reinsurance services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  translation_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  classification_review:
+    status: accepted
+    reason: The signed Prudential AD&D excess-of-loss treaty documents contractual risk ceded by a primary insurer and assumed by a subscribing reinsurer. The AD&D scope is narrower than CPC 3.0 71420 and does not rely on the duplicated annuity text in the UNSD notes.
+  unresolved_flow_identities:
+    - row_id: adnd_layer_participation
+      reason: The service identity requires a directly verified AD&D treaty layer participation product flow. The native item property and unit group establish only the count unit.
+    - row_id: bind_electricity
+      reason: Match the actual underwriting site's supply geography, voltage and provider.
+    - row_id: placement_brokerage
+      reason: Match the delivered AD&D treaty placement and the supplier inventory's unit and boundary.
+    - row_id: service_electricity
+      reason: Match the actual account administration site's supply geography, voltage and provider.
+    - row_id: treaty_record_hosting
+      reason: Match actual treaty records hosting, provider, delivery interval, unit and quantified scope.
+    - row_id: claims_electricity
+      reason: Match the actual claims review site's supply geography, voltage and provider.
+    - row_id: ceded_loss_review
+      reason: Match the delivered review for ceded AD&D losses and the supplier inventory unit and coverage.
+  unresolved_evidence:
+    - The public filing is a historical example of an executed participation. Actual in-force exposure, changes or termination, claim outcomes, service completion and coverage of remaining obligations require provider or cedant records for a study.
+    - Verify material equipment, utilities, supplies, travel, hosting, other providers and waste against actual delivery. Collect attributable amounts or supported ranges and document unobserved tail, supplier data and allocation gaps. No representative physical quantities or ranges are assumed from the historical treaty.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T13:43:49Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-009.md#cpc-71420
+    code: "71420"
+    mapping_type: narrower
+    scope: 承保人对原保险人独立分出的团体意外身故和伤残赔付责任，就一次事故超额损失保障层签署的独立份额参与。按约定生效且实际提供保障的期间计一次，继续履行工作归原保障期。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-009.json

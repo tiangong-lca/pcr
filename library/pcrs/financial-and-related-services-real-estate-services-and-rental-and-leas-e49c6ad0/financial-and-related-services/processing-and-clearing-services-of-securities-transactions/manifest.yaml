@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.processing-and-clearing-services-of-securities-transactions
 title:
-  en-US: "Processing and clearing services of securities transactions"
-  zh-CN: null
-status: scaffold
+  en-US: Central clearing of U.S. cash equities through NSCC CNS
+  zh-CN: NSCC CNS 美国现货股票中央清算
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
+  - financial-and-related-services-real-estate-services-and-rental-and-leasing-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,59 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71523"
-    title: "Processing and clearing services of securities transactions"
-    mapping_type: exact
+    title: Processing and clearing services of securities transactions
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: cns_clearing_day_output
+      reason: Verify a public TIDAS product flow whose scope is the reconciled daily NSCC CNS common-share clearing output. The generic item flow property and unit group establish only the measurement unit.
+    - row_id: intake_electricity
+      reason: Confirm actual intake meter coverage, electricity supply region and voltage before selecting a public flow.
+    - row_id: netting_electricity
+      reason: Confirm actual netting meter coverage, electricity supply region and voltage before selecting a public flow.
+    - row_id: close_electricity
+      reason: Confirm actual reporting and reconciliation meter coverage, electricity supply region and voltage before selecting a public flow.
+    - row_id: shared_electricity
+      reason: Confirm actual shared meter coverage, electricity supply region and voltage before selecting a public flow.
+    - row_id: cns_hosting
+      reason: Verify that hosting occurs, the delivered configuration and region, and coverage of a matching public product flow and compatible upstream inventory.
+    - row_id: cns_server
+      reason: Match the actual rack-mounted server configuration and covered manufacture processes.
+    - row_id: cns_water
+      reason: Verify actual cooling water source and supply identity where applicable.
+    - row_id: cns_diesel
+      reason: Verify actual generator fuel, supply region and identity where applicable.
+    - row_id: cns_server_waste
+      reason: Verify the actual retired equipment, waste identity and receiving treatment route where applicable.
+    - completion_requirement_id: dq_layers
+      reason: Resolve other material atomic exchanges from actual site, supplier, configuration, treatment and compartment evidence.
+  unresolved_foreground_evidence:
+    - Public DTCC and SEC evidence establishes actual aggregate NSCC operations and CNS outstanding balances for a named common-share issue. Actual member and approved locked-in submission and validation linkage, dated guarantee, run, position, fail aging and disposition, report delivery and instruction handoff require controlled case records.
+    - Study-specific power, usage and capacity, equipment, hosting, exceptional work and other resource amounts require actual measured or reconciled foreground and supplier records.
+  unresolved_range_evidence:
+    - Public aggregate trade values, volumes and fail balances are not physical inventory quantities. Obtain matched case measurements and supported uncertainty or observed envelopes where applicable.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T16:19:53Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-016.md#cpc-71523
+    code: "71523"
+    mapping_type: narrower
+    scope: NSCC 连续净额结算系统为交易场所或其他授权提交者事先匹配的普通股标准现货交易提供的一份已对账中央对手方日服务，覆盖选定证券的全部成员净额组或完整范围。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-016.json

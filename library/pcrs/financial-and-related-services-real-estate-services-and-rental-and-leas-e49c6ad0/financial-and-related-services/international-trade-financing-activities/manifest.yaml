@@ -1,11 +1,12 @@
 schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.international-trade-financing-activities
 title:
-  en-US: "International trade financing activities"
-  zh-CN: null
-status: scaffold
+  en-US: Bank confirmation of documentary credits for cross-border goods trade
+  zh-CN: 跨境货物贸易跟单信用证银行保兑服务
+version: 0.1.0
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +29,69 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71153"
     title: "International trade financing activities"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  translation_review: pending
+  classification_review:
+    status: accepted
+    reason: UNSD CPC 3.0 subclass 71153 covers explicit financial support of international goods receipt and shipment. The IFC announcement records American Express Bank's confirming role for an actual cotton-import documentary credit issued by Dhaka Bank, with separate IFC guarantee support. The independent Singapore High Court record [2005] SGHC 220 describes a distinct executed route and the confirming bank's subsequent casework. Only the attributable confirming-bank service is included.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  verified_identity_support:
+    lookup_mode: archived_direct_read
+    source_ref: docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json
+    source_sha256: a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    reference_unit: Item(s)
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: effective_confirmation
+        reason_code: lookup_unavailable
+        explanation: A verified product exchange for the effective confirmation of a specific cross-border goods documentary credit is needed. Archived direct reads verify count support only.
+      - row_id: confirmation_power
+        reason_code: lookup_unavailable
+        explanation: Verify actual electricity geography, voltage and supply boundary and compatible native property and unit group for the study sites.
+      - row_id: service_power
+        reason_code: lookup_unavailable
+        explanation: Verify actual electricity geography, voltage and supply boundary and compatible native property and unit group for the servicing and closure sites.
+      - row_id: service_paper
+        reason_code: lookup_unavailable
+        explanation: Verify actual uncoated office copy paper grade and mass support when the exchange occurs.
+      - row_id: paper_discard
+        reason_code: lookup_unavailable
+        explanation: Verify observed used uncoated copy paper stream, actual waste receiving process and native mass support when the exchange occurs.
+  unresolved_evidence:
+    - The IFC case identifies the trade-linked confirmation and separate parties' roles. It does not disclose the instrument, beneficiary, applicable rules, effective notice and delivery timestamps, presentation, payment, actual completed shipment, expiry or later closure. Actual study records must establish these case-specific facts or record material gaps.
+    - Public evidence does not give numerical quantities or defensible ranges for confirming-bank electricity, paper, discard, or other operations. Measure or otherwise substantiate the actual delivery route, bank sites, supplier coverage, jointly used infrastructure and conditional exchange quantities. Verify each material native identity before concrete exchange construction.
+    - Require independent scientific review of the causal resource attribution and service end-of-life boundary, including treatment of unobserved activity and comparison across service routes.
+  range_evidence_needs:
+    - row_id: confirmation_power
+      reason: Collect assessment and effective-delivery meter data for the actual work sites, and establish a comparable load and physical assignment basis before deriving any range.
+    - row_id: service_power
+      reason: Collect actual in-force and closure task energy with a defined observation window and evidenced resource shares. Derive ranges only for a verified comparable population.
+    - row_id: service_paper
+      reason: Verify whether this stock was used and its measured or stock-supported attributable mass before deriving a range.
+    - row_id: paper_discard
+      reason: Observe the actual treatment handoff and attributable waste mass or establish documented nonoccurrence. Paper inventory or monetary records cannot substitute for a waste quantity range.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T18:20:20Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-024.md#cpc-71153
+    code: "71153"
+    mapping_type: narrower
+    scope: One effective separately evidenced confirmation undertaken by a bank for an exporter-beneficiary on a specific cross-border goods documentary credit. Count only the affirmatively added confirmation, with conditional follow-up and separately disclosed observation/closing statuses.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-024.json

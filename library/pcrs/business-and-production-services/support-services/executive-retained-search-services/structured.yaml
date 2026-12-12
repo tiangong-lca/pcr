@@ -1,10 +1,762 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85111"
-  title: "Executive/retained search services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.executive-retained-search-services"
+  classification_refs: "CPC 3.0 85111, narrower"
+  covered_products: "One client-accepted, externally supplied, exclusive retained search for one executive or senior management vacancy"
+  excluded_products: "Success-only permanent placement, client-only recruiting, temporary staffing, bundled vacancies without separately accepted outputs, abandoned assignments, onboarding and standalone post-hire work"
+  representative_product: "Accepted retained search for one senior vacancy with delivered confidential shortlist, assessment and contracted closeout"
+  production_route: "Agree role and retained mandate → research and approach candidates → screen and assess → present confidential shortlist → complete and record agreed closeout"
+  market_state: "Completed retained search service with agreed deliverables accepted for one vacancy"
+functional_unit:
+  what: "Deliver one completed external retained executive search with confidential candidate assessment and accepted closeout"
+  how_much: "One accepted assignment for one defined senior vacancy"
+  how_well: "The client verifies agreed screening, documented delivery of the confidential shortlist and assessment, and completion of the agreed closeout, with a recorded disposition"
+  how_long_or_cycle: "Actual assignment from authorized role-specific kickoff through client acceptance following delivery and contracted closeout, including repeat work before acceptance"
+  reference_flow_link: "completed_search"
+system_boundary:
+  rules:
+    - rule_id: boundary_search_work
+      applies_to: "foreground_system_boundary"
+      rule: "Include work for the mandate from role briefing and profile approval through research, any agreed advertising, outreach, screening, verification, shortlist presentation and contracted interview or negotiations support and closeout. Include all actual rounds, including time and resources spent on prospects who decline or are rejected. Retain linked delivery and acceptance records for the same vacancy."
+      source_ids:
+        - unsd-cpc3-retained-search
+        - fresno-fire-chief-search-2022
+        - tamus-gallagher-retained-agreement-2022
+    - rule_id: boundary_responsibility
+      applies_to: "foreground_system_boundary"
+      rule: "Include the firm's attributable operations and any customer- or candidate-side resources specifically required to deliver the commissioned search, such as a joint role briefing or approved interview trip. Keep separately the customer's independent sourcing, final hiring decision, employment contract, onboarding and subsequent employee activity. Screen service delivery and any distinct purchaser-side resources separately to preserve comparability and avoid overlap."
+      source_ids:
+        - cornell-search-firm-guide
+        - fresno-fire-chief-search-2022
+        - tamus-gallagher-retained-agreement-2022
+    - rule_id: boundary_completion
+      applies_to: "foreground_system_boundary"
+      rule: "An agreed pause or repeat round carried under the same vacancy and continuing mandate stays on that assignment. A terminated assignment with no accepted agreed delivery generates zero reference output. Store its attributable resources in a separate record. When reopening, use documented continuity and resource lineage to decide which prior work belongs to the completed mandate, then reconcile each included record once. A new mandate without that continuity starts a separate record. Record later warranty work separately linked to the original search, with its own cutoff and zero additional output."
+      source_ids:
+        - tamus-gallagher-retained-agreement-2022
+        - fresno-fire-chief-search-2022
+        - tamu-single-role-search-2017
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Signed single-vacancy mandate with role requirements, exclusivity and terms showing the fee for contracted search work does not depend solely on the client making a hire"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Standalone client-accepted retained executive search for one defined vacancy through delivery and agreed closeout"
+  recursive_input_rule: "Earlier search reports or reusable prospect records are starting information. Include current use of shared systems and work for the target mandate and trace separately purchased support once. Keep a separate abandoned engagement and its recorded burden distinct unless the client documents a continuation under the same or superseding mandate."
+  upstream_dataset_requirement: "Match supply geography and technology to observed electricity, asset production, recruitment platform and transport resources. Use coverage records for actual purchased supporting services and do not duplicate supplier-covered operations."
+  disclosure: "Assignment and vacancy IDs, actual activity and acceptance timeline, screened and rejected workload, cancelled or repeat work, scope split, digital and travel coverage, shared allocation and missing records"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed retained executive search for one position"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Pseudonymous engagement and vacancy IDs"
+    - "role seniority"
+    - "agreed geography and recruitment channels"
+    - "exclusivity and hire-independent fee evidence"
+    - "dates and evidence for actual kickoff through delivery and acceptance"
+    - "screening criteria and actual workload with counting rules"
+    - "contract-specific closeout and appointment or no-hire disposition"
+    - "any cancellation or restart and warranty status"
+    - "provider and integral customer activity split"
+    - "remote and onsite work and travel coverage"
+    - "supplier and shared-resource coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: search_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count each delivered and accepted engagement–vacancy combination once using cp_search. Prospects, interviews, shortlist versions, fee milestones and appointments are workload, commercial or outcome records. Include the work of repeat rounds under that reference flow."
+  - id: travel_units
+    applies_to: "air_travel, car_travel"
+    required_property_ref:
+      name: "Passenger distance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Use itinerary leg distance times the number of in-scope travellers on that leg for passenger-kilometres. Use verified vehicle occupancy for a vehicle-kilometre source inventory. Reconcile separate legs without applying passenger and vehicle distance twice."
+process_map:
+  - id: retained_search
+    name: "Run and close the commissioned executive search"
+    inclusion: "required"
+    inclusion_condition: "One eligible single-vacancy assignment with accepted deliverables"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: retained_search
+    label: "Run and close the commissioned executive search"
+    inputs:
+      product:
+        - row_id: work_electricity
+          role: "Office and endpoint electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attributable electricity drawn from the grid at the recruiter and any sites performing integral search work. Split actual supplies and reconcile nested meters."
+          amount:
+            expression: "Metered and allocated electricity per reference flow from cp_resources."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_resources
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: laptop_share
+          role: "Laptop production share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the documented share of production of each laptop used for the search if separately represented. Keep its operation in the metered electricity or covering supplier inventory."
+          amount:
+            expression: "Attributable laptop production share per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: hosted_recruitment
+          role: "Hosted recruitment platform service"
+          name: "Hosted recruitment platform service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include when an actual hosted recruitment platform supports the search and its coverage can be reconciled. A tenant service interval may be expressed as a fraction of a documented supplier inventory item. A fee, login count or invoice line alone cannot support that fraction."
+          amount:
+            expression: "Allocated supplier inventory item fraction per reference flow from cp_hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghgp-product-standard
+                - tamus-presidential-search-order-2023
+            ranges: []
+        - row_id: air_travel
+          role: "Search-related air passenger service"
+          name: "Air passenger transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include evidenced flights for agreed search work and interview travel. Keep distinct route and cabin assumptions where they affect upstream inventory. Exclude commuting and relocation."
+          amount:
+            expression: "Attributable flight passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - tamus-gallagher-retained-agreement-2022
+                - fresno-fire-chief-search-2022
+                - ghgp-product-standard
+            ranges: []
+        - row_id: car_travel
+          role: "Search-related car passenger service"
+          name: "Passenger car transport service"
+          flow_type: "product"
+          property_unit: "Passenger distance / pkm"
+          description: "Include evidenced car travel for agreed search work and interviews. Match vehicle and actual occupancy to the selected inventory and exclude commuting and relocation."
+          amount:
+            expression: "Attributable car passenger-kilometres per reference flow from cp_travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_travel
+              source_ids:
+                - tamus-gallagher-retained-agreement-2022
+                - fresno-fire-chief-search-2022
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_search
+          role: "Delivered and accepted search"
+          name: "Completed retained executive search for one position"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The completed service leaves the provider boundary when the client has received and accepted the agreed shortlist, assessments and search closeout. Keep confidential records under access control and expose only a traceable pseudonymous link in the inventory."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_search
+              source_ids:
+                - unsd-cpc3-retained-search
+                - cornell-search-firm-guide
+                - fresno-fire-chief-search-2022
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_to_assignment
+    applies_to: "foreground_burden_allocation"
+    rule: "Use mandate and vacancy keys to assign directly logged resources. Include sourcing, evaluation and closeout for both selected and rejected candidates in that search. Use candidate counts and time as workload evidence. A shortlist, person, appointment, payment or reused file carries no independent co-product."
+    source_ids:
+      - unsd-cpc3-retained-search
+      - fresno-fire-chief-search-2022
+      - ghgp-product-standard
+  - rule_id: allocate_shared_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide shared work, sites and supplier resource pools where records permit. Allocate residuals by a causal resource driver on the same pool and interval, such as attributable device use, occupied workstation time, measured platform resource demand or logged recruiter time for a genuinely time-driven office pool. Include all consumers, open and abandoned searches and non-search work in the matching total. Document exclusions, unassigned residuals and alternative-driver sensitivity where material. Do not substitute divided client fees or candidate counts for resource use."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: reconcile_reimbursement
+    applies_to: "foreground_burden_allocation"
+    rule: "Deduplicate the underlying transport or support purchase by receipt or trip leg, role and service interval. Trace customer-paid, recruiter-paid, reimbursed and fee-inclusive records to one physical exchange. If a supplier inventory already covers the exchange, reconcile that scope before adding any separate resources. Monetary service fees, milestones, expense reimbursements and employee compensation are accounting records."
+    source_ids:
+      - tamus-gallagher-retained-agreement-2022
+      - tamus-presidential-search-order-2023
+      - fresno-fire-chief-search-2022
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_search
+      process_id: "retained_search"
+      flow_role: "completed_search"
+      record_type: "Signed mandate, stage ledger and delivery and acceptance evidence"
+      raw_fields: "pseudonymous assignment and vacancy keys, fee and exclusivity terms, role specification and required milestones, dated activity and scope changes, delivered version, receipt and acceptance, outcome, pauses, repeat rounds and cancellation or warranty links"
+      collection_method: "Reconcile uniquely keyed phase and outcome records to the agreed deliverables and client acceptance. Verify who performed each activity and preserve access-controlled underlying records."
+      unit: "Item(s)"
+      frequency: "each mandate and scope or acceptance event"
+      temporal_coverage: "kickoff through accepted closeout"
+      site_scope: "provider and integral client interfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed terms, approved role and dated acceptance record for actual delivery"
+    - protocol_id: cp_resources
+      process_id: "retained_search"
+      flow_role: "work_electricity"
+      record_type: "Meter and use-time records"
+      raw_fields: "site, supply and period, meter hierarchy and kWh, operating power and device time where metering is unavailable, work and occupancy hours by role and phase, pool totals and coverage"
+      collection_method: "Extract attributable meter readings and reconcile to site records. Integrate recorded operating time and measured load where appropriate, then allocate the residual pool using a consistent denominator."
+      unit: "kWh"
+      frequency: "each interval and site"
+      temporal_coverage: "actual commissioned activity"
+      site_scope: "provider and integral client work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter/measurement and scoping evidence, time records and partition reconciliation"
+    - protocol_id: cp_assets
+      process_id: "retained_search"
+      flow_role: "laptop_share"
+      record_type: "Asset register and utilization records"
+      raw_fields: "model, production inventory scope, lifetime use or independently measured inventory-period share, logged mandate use and total use in the same basis"
+      collection_method: "Match actual device and production inventory records. Work from evidenced cumulative life or an audited period share. Track preceding allocations."
+      unit: "Item(s)"
+      frequency: "each device and period"
+      temporal_coverage: "actual commissioned activity with lifetime reconciliation"
+      site_scope: "provider and integral client work sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset register, use logs, lifetime or interval evidence and allocation ledger"
+    - protocol_id: cp_hosting
+      process_id: "retained_search"
+      flow_role: "hosted_recruitment"
+      record_type: "Supplier boundary and tenant resource records"
+      raw_fields: "tenant or workload key, region and interval, measured process/storage demand, matching pool totals, unit and supplier coverage of operations, network and hardware"
+      collection_method: "Match demand and supplier coverage for the same technology and interval. Retain separate component shares where drivers differ and reconcile overlap with separately recorded resources."
+      unit: "Item(s)"
+      frequency: "each supplier interval"
+      temporal_coverage: "actual assignment-attributable hosting"
+      site_scope: "declared provider and data region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier unit definition and scope, workload logs, reconciled activity"
+    - protocol_id: cp_travel
+      process_id: "retained_search"
+      flow_role: "air_travel, car_travel"
+      record_type: "Meeting itinerary, receipt and reimbursement ledger"
+      raw_fields: "mandate and traveler role, agreed activity, unique leg ID, completed status, mode and class, measured or documented origin and destination distance, occupants, payer, refund and supplier coverage"
+      collection_method: "Match actual travelled legs to agreed activity and reconcile all payment and reimbursement records for the same leg. Allocate multi-purpose journeys with documented physical attribution."
+      unit: "pkm"
+      frequency: "each completed leg"
+      temporal_coverage: "actual search work through completion"
+      site_scope: "all included route geographies"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated trip evidence and distance basis, occupancy and coverage, duplicate reconciliation"
+  calculation_rules:
+    - id: attribute_electricity
+      applies_to: "work_electricity"
+      rule: "Sum directly measured kWh, separately measured endpoint load times operating hours divided by 1000 when measured in watts, and the attributed residual meter pool after removing nested components. Apply the assignment driver divided by total pool driver to each residual interval."
+      inputs:
+        - cp_resources
+      output: "attributable kWh per reference flow"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_assets_and_hosting
+      applies_to: "laptop_share, hosted_recruitment"
+      rule: "Determine device production share by mandate use divided by evidenced lifetime use or by multiplying a reconciled interval production share by the matching within-interval use share. For hosting multiply a supplier inventory amount by attributable use divided by corresponding total use for the same resource and interval. Enforce positive matched denominators and reconcile attributed shares."
+      inputs:
+        - cp_assets
+        - cp_hosting
+      output: "attributed item fraction per reference flow"
+      source_ids:
+        - ghgp-product-standard
+    - id: attribute_travel
+      applies_to: "air_travel, car_travel"
+      rule: "Sum the included passenger-kilometres from actual legs per mode after deduplication and any documented purpose allocation. When applicable, link to a matched vehicle inventory using evidenced occupancy and preserve the original passenger-distance basis."
+      inputs:
+        - cp_travel
+      output: "attributable pkm per reference flow"
+      source_ids:
+        - tamus-gallagher-retained-agreement-2022
+        - ghgp-product-standard
+    - id: normalize_assignment
+      applies_to: "all inventory rows"
+      rule: "Sum exchanges over the completed mandate, including unsuccessfully screened candidates and linked repeat rounds before acceptance. For a cohort divide the sum of attributable resources by the positive count of unique eligible completed assignments of comparable scope. Keep abandoned engagements and later warranty work visible in separate linked records."
+      inputs:
+        - cp_search
+        - "attributed exchange quantities"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - ghgp-product-standard
+        - tamus-gallagher-retained-agreement-2022
+  data_quality_requirements:
+    - id: quality_acceptance
+      applies_to: "completed_search"
+      requirement: "Verify the mandate, the version of each agreed delivered record and independent client acceptance. Search firm appointment or hiring announcements may establish a milestone but cannot substitute for deliverable acceptance evidence."
+      evidence: "cp_search, client-side acceptance, signed agreement, matched search keys"
+    - id: quality_coverage
+      applies_to: "all inventory rows"
+      requirement: "Preserve interval, geography, technology, supplier scope and workload evidence. Compare equivalent seniority, search scope, mode and travel conditions. Document missing data and material exclusions and distinguish them from evidenced absence."
+      evidence: "cp_resources, cp_assets, cp_hosting, cp_travel"
+    - id: quality_privacy
+      applies_to: "all inventory rows"
+      requirement: "Retain only pseudonymous trace keys and workload totals in the foreground data package. Keep restricted candidate records with the authorized custodian."
+      evidence: "pseudonymous record export and restricted evidence register"
+validation_rules:
+  - rule_id: validate_retained_mandate
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require signed evidence of one vacancy, exclusivity and a professional fee for search work that is independent of making a hire. Reject a contingency-only placement, staff supply, client-only recruitment and inseparable multiposition engagements."
+    source_ids:
+      - unsd-cpc3-retained-search
+      - cornell-search-firm-guide
+  - rule_id: validate_assignment_output
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify exactly 1 Item(s) linked to completed_search, the same assignment and vacancy on the mandate, deliverables and acceptance, and use of the agreed closeout disposition. Stop when there is only a signed procurement document, hire announcement, final invoice, pause or termination without evidenced acceptance. Reconcile resumed work, repeated rounds and warranty records and reject duplicate reference outputs."
+    source_ids:
+      - cornell-search-firm-guide
+      - fresno-fire-chief-search-2022
+      - tamus-gallagher-retained-agreement-2022
+      - tamus-presidential-search-record-2023
+      - tamus-presidential-appointment-2023
+      - tamu-single-role-appointment-2018
+  - rule_id: validate_assignment_inventory
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify unique attributable resource records, matched positive allocation denominators, full actual stage coverage including rejected candidates, evidenced separation of independent client hiring, and no overlap of reimbursements, suppliers or nested meters. Treat materially incomplete records as inventory gaps and disclose the effect on comparability."
+    source_ids:
+      - tamus-gallagher-retained-agreement-2022
+      - fresno-fire-chief-search-2022
+      - tamu-single-role-search-2017
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "External retained executive search service inventory, one completed single-vacancy mandate"
+  downstream_use: "Background purchased-service input for comparable executive recruitment scenarios with declared resource coverage"
+  allowed_use: "An accepted exclusive, hire-independent retained search meeting the reference flow and equivalent scope, delivery and allocation requirements"
+  excluded_use: "General recruitment averages, fee-based footprints, contingency or internal recruiting, staffing and number-of-candidates or hires as the denominator"
+  required_metadata: "All reference qualifiers, workload and scope coverage, proof of mandate and accepted output, actual site and supplier coverage, travel inclusion, allocation and exclusions"
+  required_quality_disclosure: "Limits of measurements and supplier inventories, evidence gaps and material exclusions, scope and driver sensitivities, open, cancelled and warranty work treatment"
+  update_trigger: "Changes to mandated scope, screening and acceptance, provider, shared-resource pattern, screening channels, work mode, travel or platform coverage"
+data_sources:
+  - id: "unsd-cpc3-retained-search"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, subclasses 85111 and 85112, PDF p. 445. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=445"
+    used_for: "Specialized retained search stages, fee independent of hire, client decision, distinction from contingency placement, and basis for the narrower proposal."
+  - id: "cornell-search-firm-guide"
+    type: "official_guidance"
+    reference: "Cornell University HR, Executive Search Firms, agreement requirements and retained versus contingency FAQ. https://hr.cornell.edu/people-leaders/hiring-transitions/advertising-recruiting/executive-search-firms"
+    used_for: "Client procurement and role-specific contract evidence, including distinction by fee structure and exclusivity."
+  - id: "fresno-fire-chief-search-2022"
+    type: "literature"
+    reference: "City of Fresno and Ralph Andersen & Associates, consultant agreement, 6 December 2022, Exhibit A, pp. 1–4. https://documents.fresno.gov/WebLink/DocView.aspx?dbid=0&id=13787215&repo=LF-Repository"
+    used_for: "Signed single-role commissioning terms covering position profile, proactive outreach, screening, search report, fee milestones, candidate expenses, repeat outreach and closeout."
+  - id: "tamus-gallagher-retained-agreement-2022"
+    type: "literature"
+    reference: "Texas A&M University System and Gallagher, Retained Executive Search Agreement AB0745920, effective 8 July 2022, Terms and Guarantee, p. 1, signatures p. 2. https://assets.system.tamus.edu/files/budgets-acct/pdf/SB20_Contracts/AB0745920.pdf"
+    used_for: "Signed multi-position evidence for role specification, screening, finalist presentation, invoice versus service closure, approved direct expenses and replacement search. It establishes no single-vacancy output."
+  - id: "tamus-presidential-search-order-2023"
+    type: "literature"
+    reference: "Texas A&M University System, WittKieffer purchase order AB0776853, 10 January 2023, line items 1–3. https://assets.system.tamus.edu/files/budgets-acct/pdf/SB20_Contracts/AB0776853.pdf"
+    used_for: "Procurement of one presidential search and separate treatment of technology, research and reimbursable expense lines. No verified physical quantities, exclusivity or acceptance."
+  - id: "tamus-presidential-search-record-2023"
+    type: "literature"
+    reference: "Texas A&M University–San Antonio, Presidential Search, official search record and search firm listing, 2023. https://www.tamusa.edu/about-us/office-of-the-president/president-search/index.html"
+    used_for: "Client identifies WittKieffer, links the role profile and reports finalist selection for the same post."
+  - id: "tamus-presidential-appointment-2023"
+    type: "literature"
+    reference: "Texas A&M University System Board of Regents, 14 June 2023 meeting minutes, Minute Order 136-2023, printed p. 2. https://hub.tamus.edu/regents/wp-content/uploads/sites/28/2024/06/2023-06-14-Special-Telephonic-F.pdf#page=4"
+    used_for: "Documents the public appointment outcome for the one commissioned position. Formal service acceptance and signed terms require separate evidence."
+  - id: "tamu-single-role-search-2017"
+    type: "literature"
+    reference: "Texas A&M University and Witt/Kieffer, assignment letter of 24 May 2017 for Associate Vice President and Chief Information Security Officer, pp. 1–3, acknowledged 7 July 2017. https://spar.tamu.edu/Transparency/GetFile?dir=ContractDocs&id=8005#page=1"
+    used_for: "Signed single-role commissioning, professional fees billed before an eventual hire, prior fees payable on cancellation, same-role restart, expense responsibilities and warranty work."
+  - id: "tamu-single-role-appointment-2018"
+    type: "literature"
+    reference: "Texas A&M University Division of Information Technology, announcement of associate vice president and chief information security officer, 12 January 2018. https://today.tamu.edu/news/2018/01/12/division-of-it-names-michael-sardaryzadeh-associate-vp-for-cybersecurity/"
+    used_for: "Public outcome of the national search for one role. It does not establish search firm exclusivity or formal acceptance of contracted deliverables."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–9. https://ghgprotocol.org/product-standard"
+    used_for: "Basis for boundary, data collection, resource attribution and subdivision before physical allocation. No sector coefficients."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4637d1d622d0b04704e74309bb00324166fc4a4394efcba268ab58c8d9115fad"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5177"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5177
+          line: 54
+          column: 1
+        end:
+          offset: 8487
+          line: 73
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Signed single-vacancy mandate with role requirements, exclusivity and terms showing the fee for contracted search work does not depend solely on the client making a hire |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Standalone client-accepted retained executive search for one defined vacancy through delivery and agreed closeout |\n| recursive_input_rule | Earlier search reports or reusable prospect records are starting information. Include current use of shared systems and work for the target mandate and trace separately purchased support once. Keep a separate abandoned engagement and its recorded burden distinct unless the client documents a continuation under the same or superseding mandate. |\n| upstream_dataset_requirement | Match supply geography and technology to observed electricity, asset production, recruitment platform and transport resources. Use coverage records for actual purchased supporting services and do not duplicate supplier-covered operations. |\n| disclosure | Assignment and vacancy IDs, actual activity and acceptance timeline, screened and rejected workload, cancelled or repeat work, scope split, digital and travel coverage, shared allocation and missing records |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_search_work` | Include work for the mandate from role briefing and profile approval through research, any agreed advertising, outreach, screening, verification, shortlist presentation and contracted interview or negotiations support and closeout. Include all actual rounds, including time and resources spent on prospects who decline or are rejected. Retain linked delivery and acceptance records for the same vacancy. | `unsd-cpc3-retained-search` `fresno-fire-chief-search-2022` `tamus-gallagher-retained-agreement-2022` |\n| `boundary_responsibility` | Include the firm's attributable operations and any customer- or candidate-side resources specifically required to deliver the commissioned search, such as a joint role briefing or approved interview trip. Keep separately the customer's independent sourcing, final hiring decision, employment contract, onboarding and subsequent employee activity. Screen service delivery and any distinct purchaser-side resources separately to preserve comparability and avoid overlap. | `cornell-search-firm-guide` `fresno-fire-chief-search-2022` `tamus-gallagher-retained-agreement-2022` |\n| `boundary_completion` | An agreed pause or repeat round carried under the same vacancy and continuing mandate stays on that assignment. A terminated assignment with no accepted agreed delivery generates zero reference output. Store its attributable resources in a separate record. When reopening, use documented continuity and resource lineage to decide which prior work belongs to the completed mandate, then reconcile each included record once. A new mandate without that continuity starts a separate record. Record later warranty work separately linked to the original search, with its own cutoff and zero additional output. | `tamus-gallagher-retained-agreement-2022` `fresno-fire-chief-search-2022` `tamu-single-role-search-2017` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 164
+              line: 8
+              column: 1
+            end:
+              offset: 218
+              line: 8
+              column: 55
+          text: "# Completed retained executive search for one position"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5177
+              line: 54
+              column: 1
+            end:
+              offset: 5198
+              line: 54
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14055"
+      family: "allocation"
+      span:
+        start:
+          offset: 14055
+          line: 183
+          column: 1
+        end:
+          offset: 15811
+          line: 191
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocate_to_assignment` | Use mandate and vacancy keys to assign directly logged resources. Include sourcing, evaluation and closeout for both selected and rejected candidates in that search. Use candidate counts and time as workload evidence. A shortlist, person, appointment, payment or reused file carries no independent co-product. | `unsd-cpc3-retained-search` `fresno-fire-chief-search-2022` `ghgp-product-standard` |\n| `allocate_shared_work` | Subdivide shared work, sites and supplier resource pools where records permit. Allocate residuals by a causal resource driver on the same pool and interval, such as attributable device use, occupied workstation time, measured platform resource demand or logged recruiter time for a genuinely time-driven office pool. Include all consumers, open and abandoned searches and non-search work in the matching total. Document exclusions, unassigned residuals and alternative-driver sensitivity where material. Do not substitute divided client fees or candidate counts for resource use. | `ghgp-product-standard` |\n| `reconcile_reimbursement` | Deduplicate the underlying transport or support purchase by receipt or trip leg, role and service interval. Trace customer-paid, recruiter-paid, reimbursed and fee-inclusive records to one physical exchange. If a supplier inventory already covers the exchange, reconcile that scope before adding any separate resources. Monetary service fees, milestones, expense reimbursements and employee compensation are accounting records. | `tamus-gallagher-retained-agreement-2022` `tamus-presidential-search-order-2023` `fresno-fire-chief-search-2022` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 164
+              line: 8
+              column: 1
+            end:
+              offset: 218
+              line: 8
+              column: 55
+          text: "# Completed retained executive search for one position"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14055
+              line: 183
+              column: 1
+            end:
+              offset: 14095
+              line: 183
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22784"
+      family: "validation"
+      span:
+        start:
+          offset: 22784
+          line: 220
+          column: 1
+        end:
+          offset: 24391
+          line: 228
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_retained_mandate` | Require signed evidence of one vacancy, exclusivity and a professional fee for search work that is independent of making a hire. Reject a contingency-only placement, staff supply, client-only recruitment and inseparable multiposition engagements. | `unsd-cpc3-retained-search` `cornell-search-firm-guide` |\n| `validate_assignment_output` | Verify exactly 1 Item(s) linked to completed_search, the same assignment and vacancy on the mandate, deliverables and acceptance, and use of the agreed closeout disposition. Stop when there is only a signed procurement document, hire announcement, final invoice, pause or termination without evidenced acceptance. Reconcile resumed work, repeated rounds and warranty records and reject duplicate reference outputs. | `cornell-search-firm-guide` `fresno-fire-chief-search-2022` `tamus-gallagher-retained-agreement-2022` `tamus-presidential-search-record-2023` `tamus-presidential-appointment-2023` `tamu-single-role-appointment-2018` |\n| `validate_assignment_inventory` | Verify unique attributable resource records, matched positive allocation denominators, full actual stage coverage including rejected candidates, evidenced separation of independent client hiring, and no overlap of reimbursements, suppliers or nested meters. Treat materially incomplete records as inventory gaps and disclose the effect on comparability. | `tamus-gallagher-retained-agreement-2022` `fresno-fire-chief-search-2022` `tamu-single-role-search-2017` `ghgp-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 164
+              line: 8
+              column: 1
+            end:
+              offset: 218
+              line: 8
+              column: 55
+          text: "# Completed retained executive search for one position"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22784
+              line: 220
+              column: 1
+            end:
+              offset: 22806
+              line: 220
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_search_work"
+      identity_kind: "explicit"
+      unit_id: "normative_5177"
+      source_span:
+        start:
+          offset: 6581
+          line: 69
+          column: 1
+        end:
+          offset: 7117
+          line: 69
+          column: 537
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_5177"
+      source_span:
+        start:
+          offset: 7118
+          line: 70
+          column: 1
+        end:
+          offset: 7722
+          line: 70
+          column: 605
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_5177"
+      source_span:
+        start:
+          offset: 7723
+          line: 71
+          column: 1
+        end:
+          offset: 8485
+          line: 71
+          column: 763
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_to_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_14055"
+      source_span:
+        start:
+          offset: 14149
+          line: 187
+          column: 1
+        end:
+          offset: 14575
+          line: 187
+          column: 427
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_work"
+      identity_kind: "explicit"
+      unit_id: "normative_14055"
+      source_span:
+        start:
+          offset: 14576
+          line: 188
+          column: 1
+        end:
+          offset: 15210
+          line: 188
+          column: 635
+    - pointer: "/allocation_rules/2"
+      rule_id: "reconcile_reimbursement"
+      identity_kind: "explicit"
+      unit_id: "normative_14055"
+      source_span:
+        start:
+          offset: 15211
+          line: 189
+          column: 1
+        end:
+          offset: 15809
+          line: 189
+          column: 599
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_retained_mandate"
+      identity_kind: "explicit"
+      unit_id: "normative_22784"
+      source_span:
+        start:
+          offset: 22860
+          line: 224
+          column: 1
+        end:
+          offset: 23198
+          line: 224
+          column: 339
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_assignment_output"
+      identity_kind: "explicit"
+      unit_id: "normative_22784"
+      source_span:
+        start:
+          offset: 23199
+          line: 225
+          column: 1
+        end:
+          offset: 23866
+          line: 225
+          column: 668
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_assignment_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_22784"
+      source_span:
+        start:
+          offset: 23867
+          line: 226
+          column: 1
+        end:
+          offset: 24389
+          line: 226
+          column: 523
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5177"
+      source_span:
+        start:
+          offset: 5177
+          line: 54
+          column: 1
+        end:
+          offset: 5198
+          line: 54
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5177"
+      source_span:
+        start:
+          offset: 5226
+          line: 58
+          column: 1
+        end:
+          offset: 6527
+          line: 65
+          column: 224
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14055"
+      source_span:
+        start:
+          offset: 14055
+          line: 183
+          column: 1
+        end:
+          offset: 14095
+          line: 183
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22784"
+      source_span:
+        start:
+          offset: 22784
+          line: 220
+          column: 1
+        end:
+          offset: 22806
+          line: 220
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4637d1d622d0b04704e74309bb00324166fc4a4394efcba268ab58c8d9115fad"
+  generated_content_sha256: "sha256:c5f2d01d57a98c897317fa89278bfd4e5eabf5e72226e35d0d59936115f64141"

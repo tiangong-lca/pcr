@@ -2,10 +2,11 @@ schema_version: 1
 id: pcr.business-and-production-services.support-services.disinfecting-and-exterminating-services
 title:
   en-US: "Disinfecting and exterminating services"
-  zh-CN: null
-status: scaffold
+  zh-CN: 消毒和除害服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +29,45 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85310"
     title: "Disinfecting and exterminating services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_review:
+    status: accepted
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: service_road_travel
+      reason: Match documented travel ownership, actual road vehicle service and compatible vehicle distance.
+    - row_id: staging_electricity
+      reason: Verify actual site, meter, supply and work attribution for directly performed dispatch and return handling.
+    - row_id: field_electricity
+      reason: Verify the actual energy carrier and supplier coverage before selecting electricity or another specific metered input.
+    - row_id: contractor_equipment_manufacture
+      reason: Verify actual reusable equipment and matching production and lifetime use evidence.
+    - row_id: rented_equipment_service
+      reason: Verify separate equipment rental supply, delivered unit and included assets, energy and transport where present.
+    - row_id: close_electricity
+      reason: Verify supply and attributable actual metering for service record reconciliation and handoff.
+    - row_id: accepted_residential_heat_episode
+      reason: No scope-matched public exchange UUID is verified for one completed and accepted residential nonchemical heat service episode.
+  evidence_limitations:
+    - The Greatwell Homes determination documents a separate nonchemical commission, actual specialist visits and the housing client confirming that the agreed series was completed. It does not disclose the original commission or private signed acceptance, episode-specific physical quantities or verified energy carrier.
+    - The Sanctuary determination distinguishes unfinished or cancelled work from a separately recorded completion. It does not establish complete unit-level coverage, the full method mix for the programme, identical scope with Greatwell or any private signed close and resource inventory.
+    - Recurrence is outside the evidence required to verify service completion. Neither decision supplies resource use, equipment, transport, supplier limits or usable amount ranges for a studied episode.
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T21:39:52Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.md#cpc-85310
+    code: "85310"
+    mapping_type: narrower
+    scope: 住宅房管独立委托、专业供应商实际完成并经房管客户确认的一次普通住宅室内虫害非化学热服务批次，多次履约归同一委托。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-041.json

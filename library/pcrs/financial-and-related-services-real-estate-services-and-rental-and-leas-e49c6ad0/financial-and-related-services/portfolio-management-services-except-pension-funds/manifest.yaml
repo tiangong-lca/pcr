@@ -2,10 +2,10 @@ schema_version: 1
 id: pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.portfolio-management-services-except-pension-funds
 title:
   en-US: "Portfolio management services except pension funds"
-  zh-CN: null
-status: scaffold
+  zh-CN: "投资组合管理服务（养老基金除外）"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "financial-and-related-services-real-estate-services-and-rental-and-leasing-services"
 modules:
@@ -28,10 +28,66 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "71530"
     title: "Portfolio management services except pension funds"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_review:
+    status: accepted
+    scope: "One reconciled management month of fee-based discretionary portfolio management of a registered open-end mutual fund predominantly invested in cash equities."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  identity_evidence:
+    evidence_kind: historical_authenticated_direct_read
+    evidence_ref: docs/reviews/cpc3-35-factual-review-20261028/native-identity-evidence.json
+    source_sha256: a1dc16865d225a1175dd52ef36de2a5371a6b6eb721145104a7abf205740d145
+    fresh_remote_verification: false
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    semantic_basis: "Item(s) supports counting unique eligible fund-months. It supplies no exchange identity."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: managed_fund_month
+        reason_code: lookup_unavailable
+        explanation: "Verify a product flow for one completed discretionary cash-equity mutual fund portfolio management month."
+      - row_id: office_electricity
+        reason_code: lookup_unavailable
+        explanation: "Verify actual workplace grid, voltage and delivery coverage."
+      - row_id: market_data_feed
+        reason_code: lookup_unavailable
+        explanation: "Verify actual equity data feed, supplier reporting unit, delivery region and boundary."
+      - row_id: hosted_compute
+        reason_code: lookup_unavailable
+        explanation: "Verify actual compute offering, metered service unit, location and embedded components."
+      - row_id: owned_laptop
+        reason_code: lookup_unavailable
+        explanation: "Verify the actual notebook computer configuration, ownership and supply."
+      - row_id: office_paper
+        reason_code: lookup_unavailable
+        explanation: "Verify actual uncoated paper grade and supplier."
+      - row_id: waste_copy_paper
+        reason_code: lookup_unavailable
+        explanation: "Verify actual waste paper grade, collection stream and downstream treatment."
+      - row_id: discarded_laptop
+        reason_code: lookup_unavailable
+        explanation: "Verify actual discarded notebook classification and documented downstream route."
+  unresolved_inventory_support: "Public evidence establishes fee separation, active mandate, aggregate annual traded activity and actual period-end holdings. Matching monthly fund and manager records, realized fee reconciliation or settlement status, actual workload, operating sites and supplier scope, compatible material exchange identities and measured quantities or ranges are required for any complete foreground inventory."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T17:00:28Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-018.md#cpc-71530
+    code: "71530"
+    mapping_type: narrower
+    scope: 按费提供的注册开放式股票现货共同基金全权委托管理服务，按同一资产组合及委托范围内实际完成、经监督并经费用子账对账的单一基金月计量。
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-018.json

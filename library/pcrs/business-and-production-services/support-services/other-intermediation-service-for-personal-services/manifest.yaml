@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-services.other-intermediation-service-for-personal-services
 title:
-  en-US: "Other intermediation service for personal services"
-  zh-CN: null
-status: scaffold
+  en-US: "Online marketplace booking for independent household wash-and-fold laundry"
+  zh-CN: "独立供应商家庭洗烘折叠服务的在线平台预订中介"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: "0.1.0"
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,53 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "85790"
     title: "Other intermediation service for personal services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  semantic_boundary: "One completed, fee-bearing online marketplace booking for ordinary household wash-and-fold service in the United States. An independent provider contracts directly with the household, the household receives the completed laundry service, and the intermediary fee and provider payout are reconciled."
+  classification_review:
+    status: accepted
+    scope: "CPC 85790 includes laundry and dry-cleaning intermediation across channels. This PCR covers only the defined independent, digitally booked household wash-and-fold route."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: completed_booking
+      reason: "The unit property and unit group are verified. The separately remunerated, completed household laundry intermediation product exchange has no verified flow UUID."
+    - row_id: identity_verification
+      reason: "Verify the purchased identity check scope, event basis and matching flow before use."
+    - row_id: hosted_compute
+      reason: "Verify the actual workload and supplier's compute metric, region and matching exchange."
+    - row_id: card_capture
+      reason: "Verify the supplier event basis and matching card payment capture processing exchange."
+    - row_id: payout_processing
+      reason: "Verify the supplier payout transfer scope and whether it is bundled with customer payment processing."
+    - row_id: support_electricity
+      reason: "Verify actual office electricity site, supply voltage and matching exchange."
+    - row_id: refund_processing
+      reason: "Verify whether processor refund activity is purchased separately and identify the appropriate flow."
+  unresolved_evidence:
+    - "Public participant and operator evidence establishes a performed household route and a distinct fee and payout structure. A linked completed order with masked recipient/provider identifiers, receipt, earned intermediary fee, provider remittance and closed adjustments is unavailable publicly. Require these linked facts for each counted item."
+    - "Actual attributable supplier quantities, platform resources, site measurements, background inventories and amount ranges are unverified. Obtain eligible cohort data before quantitative use."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-71-81-82-85-controller
+    decided_at_utc: 2026-12-02T19:48:24Z
+    decision_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-031.md#cpc-85790
+    code: "85790"
+    mapping_type: narrower
+    scope: One completed and accepted ordinary U.S. household wash-and-fold booking mediated for a separately transacting independent laundry professional, reconciled to an earned platform fee and evidenced payout event under the period-effective terms.
+    review_ref: docs/reviews/cpc-71-81-82-85-20261202/batch-031.json

@@ -1,10 +1,825 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "82310"
-  title: "Corporate tax consulting and preparation services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.legal-and-accounting-services.corporate-tax-consulting-and-preparation-services"
+  classification_refs: "CPC 3.0 82310, Corporate tax consulting and preparation services (narrower scope)"
+  covered_products: "Agent preparation and electronic submission of one original CT600 package for one ordinary annual period of one established, trading UK private limited company outside a corporate group"
+  excluded_products: "Financial statement preparation, audit, bookkeeping, payroll and PAYE, personal and unincorporated-business returns, VAT, group work, standalone advice, payment or refund administration, legal representation, formal amendments and enquiries after the original filing"
+  representative_product: "Accepted outsourced original UK Company Tax Return filing"
+  production_route: "Receive signed financial records → reconcile accounts to the tax computation → assemble and approve the CT600 package → transmit and resolve failed attempts → record successful receipt and hand off the filed package"
+  market_state: "Client-approved, original electronic filing acknowledged as successful by HMRC, with evidence of filed-package delivery to the client"
+functional_unit:
+  what: "Prepare the UK Corporation Tax computation and file the original CT600 with the corresponding accounts, computation and any required supplementary pages, then deliver the filed record and confirmation to the company"
+  how_much: "One accepted original filing for one company and one declared ordinary annual Corporation Tax accounting period"
+  how_well: "Trace the computation to the signed accounts and approved supporting records, confirm the company approved the exact return package and authorized the agent, match the successful HMRC response to that company, period and package, and evidence client delivery"
+  how_long_or_cycle: "One ordinary 12-month accounting period defines the service scope. Collect processing activity from signed-record handoff through acknowledged successful filing and delivery to the client."
+  reference_flow_link: "accepted_original_return"
+system_boundary:
+  rules:
+    - rule_id: b_corporate_records
+      applies_to: "Intake and computation"
+      rule: "Include checking the signed records against the company and period, tracing the accounts-to-tax computation, obtaining explanations within the contracted scope, preparation of required attachments, case review, and agent work to render the approved accounts and computations in iXBRL filing format for the declared route. Exclude preparing or auditing the underlying accounts, bookkeeping, payroll, personal or unincorporated-business returns, VAT and group work."
+      source_ids:
+        - unsd-cpc3-corporate-tax
+        - hmrc-company-return
+        - multiply-corporation-tax
+    - rule_id: b_filing_gate
+      applies_to: "Original electronic filing"
+      rule: "Include checks of the agent's authority and the client's evidenced approval of a copy of the submission version, transmission, outcome polling/verification, failed or rejected submissions, corrections and resubmission attempts until success, receipt matching and delivery of the filed package and confirmation. Reconfirm approval when the corrected package changes the approved content. Exclude tax payment, standalone consultancy, legal representation, post-filing enquiries and formal amendments to the accepted return."
+      source_ids:
+        - hmrc-company-return
+        - hmrc-filing-issues
+        - multiply-corporation-tax
+    - rule_id: b_resource_scope
+      applies_to: "Agent and suppliers"
+      rule: "Include attributable provider workstations, agent premises electricity, and real compute, storage, backup and data transfer resources through handoff. Include allocated hardware and hosted infrastructure where applicable. Screen actual printing, paper waste, additional fuel, direct releases and waste treatment and add separate atomic exchanges when applicable. Document omitted layers and post-handoff archiving. Client operations and HMRC's subsequent administration are outside the service boundary."
+      source_ids:
+        - ghg-product-standard
+        - gsf-sci
+    - rule_id: b_failed_cases
+      applies_to: "Case selection and completion"
+      rule: "Retain superseded drafts and each rejection, timeout, repeat transmission or cancellation as case-linked activity evidence. Resolve uncertain transmission status against authoritative success evidence before counting the case. No successful acknowledgement and evidenced handoff means zero eligible output. Preserve matching failed or canceled case burdens in a defined provider average."
+      source_ids:
+        - hmrc-company-return
+        - hmrc-filing-issues
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Signed accounts and approved supporting financial records handed to the agent for one company and the same declared annual Corporation Tax accounting period"
+  starting_condition_role: "The records are the information starting condition. Include the agent's intake and record checks. Separate the creation and assurance of the records from the declared foreground."
+  product_classification_scope: "Standalone original annual CT600 preparation and electronic filing by an external agent, a subset of CPC 3.0 subclass 82310"
+  recursive_input_rule: "If a subcontractor performs a defined part of the CT600 work, link its scope-matched service once or expand its attributable resources in its place. Reconcile overlaps against the agent's ledger and the original filing key."
+  upstream_dataset_requirement: "Match electricity to actual supply geography, time and voltage, hardware to device class and configuration, and hosting, transmission and treatment datasets to actual included service and responsibility. Disclose gaps or residual layers."
+  disclosure: "Declare the signed-record input gate, filed deliverables and receipt status, client handoff, accounting period and resource window, agent and supplier responsibilities, correction handling and excluded activities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted outsourced original UK Company Tax Return filing"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "HMRC jurisdiction and electronic route"
+    - "company category and stand-alone trading status"
+    - "actual Corporation Tax period start and end"
+    - "signed accounts and package version references"
+    - "separate accounting and tax provider roles"
+    - "computation and attachment scope"
+    - "agent authorization and client approval evidence"
+    - "successful receipt and handoff linkage"
+    - "attempted submission outcomes"
+    - "observation interval"
+    - "operating sites"
+    - "host regions"
+    - exclusions
+reference_flows:
+  []
+measurement_rules:
+  - id: count_original
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count the company-period key once after the matched success and client handoff in cp_case. Use per reference flow as the inventory basis."
+  - id: electricity_conversion
+    applies_to: "agent_electricity; filing_host_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve original meter kWh, region, voltage and interval. Convert 1 kWh to 3.6 MJ. Use activity telemetry only to attribute an interval measurement."
+  - id: device_mass
+    applies_to: "laptop_manufacture"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Allocate measured configured net laptop mass by an evidenced share of the manufactured asset. Record the assumed or observed useful life and test its sensitivity if material."
+process_map:
+  - id: intake
+    name: "Receive signed corporate financial records"
+    inclusion: "required"
+    inclusion_condition: "Confirm the engagement, company, period and document versions"
+    role: "Controlled information handoff"
+    quantitative_reference: "per reference flow"
+  - id: compute
+    name: "Prepare accounts-to-tax computation and return"
+    inclusion: "required"
+    inclusion_condition: "Trace inputs and reconciliations, supporting attachments, approvals and associated case revisions"
+    role: "Core preparation activity"
+    quantitative_reference: "per reference flow"
+  - id: file
+    name: "Transmit original CT600 and verify delivery"
+    inclusion: "required"
+    inclusion_condition: "Retain all attempts and link successful receipt and client handoff to the filed version"
+    role: "Filing activity and reference output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Provide attributable workstations and electronic infrastructure"
+    inclusion: "required"
+    inclusion_condition: "Quantify resource pools and supplier layers actually used by the case"
+    role: "Supporting activity assigned to the original filing"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: intake
+    label: "Receive signed corporate financial records"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: compute
+    label: "Prepare accounts-to-tax computation and return"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: file
+    label: "Transmit original CT600 and verify delivery"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_original_return
+          role: "Accepted outsourced original UK Company Tax Return filing"
+          name: "Accepted outsourced original UK Company Tax Return filing"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Link the company-period case to the approved original package, successful HMRC acknowledgement and client handoff. A transport acknowledgement, pending, rejected or duplicate attempt does not represent another output. Success records completion of the filing service and establishes no decision on the return figures."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_case
+              source_ids:
+                - unsd-cpc3-corporate-tax
+                - hmrc-company-return
+                - multiply-corporation-tax
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Provide attributable workstations and electronic infrastructure"
+    inputs:
+      product:
+        - row_id: agent_electricity
+          role: "Agent premises electricity"
+          name: "Low-voltage alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use the actual office or remote workstation electricity supply measured at the provider boundary. For each distinct supply, match its geographic region and voltage and separate any separately measured computing site."
+          amount:
+            expression: "Attributable metered electricity converted to MJ using cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+                - gsf-sci
+            ranges: []
+        - row_id: filing_host_electricity
+          role: "Filing compute-site electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Use a separate matched supply row for measured electricity at a compute site operating the filing application when its energy is inventoried directly. Match actual supply voltage and geography on dataset production. Keep any energy already embedded in the purchased service outside this row."
+          amount:
+            expression: "Attributable metered filing-host electricity converted to MJ using cp_power."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ghg-product-standard
+                - gsf-sci
+            ranges: []
+        - row_id: purchased_tax_hosting
+          role: "Purchased tax application hosting"
+          name: "Hosted CT600 application service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Use when a contracted service covers a defined hosted CT600 application and has a scope-matched upstream inventory with an evidenced delivered service unit. Confirm its unit and covered operations before linking the exchange. If no evidence supports the actual service unit or inventory, report the gap."
+          amount:
+            expression: "Attributable count of supplier-defined, evidenced hosting service units using cp_hosting."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hosting
+              source_ids:
+                - ghg-product-standard
+                - gsf-sci
+            ranges: []
+        - row_id: laptop_manufacture
+          role: "Agent laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record when the agent uses a laptop. Link the attributable manufactured equipment to a matched upstream device, separate from operating electricity. Add separate equipment rows for other devices where applicable."
+          amount:
+            expression: "Measured configured net device mass multiplied by the case's attributable asset share using cp_asset."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ghg-product-standard
+                - gsf-sci
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_case_separation
+    applies_to: "Bundled engagements and shared infrastructure"
+    rule: "Subdivide by case-marked preparer and reviewer sessions, file-processing jobs and supplier records. Assign directly observed electricity or equipment use first. Separate activities producing financial statements, payroll, other returns or standalone advice even when the invoice covers them together."
+    source_ids:
+      - multiply-corporation-tax
+      - ghg-product-standard
+  - rule_id: a_shared_resources
+    applies_to: "Residual measured pools"
+    rule: "Use same-interval occupied workstation/device time for evidenced workplace electricity attribution, or a resource driver demonstrably related to host electricity such as measured processing time at comparable load. Include other beneficiaries and reconcile the total, the filing shares and any unexplained residual. Test a plausible alternative for a material shared layer. Tax payable, company turnover, billable fees, form count and transmitted bytes alone are insufficient allocation evidence."
+    source_ids:
+      - ghg-product-standard
+      - gsf-sci
+  - rule_id: a_one_output
+    applies_to: "Filed case"
+    rule: "Treat the computation, tagged accounts, supplement and receipt as parts or records of one service. Assign original-case review and retries to that case. Exclude later formal amendments and other contracted services, and separately trace their resource shares. No tax liability, payment or savings is a co-product or avoided environmental burden."
+    source_ids:
+      - hmrc-company-return
+      - multiply-corporation-tax
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_case
+      process_id: "file"
+      flow_role: "Accepted original filing"
+      record_type: "Engagement and filing audit trail"
+      raw_fields: "Pseudonymous company-period key; signed record version and handoff; authorized agent role; computation input/output versions; client package approval; submission version and attempt timestamp/outcome; success receipt linkage; client handoff; cancellation or amendment status"
+      collection_method: "Correlate signed financial records and approved figures to the versioned tax computation and CT600 package, and match to the final success acknowledgement and handoff log; record each earlier attempt against the same case"
+      unit: "item"
+      frequency: "Every case, package version and attempt"
+      temporal_coverage: "Signed-record receipt through handoff or recorded unsuccessful closure"
+      site_scope: "Agent and in-scope subcontractors"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed/version-linked records, authorization evidence, outcome log and matching receipt and delivery"
+    - protocol_id: cp_power
+      process_id: "support"
+      flow_role: "Agent and filing compute electricity"
+      record_type: "Meter, activity and supplier records"
+      raw_fields: "Meter/site/supply boundary; region and voltage; interval kWh; case activity and duration; measured total driver; residual; office/IT/facility distinction and any measured overhead"
+      collection_method: "Reconcile dedicated meter or recorded interval readings to case activity and all beneficiaries. Label overlapping metering and separately purchased layers. Use measured matching facility/IT data if estimating an otherwise unobserved facility layer."
+      unit: "kWh; MJ"
+      frequency: "Each relevant meter interval"
+      temporal_coverage: "Include intake, computation, retries and handoff intervals"
+      site_scope: "Actual agent work sites and applicable host sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage, matched time and site, measured share drivers, residual and overlap reconciliation"
+    - protocol_id: cp_hosting
+      process_id: "support"
+      flow_role: "Purchased application hosting"
+      record_type: "Contract, service logs and supplier inventory"
+      raw_fields: "Contracted function; service unit and interval; delivered quantity; region; case usage and provider denominator; included energy, equipment, network and storage"
+      collection_method: "Pair actual scoped deliveries with provider activity and a matching upstream inventory. Check the physical scope against direct electricity, device, and network rows."
+      unit: "item of clearly specified supplier service"
+      frequency: "Each charged or metered interval"
+      temporal_coverage: "Cover each interval in which the case uses the service through handoff"
+      site_scope: "Actual provider and subcontractor regions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Service ledger, functional-unit map, time-matched numerator/denominator and documented layer split"
+    - protocol_id: cp_asset
+      process_id: "support"
+      flow_role: "Laptop manufacture share"
+      record_type: "Asset and workload register"
+      raw_fields: "Model and configured net mass; deployment interval; usage/reserved-resource denominator; case usage; expected or observed useful life; upstream inventory configuration"
+      collection_method: "Measure configured net mass; match the supported equipment and record case-tagged use, other beneficiaries and lifetime allocation basis"
+      unit: "kg"
+      frequency: "Asset acquisition, configuration change and each relevant use interval"
+      temporal_coverage: "Case use within asset life"
+      site_scope: "Actual workstations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Device evidence, mass record, lifetime and pool evidence, device dataset match and sensitivity"
+  calculation_rules:
+    - id: electricity_from_meters
+      applies_to: "agent_electricity; filing_host_electricity"
+      rule: "Sum direct attributable kWh and shared allocations across matched measured intervals. Remove all directly assigned electricity and its beneficiaries' directly assigned activities from any overlapping pool before allocating the residual. For each residual pool, multiply kWh by the case driver divided by the total remaining beneficiary driver for that same interval. Reconcile any facility overhead before adding energy. Multiply attributable kWh by 3.6 MJ/kWh."
+      inputs:
+        - cp_case
+        - cp_power
+      output: "MJ per reference flow"
+      source_ids:
+        - ghg-product-standard
+        - gsf-sci
+    - id: supplier_share
+      applies_to: "purchased_tax_hosting"
+      rule: "Multiply verified supplier units delivered in an interval by the case resource share of the same covered service and interval. Keep directly inventoried quantities outside embedded supplier layers."
+      inputs:
+        - cp_case
+        - cp_hosting
+      output: "supplier items per reference flow"
+      source_ids:
+        - ghg-product-standard
+        - gsf-sci
+    - id: laptop_share
+      applies_to: "laptop_manufacture"
+      rule: "Multiply measured configured net laptop mass by the case share of lifetime use or provisioned capacity using a consistent driver and all beneficiaries. Reconcile fractions to the same asset lifetime and provide sensitivity if that lifetime is estimated."
+      inputs:
+        - cp_case
+        - cp_asset
+      output: "kg per reference flow"
+      source_ids:
+        - gsf-sci
+    - id: matching_case_average
+      applies_to: "aggregated inventory"
+      rule: "Select all opened cases in a declared observation window with the same company eligibility, annual-period, filing-route and complexity profile. Follow each case to handoff or recorded unsuccessful closure. Sum like-for-like attributable exchange quantities including matching unsuccessful cases and original-filing rework. Divide each sum by the positive count of unique accepted original company-period filings from that same selection. Disclose unresolved open cases and withhold a complete average until their status and burden are resolved."
+      inputs:
+        - cp_case
+        - cp_power
+        - cp_hosting
+        - cp_asset
+      output: "native exchange units per reference flow"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_version
+      applies_to: "accepted_original_return"
+      requirement: "Reconcile signed accounts, computation, approval, accepted electronic package, receipt and client handoff by version and date. Keep financial records, tax identifiers and credentials in restricted custody. Publish authorized references and de-identified attributes."
+      evidence: "cp_case"
+    - id: dq_resource
+      applies_to: "agent and purchased support"
+      requirement: "Record measured and separately estimated quantities, each supply and supplier layer, allocation bases, uncertainty and unassigned residual. A missing quantity remains a gap. Record zero only with evidence of absence."
+      evidence: "cp_power; cp_hosting; cp_asset"
+    - id: dq_comparison
+      applies_to: "repeated cases"
+      requirement: "Demonstrate comparability of annual period, filing environment, attachments, degree of work/review, responsibility split and observed rework. Capture profile and dispersion of measured activity without using monetary amounts as physical proxies."
+      evidence: "cp_case; cp_power; cp_hosting; cp_asset"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "Applicability"
+    rule: "Verify one separately identifiable external preparation-and-filing engagement, one established private trading UK company outside a group and one matching annual period of signed accounts and tax return. Exclude individual and unincorporated-business filing, payroll, accounts preparation/audit and payment execution. Flag combined burdens with no supported split."
+    source_ids:
+      - unsd-cpc3-corporate-tax
+      - hmrc-company-return
+      - multiply-corporation-tax
+  - rule_id: v_success
+    applies_to: "accepted_original_return"
+    rule: "Verify that the authorized agent used the approved version and that the original CT600, matching accounts, computation and required attachments are linked to a successful HMRC response and client handoff. Flag unmatched company, period or package, outstanding or rejected submission, duplicate success, or formal amendment counted as an original."
+    source_ids:
+      - hmrc-company-return
+      - hmrc-filing-issues
+      - multiply-corporation-tax
+  - rule_id: v_attempts
+    applies_to: "cp_case; matching_case_average"
+    rule: "Reconcile failed, superseded and corrected attempts to each original case and trace aborted cases in the matching collection selection. Check the same-scope numerator and unique positive denominator. Flag a missing or incomplete activity ledger, unresolved cases in a claimed complete average, or unseparated post-filing activity."
+    source_ids:
+      - hmrc-filing-issues
+      - ghg-product-standard
+  - rule_id: v_environment
+    applies_to: "support"
+    rule: "Check time, site and supply compatibility, energy units, evidence of actual consumption, physical share drivers, device manufacture and cross-provider double counting. Flag missing or unresolved inventory quantities, identities and supplier layers. Report scope and completeness without interpreting any tax position."
+    source_ids:
+      - ghg-product-standard
+      - gsf-sci
+published_dataset_profile:
+  dataset_role: "Provider foreground inventory per accepted original electronic CT600 filing, with explicitly matched upstream inputs"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Corporate filing service input for the same company type, accounting period profile, filing route and responsibility boundary, subject to disclosed inventory representativeness and gaps"
+  excluded_use: "Other corporate taxes, individual or unincorporated returns, group filing, financial audit, HMRC operations, tax payments, tax position assessment or a general proxy for corporate tax services"
+  required_metadata: "Reference qualifiers, case and acceptance evidence links, accounting-period and resource observation dates, scopes of suppliers and direct resources, attempted outputs and outcomes, site and grid details, and upstream matches"
+  required_quality_disclosure: "Primary coverage, calculation and allocation bases, unresolved identities, missing layers, residual and uncertainty, and comparability limits for corrections and attachment workload"
+  update_trigger: "Changes to filing route, deliverables, agent responsibilities, receipt or version linkage, case selection, workload profile, sites, electricity supply or supplier infrastructure"
+data_sources:
+  - id: "unsd-cpc3-corporate-tax"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 413; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=413"
+    used_for: "Corporate advice and preparation/filing scope and distinction from individual and unincorporated-business returns"
+  - id: "hmrc-company-return"
+    type: "official_guidance"
+    reference: "HM Revenue & Customs, Company Tax Return obligations, updated 1 June 2026; https://www.gov.uk/guidance/company-tax-return-obligations"
+    used_for: "Components and online filing, agent declaration and client confirmation, acknowledgement limits, amendment and payment distinctions"
+  - id: "hmrc-filing-issues"
+    type: "official_guidance"
+    reference: "HM Revenue & Customs, Corporation Tax: service availability and issues; https://www.gov.uk/government/publications/corporation-tax-service-availability-and-issues"
+    used_for: "Real delayed and pending final submission responses, with case status distinct from a transmission attempt"
+  - id: "multiply-corporation-tax"
+    type: "handbook"
+    reference: "Multiply Accountancy, Schedule of Services, corporate tax services for limited companies; https://multiplyaccountancy.co.uk/schedule-of-services/"
+    used_for: "Actual provider role, accounts-based computation and schedules, evidenced approval before submission and scope distinctions, without activity quantities"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9; https://ghgprotocol.org/product-standard"
+    used_for: "Environmental system boundaries, data collection, subdivision and allocation using physical relationships"
+  - id: "gsf-sci"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification v1.1.0; https://sci.greensoftware.foundation/"
+    used_for: "Attributable measured ICT electricity and allocation of provisioned hardware and embodied impacts, without default quantities"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:cedcff7a372f7572feb6736165b5edd86ac47f3ca4236978af790cbea0025ef9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5676"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5676
+          line: 58
+          column: 1
+        end:
+          offset: 9457
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Signed accounts and approved supporting financial records handed to the agent for one company and the same declared annual Corporation Tax accounting period |\n| starting_condition_role | The records are the information starting condition. Include the agent's intake and record checks. Separate the creation and assurance of the records from the declared foreground. |\n| product_classification_scope | Standalone original annual CT600 preparation and electronic filing by an external agent, a subset of CPC 3.0 subclass 82310 |\n| recursive_input_rule | If a subcontractor performs a defined part of the CT600 work, link its scope-matched service once or expand its attributable resources in its place. Reconcile overlaps against the agent's ledger and the original filing key. |\n| upstream_dataset_requirement | Match electricity to actual supply geography, time and voltage, hardware to device class and configuration, and hosting, transmission and treatment datasets to actual included service and responsibility. Disclose gaps or residual layers. |\n| disclosure | Declare the signed-record input gate, filed deliverables and receipt status, client handoff, accounting period and resource window, agent and supplier responsibilities, correction handling and excluded activities. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_corporate_records | Intake and computation | Include checking the signed records against the company and period, tracing the accounts-to-tax computation, obtaining explanations within the contracted scope, preparation of required attachments, case review, and agent work to render the approved accounts and computations in iXBRL filing format for the declared route. Exclude preparing or auditing the underlying accounts, bookkeeping, payroll, personal or unincorporated-business returns, VAT and group work. | unsd-cpc3-corporate-tax; hmrc-company-return; multiply-corporation-tax |\n| b_filing_gate | Original electronic filing | Include checks of the agent's authority and the client's evidenced approval of a copy of the submission version, transmission, outcome polling/verification, failed or rejected submissions, corrections and resubmission attempts until success, receipt matching and delivery of the filed package and confirmation. Reconfirm approval when the corrected package changes the approved content. Exclude tax payment, standalone consultancy, legal representation, post-filing enquiries and formal amendments to the accepted return. | hmrc-company-return; hmrc-filing-issues; multiply-corporation-tax |\n| b_resource_scope | Agent and suppliers | Include attributable provider workstations, agent premises electricity, and real compute, storage, backup and data transfer resources through handoff. Include allocated hardware and hosted infrastructure where applicable. Screen actual printing, paper waste, additional fuel, direct releases and waste treatment and add separate atomic exchanges when applicable. Document omitted layers and post-handoff archiving. Client operations and HMRC's subsequent administration are outside the service boundary. | ghg-product-standard; gsf-sci |\n| b_failed_cases | Case selection and completion | Retain superseded drafts and each rejection, timeout, repeat transmission or cancellation as case-linked activity evidence. Resolve uncertain transmission status against authoritative success evidence before counting the case. No successful acknowledgement and evidenced handoff means zero eligible output. Preserve matching failed or canceled case burdens in a defined provider average. | hmrc-company-return; hmrc-filing-issues; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 231
+              line: 9
+              column: 1
+            end:
+              offset: 299
+              line: 9
+              column: 69
+          text: "# Outsourced electronic UK Company Tax Return preparation and filing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5676
+              line: 58
+              column: 1
+            end:
+              offset: 5697
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16120"
+      family: "allocation"
+      span:
+        start:
+          offset: 16120
+          line: 186
+          column: 1
+        end:
+          offset: 17684
+          line: 194
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_case_separation | Bundled engagements and shared infrastructure | Subdivide by case-marked preparer and reviewer sessions, file-processing jobs and supplier records. Assign directly observed electricity or equipment use first. Separate activities producing financial statements, payroll, other returns or standalone advice even when the invoice covers them together. | multiply-corporation-tax; ghg-product-standard |\n| a_shared_resources | Residual measured pools | Use same-interval occupied workstation/device time for evidenced workplace electricity attribution, or a resource driver demonstrably related to host electricity such as measured processing time at comparable load. Include other beneficiaries and reconcile the total, the filing shares and any unexplained residual. Test a plausible alternative for a material shared layer. Tax payable, company turnover, billable fees, form count and transmitted bytes alone are insufficient allocation evidence. | ghg-product-standard; gsf-sci |\n| a_one_output | Filed case | Treat the computation, tagged accounts, supplement and receipt as parts or records of one service. Assign original-case review and retries to that case. Exclude later formal amendments and other contracted services, and separately trace their resource shares. No tax liability, payment or savings is a co-product or avoided environmental burden. | hmrc-company-return; multiply-corporation-tax; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 231
+              line: 9
+              column: 1
+            end:
+              offset: 299
+              line: 9
+              column: 69
+          text: "# Outsourced electronic UK Company Tax Return preparation and filing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16120
+              line: 186
+              column: 1
+            end:
+              offset: 16160
+              line: 186
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24293"
+      family: "validation"
+      span:
+        start:
+          offset: 24293
+          line: 222
+          column: 1
+        end:
+          offset: 26119
+          line: 231
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Applicability | Verify one separately identifiable external preparation-and-filing engagement, one established private trading UK company outside a group and one matching annual period of signed accounts and tax return. Exclude individual and unincorporated-business filing, payroll, accounts preparation/audit and payment execution. Flag combined burdens with no supported split. | unsd-cpc3-corporate-tax; hmrc-company-return; multiply-corporation-tax |\n| v_success | accepted_original_return | Verify that the authorized agent used the approved version and that the original CT600, matching accounts, computation and required attachments are linked to a successful HMRC response and client handoff. Flag unmatched company, period or package, outstanding or rejected submission, duplicate success, or formal amendment counted as an original. | hmrc-company-return; hmrc-filing-issues; multiply-corporation-tax |\n| v_attempts | cp_case; matching_case_average | Reconcile failed, superseded and corrected attempts to each original case and trace aborted cases in the matching collection selection. Check the same-scope numerator and unique positive denominator. Flag a missing or incomplete activity ledger, unresolved cases in a claimed complete average, or unseparated post-filing activity. | hmrc-filing-issues; ghg-product-standard |\n| v_environment | support | Check time, site and supply compatibility, energy units, evidence of actual consumption, physical share drivers, device manufacture and cross-provider double counting. Flag missing or unresolved inventory quantities, identities and supplier layers. Report scope and completeness without interpreting any tax position. | ghg-product-standard; gsf-sci |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 231
+              line: 9
+              column: 1
+            end:
+              offset: 299
+              line: 9
+              column: 69
+          text: "# Outsourced electronic UK Company Tax Return preparation and filing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24293
+              line: 222
+              column: 1
+            end:
+              offset: 24315
+              line: 222
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_corporate_records"
+      identity_kind: "explicit"
+      unit_id: "normative_5676"
+      source_span:
+        start:
+          offset: 7143
+          line: 73
+          column: 1
+        end:
+          offset: 7730
+          line: 73
+          column: 588
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_filing_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_5676"
+      source_span:
+        start:
+          offset: 7731
+          line: 74
+          column: 1
+        end:
+          offset: 8369
+          line: 74
+          column: 639
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_resource_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5676"
+      source_span:
+        start:
+          offset: 8370
+          line: 75
+          column: 1
+        end:
+          offset: 8950
+          line: 75
+          column: 581
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_failed_cases"
+      identity_kind: "explicit"
+      unit_id: "normative_5676"
+      source_span:
+        start:
+          offset: 8951
+          line: 76
+          column: 1
+        end:
+          offset: 9455
+          line: 76
+          column: 505
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_case_separation"
+      identity_kind: "explicit"
+      unit_id: "normative_16120"
+      source_span:
+        start:
+          offset: 16233
+          line: 190
+          column: 1
+        end:
+          offset: 16654
+          line: 190
+          column: 422
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_16120"
+      source_span:
+        start:
+          offset: 16655
+          line: 191
+          column: 1
+        end:
+          offset: 17234
+          line: 191
+          column: 580
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_one_output"
+      identity_kind: "explicit"
+      unit_id: "normative_16120"
+      source_span:
+        start:
+          offset: 17235
+          line: 192
+          column: 1
+        end:
+          offset: 17682
+          line: 192
+          column: 448
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_24293"
+      source_span:
+        start:
+          offset: 24388
+          line: 226
+          column: 1
+        end:
+          offset: 24855
+          line: 226
+          column: 468
+    - pointer: "/validation_rules/1"
+      rule_id: "v_success"
+      identity_kind: "explicit"
+      unit_id: "normative_24293"
+      source_span:
+        start:
+          offset: 24856
+          line: 227
+          column: 1
+        end:
+          offset: 25313
+          line: 227
+          column: 458
+    - pointer: "/validation_rules/2"
+      rule_id: "v_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_24293"
+      source_span:
+        start:
+          offset: 25314
+          line: 228
+          column: 1
+        end:
+          offset: 25737
+          line: 228
+          column: 424
+    - pointer: "/validation_rules/3"
+      rule_id: "v_environment"
+      identity_kind: "explicit"
+      unit_id: "normative_24293"
+      source_span:
+        start:
+          offset: 25738
+          line: 229
+          column: 1
+        end:
+          offset: 26117
+          line: 229
+          column: 380
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5676"
+      source_span:
+        start:
+          offset: 5676
+          line: 58
+          column: 1
+        end:
+          offset: 5697
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5676"
+      source_span:
+        start:
+          offset: 5725
+          line: 62
+          column: 1
+        end:
+          offset: 7070
+          line: 69
+          column: 231
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16120"
+      source_span:
+        start:
+          offset: 16120
+          line: 186
+          column: 1
+        end:
+          offset: 16160
+          line: 186
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24293"
+      source_span:
+        start:
+          offset: 24293
+          line: 222
+          column: 1
+        end:
+          offset: 24315
+          line: 222
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:cedcff7a372f7572feb6736165b5edd86ac47f3ca4236978af790cbea0025ef9"
+  generated_content_sha256: "sha256:87577095259b52ed6bcd12cc20b5360d2bcec2ff53b2726aee9401dc968a212a"

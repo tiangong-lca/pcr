@@ -1,10 +1,856 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85686"
-  title: "Intermediation services for the distribution of water, except through mains"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-water-except-through-mains"
+  classification_refs: "CPC 3.0 85686, Intermediation services for the distribution of water, except through mains (narrower scope)"
+  covered_products: "Paid platform brokerage of a supplier-accepted, buyer-received and financially reconciled shipment of independently supplied bulk raw water by road tanker"
+  excluded_products: "Water supply or resale on own account, mains brokerage, freight-only brokerage or haulage, separately leased sensors, packaged drinking water, sewage evacuation and unfulfilled bookings"
+  representative_product: "Completed raw-water tanker shipment brokerage service"
+  production_route: "Buyer order intake and supplier match → supplier acceptance and tanker coordination → proof of receipt and fee and supplier settlement reconciliation"
+  market_state: "One completed brokered shipment for a documented buyer, with an identified external water supplier, off-mains receipt and an auditable financial close"
+functional_unit:
+  what: "Arrange a bulk raw-water shipment by road tanker from a water supplier independent of the intermediary to a documented buyer, with a separately identifiable brokerage fee"
+  how_much: "One unique supplier-accepted, buyer-received and financially reconciled shipment"
+  how_well: "Reconcile buyer assent to the recorded order, seller and physical provider roles, off-mains dispatch, delivered volume and declared quality or use grade, evidence of buyer receipt and fee and supplier settlement. Verify conformity against the actual order terms."
+  how_long_or_cycle: "From receipt of the buyer's service request through the later of verified delivery acceptance and financial reconciliation. Record the observation period and the follow-up cutoff for failed or open cases."
+  reference_flow_link: "reconciled_shipment"
+system_boundary:
+  rules:
+    - rule_id: b_brokerage
+      applies_to: "brokerage foreground"
+      rule: "Include the platform's order intake, supplier eligibility and matching, confirmation, delivery coordination, buyer receipt checks, invoicing on behalf of the seller, payment routing, settlement, and case-related rework through financial close. Link identifiable platform work on failed, cancelled or disputed attempts to the order or to the matching cohort."
+      source_ids:
+        - bookwater-chennai-aar-2021
+        - ghg-product-standard-2011
+    - rule_id: b_supply
+      applies_to: "water and tanker activities"
+      rule: "Exclude physical water withdrawal, sourcing and treatment, loading and pumping, tanker and fuel, empty repositioning, spillage and unloading, buyer storage and use, and water infrastructure. The supplier and its carrier account for these physical activities. An LCA of delivered water can use an independently modelled physical supply and logistics chain and add only an equivalent brokerage layer that it has not already included."
+      source_ids:
+        - unsd-cpc3-intro-2025
+        - unsd-cpc3-water-2025
+        - bookwater-chennai-aar-2021
+    - rule_id: b_platform
+      applies_to: "platform resources"
+      rule: "Include attributable staff facilities, devices, hosting and payment processing through close. Screen for material separately billed storage and data transfer, cooling, office piped water, travel and equipment end-of-life. Add each applicable material exchange separately or disclose the gap. Reconcile hosted electricity, equipment and networking against the provider inventory before adding any of them separately. Distinguish the site of electricity use from the tanker route."
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+        - bookwater-chennai-aar-2021
+    - rule_id: b_other_offerings
+      applies_to: "shared platform activities"
+      rule: "Exclude separately leased sensor hardware and maintenance, sewage evacuation, packaged drinking water, and any standalone payment or freight contract. An actual monitoring message used to close an eligible booking can inform casework and attributable platform processing. Isolate that processing from sensor rental operations and the water supplier's monitoring or quality obligations."
+      source_ids:
+        - bookwater-chennai-aar-2021
+        - unsd-cpc3-intro-2025
+        - ghg-product-standard-2011
+    - rule_id: b_money
+      applies_to: "financial records"
+      rule: "Identify the charge for the delivered water and tanker, the convenience fee, gateway charges, applicable taxes, credits or refunds, and actual amounts collected and remitted as monetary evidence. Follow the actual ledger rather than assuming that every order includes every line. Include actual gateway processing as a purchased service where it is attributable. Money and the underlying water quantity do not enter the brokerage inventory as physical exchanges."
+      source_ids:
+        - bookwater-chennai-aar-2021
+        - ghg-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "A buyer's raw-water tanker request enters the platform with an identifiable delivery destination and documented scope, volume and acceptance terms"
+  starting_condition_role: "Foreground brokerage starts with intake and role and eligibility checks. Buyer specifications, supplier records and route evidence establish eligibility."
+  product_classification_scope: "Fee-based digital brokerage for a completed delivery of bulk raw water by tanker, where another supplier is responsible for sourcing and providing water, within CPC 3.0 subclass 85686"
+  recursive_input_rule: "For an independently purchased operation that contributes to the same brokerage, use one matched service input or separately model its directly evidenced activities. Reconcile the contracted activities so they enter the inventory once."
+  upstream_dataset_requirement: "Link applicable electricity, hosting, payment processing, equipment and other support to matching service boundaries, regions, observation periods and native units. Declare unmatched resource or provider coverage as a gap."
+  disclosure: "Record roles and ownership, inclusion and cutoff for buyer delivery and money reconciliation, treatment of failed and open work, platform operations by location, allocation pools, matched upstream layers and inventory gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed raw-water tanker shipment brokerage service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Market and observation window"
+    - "linked buyer order and unique shipment key"
+    - "roles and ownership terms for the intermediary and seller as well as the physical water source and carrier"
+    - "buyer destination and off-mains tanker delivery"
+    - "ordered and delivered volume and measurement basis"
+    - "declared water grade with intended use and buyer acceptance conditions"
+    - "supplier acceptance and linked buyer receipt dates"
+    - "separately identifiable brokerage fee and payer"
+    - "settlement and corrections cutoff"
+reference_flows:
+  []
+measurement_rules:
+  - id: shipment_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each distinct shipment once after the checks in cp_shipment. Use the same per reference flow basis for every foreground inventory exchange."
+  - id: volume_qualifier
+    applies_to: "ordered and delivered water"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Retain original units and their evidence. Convert measured litres to m3 by dividing by 1000. Check the discrepancy against the applicable buyer terms. Tanker capacity alone cannot establish actual delivery volume."
+  - id: energy_conversion
+    applies_to: "office_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Keep meter or billing observations in kWh and multiply attributable kWh by 3.6 MJ/kWh. Reconcile the meter boundary and period."
+  - id: payment_evidence
+    applies_to: "gateway_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count actual gateway events in the contracted service unit. Use the card for a provider-billed processed event only when that is the supplied unit. Reconcile reversals, retries and settlement without converting currency into events."
+process_map:
+  - id: intake
+    name: "Screen and match the buyer order"
+    inclusion: "required"
+    inclusion_condition: "Verify buyer terms, independent seller and physical provider roles and tanker route"
+    role: "Brokerage casework"
+    quantitative_reference: "per reference flow"
+  - id: coordinate
+    name: "Confirm supplier acceptance and coordinate tanker receipt"
+    inclusion: "required"
+    inclusion_condition: "Match seller acceptance, dispatch and buyer delivery evidence"
+    role: "Brokerage casework"
+    quantitative_reference: "per reference flow"
+  - id: reconcile
+    name: "Reconcile delivery, fees and supplier settlement"
+    inclusion: "required"
+    inclusion_condition: "Record qualifying closure or unresolved or failed outcome"
+    role: "Brokerage reference output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Supply platform resources"
+    inclusion: "required"
+    inclusion_condition: "Attribute observed operating and upstream resources within the brokerage scope"
+    role: "Foreground support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: intake
+    label: "Screen and match the buyer order"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: coordinate
+    label: "Confirm supplier acceptance and coordinate tanker receipt"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile
+    label: "Reconcile delivery, fees and supplier settlement"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reconciled_shipment
+          role: "Completed raw-water tanker shipment brokerage service"
+          name: "Completed raw-water tanker shipment brokerage service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Issue one brokerage reference output after the accepted shipment, buyer receipt and financial records pass cp_shipment. Open disputes and ultimately unfulfilled attempts generate zero accepted outputs. A replacement attempt only counts when it independently fulfils the evidenced scope and closes the original commitment without duplicate counting."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_shipment
+              source_ids:
+                - unsd-cpc3-water-2025
+                - bookwater-chennai-aar-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Supply platform resources"
+    inputs:
+      product:
+        - row_id: office_electricity
+          role: "Brokerage office grid electricity"
+          name: "Grid electricity supplied to the brokerage office"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use observed electricity for actual brokerage workplaces and terminals. Record site, voltage and supply boundary. A workstation already covered by the site meter appears only once in the energy balance."
+          amount:
+            expression: "Attributable measured office electricity converted from kWh to MJ. See cp_office."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_office
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: cloud_compute
+          role: "Purchased virtual processor capacity"
+          name: "Hosted virtual processor capacity"
+          flow_type: "product"
+          property_unit: "Time-integrated virtual processor capacity / vCPU-hour"
+          description: "Use this exchange when the hosting arrangement meters the actual purchased capacity in vCPU hours. Use the actual supplied service and unit when the provider meters it differently. Check capacity, workloads, region and the provider's inventory layers. Identify separate material hosting exchanges with independent units and upstream links when they fall outside this service."
+          amount:
+            expression: "Attributable virtual processor capacity used. See cp_cloud."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cloud
+              source_ids:
+                - bookwater-chennai-aar-2021
+                - ghg-product-standard-2011
+                - gsf-sci-1-1-0
+            ranges: []
+        - row_id: gateway_service
+          role: "Purchased online payment gateway processing"
+          name: "Online payment gateway event processing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "As an activity input, record actual processed gateway events when supplied in that unit, including attributable reversals or retries where they use the service. Deduplicate each provider event. Separate payment processing already included in a matched hosted service inventory from independently purchased processing."
+          amount:
+            expression: "Attributable processed gateway events in the service provider's event unit. See cp_gateway."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gateway
+              source_ids:
+                - bookwater-chennai-aar-2021
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: laptop_share
+          role: "Brokerage laptop manufacturing share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "When brokerage staff use a laptop, model the manufacturing share of the actual equipment model based on substantiated useful service hours. Screen for other material hardware and use separate exchanges for each applicable device. Check upstream coverage of manufacture and end-of-life."
+          amount:
+            expression: "Attributable fraction of a laptop's manufacturing reference unit. See cp_hardware."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_hardware
+              source_ids:
+                - ghg-product-standard-2011
+                - gsf-sci-1-1-0
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "direct and common resources"
+    rule: "Subdivide by service function and measured activity first. Directly assign confirmed brokerage resource use. For the remaining genuinely shared quantity, use a causal driver for each pool and period, such as workload use for hosting or logged staff hours for common office loads. Match denominator scope to all beneficiaries, including distinct offerings. Reconcile the direct, shared and unexplained balances. Report remaining uncertainty and test material allocation choices."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+  - rule_id: a_cases
+    applies_to: "failed and disputed work"
+    rule: "Attribute identifiable cancellation, rejection, rerouting, refund or rework effort to the original order, or to a comparable attempted-order cohort when no single linkage is supported. Keep open or unresolved cases separate and follow through the declared cutoff. Keep their measured work in the resource reconciliation. Do not assert completeness if material open work or unresolved amounts prevent a representative normalized result."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: a_money
+    applies_to: "co-product screening"
+    rule: "Physical water and its logistics are supplied by the seller and are outside brokerage co-product allocation. Distinct sensor leasing and sewage services receive their share of common platform resources when applicable. Use measured resource drivers. The buyer's spend, convenience fee, gateway charges and remittances are settlement evidence and provide no default environmental allocation."
+    source_ids:
+      - unsd-cpc3-intro-2025
+      - bookwater-chennai-aar-2021
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_shipment
+      process_id: "reconcile"
+      flow_role: "reconciled_shipment"
+      record_type: "Linked buyer, seller, dispatch, receipt and settlement records"
+      raw_fields: "De-identified buyer order and shipment keys; buyer terms and assent; supplier, water source and carrier roles; supplier acceptance; tanker dispatch and destination; raw-water grade and intended use; ordered and measured delivered amount; agreed acceptance limits and buyer receipt; seller invoice, brokerage fee and payer, gateway charges, taxes, receipts, remittance, adjustments and final cutoff; exceptions and dates"
+      collection_method: "Join supplier acceptance and tanker dispatch to buyer-signed receipt or authenticated electronic acceptance and reconciled ledger evidence. Check contractual quality and volume against the actual terms and evidence. Resolve conflicting or duplicate records and preserve all original disputes and outcomes."
+      unit: "item"
+      frequency: "Each attempt and shipment outcome"
+      temporal_coverage: "Order intake to final qualifying closure or declared observation cutoff"
+      site_scope: "Buyer destination, actual seller and carrier interface, platform and settlement provider"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Controlled links to order terms, independent party records, accepted delivery and settled amounts, or an explicit open exception"
+    - protocol_id: cp_office
+      process_id: "support"
+      flow_role: "office_electricity"
+      record_type: "Meter, bill and occupancy records"
+      raw_fields: "Site and meter boundary; voltage; period kWh; directly recorded use; activity tags and hours by service function"
+      collection_method: "Reconcile meters and bills in matched periods. Where terminals are within the office meter, retain their observations only as attribution evidence."
+      unit: "kWh"
+      frequency: "Each metered period and attributed activity interval"
+      temporal_coverage: "Periods covering casework and follow-up"
+      site_scope: "Actual brokerage working locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or utility bill and evidenced site and service attribution"
+    - protocol_id: cp_cloud
+      process_id: "support"
+      flow_role: "cloud_compute"
+      record_type: "Hosting invoices, telemetry and provider inventory coverage"
+      raw_fields: "Provider, service, workload and region; measured vCPU-hours; instance reservations or unused capacity; case and function tags; covered electricity, equipment, cooling, storage and network layers"
+      collection_method: "Reconcile reported usage and billed capacity. Match the provider service and geography to a compatible inventory, or document missing coverage. Identify included layers and screen the unbundled layers independently."
+      unit: "vCPU-hour"
+      frequency: "Each job or usage interval and billing period"
+      temporal_coverage: "Platform work and attributable supporting workload through cutoff"
+      site_scope: "Actual provider service and hosting region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Consumption and provider scope records, with a separate gap ledger for unsupported layers"
+    - protocol_id: cp_gateway
+      process_id: "support"
+      flow_role: "gateway_service"
+      record_type: "Gateway operational logs and service records"
+      raw_fields: "Unique provider event and linked order; event type, status, date and provider region; contractual activity unit and invoice; confirmation of included processing layers"
+      collection_method: "Deduplicate events and reconcile to provider service records, including retries and reversals where supplied as events. Compare to supplier settlement separately."
+      unit: "item"
+      frequency: "Each event and billing period"
+      temporal_coverage: "Payment processing through case or cohort cutoff"
+      site_scope: "Actual payment gateway service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Event logs and contract unit and upstream scope evidence, without relying on charge value"
+    - protocol_id: cp_hardware
+      process_id: "support"
+      flow_role: "laptop_share"
+      record_type: "Asset and measured use records"
+      raw_fields: "Device configuration; useful life and service hours; attributable casework hours; manufacturing dataset boundary and covered lifecycle stages"
+      collection_method: "Reconcile actual use logs and asset records. Verify that the manufacturing exchange matches the observed device and record lifecycle scope and lifetime uncertainty."
+      unit: "item"
+      frequency: "Each asset and metered or logged use period"
+      temporal_coverage: "Relevant use through cutoff and documented useful life"
+      site_scope: "Eligible brokerage workspace and device inventory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset and service-hour records, matched inventory and useful-life sensitivity"
+  calculation_rules:
+    - id: allocate_resource
+      applies_to: "office_electricity; cloud_compute; gateway_service; laptop_share"
+      rule: "For each matched exchange pool, subtract directly assigned use. Multiply the supported remaining quantity by the evidenced brokerage driver divided by that same driver for all functions using the pool. Add brokerage direct use. Carry unsupported residue as an explicit gap."
+      inputs:
+        - cp_shipment
+        - cp_office
+        - cp_cloud
+        - cp_gateway
+        - cp_hardware
+      output: "Attributable amount for each exchange and cohort"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: convert_energy
+      applies_to: "office_electricity"
+      rule: "Multiply attributable kWh by 3.6 MJ/kWh."
+      inputs:
+        - cp_office
+      output: "MJ per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+    - id: share_hardware
+      applies_to: "laptop_share"
+      rule: "For each eligible laptop, divide attributable use hours by evidenced useful service hours over the device's life. Sum equivalent manufacturing shares without exceeding one over each device's life."
+      inputs:
+        - cp_hardware
+      output: "Laptop manufacturing item equivalents per reference flow"
+      source_ids:
+        - ghg-product-standard-2011
+        - gsf-sci-1-1-0
+    - id: normalize_cohort
+      applies_to: "brokerage foreground"
+      rule: "Select comparable orders by intake date with declared follow-up and outcome cutoffs. Sum attributable resources for distinct qualifying shipments and linked unsuccessful or disputed work, retaining identified open work in the reconciliation. Divide each exchange total by the positive count of unique accepted and reconciled shipments from the same cohort. Document selection, open work and any material gaps. A zero count yields no per-shipment dataset."
+      inputs:
+        - cp_shipment
+        - cp_office
+        - cp_cloud
+        - cp_gateway
+        - cp_hardware
+      output: "Attributed quantity in each exchange's native unit per reference flow"
+      source_ids:
+        - bookwater-chennai-aar-2021
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: dq_transaction
+      applies_to: "reconciled_shipment"
+      requirement: "Preserve de-identified traceability to the actual buyer's acceptance criteria and the seller's responsibility, the carrier and physical source, receipt, fees and settlement. Apply controlled access to commercially sensitive details."
+      evidence: "cp_shipment"
+    - id: dq_inventory
+      applies_to: "support"
+      requirement: "Disclose measured activity and matched upstream coverage separately. Verify period and geographic overlap, duplicate layers, service units and allocation denominators. Flag unmeasured material use and unsupported provider inventories as gaps."
+      evidence: "cp_office; cp_cloud; cp_gateway; cp_hardware"
+    - id: dq_cohort
+      applies_to: "normalize_cohort"
+      requirement: "Report distinct accepted, failed, disputed and open counts at cutoff, service geography, route and workload mix, and the matched numerator boundary. Provide a sensitivity check for material shared loads or censoring due to open cases."
+      evidence: "cp_shipment; cp_office; cp_cloud; cp_gateway; cp_hardware"
+validation_rules:
+  - rule_id: v_roles
+    applies_to: "reconciled_shipment"
+    rule: "Verify the separately compensated intermediary, buyer and independent water seller. Identify the real sourcing and physical delivery parties and check title, operational responsibility and non-mains tanker delivery. Reject own-account water distribution, freight-only or mains brokerage and unrelated or inseparable services."
+    source_ids:
+      - unsd-cpc3-water-2025
+      - unsd-cpc3-intro-2025
+      - bookwater-chennai-aar-2021
+  - rule_id: v_receipt
+    applies_to: "reconciled_shipment"
+    rule: "Join the actual order terms, supplier acceptance, dispatch, verified delivered volume and grade evidence, and buyer receipt and acceptance. Check declared quantity and quality against the documented acceptance conditions. An invoice, a booking status or a tanker capacity is insufficient evidence of complete delivery."
+    source_ids:
+      - bookwater-chennai-aar-2021
+      - ghg-product-standard-2011
+  - rule_id: v_finance
+    applies_to: "reconciled_shipment"
+    rule: "Confirm the separately identifiable brokerage fee and payer, actual payments collected from the buyer, supplier remittance and the applicable charges and adjustment entries. Check ledgers to identify open settlements and disputes. Count qualifying closures only, deduplicate retries and link any financial allocation across independently evidenced split shipments to the source ledger."
+    source_ids:
+      - bookwater-chennai-aar-2021
+      - ghg-product-standard-2011
+  - rule_id: v_inventory
+    applies_to: "support and cohort"
+    rule: "Check positive matched output count, inclusion of attributable unsuccessful work, matching allocation denominators, native service units and the energy conversion. Confirm physical tanker and water burdens are external and that the observed electricity, hardware, hosting and payment layers each appear once. Report missing material records, resources or unresolved links as incomplete coverage."
+    source_ids:
+      - ghg-product-standard-2011
+      - gsf-sci-1-1-0
+      - unsd-cpc3-intro-2025
+published_dataset_profile:
+  dataset_role: "Foreground inventory for the brokerage of one qualifying raw-water tanker shipment, with documented resource attribution and upstream links"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Equivalent separately identified intermediation input where an independent seller fulfils off-mains raw-water delivery and the model excludes duplicate brokerage burdens"
+  excluded_use: "Water withdrawn or delivered, tanker haulage, water-quality compliance or improvement, own-account supply, mains brokerage, standalone sensor lease, sewage operations or a current tax determination"
+  required_metadata: "Reference qualifiers and evidence keys, study period and follow-up cutoff, distinct case outcomes and financial close, platform resource measurements, allocation drivers, upstream service and geography, and inventory gaps"
+  required_quality_disclosure: "Case selection and accepted, failed, disputed and open counts, evidence coverage, measured and supplier inventory scope, allocation sensitivity, identity gaps and unsupported activities"
+  update_trigger: "Material changes in ownership, delivery responsibility, water grade or receipt criteria, platform or payment arrangement, activity units or geography, or representative collection evidence"
+data_sources:
+  - id: "bookwater-chennai-aar-2021"
+    type: "official_guidance"
+    reference: "Tamil Nadu Authority for Advance Ruling, BookWater Tech Private Limited, order TN/42/ARA/2021, 30 November 2021, printed p. 4 §2.1, p. 8 §§3.1–3.3 and pp. 10–11 §6.1, https://gstchennai.gov.in/images/pdf/advance-ruling-under-gst/nov%2021%20BOOK.pdf#page=11"
+    used_for: "Historical raw-water tanker model, actual buyer-side documents submitted, supplier agreement and invoice facts examined, independent sourcing and delivery responsibility, seller invoicing by the platform and online payment and fee distinctions. Transaction-level receipt and remittance remain primary study evidence."
+  - id: "unsd-cpc3-intro-2025"
+    type: "official_guidance"
+    reference: "UNSD, Central Product Classification Version 3.0 Introduction, paragraphs 33 and 96, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Introduction.pdf#page=40"
+    used_for: "Economic ownership and the distinct compensated non-financial intermediation product"
+  - id: "unsd-cpc3-water-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 381, 452 and 454, subclasses 69230, 85630, 85684 and 85686, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=454"
+    used_for: "Off-mains water intermediation supplied by another provider, and adjacent own-account water, mains and freight boundaries"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9, https://pdf.wri.org/ghgp_product_life_cycle_standard.pdf"
+    used_for: "Life-cycle inventory boundaries, primary activity records and attribution hierarchy"
+  - id: "gsf-sci-1-1-0"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification v1.1.0, boundary, energy and embodied emissions provisions, https://sci.greensoftware.foundation/"
+    used_for: "Screening and attribution of software energy and equipment activity. No SCI result or default factor is used."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6585097d07c33f0dcd71553ee05aff214e831f23ea974a42d9a90f8f02f0b4b2"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7140"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7140
+          line: 61
+          column: 1
+        end:
+          offset: 11303
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A buyer's raw-water tanker request enters the platform with an identifiable delivery destination and documented scope, volume and acceptance terms |\n| starting_condition_role | Foreground brokerage starts with intake and role and eligibility checks. Buyer specifications, supplier records and route evidence establish eligibility. |\n| product_classification_scope | Fee-based digital brokerage for a completed delivery of bulk raw water by tanker, where another supplier is responsible for sourcing and providing water, within CPC 3.0 subclass 85686 |\n| recursive_input_rule | For an independently purchased operation that contributes to the same brokerage, use one matched service input or separately model its directly evidenced activities. Reconcile the contracted activities so they enter the inventory once. |\n| upstream_dataset_requirement | Link applicable electricity, hosting, payment processing, equipment and other support to matching service boundaries, regions, observation periods and native units. Declare unmatched resource or provider coverage as a gap. |\n| disclosure | Record roles and ownership, inclusion and cutoff for buyer delivery and money reconciliation, treatment of failed and open work, platform operations by location, allocation pools, matched upstream layers and inventory gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_brokerage | brokerage foreground | Include the platform's order intake, supplier eligibility and matching, confirmation, delivery coordination, buyer receipt checks, invoicing on behalf of the seller, payment routing, settlement, and case-related rework through financial close. Link identifiable platform work on failed, cancelled or disputed attempts to the order or to the matching cohort. | bookwater-chennai-aar-2021; ghg-product-standard-2011 |\n| b_supply | water and tanker activities | Exclude physical water withdrawal, sourcing and treatment, loading and pumping, tanker and fuel, empty repositioning, spillage and unloading, buyer storage and use, and water infrastructure. The supplier and its carrier account for these physical activities. An LCA of delivered water can use an independently modelled physical supply and logistics chain and add only an equivalent brokerage layer that it has not already included. | unsd-cpc3-intro-2025; unsd-cpc3-water-2025; bookwater-chennai-aar-2021 |\n| b_platform | platform resources | Include attributable staff facilities, devices, hosting and payment processing through close. Screen for material separately billed storage and data transfer, cooling, office piped water, travel and equipment end-of-life. Add each applicable material exchange separately or disclose the gap. Reconcile hosted electricity, equipment and networking against the provider inventory before adding any of them separately. Distinguish the site of electricity use from the tanker route. | ghg-product-standard-2011; gsf-sci-1-1-0; bookwater-chennai-aar-2021 |\n| b_other_offerings | shared platform activities | Exclude separately leased sensor hardware and maintenance, sewage evacuation, packaged drinking water, and any standalone payment or freight contract. An actual monitoring message used to close an eligible booking can inform casework and attributable platform processing. Isolate that processing from sensor rental operations and the water supplier's monitoring or quality obligations. | bookwater-chennai-aar-2021; unsd-cpc3-intro-2025; ghg-product-standard-2011 |\n| b_money | financial records | Identify the charge for the delivered water and tanker, the convenience fee, gateway charges, applicable taxes, credits or refunds, and actual amounts collected and remitted as monetary evidence. Follow the actual ledger rather than assuming that every order includes every line. Include actual gateway processing as a purchased service where it is attributable. Money and the underlying water quantity do not enter the brokerage inventory as physical exchanges. | bookwater-chennai-aar-2021; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 9
+              column: 1
+            end:
+              offset: 320
+              line: 9
+              column: 78
+          text: "# Fee-based brokerage of independently supplied raw water delivered by tanker"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7140
+              line: 61
+              column: 1
+            end:
+              offset: 7161
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17904"
+      family: "allocation"
+      span:
+        start:
+          offset: 17904
+          line: 188
+          column: 1
+        end:
+          offset: 19598
+          line: 196
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | direct and common resources | Subdivide by service function and measured activity first. Directly assign confirmed brokerage resource use. For the remaining genuinely shared quantity, use a causal driver for each pool and period, such as workload use for hosting or logged staff hours for common office loads. Match denominator scope to all beneficiaries, including distinct offerings. Reconcile the direct, shared and unexplained balances. Report remaining uncertainty and test material allocation choices. | ghg-product-standard-2011; gsf-sci-1-1-0 |\n| a_cases | failed and disputed work | Attribute identifiable cancellation, rejection, rerouting, refund or rework effort to the original order, or to a comparable attempted-order cohort when no single linkage is supported. Keep open or unresolved cases separate and follow through the declared cutoff. Keep their measured work in the resource reconciliation. Do not assert completeness if material open work or unresolved amounts prevent a representative normalized result. | ghg-product-standard-2011 |\n| a_money | co-product screening | Physical water and its logistics are supplied by the seller and are outside brokerage co-product allocation. Distinct sensor leasing and sewage services receive their share of common platform resources when applicable. Use measured resource drivers. The buyer's spend, convenience fee, gateway charges and remittances are settlement evidence and provide no default environmental allocation. | unsd-cpc3-intro-2025; bookwater-chennai-aar-2021; ghg-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 9
+              column: 1
+            end:
+              offset: 320
+              line: 9
+              column: 78
+          text: "# Fee-based brokerage of independently supplied raw water delivered by tanker"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17904
+              line: 188
+              column: 1
+            end:
+              offset: 17944
+              line: 188
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26732"
+      family: "validation"
+      span:
+        start:
+          offset: 26732
+          line: 225
+          column: 1
+        end:
+          offset: 28656
+          line: 234
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_roles | reconciled_shipment | Verify the separately compensated intermediary, buyer and independent water seller. Identify the real sourcing and physical delivery parties and check title, operational responsibility and non-mains tanker delivery. Reject own-account water distribution, freight-only or mains brokerage and unrelated or inseparable services. | unsd-cpc3-water-2025; unsd-cpc3-intro-2025; bookwater-chennai-aar-2021 |\n| v_receipt | reconciled_shipment | Join the actual order terms, supplier acceptance, dispatch, verified delivered volume and grade evidence, and buyer receipt and acceptance. Check declared quantity and quality against the documented acceptance conditions. An invoice, a booking status or a tanker capacity is insufficient evidence of complete delivery. | bookwater-chennai-aar-2021; ghg-product-standard-2011 |\n| v_finance | reconciled_shipment | Confirm the separately identifiable brokerage fee and payer, actual payments collected from the buyer, supplier remittance and the applicable charges and adjustment entries. Check ledgers to identify open settlements and disputes. Count qualifying closures only, deduplicate retries and link any financial allocation across independently evidenced split shipments to the source ledger. | bookwater-chennai-aar-2021; ghg-product-standard-2011 |\n| v_inventory | support and cohort | Check positive matched output count, inclusion of attributable unsuccessful work, matching allocation denominators, native service units and the energy conversion. Confirm physical tanker and water burdens are external and that the observed electricity, hardware, hosting and payment layers each appear once. Report missing material records, resources or unresolved links as incomplete coverage. | ghg-product-standard-2011; gsf-sci-1-1-0; unsd-cpc3-intro-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 9
+              column: 1
+            end:
+              offset: 320
+              line: 9
+              column: 78
+          text: "# Fee-based brokerage of independently supplied raw water delivered by tanker"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26732
+              line: 225
+              column: 1
+            end:
+              offset: 26754
+              line: 225
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_brokerage"
+      identity_kind: "explicit"
+      unit_id: "normative_7140"
+      source_span:
+        start:
+          offset: 8639
+          line: 76
+          column: 1
+        end:
+          offset: 9093
+          line: 76
+          column: 455
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_7140"
+      source_span:
+        start:
+          offset: 9094
+          line: 77
+          column: 1
+        end:
+          offset: 9643
+          line: 77
+          column: 550
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_platform"
+      identity_kind: "explicit"
+      unit_id: "normative_7140"
+      source_span:
+        start:
+          offset: 9644
+          line: 78
+          column: 1
+        end:
+          offset: 10231
+          line: 78
+          column: 588
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_other_offerings"
+      identity_kind: "explicit"
+      unit_id: "normative_7140"
+      source_span:
+        start:
+          offset: 10232
+          line: 79
+          column: 1
+        end:
+          offset: 10748
+          line: 79
+          column: 517
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_money"
+      identity_kind: "explicit"
+      unit_id: "normative_7140"
+      source_span:
+        start:
+          offset: 10749
+          line: 80
+          column: 1
+        end:
+          offset: 11301
+          line: 80
+          column: 553
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_17904"
+      source_span:
+        start:
+          offset: 18017
+          line: 192
+          column: 1
+        end:
+          offset: 18585
+          line: 192
+          column: 569
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_cases"
+      identity_kind: "explicit"
+      unit_id: "normative_17904"
+      source_span:
+        start:
+          offset: 18586
+          line: 193
+          column: 1
+        end:
+          offset: 19090
+          line: 193
+          column: 505
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_money"
+      identity_kind: "explicit"
+      unit_id: "normative_17904"
+      source_span:
+        start:
+          offset: 19091
+          line: 194
+          column: 1
+        end:
+          offset: 19596
+          line: 194
+          column: 506
+    - pointer: "/validation_rules/0"
+      rule_id: "v_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_26732"
+      source_span:
+        start:
+          offset: 26827
+          line: 229
+          column: 1
+        end:
+          offset: 27261
+          line: 229
+          column: 435
+    - pointer: "/validation_rules/1"
+      rule_id: "v_receipt"
+      identity_kind: "explicit"
+      unit_id: "normative_26732"
+      source_span:
+        start:
+          offset: 27262
+          line: 230
+          column: 1
+        end:
+          offset: 27674
+          line: 230
+          column: 413
+    - pointer: "/validation_rules/2"
+      rule_id: "v_finance"
+      identity_kind: "explicit"
+      unit_id: "normative_26732"
+      source_span:
+        start:
+          offset: 27675
+          line: 231
+          column: 1
+        end:
+          offset: 28154
+          line: 231
+          column: 480
+    - pointer: "/validation_rules/3"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_26732"
+      source_span:
+        start:
+          offset: 28155
+          line: 232
+          column: 1
+        end:
+          offset: 28654
+          line: 232
+          column: 500
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7140"
+      source_span:
+        start:
+          offset: 7140
+          line: 61
+          column: 1
+        end:
+          offset: 7161
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7140"
+      source_span:
+        start:
+          offset: 7189
+          line: 65
+          column: 1
+        end:
+          offset: 8566
+          line: 72
+          column: 241
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17904"
+      source_span:
+        start:
+          offset: 17904
+          line: 188
+          column: 1
+        end:
+          offset: 17944
+          line: 188
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26732"
+      source_span:
+        start:
+          offset: 26732
+          line: 225
+          column: 1
+        end:
+          offset: 26754
+          line: 225
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6585097d07c33f0dcd71553ee05aff214e831f23ea974a42d9a90f8f02f0b4b2"
+  generated_content_sha256: "sha256:ccf5632b552ba45df3ef66119010ca65e7395828786617a05d0711c147d336c3"

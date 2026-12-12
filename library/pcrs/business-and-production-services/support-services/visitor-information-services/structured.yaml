@@ -1,10 +1,770 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "85972"
-  title: "Visitor information services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-services.visitor-information-services"
+  classification_refs: "CPC 3.0 85972 Visitor information services, narrower scope"
+  covered_products: "Substantively answered in-person destination information requests delivered by a fixed, staffed tourist information centre, including actionable handoffs acknowledged by the recipient"
+  excluded_products: "Ordinary reception, promotion alone, stand-alone brochures, remote channels, temporary pop-ups, ticketing and sales, guiding, inseparable bundled destination management, and downstream travel or other service use"
+  representative_product: "One completed request for local destination directions or access information, answered at a staffed information counter"
+  production_route: "Keep the information counter and relevant content available → clarify a visitor's request → consult relevant sources as needed → give the answer or actionable handoff → record disposition"
+  market_state: "In-person information given to the visitor or prospective visitor and eligible completion recorded"
+functional_unit:
+  what: "Deliver a substantive answer to one destination information request or an actionable in-person handoff at the staffed counter"
+  how_much: "1 distinct qualifying completed request"
+  how_well: "Record that the answer addresses the in-scope question, or that a referral gives a named next point and practical next step and the visitor acknowledges receipt. Retain a contemporaneous disposition record or equivalent observed completion evidence. A repeat or correction for the same need remains part of one request."
+  how_long_or_cycle: "From intake at the staffed counter to the answer, acknowledged handoff or documented unsuccessful closure. Record the cohort dates and opening periods for resources supporting the counter."
+  reference_flow_link: "answered_request"
+system_boundary:
+  rules:
+    - rule_id: sb_readiness
+      applies_to: "centre_readiness"
+      rule: "Include material counter equipment and premises service, electricity for lighting, equipment and space conditioning, content upkeep, water and waste handling as evidenced and attributable to eligible in-person service. Include allocable effects of maintaining readiness during covered opening hours, including idle time. Use the site and metering boundary to separate other activities and non-overlapping periods."
+      source_ids:
+        - tavistock-vic-2022
+        - ghg-product-standard-2011
+    - rule_id: sb_delivery
+      applies_to: "answer_request"
+      rule: "Include the clarification, information lookup, answer or actionable handoff and any printed information actually consumed in providing the response. Include attempts and follow-up work through disposition in the defined cohort where they serve the in-scope route."
+      source_ids:
+        - tavistock-vic-2022
+        - geraldton-vic-2022
+        - ghg-product-standard-2011
+    - rule_id: sb_exclusion
+      applies_to: "all stages"
+      rule: "Separate promotion, non-destination reception, phone or digital help, tickets and retail, live guiding and downstream purchases or trips. The delivered leaflet is part of the information service. Its manufacture is upstream, centre discard goes to actual treatment, and disposal after the visitor takes it is outside this cradle-to-handoff dataset. Account for that downstream stage separately if a study requires it."
+      source_ids:
+        - unsd-cpc3-85972
+        - tavistock-vic-2022
+        - geraldton-vic-2022
+boundary_abstraction:
+  declared_starting_condition: "An identifiable operator makes a fixed destination information counter available for a defined opening interval and receives an in-person request within its remit"
+  starting_condition_role: "The visitor's question triggers the service. The attributable work of maintaining the information and keeping the service ready may occur before intake and enters the matched site and period inventory."
+  product_classification_scope: "Site and counter readiness, information upkeep attributable to the route, two-way assistance and evidenced answer or handoff. The service ends at completion or unsuccessful closure."
+  recursive_input_rule: "Link each consumed resource and attributable external input once. Where delivered printing or a purchased service already includes paper, production energy, transport or premises, account for that included resource within the linked dataset only."
+  upstream_dataset_requirement: "Link energy to actual supply and period, printed stock to its specified supply and transport where material, water to the actual supply network, and centre waste and wastewater to actual collection and treatment. Match supplier units and coverage to the exchange."
+  disclosure: "Report site, opening and metering periods, service and supplier splits, substantive and unsuccessful dispositions, downstream leaflet treatment boundary, treatment of premises and equipment, exclusions and material evidence gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed in-person destination information request"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Operator and service site"
+    - "destination information remit"
+    - "in-person staffed delivery channel"
+    - "non-identifying request category and completion criterion"
+    - "recorded delivery or handoff disposition"
+    - "observation and opening periods"
+    - "individual case or cohort basis"
+    - "provider and supplier boundaries"
+    - "coverage and material resource gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_request
+    applies_to: "answered_request"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count distinct qualifying completions using cp_request. Exclude duplicate records, greeting-only contacts, abandoned requests and referrals with no documented actionable handoff."
+  - id: measure_power
+    applies_to: "centre_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered kWh or integrate measured power over logged operating time and reconcile the relevant supply boundary. Convert using 1 kWh = 3.6 MJ only when the linked dataset requires MJ."
+  - id: measure_print
+    applies_to: "information_leaflet"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use measured item mass or a verified supplier unit mass for the actual print specification when converting issue and discard counts to mass. Reconcile stock and preserve the supplier boundary."
+process_map:
+  - id: centre_readiness
+    name: "Centre and counter readiness"
+    inclusion: "required"
+    inclusion_condition: "Defined opening and support periods with independently attributable space, supplies and equipment"
+    role: "Maintain the premises, equipment and information needed by the in-person counter"
+    quantitative_reference: "Attribution to the same completed request or cohort as answer_request"
+  - id: answer_request
+    name: "In-person assistance and delivery"
+    inclusion: "required"
+    inclusion_condition: "A visitor or prospective visitor presents an in-scope request at the staffed counter"
+    role: "Clarify, look up information, answer or make an actionable handoff, and record the disposition"
+    quantitative_reference: "answered_request"
+process_inventory:
+  - id: centre_readiness
+    label: "Centre and counter readiness"
+    inputs:
+      product:
+        - row_id: centre_electricity
+          role: "Low-voltage counter electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual low-voltage electricity at the site boundary for attributable lighting, equipment and electric space conditioning. Reconcile measured counter device totals with the premises supply so they count once."
+          amount:
+            expression: "Divide reconciled attributable site electricity by the positive matching completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: centre_tap_water
+          role: "Piped potable water"
+          name: "Piped potable water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Include material and attributable piped potable water supported by actual supply records, for instance water used to clean the part of the site used for the service."
+          amount:
+            expression: "Divide evidenced attributable water volume by the positive matching completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: centre_wastewater
+          role: "Wastewater to sewer"
+          name: "Sanitary wastewater to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Include material centre wastewater discharged to sewer when records substantiate the in-scope volume and destination. Account for materially different wastewater routes as separate exchanges when they occur."
+          amount:
+            expression: "Divide evidenced attributable discharged volume by the positive matching completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wastewater
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      elementary:
+        []
+  - id: answer_request
+    label: "In-person assistance and delivery"
+    inputs:
+      product:
+        - row_id: information_leaflet
+          role: "Printed information leaflet"
+          name: "Printed paper visitor information leaflet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include purchased paper visitor information leaflets actually issued with eligible assistance or discarded as stock attributable to that service. Reconcile issues, withdrawals, returns and remaining stock and differentiate free counter information from retail stock or general promotional distribution."
+          amount:
+            expression: "Divide the measured or supplier-mass-based leaflet consumption by the positive matching completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_leaflet
+              source_ids:
+                - tavistock-vic-2022
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: answered_request
+          role: "Completed visitor information request"
+          name: "Completed in-person destination information request"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one distinct two-way destination information request completed in person with a substantive answer received or an actionable handoff the recipient acknowledged. Record additional material exchanges separately by actual physical identity, applicable unit, resource-driving activity and treatment. Screen for each non-electric source of space conditioning, directly used fuel and associated emissions, equipment and premises life-cycle shares, staff travel required for the service beyond ordinary commuting, attributable procured hosting or connectivity, site-printed paper and consumables, and residual waste. Include material applicable exchanges once with evidence, using separate rows for each actual exchange. For equipment and premises manufacture and maintenance, use an evidence-based usage share over the actual or documented service life and disclose material exclusions. Direct emissions belong to the site only where the site actually emits them. Electricity generation and outsourced production emissions belong in the relevant upstream datasets. The published operating cases support no default physical inventory quantities or numerical ranges."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_request
+              source_ids:
+                - unsd-cpc3-85972
+                - tavistock-vic-2022
+                - geraldton-vic-2022
+            ranges: []
+      waste:
+        - row_id: centre_paper_waste
+          role: "Separately collected wastepaper"
+          name: "Separately collected wastepaper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include attributable paper actually discarded at the centre and separately collected for treatment. Track paper taken by visitors outside the centre waste quantity."
+          amount:
+            expression: "Divide the evidenced discarded and collected paper mass by the positive matching completion count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_paper_waste
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_meter
+    applies_to: "dedicated and shared premises and equipment"
+    rule: "Subdivide using observed direct resource use first. For measured shared pools, allocate the remainder with a resource-specific physical driver. Use metered zone loads where available, measured device power and time for shared devices, and conditioned area-time for a shared space load only where comparable load intensity is evidenced. Reconcile attributed shares and the unallocated balance to each measured pool. Staff time alone is acceptable only if measurements demonstrate that it represents the particular resource use."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: alloc_separate
+    applies_to: "mixed delivery channels and other centre activities"
+    rule: "Separate information, bookings, merchandise, promotion, remote service and other operations by distinct records or supported causal allocation, including shared standby. Record the physical driver, denominator, fractions, period, and unresolved remainder. Require sensitivity analysis where a material result depends on a shared driver. Door traffic, booking value, revenue or time open alone provide no basis for attributing a resource across services. Hold a complete result if a material share is unresolved."
+    source_ids:
+      - tavistock-vic-2022
+      - geraldton-vic-2022
+      - ghg-product-standard-2011
+  - rule_id: alloc_request
+    applies_to: "reference output and support work"
+    rule: "The single output is the answered request. Fold each eligible request's supporting notes, interpretation, provided leaflet, and follow-ups into the same scope. Include attributable failed attempts and readiness in the cohort numerator. Assign no output item to an unsuccessful or unrelated contact. Keep any subsequent independently supplied activity outside this inventory."
+    source_ids:
+      - unsd-cpc3-85972
+      - tavistock-vic-2022
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_request
+      process_id: "answer_request"
+      flow_role: "completion and disposition"
+      record_type: "anonymized shift tally or observed disposition record"
+      raw_fields: "site and shift, non-personal request key or deduplication method, channel, scope tag, disposition category, delivery evidence"
+      collection_method: "At closure record whether a relevant answer was received or an actionable handoff was acknowledged. Reconcile repeat questions and same-episode transfers. Keep names, contact details, itineraries and free-text visitor records out of the inventory."
+      unit: "item"
+      frequency: "each disposition and shift reconciliation"
+      temporal_coverage: "declared shifts and follow-through of eligible attempts"
+      site_scope: "actual counter at the named centre"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled counts by disposition and documented completion criteria"
+    - protocol_id: cp_electricity
+      process_id: "centre_readiness"
+      flow_role: "purchased electricity"
+      record_type: "site or submeter record and equipment observations"
+      raw_fields: "meter scope, supply region and voltage, interval, kWh or measured power and run-time, shared loads and physical driver"
+      collection_method: "Reconcile counter and building loads to the actual site meter. Remove overlaps and attribute the remaining shared supply by a supported driver. Preserve supply details for the upstream link."
+      unit: "kWh"
+      frequency: "each covered meter interval"
+      temporal_coverage: "matched operation and readiness interval"
+      site_scope: "actual centre premises and meter boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter records, equipment measurements and partition balance"
+    - protocol_id: cp_water
+      process_id: "centre_readiness"
+      flow_role: "piped potable water"
+      record_type: "water supply and site observations"
+      raw_fields: "connection, covered interval, metered volume, end-use observations and attribution driver"
+      collection_method: "Reconcile supply meter or measured fixture use within the actual water boundary. Document supply location and causal use share."
+      unit: "m³"
+      frequency: "each covered meter interval"
+      temporal_coverage: "matched operation and readiness interval"
+      site_scope: "actual centre water supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supply and measurement evidence, attribution and scope reconciliation"
+    - protocol_id: cp_wastewater
+      process_id: "centre_readiness"
+      flow_role: "sanitary wastewater to sewer"
+      record_type: "sewer records or evidenced water balance"
+      raw_fields: "collection boundary and interval, discharged volume, measured losses or transfers, receiving treatment, attributable share"
+      collection_method: "Use discharge records or an evidenced water balance accounting for material losses and transfers. Verify the receiving system and exclude sewage from outside the covered service share."
+      unit: "m³"
+      frequency: "each covered discharge interval"
+      temporal_coverage: "site wastewater generated by attributable covered operations"
+      site_scope: "actual centre and sewer service boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "discharge or balance records and verified treatment route"
+    - protocol_id: cp_leaflet
+      process_id: "answer_request"
+      flow_role: "printed leaflets"
+      record_type: "supplier specification and stock records"
+      raw_fields: "print specification, verified unit mass, stock, issue, return and attributable discard counts, supplier coverage"
+      collection_method: "Match the consumed units and actual specification against inventory and delivery records. Keep unsold or unused stock, passive distribution and other sales separate. Verify upstream printing coverage."
+      unit: "kg"
+      frequency: "each stock reconciliation period"
+      temporal_coverage: "issues and discards linked to the covered service and period"
+      site_scope: "actual counter and supplying print facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciliation of stock and actual use, measured or supplier-verified unit mass"
+    - protocol_id: cp_paper_waste
+      process_id: "answer_request"
+      flow_role: "separately collected wastepaper"
+      record_type: "weighed waste and actual treatment records"
+      raw_fields: "stream, measured mass, collection period, treatment route, attributable fraction"
+      collection_method: "Reconcile measured mass and the actual treatment path to purpose and period. Keep paper supplied to visitors and other activities' waste out of this stream."
+      unit: "kg"
+      frequency: "each applicable collection period"
+      temporal_coverage: "discards from covered support and delivery activity"
+      site_scope: "actual centre and receiving treatment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "collection weight, disaggregation and treatment evidence"
+  calculation_rules:
+    - id: reconcile_shares
+      applies_to: "all inventory rows"
+      rule: "For each shared exchange measured over a consistent boundary, deduct verified direct assignments and attribute the remaining amount by each activity's documented driver share of the same measured pool. Reconcile all attributed quantities and any unresolved remainder to the measured pool."
+      inputs:
+        - cp_electricity
+        - cp_water
+        - cp_wastewater
+        - cp_leaflet
+        - cp_paper_waste
+        - "direct assignments and physical driver records"
+      output: "attributed quantity and reconciliation by exchange, scope and period"
+      source_ids:
+        - ghg-product-standard-2011
+    - id: normalize_requests
+      applies_to: "all inventory rows"
+      rule: "Sum attributable amounts for each distinct non-reference exchange over the same observed request or eligible cohort defined by site, period and channel. Divide each sum once by the matching positive count of distinct qualifying completions from cp_request. Include attributable failed attempts and support activity in the numerator. The normalized reference output is one item."
+      inputs:
+        - cp_request
+        - "reconciled measured or attributed exchange quantities"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - tavistock-vic-2022
+        - geraldton-vic-2022
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: dq_completion
+      applies_to: "answered_request"
+      requirement: "Establish the actual service, location, in-person channel, eligibility, disposition and count uniqueness without publishing personal information. Treat provider annual reports as historical scope evidence unless contemporaneous records independently substantiate eligible completions and matched resources."
+      evidence: "reviewed non-identifying disposition summary and period reconciliation"
+    - id: dq_physical
+      applies_to: "all inventory rows"
+      requirement: "Distinguish measured, causally allocated, demonstrably absent, and unresolved exchanges. Record supply or treatment geography, source period, materiality and cut-offs. Document assumptions, overlap controls, supplier inclusion and allocation sensitivity."
+      evidence: "primary records, supplier scope statement, treatment or supply linkage and allocation reconciliation"
+    - id: dq_comparable
+      applies_to: "dataset and cohorts"
+      requirement: "Disclose site and duration, opening and seasonal conditions, request types and weighting if used, co-located activities, and limits on representing another site or time. Explain numerator coverage and unresolved shares."
+      evidence: "period and service scope statement, cohort coverage and attribution review"
+validation_rules:
+  - rule_id: vr_scope
+    applies_to: "answered_request"
+    rule: "Verify a real destination question, an identifiable fixed staffed visitor centre, a substantive in-person answer or actionable acknowledged handoff, and independently attributable operating resources. Exclude routine reception, promotion, remote channels, booking and retail, guiding, and downstream services."
+    source_ids:
+      - unsd-cpc3-85972
+      - tavistock-vic-2022
+      - geraldton-vic-2022
+  - rule_id: vr_count
+    applies_to: "reference output and normalization"
+    rule: "Verify unique eligible completed requests, a positive denominator, recorded unsuccessful and unresolved dispositions, and matching numerator and denominator scope. Reject footfall, printed pieces, booking count, or an unscreened public enquiry total as the denominator."
+    source_ids:
+      - tavistock-vic-2022
+      - geraldton-vic-2022
+      - ghg-product-standard-2011
+  - rule_id: vr_exchanges
+    applies_to: "all inventory rows"
+    rule: "Check physical units, documented supply and treatment boundaries, separate atomic exchanges and non-overlapping allocations. Flag a material unverified identity, missing resource coverage or unsupported zero or default. Verify material upstream resources are counted once."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: vr_information
+    applies_to: "dataset evidence"
+    rule: "Verify the stated time, site and service conditions, aggregate dispositions, and disclosure of uncertainty and seasonal representativeness. Reject disclosed names, contacts, individual itineraries or personally identifying case material."
+    source_ids:
+      - tavistock-vic-2022
+      - geraldton-vic-2022
+      - ghg-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Foreground cradle-to-handoff service inventory per completed in-person destination information request"
+  downstream_use: "secondary_dataset, background_dataset"
+  allowed_use: "Use for an independently attributable counter at a matching site and period or as a disclosed proxy for a comparable staffed centre, operating pattern, supply geography and coverage"
+  excluded_use: "Whole tourism programmes, online information channels, general reception, independent brochure production, booking and retail transactions, guided visits and visitor travel footprints"
+  required_metadata: "Reference qualifiers, recorded eligible completion count and coverage, site remit and operator, opening and metering windows, downstream and supplier boundaries, shared activity drivers and physical resource coverage"
+  required_quality_disclosure: "Case or cohort, observed disposition completeness, material exclusions, customer leaflet disposal boundary, attribution sensitivity, unresolved flow identities and limits to temporal and geographical transfer"
+  update_trigger: "Change of location, channel, opening pattern, service remit, major resource demand, shared-use configuration or upstream supply and treatment"
+data_sources:
+  - id: "unsd-cpc3-85972"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, printed and PDF p. 461, subclasses 85971 and 85972. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=461"
+    used_for: "Destination information and brochure preparation under 85972, distinction from tourism promotion"
+  - id: "tavistock-vic-2022"
+    type: "literature"
+    reference: "Tavistock Town Council, commissioned Tavistock Guildhall Gateway Centre Project Evaluation Report 2022, §7.2.1, printed pp. 29–30 (PDF pp. 30–31), including the 2019 VIC Visitor Enquiries table. https://www.tavistock.gov.uk/sites/default/files/inline-content/TGG%20Evaluation%20Report_Updated_July2022%20%281%29_0.pdf#page=30"
+    used_for: "Actual Court Gate operation by Tavistock Heritage Trust, delivered assistance with relevant leaflets, channel-specific counts and distinct ticket sales and retail. No screened completion denominator or physical amounts."
+  - id: "geraldton-vic-2022"
+    type: "official_guidance"
+    reference: "City of Greater Geraldton Annual Report 2021–2022, Our Economy, printed p. 24 (PDF p. 26), Geraldton Visitor Centre description and service performance. https://www.cgg.wa.gov.au/documents/1295/city-of-greater-geraldton-annual-report-2021-2022#page=26"
+    used_for: "Actual destination assistance at a named centre, distinct face-to-face, remote and booking measures and separate tourism development. No physical amounts or request disposition records."
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Greenhouse Gas Protocol Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9, especially chapter 9, tables 9.1–9.2 and figure 9.2. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf#page=65"
+    used_for: "Boundary and primary data principles, process subdivision and reconciliation of physical allocation. No centre-specific factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5aadc11d327c6dc7e4ad481996a89041781d98b9fd78555c6d8c0dc1b94f253b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6759"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6759
+          line: 60
+          column: 1
+        end:
+          offset: 9776
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identifiable operator makes a fixed destination information counter available for a defined opening interval and receives an in-person request within its remit |\n| starting_condition_role | The visitor's question triggers the service. The attributable work of maintaining the information and keeping the service ready may occur before intake and enters the matched site and period inventory. |\n| product_classification_scope | Site and counter readiness, information upkeep attributable to the route, two-way assistance and evidenced answer or handoff. The service ends at completion or unsuccessful closure. |\n| recursive_input_rule | Link each consumed resource and attributable external input once. Where delivered printing or a purchased service already includes paper, production energy, transport or premises, account for that included resource within the linked dataset only. |\n| upstream_dataset_requirement | Link energy to actual supply and period, printed stock to its specified supply and transport where material, water to the actual supply network, and centre waste and wastewater to actual collection and treatment. Match supplier units and coverage to the exchange. |\n| disclosure | Report site, opening and metering periods, service and supplier splits, substantive and unsuccessful dispositions, downstream leaflet treatment boundary, treatment of premises and equipment, exclusions and material evidence gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_readiness` | centre_readiness | Include material counter equipment and premises service, electricity for lighting, equipment and space conditioning, content upkeep, water and waste handling as evidenced and attributable to eligible in-person service. Include allocable effects of maintaining readiness during covered opening hours, including idle time. Use the site and metering boundary to separate other activities and non-overlapping periods. | `tavistock-vic-2022`, `ghg-product-standard-2011` |\n| `sb_delivery` | answer_request | Include the clarification, information lookup, answer or actionable handoff and any printed information actually consumed in providing the response. Include attempts and follow-up work through disposition in the defined cohort where they serve the in-scope route. | `tavistock-vic-2022`, `geraldton-vic-2022`, `ghg-product-standard-2011` |\n| `sb_exclusion` | all stages | Separate promotion, non-destination reception, phone or digital help, tickets and retail, live guiding and downstream purchases or trips. The delivered leaflet is part of the information service. Its manufacture is upstream, centre discard goes to actual treatment, and disposal after the visitor takes it is outside this cradle-to-handoff dataset. Account for that downstream stage separately if a study requires it. | `unsd-cpc3-85972`, `tavistock-vic-2022`, `geraldton-vic-2022` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 9
+              column: 1
+            end:
+              offset: 259
+              line: 9
+              column: 63
+          text: "# In-person visitor information at staffed destination centres"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6759
+              line: 60
+              column: 1
+            end:
+              offset: 6780
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16610"
+      family: "allocation"
+      span:
+        start:
+          offset: 16610
+          line: 202
+          column: 1
+        end:
+          offset: 18514
+          line: 210
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_meter` | dedicated and shared premises and equipment | Subdivide using observed direct resource use first. For measured shared pools, allocate the remainder with a resource-specific physical driver. Use metered zone loads where available, measured device power and time for shared devices, and conditioned area-time for a shared space load only where comparable load intensity is evidenced. Reconcile attributed shares and the unallocated balance to each measured pool. Staff time alone is acceptable only if measurements demonstrate that it represents the particular resource use. | `ghg-product-standard-2011` |\n| `alloc_separate` | mixed delivery channels and other centre activities | Separate information, bookings, merchandise, promotion, remote service and other operations by distinct records or supported causal allocation, including shared standby. Record the physical driver, denominator, fractions, period, and unresolved remainder. Require sensitivity analysis where a material result depends on a shared driver. Door traffic, booking value, revenue or time open alone provide no basis for attributing a resource across services. Hold a complete result if a material share is unresolved. | `tavistock-vic-2022`, `geraldton-vic-2022`, `ghg-product-standard-2011` |\n| `alloc_request` | reference output and support work | The single output is the answered request. Fold each eligible request's supporting notes, interpretation, provided leaflet, and follow-ups into the same scope. Include attributable failed attempts and readiness in the cohort numerator. Assign no output item to an unsuccessful or unrelated contact. Keep any subsequent independently supplied activity outside this inventory. | `unsd-cpc3-85972`, `tavistock-vic-2022`, `ghg-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 9
+              column: 1
+            end:
+              offset: 259
+              line: 9
+              column: 63
+          text: "# In-person visitor information at staffed destination centres"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16610
+              line: 202
+              column: 1
+            end:
+              offset: 16650
+              line: 202
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26152"
+      family: "validation"
+      span:
+        start:
+          offset: 26152
+          line: 240
+          column: 1
+        end:
+          offset: 27755
+          line: 249
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_scope` | answered_request | Verify a real destination question, an identifiable fixed staffed visitor centre, a substantive in-person answer or actionable acknowledged handoff, and independently attributable operating resources. Exclude routine reception, promotion, remote channels, booking and retail, guiding, and downstream services. | `unsd-cpc3-85972`, `tavistock-vic-2022`, `geraldton-vic-2022` |\n| `vr_count` | reference output and normalization | Verify unique eligible completed requests, a positive denominator, recorded unsuccessful and unresolved dispositions, and matching numerator and denominator scope. Reject footfall, printed pieces, booking count, or an unscreened public enquiry total as the denominator. | `tavistock-vic-2022`, `geraldton-vic-2022`, `ghg-product-standard-2011` |\n| `vr_exchanges` | all inventory rows | Check physical units, documented supply and treatment boundaries, separate atomic exchanges and non-overlapping allocations. Flag a material unverified identity, missing resource coverage or unsupported zero or default. Verify material upstream resources are counted once. | `ghg-product-standard-2011` |\n| `vr_information` | dataset evidence | Verify the stated time, site and service conditions, aggregate dispositions, and disclosure of uncertainty and seasonal representativeness. Reject disclosed names, contacts, individual itineraries or personally identifying case material. | `tavistock-vic-2022`, `geraldton-vic-2022`, `ghg-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 9
+              column: 1
+            end:
+              offset: 259
+              line: 9
+              column: 63
+          text: "# In-person visitor information at staffed destination centres"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26152
+              line: 240
+              column: 1
+            end:
+              offset: 26174
+              line: 240
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_6759"
+      source_span:
+        start:
+          offset: 8378
+          line: 75
+          column: 1
+        end:
+          offset: 8883
+          line: 75
+          column: 506
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6759"
+      source_span:
+        start:
+          offset: 8884
+          line: 76
+          column: 1
+        end:
+          offset: 9258
+          line: 76
+          column: 375
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_exclusion"
+      identity_kind: "explicit"
+      unit_id: "normative_6759"
+      source_span:
+        start:
+          offset: 9259
+          line: 77
+          column: 1
+        end:
+          offset: 9774
+          line: 77
+          column: 516
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_meter"
+      identity_kind: "explicit"
+      unit_id: "normative_16610"
+      source_span:
+        start:
+          offset: 16723
+          line: 206
+          column: 1
+        end:
+          offset: 17345
+          line: 206
+          column: 623
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_16610"
+      source_span:
+        start:
+          offset: 17346
+          line: 207
+          column: 1
+        end:
+          offset: 18008
+          line: 207
+          column: 663
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_request"
+      identity_kind: "explicit"
+      unit_id: "normative_16610"
+      source_span:
+        start:
+          offset: 18009
+          line: 208
+          column: 1
+        end:
+          offset: 18512
+          line: 208
+          column: 504
+    - pointer: "/validation_rules/0"
+      rule_id: "vr_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26152"
+      source_span:
+        start:
+          offset: 26247
+          line: 244
+          column: 1
+        end:
+          offset: 26656
+          line: 244
+          column: 410
+    - pointer: "/validation_rules/1"
+      rule_id: "vr_count"
+      identity_kind: "explicit"
+      unit_id: "normative_26152"
+      source_span:
+        start:
+          offset: 26657
+          line: 245
+          column: 1
+        end:
+          offset: 27054
+          line: 245
+          column: 398
+    - pointer: "/validation_rules/2"
+      rule_id: "vr_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_26152"
+      source_span:
+        start:
+          offset: 27055
+          line: 246
+          column: 1
+        end:
+          offset: 27399
+          line: 246
+          column: 345
+    - pointer: "/validation_rules/3"
+      rule_id: "vr_information"
+      identity_kind: "explicit"
+      unit_id: "normative_26152"
+      source_span:
+        start:
+          offset: 27400
+          line: 247
+          column: 1
+        end:
+          offset: 27753
+          line: 247
+          column: 354
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6759"
+      source_span:
+        start:
+          offset: 6759
+          line: 60
+          column: 1
+        end:
+          offset: 6780
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6759"
+      source_span:
+        start:
+          offset: 6808
+          line: 64
+          column: 1
+        end:
+          offset: 8305
+          line: 71
+          column: 247
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16610"
+      source_span:
+        start:
+          offset: 16610
+          line: 202
+          column: 1
+        end:
+          offset: 16650
+          line: 202
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26152"
+      source_span:
+        start:
+          offset: 26152
+          line: 240
+          column: 1
+        end:
+          offset: 26174
+          line: 240
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5aadc11d327c6dc7e4ad481996a89041781d98b9fd78555c6d8c0dc1b94f253b"
+  generated_content_sha256: "sha256:35f27aa22af6bc68dc7e7598efbdc26263df74eea4222ecbfdd7c13ea21c9ef1"
