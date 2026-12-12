@@ -156,3 +156,13 @@ test('v4 source and export positively bind the complete inline companion',()=>{c
  assert.throws(()=>verifyProviderRuntimeExport(f.out,source));fs.writeFileSync(data,original);
  fs.unlinkSync(data);assert.throws(()=>verifyProviderRuntimeExport(f.out,source));
 }finally{f.cleanup();}});
+
+test('combined identity inventory remains bounded and cannot omit a retained root route',()=>{const f=fixture();try{
+ install(f.root);
+ const identityMoves=Array.from({length:460},(_,index)=>({from:'/en/docs/pcr/a/b/old-'+String(index).padStart(3,'0')+'/',to:'/en/docs/pcr/a/b/current-'+String(index).padStart(3,'0')+'/'}));
+ write(f.root,PROVIDER_RUNTIME_PATHS[2],JSON.stringify({schemaVersion:2,entries:identityMoves.map(move=>({...move,anchor:'scope'})),identityMoves}));
+ const proof=createProviderRuntime(f.root,source)!;assert.equal(proof.identityMoves?.length,460);verifyProviderRuntimeSource(f.root,proof,source);
+ const missing=structuredClone(proof);missing.routes.pop();assert.throws(()=>parseProviderRuntime(missing,source),/lacks its exact root route/);
+ const excessive=structuredClone(proof);excessive.identityMoves=Array.from({length:601},(_,index)=>({from:'/en/docs/pcr/a/b/old-'+String(index).padStart(3,'0')+'/',to:'/en/docs/pcr/a/b/current-'+String(index).padStart(3,'0')+'/'}));
+ excessive.routes=excessive.identityMoves.map(move=>({...move,anchor:'scope'}));assert.throws(()=>parseProviderRuntime(excessive,source),/Invalid identity move count/);
+}finally{f.cleanup();}});

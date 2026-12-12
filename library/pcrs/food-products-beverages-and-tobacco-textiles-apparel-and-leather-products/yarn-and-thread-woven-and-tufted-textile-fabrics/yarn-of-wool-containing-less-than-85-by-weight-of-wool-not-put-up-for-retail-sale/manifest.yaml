@@ -1,37 +1,129 @@
 schema_version: 1
-id: pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.yarn-and-thread-woven-and-tufted-textile-fabrics.yarn-of-wool-containing-less-than-85-by-weight-of-wool-not-put-up-for-retail-sale
+id: "pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.yarn-and-thread-\
+  woven-and-tufted-textile-fabrics.yarn-of-wool-containing-less-than-85-by-weight-of-wool-not-put-u\
+  p-for-retail-sale"
 title:
-  en-US: "Yarn of wool, containing less than 85% by weight of wool, not put up for retail sale"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Undyed wool–PET worsted industrial yarn"
+  zh-CN: "未染色羊毛／PET 精梳混纺工业纱"
+version: "0.2.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "food-products-beverages-and-tobacco-textiles-apparel-and-leather-products"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "26330"
     title: "Yarn of wool, containing less than 85% by weight of wool, not put up for retail sale"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scientific_review: "pending; manufacturing scope only, no methodology approval"
+  unresolved_flow_identities:
+    - row_id: "pet_sliver_input"
+      selected_flow: "Polyethylene terephthalate staple-fibre sliver, unblended and prepared for worsted spinning"
+      reason: "Bounded searches and public direct reads identify loose PET staple and blended slivers, not
+        unblended PET sliver prepared for worsted spinning; preparation state remains unverified."
+    - row_id: "ester_lubricant_input"
+      selected_flow: "Synthetic ester spinning lubricant, neat formulated product"
+      reason: "POY oil belongs to partially oriented filament manufacture; no matching neat ester
+        staple-spinning formulation was established. A direct-read generic lubricant additionally
+        specifies wax mixed with solvent, not this neat synthetic ester formulation."
+    - row_id: "rub_roving_output"
+      selected_flow: "Undyed wool–PET rub roving"
+      reason: "Available blended-sliver identities do not establish rub-roving cohesion and preparation
+        state."
+    - row_id: "prep_captured_fibre_waste"
+      selected_flow: "Captured wool–PET loose fibre waste"
+      reason: "Public wool-spinning waste omits PET blend composition; fabric-waste identities are not
+        loose captured fibre."
+    - row_id: "rub_roving_input"
+      selected_flow: "Undyed wool–PET rub roving"
+      reason: "Available blended-sliver identities do not establish rub-roving cohesion and preparation
+        state."
+    - row_id: "wound_yarn_output"
+      selected_flow: "Undyed wool–PET single yarn, wound and awaiting final release"
+      reason: "Generic Yarn includes route/recycled qualifiers and does not establish this wool/PET
+        intermediate; other classification yarns are not forced into this identity."
+    - row_id: "clearing_yarn_waste"
+      selected_flow: "Wool–PET yarn clearing waste"
+      reason: "Captured wool-spinning waste is loose fibre and does not establish cleared wool/PET yarn
+        waste."
+    - row_id: "spin_captured_fibre_waste"
+      selected_flow: "Captured wool–PET loose fibre waste"
+      reason: "Public wool-spinning waste omits PET blend composition; fabric-waste identities are not
+        loose captured fibre."
+    - row_id: "wound_yarn_input"
+      selected_flow: "Undyed wool–PET single yarn, wound and awaiting final release"
+      reason: "Generic Yarn includes route/recycled qualifiers and does not establish this wool/PET
+        intermediate; other classification yarns are not forced into this identity."
+    - row_id: "finished_yarn_output"
+      selected_flow: "Undyed wool–PET worsted industrial yarn, wool below 85% by fibre mass"
+      reason: "Two bounded 28/30-result product searches did not establish a matching low-wool wool/PET
+        industrial finished-yarn identity. Direct reads of generic Yarn, synthetic-staple yarn and
+        animal-hair yarn do not establish the exact product boundary. No claim of database-wide
+        absence."
+  classification_mapping_review:
+    status: accepted
+    decided_by: codex-primary-classification-review
+    decided_at_utc: 2026-12-09T12:11:15.988Z
+    decision_ref: docs/adr/pcr91-nine-classification-review-20261209.md
+    requested_code: "26330"
+    classification_code: "26330"
+    relation: narrower
+    prior_decision_ref: docs/reviews/pcr149-original-ids-20261127/26330.json
+    prior_hold_resolved: true
+    scope: "For this binary wool/PET blend, classification eligibility requires wool to predominate by
+      fibre mass over PET while remaining below85%:50% < wool mass fraction <85%, on one documented
+      classification-consistent fibre-mass basis. Retain the actual fibre analysis and supplier
+      formulation. Equal50/50 and PET-predominant mixtures are excluded; the SectionXI tie rule does
+      not classify them as wool merely because wool is present. Neither moisture/finish addition nor
+      a commercial wool-blend name may be used to manufacture predominance. This route is
+      combed/worsted, single and not put up for retail sale, corresponding to HS5107.20. Sources:
+      `unsd-cpc3-white-2026`; `wco-textile-mixtures-2022`."
+    classification_only: true
+    scientific_approval: not_granted
+  classification_eligibility:
+    status: "accepted_scoped_classification"
+    rule_id: "classification_gate_26330"
+    rule_en: "For this binary wool/PET blend, classification eligibility requires wool to predominate by
+      fibre mass over PET while remaining below85%:50% < wool mass fraction <85%, on one documented
+      classification-consistent fibre-mass basis. Retain the actual fibre analysis and supplier
+      formulation. Equal50/50 and PET-predominant mixtures are excluded; the SectionXI tie rule does
+      not classify them as wool merely because wool is present. Neither moisture/finish addition nor
+      a commercial wool-blend name may be used to manufacture predominance. This route is
+      combed/worsted, single and not put up for retail sale, corresponding to HS5107.20. Sources:
+      `unsd-cpc3-white-2026`; `wco-textile-mixtures-2022`."
+    rule_zh: "对于本方法的羊毛/PET二元混纺，分类准入要求羊毛在同一、有记录且符合分类要求的纤维质量基准下超过PET，同时低于85%，即50% < 羊毛质量分数
+      <85%。保留实际纤维分析和供方配方。排除50/50等量及PET占优混纺；第十一类等量规则不会仅因含羊毛就将其归作羊毛纱。不得以含水或整理剂添加量及商业“羊毛混纺”名称制造质量占优。本路\
+      线为精梳单纱且非零售包装，对应HS5107.20。来源：`unsd-cpc3-white-2026`；`wco-textile-mixtures-2022`。"
+    required_original_evidence: "Supplier fibre analysis and formulation, consistent mass/conditioning
+      basis, wool/PET fractions, single combed yarn and non-retail delivery records;50/50 and85%
+      boundary samples rejected."
+    decision_ref: "docs/adr/pcr91-nine-classification-review-20261209.md"
+updated_at_utc: "2026-12-09T12:11:15.988Z"

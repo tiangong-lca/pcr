@@ -1,37 +1,106 @@
 schema_version: 1
-id: pcr.metal-products-machinery-and-equipment.special-purpose-machinery.parts-of-military-weapons-and-other-arms
+id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.parts-of-military-weapons-and-other-arms"
+version: "1.0.0"
 title:
-  en-US: "Parts of military weapons and other arms"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Inert metal shoulder-stock body final-cleaning environmental account"
+  zh-CN: "惰性金属肩托本体最终清洗环境核算"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "metal-products-machinery-and-equipment"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  en-US: "canonical"
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "44760"
     title: "Parts of military weapons and other arms"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  methodology_approval: "not_granted"
+  semantic_boundary_decision: "The product category is restricted to one complete, dry, inert metal shoulder-stock body supplied as a dedicated part of a shotgun or rifle of HS9303, with a non-operational supplier/product determination under HS9305.20. Exclude wood/plastic stocks, general hardware or sheet-metal articles, mounts/accessories without that classification, receiver/action/barrel/trigger components, whole arms, ammunition and parts of adjacent weapon families. Record only part-family classification, supplier item and environmental configuration: no functional geometry, weapon construction, assembly parameters or performance instructions are required or provided. Own-account production and physical acceptance of the cleaned owned part are required; customer-owned cleaning-only service is outside this goods mapping. Sources: `unsd-cpc3-white-2026`; `wco-armament-parts-2022`."
+  reference_identity_basis: "Public44760 heat-treated firearm-parts original is a specific thermal-route intermediate with incomplete primary inventory context, not this safe final-cleaning-only supplied complete inert component. Actual upstream thermal route not assumed. Other whole weapons/energetic systems excluded. Preserve precise component reference/output name and exact finished_machine fallback; no property or UUID forced. Reference product and precise finished_machine output names match in both languages; candidate authored-methodology fallback only."
+  evidence_limitations: "EPA2026 official overview lists ordnance among broad metal-products sectors and distinguishes direct oily discharges versus related categories; not current factory process proof, mandatory recipe or universal legal limit. WRI/WBCSD2011 published product GHG guidance supports allocation hierarchy only, not weapons-specific manufacturing evidence, updated legislation or full LCA certification. No actual factory/supplier dataset provided; current inert single-item supply and local final-cleaning environmental records/net weighing required before data use."
+  unresolved_flow_identities:
+    - row_id: "incoming_component"
+      selected_flow: "Single supplied complete inert metal armament component before final cleaning"
+      reason: "Unfinished machined-part original is an input specifically to thermal processing and suggests assumed1:1 mass; neither its unfinished supply state nor assumption establishes the actual supplied complete inert component at the final-cleaning gate."
+    - row_id: "cleaner"
+      selected_flow: "Single supplied aqueous synthetic industrial detergent formulation"
+      reason: "Generic surfactant Detergent is relevant but does not establish the actual single industrial formulation/concentration; laundry detergent and soap are not substitutions."
+    - row_id: "filter"
+      selected_flow: "Finished polypropylene aqueous-cleaning cartridge filter"
+      reason: "Polypropylene diaphragm original is a membrane, not a supplied finished cartridge filter; polymer name does not establish finished physical form/supply state."
+    - row_id: "cleaning_effluent"
+      selected_flow: "Collected aqueous component-cleaning effluent sent to treatment"
+      reason: "Cleaning-wastewater original explicitly models discharge to water; generic Wastewater original specifically uses manganese-slag washing and other candidates municipal treatment. Not evidence for this collected component-cleaning waste to treatment."
+    - row_id: "cleaning_sludge"
+      selected_flow: "Oily sludge from the aqueous component-cleaning tank"
+      reason: "Oil Sludge original specifies contamination-site mechanically separated recyclable material and concentration ranges; generic Sludge original is sewage/water-treatment route; actual tank sludge composition/state/destination not established and no candidate ranges adopted."
+    - row_id: "spent_filter"
+      selected_flow: "Oil-contaminated spent polypropylene cleaning cartridge filter"
+      reason: "Fresh polypropylene diaphragm is Product flow; PP waste original specifies mechanical recycling without actual oily-cartridge contamination/recipient qualification. Neither establishes the actual spent cartridge Waste state."
+    - row_id: "wipe_cloth"
+      selected_flow: "Plain woven cotton wiping fabric"
+      reason: "Cotton Fabric original is water-treatment route; another Cotton fabric original classified raw ginned cotton not woven fabric. Exact supplied wiping-fabric form/route unresolved, not a unit-property rejection."
+    - row_id: "spent_cloth"
+      selected_flow: "Detergent-and-oil-contaminated spent cotton wiping cloth"
+      reason: "Fresh cloth Product flow does not establish contaminated spent textile Waste identity; actual waste composition and receiver required."
+    - row_id: "rejected_component"
+      selected_flow: "Rejected single inert metal armament component sent to external recovery"
+      reason: "Unfinished or finished component Product identity cannot be used as rejected component Waste identity. Actual metal formulation/recovery supply state unresolved."
+    - row_id: "finished_machine"
+      selected_flow: "Single accepted complete inert metal armament component after final aqueous cleaning"
+      reason: "Public44760 heat-treated firearm-parts original is a specific thermal-route intermediate with incomplete primary inventory context, not this safe final-cleaning-only supplied complete inert component. Actual upstream thermal route not assumed. Other whole weapons/energetic systems excluded. Preserve precise component reference/output name and exact finished_machine fallback; no property or UUID forced."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  classification_mapping_review:
+    status: "accepted"
+    decided_by: "codex-primary-classification-review"
+    decided_at_utc: "2026-12-09T12:11:15.988Z"
+    decision_ref: "docs/adr/pcr91-nine-classification-review-20261209.md"
+    requested_code: "44760"
+    classification_code: "44760"
+    relation: "narrower"
+    prior_decision_ref: "docs/reviews/pcr149-original-ids-20261127/44760.json"
+    prior_hold_resolved: true
+    scope: "The product category is restricted to one complete, dry, inert metal shoulder-stock body supplied as a dedicated part of a shotgun or rifle of HS9303, with a non-operational supplier/product determination under HS9305.20. Exclude wood/plastic stocks, general hardware or sheet-metal articles, mounts/accessories without that classification, receiver/action/barrel/trigger components, whole arms, ammunition and parts of adjacent weapon families. Record only part-family classification, supplier item and environmental configuration: no functional geometry, weapon construction, assembly parameters or performance instructions are required or provided. Own-account production and physical acceptance of the cleaned owned part are required; customer-owned cleaning-only service is outside this goods mapping. Sources: `unsd-cpc3-white-2026`; `wco-armament-parts-2022`."
+    classification_only: true
+    scientific_approval: "not_granted"
+  classification_eligibility:
+    status: "accepted_scoped_classification"
+    rule_id: "classification_gate_44760"
+    rule_en: "The product category is restricted to one complete, dry, inert metal shoulder-stock body supplied as a dedicated part of a shotgun or rifle of HS9303, with a non-operational supplier/product determination under HS9305.20. Exclude wood/plastic stocks, general hardware or sheet-metal articles, mounts/accessories without that classification, receiver/action/barrel/trigger components, whole arms, ammunition and parts of adjacent weapon families. Record only part-family classification, supplier item and environmental configuration: no functional geometry, weapon construction, assembly parameters or performance instructions are required or provided. Own-account production and physical acceptance of the cleaned owned part are required; customer-owned cleaning-only service is outside this goods mapping. Sources: `unsd-cpc3-white-2026`; `wco-armament-parts-2022`."
+    rule_zh: "产品类别限于单独供货、完整、干燥、惰性的金属肩托本体，专用于HS9303猎枪或步枪，并须有非操作性的供方或产品文件确认HS9305.20归属。排除木质或塑料肩托、通用五金或钣金件、没有该分类依据的支架及附件、机匣或动作机构或枪管或扳机部件、完整武器、弹药及相邻武器类别零件。仅记录零件类别、供方物项和环境配置，不要求或提供功能几何、武器建造、装配参数或性能操作说明。须为自营生产并验收自有清洗成品；客户所有零件的单纯清洗服务不属于本货物映射。来源：`unsd-cpc3-white-2026`；`wco-armament-parts-2022`。"
+    required_original_evidence: "Non-operational supplier item/family and dedicated HS9303/9305.20 determination, material/inert state, own-account production/ownership and final dry-part environmental acceptance; no technical function details."
+    decision_ref: "docs/adr/pcr91-nine-classification-review-20261209.md"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    explanation: "Exact complete inert metal shoulder-stock body at final-cleaning acceptance has no verified compatible product-flow response/receipt; retain the atomic semantic output without a UUID."
+updated_at_utc: "2026-12-09T12:14:47.661Z"

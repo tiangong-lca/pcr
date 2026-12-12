@@ -1,10 +1,938 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "44760"
-  title: "Parts of military weapons and other arms"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.parts-of-military-weapons-and-other-arms"
+  classification_refs: "CPC 3.0:44760; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md"
+  covered_products: "Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal shoulder-stock body. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it."
+  excluded_products: "Exclude whole weapons or vehicles, live/energetic components, ammunition, assemblies of multiple functional parts, customer operation or firing, technical manufacture including machining/thermal processing/coating, weapon integration, functional testing, repair/refurbishment and dismantling. This boundary starts with a physically complete supplied inert component; earlier manufacture remains upstream. Not all component manufacture or complete cradle-to-gate. Cleaning settings, formulation recipes, performance criteria and functional acceptance are outside this methodology. External packaging, removable fixtures, unused cleaning liquids and reusable handling equipment excluded from product M."
+  representative_product: "One individually supplied physically complete inert metal component, traceable supplier item and environmental revision, accepted after actual final cleaning. Functional geometry and use instructions withheld."
+  production_route: "Supplied inert-component environmental verification; Actual final aqueous-cleaning environmental ledger; Environmental stock and quality acceptance; Independent net-part weighing and separate packaging"
+  market_state: "New complete dry inert single component at the factory gate, external packaging independent."
+functional_unit:
+  what: "Final-cleaning manufacturing-stage environmental account for one supplied complete inert component."
+  how_much: "1kg accepted complete dry net component output from independently measured M kg per one same-configuration part. One unit is one supplier item, not part kit, whole weapon or batch."
+  how_well: "Confirmed complete inert single item and supplier gate, actual clean/dry delivery state, formulation/stock/waste/meter identity and independent original net weighing accepted under current environmental quality plan. No functional or weapon performance criterion."
+  how_long_or_cycle: "One final-cleaning acceptance and delivery cycle, no service life."
+  reference_flow_link: "finished_machine"
+system_boundary:
+  rules:
+    - rule_id: boundary_safe
+      applies_to: "all processes"
+      rule: "Record only environmental procurement, actual utilities, chemicals/wastes and general metrology. Functional/technical fabrication and weapon use excluded; no process settings or protective-performance instructions. Existing supplier records can confirm inert complete state without publishing technical design."
+      source_ids: []
+    - rule_id: boundary_water
+      applies_to: "water; cleaning_effluent"
+      rule: "Technosphere supplied municipal water, collected contaminated liquid and actual environmental releases are distinct. EPA includes ordnance context but applicability depends on actual route/direct discharge; no universal legal limit adopted."
+      source_ids:
+        - epa-environment
+boundary_abstraction:
+  declared_starting_condition: "Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal shoulder-stock body. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "CPC3.0:44760; single complete inert metal component only"
+  recursive_input_rule: "Earlier supplied component fabrication remains upstream. No raw alloy plus finished-part double counting and no technical fabrication or weapon assembly inferred locally. Use actual single supplier content/gate; do not assume incoming mass equals finished mass."
+  upstream_dataset_requirement: "Boundary extension requires original actual supplier single-item state and upstream scope, actual detergent/medium supply and utility voltage, transport and treatment records. Unknowns disclosed, no full cradle-to-gate assertion."
+  disclosure: "Exclude whole weapons or vehicles, live/energetic components, ammunition, assemblies of multiple functional parts, customer operation or firing, technical manufacture including machining/thermal processing/coating, weapon integration, functional testing, repair/refurbishment and dismantling. This boundary starts with a physically complete supplied inert component; earlier manufacture remains upstream. Not all component manufacture or complete cradle-to-gate. Cleaning settings, formulation recipes, performance criteria and functional acceptance are outside this methodology. External packaging, removable fixtures, unused cleaning liquids and reusable handling equipment excluded from product M."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Single accepted complete inert metal shoulder-stock body after final aqueous cleaning"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "single supplier item/environmental revision/lot and traceable physical unit ID"
+    - "confirmed complete inert non-energetic metal component state"
+    - "actual upstream supplier gate and content"
+    - "withheld functional geometry"
+    - "current final aqueous-cleaning environmental work order and one supplied formulation SDS/lot/state"
+    - "actual water/utility/waste recipient"
+    - "same-configuration accepted count/reject/rework"
+    - "original calibrated complete dry net part M kg"
+    - "independent received/finished mass closure"
+    - "site/period/allocation/uncertainty"
+    - "identity/upstream/transport/treatment/scientific applicability gaps"
+    - "Non-operational supplier item/family and dedicated HS9303/9305.20 determination"
+    - "material/inert state"
+    - "own-account production/ownership and final dry-part environmental acceptance"
+    - "no technical function details."
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass."
+  - id: electricity_energy
+    applies_to: "prepare_power; clean_power; acceptance_power; dispatch_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Meter actual kWh and multiply by3.6MJ/kWh. Preserve original metrology and attribution."
+process_map:
+  - id: prepare
+    name: "Supplied inert-component environmental verification"
+    inclusion: "required"
+    inclusion_condition: "Confirm one physically complete supplied inert item and environmental configuration; record supplier gate and original received net kg. No technical fabrication or functional characteristics prescribed."
+    role: "foreground_manufacturing"
+    quantitative_reference: "1kg complete accepted single component; conditional rows only when actual"
+  - id: clean
+    name: "Actual final aqueous-cleaning environmental ledger"
+    inclusion: "required"
+    inclusion_condition: "Account for actual supplied water/detergent, environmental utility meters and distinct liquid/sludge/filter waste records. Filter/sludge rows only when actual; no cleaning recipe or operation settings."
+    role: "foreground_manufacturing"
+    quantitative_reference: "1kg complete accepted single component; conditional rows only when actual"
+  - id: acceptance
+    name: "Environmental stock and quality acceptance"
+    inclusion: "required"
+    inclusion_condition: "Reconcile actual environmental ledger, clean/dry delivery state and same-item accepted/rejected counts; actual wiping media only if used. No weapon functional acceptance or performance threshold."
+    role: "foreground_manufacturing"
+    quantitative_reference: "1kg complete accepted single component; conditional rows only when actual"
+  - id: dispatch
+    name: "Independent net-part weighing and separate packaging"
+    inclusion: "required"
+    inclusion_condition: "Original calibrated net M for one complete accepted same-configuration component before external packaging; trace each weighed physical unit and accepted count."
+    role: "foreground_manufacturing"
+    quantitative_reference: "1kg complete accepted single component; conditional rows only when actual"
+process_inventory:
+  - id: prepare
+    label: "Supplied inert-component environmental verification"
+    inputs:
+      product:
+        - row_id: incoming_component
+          role: "Single supplied complete inert metal shoulder-stock body before final cleaning"
+          name: "Single supplied complete inert metal shoulder-stock body before final cleaning"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One actual supplier item/configuration only, physically complete non-energetic metal component. Prior fabrication entirely upstream; environmental inventory identifier and original kg without functional geometry or technical instructions."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_prepare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prepare
+              source_ids: []
+            ranges: []
+        - row_id: prepare_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual below1kV metered environmental handling/cleaning/metrology/packing demand, original period attribution only. No machining, thermal manufacture or functional weapon test demand invented."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_prepare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prepare
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: clean
+    label: "Actual final aqueous-cleaning environmental ledger"
+    inputs:
+      product:
+        - row_id: water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual municipal aqueous-cleaning makeup measured kg with traceable water metrology. Supply not abstraction, wastewater or pollutant release."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_clean."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean
+              source_ids: []
+            ranges: []
+        - row_id: cleaner
+          role: "Single supplied aqueous synthetic industrial detergent formulation"
+          name: "Single supplied aqueous synthetic industrial detergent formulation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One actual supplier batch/SDS synthetic formulation received kg; actual concentration/supply state privately recorded for environmental identity, no composition, dilution recipe or cleaning settings prescribed."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_clean."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean
+              source_ids: []
+            ranges: []
+        - row_id: filter
+          role: "Finished polypropylene aqueous-cleaning cartridge filter"
+          name: "Finished polypropylene aqueous-cleaning cartridge filter"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional only if actual specified polypropylene filter is consumed in environmental cleaning; one finished supplier cartridge type, dry received kg. No equipment/filter installation instructions."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_clean."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean
+              source_ids: []
+            ranges: []
+        - row_id: clean_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual below1kV metered environmental handling/cleaning/metrology/packing demand, original period attribution only. No machining, thermal manufacture or functional weapon test demand invented."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_clean."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: cleaning_effluent
+          role: "Collected aqueous component-cleaning effluent sent to treatment"
+          name: "Collected aqueous component-cleaning effluent sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One actual measured contaminated aqueous-liquid stream, wet kg, analytical identity and treatment recipient; direct discharge not assumed."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_clean."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean
+              source_ids: []
+            ranges: []
+        - row_id: cleaning_sludge
+          role: "Oily sludge from the aqueous component-cleaning tank"
+          name: "Oily sludge from the aqueous component-cleaning tank"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual separated wet sludge stream with measured oil/water/solid composition, kg and treatment destination. Not pooled liquid or wastewater; no composition ranges assumed."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_clean."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean
+              source_ids: []
+            ranges: []
+        - row_id: spent_filter
+          role: "Oil-contaminated spent polypropylene cleaning cartridge filter"
+          name: "Oil-contaminated spent polypropylene cleaning cartridge filter"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual discarded cartridge including retained contaminant, outgoing kg and waste qualification; cannot use fresh Product-type membrane identity."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_clean."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: acceptance
+    label: "Environmental stock and quality acceptance"
+    inputs:
+      product:
+        - row_id: wipe_cloth
+          role: "Plain woven cotton wiping fabric"
+          name: "Plain woven cotton wiping fabric"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual separately supplied plain cotton woven fabric measured dry kg; identified fibre composition and wet-use returns/waste. No chemical inferred from appearance."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_acceptance."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids: []
+            ranges: []
+        - row_id: acceptance_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual below1kV metered environmental handling/cleaning/metrology/packing demand, original period attribution only. No machining, thermal manufacture or functional weapon test demand invented."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_acceptance."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: spent_cloth
+          role: "Detergent-and-oil-contaminated spent cotton wiping cloth"
+          name: "Detergent-and-oil-contaminated spent cotton wiping cloth"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one physical spent cotton wiping medium including its actual contamination, wet outgoing kg and recipient. Single waste stream, not two chemical emissions or ordinary fresh cloth."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_acceptance."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids: []
+            ranges: []
+        - row_id: rejected_component
+          role: "Rejected single inert metal shoulder-stock body sent to external recovery"
+          name: "Rejected single inert metal shoulder-stock body sent to external recovery"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one rejected actual same supplier component type, metal qualification and outgoing kg, recipient; non-energetic state confirmed. No fixed recycling credit or useful coproduct assumed."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_acceptance."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_acceptance
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: dispatch
+    label: "Independent net-part weighing and separate packaging"
+    inputs:
+      product:
+        - row_id: dispatch_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual below1kV metered environmental handling/cleaning/metrology/packing demand, original period attribution only. No machining, thermal manufacture or functional weapon test demand invented."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_dispatch."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dispatch
+              source_ids: []
+            ranges: []
+        - row_id: film
+          role: "Low-density polyethylene foil (PE-LD)"
+          name: "Low-density polyethylene foil (PE-LD)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "2cecd3a7-d90e-44b4-aec5-1d9dfb907477"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual noncellular nonadhesive PE-LD external protective film kg; outside product M. Other actually used packaging each separate."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_dispatch."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dispatch
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: finished_machine
+          role: "Single accepted complete inert metal shoulder-stock body after final aqueous cleaning"
+          name: "Single accepted complete inert metal shoulder-stock body after final aqueous cleaning"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Exactly one actual supplier item/configuration, physically complete non-energetic component after documented environmental final cleaning, original dry net M kg. Not assorted parts, whole weapon, live/energetic assembly, pressure/functional or dimensional performance claim."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mass
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "all processes"
+    rule: "First separate actual item/configuration work orders, cleaning batches, meters and issue/return/stock/waste records. Same-item accepted count receives actual rejection/recleaning environmental burden; produced/ordered count is not accepted count. No prior component manufacture duplicated."
+    source_ids:
+      - ghg-allocation
+  - rule_id: allocation_shared
+    applies_to: "shared environmental utilities"
+    rule: "When separation unavailable use measured causal cleaning-time/load or submetered environmental demand. Actual rack occupancy/accepted item counts and batch rejects must close; mass alone not automatically causal for shared demand. Justify economic/other allocation only after physical relationship cannot be established, with sensitivity. No fixed credit or generic ratio."
+    source_ids:
+      - ghg-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_mass
+      process_id: "dispatch"
+      flow_role: "accepted complete single component"
+      record_type: "measurement"
+      raw_fields: "model; configuration; serial number; accepted net mass M"
+      collection_method: "Use traceable weighing records for the accepted complete unit of the same configuration."
+      unit: "kg"
+      frequency: "each accepted physical part; declared representative weighing only with validated same-item evidence"
+      temporal_coverage: "matched final-cleaning acceptance period"
+      site_scope: "actual suitable calibrated part-weighing facility"
+      aggregation_rule: "accepted net mass per unit"
+      quality_evidence: "individual dry complete-component kg, tare/calibration/traceable physical ID and uncertainty; incoming-finished balance"
+    - protocol_id: cp_prepare
+      process_id: "prepare"
+      flow_role: "independent atomic exchanges"
+      record_type: "foreground_record"
+      raw_fields: "single supplier item/environmental configuration; physical-unit or batch trace IDs; supplier SDS/lot/supply state; kg issues/returns/waste; original water/electricity meters; same-configuration accepted count"
+      collection_method: "Record actual one-item batch and each separate received formulation/physical exchange, calibrated utility meters, issue/return/stock/waste recipient and accepted/reject/reclean count. No part-function, weapon engineering or process-setting detail."
+      unit: "kg; MJ"
+      frequency: "per unit/batch and full actual period"
+      temporal_coverage: "same-configuration final-cleaning cycle"
+      site_scope: "actual environmental factory gate"
+      aggregation_rule: "attributable process exchange / accepted units"
+      quality_evidence: "item-state/stock/count closure, calibrated original uncertainty and waste qualification"
+    - protocol_id: cp_clean
+      process_id: "clean"
+      flow_role: "independent atomic exchanges"
+      record_type: "foreground_record"
+      raw_fields: "single supplier item/environmental configuration; physical-unit or batch trace IDs; supplier SDS/lot/supply state; kg issues/returns/waste; original water/electricity meters; same-configuration accepted count"
+      collection_method: "Record actual one-item batch and each separate received formulation/physical exchange, calibrated utility meters, issue/return/stock/waste recipient and accepted/reject/reclean count. No part-function, weapon engineering or process-setting detail."
+      unit: "kg; MJ"
+      frequency: "per unit/batch and full actual period"
+      temporal_coverage: "same-configuration final-cleaning cycle"
+      site_scope: "actual environmental factory gate"
+      aggregation_rule: "attributable process exchange / accepted units"
+      quality_evidence: "item-state/stock/count closure, calibrated original uncertainty and waste qualification"
+    - protocol_id: cp_acceptance
+      process_id: "acceptance"
+      flow_role: "independent atomic exchanges"
+      record_type: "foreground_record"
+      raw_fields: "single supplier item/environmental configuration; physical-unit or batch trace IDs; supplier SDS/lot/supply state; kg issues/returns/waste; original water/electricity meters; same-configuration accepted count"
+      collection_method: "Record actual one-item batch and each separate received formulation/physical exchange, calibrated utility meters, issue/return/stock/waste recipient and accepted/reject/reclean count. No part-function, weapon engineering or process-setting detail."
+      unit: "kg; MJ"
+      frequency: "per unit/batch and full actual period"
+      temporal_coverage: "same-configuration final-cleaning cycle"
+      site_scope: "actual environmental factory gate"
+      aggregation_rule: "attributable process exchange / accepted units"
+      quality_evidence: "item-state/stock/count closure, calibrated original uncertainty and waste qualification"
+    - protocol_id: cp_dispatch
+      process_id: "dispatch"
+      flow_role: "independent atomic exchanges"
+      record_type: "foreground_record"
+      raw_fields: "single supplier item/environmental configuration; physical-unit or batch trace IDs; supplier SDS/lot/supply state; kg issues/returns/waste; original water/electricity meters; same-configuration accepted count"
+      collection_method: "Record actual one-item batch and each separate received formulation/physical exchange, calibrated utility meters, issue/return/stock/waste recipient and accepted/reject/reclean count. No part-function, weapon engineering or process-setting detail."
+      unit: "kg; MJ"
+      frequency: "per unit/batch and full actual period"
+      temporal_coverage: "same-configuration final-cleaning cycle"
+      site_scope: "actual environmental factory gate"
+      aggregation_rule: "attributable process exchange / accepted units"
+      quality_evidence: "item-state/stock/count closure, calibrated original uncertainty and waste qualification"
+  calculation_rules:
+    - id: normalize_mass
+      applies_to: "incoming_component; water; cleaner; filter; cleaning_effluent; cleaning_sludge; spent_filter; wipe_cloth; spent_cloth; rejected_component; prepare_power; clean_power; acceptance_power; dispatch_power; film"
+      rule: "q_ref = q_item / M; q_item = exchange amount per one accepted finished unit; q_ref = exchange amount per 1 kg reference flow."
+      inputs:
+        - q_item
+        - M
+        - cp_mass
+      output: "q_ref"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_mass
+      applies_to: "finished_machine"
+      requirement: "Use actual calibrated suitable part balance, original tare/readings/date/physical ID/configuration/repeats/uncertainty. M is one complete accepted dry inert component only; exclude cleaning/rinse liquid not retained in delivery, racks/fixtures, loose additions, external packaging and test loads. Independently reconcile received individual component net mass and measured removal/retained addition with output M, no assumed1:1. Same-item batch sampling requires validated homogeneity, actual weighed population and uncertainty; otherwise weigh each part. Serial field may be a traceable internal physical weighing-record ID, not an invented manufacturer serial. No catalogue weight or invented per-part mass."
+      evidence: "actual original individual-part net metrology and independent received/finished balance"
+    - id: quality_supply
+      applies_to: "incoming_component; cleaner; filter; wipe_cloth"
+      requirement: "Supplier records confirm one physically complete inert non-energetic metal item, environmental revision and gate without publishing its function or geometry. Separate actual formulation/SDS/lot/supplied state and each filter/textile identity. Thermal-route intermediate public identity is not proof of this supplied finished state; do not add processing to match UUID. Raw cotton or water-treatment fabric is not actual wiping cloth. A fresh membrane is not finished cartridge or spent waste."
+      evidence: "actual supplier qualification and original supply-state records"
+    - id: quality_water_waste
+      applies_to: "water; cleaning_effluent; cleaning_sludge; spent_filter; spent_cloth; rejected_component"
+      requirement: "Actual incoming treated municipal water metrology separate from collected spent bath/rinse, oily sludge and physical filters/textiles. Preserve wet versus dry mass and measured composition, recipient and treatment gate; no assumed polluted-liquid density1kg/L or oil/water ranges. Direct-release and transfer-to-treatment differ. Waste quantities include actual retained contamination once, not duplicated captured material as an environmental emission. Rejected item is waste not useful output, no automatic recovery credit."
+      evidence: "epa-environment; actual original waste transfer/composition records"
+    - id: quality_emissions
+      applies_to: "dataset"
+      requirement: "No air pollutant or water resource is assumed from final aqueous cleaning. Actual elementary releases, if present, require distinct post-control species, measured amount/time, CAS and exact environmental medium/submedium with uncertainty; add separate identified rows. Collected effluent and captured sludge/filter solids are technosphere waste, not freshwater or airborne emissions. No unmeasured release reported as zero; disclose monitoring coverage/gaps."
+      evidence: "actual current environmental monitoring and waste records"
+    - id: quality_complete
+      applies_to: "dataset"
+      requirement: "Close actual supplier-item accepted/reject/reclean/batch counts, water/electricity meters, formulation issues/returns/stock, waste transfers and packaging. Add each real additional input/waste/species separately; missing UUID is not a reason to omit a real flow. Optional filter/sludge/wiping rows not assertions of mandatory equipment or process. Current safe one-item supply and physical/environmental originals required before actual data use, with scientific review pending."
+      evidence: "actual complete current environmental ledger and applicability records"
+validation_rules:
+  - rule_id: validation_reference
+    applies_to: "finished_machine"
+    rule: "Exactly1kg complete accepted dry single-component output; precise reference product name equals finished_machine. Candidate unresolved reference registered exact row_id. Actual independent M/physical single-item scope required; check pass not scientific approval."
+    source_ids: []
+  - rule_id: validation_basis
+    applies_to: "inventory"
+    rule: "Stable lowercase row/rule/protocol IDs, same-item accepted count and independent complete dry M with kg/MJ numerator agree in both languages. No batch/kit/weapon mixed denominator."
+    source_ids: []
+  - rule_id: validation_safe
+    applies_to: "dataset"
+    rule: "Safe environmental final-cleaning account only; technical manufacture/integration and energetic material excluded. Current actual inert supplied-item and local-route evidence gaps remain scientific review, not invented process facts."
+    source_ids: []
+  - rule_id: validation_atomic
+    applies_to: "all flows"
+    rule: "One actual item/formulation/physical waste/species per row, exact official Chinese UUID names and actual property/unit/state. No pool or forced reference identity."
+    source_ids: []
+  - rule_id: classification_gate_44760
+    applies_to: "dataset"
+    rule: "The product category is restricted to one complete, dry, inert metal shoulder-stock body supplied as a dedicated part of a shotgun or rifle of HS9303, with a non-operational supplier/product determination under HS9305.20. Exclude wood/plastic stocks, general hardware or sheet-metal articles, mounts/accessories without that classification, receiver/action/barrel/trigger components, whole arms, ammunition and parts of adjacent weapon families. Record only part-family classification, supplier item and environmental configuration: no functional geometry, weapon construction, assembly parameters or performance instructions are required or provided. Own-account production and physical acceptance of the cleaned owned part are required; customer-owned cleaning-only service is outside this goods mapping. Sources: unsd-cpc3-white-2026; wco-armament-parts-2022."
+    source_ids:
+      - unsd-cpc3-white-2026
+      - wco-armament-parts-2022
+published_dataset_profile:
+  dataset_role: "foreground_manufacturing_module"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal shoulder-stock body. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it."
+  excluded_use: "Exclude whole weapons or vehicles, live/energetic components, ammunition, assemblies of multiple functional parts, customer operation or firing, technical manufacture including machining/thermal processing/coating, weapon integration, functional testing, repair/refurbishment and dismantling. This boundary starts with a physically complete supplied inert component; earlier manufacture remains upstream. Not all component manufacture or complete cradle-to-gate. Cleaning settings, formulation recipes, performance criteria and functional acceptance are outside this methodology. External packaging, removable fixtures, unused cleaning liquids and reusable handling equipment excluded from product M."
+  required_metadata: "single supplier item/environmental revision/lot and traceable physical unit ID; confirmed complete inert non-energetic metal component state; actual upstream supplier gate and content, withheld functional geometry; current final aqueous-cleaning environmental work order and one supplied formulation SDS/lot/state; actual water/utility/waste recipient; same-configuration accepted count/reject/rework; original calibrated complete dry net part M kg, independent received/finished mass closure; site/period/allocation/uncertainty; identity/upstream/transport/treatment/scientific applicability gaps"
+  required_quality_disclosure: "Candidate scientific review pending; actual one-item inert gate/local route, independent dry M/uncertainty/accepted count and received-finished balance, formulation/waste/meters/site/period/reclean/shared allocation originals, all missing IDs/upstream/transport/treatment and monitoring gaps. Per-kg component final-cleaning account is not whole-weapon manufacture, use, performance comparison or full cradle-to-gate."
+  update_trigger: "Actual supplier item/environmental configuration/inert state/gate, formulation or filter/textile identity, utility/waste route/site/period, mass collection/batch allocation, identity/evidence or scientific overlap decision changes."
+data_sources:
+  - id: "epa-environment"
+    type: "handbook"
+    reference: "U.S. EPA, Metal Products and Machinery Effluent Guidelines, official HTML updated May13,2026, unpaginated overview/Facilities Covered/Related Categories/direct oily discharge sections. https://www.epa.gov/eg/metal-products-and-machinery-effluent-guidelines"
+    used_for: "Ordnance is within broad sector context; supplied metal-part industrial water/treatment/direct-discharge distinction only. No universal limit or proof of actual factory cleaning route, machinery or current quantity."
+  - id: "ghg-allocation"
+    type: "handbook"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapter9 printedp63 / PDFpage65, Tables9.1 and9.2 and physical-relationship paragraph. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Published2011 allocation hierarchy guidance: first avoid/subdivide then physical relationship and justified alternatives. Not weapon engineering evidence, current legal mandate, life-cycle approval or quantitative emission/recycling factor."
+  - id: "unsd-cpc3-white-2026"
+    type: "official_guidance"
+    reference: "UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44760; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf"
+    used_for: "Classification eligibility only; not scientific approval, factory measurements or a current customs ruling"
+  - id: "wco-armament-parts-2022"
+    type: "official_guidance"
+    reference: "WCO HS2022 Chapter93, heading9305 and9305.20; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1993_2022e.pdf"
+    used_for: "Classification eligibility only; not scientific approval, factory measurements or a current customs ruling"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:15f2a1f8af2bdc4aeba5390f293e24f3873f00ee3dc489800a3348fd0889b8fc"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7888"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7888
+          line: 58
+          column: 1
+        end:
+          offset: 10972
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal shoulder-stock body. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | CPC3.0:44760; single complete inert metal component only |\n| recursive_input_rule | Earlier supplied component fabrication remains upstream. No raw alloy plus finished-part double counting and no technical fabrication or weapon assembly inferred locally. Use actual single supplier content/gate; do not assume incoming mass equals finished mass. |\n| upstream_dataset_requirement | Boundary extension requires original actual supplier single-item state and upstream scope, actual detergent/medium supply and utility voltage, transport and treatment records. Unknowns disclosed, no full cradle-to-gate assertion. |\n| disclosure | Exclude whole weapons or vehicles, live/energetic components, ammunition, assemblies of multiple functional parts, customer operation or firing, technical manufacture including machining/thermal processing/coating, weapon integration, functional testing, repair/refurbishment and dismantling. This boundary starts with a physically complete supplied inert component; earlier manufacture remains upstream. Not all component manufacture or complete cradle-to-gate. Cleaning settings, formulation recipes, performance criteria and functional acceptance are outside this methodology. External packaging, removable fixtures, unused cleaning liquids and reusable handling equipment excluded from product M. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_safe | all processes | Record only environmental procurement, actual utilities, chemicals/wastes and general metrology. Functional/technical fabrication and weapon use excluded; no process settings or protective-performance instructions. Existing supplier records can confirm inert complete state without publishing technical design. |  |\n| boundary_water | water; cleaning_effluent | Technosphere supplied municipal water, collected contaminated liquid and actual environmental releases are distinct. EPA includes ordnance context but applicability depends on actual route/direct discharge; no universal legal limit adopted. | epa-environment |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 185
+              line: 8
+              column: 1
+            end:
+              offset: 255
+              line: 8
+              column: 71
+          text: "# Inert metal shoulder-stock body final-cleaning environmental account"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7888
+              line: 58
+              column: 1
+            end:
+              offset: 7909
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26264"
+      family: "allocation"
+      span:
+        start:
+          offset: 26264
+          line: 407
+          column: 1
+        end:
+          offset: 27154
+          line: 414
+          column: 1
+      markdown: "## 7. Allocation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | all processes | First separate actual item/configuration work orders, cleaning batches, meters and issue/return/stock/waste records. Same-item accepted count receives actual rejection/recleaning environmental burden; produced/ordered count is not accepted count. No prior component manufacture duplicated. | ghg-allocation |\n| allocation_shared | shared environmental utilities | When separation unavailable use measured causal cleaning-time/load or submetered environmental demand. Actual rack occupancy/accepted item counts and batch rejects must close; mass alone not automatically causal for shared demand. Justify economic/other allocation only after physical relationship cannot be established, with sensitivity. No fixed credit or generic ratio. | ghg-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 185
+              line: 8
+              column: 1
+            end:
+              offset: 255
+              line: 8
+              column: 71
+          text: "# Inert metal shoulder-stock body final-cleaning environmental account"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26264
+              line: 407
+              column: 1
+            end:
+              offset: 26286
+              line: 407
+              column: 23
+          text: "## 7. Allocation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35812"
+      family: "validation"
+      span:
+        start:
+          offset: 35812
+          line: 444
+          column: 1
+        end:
+          offset: 37876
+          line: 455
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_reference | finished_machine | Exactly1kg complete accepted dry single-component output; precise reference product name equals finished_machine. Candidate unresolved reference registered exact row_id. Actual independent M/physical single-item scope required; check pass not scientific approval. |  |\n| validation_basis | inventory | Stable lowercase row/rule/protocol IDs, same-item accepted count and independent complete dry M with kg/MJ numerator agree in both languages. No batch/kit/weapon mixed denominator. |  |\n| validation_safe | dataset | Safe environmental final-cleaning account only; technical manufacture/integration and energetic material excluded. Current actual inert supplied-item and local-route evidence gaps remain scientific review, not invented process facts. |  |\n| validation_atomic | all flows | One actual item/formulation/physical waste/species per row, exact official Chinese UUID names and actual property/unit/state. No pool or forced reference identity. |  |\n| `classification_gate_44760` | dataset | The product category is restricted to one complete, dry, inert metal shoulder-stock body supplied as a dedicated part of a shotgun or rifle of HS9303, with a non-operational supplier/product determination under HS9305.20. Exclude wood/plastic stocks, general hardware or sheet-metal articles, mounts/accessories without that classification, receiver/action/barrel/trigger components, whole arms, ammunition and parts of adjacent weapon families. Record only part-family classification, supplier item and environmental configuration: no functional geometry, weapon construction, assembly parameters or performance instructions are required or provided. Own-account production and physical acceptance of the cleaned owned part are required; customer-owned cleaning-only service is outside this goods mapping. Sources: `unsd-cpc3-white-2026`; `wco-armament-parts-2022`. | `unsd-cpc3-white-2026`; `wco-armament-parts-2022` |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 185
+              line: 8
+              column: 1
+            end:
+              offset: 255
+              line: 8
+              column: 71
+          text: "# Inert metal shoulder-stock body final-cleaning environmental account"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35812
+              line: 444
+              column: 1
+            end:
+              offset: 35834
+              line: 444
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_safe"
+      identity_kind: "explicit"
+      unit_id: "normative_7888"
+      source_span:
+        start:
+          offset: 10314
+          line: 73
+          column: 1
+        end:
+          offset: 10663
+          line: 73
+          column: 350
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_water"
+      identity_kind: "explicit"
+      unit_id: "normative_7888"
+      source_span:
+        start:
+          offset: 10664
+          line: 74
+          column: 1
+        end:
+          offset: 10970
+          line: 74
+          column: 307
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_26264"
+      source_span:
+        start:
+          offset: 26359
+          line: 411
+          column: 1
+        end:
+          offset: 26705
+          line: 411
+          column: 347
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_26264"
+      source_span:
+        start:
+          offset: 26706
+          line: 412
+          column: 1
+        end:
+          offset: 27152
+          line: 412
+          column: 447
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_35812"
+      source_span:
+        start:
+          offset: 35907
+          line: 448
+          column: 1
+        end:
+          offset: 36219
+          line: 448
+          column: 313
+    - pointer: "/validation_rules/1"
+      rule_id: "validation_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_35812"
+      source_span:
+        start:
+          offset: 36220
+          line: 449
+          column: 1
+        end:
+          offset: 36438
+          line: 449
+          column: 219
+    - pointer: "/validation_rules/2"
+      rule_id: "validation_safe"
+      identity_kind: "explicit"
+      unit_id: "normative_35812"
+      source_span:
+        start:
+          offset: 36439
+          line: 450
+          column: 1
+        end:
+          offset: 36707
+          line: 450
+          column: 269
+    - pointer: "/validation_rules/3"
+      rule_id: "validation_atomic"
+      identity_kind: "explicit"
+      unit_id: "normative_35812"
+      source_span:
+        start:
+          offset: 36708
+          line: 451
+          column: 1
+        end:
+          offset: 36910
+          line: 451
+          column: 203
+    - pointer: "/validation_rules/4"
+      rule_id: "classification_gate_44760"
+      identity_kind: "explicit"
+      unit_id: "normative_35812"
+      source_span:
+        start:
+          offset: 36911
+          line: 452
+          column: 1
+        end:
+          offset: 37873
+          line: 452
+          column: 963
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7888"
+      source_span:
+        start:
+          offset: 7888
+          line: 58
+          column: 1
+        end:
+          offset: 7909
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7888"
+      source_span:
+        start:
+          offset: 7937
+          line: 62
+          column: 1
+        end:
+          offset: 10241
+          line: 69
+          column: 718
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26264"
+      source_span:
+        start:
+          offset: 26264
+          line: 407
+          column: 1
+        end:
+          offset: 26286
+          line: 407
+          column: 23
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35812"
+      source_span:
+        start:
+          offset: 35812
+          line: 444
+          column: 1
+        end:
+          offset: 35834
+          line: 444
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:15f2a1f8af2bdc4aeba5390f293e24f3873f00ee3dc489800a3348fd0889b8fc"
+  generated_content_sha256: "sha256:0a2f49244d9be6ede657ee701fdf7441f57ea9f5f07c7d64ddd08639efe2327c"

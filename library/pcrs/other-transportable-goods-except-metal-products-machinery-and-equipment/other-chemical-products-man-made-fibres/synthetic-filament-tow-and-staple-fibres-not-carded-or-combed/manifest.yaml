@@ -1,37 +1,112 @@
 schema_version: 1
-id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.other-chemical-products-man-made-fibres.synthetic-filament-tow-and-staple-fibres-not-carded-or-combed
+id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.other-chemical-products-man-made-fibres.synthetic-filament-tow-and-staple-fibres-not-carded-or-combed"
 title:
-  en-US: "Synthetic filament tow and staple fibres, not carded or combed"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Virgin PET chip-spun uncarded staple fibre manufacture"
+  zh-CN: "原生 PET 切片熔纺未梳理短纤维制造"
+version: "0.1.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "other-transportable-goods-except-metal-products-machinery-and-equipment"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "35510"
     title: "Synthetic filament tow and staple fibres, not carded or combed"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scientific_review:
+    status: "pending"
+    limitations:
+      - "Candidate authored method only; no scientific approval, publication or accepted mapping."
+      - "Narrow virgin PET chip-fed can-tow-to-cut-staple route, not all CPC 35510 products."
+      - "Actual plant quantities, finish compositions, specification, utilities and provider compatibility require foreground evidence. No default temperatures, recipes, draw ratios, yields or moisture/regain."
+      - "Production release and delivery are different gates; finished-goods warehouse services retain independent stock and burden ledgers."
+  semantic_boundary_decision:
+    decision: "new_narrow_semantic_method"
+    rationale: "Material PET chip synthesis ends at polymer granulate; prepared-fibre, ring-yarn and wadding methods receive existing fibres. None covers purchased virgin PET chips through primary fibre formation, can-tow drawing and cut uncarded staple production release. CPC 35520 filament yarn and CPC 35530 monofilament/strip have different terminal physical forms. Retained CPC 35510 leaf scaffold is not material methodology and remains untouched."
+  native_identity_limits:
+    - "Reference native identity is virgin textile-fibre industrial production mix at factory, without CAS or geography. Specific cut, form, chip route, finish and moisture qualifiers come from this method and actual records, not from native defaults."
+    - "Generic PET granulate input has no native CAS, geography, grade, virgin or route statement. Actual fibre-grade virgin supplier compatibility remains mandatory; no bottle-grade or fixed-purity substitution."
+  unresolved_flow_identities:
+    - row_id: "electricity"
+      selected_flow: "Electricity"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "steam"
+      selected_flow: "Steam"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "water"
+      selected_flow: "Deionised water"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "spin_finish"
+      selected_flow: "Aqueous PET spin-draw finish emulsion"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "final_finish"
+      selected_flow: "Aqueous PET final-finish emulsion"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "nitrogen"
+      selected_flow: "Nitrogen gas"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "bale_wrap"
+      selected_flow: "Woven polypropylene bale wrapping cloth"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "bale_strap"
+      selected_flow: "Steel bale strapping"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "hydraulic_oil"
+      selected_flow: "Mineral hydraulic oil"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "condensate"
+      selected_flow: "Steam condensate"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "pet_purge"
+      selected_flow: "PET extrusion purge waste"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "offspec_fibre"
+      selected_flow: "Off-specification PET staple fibre waste"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "wastewater"
+      selected_flow: "PET fibre spin-finish wastewater"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "spent_filter"
+      selected_flow: "PET-contaminated stainless-steel melt filter"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "spent_oil"
+      selected_flow: "Spent mineral hydraulic oil"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "water_vapour"
+      selected_flow: "Water vapour to air"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "pet_dust_air"
+      selected_flow: "PET particulate matter to air"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+    - row_id: "new_filter"
+      selected_flow: "Stainless-steel melt filter"
+      reason: "Specific atomic foreground identity retained; native UUID and actual provider remain to be matched before concrete dataset use. No unsuccessful lookup is claimed as absence."
+updated_at_utc: '2026-10-18T08:30:28Z'

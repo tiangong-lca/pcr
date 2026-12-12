@@ -167,11 +167,11 @@ canonical mapping. The index is not authoring truth and must be regenerated from
 and status counts from `classifications/indexes/<system>-<version>-coverage.json` or the CLI's `coverage summary`.
 
 Retired CPC leaf-derived PCR ids are recorded in the deterministic registry at
-`classifications/aliases/pcr-id-aliases.yaml`. Its entries are terminal locators to classification coverage;
+`classifications/aliases/pcr-id-aliases.yaml`. Its entries are terminal classification-coverage or explicitly reviewed canonical-PCR locators;
 they are checked before catalog lookup, cannot chain or cycle, and must not be silently followed into a PCR.
 `resolve --pcr` returns the locator and a copyable next command, while content commands fail with
 `PCR_LEGACY_ID_REDIRECT`. One physical pilot has removed CPC `99000`; it is known-unmapped and its old id redirects.
-Remaining legacy directories are compatibility artifacts. Inventory them from canonical manifests under
+Explicit reviewed material-ID restorations are authored in `classifications/migrations/original-pcr-id-restorations.json` using the existing alias schema. The deterministic builder adds their terminal `canonical_pcr` locators to the generated registry; resolution never follows them into content, and a changed product boundary never implies method equivalence. Remaining legacy directories are compatibility artifacts. Inventory them from canonical manifests under
 `library/pcrs/`; `library/indexes/pcr-index.yaml` separately enumerates material records. Bulk physical migration
 is not complete.
 

@@ -1,10 +1,1406 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "35321"
-  title: "Soap; organic surface-active products and preparations for use as soap; paper, wadding, felt and nonwovens, impregnated, coated or covered with soap or detergent"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.other-chemical-products-man-made-fibres.soap-organic-surface-active-products-and-preparations-for-use-as-soap-paper-wadding-fel-e7939ea3"
+  classification_refs: "CPC 3.0:35321; narrower subset; separate mapping review"
+  covered_products: "Single-C18 sodium stearate soap powder with declared actual water and trace impurities; >=99% assay on the declared analytical basis"
+  excluded_products: "Section 1 exclusions; no deliberate multisoap or additive formulation"
+  representative_product: "Vegetable-derived unformulated sodium stearate powder, CAS822-16-2, CH3(CH2)16COONa"
+  production_route: "Free stearic acid + NaOH solution; neutralisation; water removal and powder finishing; packing/storage/dispatch"
+  market_state: "Actual accepted powder as delivered, residual water included; packaging tare excluded; actual temperature and storage regime declared"
+functional_unit:
+  what: "Supply the specified sodium stearate soap powder for cleansing/emulsifying ingredient use; no equal cleaning-performance claim"
+  how_much: "1 kg net actual accepted externally delivered powder"
+  how_well: "Single-C18 sodium stearate, declared >=99% analytical assay basis, water, free acid/alkali, profile, powder specification and lot acceptance"
+  how_long_or_cycle: "One complete reporting period and matched delivery cohort; no fixed service life"
+  reference_flow_link: "product"
+system_boundary:
+  rules:
+    - rule_id: boundary_stages
+      applies_to: "all inventory rows"
+      rule: "Include receiving/storage, melting, solution handling, neutralisation, actual removal of water, milling/sieving, air systems, pollution controls, cleaning, QA, packing, warehouse and dispatch handling up to the actual factory-delivery gate. Include real rework and failed runs, plus upstream and external treatment links."
+      source_ids:
+        - epa-soap-1974
+        - us-soap-neutralisation-1983
+    - rule_id: boundary_actual
+      applies_to: "all inventory rows"
+      rule: "Atomic cards are a collection starting set, not a fixed plant recipe. Every actual extra package component, cleaner, utility, refrigerant loss, onsite fuel, treatment reagent, waste or elementary species requires an additional atomic card and protocol. Demonstrated absence permits not_applicable; a blank UUID or catalogue silence does not permit omission."
+      source_ids:
+        - epa-soap-1974
+    - rule_id: boundary_sources
+      applies_to: "all inventory rows"
+      rule: "The producer page identifies a real high-purity plant-origin powder, not this supplier route or water/packaging composition. Its ambient shipment and 2-8 C storage differ; match actual conditions and retain refrigeration burdens when present. The ester metadata label conflicts with its carboxylate formula and is not a reaction basis. Patent Example I contains glycerol and composite additives: its formulation is not transferred."
+      source_ids:
+        - sigma-s3381
+        - us-soap-neutralisation-1983
+    - rule_id: boundary_physical
+      applies_to: "all inventory rows"
+      rule: "Independently close manufacturing, FG and combined total mass, C/H/O/Na and actual species/phase ledgers. Drying/ventilation has separately measured gross N2, O2, Ar, atmospheric-origin CO2 and gaseous H2O intake/outlets; no fixed air recipe or automatic fossil CO2/uptake credit. Purchased compressed-air carriers are composition child accounts, not duplicate environmental intake. Actual gas reaction/uptake, condensate, droplets and aerosols require separate measured identities/destinations. Packaging custody and external steam-water supply/return remain gross physical exchanges regardless of allocation."
+      source_ids: []
+    - rule_id: boundary_pack
+      applies_to: "hdpe_body; hdpe_lid"
+      rule: "For EACH actual separate article: opening empty + opening attachedWIP + opening attachedFG + opening reusable + new external purchase/supplier-attached receipt + external return received = closing empty + closing attachedWIP + closing attachedFG + closing reusable + article accompanying every gross physical dispatch + separate external return sent + actual article waste. New purchase and attached supplier receipt count once; contents are independent from dry tare. Internal reuse cancels within custody, never reduces gross outward article mass, raises net powder Q or creates automatic credit. Add every genuinely different material/article and its five external directions."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Receipt of specified vegetable-derived free C18 stearic acid and purchased whole 50% NaOH solution, not fats or soap base"
+  starting_condition_role: "foreground_collection_boundary"
+  product_classification_scope: "Only the single-soap powder subset of CPC35321"
+  recursive_input_rule: "Cancel internal soap, dust, condensate and rework handovers; external soap-base inputs change applicability and require upstream burden, not recursion into the final reference"
+  upstream_dataset_requirement: "Match origin and processing of whole acid, whole caustic, utilities and actual packaging; include applicable cultivation/oil extraction/refining, fat splitting, hydrogenation/fractionation and acid purification in supplied-acid backgrounds without inventing their presence or omission"
+  disclosure: "Actual site/geography, period/cohort, delivery gate, included storage temperature/time, packaging, dispatch/loading, stock burdens, outsourced stages and treatment; no supplier route inferred from catalogue"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Soap"
+    uuid: "90182cb6-09a6-4709-b22a-785e5f1690e2"
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "C18 CAS/species and fatty-acid profile"
+    - "vegetable origin"
+    - "analytical assay method and wet/dry basis"
+    - "actual moisture/free acid/alkali and impurities"
+    - "free-acid neutralisation route and 50% whole caustic supply"
+    - "powder grade and finishing"
+    - "actual net delivery gate"
+    - "cohort/period and return IDs"
+    - "WIP and finished-stock masses and carried burdens"
+    - "site/geography and supplier background"
+    - "actual package and storage/dispatch conditions"
+    - "non-WIP loop/equipment physical stocks and each inherited exchange vector"
+    - "manufacturing FG and combined gates with gross dispatch/returns and moisture phase history"
+    - "every actual packaging article five-direction custody and dry tare"
+    - "actual drying gas species/state/phase and supplier steam-water-energy agreement"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Q is actual net accepted external delivered powder mass for one product/route/state cohort. Exclude packaging tare, internal transfers, undelivered finished stock and already counted returns. Deduplicate physical lot/portion IDs; returned and reaccepted material creates no additional Q. Retained moisture is included; dry-active analysis is a subledger, not another reference."
+  - id: inventory_carry
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: ""
+      uuid: ""
+    required_unit: ""
+    rule: "Keep separate manufacturing, FG and combined physical gates. FG: opening + actual new release + external returns + independently measured actual material/moisture entering FG = closing + gross outward dispatch G + actual FG waste, vapour and other physical exits. Track dry C18 salt, free water and other actual species independently at opening, release, return, rework, closing and dispatch. Cancel internal production/rework handovers only once; release plus closing FG is not a double output. Net accepted delivery Q follows calc_delivery, not G or release. Every raw/WIP and non-WIP water loop, steam/condensate, cooling fluid, lubricant, refrigerant and equipment charge retains independent physical amount/state/location AND each inherited exchange vector, with original cohort/history and no overlapping stocks. Add every actual charge makeup, recovery, leak, replacement and disposal as a specific atomic exchange before data use."
+  - id: single_normalisation
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Mass / Energy"
+      uuid: ""
+    required_unit: "kg; MJ"
+    rule: "Collect raw period numerators without dividing. Attribute actual failed/zero-output runs, returns/rework, utilities, warehouse/packing/handling/dispatch and treatment burdens to their matched cohort including stock carryover. calc_normalise alone divides the resulting numerator B_i by Q once. Card amount rules and protocol aggregation are the same report operation, never sequential divisions. No positive Q means no finite per-kg dataset."
+  - id: wet_supply
+    applies_to: "whole wet material supplies"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Purchase each whole wet solution once. NaOH assay and carrier water are component subledgers. With onsite preparation, separately acquired ingredients and actual mixing/dilution energy/loss replace the formulation purchase. Do not buy feed oil, its stearic acid and a whole soap base again for the same upstream material."
+  - id: unit_conversion
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Mass / Energy / Volume"
+      uuid: ""
+    required_unit: "kg; MJ; m3"
+    rule: "Use 1000 kg/t and 3.6 MJ/kWh. Convert liquid volumes using measured density at recorded conditions. Rate times duration is valid; an integrated volume is not multiplied by time again. Steam supply and condensate return masses remain separate physical records; heat service uses each actual measured mass and state enthalpy. Heat is not water mass, and secondary flow-property coefficients are not density."
+  - id: species_water
+    applies_to: "physical material and species ledgers"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Check whole physical mass and C/H/O/Na separately from species reaction chemistry. For confirmed stearic-acid neutralisation, C18H36O2 + NaOH -> C18H35NaO2 + H2O forms one mole water per reacted mole and no glycerol. Glyceride + 3NaOH -> glycerol + 3soap does not itself form net water and is outside this route. Free water, evaporation, condensation and any structural water are separately evidenced; never fit reaction water and an unknown outlet to one closure residual or COD."
+process_map:
+  - id: soap_line
+    name: "Integrated single-C18 soap powder line and delivery"
+    inclusion: "required"
+    inclusion_condition: "Only the declared neutralisation route and powder cohort; stage and stock ledgers remain separate"
+    role: "foreground"
+    quantitative_reference: "product"
+process_inventory:
+  - id: soap_line
+    label: "Integrated single-C18 soap powder line and delivery"
+    inputs:
+      product:
+        - row_id: stearic_acid
+          role: "Stearic acid feed"
+          name: "Stearic acid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Purchased vegetable-derived C18 stearic acid, CAS 57-11-4, as a whole supplied material. Require fatty-acid profile, acid value, water, residual glycerides and supplier route; do not substitute commercial C16/C18 mixed acids or oils. Melting and feed handling remain included."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - us-soap-neutralisation-1983
+                - epa-soap-1974
+            ranges: []
+        - row_id: caustic_solution
+          role: "Purchased caustic solution"
+          name: "Sodium hydroxide solution, 50%"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0a3e69c3-32c9-4cb8-b26c-21059c919d80"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Whole purchased 50% aqueous NaOH solution. Record actual assay and whole wet mass; active NaOH and carrier water are subledgers, not extra purchases. Native source-paper reagent role supplies no supplier, production route, geography or quantity. Different concentration requires another verified identity; onsite dilution includes separately acquired water and energy without purchasing the resulting mixture again."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - us-soap-neutralisation-1983
+                - epa-soap-1974
+            ranges: []
+        - row_id: process_water
+          role: "Deionised make-up water"
+          name: "Deionised water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "5b3acbab-2518-4406-8736-d21f222d757a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only separately supplied deionised process and cleaning make-up water, excluding water already inside purchased caustic. Native route qualifier is ion exchange or reverse osmosis; broader comment also mentions distillation, so do not silently adopt it for a distillation-only supplier. No geographic limit or density is stated. Its CPC18000 natural-water classification does not describe the treated-water identity; retain this metadata debt while matching actual deionised-water supply."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: electricity
+          role: "Purchased electricity"
+          name: "Grid electricity at the actual connection voltage"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include melting, mixing, drying, milling/sieving, air movement, dust control, packing, cleaning and attributable warehouse/dispatch electricity. Match voltage, geography and supply period; no generic CN low-voltage UUID is assigned to an unspecified site. Capture refrigeration electricity if storage actually requires it."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: steam_heat
+          role: "Indirect purchased steam heat"
+          name: "Indirect heat supplied by industrial steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Conditional actual external indirect heat, calculated from independently measured steam supply mass/state/enthalpy and actual external condensate return mass/state/enthalpy; do not assume supply and return masses equal. Keep steam_water_supply and condensate_return as distinct physical exchanges with loop/equipment stocks and actual losses. Agree supplier water/energy and upstream-burden ownership: heat service and carrier-water records must not purchase the same steam production twice. An onsite boiler requires its actual separate fuel, water and emissions instead; direct-contact steam needs its actual mass/state and renewed applicability review."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_body
+          role: "HDPE package body"
+          name: "HDPE packaging drum body"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actual HDPE drum body if used. Weigh tare by package design and reconcile issued, returned, damaged and stock quantities; do not infer packaging from net product mass or a catalogue pack size. Record actual new supply or supplier-attached receipt once and dry tare independently of contents. Apply boundary_pack to empty, attached WIP/FG and reusable stocks and all five external directions; the actual physical dispatch mass never falls with reuse or allocation."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_lid
+          role: "HDPE package lid"
+          name: "HDPE packaging drum lid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One separate actual HDPE lid if used; body mass excludes it. Other closure resin, liner, seal, label or outer carton requires its own atomic exchange and collection record. An alternative package is not evidence that actual packaging can be omitted. Record actual new supply or supplier-attached receipt once and dry tare independently of contents. Apply boundary_pack to empty, attached WIP/FG and reusable stocks and all five external directions; the actual physical dispatch mass never falls with reuse or allocation."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: steam_water_supply
+          role: "External indirect-heating steam water supply"
+          name: "External indirect-heating steam water supply"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual externally supplied steam as physical H2O mass with measured quality, pressure, temperature, enthalpy and supplier water/energy agreement. Separate from calculated heat service; assign its upstream production once under the agreed provider convention, never duplicate it across the two records. Track actual loop charge and independently measured return/loss."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: fg_return
+          role: "Soap"
+          name: "Soap"
+          flow_type: "product"
+          flow_ref:
+            uuid: "90182cb6-09a6-4709-b22a-785e5f1690e2"
+          property_unit: "Mass / kg"
+          description: "Actual externally returned specified C18 powder by original physical portion, measured moisture/dry salt/state, historical exchange vector and original delivery correction. Reacceptance is not new manufacture. This is a gross custody record; netting under calc_delivery cannot erase actual mass, rework inputs or outlets. The broad native Product identity permits fatty-acid alkali salts but has no CAS/form/grade/geography restriction; actual C18 powder qualification remains mandatory."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_output
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_body_return_received
+          role: "Externally returned HDPE packaging drum body"
+          name: "Externally returned HDPE packaging drum body"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actual complete HDPE packaging drum body. Apply the full per-article boundary_pack equation at measured dry tare, independent of contents. This separate return_received direction is actual physical custody; retain attached WIP/FG and reusable stocks, lineage, destination and inherited exchange vectors. Gross outward mass is never reduced by reuse, return netting or allocation. Other real resin/article requires its own atomic card."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_lid_return_received
+          role: "Externally returned HDPE packaging drum lid"
+          name: "Externally returned HDPE packaging drum lid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actual complete HDPE packaging drum lid. Apply the full per-article boundary_pack equation at measured dry tare, independent of contents. This separate return_received direction is actual physical custody; retain attached WIP/FG and reusable stocks, lineage, destination and inherited exchange vectors. Gross outward mass is never reduced by reuse, return netting or allocation. Other real resin/article requires its own atomic card."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: nitrogen_in
+          role: "Nitrogen from ambient air"
+          name: "Nitrogen from ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual single carrier species at the environmental intake of drying/ventilation. Determine mass independently from integrated gas measurement, actual P/T/composition and origin; no fixed dry-air proportions or inferred zero reaction/uptake. Purchased carrier belongs to its product child account instead of another resource input. Passing atmospheric CO2 is not new fossil generation or a credit."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: oxygen_in
+          role: "Oxygen from ambient air"
+          name: "Oxygen from ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual single carrier species at the environmental intake of drying/ventilation. Determine mass independently from integrated gas measurement, actual P/T/composition and origin; no fixed dry-air proportions or inferred zero reaction/uptake. Purchased carrier belongs to its product child account instead of another resource input. Passing atmospheric CO2 is not new fossil generation or a credit."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: argon_in
+          role: "Argon from ambient air"
+          name: "Argon from ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual single carrier species at the environmental intake of drying/ventilation. Determine mass independently from integrated gas measurement, actual P/T/composition and origin; no fixed dry-air proportions or inferred zero reaction/uptake. Purchased carrier belongs to its product child account instead of another resource input. Passing atmospheric CO2 is not new fossil generation or a credit."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: atmospheric_co2_in
+          role: "Atmospheric-origin carbon dioxide from ambient air"
+          name: "Atmospheric-origin carbon dioxide from ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual single carrier species at the environmental intake of drying/ventilation. Determine mass independently from integrated gas measurement, actual P/T/composition and origin; no fixed dry-air proportions or inferred zero reaction/uptake. Purchased carrier belongs to its product child account instead of another resource input. Passing atmospheric CO2 is not new fossil generation or a credit."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: air_moisture_in
+          role: "Atmospheric water-vapour intake"
+          name: "Atmospheric water-vapour intake"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual gaseous ambient moisture entering drying/ventilation or FG storage, independently measured by humidity and actual gas state/flow. Purchased carrier moisture is its supply child account. Do not default intake to zero, derive it from net evaporation or presume it all exits as vapour; reconcile actual condensation, adsorption, retained stock and measured gaseous outlet."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+    outputs:
+      product:
+        - row_id: product
+          role: "Net delivered sodium stearate powder"
+          name: "Soap"
+          flow_type: "product"
+          flow_ref:
+            uuid: "90182cb6-09a6-4709-b22a-785e5f1690e2"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Terminal Product output only: actual net external accepted delivery of the specified powder, after powder finishing, quality acceptance, actual packaging, included storage and dispatch handling. Native Soap is a broad alkali-fatty-acid salt identity with no CAS, grade, form or geography; this method and lot evidence supply the narrower C18 powder qualifiers. Packaging tare is excluded; actual retained water and impurities remain in the net powder mass. The fixed 1 kg is the net-delivery reference representation of the gross dispatch/return custody ledger, not an extra physical shipment added to gross_dispatch. Preserve actual new water/cleaner/packaging/energy entering returned FG rework and each measured moisture/species/waste exit under its causing cohort; water gain/loss is not new soap manufacture. Old cohort denominators and exchange vectors remain in correction provenance; incremental services follow the declared matched net-delivery basis, never unrelated current output."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_output
+              source_ids:
+                - sigma-s3381
+                - us-soap-neutralisation-1983
+            ranges: []
+        - row_id: condensate_return
+          role: "External condensate water return"
+          name: "External condensate water return"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual water physically returned across the supplier boundary, with independent mass/state/enthalpy and custody. It is not wastewater or a credit. Internal condensate recirculation cancels; independently close supply, opening/closing equipment charge, other real water outlets and this return."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: gross_dispatch
+          role: "Soap"
+          name: "Soap"
+          flow_type: "product"
+          flow_ref:
+            uuid: "90182cb6-09a6-4709-b22a-785e5f1690e2"
+          property_unit: "Mass / kg"
+          description: "Actual gross physical outward specified powder, including redelivery, measured net of package tare by portion and moisture/state. Keep old dispatch/return reversals and original vectors. This custody amount G is not Q; the one net product reference represents the reconciled accepted delivery, so never append gross_dispatch as a second model product output on top of that reference. Native Soap aliases include toilet/Castile soap but do not establish mixed-oil recipe or this powder specification."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_output
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_body_out
+          role: "Gross dispatched HDPE packaging drum body"
+          name: "Gross dispatched HDPE packaging drum body"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actual complete HDPE packaging drum body. Apply the full per-article boundary_pack equation at measured dry tare, independent of contents. This separate out direction is actual physical custody; retain attached WIP/FG and reusable stocks, lineage, destination and inherited exchange vectors. Gross outward mass is never reduced by reuse, return netting or allocation. Other real resin/article requires its own atomic card."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_body_return_sent
+          role: "Externally returned to supplier HDPE packaging drum body"
+          name: "Externally returned to supplier HDPE packaging drum body"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actual complete HDPE packaging drum body. Apply the full per-article boundary_pack equation at measured dry tare, independent of contents. This separate return_sent direction is actual physical custody; retain attached WIP/FG and reusable stocks, lineage, destination and inherited exchange vectors. Gross outward mass is never reduced by reuse, return netting or allocation. Other real resin/article requires its own atomic card."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_lid_out
+          role: "Gross dispatched HDPE packaging drum lid"
+          name: "Gross dispatched HDPE packaging drum lid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actual complete HDPE packaging drum lid. Apply the full per-article boundary_pack equation at measured dry tare, independent of contents. This separate out direction is actual physical custody; retain attached WIP/FG and reusable stocks, lineage, destination and inherited exchange vectors. Gross outward mass is never reduced by reuse, return netting or allocation. Other real resin/article requires its own atomic card."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_lid_return_sent
+          role: "Externally returned to supplier HDPE packaging drum lid"
+          name: "Externally returned to supplier HDPE packaging drum lid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actual complete HDPE packaging drum lid. Apply the full per-article boundary_pack equation at measured dry tare, independent of contents. This separate return_sent direction is actual physical custody; retain attached WIP/FG and reusable stocks, lineage, destination and inherited exchange vectors. Gross outward mass is never reduced by reuse, return netting or allocation. Other real resin/article requires its own atomic card."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+      waste:
+        - row_id: wash_water
+          role: "Soap-bearing cleaning wastewater"
+          name: "Sodium-stearate-bearing cleaning wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual external wet wastewater from equipment cleaning and off-spec handling; measure water, sodium, stearate and actual contaminants independently of COD. Link receiving treatment and its burden. Internal wash liquor reused within the boundary is an internal transfer, not another waste export."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outlets
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: discarded_soap
+          role: "Discarded off-spec powder"
+          name: "Discarded off-spec sodium stearate powder"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weighed final soap residue leaving for treatment, with water/chemical composition and treatment destination. Recovered dust, returns or rework remain internal until actually discarded; track recovery energy and losses, not a coproduct credit."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outlets
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_body_waste
+          role: "Discarded HDPE packaging drum body"
+          name: "Discarded HDPE packaging drum body"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "One actual complete HDPE packaging drum body. Apply the full per-article boundary_pack equation at measured dry tare, independent of contents. This separate waste direction is actual physical custody; retain attached WIP/FG and reusable stocks, lineage, destination and inherited exchange vectors. Gross outward mass is never reduced by reuse, return netting or allocation. Other real resin/article requires its own atomic card."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: hdpe_lid_waste
+          role: "Discarded HDPE packaging drum lid"
+          name: "Discarded HDPE packaging drum lid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "One actual complete HDPE packaging drum lid. Apply the full per-article boundary_pack equation at measured dry tare, independent of contents. This separate waste direction is actual physical custody; retain attached WIP/FG and reusable stocks, lineage, destination and inherited exchange vectors. Gross outward mass is never reduced by reuse, return netting or allocation. Other real resin/article requires its own atomic card."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+      elementary:
+        - row_id: water_vapour
+          role: "Process water vapour to air"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Measure the actual gross ordinary gaseous H2O crossing the external air boundary after controls, including uncondensed carrier moisture and actual process/FG evaporation. Independently measure inlet humidity, phase changes, retained moisture and stock changes. Net newly evaporated process water is an origin subaccount inside this gross outlet, never another output. Do not assume all inlet water exits as vapour: liquid condensate, droplets and aqueous aerosols need their own actual atomic destinations. Reaction-water formation is independently calculated from reacted species and is not automatically an emitted vapour quantity. No single residual may fit unknown phases/species. Adopt only ordinary gaseous H2O CAS7732-18-5 to ordinary external air unspecified, Mass reference factor1, no geographic/technology restriction or other property. Registry synonyms mentioning ice, bound or isotope water do not authorize those forms; known other compartments need another verified identity."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outlets
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: soap_dust
+          role: "Uncaptured stearate dust to air"
+          name: "Sodium stearate particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual stack and fugitive powder losses after controls, measured by exhaust flow and species-specific particulate sampling with duration. Captured dust returned to process is not emitted. Any other measured emission requires a separate species and compartment row."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outlets
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: nitrogen_out
+          role: "Nitrogen to external air"
+          name: "Nitrogen to external air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual single carrier species at the external atmospheric outlet of drying/ventilation. Determine mass independently from integrated gas measurement, actual P/T/composition and origin; no fixed dry-air proportions or inferred zero reaction/uptake. Purchased carrier belongs to its product child account instead of another resource input. Passing atmospheric CO2 is not new fossil generation or a credit."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: oxygen_out
+          role: "Oxygen to external air"
+          name: "Oxygen to external air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual single carrier species at the external atmospheric outlet of drying/ventilation. Determine mass independently from integrated gas measurement, actual P/T/composition and origin; no fixed dry-air proportions or inferred zero reaction/uptake. Purchased carrier belongs to its product child account instead of another resource input. Passing atmospheric CO2 is not new fossil generation or a credit."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: argon_out
+          role: "Argon to external air"
+          name: "Argon to external air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual single carrier species at the external atmospheric outlet of drying/ventilation. Determine mass independently from integrated gas measurement, actual P/T/composition and origin; no fixed dry-air proportions or inferred zero reaction/uptake. Purchased carrier belongs to its product child account instead of another resource input. Passing atmospheric CO2 is not new fossil generation or a credit."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+        - row_id: atmospheric_co2_out
+          role: "Atmospheric-origin carbon dioxide to external air"
+          name: "Atmospheric-origin carbon dioxide to external air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual single carrier species at the external atmospheric outlet of drying/ventilation. Determine mass independently from integrated gas measurement, actual P/T/composition and origin; no fixed dry-air proportions or inferred zero reaction/uptake. Purchased carrier belongs to its product child account instead of another resource input. Passing atmospheric CO2 is not new fossil generation or a credit."
+          amount:
+            expression: "B_i / Q; complete raw converted and stock/cohort-attributed numerator divided once in the reporting operation defined in section 8"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-soap-1974
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_single
+    applies_to: "all inventory rows"
+    rule: "This free-acid route produces no reaction glycerol and defines only soap powder as the reference. Do not add hypothetical glycerol output, substitution credit, soap-base credit or avoided waste-treatment benefit. Upstream fat-splitting glycerol belongs to the supplied-acid background with its disclosed allocation."
+    source_ids:
+      - epa-soap-1974
+      - us-soap-neutralisation-1983
+  - rule_id: allocation_actual
+    applies_to: "all inventory rows"
+    rule: "Establish the study situation first: these provisions apply when attributional allocation is required; industrial route evidence does not authorize consequential substitution. First subdivide actual distinguishable operations or use evidenced virtual subdivision to assign exclusive materials, failures, cleanup, package and service exchanges. For each still-shared exchange independently establish the determining physical cause and measured driver, including actual state/time/geometry as relevant; mass or output count is not universal causality. Only a genuine residual without determining physical assignment uses relative market values of actual cofunctions at the same process exit/entry gate, condition and period, removing downstream transport/conditioning/packaging costs where needed. Collect quantities, prices/currency/date, allocation-sum conservation and sensitivity. Unknown cause/value evidence leaves the concrete dataset incomplete; no arbitrary fixed key. Internal return/rework/dust is not a coproduct or credit; actual external recovery follows applicable recycling provisions."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: asset_manufacture_conservation
+    applies_to: "existing capital/reusable manufacture attribution"
+    rule: "Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_output
+      process_id: "soap_line"
+      flow_role: "product; fg_return; gross_dispatch"
+      record_type: "acceptance_record"
+      raw_fields: "lot_id; portion_id; grade; CAS; route; origin; fatty_acid_profile; assay; assay_basis; moisture; free_acid; free_alkali; net_mass; package_tare; dispatch; acceptance; returns; opening_finished; closing_finished; carried_burdens; returned_carried_burdens; prior_report_corrections  dry_salt; water; actual_FG_new_inputs; FG_evaporation; condensation; adsorption; FG_waste_and_other_exits; original_Q_and_vector;"
+      collection_method: "Owner: QA lead and dispatch/stock accountant. Reconcile calibrated powder net weights, lot CoA, acceptance, outward dispatch and return links. Preserve raw masses and carried burden vectors; no A/Q. Resolve prior counted versus replacement portions by physical lineage.  Independently weigh gross custody G/returns and actual phase/composition changes; record each actual new FG/rework input/output and incremental service with correction history."
+      unit: "kg; %; lot ID"
+      frequency: "Each dispatch/return; period-end reconciliation"
+      temporal_coverage: "Complete actual delivery period and source production periods"
+      site_scope: "Same powder/route/state and actual site"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibrations, acceptance and return documents, CoA, stock and burden ledgers"
+    - protocol_id: cp_material
+      process_id: "soap_line"
+      flow_role: "stearic_acid; caustic_solution; process_water"
+      record_type: "purchase_and_batch_record"
+      raw_fields: "material_id; supplier; route; origin; wet_mass; assay; water_fraction; density; temperature; pressure; receipts; issues; returns; opening; closing; WIP_mass; WIP_composition; carried_burdens; failed_run; rework"
+      collection_method: "Owner: production mass-balance engineer. Capture actual whole supply receipts/issues and calibrated dosing for every run, including failures. Retain active/carrier subledgers, traceable WIP and carried burdens; close raw inventory without normalising."
+      unit: "kg; m3; kg/m3; %"
+      frequency: "Each receipt/batch; stock endpoints"
+      temporal_coverage: "Full actual production and delivery cohort history"
+      site_scope: "Acid handling, alkali handling, reaction, cleaning and WIP"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Invoices, calibrated scales/meters, assays, supplier origin, WIP genealogy and burden records"
+    - protocol_id: cp_energy
+      process_id: "soap_line"
+      flow_role: "electricity; steam_heat"
+      record_type: "meter_and_service_record"
+      raw_fields: "meter_start; meter_end; kWh; steam_mass; inlet_enthalpy; condensate_enthalpy; run_duration; integrated_volume; storage_time; temperature; allocation_driver; failed_run; carried_burdens"
+      collection_method: "Owner: utilities engineer. Keep undivided raw readings by stage/run and the attributable warehouse, refrigeration, packing, handling, dispatch and treatment service pools, including failed runs and carried stock services. Record actual supply voltage/geography and steam conditions."
+      unit: "kWh; MJ; kg; kJ/kg; h"
+      frequency: "Meter interval and each batch/service"
+      temporal_coverage: "Complete actual period and relevant stock service history"
+      site_scope: "All included stages and shared facilities"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter calibrations, bills, enthalpy conditions and causal allocation records"
+    - protocol_id: cp_pack
+      process_id: "soap_line"
+      flow_role: "hdpe_body; hdpe_lid; all packaging directions"
+      record_type: "package_and_dispatch_record"
+      raw_fields: "component_id; resin; tare; issued_count; returned_count; damaged_count; opening; closing; packed_lot; delivered_portion; rework; carried_burdens  empty/attachedWIP/attachedFG/reusable opening_closing; new_receipt; external_return_received; gross_outward; external_return_sent; article_waste; contents; inherited_exchange_vectors;"
+      collection_method: "Owner: packaging and warehouse manager. Weigh each actual component separately and retain raw issue/stock/return/damage records matched to delivered portions; include repacking, handling and retained finished-stock packaging burdens. No per-kg calculation during collection.  Apply boundary_pack separately to every article and actual five external directions, with gross physical dispatch independent from reuse/allocation."
+      unit: "kg; count"
+      frequency: "Each package design/lot and dispatch"
+      temporal_coverage: "Full actual period and package stock history"
+      site_scope: "Actual packing, stock and dispatch area"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Tare tests, bill of materials, stock issues/returns and dispatch linkage"
+    - protocol_id: cp_outlets
+      process_id: "soap_line"
+      flow_role: "wash_water; discarded_soap; water_vapour; soap_dust"
+      record_type: "measurement_and_treatment_record"
+      raw_fields: "wet_mass; composition; water; sodium; stearate; exhaust_flow; humidity_in; humidity_out; particulate_concentration; duration; condensate; capture; rework; receiving_treatment; failed_run; carried_burdens"
+      collection_method: "Owner: environmental engineer. Keep independent undivided outlet measurements and treatment records, including failed runs, cleaning and rework. Preserve units and measurement boundary; measure vapour/dust independently of reaction-water calculation and total-mass residual."
+      unit: "kg; m3; kg/m3; h"
+      frequency: "Each event; representative monitored intervals"
+      temporal_coverage: "Complete actual period and stock-linked losses"
+      site_scope: "Dryer/exhaust, cleaning, residue and treatment boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Sampling/calibration, humidity and flow conditions, waste manifests and treatment evidence"
+    - protocol_id: cp_balance
+      process_id: "soap_line"
+      flow_role: "all inventory rows"
+      record_type: "species_and_inventory_balance"
+      raw_fields: "reacted_stearic_moles; reacted_NaOH_moles; residual_species; water_in; water_out; WIP_open; WIP_close; finished_open; finished_close; transfers; loss; burden_vectors  nonWIP_equipment_location; opening_closing_charge; actual_makeup_recovery_leak_disposal; per_exchange_open_current_close_vectors; manufacturing_FG_combined_gates;"
+      collection_method: "Owner: process chemist with stock accountant. Establish reacted species from independent feed/product analyses and conversion tests; retain complete raw stage/whole-site physical, C/H/O/Na and water ledgers with stock changes and carryover. Do not solve both reaction water and an unknown outlet from a residual.  Each actual non-WIP stock has independent physical and every-exchange-vector conservation, disjoint from raw/WIP; include all actual FG mass/species movements before cancelling internal transfers."
+      unit: "kg; mol; %"
+      frequency: "Each batch and complete period close"
+      temporal_coverage: "Whole cohort including prior stock origins"
+      site_scope: "Reaction, water removal, WIP and finished store"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Assays, reaction tests, raw balances, transfer receipts and carried burden reconciliation"
+    - protocol_id: cp_air
+      process_id: "soap_line"
+      flow_role: "all actual carrier species"
+      record_type: "gas_measurement"
+      raw_fields: "species; origin; integrated_volume_or_rate; interval; P; T; humidity; composition; actual uptake; compartment; FG_or_manufacturing"
+      collection_method: "Owner: environmental engineer. Independently measure each gross species intake/outlet and phase, not a fixed air mixture. Purchased carrier child accounts do not repeat resource intake; retain raw unnormalised records before calc_normalise."
+      unit: "original unit"
+      frequency: "each interval/event"
+      temporal_coverage: "complete period and cohort history"
+      site_scope: "actual air and FG boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "meter calibration; species/humidity analysis; phase records"
+    - protocol_id: cp_stock
+      process_id: "soap_line"
+      flow_role: "steam_water_supply; condensate_return; each actual nonWIP charge"
+      record_type: "physical_and_exchange_vector_ledger"
+      raw_fields: "material; location; opening; supply; return; state; enthalpy; actual loss; closing; original_vector; each_current_increment; supplier_water_energy_convention"
+      collection_method: "Owner: utilities and stock engineers. Measure each actual mass and separate phase/state, carry each inherited exchange vector, and reconcile stock/returns/loss without overlap. Supply/return masses need independent meters; upstream steam production is owned once across heat and water records. Retain raw records before calc_normalise."
+      unit: "kg; state; kJ/kg"
+      frequency: "each movement and stock endpoint"
+      temporal_coverage: "complete period and inherited histories"
+      site_scope: "actual supplier and equipment locations"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; supplier convention; physical stock and burden-vector evidence"
+  calculation_rules:
+    - id: calc_raw
+      applies_to: "all inventory rows"
+      rule: "Retain each external whole-supply raw exchange once; reconcile receipts/issues/returns and opening/closing unreacted material. Convert tonnes to kg; kWh to MJ by 3.6; liquid integrated volume to mass by measured-condition density. Heat is net delivered enthalpy. Rate x duration is allowed; integrated volume gets no extra time. Subledgers are not duplicate exchanges."
+      inputs:
+        - cp_material
+        - cp_energy
+        - cp_pack
+        - cp_outlets
+      output: "raw_exchange_vectors"
+      source_ids:
+        - epa-soap-1974
+    - id: calc_delivery
+      applies_to: "product"
+      rule: "Q = unique net externally delivered and accepted powder mass of the declared cohort after linked return adjustments; never count re-delivery of the same already counted physical portion twice. A return reverses the original delivery recognition for that physical portion; later re-delivery restores it once and creates no new production. Record prior-period corrections so neither the original and replacement delivery nor their history burdens are duplicated. Keep opening + releases + physical returns + actual new FG material/moisture = gross dispatch + closing + all actual FG waste/vapour/other exits, with separate new-production and delivered quantities. Unresolved return lineage or nonpositive Q blocks reporting.   Independently retain gross G, external returned mass and water/dry-salt/state changes; the simplified FG equation must include actual new material/moisture inputs and real vapour/waste/other exits, not force release plus returns into unchanged wet mass. Preserve the original Q and numerator of affected historical reports for explicit corrections; re-delivery restores only the actually accepted reconditioned portion/state once, never old mass blindly and never new manufacture."
+      inputs:
+        - cp_output
+        - cp_balance
+      output: "Q"
+      source_ids: []
+    - id: calc_carry
+      applies_to: "all inventory rows"
+      rule: "For each burden vector B_i, take complete actual period raw burden plus opening WIP/finished carried burden and inbound returned-product carried burden not already included in opening stock, with linked prior-report corrections, minus closing WIP/undelivered finished carried burden and separately justified other-product shares. Assign retained failed/zero-output and irrecoverable-loss burdens to the responsible cohort; include actual rework, cleaning, treatment, storage, packaging, handling and dispatch. Physical stock balances and burden balances are separate. Stage/warehouse handovers cancel, including prior stock load rather than treating it as zero. Carry external returned-product history without recreating production.   Extend the same per-exchange opening/current/closing reconciliation to non-WIP loops and equipment charges at each declared location; every genuine change in remaining stock keeps its inherited vector, not only purchase expenditure. Actual new FG/rework inputs, exits and incremental services belong to the causally matching net-delivery cohort. Do not use one old cohort burden or denominator for unrelated current output. Net delivery reference and gross custody cards are alternative accounting views of the same product movements, never additive duplicate product exports."
+      inputs:
+        - raw_exchange_vectors
+        - cp_balance
+        - cp_output
+        - cp_energy
+        - cp_pack
+        - cp_outlets
+      output: "B_i"
+      source_ids: []
+    - id: calc_chemistry
+      applies_to: "all inventory rows"
+      rule: "Independently establish reaction extent xi from identified reacted C18 acid/NaOH and residual assays: n(H2O formed) = xi; n(glycerol formed) = 0 for this route. Use documented molar masses for mass conversion. Distinguish incoming solution water, residual free water, evaporation, condensate and any evidenced structural water. Confirm C/H/O/Na and complete mass with WIP/stock. Do not infer xi from an unknown water outlet or closure residual; a glyceride route needs another method."
+      inputs:
+        - cp_balance
+        - cp_material
+        - cp_output
+        - cp_outlets
+      output: "independent_species_and_water_balance"
+      source_ids:
+        - us-soap-neutralisation-1983
+        - epa-soap-1974
+    - id: calc_normalise
+      applies_to: "all inventory rows"
+      rule: "For every non-reference exchange, report B_i / Q exactly once after calc_raw and calc_carry; Q is from calc_delivery, not production release or dry-active mass. The product output is 1 kg. Inventory expressions and protocol aggregation describe this same report, not successive divisions. Preserve all unnormalised ledgers and conversion/attribution provenance."
+      inputs:
+        - B_i
+        - Q
+        - cp_output
+        - cp_material
+        - cp_energy
+        - cp_pack
+        - cp_outlets
+        - cp_balance
+      output: "normalised_inventory"
+      source_ids: []
+    - id: asset_manufacture_share
+      applies_to: "existing capital/reusable manufacture attribution"
+      rule: "For each included original asset manufacture vector B, f_current = u_current / D only after the persistent ledger verifies the supported whole installed-service denominator, all beneficiaries and prior assigned shares. Attribute f_current * B once to the actual beneficiary before the existing single reference normalization. Check prior_shares + all current/new beneficiary shares <= 1; carry the remaining original balance. Capacity revisions reconcile the historical ledger. Full physical asset/packaging mass and actual gross stocks/returns never receive f_current. Unknown D or history leaves the final attributed result unavailable, without suppressing actual repair/replacement/service burdens."
+      inputs:
+        - asset_id
+        - original_B
+        - u_current
+        - D
+        - historical_beneficiaries
+        - prior_shares
+        - capacity_evidence
+      output: "conserved attributed manufacture vector"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "all inventory rows"
+      requirement: "Confirm actual C18 profile, vegetable origin, assay basis, powder state and route; product name/CAS alone or nonaqueous titration cannot establish the complete composition. UUID supports only its native identity limitations; background compatibility is independent."
+      evidence: "Supplier CoA/SDS, fatty-acid analysis, site route and background documentation"
+    - id: dq_complete
+      applies_to: "all inventory rows"
+      requirement: "Complete raw periods, failed runs, returned/reworked portions, physical WIP/finished stocks and their full carried burden vectors must reconcile. Document sampling uncertainty and missing-data resolution before quantitative use."
+      evidence: "Raw ledgers, transfer genealogy, calibrated meters and independent balances"
+    - id: dq_sources
+      applies_to: "all inventory rows"
+      requirement: "Historical EPA/patent descriptions are route evidence, not modern inventory or scientific approval. Producer page provides no lot water, package, manufacturing route or climate inventory. Match actual storage/transport conditions, suppliers, place and time."
+      evidence: "Primary originals, full source limitations and collected activity records"
+validation_rules:
+  - rule_id: validate_reference
+    applies_to: "product"
+    rule: "Require product as the sole terminal net-delivery reference with reference_flow_link product, the Soap UUID, Mass/kg and 1 kg; gross_dispatch is its gross custody ledger, never an additional net product output; verify declared C18 powder qualifiers and actual net delivery gate. Intermediate soap or internal returns cannot become another reference under the same UUID."
+    source_ids: []
+  - rule_id: validate_accounts
+    applies_to: "all inventory rows"
+    rule: "Require positive Q, matched raw/cohort records, complete WIP/finished burden carryover, return deduplication, no double procurement and exactly one normalisation. Verify production release and delivery separately; no closing-stock double output and no omitted warehouse/packing/dispatch/rework load.   Independently close the manufacturing, FG and combined physical/species gates, non-WIP physical and inherited exchange stocks, all package directions and steam carrier supply/return. Gross product custody must reconcile to the single net reference rather than add duplicate product exports. Verify separate phase outlets and original return corrections with each actual new rework input and loss."
+    source_ids: []
+  - rule_id: validate_chemistry
+    applies_to: "all inventory rows"
+    rule: "Require independent complete mass/element and species/water evidence. Reject generic reaction-water assumptions, glycerol reference/credits, COD or residual fitted unknown outlets and integrated-volume time multiplication. Check active, water and whole-supply subledger agreement."
+    source_ids:
+      - us-soap-neutralisation-1983
+      - epa-soap-1974
+  - rule_id: validate_boundaries
+    applies_to: "all inventory rows"
+    rule: "Check actual atomic utility/package/treatment/emission completeness, native property/unit and geography limits, provider and source applicability. Empty auxiliary UUIDs remain disclosed identity work; they do not erase actual flows. Source limitations and stock burdens remain in both language renderings and projection."
+    source_ids: []
+  - rule_id: validate_asset_manufacture_conservation
+    applies_to: "existing capital/reusable manufacture attribution"
+    rule: "For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Ingredient supply of this specified sodium stearate powder"
+  allowed_use: "Matched composition/assay, powder state, route, supply and net-delivery boundary after data quality review"
+  excluded_use: "Mixed soaps, triglyceride route, liquid/bar/formulated cleansers, substrate articles and equal-use cleaning comparisons"
+  required_metadata: "All reference qualifiers, raw period/cohort, stage/provider links, stock and return genealogy, allocation and exact background versions"
+  required_quality_disclosure: "Actual composition/water/assay basis, complete carried burdens, upstream coverage, losses, uncertainty, missing auxiliaries and source limitations"
+  update_trigger: "Change of acid profile/origin, route, formula, powder grade, package, utilities, storage, provider or delivery boundary"
+data_sources:
+  - id: "epa-soap-1974"
+    type: "official_guidance"
+    reference: "US EPA, EPA-440/1-74-018-a, April 1974, printed pp.24-29, especially p.26 and Figure 4; https://www.epa.gov/sites/default/files/2016-08/documents/soap-detergent-mfg_dd_1974.pdf"
+    used_for: "Historical US fatty-acid neutralisation versus glyceride/fat-splitting routes; receiving/storage, recycle and wastewater boundary. No modern quantity, emission or zero-effluent default; no supplier recipe."
+  - id: "us-soap-neutralisation-1983"
+    type: "literature"
+    reference: "Story and Myers / Armour-Dial, US4397760A, 1983-08-09, columns 5-10, especially equation in column 7 and powder finishing in column 8; https://patents.google.com/patent/US4397760A/en"
+    used_for: "Primary patent reaction and mixing/water-removal description. Explicit acid + NaOH -> soap + water; no transfer of its approximate water percentages, example recipes, airflows or energy. Example I composite additives/glycerol are outside this unformulated powder; no claim that producer uses this equipment or achieves this grade."
+  - id: "sigma-s3381"
+    type: "literature"
+    reference: "Sigma-Aldrich / Merck, S3381 Sodium stearate producer page, dated reading 2026-10-16; https://www.sigmaaldrich.com/US/en/product/sigma/s3381"
+    used_for: "Primary producer identity: CAS822-16-2, C18 carboxylate, >=99% plant-origin powder; ambient shipment and 2-8C storage differ. Actual lot water/packaging and manufacturing route are not supplied. The ester metadata tag conflicts with displayed carboxylate structure; not a reaction basis. Retained evidence is a web-tool-rendered primary page, not an acquired publisher PDF or lot CoA."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf"
+    used_for: "First edition March2010, complete sections7.9.2–7.9.3 printed255–272/PDF275–292; applicable attributional situation, subdivision/virtual subdivision, per-exchange determining physical causality, genuine residual common-gate actual-state market value and recycling limitations. No fixed allocation factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:443b97f7254caebc167310aa489e6d7c0cc3dcbf1b38f19469160df7ad3fc800"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8086"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8086
+          line: 61
+          column: 1
+        end:
+          offset: 12016
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of specified vegetable-derived free C18 stearic acid and purchased whole 50% NaOH solution, not fats or soap base |\n| starting_condition_role | foreground_collection_boundary |\n| product_classification_scope | Only the single-soap powder subset of CPC35321 |\n| recursive_input_rule | Cancel internal soap, dust, condensate and rework handovers; external soap-base inputs change applicability and require upstream burden, not recursion into the final reference |\n| upstream_dataset_requirement | Match origin and processing of whole acid, whole caustic, utilities and actual packaging; include applicable cultivation/oil extraction/refining, fat splitting, hydrogenation/fractionation and acid purification in supplied-acid backgrounds without inventing their presence or omission |\n| disclosure | Actual site/geography, period/cohort, delivery gate, included storage temperature/time, packaging, dispatch/loading, stock burdens, outsourced stages and treatment; no supplier route inferred from catalogue |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_stages | all inventory rows | Include receiving/storage, melting, solution handling, neutralisation, actual removal of water, milling/sieving, air systems, pollution controls, cleaning, QA, packing, warehouse and dispatch handling up to the actual factory-delivery gate. Include real rework and failed runs, plus upstream and external treatment links. | epa-soap-1974; us-soap-neutralisation-1983 |\n| boundary_actual | all inventory rows | Atomic cards are a collection starting set, not a fixed plant recipe. Every actual extra package component, cleaner, utility, refrigerant loss, onsite fuel, treatment reagent, waste or elementary species requires an additional atomic card and protocol. Demonstrated absence permits not_applicable; a blank UUID or catalogue silence does not permit omission. | epa-soap-1974 |\n| boundary_sources | all inventory rows | The producer page identifies a real high-purity plant-origin powder, not this supplier route or water/packaging composition. Its ambient shipment and 2-8 C storage differ; match actual conditions and retain refrigeration burdens when present. The ester metadata label conflicts with its carboxylate formula and is not a reaction basis. Patent Example I contains glycerol and composite additives: its formulation is not transferred. | sigma-s3381; us-soap-neutralisation-1983 |\n| boundary_physical | all inventory rows | Independently close manufacturing, FG and combined total mass, C/H/O/Na and actual species/phase ledgers. Drying/ventilation has separately measured gross N2, O2, Ar, atmospheric-origin CO2 and gaseous H2O intake/outlets; no fixed air recipe or automatic fossil CO2/uptake credit. Purchased compressed-air carriers are composition child accounts, not duplicate environmental intake. Actual gas reaction/uptake, condensate, droplets and aerosols require separate measured identities/destinations. Packaging custody and external steam-water supply/return remain gross physical exchanges regardless of allocation. |  |\n| boundary_pack | hdpe_body; hdpe_lid | For EACH actual separate article: opening empty + opening attachedWIP + opening attachedFG + opening reusable + new external purchase/supplier-attached receipt + external return received = closing empty + closing attachedWIP + closing attachedFG + closing reusable + article accompanying every gross physical dispatch + separate external return sent + actual article waste. New purchase and attached supplier receipt count once; contents are independent from dry tare. Internal reuse cancels within custody, never reduces gross outward article mass, raises net powder Q or creates automatic credit. Add every genuinely different material/article and its five external directions. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 327
+              line: 9
+              column: 1
+            end:
+              offset: 385
+              line: 9
+              column: 59
+          text: "# Sodium stearate soap powder by fatty-acid neutralisation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8086
+              line: 61
+              column: 1
+            end:
+              offset: 8107
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_44890"
+      family: "allocation"
+      span:
+        start:
+          offset: 44890
+          line: 601
+          column: 1
+        end:
+          offset: 49289
+          line: 609
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_single | all inventory rows | This free-acid route produces no reaction glycerol and defines only soap powder as the reference. Do not add hypothetical glycerol output, substitution credit, soap-base credit or avoided waste-treatment benefit. Upstream fat-splitting glycerol belongs to the supplied-acid background with its disclosed allocation. | epa-soap-1974; us-soap-neutralisation-1983 |\n| allocation_actual | all inventory rows | Establish the study situation first: these provisions apply when attributional allocation is required; industrial route evidence does not authorize consequential substitution. First subdivide actual distinguishable operations or use evidenced virtual subdivision to assign exclusive materials, failures, cleanup, package and service exchanges. For each still-shared exchange independently establish the determining physical cause and measured driver, including actual state/time/geometry as relevant; mass or output count is not universal causality. Only a genuine residual without determining physical assignment uses relative market values of actual cofunctions at the same process exit/entry gate, condition and period, removing downstream transport/conditioning/packaging costs where needed. Collect quantities, prices/currency/date, allocation-sum conservation and sensitivity. Unknown cause/value evidence leaves the concrete dataset incomplete; no arbitrary fixed key. Internal return/rework/dust is not a coproduct or credit; actual external recovery follows applicable recycling provisions. | jrc-ilcd-2010 |\n| asset_manufacture_conservation | existing capital/reusable manufacture attribution | Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 327
+              line: 9
+              column: 1
+            end:
+              offset: 385
+              line: 9
+              column: 59
+          text: "# Sodium stearate soap powder by fatty-acid neutralisation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 44890
+              line: 601
+              column: 1
+            end:
+              offset: 44930
+              line: 601
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_65189"
+      family: "validation"
+      span:
+        start:
+          offset: 65189
+          line: 647
+          column: 1
+        end:
+          offset: 67910
+          line: 657
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | product | Require product as the sole terminal net-delivery reference with reference_flow_link product, the Soap UUID, Mass/kg and 1 kg; gross_dispatch is its gross custody ledger, never an additional net product output; verify declared C18 powder qualifiers and actual net delivery gate. Intermediate soap or internal returns cannot become another reference under the same UUID. |  |\n| validate_accounts | all inventory rows | Require positive Q, matched raw/cohort records, complete WIP/finished burden carryover, return deduplication, no double procurement and exactly one normalisation. Verify production release and delivery separately; no closing-stock double output and no omitted warehouse/packing/dispatch/rework load.   Independently close the manufacturing, FG and combined physical/species gates, non-WIP physical and inherited exchange stocks, all package directions and steam carrier supply/return. Gross product custody must reconcile to the single net reference rather than add duplicate product exports. Verify separate phase outlets and original return corrections with each actual new rework input and loss. |  |\n| validate_chemistry | all inventory rows | Require independent complete mass/element and species/water evidence. Reject generic reaction-water assumptions, glycerol reference/credits, COD or residual fitted unknown outlets and integrated-volume time multiplication. Check active, water and whole-supply subledger agreement. | us-soap-neutralisation-1983; epa-soap-1974 |\n| validate_boundaries | all inventory rows | Check actual atomic utility/package/treatment/emission completeness, native property/unit and geography limits, provider and source applicability. Empty auxiliary UUIDs remain disclosed identity work; they do not erase actual flows. Source limitations and stock burdens remain in both language renderings and projection. |  |\n| validate_asset_manufacture_conservation | existing capital/reusable manufacture attribution | For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 327
+              line: 9
+              column: 1
+            end:
+              offset: 385
+              line: 9
+              column: 59
+          text: "# Sodium stearate soap powder by fatty-acid neutralisation"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 65189
+              line: 647
+              column: 1
+            end:
+              offset: 65211
+              line: 647
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_stages"
+      identity_kind: "explicit"
+      unit_id: "normative_8086"
+      source_span:
+        start:
+          offset: 9285
+          line: 76
+          column: 1
+        end:
+          offset: 9694
+          line: 76
+          column: 410
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_actual"
+      identity_kind: "explicit"
+      unit_id: "normative_8086"
+      source_span:
+        start:
+          offset: 9695
+          line: 77
+          column: 1
+        end:
+          offset: 10111
+          line: 77
+          column: 417
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_sources"
+      identity_kind: "explicit"
+      unit_id: "normative_8086"
+      source_span:
+        start:
+          offset: 10112
+          line: 78
+          column: 1
+        end:
+          offset: 10630
+          line: 78
+          column: 519
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_8086"
+      source_span:
+        start:
+          offset: 10631
+          line: 79
+          column: 1
+        end:
+          offset: 11289
+          line: 79
+          column: 659
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_pack"
+      identity_kind: "explicit"
+      unit_id: "normative_8086"
+      source_span:
+        start:
+          offset: 11290
+          line: 80
+          column: 1
+        end:
+          offset: 12014
+          line: 80
+          column: 725
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_single"
+      identity_kind: "explicit"
+      unit_id: "normative_44890"
+      source_span:
+        start:
+          offset: 45003
+          line: 605
+          column: 1
+        end:
+          offset: 45408
+          line: 605
+          column: 406
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_actual"
+      identity_kind: "explicit"
+      unit_id: "normative_44890"
+      source_span:
+        start:
+          offset: 45409
+          line: 606
+          column: 1
+        end:
+          offset: 46569
+          line: 606
+          column: 1161
+    - pointer: "/allocation_rules/2"
+      rule_id: "asset_manufacture_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_44890"
+      source_span:
+        start:
+          offset: 46570
+          line: 607
+          column: 1
+        end:
+          offset: 49287
+          line: 607
+          column: 2718
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_65189"
+      source_span:
+        start:
+          offset: 65284
+          line: 651
+          column: 1
+        end:
+          offset: 65691
+          line: 651
+          column: 408
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_accounts"
+      identity_kind: "explicit"
+      unit_id: "normative_65189"
+      source_span:
+        start:
+          offset: 65692
+          line: 652
+          column: 1
+        end:
+          offset: 66438
+          line: 652
+          column: 747
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_chemistry"
+      identity_kind: "explicit"
+      unit_id: "normative_65189"
+      source_span:
+        start:
+          offset: 66439
+          line: 653
+          column: 1
+        end:
+          offset: 66810
+          line: 653
+          column: 372
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_boundaries"
+      identity_kind: "explicit"
+      unit_id: "normative_65189"
+      source_span:
+        start:
+          offset: 66811
+          line: 654
+          column: 1
+        end:
+          offset: 67181
+          line: 654
+          column: 371
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_asset_manufacture_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_65189"
+      source_span:
+        start:
+          offset: 67182
+          line: 655
+          column: 1
+        end:
+          offset: 67908
+          line: 655
+          column: 727
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8086"
+      source_span:
+        start:
+          offset: 8086
+          line: 61
+          column: 1
+        end:
+          offset: 8107
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8086"
+      source_span:
+        start:
+          offset: 8135
+          line: 65
+          column: 1
+        end:
+          offset: 9212
+          line: 72
+          column: 224
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_44890"
+      source_span:
+        start:
+          offset: 44890
+          line: 601
+          column: 1
+        end:
+          offset: 44930
+          line: 601
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_65189"
+      source_span:
+        start:
+          offset: 65189
+          line: 647
+          column: 1
+        end:
+          offset: 65211
+          line: 647
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:443b97f7254caebc167310aa489e6d7c0cc3dcbf1b38f19469160df7ad3fc800"
+  generated_content_sha256: "sha256:855b3ac349e8ec588e6433b957c535f1a99622b13d49d50f0566b3ee0df67beb"

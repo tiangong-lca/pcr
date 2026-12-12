@@ -1,37 +1,127 @@
 schema_version: 1
-id: pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.textile-articles-other-than-apparel.textile-fabrics-impregnated-coated-or-covered-n-e-c
+id: "pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.textile-articles\
+  -other-than-apparel.textile-fabrics-impregnated-coated-or-covered-n-e-c"
 title:
-  en-US: "Textile fabrics, impregnated, coated or covered n.e.c."
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Waterborne PU direct-coated woven polyester fabric"
+  zh-CN: "水性 PU 直接涂覆机织聚酯布"
+version: "0.2.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "food-products-beverages-and-tobacco-textiles-apparel-and-leather-products"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "27997"
     title: "Textile fabrics, impregnated, coated or covered n.e.c."
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scientific_review: "pending"
+  scope_review: "Narrow direct aqueous unpigmented non-foamed single coating on coating-ready woven
+    continuous-filament PET, electric drying and off-site wastewater treatment handover only. No
+    whole-leaf coverage or accepted mapping."
+  unresolved_flow_identities:
+    - row_id: "ready_woven_pet"
+      reason: "Public mesh,fibre,nonwoven and unspecified standard fabric records do not establish
+        coating-ready finished woven continuous-filament PET fabric state."
+    - row_id: "aqueous_pu_dispersion"
+      reason: "Direct-read neat polyurethane and water-based adhesive do not establish aqueous aliphatic
+        polyester-PU coating dispersion composition and supply state."
+    - row_id: "pu_dispersion_residue"
+      reason: "Direct-read waste paint does not establish segregated wet aqueous polyester-PU dispersion
+        composition."
+    - row_id: "finished_coated_fabric"
+      reason: "Public waterproof fabric has Area property and unspecified composition/route; measured
+        areal mass could support a real conversion but cannot establish waterborne PU-on-woven-PET
+        product identity. Keep 1 kg Mass reference without forcing UUID."
+    - row_id: "coated_pet_pu_scrap"
+      reason: "Generic waste fibre fabric does not specify composite PET/PU composition or segregation
+        state."
+    - row_id: "pe_wrap_offcuts"
+      reason: "PE product film is not a waste identity; no exact directly verified clean PE wrapping-film
+        offcut waste selected."
+    - row_id: "pu_rinse_wastewater"
+      reason: "Direct-read cleaning wastewater specifies discharged-to-water route, incompatible with
+        untreated treatment-handover effluent; preserve the specific waste row."
+  evidence_limits:
+    - "Official CPC note gives27997 heading only,not a universal manufacturing route."
+    - "JRC2023 supports process typology and formulation-dependent emission assessment; underlying
+      historical examples are not universal/current emission factors."
+    - "Current Covestro product page supports aqueous polyester-PU material availability; supplier
+      film-test formulation,solids,temperatures and storage periods are not adopted factory defaults
+      or fabric performance/lifetime."
+    - "Actual factory recipe,additives,water,energy,loss,moisture,area-to-mass conversion and net
+      production must be collected."
+    - "Scientific review and reference product identity remain unresolved."
+    - "PALTEX2020 is a historical independent woven polyester water-based PU market example only;not
+      proof of current recipe,electric dryer or single-layer profile."
+  classification_mapping_review:
+    status: accepted
+    decided_by: codex-primary-classification-review
+    decided_at_utc: 2026-12-09T12:11:15.988Z
+    decision_ref: docs/adr/pcr91-nine-classification-review-20261209.md
+    requested_code: "27997"
+    classification_code: "27997"
+    relation: narrower
+    prior_decision_ref: docs/reviews/pcr149-original-ids-20261127/27997.json
+    prior_hold_resolved: true
+    scope: "Classification eligibility requires the finished single-sided PU coating to be visible to
+      the naked eye, disregarding colour change alone, and the product to bend manually without
+      fracture around a7mm-diameter cylinder at a recorded temperature from15°C to30°C. Retain
+      specimen observations, actual temperature and bend outcome. Exclude fabric wholly embedded in
+      plastic, visible plastic coating on both sides, cellular-plastic material in which textile
+      merely reinforces, and the other Chapter59 Note2(a) exclusions; coating-ready fabric with an
+      invisible treatment is not admitted solely because a coating operation occurred. Demonstrate
+      HS5903 eligibility rather than ordinary-textile or Chapter39 placement. The temperature and
+      cylinder are classification checks, not coating/drying process settings. Sources:
+      `unsd-cpc3-white-2026`; `wco-coated-textiles-2022`."
+    classification_only: true
+    scientific_approval: not_granted
+  classification_eligibility:
+    status: "accepted_scoped_classification"
+    rule_id: "classification_gate_27997"
+    rule_en: "Classification eligibility requires the finished single-sided PU coating to be visible to
+      the naked eye, disregarding colour change alone, and the product to bend manually without
+      fracture around a7mm-diameter cylinder at a recorded temperature from15°C to30°C. Retain
+      specimen observations, actual temperature and bend outcome. Exclude fabric wholly embedded in
+      plastic, visible plastic coating on both sides, cellular-plastic material in which textile
+      merely reinforces, and the other Chapter59 Note2(a) exclusions; coating-ready fabric with an
+      invisible treatment is not admitted solely because a coating operation occurred. Demonstrate
+      HS5903 eligibility rather than ordinary-textile or Chapter39 placement. The temperature and
+      cylinder are classification checks, not coating/drying process settings. Sources:
+      `unsd-cpc3-white-2026`; `wco-coated-textiles-2022`."
+    rule_zh: "分类准入要求成品单面PU涂层可由肉眼辨认，不能仅依据颜色变化；并须在记录的15°C至30°C温度下，能够手工绕直径7mm圆柱弯曲而不断裂。保留试样观察、实际温度和弯曲结果。排除完\
+      全嵌入塑料的织物、两面均有肉眼可见塑料涂层的产品、织物仅起增强作用的泡沫塑料，以及第59章注释2(a)的其他排除项；不能仅因实施了涂布操作就将不可见处理的织物纳入。须证明其满足HS590\
+      3，而不是普通织物或第39章产品。温度和圆柱尺寸是分类检查条件，不是涂布或干燥工艺参数。来源：`unsd-cpc3-white-2026`；`wco-coated-textiles-20\
+      22`。"
+    required_original_evidence: "Retained finished specimen, unaided-eye observations excluding colour
+      alone, coating-side/encasement and reinforcement observations, bend-cylinder diameter, test
+      temperature and fracture result."
+    decision_ref: "docs/adr/pcr91-nine-classification-review-20261209.md"
+updated_at_utc: "2026-12-09T12:11:15.988Z"

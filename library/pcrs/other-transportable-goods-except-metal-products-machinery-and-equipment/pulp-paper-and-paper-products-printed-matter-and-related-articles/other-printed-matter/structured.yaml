@@ -1,10 +1,1089 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "32690"
-  title: "Other printed matter"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.pulp-paper-and-paper-products-printed-matter-and-related-articles.other-printed-matter"
+  classification_refs: "CPC 3.0 32690; narrower; scope and accepted decisions: classifications/mappings/cpc-3.0-to-pcr.yaml and its referenced ADRs"
+  covered_products: "Paper sticker activity books with the explicit component structure and receiving/finishing route in section1"
+  excluded_products: "All constructions and onsite routes excluded in section1"
+  representative_product: "Flexible paper activity booklet with supplied paper PSA sticker pages on paper liners and metal saddle stitches"
+  production_route: "Supplied finished sheets/cover → receiving/QC → collate/fold → metal saddle stitch → trim/QC → transport pack"
+  market_state: "Accepted complete dry book at finishing gate, with unpeeled stickers/liners/matrix"
+functional_unit:
+  what: "Supply coordinated paper activity pages and peelable paper stickers in one stapled booklet"
+  how_much: "1 kg net accepted complete sticker activity books"
+  how_well: "Declared size/page/sticker configuration; correct collation and stitch/trim; agreed release/peel/adhesion tests and intact liner; no universal equivalence by mass across designs"
+  how_long_or_cycle: "One production campaign to factory-gate acceptance; no fixed reuse count or service life"
+  reference_flow_link: "finished_book"
+system_boundary:
+  rules:
+    - rule_id: b_scope
+      applies_to: "physical applicability"
+      rule: "Require the explicit paper/PSA/paper-liner/stapled activity-book structure; do not substitute a marketing category for construction or assign whole residual coverage."
+      source_ids:
+        - un-cpc3-2025
+        - china4u-sticker
+    - rule_id: b_foreground
+      applies_to: "p_assemble"
+      rule: "Include receiving losses, QC/collation/folding/stapling/trimming, actual dust capture, packing, attributed electricity/maintenance and all measured waste/net releases. Printing/coating/laminating/kiss-cutting are supplied stages; onsite occurrence requires explicit scope extension and replacement of corresponding upstream stages."
+      source_ids:
+        - sunnywell-sticker
+        - china4u-sticker
+    - rule_id: b_upstream
+      applies_to: "supplied parts"
+      rule: "Include complete actual pulp/paper manufacture and coating, drying/calender/cutting/broke/wastewater; supplied printing ink/plate/wash/energy/emissions; PSA polymer/coat/dry losses; liner silicone and retained finishes. BREF7.1.4/7.1.10 concerns paper mills, not binder factors; wood/plywood sources do not establish paper processing. EPA ink guidance distinguishes supplier routes without prescribing default retained percentages."
+      source_ids:
+        - jrc-paper-bref-2015
+        - epa-offset-ctg-2006
+        - basf-psa
+    - rule_id: b_ledgers
+      applies_to: "physical and allocated ledgers"
+      rule: "Report one foreground assembly unit with separate stage meters. Internal transfers match at both ends in mass, moisture and composition. Keep unallocated material/water/fossil-and-biogenic-carbon and energy balances separate from allocated environmental burdens; never multiply physical co-product output by allocation shares. Retained delivered liner/matrix is product, not site waste. Include incoming supplier packing, shipment packing, returns and maintenance stocks in whole-site physical ledgers. Match supplier returns at both ends; they are not consumption or automatically waste, but their attributable transport, inspection and handling remain. Shipped packing leaves the physical gate while remaining outside net book reference mass. Reuse moves existing packing stock; never book it again as a new carton purchase."
+      source_ids: []
+    - rule_id: b_releases
+      applies_to: "nature boundary"
+      rule: "Distinguish collected dust from outdoor releases and filterable fractions from cumulative/condensable PM. Include fugitive releases using a site-specific valid protocol; stack Method201A cannot measure open-room exposure or be extended to droplet-laden exhaust. Add actual moisture exchange and other emissions as individually identified exchanges; do not force a mass residual into PM. Keep actual upstream/treatment biogenic CO2 in LCI even if a climate reporting metric excludes it."
+      source_ids:
+        - epa-method201a-2020
+boundary_abstraction:
+  declared_starting_condition: "Received fully printed/kiss-cut/finished sticker laminate sheets, printed content sheets and cover; steel wire and actual transport carton"
+  starting_condition_role: "Supplier-finished-part handoff; prior production linked once, not excluded"
+  product_classification_scope: "Paper PSA/liner saddle-stitched activity-book subset only; proposed CPC3.0:32690 narrower"
+  recursive_input_rule: "Purchased complete books/reworked books retain their prior-production history; no recursion into own final output. In-plant returns remain internal physical transfers."
+  upstream_dataset_requirement: "Actual paper/pulp/coating, printing, PSA polymer/coating/drying, liner/silicone, kiss-cutting, supplied surface finishes, steel, packing, utility and receiving-treatment providers with compatible amount bases"
+  disclosure: "Physical layers/configuration, foreground handoff, supplier routes and amount bases, timing/site, controls, data gaps and downstream study scenarios"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Printed Matter"
+    uuid: "a07593ed-90ed-4236-b90d-7a41ec14871c"
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Site/campaign/configuration"
+    - "content/cover/sticker page counts and dimensions"
+    - "paper grades/moisture"
+    - "PSA chemistry"
+    - "removable grade"
+    - "adherend/dwell/conditioning and dry coat mass"
+    - "liner/silicone/matrix mass and retained status"
+    - "actual surface-finish layers"
+    - "supplied print/cut/coat backgrounds and handoff"
+    - "wire grade/coating"
+    - "acceptance/peel tests"
+    - "net mass/packing tare"
+    - "utility supply country"
+    - "voltage/provider"
+    - "treatment routes"
+    - "allocation and unresolved evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh accepted complete lots on calibrated scales through cp_output. Retained liners, matrix, adhesive, finishes and staples belong to net book mass. Exclude transport packing and rejects."
+  - id: common_denominator
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "All rows and collection aggregation use per 1 kg reference flow over the same site/campaign/configuration. Divide measured attributable campaign exchanges by measured accepted net book mass. Zero/missing denominator blocks normalization. Counts and areas cannot replace measured mass."
+  - id: composite_basis
+    applies_to: "sticker_sheets, cover_sheets"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Incoming delivered composite wet/as-received mass is distinct from dry facestock, dry adhesive, liner and finish masses. Derive fractions only from actual supplier assay/area-coat records and measured moisture. Never apply a bare-sticker provider quantity to a liner-inclusive sheet or count component backgrounds twice."
+  - id: electricity_units
+    applies_to: "electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Meter delivered electricity; 1 kWh = 3.6 MJ. Preserve the native Net calorific value property for this electric-energy identity and its provider boundary; it is not proof of delivered steam heat."
+process_map:
+  - id: p_assemble
+    name: "Receiving, sheet assembly, saddle stitching, trimming and packing"
+    inclusion: "required"
+    inclusion_condition: "Stated received-part construction"
+    role: "foreground"
+    quantitative_reference: "finished_book"
+process_inventory:
+  - id: p_assemble
+    label: "Receiving, sheet assembly, saddle stitching, trimming and packing"
+    inputs:
+      product:
+        - row_id: sticker_sheets
+          role: "Printed kiss-cut coated-paper acrylic-PSA sticker sheet on siliconized paper liner"
+          name: "Printed kiss-cut coated-paper acrylic-PSA sticker sheet on siliconized paper liner"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Receive one finished printed, kiss-cut laminate: coated cellulose-paper facestock, dried removable water-borne acrylic PSA and siliconized paper liner. Record each retained layer, ink, any actual surface finish, moisture and delivered matrix. One purchased complete-sheet exchange includes facestock, dry PSA, siliconized liner and all delivered matrix; do not add separate foreground purchases of its embodied adhesive, silicone or liner. Reconcile the layer ledger to delivered composite mass without counting the matrix area twice. Supplier kiss-cutting leaves the liner intact; no onsite coating or kiss-cutting is presumed. The paper-label candidate does not establish the identity and reference-mass inclusion of the whole delivered liner-backed sheet, so its UUID stays unresolved."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_parts divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - china4u-sticker
+                - sunnywell-sticker
+                - basf-psa
+            ranges: []
+        - row_id: content_sheets
+          role: "Offset-printed sheets"
+          name: "Offset-printed sheets"
+          flow_type: "product"
+          flow_ref:
+            uuid: "aa6d7b70-e247-4651-bd5f-692e988aebd7"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Receive already printed non-adhesive coated-paper content sheets, before folding/binding. Verify conventional sheetfed wet-offset printing and complete ink setting at handoff. The selected press-stage intermediate is not the finished book and is not an in-plant-only transfer record. Record furnish, coating, ink, moisture, dimensions and actual supplier background."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_parts divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - china4u-sticker
+                - sunnywell-sticker
+            ranges: []
+        - row_id: cover_sheets
+          role: "Printed Matter"
+          name: "Printed Matter"
+          flow_type: "product"
+          flow_ref:
+            uuid: "a07593ed-90ed-4236-b90d-7a41ec14871c"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Receive one printed flexible coated-paperboard cover. Declare any supplied protective layer, its chemistry, dry retained mass and supplying process. The broad mechanical-print identity contains the physical paper-cover subset. Its full comment discusses postal printed-matter fee conventions and paper-3D prototypes; neither is a postal-service flow, a required prototype route or evidence of this supplier recipe. It does not establish any particular laminate/varnish provider."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_parts divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - china4u-sticker
+                - sunnywell-sticker
+            ranges: []
+        - row_id: stitch_wire
+          role: "Steel Wire"
+          name: "Steel Wire"
+          flow_type: "product"
+          flow_ref:
+            uuid: "62bb3717-f62c-43e0-baca-46a1e6f847c4"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Receive non-alloy steel wire for metal staples formed along the folded spine. Record diameter, grade, coating and retained/cut-end masses. Broad steel-wire identity is conditional on actual non-alloy steel composition; no hot-dip/quench route, zinc percentage or recycled content is assumed. Coating/grade/provider compatibility remains a separate link requirement."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_parts divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_parts
+              source_ids:
+                - china4u-sticker
+                - sunnywell-sticker
+            ranges: []
+        - row_id: electricity
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Meter actual grid-average AC below 1 kV for receiving, collation/folding, stitching, trimming, dust collection, compressed air and packing. This selected flow specifies location of supply CN; use it only for a documented CN supply. Other countries or voltages require a separately verified replacement, not an assumed geographic substitution. Require the actual grid/year/location and loss boundary; neither hydro-only supply nor a voltage-transformation service replaces consumed grid electricity."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_energy divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids: []
+            ranges: []
+        - row_id: carton
+          role: "Complete outgoing corrugated transport carton"
+          name: "Complete outgoing corrugated transport carton"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Weigh the actual empty corrugated transport carton, including supplied joints, separately from net book mass. Record material/grade, moisture, closing configuration and provider. Actual separate closure tape, film, pallet or labels require their own cards; no generic packaging percentage is assigned. This is one complete container, not unconverted board or only joint adhesive. The available box UUID fixes primary/recycled fibre fractions not established for this construction; no compatible unrestricted complete-container UUID is confirmed."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_parts divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_parts
+              source_ids: []
+            ranges: []
+        - row_id: incoming_carton
+          role: "Incoming complete corrugated supplier carton"
+          name: "Incoming complete corrugated supplier carton"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional one complete corrugated carton received around supplied sheet components. Weigh its actual material, moisture, joints and contamination separately from the supplied component mass. Account for stocks, supplier returns, reuse into outgoing packing and segregated discard. If its supply burden is already included in the sheet provider, retain this physical exchange and reconcile that inclusion without charging a second production burden. No unrestricted compatible complete-container UUID is confirmed; a board or fixed-fibre-fraction box is not a substitute."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_parts divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_parts
+              source_ids: []
+            ranges: []
+        - row_id: lubricating_oil
+          role: "Mineral lubricating oil for finishing machinery"
+          name: "Mineral lubricating oil for finishing machinery"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional mineral lubricating oil actually consumed in finishing-machine maintenance. Measure withdrawals, returns and retained machine stock by grade. A total-synthesis lubricating-oil record with a petroleum-refining comment is not accepted for this mineral-oil identity; no general oil recipe or dose is assumed."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_maintenance divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: finished_book
+          role: "Printed Matter"
+          name: "Printed Matter"
+          flow_type: "product"
+          flow_ref:
+            uuid: "a07593ed-90ed-4236-b90d-7a41ec14871c"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Accepted complete saddle-stitched sticker activity book. Include cover/content pages, stickers, retained PSA/ink/finishes, release liners, delivered matrix, moisture and staple wire in net reference mass. Exclude transport carton and rejects. Broad mechanically printed paper identity contains this subset without an opposing route/material restriction; The full native comment discusses postal printed-matter fee conventions and paper-3D prototypes. Its product type, paper-print route, factory state, Mass reference and classification jointly support this physical subset; neither comment establishes postal service or a prototype process. No background process is inferred from identity. There is one final product output only."
+          amount:
+            expression: "1 kg."
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              collection_protocol_id: cp_output
+              source_ids:
+                - china4u-sticker
+                - sunnywell-sticker
+            ranges: []
+      waste:
+        - row_id: paper_trims
+          role: "waste paper (unspecified)"
+          name: "waste paper (unspecified)"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "f140a5a2-5318-4d06-956f-a87b9c6fda25"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Segregated printed non-adhesive paper/board trimmings, as generated. Broad waste-paper identity is restricted here to this single measured stream; record ink/coating/finish contamination, moisture and actual recipient. No clean-paper recovery yield or recycled-content credit is presumed."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_waste divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - china4u-sticker
+                - sunnywell-sticker
+            ranges: []
+        - row_id: sticker_trims
+          role: "Printed paper acrylic-PSA siliconized-liner composite trimmings"
+          name: "Printed paper acrylic-PSA siliconized-liner composite trimmings"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "One composite offcut stream of the received printed paper/acrylic-PSA/siliconized-paper laminate. Keep actual ink/finish contamination and component fractions. Do not relabel it as clean waste paper, pure adhesive or bare separator-paper scrap; no matching complete-composite UUID is confirmed."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_waste divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - china4u-sticker
+                - sunnywell-sticker
+            ranges: []
+        - row_id: reject_books
+          role: "Rejected assembled paper sticker activity book"
+          name: "Rejected assembled paper sticker activity book"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "One rejected assembled sticker-book stream, retaining its actual paper/adhesive/liner/finish/wire composition. Record units and measured net mass. Internal rework is not an external waste exchange; dismantled separately shipped constituents need distinct cards and a reconciliation to the original reject mass."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_waste divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - china4u-sticker
+                - sunnywell-sticker
+            ranges: []
+        - row_id: wire_scrap
+          role: "Steel scrap, offcuts"
+          name: "Steel scrap, offcuts"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Steel wire cut ends from staple formation at the stitcher, not silicon-wafer cutting wire or assumed incoming-wire straightening waste. The selected cutting-offcut waste identity includes this steel stream and leaves treatment outside its boundary. Record coating, contamination, measured mass and receiving treatment without an assumed recycling credit."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_waste divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - china4u-sticker
+                - sunnywell-sticker
+            ranges: []
+        - row_id: collected_dust
+          role: "Collected printed-paper cutting dust"
+          name: "Collected printed-paper cutting dust"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Separately collected dry printed-paper cutting dust, with actual pigment/mineral/PSA/liner/finish contamination from its capture location. Weigh collector stocks and offsite dispatch. This solid waste is not outdoor particulate release and is not automatically paper-recyclable. No exact powder-state/composition UUID is confirmed."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_waste divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: spent_oil
+          role: "Used lubricating oil"
+          name: "Used lubricating oil"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "55d93375-7f04-4166-b2a2-88ce929051a5"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional used mineral lubricating oil from the documented maintenance grade. The selected record permits petroleum/synthetic used lubricant without prescribing treatment; only this task’s petroleum-based subset is used. Keep contamination, storage change, mass and actual licensed receiving route; no dilution water or solvent is silently included."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_maintenance divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_maintenance
+              source_ids: []
+            ranges: []
+        - row_id: incoming_carton_waste
+          role: "waste paper (unspecified)"
+          name: "waste paper (unspecified)"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "f140a5a2-5318-4d06-956f-a87b9c6fda25"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "One segregated discarded incoming corrugated-paper packaging stream. Record actual polymer/adhesive contamination and recipient; the broad waste-paper identity does not imply clean packaging or a universal 2% loss. Reused cartons remain in physical stocks and are not also counted as new purchases."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_waste divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: pm_fine
+          role: "particles (PM2.5)"
+          name: "particles (PM2.5)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9293-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual dry-cutting particles of nominal aerodynamic size at or below 2.5 micrometres crossing into outdoor air after controls, air subcompartment unspecified. Quantify through cp_air; no default dust factor, indoor-exposure substitution or upper-atmosphere/soil identity is used."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_air divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-method201a-2020
+            ranges: []
+        - row_id: pm_mid
+          role: "particles (PM2.5 - PM10)"
+          name: "particles (PM2.5 - PM10)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9501-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual outdoor fraction above 2.5 and at or below 10 micrometres. Derive only from compatible cumulative PM10 and PM2.5 results or directly recovered fraction masses; never add cumulative PM10 as another emitted row."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_air divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-method201a-2020
+            ranges: []
+        - row_id: pm_coarse
+          role: "particles (> PM10)"
+          name: "particles (> PM10)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a70a-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual outdoor particles above 10 micrometres. Use the corresponding size-fraction mass from a valid sampling train, or total minus PM10 only after matching sampling/recovery/temperature/basis and demonstrating complete compatible total coverage. Unknown coarse fraction remains pending; it is not zero or a correction flow."
+          amount:
+            expression: "Measured attributable campaign exchange through cp_air divided by accepted net book mass; per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-method201a-2020
+            ranges: []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "shared operations"
+    rule: "Use dedicated campaign/stage measurements first. For shared finishing electricity and labour-supported service loads use documented causal machine runtime/load evidence, retaining start-up and reject work. Do not assume page counts, price or mass prove a causal share."
+    source_ids: []
+  - rule_id: a_residual
+    applies_to: "joint burdens"
+    rule: "If subdivision or a justified causal relationship cannot resolve remaining joint burdens, define and justify a separate study allocation with complete physical and value evidence (actual sale quantities, price, currency, price date, valuation boundary and any conversion); keep unallocated totals and shares summing to one. Unknown allocation blocks affected dataset completeness. Physical output is unchanged by these shares."
+    source_ids: []
+  - rule_id: a_waste
+    applies_to: "residues"
+    rule: "Classify recipients using actual contamination and acceptance. Waste does not become a co-product because it is sold or labelled recyclable. Apply declared study recycling/end-of-life rules once, with actual treatment; neither supplier recycled content nor outgoing scrap gives an automatic avoided-burden credit."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_output
+      process_id: "p_assemble"
+      flow_role: "finished_book"
+      record_type: "acceptance weighing"
+      raw_fields: "lot/configuration; accepted count; net book mass; packing tare; moisture; page/liner/matrix/staple composition; acceptance tests"
+      collection_method: "Calibrated net lot weighing excluding removable transport packing; reconcile counts and delivered complete configuration. Count/area QA checks use measured actual book mass, not a catalogue grammage default."
+      unit: "kg"
+      frequency: "each accepted lot"
+      temporal_coverage: "same declared campaign; retain actual dates"
+      site_scope: "one stated site/configuration, suppliers explicitly linked"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, stock reconciliation, original records and uncertainty/limits"
+    - protocol_id: cp_parts
+      process_id: "p_assemble"
+      flow_role: "product inputs"
+      record_type: "material lot records"
+      raw_fields: "SKU/provider; received/returned/opening/closing mass; moisture; sheet area/count; layer assay/coat/liner/matrix/finish; component elemental-carbon assay and fossil/biogenic origin; wire grade; background reference basis; external/internal return sender/receiver; incoming/shipped packing and reuse stock; inlet/outlet air T/P/RH/volume and material conditioning/moisture change"
+      collection_method: "Calibrated scales and reconciled supplier stock/assay records; weigh each received physical component. Use actual moisture/elemental-carbon analyses or matched supplier certificates and carbon-origin records; no fixed carbon fraction or biomass-balance substitution. Reconcile wet/dry/area bases and retain source uncertainty; purchased composites count once, their constituents are upstream decomposition only. Reconcile supplier returns and every stage transfer on both sides. Measure received packing separately even if its supply burden is bundled in the component provider; do not charge it twice. Record shipped packing and closure materials as physical gate outputs outside net reference mass."
+      unit: "kg"
+      frequency: "each lot and inventory change"
+      temporal_coverage: "same declared campaign; retain actual dates"
+      site_scope: "one stated site/configuration, suppliers explicitly linked"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, stock reconciliation, original records and uncertainty/limits"
+    - protocol_id: cp_energy
+      process_id: "p_assemble"
+      flow_role: "electricity"
+      record_type: "stage meter record"
+      raw_fields: "meter/calibration; kWh; stage running/idle/setup; compressor/dust-capture allocation; grid supply country/voltage/year/location/provider; incoming and outgoing energy, stock change and heat dissipation with measurement/estimate uncertainty"
+      collection_method: "Read calibrated submeter and actual shared-meter attribution records; reconcile energy totals and supplier delivered-electricity boundary. No steam or fuel inferred from electrical-property naming. Track electrical work and resulting heat dissipation once; internal compressed air is not another purchased-electricity exchange. Document the physical energy balance and uncertainty; no invented heat quantity or automatic zero for missing losses."
+      unit: "kWh; MJ"
+      frequency: "each shift/campaign"
+      temporal_coverage: "same declared campaign; retain actual dates"
+      site_scope: "one stated site/configuration, suppliers explicitly linked"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, stock reconciliation, original records and uncertainty/limits"
+    - protocol_id: cp_waste
+      process_id: "p_assemble"
+      flow_role: "waste outputs"
+      record_type: "segregated waste ledger"
+      raw_fields: "stream; source stage; kg; opening/closing stock; moisture; paper/ink/coating/PSA/liner/finish/steel contamination; component carbon assay and origin; recipient/treatment; rework status"
+      collection_method: "Segregated calibrated bin/dispatch weighing with recipient evidence. Keep solid collector dust separate from outdoor releases and shipped liner/matrix separate from offsite waste. Reject dismantling and internal rework preserve physical history."
+      unit: "kg"
+      frequency: "each collection/dispatch and stock change"
+      temporal_coverage: "same declared campaign; retain actual dates"
+      site_scope: "one stated site/configuration, suppliers explicitly linked"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, stock reconciliation, original records and uncertainty/limits"
+    - protocol_id: cp_maintenance
+      process_id: "p_assemble"
+      flow_role: "lubricating_oil; spent_oil"
+      record_type: "maintenance lot ledger"
+      raw_fields: "grade/SDS; withdrawals/returns; machine stocks; run hours; spent oil moisture/contamination and recipient"
+      collection_method: "Weigh actual grade withdrawals, retained stocks and separately dispatched used oil; assign causally to campaign equipment work. Non-use requires records; spills/wipes/other grades need separate atomic rows."
+      unit: "kg"
+      frequency: "each maintenance and campaign"
+      temporal_coverage: "same declared campaign; retain actual dates"
+      site_scope: "one stated site/configuration, suppliers explicitly linked"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, stock reconciliation, original records and uncertainty/limits"
+    - protocol_id: cp_air
+      process_id: "p_assemble"
+      flow_role: "pm_fine; pm_mid; pm_coarse"
+      record_type: "emission measurement campaign"
+      raw_fields: "outlet/control; operating hours; air volume T/P wet/dry basis; fractional filter/cyclone masses; blanks/recovery/detection limits; fugitive protocol; aerodynamic cut basis"
+      collection_method: "Use a competent laboratory with documented applicable sampling, calibration, representative operating coverage and unit basis. For dry droplet-free stationary exhaust, Method201A describes filterable particle size cuts; satisfy its complete sampling/temperature/recovery conditions. It is not a fugitive/indoor method or proof of total/condensable coverage. Survey fugitive pathways separately with an independently justified site protocol; unsupported quantities remain unknown."
+      unit: "kg; mg/m3; m3; h"
+      frequency: "representative runs with campaign/control changes"
+      temporal_coverage: "same declared campaign; retain actual dates"
+      site_scope: "one stated site/configuration, suppliers explicitly linked"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, stock reconciliation, original records and uncertainty/limits"
+  calculation_rules:
+    - id: normalize_campaign
+      applies_to: "all inventory rows"
+      rule: "For each row divide its measured net attributable campaign numerator in its declared unit by accepted net complete book mass in kg; no numerical consumption default. Final reference output is 1 kg."
+      inputs:
+        - cp_parts
+        - cp_energy
+        - cp_waste
+        - cp_maintenance
+        - cp_air
+        - cp_output
+      output: "per 1 kg reference flow"
+      source_ids: []
+    - id: physical_reconciliation
+      applies_to: "physical ledgers"
+      rule: "Reconcile opening stock plus received material against accepted complete books, external wastes/releases and closing stock in the same moisture/composition basis. Keep separate water and fossil/biogenic-carbon ledgers; measure changing moisture or add actual elementary moisture exchanges rather than assigning residuals to dust. Account explicitly for external supplier returns, shipped packing and maintenance retained stocks. Distinguish net H2O sorption/desorption from throughflow ambient-air humidity using measured material-water change and inlet/outlet air T/P/RH on matched wet/dry volume bases. Do not treat all exhaust moisture as product evaporation or use dry solids to close a wet-mass balance. Identify actual cross-boundary moisture in its correct direction/phase/medium as separate atomic exchanges before completing a dataset; unknown is not zero. Separately reconcile electrical input, useful work, stored energy and heat dissipation, retaining estimation uncertainty without creating an environmental credit. Set tolerance from actual instrument uncertainty and unresolved terms, never a universal percentage."
+      inputs:
+        - cp_parts
+        - cp_output
+        - cp_waste
+        - cp_maintenance
+        - cp_air
+      output: "unallocated physical balances"
+      source_ids: []
+    - id: particle_intervals
+      applies_to: "pm_fine; pm_mid; pm_coarse"
+      rule: "Use matched campaign/control/sampling bases. PM2.5 is cumulative fine mass; PM2.5–PM10 is PM10 minus PM2.5; >PM10 is directly recovered oversize mass or compatible verified total minus PM10. Reject negative/incompatible differences; never sum PM2.5 and cumulative PM10. Method201A filterable and condensable coverage remain distinct."
+      inputs:
+        - cp_air
+      output: "three disjoint outdoor fractions"
+      source_ids:
+        - epa-method201a-2020
+  data_quality_requirements:
+    - id: dq_parts
+      applies_to: "supplied components"
+      requirement: "Resolve every physical layer/state and amount-compatible supplier stage, including upstream removed matrix/liner and coating/drying water. Missing layer masses, provider unit basis or offsite waste fate prevents a complete linked dataset."
+      evidence: "cp_parts; supplier primary records"
+    - id: dq_acceptance
+      applies_to: "finished_book"
+      requirement: "Retain agreed liner release and separate removable adhesion tests on the specified printed-paper adherend, including PSA grade, dwell/conditioning, peel/residue/fibre damage, liner integrity, configuration and stitching/trim acceptance tests. Manufacturer safety/quality claims are not an actual product test or certification."
+      evidence: "cp_output; actual test records"
+    - id: dq_completeness
+      applies_to: "all rows"
+      requirement: "Retain actual quantities, limits, non-use evidence and named unresolved identities separately. Blank UUID, unknown emission or missing supplier data is not zero or a verified substitute; identity lookup is not dataset quality approval."
+      evidence: "all collection records"
+validation_rules:
+  - rule_id: v_reference
+    applies_to: "finished_book"
+    rule: "Require exactly one final reference output and calibrated liner/matrix-inclusive accepted mass. Match reference amount, inventory denominator, collection aggregation and EN/ZH scope. Missing qualifiers/reference basis fails completeness."
+    source_ids: []
+  - rule_id: v_chain
+    applies_to: "all inputs and wastes"
+    rule: "Check flow type, physical state, route/CAS, official localized names, native reference property/unit group/unit and each row’s provider quantity compatibility. Native region, route, pressure, concentration, composition and phase restrictions are hard matching conditions, not gaps waived by later collection. Broad identity does not excuse an opposing route or omitted liner; unresolved rows need an explicit reviewed physical match before dataset linkage."
+    source_ids: []
+  - rule_id: v_ledgers
+    applies_to: "physical balances and allocation"
+    rule: "Reconcile unallocated mass/water/carbon/energy/internal links, supplier returns, incoming and shipped packing, maintenance and reject/rework/waste stocks before allocation. Check separate burden shares and donor/receiver consistency; actual negative differences or unexplained residuals block affected data acceptance."
+    source_ids: []
+  - rule_id: v_air
+    applies_to: "air releases"
+    rule: "Require disjoint size fractions and correct outdoor medium, actual control/measurement coverage, no duplicated captured solids and no unsupported zero. Preserve unknown >PM10/fugitives/condensables; methods do not themselves prove a measurement was performed."
+    source_ids:
+      - epa-method201a-2020
+  - rule_id: v_boundary
+    applies_to: "scope/provider review"
+    rule: "Reject substituted bare stickers, textbook UUIDs explicitly excluding sticker books, incompatible synthetic media/binding/routes, duplicated supplier stages or untracked onsite extensions. Candidate methodology is not independent scientific approval or accepted CPC mapping."
+    source_ids:
+      - un-cpc3-2025
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Explicit route-matched sticker activity book supply in declared downstream studies"
+  allowed_use: "Only measured documented configuration with complete supplier/treatment links and stated uncertainty; assess additional distribution/use/end-of-life separately"
+  excluded_use: "Whole CPC32690 averages, label-only/bare-sticker substitution, other bindings/materials, safety approval or generic per-book default quantity"
+  required_metadata: "All reference qualifiers; geography/date/technology, supply handoffs, layer masses, moisture, utilities, recipients, allocation and original evidence"
+  required_quality_disclosure: "Coverage/performed/skipped checks; source independence and limits; unresolved identity/provider/quantity; measurement uncertainty and non-use evidence"
+  update_trigger: "Change in paper/PSA/liner/finish/wire/binding/print route, supplier boundary, site/control/meter method, accepted design or better evidence"
+data_sources:
+  - id: "un-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf); PDF/printed149 and152; read2026-10-12"
+    used_for: "Sticker-book exclusion from32292 and32690 residual coordinate; no manufacturing recipe"
+  - id: "sunnywell-sticker"
+    type: "handbook"
+    reference: "[Sunnywell Child Sticker Printing with a Book](https://www.sunnywellprinter.com/child-sticker-printing-with-a-book.html); specific example and surrounding options; read2026-10-12"
+    used_for: "Actual paper sticker booklet/saddle stitching/laminated cover capability; single-producer case, all quantities/prices discarded"
+  - id: "china4u-sticker"
+    type: "handbook"
+    reference: "[Chinaprinting4u Children’s Sticker Book Printing](https://www.chinaprinting4u.com/sticker-book-printing); Paper and Binding sections; read2026-10-12"
+    used_for: "Distinct content/cover/sticker paper components and saddle-stapling capability; not selected recipe/provider proof"
+  - id: "basf-psa"
+    type: "handbook"
+    reference: "[BASF Solutions for Pressure-Sensitive Adhesives](https://www.basf.com/dam/jcr:af4f1f47-5762-36bc-97b9-ab5d4358ec87/basf/www/hk/documents/en/products-industries/dispersions/adhesives/BASF_PSA_brochure_EN.pdf); PDF3 printed3–4, Specialty Paper Label / Books & Publications; read2026-10-12; edition date unstated"
+    used_for: "Independent removable acrylic-dispersion paper-sticker application capability; portfolio guidance, no exact SKU/dose/safety approval"
+  - id: "jrc-paper-bref-2015"
+    type: "official_guidance"
+    reference: "[JRC Production of Pulp, Paper and Board BREF, 2015](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf); 7.1.4 PDF703/printed665, 7.1.10 PDF708/printed670; read2026-10-12"
+    used_for: "Actual upstream paper manufacture/broke/cutting/dust; not binder/printer emission factors or wood-processing data"
+  - id: "epa-offset-ctg-2006"
+    type: "official_guidance"
+    reference: "[EPA Offset Lithographic/Letterpress CTG, September2006](https://www3.epa.gov/airquality/ctg_act/200609_voc_epa453_r-06-002_litho_letterpress_printing.pdf); PDF13/printed7; read2026-10-12"
+    used_for: "Upstream conventional offset absorption/oxidative route versus heatset/radiation route; no historical retention or emission percentages used"
+  - id: "epa-method201a-2020"
+    type: "official_guidance"
+    reference: "[EPA Method201A, October7,2020](https://www.epa.gov/sites/default/files/2019-08/documents/method_201a_0.pdf); sections1–3/PDF1–3; EPA internet copy with its version caveat; read2026-10-12"
+    used_for: "Conditional droplet-free stationary-source filterable-size measurement and limits; no general factor, legal-compliance or fugitive-monitoring claim"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b6ad5611a4e7550faa7b8a9ded9bba0bc3c00bd08b8f1cae0f775f0d8a5ea3b1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7119"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7119
+          line: 65
+          column: 1
+        end:
+          offset: 10887
+          line: 86
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received fully printed/kiss-cut/finished sticker laminate sheets, printed content sheets and cover; steel wire and actual transport carton |\n| starting_condition_role | Supplier-finished-part handoff; prior production linked once, not excluded |\n| product_classification_scope | Paper PSA/liner saddle-stitched activity-book subset only; proposed CPC3.0:32690 narrower |\n| recursive_input_rule | Purchased complete books/reworked books retain their prior-production history; no recursion into own final output. In-plant returns remain internal physical transfers. |\n| upstream_dataset_requirement | Actual paper/pulp/coating, printing, PSA polymer/coating/drying, liner/silicone, kiss-cutting, supplied surface finishes, steel, packing, utility and receiving-treatment providers with compatible amount bases |\n| disclosure | Physical layers/configuration, foreground handoff, supplier routes and amount bases, timing/site, controls, data gaps and downstream study scenarios |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `b_scope` | physical applicability | Require the explicit paper/PSA/paper-liner/stapled activity-book structure; do not substitute a marketing category for construction or assign whole residual coverage. | `un-cpc3-2025`; `china4u-sticker` |\n| `b_foreground` | p_assemble | Include receiving losses, QC/collation/folding/stapling/trimming, actual dust capture, packing, attributed electricity/maintenance and all measured waste/net releases. Printing/coating/laminating/kiss-cutting are supplied stages; onsite occurrence requires explicit scope extension and replacement of corresponding upstream stages. | `sunnywell-sticker`; `china4u-sticker` |\n| `b_upstream` | supplied parts | Include complete actual pulp/paper manufacture and coating, drying/calender/cutting/broke/wastewater; supplied printing ink/plate/wash/energy/emissions; PSA polymer/coat/dry losses; liner silicone and retained finishes. BREF7.1.4/7.1.10 concerns paper mills, not binder factors; wood/plywood sources do not establish paper processing. EPA ink guidance distinguishes supplier routes without prescribing default retained percentages. | `jrc-paper-bref-2015`; `epa-offset-ctg-2006`; `basf-psa` |\n| `b_ledgers` | physical and allocated ledgers | Report one foreground assembly unit with separate stage meters. Internal transfers match at both ends in mass, moisture and composition. Keep unallocated material/water/fossil-and-biogenic-carbon and energy balances separate from allocated environmental burdens; never multiply physical co-product output by allocation shares. Retained delivered liner/matrix is product, not site waste. Include incoming supplier packing, shipment packing, returns and maintenance stocks in whole-site physical ledgers. Match supplier returns at both ends; they are not consumption or automatically waste, but their attributable transport, inspection and handling remain. Shipped packing leaves the physical gate while remaining outside net book reference mass. Reuse moves existing packing stock; never book it again as a new carton purchase. |  |\n| `b_releases` | nature boundary | Distinguish collected dust from outdoor releases and filterable fractions from cumulative/condensable PM. Include fugitive releases using a site-specific valid protocol; stack Method201A cannot measure open-room exposure or be extended to droplet-laden exhaust. Add actual moisture exchange and other emissions as individually identified exchanges; do not force a mass residual into PM. Keep actual upstream/treatment biogenic CO2 in LCI even if a climate reporting metric excludes it. | `epa-method201a-2020` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 277
+              line: 9
+              column: 1
+            end:
+              offset: 368
+              line: 9
+              column: 92
+          text: "# Dry assembly of saddle-stitched paper sticker activity books from supplied printed sheets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7119
+              line: 65
+              column: 1
+            end:
+              offset: 7140
+              line: 65
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31583"
+      family: "allocation"
+      span:
+        start:
+          offset: 31583
+          line: 395
+          column: 1
+        end:
+          offset: 32818
+          line: 403
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `a_subdivide` | shared operations | Use dedicated campaign/stage measurements first. For shared finishing electricity and labour-supported service loads use documented causal machine runtime/load evidence, retaining start-up and reject work. Do not assume page counts, price or mass prove a causal share. |  |\n| `a_residual` | joint burdens | If subdivision or a justified causal relationship cannot resolve remaining joint burdens, define and justify a separate study allocation with complete physical and value evidence (actual sale quantities, price, currency, price date, valuation boundary and any conversion); keep unallocated totals and shares summing to one. Unknown allocation blocks affected dataset completeness. Physical output is unchanged by these shares. |  |\n| `a_waste` | residues | Classify recipients using actual contamination and acceptance. Waste does not become a co-product because it is sold or labelled recyclable. Apply declared study recycling/end-of-life rules once, with actual treatment; neither supplier recycled content nor outgoing scrap gives an automatic avoided-burden credit. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 277
+              line: 9
+              column: 1
+            end:
+              offset: 368
+              line: 9
+              column: 92
+          text: "# Dry assembly of saddle-stitched paper sticker activity books from supplied printed sheets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31583
+              line: 395
+              column: 1
+            end:
+              offset: 31623
+              line: 395
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41989"
+      family: "validation"
+      span:
+        start:
+          offset: 41989
+          line: 432
+          column: 1
+        end:
+          offset: 43885
+          line: 442
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `v_reference` | finished_book | Require exactly one final reference output and calibrated liner/matrix-inclusive accepted mass. Match reference amount, inventory denominator, collection aggregation and EN/ZH scope. Missing qualifiers/reference basis fails completeness. |  |\n| `v_chain` | all inputs and wastes | Check flow type, physical state, route/CAS, official localized names, native reference property/unit group/unit and each row’s provider quantity compatibility. Native region, route, pressure, concentration, composition and phase restrictions are hard matching conditions, not gaps waived by later collection. Broad identity does not excuse an opposing route or omitted liner; unresolved rows need an explicit reviewed physical match before dataset linkage. |  |\n| `v_ledgers` | physical balances and allocation | Reconcile unallocated mass/water/carbon/energy/internal links, supplier returns, incoming and shipped packing, maintenance and reject/rework/waste stocks before allocation. Check separate burden shares and donor/receiver consistency; actual negative differences or unexplained residuals block affected data acceptance. |  |\n| `v_air` | air releases | Require disjoint size fractions and correct outdoor medium, actual control/measurement coverage, no duplicated captured solids and no unsupported zero. Preserve unknown >PM10/fugitives/condensables; methods do not themselves prove a measurement was performed. | `epa-method201a-2020` |\n| `v_boundary` | scope/provider review | Reject substituted bare stickers, textbook UUIDs explicitly excluding sticker books, incompatible synthetic media/binding/routes, duplicated supplier stages or untracked onsite extensions. Candidate methodology is not independent scientific approval or accepted CPC mapping. | `un-cpc3-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 277
+              line: 9
+              column: 1
+            end:
+              offset: 368
+              line: 9
+              column: 92
+          text: "# Dry assembly of saddle-stitched paper sticker activity books from supplied printed sheets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41989
+              line: 432
+              column: 1
+            end:
+              offset: 42011
+              line: 432
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7119"
+      source_span:
+        start:
+          offset: 8280
+          line: 80
+          column: 1
+        end:
+          offset: 8523
+          line: 80
+          column: 244
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_foreground"
+      identity_kind: "explicit"
+      unit_id: "normative_7119"
+      source_span:
+        start:
+          offset: 8524
+          line: 81
+          column: 1
+        end:
+          offset: 8930
+          line: 81
+          column: 407
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_upstream"
+      identity_kind: "explicit"
+      unit_id: "normative_7119"
+      source_span:
+        start:
+          offset: 8931
+          line: 82
+          column: 1
+        end:
+          offset: 9457
+          line: 82
+          column: 527
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_ledgers"
+      identity_kind: "explicit"
+      unit_id: "normative_7119"
+      source_span:
+        start:
+          offset: 9458
+          line: 83
+          column: 1
+        end:
+          offset: 10338
+          line: 83
+          column: 881
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_releases"
+      identity_kind: "explicit"
+      unit_id: "normative_7119"
+      source_span:
+        start:
+          offset: 10339
+          line: 84
+          column: 1
+        end:
+          offset: 10885
+          line: 84
+          column: 547
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_31583"
+      source_span:
+        start:
+          offset: 31696
+          line: 399
+          column: 1
+        end:
+          offset: 32007
+          line: 399
+          column: 312
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_31583"
+      source_span:
+        start:
+          offset: 32008
+          line: 400
+          column: 1
+        end:
+          offset: 32472
+          line: 400
+          column: 465
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_31583"
+      source_span:
+        start:
+          offset: 32473
+          line: 401
+          column: 1
+        end:
+          offset: 32816
+          line: 401
+          column: 344
+    - pointer: "/validation_rules/0"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_41989"
+      source_span:
+        start:
+          offset: 42084
+          line: 436
+          column: 1
+        end:
+          offset: 42360
+          line: 436
+          column: 277
+    - pointer: "/validation_rules/1"
+      rule_id: "v_chain"
+      identity_kind: "explicit"
+      unit_id: "normative_41989"
+      source_span:
+        start:
+          offset: 42361
+          line: 437
+          column: 1
+        end:
+          offset: 42860
+          line: 437
+          column: 500
+    - pointer: "/validation_rules/2"
+      rule_id: "v_ledgers"
+      identity_kind: "explicit"
+      unit_id: "normative_41989"
+      source_span:
+        start:
+          offset: 42861
+          line: 438
+          column: 1
+        end:
+          offset: 43235
+          line: 438
+          column: 375
+    - pointer: "/validation_rules/3"
+      rule_id: "v_air"
+      identity_kind: "explicit"
+      unit_id: "normative_41989"
+      source_span:
+        start:
+          offset: 43236
+          line: 439
+          column: 1
+        end:
+          offset: 43548
+          line: 439
+          column: 313
+    - pointer: "/validation_rules/4"
+      rule_id: "v_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_41989"
+      source_span:
+        start:
+          offset: 43549
+          line: 440
+          column: 1
+        end:
+          offset: 43883
+          line: 440
+          column: 335
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7119"
+      source_span:
+        start:
+          offset: 7119
+          line: 65
+          column: 1
+        end:
+          offset: 7140
+          line: 65
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7119"
+      source_span:
+        start:
+          offset: 7168
+          line: 69
+          column: 1
+        end:
+          offset: 8207
+          line: 76
+          column: 166
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31583"
+      source_span:
+        start:
+          offset: 31583
+          line: 395
+          column: 1
+        end:
+          offset: 31623
+          line: 395
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41989"
+      source_span:
+        start:
+          offset: 41989
+          line: 432
+          column: 1
+        end:
+          offset: 42011
+          line: 432
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b6ad5611a4e7550faa7b8a9ded9bba0bc3c00bd08b8f1cae0f775f0d8a5ea3b1"
+  generated_content_sha256: "sha256:116b821a422cb19e343c0dcb8c6105f95b222c6b8566d3ce6bf86697d124299e"

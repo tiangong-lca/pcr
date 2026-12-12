@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import proof from '../../../docs/reviews/pr170-cpc54-20261129/retained-routes.json' with {type:'json'};
 import published from '../compatibility/published-chapters.json' with {type:'json'};
@@ -15,11 +15,12 @@ test('CPC54 scoped coalescing retains every prior route and anchor identity', ()
  const retained = published.entries.filter(row => prior.has(row.from));
  assert.equal(retained.length, prior.size);
  assert.equal(digest(retained.map(({from,anchor}) => ({from,anchor}))), proof.prior.fromAndAnchorSha256);
- assert.equal(digest(published.identityMoves), proof.prior.identityMovesSha256);
+ // This historical proof owns the prior roots; later restorations have their own contract tests.
+ assert.equal(digest(published.identityMoves.filter(row => prior.has(row.from))), proof.prior.identityMovesSha256);
  assert.equal(digest(anchors.requirements.filter(row => prior.has(row.from))), proof.prior.anchorRequirementsSha256);
 });
 test('all23 scoped logical routes retain their full anchor set and exact source bytes', () => {
- const root = execFileSync('git', ['rev-parse','--show-toplevel'], {encoding:'utf8'}).trim();
+ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
  const rows = proof.rows.flatMap(row => row.aliases);
  assert.equal(rows.length, 23); assert.equal(new Set(rows.map(row => row.from)).size, 23);
  assert.equal(proof.baselineCommit, '688225dd772e78a00e912c1e9afb2f807db2b733');

@@ -1,37 +1,131 @@
 schema_version: 1
-id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.pulp-paper-and-paper-products-printed-matter-and-related-articles.maps-and-hydrographic-or-similar-charts-of-all-kinds-including-atlases-wall-maps-topogr-c3cb3da7
+id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.pulp-paper-and-paper-products-printed-matter-and-related-articles.maps-and-hydrographic-or-similar-charts-of-all-kinds-including-atlases-wall-maps-topogr-c3cb3da7"
+version: "0.1.0"
 title:
-  en-US: "Maps and hydrographic or similar charts of all kinds, including atlases, wall maps, topographical plans and globes, printed other than book form"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Paper-gore-mounted rigid terrestrial globes"
+  zh-CN: "纸瓣贴裱刚性实物地球仪"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "other-transportable-goods-except-metal-products-machinery-and-equipment"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  en-US: "canonical"
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "32510"
     title: "Maps and hydrographic or similar charts of all kinds, including atlases, wall maps, topographical plans and globes, printed other than book form"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  independent_methodology_review: "pending; author has not obtained independent scientific review or publication approval"
+  semantic_boundary_decision: "Rigid sphere plus wet paper-gore mounting, brush watercolour and protective finishing and wooden bearing stand assembly; CPC32510 is mixed in physical forms, so the mapping covers only this narrower subset. Book-form atlases, planar maps and other globe routes are excluded. New semantic identity retains the old mixed-leaf scaffold untouched. Current classification decisions are governed by classifications/mappings/cpc-3.0-to-pcr.yaml and its acceptance.decision_ref ADRs; methodology and translation review remain separate."
+  adjacent_method_assessment: "Adhesive-bound paper books, coldset cut-fold newspapers and heatset stitched periodicals share paper/printing accounting but do not cover rigid spherical wet paper-gore mounting, brush finish and the complete globe/stand. This comparison establishes the physical product boundary only; it does not establish the availability or approval of an adjacent PCR."
+  reference_identity:
+    flow_uuid: "ffbb7718-2cb6-4962-8dd4-93ef71ac9e0c"
+    scope: "Broad finished non-book maps/charts record explicitly includes globes; no contradictory material or manufacturing-route restriction. Used only with this PCR rigid mounted-paper terrestrial-globe qualifiers."
+    localized_name_note: "Official Chinese baseName is retained verbatim, including its broad atlas and planar-sphere wording; the PCR physical qualifiers control actual scope."
+    quantity_background_compatibility: "Mass/kg identity is verified; actual net complete globe mass, configuration and provider coverage must be collected, not inferred from the UUID."
+  unresolved_flow_rows:
+    - "sphere_shell"
+    - "globe_stand"
+    - "clean_cloth"
+    - "flight_case"
+    - "waste_adhesive"
+    - "waste_watercolour"
+    - "waste_varnish"
+  unresolved_identity_details:
+    sphere_shell: "No exact compatible prepared rigid globe sphere flow established by bounded search. Require actual substrate/resin/filler, geometry, cure state, coatings, mass and supplier. Sources establish a rigid spherical support, not a universal hollow/two-hemisphere construction; no hollow or joined-hemisphere default is required."
+    globe_stand: "No candidate established compatible complete physical identity for this row after successful bounded search. One complete supplied wooden stand including its actual bearing supports, finish and fasteners. Record species, material masses, finishes and supplier fabrication. It is not bare timber, furniture in general or a set of amusement-equipment modules; do not add components already included in a complete stand background."
+    clean_cloth: "No candidate established compatible complete physical identity for this row after successful bounded search. Conditional fresh cotton cloth used for wiping tools. Record fibre, grade, dry mass, reuse cycles and cleaning route. The otherwise cotton-named record is hard-qualified as water treatment chemical and is rejected for this role."
+    flight_case: "No candidate established compatible complete physical identity for this row after successful bounded search. One complete supplied fitted flight case including the actual lining and cushioning. Obtain material/BOM, gross and tare mass, supplier fabrication and delivery. A plane, generic glass product, wooden crate or standalone foam is not this case. Case manufacture is background; case mass is excluded from reference globe mass."
+    waste_adhesive: "No candidate established compatible complete physical identity for this row after successful bounded search. One segregated spent glue formulation; collect wet mass, carrier/solid/species fractions, stock change and actual recipient. Do not merge tool-wash water or contaminated cloth into this row, or treat unused returned stock as waste."
+    waste_watercolour: "No candidate established compatible complete physical identity for this row after successful bounded search. One segregated spent watercolour formulation; collect wet mass, carrier/solid/species fractions, stock change and actual recipient. Do not merge tool-wash water or contaminated cloth into this row, or treat unused returned stock as waste."
+    waste_varnish: "No candidate established compatible complete physical identity for this row after successful bounded search. One segregated spent varnish formulation; collect wet mass, carrier/solid/species fractions, stock change and actual recipient. Do not merge tool-wash water or contaminated cloth into this row, or treat unused returned stock as waste."
+  provider_basis_debts:
+    - "Every actual supplied shell, printed paper, glue, paint, finish, stand, utility, case and outgoing waste needs a compatible provider and documented physical/reference basis. Identity search does not produce a complete dataset."
+    - "The declared prepared-component start is an explicit foreground handoff. Producer sources describe in-house sphere/printing/base steps and do not demonstrate purchased sourcing. Any earlier steps at the reporting factory require foreground expansion rather than omission or duplicate upstream burdens."
+    - "Unknown shell chemistry, adhesive solids/binder, paint colour formulations and clear-finish solvents/cure remain actual-data collection requirements; no producer recipe is invented."
+    - "Conditional ethanol/isopropanol/acetone rows do not demonstrate their use or positive releases at the producer. Every other actual species needs an additional atomic measured row; unresolved organic remainder is an incompleteness finding."
+    - "Selected elementary flows use outdoor-air unspecified. Record actual outdoor subcompartment and choose a matching verified flow when a more specific route is known; never substitute indoor exposure, long-term air or liquid discharge."
+  rejected_identity_constraints:
+    - "Cotton fabric f8292a12 has water-treatment-chemical route; not adopted for wiping cloth."
+    - "Acrylic varnish56a0ef1c specifies water-free87.5% solution and is not generic protective globe varnish; architectural water-based paint47411f13 does not establish artist watercolour."
+    - "Hong-Kong volume-reference tapwater3a8411b6 is not the selected generic Mass-reference treated-water record; its secondary1000kg/m3 screening conversion is not a field density."
+    - "Plastic Printed Matter e1380a96 is not printed paper. Glass beads/optical sphere segments/helmet shells are not globe spheres; flightcase searches returned aircraft identities, not packing cases."
+    - "Paper-mill or manganese-slag wastewater, sludge, waste solvent and kiln dust do not replace this factory specific washwater, contaminated cloth or cutting dust."
+  quantity_policy: "No default sphere mass, paper moisture, material recipe, yield/loss, drying energy, retention/emission factor, reuse count or lifetime. Reference normalization and traceable unit conversions alone are fixed."
+  controller_review:
+    scope: "Independent full bilingual, actual-original-source and native UUID/property/unit review with bounded four-file repair"
+    scientific_approval: false
+    mapping_accepted: false
+    assembly_boundary_decision: "Separable wet paper-mounting, watercolour/finish and whole stand-fitting unit is methodologically distinct; complete source-maker LCI additionally requires quantified linked sphere preparation, cartography/printing and wood/metal stand fabrication with actual inventories and conserved same-site handoffs. No fictitious purchases, omitted in-house stages or later-extension promises establish completeness."
+    source_method_limits: "Producer proves watercolour, resin/varnish finish and drying, not exact varnish brush method, formula, cure chemistry or drying energy. Actual selected application and drying route must be confirmed before use."
+    electricity_geography_debt: "50657322 raw CN supply and <1kV consumption/grid-average route retained. Actual site/country/year/provider, voltage and loss boundary must be compatible before background linkage; maker London location does not establish CN electricity supply."
+  conditional_identity_links:
+    - row_id: "watercolour"
+      uuid: "59808a77-a33c-493f-8e5f-c0eb3e837943"
+      qualification_EN: "The broad Coating identity includes decorative paints and protective lacquers across supplied phases; use only for this one complete actual formulation, with full supplier composition/SDS, phase, carrier/water/solids, actual application and compatible provider reference mass. It is not a pure pigment/resin or an architectural/UV/baked formulation default. Keep different formulations as separate exchanges and application charge, retention, stocks, returns and waste as distinct measured accounts."
+      qualification_ZH: "广义涂层身份包含不同供货相态的装饰涂料和保护清漆；仅用于这一实际完整配方，须有供方完整组成/SDS、相态、载体/水/固体、真实施涂及相容供方参考质量。不是纯颜料/树脂，也不默认建筑/UV/烘烤配方。不同配方各列交换，施涂领用、留存、存量、退料及废料分账实测。"
+    - row_id: "clear_varnish"
+      uuid: "59808a77-a33c-493f-8e5f-c0eb3e837943"
+      qualification_EN: "The broad Coating identity includes decorative paints and protective lacquers across supplied phases; use only for this one complete actual formulation, with full supplier composition/SDS, phase, carrier/water/solids, actual application and compatible provider reference mass. It is not a pure pigment/resin or an architectural/UV/baked formulation default. Keep different formulations as separate exchanges and application charge, retention, stocks, returns and waste as distinct measured accounts."
+      qualification_ZH: "广义涂层身份包含不同供货相态的装饰涂料和保护清漆；仅用于这一实际完整配方，须有供方完整组成/SDS、相态、载体/水/固体、真实施涂及相容供方参考质量。不是纯颜料/树脂，也不默认建筑/UV/烘烤配方。不同配方各列交换，施涂领用、留存、存量、退料及废料分账实测。"
+    - row_id: "spent_cloth"
+      uuid: "851fd235-5a89-4cf9-b7da-5c278ed1dcbb"
+      qualification_EN: "The broad industrial solid-waste identity applies only to this independently received actual solid stream. Verify the named stage, whole handoff mass, dry solids/moisture, full shell/paper/ink/glue/finish/cloth/stand composition as applicable, contamination and actual recipient acceptance/treatment. Keep separate streams and constituents as subledgers without exporting them twice; no hazard class, clean/recycled grade, disposal route or credit is inferred. Separately drained liquid needs its own actual stream."
+      qualification_ZH: "广义工业固废身份仅用于这一实际独立接收的固体物流。核实具名阶段、交接整质量、干固体/水分、适用的完整球壳/纸/油墨/胶/封护/布/底座组成、污染及实际接收方接纳/处理。各股物流分开，组分作分账而不重复外移；不推定危险类别、清洗/再生等级、处置路线或信用。单独排出的液体须另有真实物流。"
+    - row_id: "rejected_shell"
+      uuid: "851fd235-5a89-4cf9-b7da-5c278ed1dcbb"
+      qualification_EN: "The broad industrial solid-waste identity applies only to this independently received actual solid stream. Verify the named stage, whole handoff mass, dry solids/moisture, full shell/paper/ink/glue/finish/cloth/stand composition as applicable, contamination and actual recipient acceptance/treatment. Keep separate streams and constituents as subledgers without exporting them twice; no hazard class, clean/recycled grade, disposal route or credit is inferred. Separately drained liquid needs its own actual stream."
+      qualification_ZH: "广义工业固废身份仅用于这一实际独立接收的固体物流。核实具名阶段、交接整质量、干固体/水分、适用的完整球壳/纸/油墨/胶/封护/布/底座组成、污染及实际接收方接纳/处理。各股物流分开，组分作分账而不重复外移；不推定危险类别、清洗/再生等级、处置路线或信用。单独排出的液体须另有真实物流。"
+    - row_id: "contaminated_gore"
+      uuid: "851fd235-5a89-4cf9-b7da-5c278ed1dcbb"
+      qualification_EN: "The broad industrial solid-waste identity applies only to this independently received actual solid stream. Verify the named stage, whole handoff mass, dry solids/moisture, full shell/paper/ink/glue/finish/cloth/stand composition as applicable, contamination and actual recipient acceptance/treatment. Keep separate streams and constituents as subledgers without exporting them twice; no hazard class, clean/recycled grade, disposal route or credit is inferred. Separately drained liquid needs its own actual stream."
+      qualification_ZH: "广义工业固废身份仅用于这一实际独立接收的固体物流。核实具名阶段、交接整质量、干固体/水分、适用的完整球壳/纸/油墨/胶/封护/布/底座组成、污染及实际接收方接纳/处理。各股物流分开，组分作分账而不重复外移；不推定危险类别、清洗/再生等级、处置路线或信用。单独排出的液体须另有真实物流。"
+    - row_id: "mounted_sphere_reject"
+      uuid: "851fd235-5a89-4cf9-b7da-5c278ed1dcbb"
+      qualification_EN: "The broad industrial solid-waste identity applies only to this independently received actual solid stream. Verify the named stage, whole handoff mass, dry solids/moisture, full shell/paper/ink/glue/finish/cloth/stand composition as applicable, contamination and actual recipient acceptance/treatment. Keep separate streams and constituents as subledgers without exporting them twice; no hazard class, clean/recycled grade, disposal route or credit is inferred. Separately drained liquid needs its own actual stream."
+      qualification_ZH: "广义工业固废身份仅用于这一实际独立接收的固体物流。核实具名阶段、交接整质量、干固体/水分、适用的完整球壳/纸/油墨/胶/封护/布/底座组成、污染及实际接收方接纳/处理。各股物流分开，组分作分账而不重复外移；不推定危险类别、清洗/再生等级、处置路线或信用。单独排出的液体须另有真实物流。"
+    - row_id: "complete_globe_reject"
+      uuid: "851fd235-5a89-4cf9-b7da-5c278ed1dcbb"
+      qualification_EN: "The broad industrial solid-waste identity applies only to this independently received actual solid stream. Verify the named stage, whole handoff mass, dry solids/moisture, full shell/paper/ink/glue/finish/cloth/stand composition as applicable, contamination and actual recipient acceptance/treatment. Keep separate streams and constituents as subledgers without exporting them twice; no hazard class, clean/recycled grade, disposal route or credit is inferred. Separately drained liquid needs its own actual stream."
+      qualification_ZH: "广义工业固废身份仅用于这一实际独立接收的固体物流。核实具名阶段、交接整质量、干固体/水分、适用的完整球壳/纸/油墨/胶/封护/布/底座组成、污染及实际接收方接纳/处理。各股物流分开，组分作分账而不重复外移；不推定危险类别、清洗/再生等级、处置路线或信用。单独排出的液体须另有真实物流。"
+    - row_id: "aqueous_tool_wash"
+      uuid: "bdfc32cf-8028-40a8-a2e4-2d73422ece34"
+      qualification_EN: "The broad industrial liquid-waste identity applies only to this one actual whole wet liquid stream sent to its named receiver. Verify handoff phase, water/ethanol/other species and suspended solids as applicable, measured whole wet mass or volume with representative measured density, stocks and acceptance/treatment. It is neither pure solvent mass nor an environmental release; H2O and contaminant subledgers do not create a second external exchange. No hazard class, receiver route or credit is defaulted."
+      qualification_ZH: "广义工业废液身份仅用于这一移交具名接收方的实际整湿液体物流。核实交接相态、适用水/乙醇/其他物种及悬浮固体、整湿实测质量或体积及具代表性实测密度、存量及接纳/处理。不是纯溶剂质量或环境排放；H2O与污染组分分账不产生第二次对外交换。不默认危险类别、接收路线或信用。"
+    - row_id: "spent_ethanol"
+      uuid: "bdfc32cf-8028-40a8-a2e4-2d73422ece34"
+      qualification_EN: "The broad industrial liquid-waste identity applies only to this one actual whole wet liquid stream sent to its named receiver. Verify handoff phase, water/ethanol/other species and suspended solids as applicable, measured whole wet mass or volume with representative measured density, stocks and acceptance/treatment. It is neither pure solvent mass nor an environmental release; H2O and contaminant subledgers do not create a second external exchange. No hazard class, receiver route or credit is defaulted."
+      qualification_ZH: "广义工业废液身份仅用于这一移交具名接收方的实际整湿液体物流。核实交接相态、适用水/乙醇/其他物种及悬浮固体、整湿实测质量或体积及具代表性实测密度、存量及接纳/处理。不是纯溶剂质量或环境排放；H2O与污染组分分账不产生第二次对外交换。不默认危险类别、接收路线或信用。"
+    - row_id: "collected_paper_dust"
+      uuid: "2a6c9b60-a075-45ec-b611-c3b4dd255935"
+      qualification_EN: "Use this broad collected industrial-dust Waste identity only for actual captured printed-paper dust, with named cutting/collector stage, measured whole handoff mass, dry solids/moisture, ink/finish contamination, stocks and actual receiver compatibility. Dry solids are a subledger, not a replacement for delivered whole mass. No elementary air emission, boiler/sawmill source, default factor or recycling credit is inferred."
+      qualification_ZH: "广义已收工业粉尘废物身份仅用于实际收集印刷纸粉尘，须有具名裁切/收尘阶段、交接整实测质量、干固体/水分、油墨/整理污染、存量与真实接收相容性。干固体是组分分账，不替代交付整质量。不推定空气基本流、锅炉/锯木来源、默认因子或回收信用。"
+  classification_mapping_authority: Current classification decisions are governed by classifications/mappings/cpc-3.0-to-pcr.yaml and its acceptance.decision_ref ADRs; methodology and translation review remain separate.
+updated_at_utc: "2026-10-12T04:32:50.923Z"

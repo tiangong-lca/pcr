@@ -194,9 +194,9 @@ function massMethod(value: string): "supported" | "incomplete" | "unsupported" {
   const parts = clauses(value);
   const operation = parts[0] ?? "";
   const weighing = /^Weigh (?:the )?accepted (?:complete |finished )?(?:baler|machine|unit) (?:on|using) a calibrated (?:platform )?scale(?:, excluding transport packaging)?$/iu.test(operation) ||
-    /^(?:使用|采用)经校准的秤称量已验收的(?:完整|成品)(?:打捆机|机器|设备)(?:,排除运输包装)?$/u.test(operation);
+    /^(?:使用|采用)经校准的秤称量已验收的(?:完整|成品)(?:打捆机|机器|设备|单元)(?:,排除运输包装)?$/u.test(operation);
   const records = /^Use (?:traceable|controlled) (?:weighing|acceptance) records for the accepted (?:complete |finished )?(?:baler|machine|unit) of the same configuration$/iu.test(operation) ||
-    /^(?:使用|采用)(?:可追溯|受控)的(?:称重|验收质量)记录核对同一配置的验收(?:打捆机|机器|设备)$/u.test(operation);
+    /^(?:使用|采用)(?:可追溯|受控)的(?:称重|验收质量)记录核对同一配置的验收(?:打捆机|机器|设备|单元)$/u.test(operation);
   const qualifiers = parts.slice(1).every((part) =>
     /^reconcile the (?:same|exact|matching) configuration and acceptance record$/iu.test(part) ||
     /^核对(?:同一|相同|确切)配置和验收记录$/u.test(part),
@@ -235,7 +235,7 @@ function massDefinition(parsed: Partial<PcrMarkdownProjection>): MassDefinition 
     rawFields.some((field) => /^(?:accepted net mass|net accepted mass|验收净质量|净验收质量)(?:\s*M)?$/iu.test(field));
   let method = protocol && unit(protocol.unit) === "kg" && fieldsComplete && aggregation ? massMethod(protocol.collection_method) : "incomplete";
   const aggregationSupported = supportedMassDeclaration(aggregation) ||
-    /^(?:accepted net mass|net accepted mass) per (?:machine|baler|unit)$/u.test(aggregation) || /^每台验收净质量$/u.test(aggregation);
+    /^(?:accepted net mass|net accepted mass) per (?:machine|baler|unit)$/u.test(aggregation) || /^(?:每台验收净质量|每个验收单元净质量)$/u.test(aggregation);
   if (method === "supported" && !aggregationSupported) method = "unsupported";
   return {
     valid: method === "supported",

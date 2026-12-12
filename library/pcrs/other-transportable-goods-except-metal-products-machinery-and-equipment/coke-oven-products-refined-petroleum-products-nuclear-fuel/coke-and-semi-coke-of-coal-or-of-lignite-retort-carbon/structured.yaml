@@ -1,10 +1,2190 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "33110"
-  title: "Coke and semi-coke of coal, or of lignite; retort carbon"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.coke-oven-products-refined-petroleum-products-nuclear-fuel.coke-and-semi-coke-of-coal-or-of-lignite-retort-carbon"
+  classification_refs: "CPC 3.0 33110; narrower; context only, independent acceptance required"
+  covered_products: "wet-quenched blast-furnace coal coke; all actual companion products retained"
+  excluded_products: "petroleum coke; peat/lignite coke; semi-coke; retort carbon; foundry coke; dry-quench and non-recovery routes"
+  representative_product: "screened blast-furnace coke in bulk at the coking-plant dispatch gate"
+  production_route: "coal preparation → by-product coking → wet quench/drain/sizing; raw gas → actual cooling/tar recovery → ammonium sulphate and crude benzol recovery → declared desulphurisation → gas export or internal firing"
+  market_state: "accepted, cooled bulk product, as-received moisture declared"
+functional_unit:
+  what: "Supply coal-derived coke as reducing agent, heat source and permeable burden support for blast-furnace use; this is a declared product unit, not guaranteed iron output"
+  how_much: "1 kg accepted net coke at dispatch, as received"
+  how_well: "actual specified size distribution, moisture, ash, carbon/sulphur, strength/reactivity and acceptance test basis"
+  how_long_or_cycle: "one declared production and dispatch campaign; no service lifetime assumed"
+  reference_flow_link: "coke_dispatch"
+system_boundary:
+  rules:
+    - rule_id: boundary_route
+      applies_to: "coking_plant"
+      rule: "Confirm the actual site route against the cited manufacturing descriptions and a site diagram. Wet quench excludes a dry-quench gas loop and dry-quench recovered steam/electricity credit. Coal pretreatment includes actual crushing/blending/handling; purchased coal washing is upstream unless physically included and separately collected."
+      source_ids:
+        - jrc-iron-steel-coking-2013
+        - epa-coke-production-2008
+    - rule_id: boundary_gas
+      applies_to: "coking_plant"
+      rule: "Include actual gas primary cooling, tar separation, ammonia-sulphate recovery, final cooling, selected wash-oil light-oil recovery and installed absorption/stripping desulphurisation. Keep their measured configuration; BREF alternatives do not license mixing unrelated scrubbers/catalysts. Exclude downstream chemical refining at the outgoing gate."
+      source_ids:
+        - jrc-iron-steel-coking-2013
+        - epa-coke-production-2008
+    - rule_id: boundary_interfaces
+      applies_to: "coking_plant"
+      rule: "The aggregate foreground retains stage measurements and equal internal links for hot coke, raw/clean gas, condensate, flushing/quench liquor, tar residue and lean/rich wash oil. Internal transfers cancel only in the aggregate external-exchange table; do not erase them from the physical process graph or charge a second upstream dataset. Imported versus internally generated heat/gas and flare feed are separately reconciled."
+      source_ids:
+        - jrc-iron-steel-coking-2013
+    - rule_id: boundary_water_emissions
+      applies_to: "coking_plant"
+      rule: "Collect quench/cooling net make-up, recycle, evaporation, coke water, bleed and recipient returns independently. Include actual abatement and on-site effluent treatment. Treat externally transferred wastewater as a waste exchange; only actual environmental discharge after the selected treatment endpoint is an elementary emission. Document cooling configuration and abnormal bypasses."
+      source_ids:
+        - jrc-iron-steel-coking-2013
+    - rule_id: boundary_upstream
+      applies_to: "coking_plant"
+      rule: "Link each external input to an applicable upstream dataset with independently verified quantity/supply basis. Include actual start-up, shutdown, flaring, off-spec handling and maintenance in the campaign. Disclose initial capital construction and any separately reported transport; no unsupported infrastructure lifetime or exclusions hidden in a yield factor."
+      source_ids:
+        - jrc-iron-steel-coking-2013
+boundary_abstraction:
+  declared_starting_condition: "delivered coking coal and separately metered supplies at the coal-handling inlet; coal washing upstream unless actually included"
+  starting_condition_role: "foreground_entry"
+  product_classification_scope: "narrower portion of CPC 3.0 33110; physical coal-coke identity governs"
+  recursive_input_rule: "purchased same-category coke is a separately weighed external input with its own upstream dataset; internally recycled breeze/dust is an equal physical link, never new production"
+  upstream_dataset_requirement: "required for delivered coal, each supply and external waste treatment; verify route, property, water/heat/gas and delivery boundary compatibility"
+  disclosure: "site; campaign; charging; coal preprocessing; wet quench; gas-cleaning diagram; utilities; treatment gates; raw and allocated ledgers; missing identities; capital/transport and cut-offs"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "coke"
+    uuid: "b9bbfbd4-65fa-4a8b-b19e-37f97ee2bef9"
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "coal grade/blend and origin"
+    - "conventional by-product oven and charging method"
+    - "wet quenching"
+    - "gas-cleaning process diagram"
+    - "coke lot/grade/size"
+    - "received and dry mass/moisture definitions"
+    - "coal/coke/tar carbon and sulphur bases"
+    - "NCV/GCV sampling bases"
+    - "gas wet/dry composition/T/absolute P/Z"
+    - "internal/exported gas and fuel boundaries"
+    - "supplier steam state and condensate"
+    - "campaign/site"
+    - "stock correction"
+    - "coproduct receivers"
+    - "allocation method and unallocated amounts"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "coke_dispatch"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use 1 kg net accepted coke on the declared as-received dispatch basis; weigh with cp_coke and exclude packaging and breeze. Measure moisture on representative dispatch samples and retain the independently derived dry equivalent. All inventory rows and collection aggregation use this same coke denominator."
+  - id: material_bases
+    applies_to: "coal_charge; coke_dispatch; crude_tar_dispatch; crude_benzol_dispatch; ammonium_sulphate_dispatch"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "For each material record as-received mass and water fraction independently; dry mass = wet mass × (1 − wet-basis water fraction). Dry ash-free, dry and received carbon/sulphur/heat bases are distinct; convert using that material’s analysed water/ash, never another material’s moisture. cp_material/cp_products/cp_coke retain samples and methods."
+  - id: gas_bases
+    applies_to: "cog_export; natural_gas_import; nitrogen_makeup"
+    required_property_ref:
+      name: "Mass or Volume, according to verified reference property"
+      uuid: ""
+    required_unit: "kg; m3"
+    rule: "Store measured gas volume with T, absolute P, water fraction, composition and Z. Conversion to a specified dry reference volume follows the documented equation-of-state protocol; conversion to mass uses the same measured composition and state. Do not assume Nm3 temperature or pressure, density or NCV. Self-produced gas gross and internal links remain equal on both ends."
+  - id: packaging_count
+    applies_to: "sulphate_bags"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Collect the count of the same declared complete empty-bag specification using cp_packaging; if only packaging mass is recorded, derive count using the measured net empty bag mass from actual representative samples, never a database default bag weight. Keep packaging separate from net ammonium sulphate mass."
+  - id: energy_bases
+    applies_to: "electricity_import; steam_import; natural_gas_import"
+    required_property_ref:
+      name: "verified energy property plus independent carrier quantity"
+      uuid: ""
+    required_unit: "MJ; kg; m3"
+    rule: "Keep electricity, fuel chemical energy and net supplied steam enthalpy in separate ledgers. For electricity preserve the actual direct-read property and use 1 kWh = 3.6 MJ. For coal/coke/gas keep NCV and GCV and sampling water basis separate. Steam net heat requires mass × (supply enthalpy − return enthalpy) on the provider boundary including dryness/pressure; unknown basis prevents the background link."
+process_map:
+  - id: coking_plant
+    name: "Coal preparation, battery, wet quench/sizing and by-product recovery with actual utilities/treatment"
+    inclusion: "required"
+    inclusion_condition: "documented included route"
+    role: "foreground"
+    quantitative_reference: "coke_dispatch"
+process_inventory:
+  - id: coking_plant
+    label: "Coal preparation, battery, wet quench/sizing and by-product recovery with actual utilities/treatment"
+    inputs:
+      product:
+        - row_id: coal_charge
+          role: "hard coal, coking coal"
+          name: "hard coal, coking coal"
+          flow_type: "product"
+          flow_ref:
+            uuid: "515ad0c8-5bea-4b8b-97cc-851b8450534f"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Use this UUID only for washed/processed main coking coal at the declared coal-washing-plant supply gate, with the named 26.377 MJ/kg NCV grade and its source-authorized water/test basis verified. It is not an unrestricted blend identity. Unclarified named-grade basis prevents binding; separately collect all other real blend components and their upstream delivery/transport gates. Record each delivered coal grade separately, including purchased blend composition, wet mass, moisture, ash, carbon, sulphur and NCV/GCV bases. This identity covers coking coal, not every other blend component; add individually verified component rows when required. No coal recipe is prescribed."
+          amount:
+            expression: "Measured actual exchange from cp_material per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: electricity_import
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use this identity only for CN grid-average consumption mix supplied to the user at measured 1–35 kV; other voltage or supply boundaries need their own verified identity. Separate stage meters and grid losses from the supplier boundary; do not use Korean electricity or a grid-service flow as generic electricity."
+          amount:
+            expression: "Measured actual exchange from cp_utilities per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: natural_gas_import
+          role: "natural gas in the gaseous state"
+          name: "natural gas in the gaseous state"
+          flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66; unit group 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "The native route is compressed processing and pipeline delivery to consumption in compliance with the applicable national gas standard. Confirm that actual route, receiving gate and applicable quality specification. The listed methane CAS does not make this natural-gas mixture pure methane; use actual component fractions, including CO2/N2/H2O, for mass and elemental balances. If the supplier cannot define the reference m3 state, the quantity link is blocked. Only actual supplementary firing/start-up gas. Meter temperature, absolute pressure, water fraction, composition and compressibility; reconcile supplier reference m3. The secondary mass factor is not a density. Self-produced coke oven gas is an internal link, not this input."
+          amount:
+            expression: "Measured actual exchange from cp_gas per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: steam_import
+          role: "supplied steam for coke-oven aspiration and by-product stripping"
+          name: "supplied steam for coke-oven aspiration and by-product stripping"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Separate imported steam, self-generated steam, condensate return and vented/retained water. Physical steam mass is collected even where usable enthalpy or an upstream provider is unresolved; no supplier heat is multiplied twice into the same steam mass and thermal service. Record actual delivered steam pressure, temperature, dryness or superheat, mass and condensate return. No 11.0 or 0.45 MPaG identity is selected without pressure agreement. Use independently measured net delivered enthalpy for a heat background; MJ alone does not prove its basis. This card represents one external supply header; independently supplied pressure/temperature/dryness states require separate atomic rows and cannot be merged merely because both are steam. No paper-line or deodorisation-specific supply identity is adopted for coke manufacture."
+          amount:
+            expression: "Measured actual exchange from cp_utilities per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: supplied_water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual supplied treated tap water; net external make-up for coal wetting, wet quench, cooling and washing is stage-resolved. Meter volume is converted using measured density; database secondary conversion is not a site measurement."
+          amount:
+            expression: "Measured actual exchange from cp_water per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: coal_tar_wash_oil
+          role: "Wash oil"
+          name: "Wash oil"
+          flow_type: "product"
+          flow_ref:
+            uuid: "5e14a4df-e90c-4654-be3d-988d0d17159c"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "The name and full comment both specify 33.453 MJ/kg NCV. This grade and its authoritative water/test basis must match the actual coal-tar-distillation oil before binding; the secondary factor is not a default recipe, density or measured loss. Coal-tar-distillation-derived wash oil make-up only. Record grade, composition, origin, wet mass and regenerative cycle loss. The petroleum classification conflicts with the name/comment/route; supplier clarification is required. Recirculation is not new input."
+          amount:
+            expression: "Measured actual exchange from cp_material per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: petroleum_wash_oil
+          role: "petroleum-derived wash oil"
+          name: "petroleum-derived wash oil"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only if the actual light-oil absorber uses petroleum wash oil. Keep it separate from coal-tar wash oil; the two evidence descriptions are alternatives, never a fabricated mixed recipe."
+          amount:
+            expression: "Measured actual exchange from cp_material per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - epa-coke-production-2008
+            ranges: []
+        - row_id: sulfuric_acid_input
+          role: "Sulfuric acid"
+          name: "Sulfuric acid"
+          flow_type: "product"
+          flow_ref:
+            uuid: "7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Fresh acid supplied for ammonium sulphate recovery only when its measured supplied mass fraction is 93–98%, as limited by this record. Keep supplied acid solution, pure H2SO4 equivalent and diluted saturator liquor separate; another concentration needs another identity."
+          amount:
+            expression: "Measured actual exchange from cp_material per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - epa-coke-production-2008
+            ranges: []
+        - row_id: sodium_hydroxide
+          role: "Sodium hydroxide"
+          name: "Sodium hydroxide"
+          flow_type: "product"
+          flow_ref:
+            uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "This source explicitly specifies industrial-grade white crystalline solid of 95–98% purity, associated with chlorine production. Require actual purchased solid purity and producer route agreement. Separately record dissolution water and resulting dosing liquor; a purchased dilute caustic solution requires a different verified identity. Only actual alkaline dosing in the ammonia still or wastewater treatment. Declare supplied form and concentration and verify that the background quantity represents that form, rather than silently treating a solution as pure NaOH."
+          amount:
+            expression: "Measured actual exchange from cp_material per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: potassium_carbonate
+          role: "Potassium carbonate"
+          name: "Potassium carbonate"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50187d31-fd0a-47c3-9aa2-84402ffb625e"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "The native identity is synthesized K2CO3 powder/crystals, molar mass 138.205 g/mol; it does not represent the complete regenerated scrubber solution. Independently assay purchased salt, water and other actual additives, and retain lean/rich solution inventories. Only an actually installed carbonate absorption/stripping desulphurisation circuit. Verify site flow diagram, concentration, regeneration and downstream sulphur recovery; do not add wet-oxidation catalysts or their wastewaters to this circuit."
+          amount:
+            expression: "Measured actual exchange from cp_material per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: nitrogen_makeup
+          role: "Nitrogen"
+          name: "Nitrogen"
+          flow_type: "product"
+          flow_ref:
+            uuid: "67bb2ea6-2fd8-43c5-b227-bca12040b773"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual inerting/purging make-up gas from air separation. Preserve purity and delivered physical state and convert meter volume with composition/T/P/Z; this is not a dry-quench circulating gas input."
+          amount:
+            expression: "Measured actual exchange from cp_gas per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: luting_clay
+          role: "Clay"
+          name: "Clay"
+          flow_type: "product"
+          flow_ref:
+            uuid: "226972bf-eeed-4ec4-a22e-f227e582ca18"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual clay in lid sealing. Record dry mineral and added water separately; this mined-clay record does not represent a formulated luting compound or its transport automatically."
+          amount:
+            expression: "Measured actual exchange from cp_material per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - epa-coke-production-2008
+            ranges: []
+        - row_id: sulphate_bags
+          role: "Woven polypropylene bag"
+          name: "complete polypropylene woven bag for ammonium-sulphate dispatch"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; unit group 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Only actual ammonium-sulphate packaging, recorded separately from net sulphate mass. Verify whether the supplied bag includes liners; additional liner material is a separate atomic row. Bulk coke is unpackaged within this route. Count actual complete bags of one declared specification in items; measure empty-bag mass and record actual capacity, weave, coating, liner, closures and supplier gate. Farm-gate seed packaging does not establish this chemical-product bag identity. No fixed capacity, seed ratio or empty weight is prescribed."
+          amount:
+            expression: "Measured actual exchange from cp_packaging per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_packaging
+              source_ids:
+                - epa-coke-production-2008
+            ranges: []
+        - row_id: silica_refractory_makeup
+          role: "silica refractory brick for coke-oven maintenance"
+          name: "Refractory bricks"
+          flow_type: "product"
+          flow_ref:
+            uuid: "daa9b8ab-d153-43e0-a265-48e14527f6dc"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record actual maintenance replacement in the selected period, without invented furnace lifetime or replacement rate. Initial capital construction is separately disclosed, not folded into a per-coke brick recipe. The full broad refractory-brick record explicitly includes silica raw materials and has no opposite manufacturing restriction. Use only actual silica refractory brick replacement with its verified fired grade/composition/provider; high-alumina or magnesia alternatives are not substituted."
+          amount:
+            expression: "Measured actual exchange from cp_material per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: maintenance_lubricating_oil
+          role: "mineral lubricating oil for coke-plant machinery maintenance"
+          name: "mineral lubricating oil for coke-plant machinery maintenance"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only when the actual machine maintenance uses mineral lubricating oil. Collect one declared complete supplied formulation, SDS, grade, water, additives, procurement/stock and stage use; synthetic oil or grease needs separate rows. No mineral identity is substituted by insulating oil, solvent or processing aids."
+          amount:
+            expression: "Measured actual exchange from cp_material per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: river_abstraction
+          role: "river water"
+          name: "river water"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "805a7346-1664-4483-afe3-4b224be5e361"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66; unit group 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "Only direct abstraction from a declared river source, not purchased water. Record source and location, intake, return destination and treatment; avoid counting the same water again through the supplier background."
+          amount:
+            expression: "Measured actual exchange from cp_water per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+    outputs:
+      product:
+        - row_id: coke_dispatch
+          role: "metallurgical coke"
+          name: "coke"
+          flow_type: "product"
+          flow_ref:
+            uuid: "b9bbfbd4-65fa-4a8b-b19e-37f97ee2bef9"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Use the coke product on the Mass/kg basis defined in Section 3, confined to the accepted high-temperature coal-coking, wet-quenched final product at dispatch. The explicitly documented secondary IPCC default does not supply a site heat value, calorific grade, energy conversion or coke yield. Record actual acceptance strength/reactivity tests and methods without inventing CSR/CRI limits. Accepted blast-furnace-grade wet-quenched coke after draining, sizing and stock reconciliation, as received at the dispatch gate. Exclude coke breeze and packaging; retain dry equivalent and product water separately."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_coke
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: coke_breeze_dispatch
+          role: "Coke Breeze"
+          name: "Coke and semi-coke of coal, or of lignite, retort carbon"
+          flow_type: "product"
+          flow_ref:
+            uuid: "7384eff9-1da1-49c8-9d67-1ca70c6fc44f"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "This broad manufactured finished-product record expressly includes coke breeze. Use only the actual screened coal-coke fines subset; it does not admit lignite, semi-coke or retort carbon to this PCR. Measure the actual NCV/water basis; no conflicted named calorific grade or secondary energy factor is adopted. Actual separately recovered/accepted screened coke breeze leaving for another use. Record sieve class, water and receiving process; captured particulate returned internally is not a second sale."
+          amount:
+            expression: "Measured actual exchange from cp_products per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_products
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: cog_export
+          role: "coke oven gas"
+          name: "coke oven gas"
+          flow_type: "product"
+          flow_ref:
+            uuid: "32ab44a2-c912-4c1f-98cf-856a24b3f99a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "The native composition percentages are approximate descriptive context, not a fixed recipe or a complete composition. Measure all actual fractions and water, and reconcile moles/mass, C/H/O/N/S and NCV/GCV without renormalizing away unmeasured components. The verified reference is Mass/kg; site volume and any receiving Volume/m3 basis need independently declared P/T/Z and wet/dry definitions. Only net cleaned coke oven gas crossing the coking-plant boundary. Keep gross production, battery firing, other internal uses, flare feed, leaks and storage changes in the gas ledger; do not normalize volume by an assumed density or heating value."
+          amount:
+            expression: "Measured actual exchange from cp_gas per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: crude_tar_dispatch
+          role: "Coal tar"
+          name: "Coal tar"
+          flow_type: "product"
+          flow_ref:
+            uuid: "176de006-c7be-47ad-be03-2ce15e99c6ff"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "The selected name fixes 33.453 MJ/kg NCV and coal carbonisation at the plant gate. Verify the authoritative water/test basis and actual tar grade before binding; neither the source comment nor its secondary value supplies a default assay. Actual recovered crude coal-carbonisation tar after the declared water separation only. Retain residual water, solids, carbon and sulphur; exclude coal-tar distillation, pitch and downstream creosote. Coordinate the outgoing gate with a receiving tar PCR."
+          amount:
+            expression: "Measured actual exchange from cp_products per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_products
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: crude_benzol_dispatch
+          role: "Crude benzene"
+          name: "Crude benzene"
+          flow_type: "product"
+          flow_ref:
+            uuid: "521f59f8-548c-43c8-a6e5-51c11d153cb2"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual unrefined light oil recovered from coke oven gas, after wash-oil stripping and water separation. Retain measured benzene/toluene/xylene composition; do not count it as pure benzene, cracked gasoline or separately refined BTX."
+          amount:
+            expression: "Measured actual exchange from cp_products per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_products
+              source_ids:
+                - epa-coke-production-2008
+            ranges: []
+        - row_id: ammonium_sulphate_dispatch
+          role: "Ammonium sulfate"
+          name: "Ammonium sulfate"
+          flow_type: "product"
+          flow_ref:
+            uuid: "8c6f0cbb-16d7-4dc9-8d55-e8dea17d7faf"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual saleable ammonium sulphate from gas-ammonia capture with sulphuric acid, crystallisation and drying. Record purity, water and storage; no ammonia solution co-output is presumed for the same captured ammonia."
+          amount:
+            expression: "Measured actual exchange from cp_products per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_products
+              source_ids:
+                - epa-coke-production-2008
+            ranges: []
+        - row_id: sulphate_packaging_dispatch
+          role: "Polypropylene bags delivered with ammonium sulphate"
+          name: "complete polypropylene woven bag for ammonium-sulphate dispatch"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345; unit group 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+          description: "Record the actual count of the same declared-specification bags leaving with net ammonium sulphate; preserve empty-bag net mass and loaded gross mass independently in the physical balance. The bag is an attached packaging component, not a second bag production or separately revenue-earning co-product; assign no independent allocation share. Reconcile issued, delivered, discarded and stock counts through cp_packaging; any actual discarded packaging requires its own waste row."
+          amount:
+            expression: "Measured actual delivered count from cp_packaging per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_packaging
+              source_ids:
+                - epa-coke-production-2008
+            ranges: []
+        - row_id: recovered_sulphur_dispatch
+          role: "recovered elemental sulphur from coke-oven-gas desulphurisation"
+          name: "recovered elemental sulphur from coke-oven-gas desulphurisation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual elemental sulphur at a documented absorption/stripping and sulphur-recovery outlet; purity, water and destination are required. Rubber-curative records are not adopted as a recovered sulphur specification. No default sulphur yield or simultaneous acid co-product. Require a verified recovered-elemental-sulphur identity for the actual coke-gas outlet and purity. A native vulcanization-agent route does not establish the recovered product, and a refinery by-product route does not establish coke-gas origin. Keep the physical sulphur output, assay and receiving gate even when its identity is unresolved."
+          amount:
+            expression: "Measured actual exchange from cp_products per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_products
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: steam_condensate_return
+          role: "liquid steam condensate returned to the supplying utility"
+          name: "liquid steam condensate returned to the supplying utility"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual external condensate return on the same supply/return utility boundary. Measure liquid mass, temperature/pressure, contamination and recipient, retaining heat and water ledgers. An internal condensate loop is an equal internal pipe, not this exchange; no separate sale or allocation share is assumed."
+          amount:
+            expression: "Measured actual exchange from cp_utilities per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+      waste:
+        - row_id: tar_residue_external
+          role: "Coal tar, residue"
+          name: "Coal tar, residue"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "cff6bba8-920e-4f83-9b5e-e36a6db83e10"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "The named 31.4 MJ/kg NCV and tar-production origin are binding restrictions, not a generic residue heat value. Clarify water/test basis and actual residue grade before linking; do not infer energy from this secondary factor. Only residue physically exported from tar separation/storage; quantify wet mass, water, PAH, carbon/sulphur and receiving treatment. Same-period residue returned to coal feed remains in the internal balance, not this exported waste."
+          amount:
+            expression: "Measured actual exchange from cp_waste per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: spent_wash_oil_external
+          role: "spent wash oil from coke-oven light-oil absorption"
+          name: "Waste oil"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "e620bc79-43f0-41a8-9589-9b5fe50ffef2"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only a real purge sent to treatment; identify coal-tar/petroleum origin, entrained benzol, water, regeneration history and receiver. Lean oil circulating back to absorption is an internal link. The generic waste-oil identity has no machining, lubricating or refining origin restriction. Limit it to this actual spent absorber oil with source, water/benzol contamination, hazard state and receiver documented; the broad identity does not establish a treatment dataset."
+          amount:
+            expression: "Measured actual exchange from cp_waste per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: biosludge_external
+          role: "dewatered biological sludge from coking wastewater treatment"
+          name: "dewatered biological sludge from coking wastewater treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual external removal; keep dry solids, water, contaminant analyses and receiver. Municipal or paper-mill sludge identities do not establish this origin; sludge recycled to ovens is internally reconciled. Require a verified generated biological-sludge identity; an ambiguous water-treatment-chemical route cannot be waived by a broad general comment. Measure water/dry solids/PAH and C/H/O/N/S, actual biological origin and recipient acceptance. Do not substitute dry sludge, municipal sludge, return activated sludge or wet-quench sediment."
+          amount:
+            expression: "Measured actual exchange from cp_waste per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: captured_coke_dust_external
+          role: "captured coal-coke dust sent to waste treatment"
+          name: "captured coal-coke dust sent to waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only captured solid actually discarded; source stage, composition, moisture and receiver are required. Exclude air emissions and saleable coke breeze. Internal recycling cancels at the aggregate boundary."
+          amount:
+            expression: "Measured actual exchange from cp_waste per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: coking_wastewater_external
+          role: "coking wastewater transferred to external treatment"
+          name: "Wastewater"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "bc2cd1d5-69d5-42d7-818f-38a69ebb18ef"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only liquid actually crossing to an external treatment process. Electrolytic-manganese-residue washing wastewater is incompatible. Do not also report its contents as direct freshwater emissions before treatment. This broad industrial-wastewater waste flow is linked only when the actual receiving boundary is secondary/tertiary treatment and the measured coke-effluent load/pretreatment is acceptable. Its primary Mass/kg reference does not prescribe pollutant concentrations; convert paired actual volume to mass with measured density and never use it as a direct freshwater emission."
+          amount:
+            expression: "Measured actual exchange from cp_water per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: spent_refractory_external
+          role: "spent silica refractory brick from coke-oven maintenance"
+          name: "spent silica refractory brick from coke-oven maintenance"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual exported maintenance residue; record contamination and receiver rather than assigning a generic recycling credit or fixed replacement lifetime."
+          amount:
+            expression: "Measured actual exchange from cp_waste per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: wet_quench_sludge_external
+          role: "wet coal-coke sediment slurry from the wet-quench settling basin"
+          name: "wet coal-coke sediment slurry from the wet-quench settling basin"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual external removal of the complete wet settled coal/coke slurry. Independently measure wet mass, water, dry solids, ash and C/H/O/N/S/PAH, settling origin and receiver. Keep wet-quench sediment separate from dry captured dust, saleable breeze, tar residue and biological sludge. Returned solids/liquor remain paired internal links; unmeasured removal is not zero."
+          amount:
+            expression: "Measured actual exchange from cp_waste per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: spent_maintenance_oil_external
+          role: "Used lubricating oil"
+          name: "Used lubricating oil"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "55d93375-7f04-4166-b2a2-88ce929051a5"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual spent petroleum-based or synthetic machine lubricant exported as generated. Record source, water/contaminants, mass, stock and recipient; no treatment or recycling credit follows from this identity. Spent absorber wash oil is a distinct exchange."
+          amount:
+            expression: "Measured actual exchange from cp_waste per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: discarded_sulphate_bags
+          role: "discarded complete polypropylene woven ammonium-sulphate bag"
+          name: "discarded complete polypropylene woven ammonium-sulphate bag"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only an actually discarded complete bag of the declared specification. Weigh the complete polymer/liner/closure/contaminant assembly and independently retain counts. Reused, returned and delivered bags are distinct fates; no default discard rate or mechanical recycling is presumed."
+          amount:
+            expression: "Measured actual exchange from cp_packaging per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_packaging
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+      elementary:
+        - row_id: co2_fossil_air
+          role: "carbon dioxide (fossil)"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record stack/flare fossil CO2 and independently reconcile the coal/gas carbon balance; not all coal carbon is oxidised at the coke factory. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: co_fossil_air
+          role: "carbon monoxide (fossil)"
+          name: "carbon monoxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-924e-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record actual outdoor fossil CO, separately from coke oven gas composition and CO2. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: ch4_fossil_air
+          role: "methane (fossil)"
+          name: "methane (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record unburned fossil methane from leaks/combustion/treatment, not a correction flow or methane retained in sold gas. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: nox_air
+          role: "Nitrogen oxides"
+          name: "Nitrogen oxides"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Explicitly declare whether the amount is sum of NO and NO2 species masses or NO2-equivalent mass, and verify the receiving inventory/LCIA definition; the native record does not resolve this. Preserve constituent observations in the auxiliary balance ledger. Never emit the aggregate and its same NO/NO2 constituents as duplicate exchanges; N2O remains separate. Unmatched aggregate basis blocks use. NO+NO2 aggregate only, excluding N2O. Declare whether laboratory mass is species mass or NO2-equivalent and verify agreement with the receiving LCI/LCIA flow; identity Mass/kg alone does not resolve that definition. Do not additionally count NO/NO2. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: n2o_air
+          role: "nitrous oxide"
+          name: "nitrous oxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actually assessed N2O from combustion or wastewater nitrogen transformation; keep separate from NOx and document non-detect/missing values. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: so2_air
+          role: "sulfur dioxide"
+          name: "sulfur dioxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac48-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Use actual SO2 species mass only. A reported SOx total or SO2-equivalent is an auxiliary indicator until species and equivalent convention are documented; do not map an unresolved total directly to SO2 or count it again alongside SO2. Actual SO2 after abatement, including firing/flare and a documented sulphur-recovery tail gas; no fixed conversion of all coal sulphur to SO2. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: pm25_air
+          role: "particles (PM2.5)"
+          name: "particles (PM2.5)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9293-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Measured exclusive fraction ≤2.5 micrometres. Do not add a cumulative PM10 or TSP inventory to these size-resolved masses. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: pm25_10_air
+          role: "particles (PM2.5 - PM10)"
+          name: "particles (PM2.5 - PM10)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9501-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Exclusive fraction >2.5 to ≤10 micrometres, derived only from compatible samples and sampling definitions. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: pmover10_air
+          role: "particles (> PM10)"
+          name: "particles (> PM10)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a70a-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Exclusive fraction >10 micrometres; include actual escaped dust from handling/pushing/wet quench, not captured recycled dust. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: benzene_air
+          role: "benzene"
+          name: "benzene"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9202-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual benzene in fugitive/ducted releases; exclude benzene physically retained in crude benzol. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: toluene_air
+          role: "toluene"
+          name: "toluene"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "4d9a8790-3ddd-11dd-9bb5-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Speciated toluene, not toluene diisocyanate. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: xylene_air
+          role: "xylene (all isomers)"
+          name: "xylene (all isomers)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ad91-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Report the actual sum of xylene isomers without additionally counting the same individual isomers. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: naphthalene_air
+          role: "naphthalene"
+          name: "naphthalene"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a682-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual naphthalene; exclude material still within recovered tar or absorber circuits. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: phenol_air
+          role: "phenol"
+          name: "phenol"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-aa41-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Speciated phenol only; a total-phenols assay cannot be assigned to phenol without method evidence. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: bap_air
+          role: "benzo[a]pyrene"
+          name: "benzo[a]pyrene"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9221-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Speciated BaP including its sampled particle-bound portion; do not treat the PAH total as BaP or delete it because particulate mass was measured. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: hcn_air
+          role: "hydrocyanic acid"
+          name: "hydrocyanic acid"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a6ba-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "HCN molecule mass only; cyanide-N or total cyanide reports require analytical speciation and explicit conversion. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: ammonia_air
+          role: "ammonia"
+          name: "ammonia"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-a2a9-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "NH3 molecule mass, separate from particulate ammonium and nitrogen-equivalent reports. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: h2s_air
+          role: "hydrogen sulfide"
+          name: "hydrogen sulfide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94a9-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual H2S molecule release, not total sulphur or sulphate. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: cs2_air
+          role: "carbon disulphide"
+          name: "carbon disulphide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9245-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual CS2, not dimethyl disulphide or a total reduced sulphur proxy. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: cos_air
+          role: "Carbonyl sulfide"
+          name: "Carbonyl sulfide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "cb28e592-6d08-4cfc-8696-74d788f55175"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual COS with CAS 463-58-1, not thiodicarb pesticide candidates. Outdoor air, unspecified subcompartment; preserve stack height/source context and refine the identity for site-specific compartment evidence."
+          amount:
+            expression: "Measured actual exchange from cp_air per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-coke-production-2008
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: water_vapour_air
+          role: "water vapour"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Retain incoming atmospheric humidity, injected steam, reaction water and liquid entrainment separately. Gross wet-stack/quench vapour is a measured physical outlet; report the declared net water-consumption calculation separately and do not omit humidity or count the same entrained liquid as both vapour and liquid. Actual net water vapour escaping wet quench/cooling, with entrainment separated. Closed-loop circulation is not evaporation; reconcile retained coke moisture and steam/condensate. Outdoor air unspecified."
+          amount:
+            expression: "Measured actual exchange from cp_water per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: phenol_freshwater
+          role: "phenol"
+          name: "phenol"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-975b-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only speciated phenol after the actual treatment endpoint; total phenols remain an ancillary indicator until speciated. This row applies only to actual final release to freshwater; an external-treatment transfer is waste, not this emission."
+          amount:
+            expression: "Measured actual exchange from cp_effluent per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: cyanide_freshwater
+          role: "cyanide"
+          name: "cyanide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a7d8-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "CN ion mass after treatment, not HCN molecule or cyanide-N; analytical basis and complexed/free cyanide are disclosed. This row applies only to actual final release to freshwater; an external-treatment transfer is waste, not this emission."
+          amount:
+            expression: "Measured actual exchange from cp_effluent per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: ammonium_freshwater
+          role: "ammonium"
+          name: "ammonium"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-aaa5-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "NH4 ion mass only; ammonia-N cannot be copied without verified speciation/conversion. This row applies only to actual final release to freshwater; an external-treatment transfer is waste, not this emission."
+          amount:
+            expression: "Measured actual exchange from cp_effluent per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: thiocyanate_freshwater
+          role: "Thiocyanate, ion"
+          name: "thiocyanic acid (-1 ion)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "9297b4d6-0776-4c54-a688-3c07e07907ca"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "SCN ion mass only, not an organic thiocyanate pesticide or total cyanide. This row applies only to actual final release to freshwater; an external-treatment transfer is waste, not this emission."
+          amount:
+            expression: "Measured actual exchange from cp_effluent per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: nitrate_freshwater
+          role: "nitrate"
+          name: "nitrate"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "4d9a8790-3ddd-11dd-8d68-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "NO3 ion mass only; retain measured nitrate-N and lab conversion separately. This row applies only to actual final release to freshwater; an external-treatment transfer is waste, not this emission."
+          amount:
+            expression: "Measured actual exchange from cp_effluent per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: nitrite_freshwater
+          role: "nitrite"
+          name: "nitrite"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-96e0-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "NO2 ion mass only, not nitrogen dioxide gas or nitrate. This row applies only to actual final release to freshwater; an external-treatment transfer is waste, not this emission."
+          amount:
+            expression: "Measured actual exchange from cp_effluent per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: benzene_freshwater
+          role: "benzene"
+          name: "benzene"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9207-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Speciated benzene at the treated outlet, not total BTX. This row applies only to actual final release to freshwater; an external-treatment transfer is waste, not this emission."
+          amount:
+            expression: "Measured actual exchange from cp_effluent per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: sulfide_freshwater
+          role: "sulphide ion in treated coking effluent"
+          name: "sulfide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "4d9a8790-3ddd-11dd-9066-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "The verified species is S²⁻, CAS 18496-25-8, emission to fresh water, Mass/kg. Distinguish analytical total dissolved sulphide, free S²⁻, HS⁻ and H2S using actual pH/speciation and laboratory method; a total assay is not automatically free-ion mass. If HS⁻ or dissolved H2S is actually represented, use its own verified atomic identity, not this ion. S2- only; total sulphide as S needs analytical speciation. Neither elemental sulphur nor H2S is silently substituted. This row applies only to actual final release to freshwater; an external-treatment transfer is waste, not this emission."
+          amount:
+            expression: "Measured actual exchange from cp_effluent per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: suspended_solids_water
+          role: "Suspended solids, unspecified"
+          name: "Suspended solids, unspecified"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "618d3d9a-9f85-417d-b0c4-e87942a9e345"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual measured TSS with receiving water disclosed; this identity has unspecified-water compartment, not verified freshwater subdivision. Keep TSS as an operational indicator without adding it to species masses or dissolved solids; finer identity is needed when the receiving method requires freshwater."
+          amount:
+            expression: "Measured actual exchange from cp_effluent per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+        - row_id: liquid_water_return
+          role: "liquid freshwater discharged after treatment"
+          name: "Water"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "5e50fc01-19c6-4377-a1cc-bc65a12498ea"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66; unit group 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "Only final liquid discharge to a documented freshwater recipient. Resource-abstraction freshwater UUIDs are rejected for this row. Separate return volume, pollutants, evaporation and external-treatment transfers. The direct-read classification is emission to freshwater, not a water resource. Preserve the measured liquid return volume and convert to its reference quantity using measured density when needed, with final treatment endpoint and recipient disclosed. Stock reconciliation retains both quantity and embodied burden. Track opening/closing coal, coke, each coproduct, oil/chemical, packing and waste by lot and stage. Opening stock plus receipts/production equals actual dispatch/use/returns/removal plus closing stock, with separate measured or justified loss and uncertainty. Match the dispatch cohort to its production records; preserve opening embodied burden and burdens carried into closing stocks, off-spec material and actual returns before attributing the delivered cohort. Do not divide an unmatched manufacturing period by sold coke or apply a revenue share to erase physical stock changes. Record prices as net gate product prices on one declared mass/energy basis, currency, date and taxes/transport/packing convention; reconcile measured quantities times prices to actual revenue rather than using invoice gross mass."
+          amount:
+            expression: "Measured actual exchange from cp_water per 1 kg reference flow; preserve the unallocated physical amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - jrc-iron-steel-coking-2013
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_physical
+    applies_to: "coking_plant"
+    rule: "Keep the unallocated physical graph and mass/C/H/O/N/S/water/energy ledgers separately from burden allocation. Never multiply the real coke, breeze, gas, tar, benzol, sulphate or recovered sulphur quantities by allocation shares. Internal gas, recycle liquor and residue returns are not saleable co-products at this boundary. Packaging dispatched with a chemical product is an attached physical component with no separate co-product revenue/share; retain its real count/mass and attribute its manufacturing burden only once to that packaged product."
+    source_ids:
+      - jrc-iron-steel-coking-2013
+  - rule_id: allocation_direct
+    applies_to: "coking_plant"
+    rule: "Under this authored attributional protocol, first assign independently measured separable processing burdens to their actual products. Document any remaining demonstrable physical causal relationship; mass or calorific allocation is not automatically causal for gas/liquid/solid chemical recovery. Record decisions and evidence through cp_allocation."
+    source_ids: []
+  - rule_id: allocation_shared
+    applies_to: "coking_plant"
+    rule: "If separability and physical causality cannot be established, use documented actual campaign net gate revenues for remaining shared burdens, with cp_allocation: share_j = revenue_j / sum revenues of all genuine exported co-products; assigned burden_j = directly attributable burden_j + share_j × residual shared burden. Retain every qualifying product, common pricing units/currency/period and sensitivity to another justified basis. Do not assign a share to an internal gas loop or waste sent for paid treatment. Zero/negative or missing revenues require reviewed resolution, not an invented fraction."
+    source_ids: []
+  - rule_id: allocation_export
+    applies_to: "coking_plant"
+    rule: "Exported clean gas, crude tar and crude benzol receive their documented burden at the outgoing gate. Their receiving datasets begin at the same physical state and amount. Do not simultaneously give avoided-product credit and partition the same shared burden; any substitution study is a separate declared scenario."
+    source_ids:
+      - jrc-iron-steel-coking-2013
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_coke
+      process_id: "coking_plant"
+      flow_role: "coke_dispatch"
+      record_type: "weighing_record"
+      raw_fields: "lot; accepted net dispatch mass; opening/closing stock; grade; rejected mass; moisture sample/method; sieve distribution; calibration; start/end date"
+      collection_method: "Calibrated dispatch scale plus accepted stock reconciliation; representative moisture/quality tests; independently preserve dry-equivalent mass"
+      unit: "kg"
+      frequency: "each lot and campaign close"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_material
+      process_id: "coking_plant"
+      flow_role: "atomic material inputs"
+      record_type: "supply_record"
+      raw_fields: "row_id; material/grade/CAS if relevant; supplier; lot; net supplied mass; water; concentration; C/H/O/N/S/ash with analytical basis; NCV/GCV methods and bases; stock/returns; stage"
+      collection_method: "Calibrated weighing/stock records and representative lab tests; verify each actual coal component and supplied chemical form; no recipe inferred from a database identity"
+      unit: "kg"
+      frequency: "each delivery and batch"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_products
+      process_id: "coking_plant"
+      flow_role: "each exported coproduct"
+      record_type: "dispatch_record"
+      raw_fields: "row_id; lot; grade; actual net gate mass; water/purity; C/H/O/N/S and analytical basis; destination; stock; light-oil composition; acceptance/revenue record"
+      collection_method: "Separate calibrated product meters/weighing and stock correction; analyse tar/benzol water and composition; keep mass distinct from allocated burden"
+      unit: "kg"
+      frequency: "each dispatch/shift"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_gas
+      process_id: "coking_plant"
+      flow_role: "atomic gas inputs and cog_export"
+      record_type: "meter_record"
+      raw_fields: "meter/source/stage; raw reading; T; absolute P; water fraction; dry composition; Z method; density method; NCV/GCV; gross clean gas; firing; other internal use; flare; leaks; export; storage"
+      collection_method: "Continuous calibrated gas meters with paired composition/moisture samples and state equations; reconcile each split and supplier reference conditions, not database secondary conversion"
+      unit: "kg; m3; MJ"
+      frequency: "continuous; paired analyses by documented variability"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_utilities
+      process_id: "coking_plant"
+      flow_role: "electricity_import; steam_import"
+      record_type: "meter_record"
+      raw_fields: "meter/stage; electricity CN location, grid-average mix, user voltage and kWh; supply/return steam mass; pressure/temp/dryness; condensate; provider enthalpy/system basis; firing boundary; start-up and losses"
+      collection_method: "Calibrated interval electricity/steam meters; reconcile stage totals and imported versus internally generated energy with supplier documentation; obtain enthalpy by documented steam-state calculation"
+      unit: "kWh; MJ; kg"
+      frequency: "continuous or each shift"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_water
+      process_id: "coking_plant"
+      flow_role: "water supplies, river, vapour, liquid return and wastewater transfer"
+      record_type: "water_balance_record"
+      raw_fields: "stage; source; air humidity; rain/runoff; intake/make-up; recycle; steam/condensate; coal water; generated reaction water; coke/tar retained water; evaporation; liquid bleed/return; recipient; wastewater treatment endpoint; density; stock"
+      collection_method: "Independent calibrated meters/levels and paired mass/moisture measurements; retain quench/cooling/flush loops and reaction water explicitly; measured water balance with residual uncertainty, not arbitrary closure"
+      unit: "kg; m3"
+      frequency: "continuous; daily reconciliation"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_waste
+      process_id: "coking_plant"
+      flow_role: "each externally transferred waste"
+      record_type: "transfer_record"
+      raw_fields: "row_id; stage/origin; wet mass/volume; dry solids; contaminants/PAH; receiver/treatment; internal returned mass; stock; manifests"
+      collection_method: "Calibrated weighed transfer plus composition/moisture analysis and signed receiver records; independently inventory recycle rather than treating it as external waste"
+      unit: "kg; m3"
+      frequency: "each transfer and campaign close"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_air
+      process_id: "coking_plant"
+      flow_role: "each atmospheric species and size fraction"
+      record_type: "emission_record"
+      raw_fields: "row_id; source/stack height; ducted/diffuse/fugitive; process/load/time; abatement/bypass; species/CAS; gas T/P/wet-dry/O2 reference; concentration and flow; sampling duration; PM fraction/filter/condensable definition; non-detect/LOQ; combustion fuel origin; method"
+      collection_method: "Actual source-specific measurements or a documented source/control-matched estimation model; integrate concentration × matched gas volume over operation and discrete pushes/charges; separate leaks and flare, retain method and uncertainty. Historical EPA/BREF factors are not default values"
+      unit: "kg"
+      frequency: "continuous where available plus representative source/event sampling"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_effluent
+      process_id: "coking_plant"
+      flow_role: "each final water species/indicator"
+      record_type: "analytical_record"
+      raw_fields: "row_id; treatment outlet/recipient; volume/time; lab analyte/CAS; ion versus element equivalent; units; dissolved/total; sampling/compositing; concentration; lab conversion; LOQ; sludge split"
+      collection_method: "Paired calibrated outlet volume and representative flow-proportional/composite laboratory sample, matched in time; species-specific analysis; keep COD/BOD/total N/total phenols/PAH totals as auxiliary indicators, not invented species"
+      unit: "kg; m3"
+      frequency: "documented sampling schedule and campaign integration"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_balances
+      process_id: "coking_plant"
+      flow_role: "unallocated physical balances"
+      record_type: "balance_record"
+      raw_fields: "stage graph; matched internal link ids/amounts; all external quantities; all materials/product/waste water/C/H/O/N/S/ash; complete gas composition; actual combustion air/O2/N2/humidity and wet exhaust; quench slurry/sludge; condensate; packing/returns; stocks; NCV/GCV/enthalpy; heat losses; tolerance from uncertainty"
+      collection_method: "Build stage and whole-plant mass/element/energy balances from paired measurements; preserve reactions, oxygen, fuel loops, reaction water and measured or modelled losses; report residuals and their uncertainty instead of assigning them to an invented emission"
+      unit: "kg; m3; MJ"
+      frequency: "daily and campaign close"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+    - protocol_id: cp_packaging
+      process_id: "coking_plant"
+      flow_role: "ammonium-sulphate bags"
+      record_type: "packaging_record"
+      raw_fields: "specification; nominal capacity; actual issued and delivered counts; discarded count; stock and returns; net empty-bag mass samples; polypropylene/liner/coating/closure composition and inclusive supplier packing boundary; provider item definition"
+      collection_method: "Count issued bags against procurement and stocks; weigh representative empty bags of the same specification on a calibrated scale, converting packaging mass to count only using those samples; nominal capacity is not bag mass"
+      unit: "Item(s); kg"
+      frequency: "each packaging operation and campaign close"
+      temporal_coverage: "same declared campaign"
+      site_scope: "selected coking-plant packaging stage"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "count records, representative weighing, specification and provider quantity definition"
+    - protocol_id: cp_allocation
+      process_id: "coking_plant"
+      flow_role: "allocation burden ledger"
+      record_type: "allocation_record"
+      raw_fields: "directly attributable burdens; residual shared burdens; every genuine external product quantity; physical causal justification; net gate prices/revenues; basis/unit/currency/period; transfers; decision; sensitivity"
+      collection_method: "Use actual campaign accounts and product acceptance/receiver records; derive shares from a justified measured basis only for residual common burdens; retain complete unallocated ledgers and evidence for each excluded or included product"
+      unit: "kg; MJ; currency"
+      frequency: "one consistent campaign, with price sensitivity"
+      temporal_coverage: "same declared campaign; include start-up/shutdown and abnormal events"
+      site_scope: "selected coke plant and separately identified meters/stages"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration; raw timestamps; chain of custody; paired analytical basis; reconciliation; uncertainty and missing-data disclosure"
+  calculation_rules:
+    - id: campaign_normalisation
+      applies_to: "all inventory rows"
+      rule: "Inventory intensity = actual external exchange integrated over the same campaign / accepted net as-received dispatched coke mass in kg. Correct opening/closing stocks and exclude breeze from this denominator; final coke output is 1 kg. Unallocated physical amounts remain attached to the physical graph."
+      inputs:
+        - cp_coke
+        - cp_material
+        - cp_packaging
+        - cp_products
+        - cp_gas
+        - cp_utilities
+        - cp_water
+        - cp_waste
+        - cp_air
+        - cp_effluent
+      output: "per 1 kg reference flow"
+      source_ids: []
+    - id: gas_state_conversion
+      applies_to: "cog_export; natural_gas_import; nitrogen_makeup"
+      rule: "Dry reference volume = measured wet volume × dry mole fraction × measured absolute P / reference absolute P × reference T / measured T × reference Z / measured Z, with temperatures in kelvin and a declared equation-of-state method. Mass = measured volume × density at the same composition/wet-dry/T/P/Z state. Reject incomplete provider quantity matching."
+      inputs:
+        - cp_gas
+      output: "state-bound gas quantities, then campaign_normalisation"
+      source_ids: []
+    - id: air_integration
+      applies_to: "atmospheric emissions except water vapour"
+      rule: "Emission mass = sum of matched concentration × gas volume intervals plus independently justified event/fugitive loads; keep raw measurement basis before reference-gas or oxygen corrections. Do not replace the actual gas volume with a BAT limit concentration or default coke-gas yield. Separate exclusive PM bins; subtract cumulative measurements only if sampling definitions/time are compatible and differences are non-negative."
+      inputs:
+        - cp_air
+      output: "species mass per 1 kg reference flow"
+      source_ids:
+        - jrc-iron-steel-coking-2013
+        - epa-coke-production-2008
+    - id: effluent_integration
+      applies_to: "final water emissions"
+      rule: "Species mass = sum of concentration × matched final discharged volume with documented unit conversion. If reported as N, S or a total assay, establish the actual analyte and method-specific conversion first. Only laboratory-speciated ions enter corresponding atomic rows; auxiliary total indicators do not close the elemental balance by assumption."
+      inputs:
+        - cp_effluent
+        - cp_water
+      output: "species mass per 1 kg reference flow"
+      source_ids:
+        - jrc-iron-steel-coking-2013
+    - id: balance_reconciliation
+      applies_to: "unallocated physical ledgers"
+      rule: "For total mass and each of C/H/O/N/S, external inputs = external outputs + stock change + disclosed residual with measurement/model uncertainty; reactions do not create or destroy mass or elements. Include complete combustion air, humidity and exhaust carriers, all wet materials, products, waste and return interfaces. For the water species ledger alone, record chemically formed/consumed H2O explicitly, alongside incoming humidity and material-bound water. Internal pipes have equal amounts, composition, wet/dry basis and state at paired ends, canceling only at the aggregate boundary. Energy uses one consistent NCV or GCV/reference-state convention with documented conversions: external chemical/thermal/electrical inputs = external chemical/sensible/latent/thermal/electrical outputs + losses + energy-stock change + disclosed reference-state/reaction-energy residual. Coal-derived gas burned inside is counted once within coal input energy, never again as external gas input/export; avoid double-counting latent heat under the chosen calorific convention. Do not close residuals by invented emissions."
+      inputs:
+        - cp_balances
+        - cp_gas
+        - cp_water
+        - cp_material
+        - cp_products
+        - cp_utilities
+        - cp_packaging
+        - cp_waste
+      output: "separate total-mass/C/H/O/N/S/water/energy ledgers with uncertainty"
+      source_ids:
+        - jrc-iron-steel-coking-2013
+  data_quality_requirements:
+    - id: dq_route
+      applies_to: "coking_plant"
+      requirement: "Document one actual connected configuration. A BREF alternative or historical single-plant example is not evidence of its presence at the site."
+      evidence: "site diagram, operation records and cited original sections"
+    - id: dq_completeness
+      applies_to: "all inventory rows"
+      requirement: "Every actual external material, fuel, product, waste and emission needs one atomic row. Add distinct actual coal components, treatment chemicals, oils, packaging, maintenance inputs and pollutants when present, with equivalent bilingual units and verified identities. Unmeasured is not zero; non-applicability requires evidence."
+      evidence: "meter map, procurement/product/waste accounts and source assessment"
+    - id: dq_source_limits
+      applies_to: "coking_plant"
+      requirement: "No universal yield, moisture, carbon/sulphur, heating value, quench evaporation or emission default is prescribed. BREF Table 5.2 is explicitly unsuitable for calculations and excludes some diffuse/fugitive/handling releases; the single-plant energy illustration is not a standard balance. EPA historical factors require independent source/control/basis matching if later used."
+      evidence: "BREF 5.2.1–5.2.2; EPA 12.2.2 and factor-specific provenance"
+    - id: dq_identity
+      applies_to: "coking_plant"
+      requirement: "UUID establishes only the declared physical identity/property, not a compatible supplier process dataset. Retain source classification defects and independently verify concentrations, geographical/voltage/supply states and reference quantities. Unknown UUIDs or pressure/state bases remain explicit until resolved."
+      evidence: "identity records, analyses and supplier reference definition"
+validation_rules:
+  - rule_id: validate_reference
+    applies_to: "coke_dispatch"
+    rule: "Require exactly one accepted final product reference with 1 kg as-received net coke, and identical bilingual denominator, aggregation and formula. Do not hide a verified intermediate UUID or add a fabricated identity to bypass reference checks."
+    source_ids: []
+  - rule_id: validate_route
+    applies_to: "coking_plant"
+    rule: "Check coal-coke manufacturing and wet-quench route, actual gas treatment connectivity and supply boundaries; reject petroleum-coke or dry/non-recovery route mixing and unreviewed chemical substitutions."
+    source_ids:
+      - jrc-iron-steel-coking-2013
+      - epa-coke-production-2008
+  - rule_id: validate_balances
+    applies_to: "coking_plant"
+    rule: "Require source-bound whole-plant and stage mass/C/H/O/N/S/water/energy ledgers before allocation, paired internal links and independently justified residual uncertainty. No generic complete closure tolerance or per-coke recipe is assumed. Missing balances make the concrete dataset incomplete."
+    source_ids:
+      - jrc-iron-steel-coking-2013
+  - rule_id: validate_pollutants
+    applies_to: "coking_plant"
+    rule: "Check outdoor air/water versus resource/waste identity, each species/CAS, fossil origin where specified and reference property/unit. Preserve NOx quantity-definition uncertainty separately from identity; exclude N2O from NOx. Do not sum nested PM ranges or compound/total indicator duplicates. Biogenic CO2, if actual biogenic carbon is introduced under a reviewed extension, remains in the LCI irrespective of GHG reporting conventions."
+    source_ids:
+      - jrc-iron-steel-coking-2013
+      - epa-coke-production-2008
+  - rule_id: validate_allocation
+    applies_to: "coking_plant"
+    rule: "Confirm each genuine external co-product, direct/shared burden split, matched revenue basis if used and conservation of allocated burden. Preserve physical output amounts and receiving gates without allocation-share scaling. Unresolved zero/negative values, absent prices or causal basis require review."
+    source_ids: []
+  - rule_id: validate_readiness
+    applies_to: "coking_plant"
+    rule: "Before using a concrete dataset, resolve all actually applicable empty identities and all supplier quantity/compartment debts, retain missing-data findings and uncertainty. Method compilation/measurement checks do not constitute scientific acceptance, a site survey or validation of an authored dataset."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "actual coal-coke supply at the declared coking gate; allocated companion-product interfaces only with their own verified gates"
+  allowed_use: "compatible blast-furnace coke procurement/manufacturing LCI with actual route and grade; matched secondary/background use after dataset evidence review"
+  excluded_use: "petroleum/peat/lignite/semi-coke/retort carbon; dry quench or non-recovery; downstream refining or iron output prediction; default factory inventory from literature"
+  required_metadata: "reference qualifiers; supplier flow/process pins; gas/steam/electricity basis; route diagram; complete campaign/stock/source records; all coproduct quantities and allocation; receiving states"
+  required_quality_disclosure: "unallocated balances and residuals; analysed water/carbon/sulphur/heat bases; meter/sampling/LOQ/missing data; route-specific exclusions; unresolved identities; price/causal sensitivity; scientific review state"
+  update_trigger: "coal/blend/grade or quench/charging change; gas-cleaning chemistry; utility/recipient/provider basis; recovered product gate; allocation market change; new original evidence"
+data_sources:
+  - id: "jrc-iron-steel-coking-2013"
+    type: "official_guidance"
+    reference: "European Commission JRC, Iron and Steel Production BREF, 2013, EUR 25521 EN, doi:10.2791/97469; https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf"
+    used_for: "Chapter 5 §§5.1.1–5.1.5, printed pp.209–221 (PDF237–249): coal/battery, distinct wet/dry quench, tar/ammonia/light oil and desulphurisation alternatives/water circuits; §§5.2.1–5.2.2 printed pp.225–234 (PDF253–262): source omissions, wastewater/residue and single-plant energy limits. Manufacturing and balance context only, no default amounts."
+  - id: "epa-coke-production-2008"
+    type: "official_guidance"
+    reference: "US EPA, AP-42 Section 12.2 Coke Production, May 2008; https://www.epa.gov/sites/default/files/2020-11/documents/c12s02_may08.pdf"
+    used_for: "§12.2.1.1–12.2.1.4 and Figures12.2-1–3, pp.12.2-1–6; §12.2.1.5–12.2.2 pp.12.2-7–9: conventional byproduct route, wet quench, ammonium sulphate and petroleum wash-oil/crude light-oil recovery, source/emission separation and non-recovery exclusion. Historical US context, no universal percentages, operating conditions or emission factors."
+  - id: "ipcc-energy-fuel-definitions-2006"
+    type: "official_guidance"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 1, Tables 1.1–1.2; https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf"
+    used_for: "Table 1.1, printed p.1.14/PDF14: positive high-temperature coal-carbonisation coke-oven/metallurgical-coke definition. Table 1.2, printed p.1.18/PDF18: confirms the referenced secondary NCV is a statistical default, not a site grade. No default NCV, yield, moisture, carbon content or emission factor is adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:aed6202c90aae4950a8f8f8abf801c63e8de8152acefb3214ccbabdb80129eb7"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8880"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8880
+          line: 69
+          column: 1
+        end:
+          offset: 12194
+          line: 91
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | delivered coking coal and separately metered supplies at the coal-handling inlet; coal washing upstream unless actually included |\n| starting_condition_role | foreground_entry |\n| product_classification_scope | narrower portion of CPC 3.0 33110; physical coal-coke identity governs |\n| recursive_input_rule | purchased same-category coke is a separately weighed external input with its own upstream dataset; internally recycled breeze/dust is an equal physical link, never new production |\n| upstream_dataset_requirement | required for delivered coal, each supply and external waste treatment; verify route, property, water/heat/gas and delivery boundary compatibility |\n| disclosure | site; campaign; charging; coal preprocessing; wet quench; gas-cleaning diagram; utilities; treatment gates; raw and allocated ledgers; missing identities; capital/transport and cut-offs |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_route | coking_plant | Confirm the actual site route against the cited manufacturing descriptions and a site diagram. Wet quench excludes a dry-quench gas loop and dry-quench recovered steam/electricity credit. Coal pretreatment includes actual crushing/blending/handling; purchased coal washing is upstream unless physically included and separately collected. | jrc-iron-steel-coking-2013; epa-coke-production-2008 |\n| boundary_gas | coking_plant | Include actual gas primary cooling, tar separation, ammonia-sulphate recovery, final cooling, selected wash-oil light-oil recovery and installed absorption/stripping desulphurisation. Keep their measured configuration; BREF alternatives do not license mixing unrelated scrubbers/catalysts. Exclude downstream chemical refining at the outgoing gate. | jrc-iron-steel-coking-2013; epa-coke-production-2008 |\n| boundary_interfaces | coking_plant | The aggregate foreground retains stage measurements and equal internal links for hot coke, raw/clean gas, condensate, flushing/quench liquor, tar residue and lean/rich wash oil. Internal transfers cancel only in the aggregate external-exchange table; do not erase them from the physical process graph or charge a second upstream dataset. Imported versus internally generated heat/gas and flare feed are separately reconciled. | jrc-iron-steel-coking-2013 |\n| boundary_water_emissions | coking_plant | Collect quench/cooling net make-up, recycle, evaporation, coke water, bleed and recipient returns independently. Include actual abatement and on-site effluent treatment. Treat externally transferred wastewater as a waste exchange; only actual environmental discharge after the selected treatment endpoint is an elementary emission. Document cooling configuration and abnormal bypasses. | jrc-iron-steel-coking-2013 |\n| boundary_upstream | coking_plant | Link each external input to an applicable upstream dataset with independently verified quantity/supply basis. Include actual start-up, shutdown, flaring, off-spec handling and maintenance in the campaign. Disclose initial capital construction and any separately reported transport; no unsupported infrastructure lifetime or exclusions hidden in a yield factor. | jrc-iron-steel-coking-2013 |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 334
+              line: 10
+              column: 1
+            end:
+              offset: 394
+              line: 10
+              column: 61
+          text: "# Wet-quenched metallurgical coal coke from by-product ovens"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8880
+              line: 69
+              column: 1
+            end:
+              offset: 8901
+              line: 69
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_84908"
+      family: "allocation"
+      span:
+        start:
+          offset: 84908
+          line: 1157
+          column: 1
+        end:
+          offset: 87064
+          line: 1167
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_physical | coking_plant | Keep the unallocated physical graph and mass/C/H/O/N/S/water/energy ledgers separately from burden allocation. Never multiply the real coke, breeze, gas, tar, benzol, sulphate or recovered sulphur quantities by allocation shares. Internal gas, recycle liquor and residue returns are not saleable co-products at this boundary. Packaging dispatched with a chemical product is an attached physical component with no separate co-product revenue/share; retain its real count/mass and attribute its manufacturing burden only once to that packaged product. | jrc-iron-steel-coking-2013 |\n| allocation_direct | coking_plant | Under this authored attributional protocol, first assign independently measured separable processing burdens to their actual products. Document any remaining demonstrable physical causal relationship; mass or calorific allocation is not automatically causal for gas/liquid/solid chemical recovery. Record decisions and evidence through cp_allocation. |  |\n| allocation_shared | coking_plant | If separability and physical causality cannot be established, use documented actual campaign net gate revenues for remaining shared burdens, with cp_allocation: share_j = revenue_j / sum revenues of all genuine exported co-products; assigned burden_j = directly attributable burden_j + share_j × residual shared burden. Retain every qualifying product, common pricing units/currency/period and sensitivity to another justified basis. Do not assign a share to an internal gas loop or waste sent for paid treatment. Zero/negative or missing revenues require reviewed resolution, not an invented fraction. |  |\n| allocation_export | coking_plant | Exported clean gas, crude tar and crude benzol receive their documented burden at the outgoing gate. Their receiving datasets begin at the same physical state and amount. Do not simultaneously give avoided-product credit and partition the same shared burden; any substitution study is a separate declared scenario. | jrc-iron-steel-coking-2013 |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 334
+              line: 10
+              column: 1
+            end:
+              offset: 394
+              line: 10
+              column: 61
+          text: "# Wet-quenched metallurgical coal coke from by-product ovens"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 84908
+              line: 1157
+              column: 1
+            end:
+              offset: 84948
+              line: 1157
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_102660"
+      family: "validation"
+      span:
+        start:
+          offset: 102660
+          line: 1208
+          column: 1
+        end:
+          offset: 104931
+          line: 1220
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | coke_dispatch | Require exactly one accepted final product reference with 1 kg as-received net coke, and identical bilingual denominator, aggregation and formula. Do not hide a verified intermediate UUID or add a fabricated identity to bypass reference checks. |  |\n| validate_route | coking_plant | Check coal-coke manufacturing and wet-quench route, actual gas treatment connectivity and supply boundaries; reject petroleum-coke or dry/non-recovery route mixing and unreviewed chemical substitutions. | jrc-iron-steel-coking-2013; epa-coke-production-2008 |\n| validate_balances | coking_plant | Require source-bound whole-plant and stage mass/C/H/O/N/S/water/energy ledgers before allocation, paired internal links and independently justified residual uncertainty. No generic complete closure tolerance or per-coke recipe is assumed. Missing balances make the concrete dataset incomplete. | jrc-iron-steel-coking-2013 |\n| validate_pollutants | coking_plant | Check outdoor air/water versus resource/waste identity, each species/CAS, fossil origin where specified and reference property/unit. Preserve NOx quantity-definition uncertainty separately from identity; exclude N2O from NOx. Do not sum nested PM ranges or compound/total indicator duplicates. Biogenic CO2, if actual biogenic carbon is introduced under a reviewed extension, remains in the LCI irrespective of GHG reporting conventions. | jrc-iron-steel-coking-2013; epa-coke-production-2008 |\n| validate_allocation | coking_plant | Confirm each genuine external co-product, direct/shared burden split, matched revenue basis if used and conservation of allocated burden. Preserve physical output amounts and receiving gates without allocation-share scaling. Unresolved zero/negative values, absent prices or causal basis require review. |  |\n| validate_readiness | coking_plant | Before using a concrete dataset, resolve all actually applicable empty identities and all supplier quantity/compartment debts, retain missing-data findings and uncertainty. Method compilation/measurement checks do not constitute scientific acceptance, a site survey or validation of an authored dataset. |  |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 334
+              line: 10
+              column: 1
+            end:
+              offset: 394
+              line: 10
+              column: 61
+          text: "# Wet-quenched metallurgical coal coke from by-product ovens"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 102660
+              line: 1208
+              column: 1
+            end:
+              offset: 102682
+              line: 1208
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_route"
+      identity_kind: "explicit"
+      unit_id: "normative_8880"
+      source_span:
+        start:
+          offset: 9939
+          line: 84
+          column: 1
+        end:
+          offset: 10367
+          line: 84
+          column: 429
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_gas"
+      identity_kind: "explicit"
+      unit_id: "normative_8880"
+      source_span:
+        start:
+          offset: 10368
+          line: 85
+          column: 1
+        end:
+          offset: 10805
+          line: 85
+          column: 438
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_interfaces"
+      identity_kind: "explicit"
+      unit_id: "normative_8880"
+      source_span:
+        start:
+          offset: 10806
+          line: 86
+          column: 1
+        end:
+          offset: 11301
+          line: 86
+          column: 496
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_water_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_8880"
+      source_span:
+        start:
+          offset: 11302
+          line: 87
+          column: 1
+        end:
+          offset: 11762
+          line: 87
+          column: 461
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_upstream"
+      identity_kind: "explicit"
+      unit_id: "normative_8880"
+      source_span:
+        start:
+          offset: 11763
+          line: 88
+          column: 1
+        end:
+          offset: 12191
+          line: 88
+          column: 429
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_84908"
+      source_span:
+        start:
+          offset: 85021
+          line: 1161
+          column: 1
+        end:
+          offset: 85640
+          line: 1161
+          column: 620
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_84908"
+      source_span:
+        start:
+          offset: 85641
+          line: 1162
+          column: 1
+        end:
+          offset: 86033
+          line: 1162
+          column: 393
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_84908"
+      source_span:
+        start:
+          offset: 86034
+          line: 1163
+          column: 1
+        end:
+          offset: 86678
+          line: 1163
+          column: 645
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_export"
+      identity_kind: "explicit"
+      unit_id: "normative_84908"
+      source_span:
+        start:
+          offset: 86679
+          line: 1164
+          column: 1
+        end:
+          offset: 87061
+          line: 1164
+          column: 383
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_102660"
+      source_span:
+        start:
+          offset: 102755
+          line: 1212
+          column: 1
+        end:
+          offset: 103043
+          line: 1212
+          column: 289
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_route"
+      identity_kind: "explicit"
+      unit_id: "normative_102660"
+      source_span:
+        start:
+          offset: 103044
+          line: 1213
+          column: 1
+        end:
+          offset: 103337
+          line: 1213
+          column: 294
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_102660"
+      source_span:
+        start:
+          offset: 103338
+          line: 1214
+          column: 1
+        end:
+          offset: 103699
+          line: 1214
+          column: 362
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_pollutants"
+      identity_kind: "explicit"
+      unit_id: "normative_102660"
+      source_span:
+        start:
+          offset: 103700
+          line: 1215
+          column: 1
+        end:
+          offset: 104233
+          line: 1215
+          column: 534
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_102660"
+      source_span:
+        start:
+          offset: 104234
+          line: 1216
+          column: 1
+        end:
+          offset: 104581
+          line: 1216
+          column: 348
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_102660"
+      source_span:
+        start:
+          offset: 104582
+          line: 1217
+          column: 1
+        end:
+          offset: 104928
+          line: 1217
+          column: 347
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8880"
+      source_span:
+        start:
+          offset: 8880
+          line: 69
+          column: 1
+        end:
+          offset: 8901
+          line: 69
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8880"
+      source_span:
+        start:
+          offset: 8929
+          line: 73
+          column: 1
+        end:
+          offset: 9866
+          line: 80
+          column: 203
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_84908"
+      source_span:
+        start:
+          offset: 84908
+          line: 1157
+          column: 1
+        end:
+          offset: 84948
+          line: 1157
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_102660"
+      source_span:
+        start:
+          offset: 102660
+          line: 1208
+          column: 1
+        end:
+          offset: 102682
+          line: 1208
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:aed6202c90aae4950a8f8f8abf801c63e8de8152acefb3214ccbabdb80129eb7"
+  generated_content_sha256: "sha256:0e7817a2bfc3c8ce9479d81c620f71905c22c9cf9862d65dd3e48689ac9c8d34"

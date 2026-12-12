@@ -88,3 +88,8 @@ the per-item-to-kg conversion is still required even when the final inventory ba
 
 No concrete M is required in the PCR: the later data producer measures it using the stated protocol. This check
 establishes the declared relationship only; it does not verify a factory's actual measurement or physical plausibility.
+
+For a complete component or assembly, the existing English `unit` form also accepts Chinese `单元` in calibrated
+weighing and traceable acceptance-weighing records. `每个验收单元净质量` is the corresponding aggregation. The
+same-configuration, original net-mass, kg, calibration/traceability and explicit conversion requirements still apply;
+an estimated weight, prohibited weighing, packaged mass or an ambiguous alternative remains unavailable.

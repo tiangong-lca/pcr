@@ -1,10 +1,2048 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "36910"
-  title: "Floor coverings of plastics, in rolls or in the form of tiles; wall or ceiling coverings of plastics"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.rubber-and-plastics-products.floor-coverings-of-plastics-in-rolls-or-in-the-form-of-tiles-wall-or-ceiling-coverings-f568667f"
+  classification_refs: "CPC 3.0:36910; narrower semantic subset; no accepted mapping implied"
+  covered_products: "Compact unbacked non-conductive homogeneous flexible PVC flooring rolls with factory UV protective finish"
+  excluded_products: "Paper/vinyl wallpaper; plastic wall/ceiling coverings; self-adhesive material; heterogeneous printed floors; rigid cores; foam/backing/reinforcement; conductive/grit floors; tiles; other polymers; purchased-finished-floor repacking"
+  representative_product: "One specified through-pattern roll grade with DOTP and a supplied CaZn stabilizer, ground calcium carbonate and a supplied polyurethane-acrylate UV finish; no fixed recipe or product weight"
+  production_route: "Raw ingredients → onsite mixing/plasticisation → calendered chip intermediate → blending/scattering/consolidation → UV coating/curing → annealing/cooling → trim/roll/test → first release → separately observed FG services"
+  market_state: "Cooled conditioned cured rolls at first quality release; cores and detachable packages excluded from product net mass"
+functional_unit:
+  what: "Manufacture a specified resilient interior floor covering for separately modelled installation"
+  how_much: "1 kg net newly first-quality-released finished flooring"
+  how_well: "Actual through-pattern construction and coating cure, thickness/width/length, dimensional stability, residual indentation and declared slip/fire/emission acceptance evidence; no universal threshold or certification implied"
+  how_long_or_cycle: "One unique first-release cohort plus a declared observed FG service interval; no assumed installed life or replacement equivalence"
+  reference_flow_link: "released_floor"
+system_boundary:
+  rules:
+    - rule_id: boundary_route
+      applies_to: "floor_make"
+      rule: "Retain every real mixing/plasticisation/calendering/chipping, chip handling/consolidation, coating/UV cure, annealing/cooling, trimming/rolling/test step, including failed and zero-output lots, startup/shutdown, idle, cleanup, purge, test samples and actual regrinding/rework. The chip intermediate is not a purchased finished floor."
+      source_ids:
+        - ahf-homogeneous-2023
+    - rule_id: boundary_formulation
+      applies_to: "floor_make"
+      rule: "Identify every separately purchased ingredient and whole supplied formulation. The listed branch is a technical synthesis, not a universal recipe. Add a distinct physically named input/outlet card for every actual unlisted pigment, additive, cleaning reagent, filter, lubricant, fuel, refrigerant or treatment chemical before dataset use; unknown amounts are not zero and cannot be hidden under other."
+      source_ids:
+        - ahf-homogeneous-2023
+        - prodinex-pvc-2025
+        - arkema-vinyl-formulation
+    - rule_id: boundary_utilities
+      applies_to: "floor_make"
+      rule: "Record actual cooling/heating circuits and inlet/outlet states. The representative electric heating/UV branch assumes no combustion or purchased steam. If actually supplied, add the specific heat/steam/hot-water Product input and each real condensate/heat-exchange-water Product return, mass/T/P/enthalpy and provider energy/water convention. A boiler requires its own measured fuel, air/water, ash and individual species; an adjacent EPD's steam is not evidence of a circuit here."
+      source_ids:
+        - ahf-homogeneous-2023
+        - prodinex-pvc-2025
+    - rule_id: boundary_service
+      applies_to: "fg_service"
+      rule: "Keep first release Q separate from subsequent packing, storage, handling and dispatch. Pair internal Q transfer once. Keep opening/closing FG, physical returns, original shipment reversal and incremental service/rework by original release lot. Old lots retain old denominators/burden vectors; their delivery or reinspection creates no new Q."
+      source_ids:
+        - ilcd-allocation-2010
+    - rule_id: boundary_water_species
+      applies_to: "floor_make"
+      rule: "Keep total physical mass and relevant C/Cl/Ca/Ti balances independent from measured chemical-species evidence. Water in a formulation, retained/free/phase water and actual reaction water are distinct; fusion, annealing or UV crosslinking does not justify default reaction water. Do not solve two unknown emissions/water quantities with one residual or convert VOC/COD into an assumed chemical mass."
+      source_ids:
+        - ahf-homogeneous-2023
+        - arkema-vinyl-formulation
+boundary_abstraction:
+  declared_starting_condition: "Delivered PVC resin, each separately supplied formulation ingredient and utilities; inherited WIP and internal regrind with original exchange burden vectors"
+  starting_condition_role: "Foreground receipt gate; upstream resin/ingredient/coating manufacture retained in matched supplier datasets"
+  product_classification_scope: "Qualified homogeneous flexible PVC floor rolls within CPC 36910, independent of native broad flow labels"
+  recursive_input_rule: "Purchased finished flooring is a distinct upstream product with disclosed omitted stages, never a substitute for resin compounding. Internal chips, sheet trim and rework retain burden history and cancel as internal transfers."
+  upstream_dataset_requirement: "Match actual polymer/formulation, supplied wet state, mineral grade, coating system, electricity delivery voltage/geography/period, water treatment and packaging providers; include inbound transport explicitly. A flow UUID alone proves no provider compatibility."
+  disclosure: "Report manufacture through first release and a separately dated observed FG packing/storage/handling/dispatch ledger. Disclose unobserved service tails, capital treatment, background/transport links and separate installation/use/end-of-life modules."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Floor coverings of plastics, in rolls or in the form of tiles, wall or ceiling coverings of plastics"
+    uuid: "97494e7c-4947-433c-9b86-cf2baa643329"
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "PVC resin form and supplier grade"
+    - "each whole purchased formulation and its composition/assay/carrier"
+    - "DOTP identity and CaZn system"
+    - "filler mineral/particle specification"
+    - "each pigment and processing additive"
+    - "chip/consolidation route and actual thermal equipment"
+    - "unbacked non-foamed non-conductive through-pattern body"
+    - "UV finish SKU and supplied wet/solids chemistry and cure evidence"
+    - "coating retention and any measured volatiles"
+    - "roll dimensions and net conditioned mass plus measured kg/m2"
+    - "grade-specific acceptance tests"
+    - "first-release Q and unique release/rework/return IDs"
+    - "complete WIP/FG stocks and each inherited exchange burden vector"
+    - "site/period and measured voltage/provider"
+    - "cooling/heat supply and actual return states"
+    - "each package composition and gross-shipment/return ledger"
+    - "native generic-flow restrictions and upstream compatibility"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Q is unique newly first-quality-released net flooring kg for the same grade/state cohort, using calibrated gross-minus-core/package tare at a declared conditioning/moisture state. Include retained cured finish. Retesting, shipping or returning an already released roll never creates Q; closing FG already contains its first-release Q."
+  - id: area_conversion
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass and area"
+      uuid: ""
+    required_unit: "kg; m2"
+    rule: "Measure net same-lot finished mass m and usable roll area S independently; g = m/S kg/m2 and an area s converts to s*g kg. Exclude core, overlap, package and test/reject area. Do not copy source grammage, infer density from thickness or guess kg per roll."
+  - id: supply_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Mass and supplied state"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Each purchased formulation is one complete supplied exchange counted once. Active fraction, carrier water and assay are subledgers, not additional purchases. Actual onsite formulation uses each separately purchased ingredient, energy and loss. Supplied nonvolatile solids do not automatically equal retained cured mass."
+  - id: energy_units
+    applies_to: "make_electricity; fg_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "The native energy chain is Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 with reference MJ. Convert integrated kWh to MJ using 3.6 before attribution; measured power rates alone require integration. Nameplate power is not consumption."
+  - id: physical_state
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Mass and actual state"
+      uuid: ""
+    required_unit: "kg; m3; h"
+    rule: "Integrate only genuine rates. Integrated gas/liquid volume is already an amount. Volume-to-mass conversion requires independently measured density of that substance at its actual composition/T/P; distinguish standard/actual and wet/dry gas. Do not apply water density to coating, solvent, effluent or gas or infer density from secondary flow properties."
+process_map:
+  - id: floor_make
+    name: "Ingredient-to-first-release flooring manufacture"
+    inclusion: "required"
+    inclusion_condition: "Selected homogeneous chip-consolidation and UV-finish route including actual conditional additions/outlets"
+    role: "Foreground production and WIP/regrind burden carry"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: fg_service
+    name: "Observed finished-goods services"
+    inclusion: "required"
+    inclusion_condition: "Original release lot and actual observed interval; disclose open service tails"
+    role: "Separate FG/package/return and incremental service ledger"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: floor_make
+    label: "Ingredient-to-first-release flooring manufacture"
+    inputs:
+      product:
+        - row_id: pvc_resin
+          role: "PVC resin powder"
+          name: "PVC resin powder"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One purchased virgin PVC resin powder grade for onsite compounding; record K-value/particle specification and actual moisture, supplier and lot. This is neither waste PVC nor complete precompounded pellets. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - ahf-homogeneous-2023
+                - arkema-vinyl-formulation
+            ranges: []
+        - row_id: limestone
+          role: "Ground limestone filler"
+          name: "Calcium carbonate"
+          flow_type: "product"
+          flow_ref:
+            uuid: "dfce1026-0ad5-4362-87de-4b425a583e6b"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is limestone filler/CaCO3 received at plant with production-mix context. It has no CAS, fixed grade, particle size, ground/precipitated route, geography, supplier or general comment. Its CPC 15200 is a broad calcareous-rock grouping; the coherent material identity does not prove filler quality. Use only the actual ground-limestone filler with measured moisture/purity/particle and any surface treatment; match its upstream provider independently, not quicklime or precipitated carbonate.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - ahf-homogeneous-2023
+                - prodinex-pvc-2025
+                - arkema-vinyl-formulation
+            ranges: []
+        - row_id: dotp
+          role: "DOTP plasticizer"
+          name: "Bis(2-ethylhexyl) terephthalate"
+          flow_type: "product"
+          flow_ref:
+            uuid: "1b7a939f-e831-4fd8-b5bc-feb88fba435d"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is clear liquid DOTP CAS 6422-86-2, also dioctyl terephthalate, synthetic plasticizer at factory; route text describes 2-ethylhexanol plus terephthalic acid. It is not DEHP/DINP or the ortho-phthalate isomer. Native CPC 34170 is an imperfect generic organic grouping, not evidence overriding the coherent CAS/name/route. No fixed purity, grade, geography or provider is supplied. Record whole supplied grade and impurities once; any materially different chemical or synthesis/provider needs independent compatibility.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - prodinex-pvc-2025
+                - arkema-vinyl-formulation
+            ranges: []
+        - row_id: cazn_stabilizer
+          role: "Supplied calcium-zinc stabilizer"
+          name: "Calcium-zinc PVC heat-stabilizer formulation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One whole supplied CaZn formulation with actual carrier, salts, assay and supplier specification; not pure calcium or zinc stearate. Embedded carrier/additives remain subledgers. A co-stabilizer alone cannot identify this complete formulation. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - ahf-homogeneous-2023
+                - prodinex-pvc-2025
+                - arkema-vinyl-formulation
+            ranges: []
+        - row_id: titanium_dioxide
+          role: "Titanium dioxide pigment"
+          name: "Titanium dioxide pigment"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional separately purchased TiO2 pigment, with actual rutile/anatase form, surface treatment and supplied composition. If present inside a purchased masterbatch, count that whole masterbatch once instead and add its named card; do not buy its TiO2 again. Other actual colours require their own single pigment or whole supplied preparation cards. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - arkema-vinyl-formulation
+            ranges: []
+        - row_id: esbo
+          role: "Epoxidized soybean oil"
+          name: "Epoxidized soybean oil"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one purchased epoxidized soybean oil grade when actually added; record epoxy specification and supplied composition. It is not automatically included merely because an adjacent LVT recipe uses it. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - arkema-vinyl-formulation
+            ranges: []
+        - row_id: stearic_acid
+          role: "Stearic acid lubricant"
+          name: "Stearic acid"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional separately supplied stearic acid only; record commercial purity and fatty-acid mixture. A formulated lubricant blend requires its own complete supplied identity, not a pure-acid proxy. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - arkema-vinyl-formulation
+            ranges: []
+        - row_id: acrylic_aid
+          role: "Acrylic processing-aid preparation"
+          name: "Acrylic PVC processing-aid formulation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one complete purchased acrylic processing-aid preparation with supplier chemistry and physical form; not a generic additive basket or an assumed impact modifier. Actual distinct modifier or lubricant needs a separate named card. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - arkema-vinyl-formulation
+            ranges: []
+        - row_id: uv_finish
+          role: "Supplied UV floor finish"
+          name: "UV-curable polyurethane-acrylate floor-coating formulation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One whole ready-to-apply purchased floor finish, on its actual supplied wet mass. Record oligomer/reactive diluent/photoinitiator, water and solvent fractions as composition subledgers and verify cure/retention and any measured loss; do not assume 100% solids, zero VOC or water-forming condensation. AHF supports UV coating and the adjacent Prodinex case names polyurethane acrylate; this synthesis does not identify AHF coating chemistry or a shared SKU. Actual onsite preparation must instead list every purchased component and its mixing energy/loss. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_finish collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_finish
+              source_ids:
+                - ahf-homogeneous-2023
+                - prodinex-pvc-2025
+            ranges: []
+        - row_id: make_electricity
+          role: "Manufacturing electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Native Product is customer-side <1 kV alternating-current consumption mix and grid-average supply, not hydropower generation, voltage-transformation service or a power-plant output. The native supply geography is CN. Bind this UUID only at an actual Chinese <1 kV grid-average customer gate and match provider/period independently; another geography or voltage requires its own verified identity. The Korean AHF case does not authorise using this CN flow for Korea. Reconcile actual transformer/distribution losses at the declared gate without double purchasing the same electricity. Native reference property is Net calorific value/MJ, not Mass. Meter every real mixing, heating, calender, chip handling/consolidation, UV, annealing, cooling, trimming, extraction, compressor and cleanup/idle load. Thermal power supplies are actual equipment records, not an assumed steam circuit.  Measurement support chain: Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, reference MJ."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_energy collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: make_water
+          role: "Tap-water makeup"
+          name: "Water, tap"
+          flow_type: "product"
+          flow_ref:
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual tap water entering cooling/cleanup; native Product has no fixed treatment route, grade, geography, supplier, synonyms or general comment. Its active CPC is natural water; a preserved historical other-goods classification is archival only. Do not substitute raw river abstraction, deionized water or purchased heat-exchange-water service. Record actual supply quality/provider and independent loop stocks, purge, entrainment, retained water and net vapour.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_water collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: clean_ipa
+          role: "Isopropanol cleaner"
+          name: "Isopropanol cleaning preparation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual isopropanol cleaning preparation, including its supplied water and impurities once. No cleaning recipe is prescribed; if another cleaner is used replace this with the actual individually named supply and outlet, and trace residual solvent and contaminated wipes separately. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: returned_floor_rework
+          role: "Old released-floor rework receipt"
+          name: "Floor coverings of plastics, in rolls or in the form of tiles, wall or ceiling coverings of plastics"
+          flow_type: "product"
+          flow_ref:
+            uuid: "97494e7c-4947-433c-9b86-cf2baa643329"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is a manufactured plastic-covering family at plant, with no fixed polymer, CAS, recipe, dimensions, grade, geography, provider or performance; synonyms are empty. Its floor/wall/ceiling alternatives are not a mixed exchange here: this card is one specified compact unbacked non-conductive homogeneous flexible PVC floor roll with cured UV finish. Neither the broad classification nor UUID establishes background compatibility or installed service equivalence. Conditional physical receipt paired with fg_service rework_to_make; retain original release/shipment and inherited burden vectors. Only actual additional processing is new; original mass never becomes new Q.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_stock collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - ilcd-allocation-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: oxygen_uptake
+          role: "Net oxygen uptake from air"
+          name: "oxygen"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "e2fb04b0-6555-11dd-ad8b-0800200c9a66"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional independently evidenced net molecular O2 uptake where actual ozone generation or coating chemistry consumes it. Keep oxygen, ozone and any water/reaction products as separate species; do not infer uptake or reaction water from a total mass residual. Bulk recirculating/pass-through air is not automatically consumed oxygen. Native CAS 7782-44-7; Elementary resource from air, renewable element resource, Mass/kg. Use only independently measured net molecular O2 uptake, not pass-through air, an emitted oxygen flow or purchased oxygen. Native liquid-oxygen synonyms do not establish a bought supply or a phase conversion. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_species collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_species
+              source_ids: []
+            ranges: []
+    outputs:
+      product:
+        - row_id: released_floor
+          role: "Newly first-released flooring"
+          name: "Floor coverings of plastics, in rolls or in the form of tiles, wall or ceiling coverings of plastics"
+          flow_type: "product"
+          flow_ref:
+            uuid: "97494e7c-4947-433c-9b86-cf2baa643329"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is a manufactured plastic-covering family at plant, with no fixed polymer, CAS, recipe, dimensions, grade, geography, provider or performance; synonyms are empty. Its floor/wall/ceiling alternatives are not a mixed exchange here: this card is one specified compact unbacked non-conductive homogeneous flexible PVC floor roll with cured UV finish. Neither the broad classification nor UUID establishes background compatibility or installed service equivalence. This is the only reference output: newly accepted net Q, including retained finish, after actual cure/conditioning and quality tests. Exclude cores/packages/rejects and previously released rework. Q transfers once to FG and cancels internally in a combined physical ledger; do not add closing FG as another production output.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: old_rework_back
+          role: "Reworked old flooring back to FG"
+          name: "Floor coverings of plastics, in rolls or in the form of tiles, wall or ceiling coverings of plastics"
+          flow_type: "product"
+          flow_ref:
+            uuid: "97494e7c-4947-433c-9b86-cf2baa643329"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is a manufactured plastic-covering family at plant, with no fixed polymer, CAS, recipe, dimensions, grade, geography, provider or performance; synonyms are empty. Its floor/wall/ceiling alternatives are not a mixed exchange here: this card is one specified compact unbacked non-conductive homogeneous flexible PVC floor roll with cured UV finish. Neither the broad classification nor UUID establishes background compatibility or installed service equivalence. Conditional accepted return of old released material after incremental rework, paired with fg_service old_rework_receipt. Preserve original denominator and cumulative burden; no duplicate first release.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_stock collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stock
+              source_ids:
+                - ilcd-allocation-2010
+            ranges: []
+        - row_id: sold_pvc_regrind
+          role: "Transferred PVC regrind product"
+          name: "Uncoated flexible PVC compound regrind"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one separately identified uncoated regrind sold as a useful material; actual quality, buyer specification, gate, legal/economic state and burdens are required. Not finished flooring or automatic coproduct credit. Material sent for waste treatment remains the separate waste card; unresolved waste/recycling method requires review. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - ilcd-allocation-2010
+            ranges: []
+      waste:
+        - row_id: uncoated_scrap
+          role: "Uncoated compound scrap sent out"
+          name: "Uncoated flexible PVC compound scrap"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One actual uncoated trim/purge stream leaving for a declared treatment destination. Keep internal chipping/reuse as transfers with inherited vectors, not new purchases or negative waste. Separate materially different purge/reject composition. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: coated_scrap
+          role: "Cured coated-floor rejects"
+          name: "UV-coated flexible PVC flooring scrap"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One segregated coated offcut/reject stream, with actual cured coating and contamination. Do not merge with uncoated regrind; its reuse limit and treatment are evidenced separately. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: captured_dust
+          role: "Captured compound dust"
+          name: "PVC flooring compound filter dust"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One physically co-collected filter-dust waste with measured PVC/mineral/pigment composition. It is not an emission; separately collected resin/filler/pigment dust requires separate cards. Include weighed actual filter/wipe carrier on its own material/waste card if replaced. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_material collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: spent_finish
+          role: "Uncured finish waste"
+          name: "Uncured polyurethane-acrylate floor-coating residue"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one segregated uncured liquid residue at its actual solids/water/solvent state, including expired material and cleanup drain. Cure sludge and contaminated wipes, if physically distinct, need separate named outlets. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_finish collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_finish
+              source_ids: []
+            ranges: []
+        - row_id: cooling_purge
+          role: "Cooling-loop blowdown"
+          name: "Cooling-loop blowdown wastewater"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual blowdown effluent with measured dissolved/suspended composition and receiver. Internal circulating water is not external consumption; supplier-owned clean return is a Product return instead. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_water collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: spent_ipa
+          role: "Spent isopropanol cleaner"
+          name: "Spent isopropanol cleaning solution"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional separate spent cleaning solution with actual contamination/water/solvent; record recipient and recovery/treatment. Carrier liquid, retained product residue and air losses must reconcile independently. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_species collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_species
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: water_vapour
+          role: "Net water vapour to air"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual H2O vapour, measured independently from loop/humidity and formulation records. Distinguish liquid droplets, free/retained/phase water and any independently proven reaction water; the thermal/UV route alone creates no stoichiometric water. Native CAS 7732-18-5; Elementary emission to air, unspecified, Mass/kg. Require actual species and compartment evidence. Native mixture/solution synonyms do not permit substituting a whole formulation or total indicator; indoor, water, soil, long-term or more specific air compartments require another verified identity. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_water collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: hcl_air
+          role: "Hydrogen chloride to air"
+          name: "hydrogen chloride"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-aab0-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional measured HCl species from actual degradation or upset; include failed runs. Determine medium, time and capture; no default emission factor or residual-to-HCl assignment. Captured chloride is a separate measured effluent/waste constituent. Native CAS 7647-01-0; Elementary emission to air, unspecified, Mass/kg. Require actual species and compartment evidence. Native mixture/solution synonyms do not permit substituting a whole formulation or total indicator; indoor, water, soil, long-term or more specific air compartments require another verified identity. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_species collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_species
+              source_ids: []
+            ranges: []
+        - row_id: ipa_air
+          role: "Isopropanol to air"
+          name: "isopropanol"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a843-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual isopropanol CAS 67-63-0 emitted during cleaning, supported by chemical-specific measurements. Total VOC or cleaner deficit alone is not isopropanol mass. Other actual volatile compounds require separate chemical cards. Native CAS 67-63-0; Elementary emission to air, unspecified, Mass/kg. Require actual species and compartment evidence. Native mixture/solution synonyms do not permit substituting a whole formulation or total indicator; indoor, water, soil, long-term or more specific air compartments require another verified identity. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_species collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_species
+              source_ids: []
+            ranges: []
+        - row_id: ozone_air
+          role: "UV-system ozone to air"
+          name: "Ozone to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional O3 only when the actual lamp/exhaust creates a measured release. Ozone-free lamps/LEDs require evidence for absence. Record separate oxygen consumption/return where material; ozone is not oxygen mass or generic oxidant. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_species collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_species
+              source_ids: []
+            ranges: []
+        - row_id: escaped_dust
+          role: "Escaped compound aerosol"
+          name: "PVC flooring compound particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual composition-defined compound aerosol, with receptor medium and disjoint size fractions as required. Do not combine separate pure filler/pigment aerosols or call all dust PVC. Captured dust and escaped particulate are different destinations; no opacity-to-species conversion. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_species collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_species
+              source_ids: []
+            ranges: []
+  - id: fg_service
+    label: "Observed finished-goods services"
+    inputs:
+      product:
+        - row_id: release_to_stock
+          role: "Paired first-release FG receipt"
+          name: "Floor coverings of plastics, in rolls or in the form of tiles, wall or ceiling coverings of plastics"
+          flow_type: "product"
+          flow_ref:
+            uuid: "97494e7c-4947-433c-9b86-cf2baa643329"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is a manufactured plastic-covering family at plant, with no fixed polymer, CAS, recipe, dimensions, grade, geography, provider or performance; synonyms are empty. Its floor/wall/ceiling alternatives are not a mixed exchange here: this card is one specified compact unbacked non-conductive homogeneous flexible PVC floor roll with cured UV finish. Neither the broad classification nor UUID establishes background compatibility or installed service equivalence. Pair physical Q with released_floor once and carry its entire per-exchange burden vector. Closing FG already contains this Q. This internal transfer cancels in consolidation.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_fg collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fg
+              source_ids:
+                - ilcd-allocation-2010
+            ranges: []
+        - row_id: customer_return
+          role: "Customer physical return"
+          name: "Floor coverings of plastics, in rolls or in the form of tiles, wall or ceiling coverings of plastics"
+          flow_type: "product"
+          flow_ref:
+            uuid: "97494e7c-4947-433c-9b86-cf2baa643329"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is a manufactured plastic-covering family at plant, with no fixed polymer, CAS, recipe, dimensions, grade, geography, provider or performance; synonyms are empty. Its floor/wall/ceiling alternatives are not a mixed exchange here: this card is one specified compact unbacked non-conductive homogeneous flexible PVC floor roll with cured UV finish. Neither the broad classification nor UUID establishes background compatibility or installed service equivalence. Conditional physical return matched to original gross shipment and first release. Reverse the original delivery and its historical vector; distinguish commercial credit without physical movement. Inspection or redelivery makes no new Q.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_fg collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fg
+              source_ids:
+                - ilcd-allocation-2010
+            ranges: []
+        - row_id: old_rework_receipt
+          role: "Old-floor rework return receipt"
+          name: "Floor coverings of plastics, in rolls or in the form of tiles, wall or ceiling coverings of plastics"
+          flow_type: "product"
+          flow_ref:
+            uuid: "97494e7c-4947-433c-9b86-cf2baa643329"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is a manufactured plastic-covering family at plant, with no fixed polymer, CAS, recipe, dimensions, grade, geography, provider or performance; synonyms are empty. Its floor/wall/ceiling alternatives are not a mixed exchange here: this card is one specified compact unbacked non-conductive homogeneous flexible PVC floor roll with cured UV finish. Neither the broad classification nor UUID establishes background compatibility or installed service equivalence. Pair with old_rework_back; preserve original lot mass and burden plus actual incremental processing. No new first-release denominator.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_fg collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fg
+              source_ids:
+                - ilcd-allocation-2010
+            ranges: []
+        - row_id: fg_electricity
+          role: "FG service electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Native Product is customer-side <1 kV alternating-current consumption mix and grid-average supply, not hydropower generation, voltage-transformation service or a power-plant output. The native supply geography is CN. Bind this UUID only at an actual Chinese <1 kV grid-average customer gate and match provider/period independently; another geography or voltage requires its own verified identity. The Korean AHF case does not authorise using this CN flow for Korea. Reconcile actual transformer/distribution losses at the declared gate without double purchasing the same electricity. Native reference property is Net calorific value/MJ, not Mass. This separately measured ledger covers only actual packing, storage, handling and loading including idle/cleanup. Assign to original release cohorts and preserve observed duration; do not mix manufacturing meters or allocate old stock services to new Q.  Measurement support chain: Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, reference MJ."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_fg_energy collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fg_energy
+              source_ids:
+                - ilcd-allocation-2010
+            ranges: []
+        - row_id: paper_core
+          role: "Paperboard winding core"
+          name: "Paperboard winding core"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one whole actual winding tube with its adhesive included once; distinguish support core from flooring. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: paper_wrap
+          role: "Kraft-paper roll wrap"
+          name: "Kraft-paper roll wrapping sheet"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual single paper wrap with measured composition/coating; no assumed grammage or package ratio. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: corrugated_sleeve
+          role: "Corrugated roll-protection sleeve"
+          name: "Corrugated paperboard roll-protection sleeve"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual corrugated sleeve as supplied, including its own adhesive; separate end discs if they are separate articles. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: ldpe_wrap
+          role: "LDPE protective film"
+          name: "LDPE protective wrapping film"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual LDPE film, not resin pellets, multilayer film or all plastic wrapping. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: wood_pallet
+          role: "Wood shipping pallet"
+          name: "Wood shipping pallet"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual wood pallet, composition/moisture and reusable life recorded; return trips and repairs are real service history. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: pp_strap
+          role: "Polypropylene securing strap"
+          name: "Polypropylene securing strap"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual PP strap; PET/steel strapping requires a different named article and its own ledger. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: pallet_return_in
+          role: "Pallet external return received"
+          name: "Wood shipping pallet"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional same actual reusable pallet returned from outside; retain prior cycle burden/service and condition. Physical receipt is not a new pallet purchase. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: paper_core_out
+          role: "Paperboard winding core with gross shipment"
+          name: "Paperboard winding core"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual whole packaging article physically shipped with the product, measured at gross outbound movement and matched to its own package ledger and original release cohort. Preserve this external exit even if the same packaging is later returned. Do not net it against returns, subtract it by allocation shares, add it to flooring Q, create another purchase or assume a coproduct credit. Owner-directed empty pallet returns remain the separate pallet_return_out exchange. Conditional one whole actual winding tube with its adhesive included once; distinguish support core from flooring. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: paper_wrap_out
+          role: "Kraft-paper roll wrap with gross shipment"
+          name: "Kraft-paper roll wrapping sheet"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual whole packaging article physically shipped with the product, measured at gross outbound movement and matched to its own package ledger and original release cohort. Preserve this external exit even if the same packaging is later returned. Do not net it against returns, subtract it by allocation shares, add it to flooring Q, create another purchase or assume a coproduct credit. Owner-directed empty pallet returns remain the separate pallet_return_out exchange. Conditional actual single paper wrap with measured composition/coating; no assumed grammage or package ratio. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: corrugated_sleeve_out
+          role: "Corrugated roll-protection sleeve with gross shipment"
+          name: "Corrugated paperboard roll-protection sleeve"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual whole packaging article physically shipped with the product, measured at gross outbound movement and matched to its own package ledger and original release cohort. Preserve this external exit even if the same packaging is later returned. Do not net it against returns, subtract it by allocation shares, add it to flooring Q, create another purchase or assume a coproduct credit. Owner-directed empty pallet returns remain the separate pallet_return_out exchange. Conditional one actual corrugated sleeve as supplied, including its own adhesive; separate end discs if they are separate articles. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: ldpe_wrap_out
+          role: "LDPE protective film with gross shipment"
+          name: "LDPE protective wrapping film"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual whole packaging article physically shipped with the product, measured at gross outbound movement and matched to its own package ledger and original release cohort. Preserve this external exit even if the same packaging is later returned. Do not net it against returns, subtract it by allocation shares, add it to flooring Q, create another purchase or assume a coproduct credit. Owner-directed empty pallet returns remain the separate pallet_return_out exchange. Conditional actual LDPE film, not resin pellets, multilayer film or all plastic wrapping. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: wood_pallet_out
+          role: "Wood shipping pallet with gross shipment"
+          name: "Wood shipping pallet"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual whole packaging article physically shipped with the product, measured at gross outbound movement and matched to its own package ledger and original release cohort. Preserve this external exit even if the same packaging is later returned. Do not net it against returns, subtract it by allocation shares, add it to flooring Q, create another purchase or assume a coproduct credit. Owner-directed empty pallet returns remain the separate pallet_return_out exchange. Conditional one actual wood pallet, composition/moisture and reusable life recorded; return trips and repairs are real service history. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: pp_strap_out
+          role: "Polypropylene securing strap with gross shipment"
+          name: "Polypropylene securing strap"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual whole packaging article physically shipped with the product, measured at gross outbound movement and matched to its own package ledger and original release cohort. Preserve this external exit even if the same packaging is later returned. Do not net it against returns, subtract it by allocation shares, add it to flooring Q, create another purchase or assume a coproduct credit. Owner-directed empty pallet returns remain the separate pallet_return_out exchange. Conditional actual PP strap; PET/steel strapping requires a different named article and its own ledger. Keep individual opening empty/attached-WIP/attached-FG/reusable stocks, purchases and external returns received against closing stocks, gross physical shipping, external returns and waste. Internal reuse cancels and is not a purchase, Q or automatic coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids:
+                - ahf-homogeneous-2023
+            ranges: []
+        - row_id: pallet_return_out
+          role: "Pallet returned externally"
+          name: "Wood shipping pallet"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual pallet returned to its owner, recorded separately from pallets accompanying gross shipments. Return itself establishes no sale or coproduct. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids: []
+            ranges: []
+        - row_id: gross_dispatch
+          role: "Gross physical flooring dispatch"
+          name: "Floor coverings of plastics, in rolls or in the form of tiles, wall or ceiling coverings of plastics"
+          flow_type: "product"
+          flow_ref:
+            uuid: "97494e7c-4947-433c-9b86-cf2baa643329"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is a manufactured plastic-covering family at plant, with no fixed polymer, CAS, recipe, dimensions, grade, geography, provider or performance; synonyms are empty. Its floor/wall/ceiling alternatives are not a mixed exchange here: this card is one specified compact unbacked non-conductive homogeneous flexible PVC floor roll with cured UV finish. Neither the broad classification nor UUID establishes background compatibility or installed service equivalence. Record physical dispatch including repeat deliveries by original release ID, excluding packages. Keep credit/reversal records and original burdens. Gross shipments are not net new production; old FG is not divided by the current new cohort Q.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_fg collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fg
+              source_ids:
+                - ilcd-allocation-2010
+            ranges: []
+        - row_id: rework_to_make
+          role: "Old flooring sent to real rework"
+          name: "Floor coverings of plastics, in rolls or in the form of tiles, wall or ceiling coverings of plastics"
+          flow_type: "product"
+          flow_ref:
+            uuid: "97494e7c-4947-433c-9b86-cf2baa643329"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Native Product is a manufactured plastic-covering family at plant, with no fixed polymer, CAS, recipe, dimensions, grade, geography, provider or performance; synonyms are empty. Its floor/wall/ceiling alternatives are not a mixed exchange here: this card is one specified compact unbacked non-conductive homogeneous flexible PVC floor roll with cured UV finish. Neither the broad classification nor UUID establishes background compatibility or installed service equivalence. Conditional physical transfer paired with returned_floor_rework. Keep original lot/burden, actual processing need and physical return; inspection alone is not manufacture.  Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_fg collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fg
+              source_ids:
+                - ilcd-allocation-2010
+            ranges: []
+      waste:
+        - row_id: paper_core_waste
+          role: "Paperboard winding core waste"
+          name: "Discarded paperboard winding core"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one whole actual winding tube with its adhesive included once; distinguish support core from flooring. This card is only the physically discarded version of that single packaging article, weighed by actual destination. No mixed packaging waste and no second upstream purchase. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids: []
+            ranges: []
+        - row_id: paper_wrap_waste
+          role: "Kraft-paper roll wrap waste"
+          name: "Discarded kraft-paper roll wrapping sheet"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual single paper wrap with measured composition/coating; no assumed grammage or package ratio. This card is only the physically discarded version of that single packaging article, weighed by actual destination. No mixed packaging waste and no second upstream purchase. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids: []
+            ranges: []
+        - row_id: corrugated_sleeve_waste
+          role: "Corrugated roll-protection sleeve waste"
+          name: "Discarded corrugated paperboard roll-protection sleeve"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual corrugated sleeve as supplied, including its own adhesive; separate end discs if they are separate articles. This card is only the physically discarded version of that single packaging article, weighed by actual destination. No mixed packaging waste and no second upstream purchase. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids: []
+            ranges: []
+        - row_id: ldpe_wrap_waste
+          role: "LDPE protective film waste"
+          name: "Discarded ldpe protective wrapping film"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual LDPE film, not resin pellets, multilayer film or all plastic wrapping. This card is only the physically discarded version of that single packaging article, weighed by actual destination. No mixed packaging waste and no second upstream purchase. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids: []
+            ranges: []
+        - row_id: wood_pallet_waste
+          role: "Wood shipping pallet waste"
+          name: "Discarded wood shipping pallet"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual wood pallet, composition/moisture and reusable life recorded; return trips and repairs are real service history. This card is only the physically discarded version of that single packaging article, weighed by actual destination. No mixed packaging waste and no second upstream purchase. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids: []
+            ranges: []
+        - row_id: pp_strap_waste
+          role: "Polypropylene securing strap waste"
+          name: "Discarded polypropylene securing strap"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual PP strap; PET/steel strapping requires a different named article and its own ledger. This card is only the physically discarded version of that single packaging article, weighed by actual destination. No mixed packaging waste and no second upstream purchase. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_package collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_package
+              source_ids: []
+            ranges: []
+        - row_id: fg_reject
+          role: "FG flooring scrapped"
+          name: "UV-coated flexible PVC flooring scrap"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional storage/handling/customer-return material actually scrapped; original release burden follows that lot. Incremental handling/treatment is additional; retain destination separately from manufacturing reject. Tiangong flow UUID is unresolved; retain this single specific exchange and verify complete supply/chemistry/form/destination and compatible identity before actual dataset use, without a generic substitute. Measurement support chain: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, reference kg."
+          amount:
+            expression: "A_i / Q; one final reporting operation in section 8; cp_fg collects undivided raw amounts only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fg
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_scenario
+    applies_to: "all inventory rows"
+    rule: "This method is attributional and applies where allocation is required by the study goal/context. Establish actual functions and physical/legal/economic state of every output; the industrial manufacturing sources do not establish LCA allocation. Do not freely choose between physical/economic keys or claim complete ILCD/EPD conformance."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: allocation_subdivide
+    applies_to: "floor_make; fg_service"
+    rule: "First collect dedicated operations and exclusive inputs by grade, lot and service. Use real subdivision, then technically justified virtual subdivision where a quantitative relationship identifies exclusive exchanges; record infeasibility and potential distortion for any retained shared process. Internal chips/regrind retain original burdens, never displacing a second purchase by an automatic credit."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: allocation_causality
+    applies_to: "all inventory rows"
+    rule: "For each remaining exchange identify and substantiate the determining physical causal relationship to each co-function, including the actual load/temperature/cure/time/space mechanism as relevant. Material incorporation, heat duty and occupied space-time need not use the same key. Surface-area or mass shares alone are not causal proof, even if used by an industrial EPD. Retain drivers, sums and sensitivity."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: allocation_residual
+    applies_to: "all inventory rows"
+    rule: "Only genuinely residual exchanges without a supported determining causal relationship use contemporaneous market values at the common process gate in the actual condition, quality, quantity and packaging state. Remove evidenced subsequent processing, storage, packaging and transport value. Document price basis, missing/negative/zero values and sensitivity; missing values need review, not equal or fixed shares."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: allocation_conserve
+    applies_to: "all inventory rows"
+    rule: "All assigned shares reconcile to the undivided exchange. A useful externally transferred material requires actual specification and a justified function; waste fees or recovery do not automatically create coproducts, zero burdens or avoided-production credits. Waste/recycling cases needing an additional method remain explicitly unresolved until supported; this PCR supplies no default recycled-content or end-of-life formula."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: allocation_fg
+    applies_to: "fg_service"
+    rule: "Assign each observed service to its original released lot and preserve old denominators. Returns reverse their actual prior shipment/vector and receive only real incremental service/rework. Unattributed startup/idle/failed-campaign loads remain visible and require justified assignment; they cannot disappear because output is zero."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: asset_manufacture_conservation
+    applies_to: "existing capital/reusable manufacture attribution"
+    rule: "Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_material
+      process_id: "floor_make"
+      flow_role: "Individual resin/filler/plasticizer/stabilizer/pigment/additive/cleaner inputs and actual scrap/product transfers"
+      record_type: "weighing_and_supply_record"
+      raw_fields: "lot_id; supplier_grade; physical_form; whole_formulation; gross_mass; tare; net_mass; assay; moisture; opening_raw; receipts; closing_raw; issued_mass; recovery_transfer; waste_destination; raw_unit; calibration_id"
+      collection_method: "Weigh each actual complete supply and issue separately; reconcile opening plus receipts minus closing raw stock, excluding separately tracked supplier containers. Link raw resin mixing through chip/sheet stages and each reject/purge destination. Preserve whole preparation and composition subledgers; no normalized values collected."
+      unit: "kg"
+      frequency: "every receipt/issue/run/waste transfer"
+      temporal_coverage: "complete campaign including failed and zero-output trials plus stock cutoffs"
+      site_scope: "one specified line and compatible grade/formulation cohort"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibrated weighing; invoices; batch sheets; supplier specifications; waste tickets; material reconciliation"
+    - protocol_id: cp_finish
+      process_id: "floor_make"
+      flow_role: "uv_finish; spent_finish"
+      record_type: "coating_and_cure_record"
+      raw_fields: "coating_sku; formulation; supplied_wet_mass; solids_water_solvent; opening_finish; receipts; closing_finish; application_mass; retained_cured_mass; uncured_residue; volatile_species; coat_area; lamp_type; UV_dose; cure_test; raw_unit"
+      collection_method: "Weigh whole supplied finish, application issues and actual residues; determine retained finish on matched test pieces and validate cure independently. Retain measured constituents and actual evaporative/chemical fates; no assumed full retention, condensation water or zero volatiles."
+      unit: "kg; m2; measured UV dose"
+      frequency: "each coating lot and cure interval"
+      temporal_coverage: "full coat/cure campaign including lamp warmup and cleanup"
+      site_scope: "actual coating station and same finished grade"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "coating SDS/TDS and supplier composition; calibrated scales; before/after tests; cure and UV equipment records"
+    - protocol_id: cp_energy
+      process_id: "floor_make"
+      flow_role: "make_electricity"
+      record_type: "meter_record"
+      raw_fields: "meter_id; voltage; provider; geography; interval_start; interval_end; kWh_start; kWh_end; measured_power_rate; operating_state; causal_driver; idle_load; shared_load; allocation_decision"
+      collection_method: "Read integrated calibrated meter differences for each real unit operation and ancillary system; integrate only actual power rates if needed. Preserve undivided raw energy, convert kWh to MJ then attribute under section 7 and carry stock vectors; normalize_once alone generates the reported intensity."
+      unit: "kWh; MJ"
+      frequency: "each production/idle/startstop/cleanup interval"
+      temporal_coverage: "full campaign matched to WIP and release cohort"
+      site_scope: "declared actual customer-side voltage and provider; electric branch only"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "submeter calibration; bills; equipment/load map; time logs; allocation sensitivity"
+    - protocol_id: cp_water
+      process_id: "floor_make"
+      flow_role: "make_water; cooling_purge; water_vapour"
+      record_type: "water_state_balance_record"
+      raw_fields: "raw_unit; opening_loop; closing_loop; opening_loop_B_i; closing_loop_B_i; makeup; internal_recirculation; liquid_purge; entrained_droplets; supplied_carrier_water; retained_water; humidity_in; humidity_out; measured_vapour; density_evidence; temperature; pressure; actual_rate; duration; receiver"
+      collection_method: "Independently meter/weigh actual makeup, loop stocks, liquid outlets, retained water and vapour; collect composition and actual state. Preserve integrated readings and integrate only rates. Reconcile separate heat-supplier return arrangements if present; do not use a mass residual to invent two water/species quantities. Preserve separately accounted loop-water quantities and their exchange-specific inherited burden vectors at both cutoffs; do not also include the same stocks in WIP or raw stores."
+      unit: "kg; m3; h"
+      frequency: "each interval and stock cutoff"
+      temporal_coverage: "complete operation and cleanup"
+      site_scope: "actual cooling/cleaning circuit and its external interfaces"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibrated meters; water-quality assays; humidity records; receiver and heat/water contracts"
+    - protocol_id: cp_species
+      process_id: "floor_make"
+      flow_role: "hcl_air; ipa_air; ozone_air; escaped_dust; spent_ipa; oxygen_uptake"
+      record_type: "species_specific_monitoring"
+      raw_fields: "species_id; CAS; actual_medium; sampling_point; measured_concentration; integrated_volume; actual_volume_rate; sampling_interval; T; P; wet_dry_basis; capture_efficiency; composition; uncertainty; detection_limit; waste_mass; receiver"
+      collection_method: "Use actual chemical-specific sampling and state-correct volumes; concentration times integrated volume is already an amount, while a true volume rate must first be integrated. Keep each gas species and each destination separate and particle bins disjoint. Do not convert total VOC/COD/opacity to an assumed species, or count captured matter again as air release. Add actual unlisted species before use."
+      unit: "kg; source measurement units"
+      frequency: "every representative operating state including upsets and cleanup"
+      temporal_coverage: "full campaign with sampling representativeness disclosed"
+      site_scope: "actual process exhaust/air uptake/cleaning receiver"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "monitoring method and calibration; laboratory speciation; limits/uncertainty; capture and waste transfer evidence"
+    - protocol_id: cp_release
+      process_id: "floor_make"
+      flow_role: "released_floor"
+      record_type: "unique_release_record"
+      raw_fields: "grade; roll_id; original_lot; first_release_flag; release_time; gross_mass; core_tare; package_tare; net_mass; moisture_state; measured_length; measured_width; retained_finish; accepted_test; reject_mass; repeat_release_id"
+      collection_method: "Weigh conditioned accepted rolls on calibrated scales, subtract all detachable tare and match cure/dimensional/performance acceptance. Deduplicate by original first-release ID and exclude old released rework, repeats and rejected tests. Sum net unique new released mass as Q; independently measure usable area for any area conversion."
+      unit: "kg; m; m2"
+      frequency: "every roll and release decision"
+      temporal_coverage: "same campaign and stock cutoff"
+      site_scope: "same specified product grade and physical state"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration/tare records; first-release register; test results; dedup/reject trail; actual area/mass sampling"
+    - protocol_id: cp_stock
+      process_id: "floor_make"
+      flow_role: "Every raw exchange and chip/sheet/WIP/rework transfer"
+      record_type: "lot_and_burden_vector_record"
+      raw_fields: "lot_id; parent_lot; opening_WIP; closing_WIP; opening_in_process; closing_in_process; opening_in_process_B_i; closing_in_process_B_i; internal_chip; internal_regrind; current_raw_exchange_i; opening_B_i; closing_B_i; transfer_B_i; cohort_id; historical_Q; failure_load; allocation_record; physical_outlet"
+      collection_method: "Track quantity and every exchange-specific inherited burden vector through mixing/chips/sheet/cure and real rework. Carry opening vectors plus attributable current undivided additions and reconcile closing/transfer vectors without equating mass fraction to every exchange burden. No hypothetical same-intensity stock is assumed. Preserve failed-campaign loads even if Q is zero. Include separately accounted in-process inventories, including cooling-loop water and actual equipment/finish charges, with their own physical states and inherited vectors. Identify and eliminate overlap with raw stocks, WIP and FG."
+      unit: "kg and each exchange's native unit"
+      frequency: "each lot transfer and opening/closing cutoff"
+      temporal_coverage: "all relevant prior-lot histories plus complete current campaign"
+      site_scope: "line/WIP/regrind/rework interfaces with matching cohorts"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "lot genealogy; measured stock; per-exchange vector reconciliation; historical release/return records; missing-vector disclosure"
+    - protocol_id: cp_fg
+      process_id: "fg_service"
+      flow_role: "release_to_stock; customer_return; old_rework_receipt; gross_dispatch; rework_to_make; fg_reject"
+      record_type: "finished_stock_return_record"
+      raw_fields: "original_release_id; original_Q; opening_FG; new_Q_transfer; old_rework_receipt; physical_customer_return; original_dispatch; reverse_B_i; gross_dispatch; rework_to_make; FG_waste; closing_FG; opening_B_i; closing_B_i; incremental_service_i; observation_dates"
+      collection_method: "Weigh physical FG/returns and retain original release/shipment vectors; reverse actual prior delivery for physical returns and identify incremental rework. Reconcile the FG gate independently; carry old cohorts separately from new Q. Pair internal transfers with manufacture and cancel only those matched transfers in consolidation."
+      unit: "kg and each exchange's native unit"
+      frequency: "every stock/shipment/return/rework movement"
+      temporal_coverage: "original histories and declared observed FG interval"
+      site_scope: "specified FG store and original release cohorts"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "stocktake; dispatch/return slips; historic burden records; commercial versus physical return distinction"
+    - protocol_id: cp_fg_energy
+      process_id: "fg_service"
+      flow_role: "fg_electricity"
+      record_type: "service_meter_record"
+      raw_fields: "meter_id; kWh_start; kWh_end; voltage; provider; geography; original_release_id; occupied_space; duration; handling_load; idle_cleanup; attribution_driver"
+      collection_method: "Separately meter actual packing/storage/handling/loading and real idle/cleanup; convert raw energy before attribution, assign to original release lot using documented service mechanism and carry its historic denominator. Do not put old-cohort services in new production Q."
+      unit: "kWh; MJ"
+      frequency: "each service interval"
+      temporal_coverage: "explicit observed service window including old FG"
+      site_scope: "actual FG service equipment and customer-side supply"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "service meters; load/space-time records; calibration; cohort assignment and open-tail disclosure"
+    - protocol_id: cp_package
+      process_id: "fg_service"
+      flow_role: "Each named package input, gross outward shipment, waste and pallet external return"
+      record_type: "individual_package_stock_record"
+      raw_fields: "package_article; supplier_composition; raw_unit; unit_net_mass; opening_empty; opening_attached_WIP; opening_attached_FG; opening_reusable; purchases; external_return_received; closing_empty; closing_attached_WIP; closing_attached_FG; closing_reusable; gross_ship_out; external_return_out; waste; internal_reuse; repair; cycle_history"
+      collection_method: "For each article weigh/measure actual whole supplied mass and reconcile its separate physical ledger. Delivered ingredient/coating containers need their own specifically named input/return/waste cards when present, whether separately invoiced or bundled. Attached shipping packages follow gross physical shipments including repeats, not net product Q. Count internal reuse as a cancelling transfer and external returns as their own movements. Preserve real per-article mass if purchasing counts; never guess kg/item."
+      unit: "kg; item with separately measured kg/item"
+      frequency: "each receipt/application/shipment/return/disposal and cutoff"
+      temporal_coverage: "full supply and FG service interval with prior cycle history"
+      site_scope: "each named package across raw/WIP/FG/reusable locations"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "weighing; purchase/return records; packaging specifications; stocktake; cycle/repair and gross-shipment reconciliation"
+  calculation_rules:
+    - id: raw_unit_conversion
+      applies_to: "all inventory rows"
+      rule: "Preserve original readings. Convert calibrated raw mass/energy/volume/rates into each row unit before attribution; kWh * 3.6 gives MJ. An independently measured rate is integrated once, whereas an integrated amount is not multiplied by time. State-specific density is independently evidenced."
+      inputs:
+        - cp_material
+        - cp_finish
+        - cp_energy
+        - cp_water
+        - cp_species
+        - cp_fg_energy
+        - cp_package
+      output: "Undivided converted raw exchange amounts"
+      source_ids: []
+    - id: cohort_numerator
+      applies_to: "all inventory rows"
+      rule: "For each exchange i, reconcile opening inherited B_i plus section-7-attributed undivided current additions against closing/transfer B_i. Carry actual WIP, regrind, prior released lots and failed-campaign vectors independently. Assign the resulting A_i to its own original release cohort, retaining waste burdens unless an evidenced co-function assignment changes them. Do not subtract waste mass as an avoided input or use a single stock ratio for every B_i. Carry separately accounted in-process stock vectors through the same reconciliation, including loop water, without treating a stock movement as new production or erasing retained historical burden."
+      inputs:
+        - cp_stock
+        - cp_fg
+        - cp_material
+        - cp_finish
+        - cp_energy
+        - cp_water
+        - cp_species
+        - cp_fg_energy
+        - cp_package
+      output: "A_i in the card unit before any division"
+      source_ids:
+        - ilcd-allocation-2010
+    - id: release_denominator
+      applies_to: "released_floor"
+      rule: "Q = sum of unique newly first-released conditioned net flooring kg in cp_release, including retained finish and excluding detachable package/core. Do not add closing FG or re-released/returned/reworked old material to Q."
+      inputs:
+        - cp_release
+        - cp_stock
+        - cp_fg
+      output: "Q"
+      source_ids: []
+    - id: normalize_once
+      applies_to: "all inventory rows"
+      rule: "x_i = A_i / Q once for Q > 0; Q belongs to that original release cohort. The released_floor reference output is 1 kg. For Q = 0 retain real raw/attributed burdens and stocks in a failed-campaign ledger and report no unit result; future assignment requires evidence. Card/aggregation references identify this same operation and never divide x_i again."
+      inputs:
+        - A_i
+        - Q
+        - cp_stock
+        - cp_fg
+        - cp_release
+      output: "x_i per 1 kg reference flow, or no unit result for Q = 0"
+      source_ids: []
+    - id: manufacturing_physical_gate
+      applies_to: "floor_make"
+      rule: "Opening WIP + opening separately accounted in-process stocks + net actual non-uptake material issues + old released rework received + separately measured net uptake = closing WIP + closing separately accounted in-process stocks + new Q + old rework back to FG + external product/waste/elementary material outlets. Include cooling-loop water and actual equipment/finish charges among in-process stocks only when not already counted in raw stocks or WIP; reconcile each circuit/material separately. Count every physical input, including net oxygen uptake, exactly once; chemical reaction creates no total mass. Internal chip/regrind transfers cancel and electricity is outside physical mass. Apply corresponding independent C/Cl/Ca/Ti balances; unknown species are not fitted residuals."
+      inputs:
+        - cp_material
+        - cp_finish
+        - cp_stock
+        - cp_release
+        - cp_water
+        - cp_species
+      output: "Manufacturing mass and independent relevant element/species reconciliations"
+      source_ids: []
+    - id: fg_physical_gate
+      applies_to: "fg_service"
+      rule: "Opening FG + Q transfer + customer physical returns + old rework receipt = closing FG + gross physical dispatch + rework_to_make + FG waste. Perform the same reconciliation for each inherited burden vector, adding only actual services/rework and reversing original delivery."
+      inputs:
+        - cp_fg
+        - cp_stock
+        - cp_release
+        - cp_fg_energy
+      output: "FG quantity/vector reconciliation"
+      source_ids: []
+    - id: combined_physical_gate
+      applies_to: "floor_make; fg_service"
+      rule: "After matched Q and rework transfers cancel: opening WIP + opening FG + opening separately accounted in-process stocks + external non-uptake material issues + customer physical returns + separately measured net uptake = closing WIP + closing FG + closing separately accounted in-process stocks + gross physical dispatch + external product/waste/elementary material outlets. Include the same loop/equipment/finish stocks as the manufacturing gate without duplicating raw/WIP/FG inventories. Every input and uptake appears once. Q remains a first-release production statistic, not an extra external physical output beside FG. Keep packaging outside product net mass and in package_balance."
+      inputs:
+        - cp_stock
+        - cp_fg
+        - cp_release
+        - cp_material
+        - cp_finish
+        - cp_water
+        - cp_species
+      output: "Consolidated physical reconciliation without duplicate Q"
+      source_ids: []
+    - id: package_balance
+      applies_to: "fg_service"
+      rule: "For each package article separately: opening empty + opening attached WIP + opening attached FG + opening reusable + purchases + external returns received = closing empty + closing attached WIP + closing attached FG + closing reusable + attached gross physical shipments out + external returns out + waste. Internal reuse cancels. Do not replace gross shipments with net Q or treat returned/reused articles as another purchase or coproduct."
+      inputs:
+        - cp_package
+        - cp_fg
+      output: "Separate physical and burden ledger for each package"
+      source_ids: []
+    - id: area_descriptor
+      applies_to: "reference product"
+      rule: "g = same-lot conditioned net m / measured usable area S; area s corresponds to s*g kg. Preserve measured mass, area, thickness, finish and acceptance state; no density inferred from this ratio."
+      inputs:
+        - cp_release
+      output: "Grade/state-specific measured kg/m2 and area descriptor"
+      source_ids: []
+    - id: asset_manufacture_share
+      applies_to: "existing capital/reusable manufacture attribution"
+      rule: "For each included original asset manufacture vector B, f_current = u_current / D only after the persistent ledger verifies the supported whole installed-service denominator, all beneficiaries and prior assigned shares. Attribute f_current * B once to the actual beneficiary before the existing single reference normalization. Check prior_shares + all current/new beneficiary shares <= 1; carry the remaining original balance. Capacity revisions reconcile the historical ledger. Full physical asset/packaging mass and actual gross stocks/returns never receive f_current. Unknown D or history leaves the final attributed result unavailable, without suppressing actual repair/replacement/service burdens."
+      inputs:
+        - asset_id
+        - original_B
+        - u_current
+        - D
+        - historical_beneficiaries
+        - prior_shares
+        - capacity_evidence
+      output: "conserved attributed manufacture vector"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "all inventory rows"
+      requirement: "Preserve complete supplied preparation and one atomic physical exchange; match all native CAS/form/route/type/property restrictions, official Chinese UUID names and actual provider. Blank auxiliary UUIDs remain explicit identity work, not a generic binding."
+      evidence: "Supplier specifications; exact native records; compatible provider review; individually named unresolved rows"
+    - id: dq_primary
+      applies_to: "floor_make"
+      requirement: "Collect real undivided measurements covering raw ingredients through cured inspected rolls, including every failed/idle/cleanup/rework state. Published cases are route evidence, not primary factory quantities."
+      evidence: "Calibrated meters/scales; batch sheets; full-period logs; stock and cure evidence"
+    - id: dq_vectors
+      applies_to: "floor_make; fg_service"
+      requirement: "Preserve all opening/closing WIP/FG quantities and every exchange-specific historic vector, actual first-release/dispatch/return lineage and incremental services. Unknown histories or open service tails remain explicit completeness gaps in the dataset. Separately accounted in-process circuit/charge quantities and each inherited exchange vector obey the same duty, without overlapping product/raw inventories."
+      evidence: "Lot genealogy; historical B_i; return reversals; observed interval and physical gates"
+    - id: dq_species
+      applies_to: "floor_make"
+      requirement: "Independently support total mass/element balances, real species and water states. Report detection limits, representativeness, uncertainty and unresolved fates; balance closure alone is not species identification."
+      evidence: "Independent material/element/speciation/water records and sensitivity"
+    - id: dq_complete
+      applies_to: "all inventory rows"
+      requirement: "Add every actual missing single material, utility, package, waste, gas species and destination before declaring a dataset complete. Explain evidenced absence; never hide actual flows in zero/other."
+      evidence: "Equipment and supplier inventory; outlet survey; per-article package balance; unmeasured/gap register"
+    - id: dq_source_limits
+      applies_to: "all inventory rows"
+      requirement: "No case-specific recipes, energy/steam, source lifetime/certifications, waste omission or industrial area-allocation transfer. Technical synthesis and attributional-method conditions remain visible."
+      evidence: "Source-specific route/state assessment; declared dataset bounds; section-7 decisions"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "reference product"
+    rule: "Verify actual compact through-pattern PVC roll construction and the complete chip-consolidation/UV-finish route, including real raw-material receipt and final tests. A generic covering UUID or CPC leaf alone does not establish applicability."
+    source_ids:
+      - ahf-homogeneous-2023
+  - rule_id: validate_reference
+    applies_to: "released_floor"
+    rule: "Verify all required qualifiers, one unique first-release Q, actual conditioned net mass/tare and retained finish, same bilingual reference link/basis, and no repeated release or FG double count."
+    source_ids:
+      - ahf-homogeneous-2023
+  - rule_id: validate_accounting
+    applies_to: "all inventory rows"
+    rule: "Verify unit conversion and real attribution before the undivided A_i; perform normalize_once once only for positive original-cohort Q. Q-zero loads remain visible without a unit result. Check complete finite measurement relationships without calling unknowns passed."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: validate_gates
+    applies_to: "floor_make; fg_service"
+    rule: "Independently reconcile manufacturing, FG and consolidated physical gates, all WIP/FG exchange vectors and each packaging ledger. Historic customer returns reverse original shipment/vector; actual additional rework is separately attributable, never new production. Check opening and closing separately accounted in-process stocks, including cooling-loop water, in both manufacturing and combined equations, with each actual uptake and input counted once."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: validate_species
+    applies_to: "floor_make"
+    rule: "Independently verify water states, mass/element and species evidence. Reject one-residual/two-unknown closure, integrated-volume double integration, guessed density, total-VOC/COD-to-species conversion or captured-plus-air double counting."
+    source_ids: []
+  - rule_id: validate_allocation
+    applies_to: "all inventory rows"
+    rule: "Verify the attributional context, subdivision and exclusive/virtual assignments, exchange-specific determining physical causality, then only genuine residual common-gate contemporaneous market value. No fixed shares, arbitrary mass/area/economic choice, automatic recovery credit or unsupported waste-method claim."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: validate_completeness
+    applies_to: "all inventory rows"
+    rule: "Check each actual atomic flow and destination, composition/provider limits, exact UUID property/unit chain, old failure records and missing data. Ordinary auxiliary/provider work is distinct from unresolved core route/terminal/method gaps; missing factory evidence blocks that dataset's completeness, not a fabricated scientific approval."
+    source_ids: []
+  - rule_id: validate_asset_manufacture_conservation
+    applies_to: "existing capital/reusable manufacture attribution"
+    rule: "For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Manufacturing supply inventory for the same qualified PVC sheet grade, route and declared gate; separately linked installation and life-cycle modules"
+  allowed_use: "Mass-based manufacturing modelling after matching product/finish/supplier/voltage/state; area conversion only with same-grade measured kg/m2"
+  excluded_use: "Generic coverage of all CPC 36910; wallpaper/wall/ceiling/adhesive/rigid-core/foam/tile routes; installed-lifetime comparison; EPD certification; default recipe/steam/credit; scientific or translation approval"
+  required_metadata: "Product and each supplied preparation; route and equipment; first-release cohort and Q; net mass/area/state; cure and acceptance; site/period/voltage/providers; WIP/FG vectors and return lineage; each package and observed services; upstream and downstream boundary"
+  required_quality_disclosure: "Sampling/calibration/uncertainty; source transfer limits; native identity and provider restrictions; unresolved auxiliary UUIDs; actual missing quantities/stocks/species; Q-zero failures; allocation sensitivity; unobserved FG service tails"
+  update_trigger: "Changed resin/formulation/coating/construction/route; new energy or heat circuit/provider; revised acceptance/return policy; materially changed stock/service regime; better primary evidence or corrected native identity"
+data_sources:
+  - id: "ahf-homogeneous-2023"
+    type: "literature"
+    reference: "AHF Products / SCS, SCS-EPD-08964, 10 May 2023, AHF Contract Homogeneous Sheet, PDF pp.3–6 and p.11: https://www.ahfcontract.com/cdn/content/sites/10/EPD-AHFContract-Homogeneous.pdf?download=true"
+    used_for: "Homogeneous coated roll endpoint, raw-ingredient-to-chip/consolidation/UV/annealing/roll route, quality checks and paper/board packaging; 2021 South Korea case only. No recipe/grammage/lifetime/performance/area allocation transferred."
+  - id: "prodinex-pvc-2025"
+    type: "literature"
+    reference: "Stichting MRPI, Prodinex PVC/LVT dryback flooring, 1.1.00809.2025, 24 April 2025, PDF pp.2–4: https://www.mrpi.nl/epd-files/epd/1.1.00809.2025%20MRPI%20EPD_PVC%20flooring%20Prodinex.pdf"
+    used_for: "Independent adjacent material example naming DOTP, CaZn and polyurethane acrylate; multilayer hot-press counterexample. No homogeneous-route proof, quantitative transfer, steam assumption, loss/default waste boundary, certification or allocation authority."
+  - id: "arkema-vinyl-formulation"
+    type: "extension_guidance"
+    reference: "Arkema Plastic Additives, Plastic Additives for Luxury Vinyl Tile, undated publisher page: https://plasticadditives.arkema.com/en/innovation/luxury-vinyl-tile/"
+    used_for: "Technical material-choice synthesis and conditional ESBO/stearic-acid/acrylic-aid/TiO2 cards; North American LVT substrate examples and alternative rigid tin-stabilized recipe remain countercontext, not homogeneous-floor recipe, mandatory additions or numeric defaults."
+  - id: "ilcd-allocation-2010"
+    type: "official_guidance"
+    reference: "European Commission JRC, ILCD Handbook: General guide for Life Cycle Assessment — Detailed guidance, first edition 2010, §§7.9.2–7.9.3, PDF pp.275–288, printed pp.255–268: https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf"
+    used_for: "Conditional attributional subdivision/virtual subdivision, exchange-specific determining physical causality, genuine residual common-process-gate economic value and conservation. No industrial recipe, waste/recycling default, QFD product-function allocation or full-method conformity claim."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6623e17158badc7bdb50cf0a8f1e50e474b5c9b55be23afb49a8d1b62eb61084"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8545"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8545
+          line: 62
+          column: 1
+        end:
+          offset: 12341
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Delivered PVC resin, each separately supplied formulation ingredient and utilities; inherited WIP and internal regrind with original exchange burden vectors |\n| starting_condition_role | Foreground receipt gate; upstream resin/ingredient/coating manufacture retained in matched supplier datasets |\n| product_classification_scope | Qualified homogeneous flexible PVC floor rolls within CPC 36910, independent of native broad flow labels |\n| recursive_input_rule | Purchased finished flooring is a distinct upstream product with disclosed omitted stages, never a substitute for resin compounding. Internal chips, sheet trim and rework retain burden history and cancel as internal transfers. |\n| upstream_dataset_requirement | Match actual polymer/formulation, supplied wet state, mineral grade, coating system, electricity delivery voltage/geography/period, water treatment and packaging providers; include inbound transport explicitly. A flow UUID alone proves no provider compatibility. |\n| disclosure | Report manufacture through first release and a separately dated observed FG packing/storage/handling/dispatch ledger. Disclose unobserved service tails, capital treatment, background/transport links and separate installation/use/end-of-life modules. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_route | floor_make | Retain every real mixing/plasticisation/calendering/chipping, chip handling/consolidation, coating/UV cure, annealing/cooling, trimming/rolling/test step, including failed and zero-output lots, startup/shutdown, idle, cleanup, purge, test samples and actual regrinding/rework. The chip intermediate is not a purchased finished floor. | ahf-homogeneous-2023 |\n| boundary_formulation | floor_make | Identify every separately purchased ingredient and whole supplied formulation. The listed branch is a technical synthesis, not a universal recipe. Add a distinct physically named input/outlet card for every actual unlisted pigment, additive, cleaning reagent, filter, lubricant, fuel, refrigerant or treatment chemical before dataset use; unknown amounts are not zero and cannot be hidden under other. | ahf-homogeneous-2023; prodinex-pvc-2025; arkema-vinyl-formulation |\n| boundary_utilities | floor_make | Record actual cooling/heating circuits and inlet/outlet states. The representative electric heating/UV branch assumes no combustion or purchased steam. If actually supplied, add the specific heat/steam/hot-water Product input and each real condensate/heat-exchange-water Product return, mass/T/P/enthalpy and provider energy/water convention. A boiler requires its own measured fuel, air/water, ash and individual species; an adjacent EPD's steam is not evidence of a circuit here. | ahf-homogeneous-2023; prodinex-pvc-2025 |\n| boundary_service | fg_service | Keep first release Q separate from subsequent packing, storage, handling and dispatch. Pair internal Q transfer once. Keep opening/closing FG, physical returns, original shipment reversal and incremental service/rework by original release lot. Old lots retain old denominators/burden vectors; their delivery or reinspection creates no new Q. | ilcd-allocation-2010 |\n| boundary_water_species | floor_make | Keep total physical mass and relevant C/Cl/Ca/Ti balances independent from measured chemical-species evidence. Water in a formulation, retained/free/phase water and actual reaction water are distinct; fusion, annealing or UV crosslinking does not justify default reaction water. Do not solve two unknown emissions/water quantities with one residual or convert VOC/COD into an assumed chemical mass. | ahf-homogeneous-2023; arkema-vinyl-formulation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 315
+              line: 9
+              column: 1
+            end:
+              offset: 383
+              line: 9
+              column: 69
+          text: "# UV-finished homogeneous PVC sheet flooring from onsite compounding"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8545
+              line: 62
+              column: 1
+            end:
+              offset: 8566
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_83275"
+      family: "allocation"
+      span:
+        start:
+          offset: 83275
+          line: 955
+          column: 1
+        end:
+          offset: 88846
+          line: 967
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_scenario | all inventory rows | This method is attributional and applies where allocation is required by the study goal/context. Establish actual functions and physical/legal/economic state of every output; the industrial manufacturing sources do not establish LCA allocation. Do not freely choose between physical/economic keys or claim complete ILCD/EPD conformance. | ilcd-allocation-2010 |\n| allocation_subdivide | floor_make; fg_service | First collect dedicated operations and exclusive inputs by grade, lot and service. Use real subdivision, then technically justified virtual subdivision where a quantitative relationship identifies exclusive exchanges; record infeasibility and potential distortion for any retained shared process. Internal chips/regrind retain original burdens, never displacing a second purchase by an automatic credit. | ilcd-allocation-2010 |\n| allocation_causality | all inventory rows | For each remaining exchange identify and substantiate the determining physical causal relationship to each co-function, including the actual load/temperature/cure/time/space mechanism as relevant. Material incorporation, heat duty and occupied space-time need not use the same key. Surface-area or mass shares alone are not causal proof, even if used by an industrial EPD. Retain drivers, sums and sensitivity. | ilcd-allocation-2010 |\n| allocation_residual | all inventory rows | Only genuinely residual exchanges without a supported determining causal relationship use contemporaneous market values at the common process gate in the actual condition, quality, quantity and packaging state. Remove evidenced subsequent processing, storage, packaging and transport value. Document price basis, missing/negative/zero values and sensitivity; missing values need review, not equal or fixed shares. | ilcd-allocation-2010 |\n| allocation_conserve | all inventory rows | All assigned shares reconcile to the undivided exchange. A useful externally transferred material requires actual specification and a justified function; waste fees or recovery do not automatically create coproducts, zero burdens or avoided-production credits. Waste/recycling cases needing an additional method remain explicitly unresolved until supported; this PCR supplies no default recycled-content or end-of-life formula. | ilcd-allocation-2010 |\n| allocation_fg | fg_service | Assign each observed service to its original released lot and preserve old denominators. Returns reverse their actual prior shipment/vector and receive only real incremental service/rework. Unattributed startup/idle/failed-campaign loads remain visible and require justified assignment; they cannot disappear because output is zero. | ilcd-allocation-2010 |\n| asset_manufacture_conservation | existing capital/reusable manufacture attribution | Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 315
+              line: 9
+              column: 1
+            end:
+              offset: 383
+              line: 9
+              column: 69
+          text: "# UV-finished homogeneous PVC sheet flooring from onsite compounding"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 83275
+              line: 955
+              column: 1
+            end:
+              offset: 83315
+              line: 955
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_109822"
+      family: "validation"
+      span:
+        start:
+          offset: 109822
+          line: 1014
+          column: 1
+        end:
+          offset: 113125
+          line: 1027
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | reference product | Verify actual compact through-pattern PVC roll construction and the complete chip-consolidation/UV-finish route, including real raw-material receipt and final tests. A generic covering UUID or CPC leaf alone does not establish applicability. | ahf-homogeneous-2023 |\n| validate_reference | released_floor | Verify all required qualifiers, one unique first-release Q, actual conditioned net mass/tare and retained finish, same bilingual reference link/basis, and no repeated release or FG double count. | ahf-homogeneous-2023 |\n| validate_accounting | all inventory rows | Verify unit conversion and real attribution before the undivided A_i; perform normalize_once once only for positive original-cohort Q. Q-zero loads remain visible without a unit result. Check complete finite measurement relationships without calling unknowns passed. | ilcd-allocation-2010 |\n| validate_gates | floor_make; fg_service | Independently reconcile manufacturing, FG and consolidated physical gates, all WIP/FG exchange vectors and each packaging ledger. Historic customer returns reverse original shipment/vector; actual additional rework is separately attributable, never new production. Check opening and closing separately accounted in-process stocks, including cooling-loop water, in both manufacturing and combined equations, with each actual uptake and input counted once. | ilcd-allocation-2010 |\n| validate_species | floor_make | Independently verify water states, mass/element and species evidence. Reject one-residual/two-unknown closure, integrated-volume double integration, guessed density, total-VOC/COD-to-species conversion or captured-plus-air double counting. | |\n| validate_allocation | all inventory rows | Verify the attributional context, subdivision and exclusive/virtual assignments, exchange-specific determining physical causality, then only genuine residual common-gate contemporaneous market value. No fixed shares, arbitrary mass/area/economic choice, automatic recovery credit or unsupported waste-method claim. | ilcd-allocation-2010 |\n| validate_completeness | all inventory rows | Check each actual atomic flow and destination, composition/provider limits, exact UUID property/unit chain, old failure records and missing data. Ordinary auxiliary/provider work is distinct from unresolved core route/terminal/method gaps; missing factory evidence blocks that dataset's completeness, not a fabricated scientific approval. | |\n| validate_asset_manufacture_conservation | existing capital/reusable manufacture attribution | For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 315
+              line: 9
+              column: 1
+            end:
+              offset: 383
+              line: 9
+              column: 69
+          text: "# UV-finished homogeneous PVC sheet flooring from onsite compounding"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 109822
+              line: 1014
+              column: 1
+            end:
+              offset: 109844
+              line: 1014
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_route"
+      identity_kind: "explicit"
+      unit_id: "normative_8545"
+      source_span:
+        start:
+          offset: 9986
+          line: 77
+          column: 1
+        end:
+          offset: 10376
+          line: 77
+          column: 391
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_formulation"
+      identity_kind: "explicit"
+      unit_id: "normative_8545"
+      source_span:
+        start:
+          offset: 10377
+          line: 78
+          column: 1
+        end:
+          offset: 10886
+          line: 78
+          column: 510
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_utilities"
+      identity_kind: "explicit"
+      unit_id: "normative_8545"
+      source_span:
+        start:
+          offset: 10887
+          line: 79
+          column: 1
+        end:
+          offset: 11448
+          line: 79
+          column: 562
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_service"
+      identity_kind: "explicit"
+      unit_id: "normative_8545"
+      source_span:
+        start:
+          offset: 11449
+          line: 80
+          column: 1
+        end:
+          offset: 11849
+          line: 80
+          column: 401
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_water_species"
+      identity_kind: "explicit"
+      unit_id: "normative_8545"
+      source_span:
+        start:
+          offset: 11850
+          line: 81
+          column: 1
+        end:
+          offset: 12339
+          line: 81
+          column: 490
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_scenario"
+      identity_kind: "explicit"
+      unit_id: "normative_83275"
+      source_span:
+        start:
+          offset: 83388
+          line: 959
+          column: 1
+        end:
+          offset: 83794
+          line: 959
+          column: 407
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_83275"
+      source_span:
+        start:
+          offset: 83795
+          line: 960
+          column: 1
+        end:
+          offset: 84273
+          line: 960
+          column: 479
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_causality"
+      identity_kind: "explicit"
+      unit_id: "normative_83275"
+      source_span:
+        start:
+          offset: 84274
+          line: 961
+          column: 1
+        end:
+          offset: 84755
+          line: 961
+          column: 482
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_83275"
+      source_span:
+        start:
+          offset: 84756
+          line: 962
+          column: 1
+        end:
+          offset: 85239
+          line: 962
+          column: 484
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocation_conserve"
+      identity_kind: "explicit"
+      unit_id: "normative_83275"
+      source_span:
+        start:
+          offset: 85240
+          line: 963
+          column: 1
+        end:
+          offset: 85737
+          line: 963
+          column: 498
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocation_fg"
+      identity_kind: "explicit"
+      unit_id: "normative_83275"
+      source_span:
+        start:
+          offset: 85738
+          line: 964
+          column: 1
+        end:
+          offset: 86126
+          line: 964
+          column: 389
+    - pointer: "/allocation_rules/6"
+      rule_id: "asset_manufacture_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_83275"
+      source_span:
+        start:
+          offset: 86127
+          line: 965
+          column: 1
+        end:
+          offset: 88844
+          line: 965
+          column: 2718
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_109822"
+      source_span:
+        start:
+          offset: 109917
+          line: 1018
+          column: 1
+        end:
+          offset: 110222
+          line: 1018
+          column: 306
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_109822"
+      source_span:
+        start:
+          offset: 110223
+          line: 1019
+          column: 1
+        end:
+          offset: 110482
+          line: 1019
+          column: 260
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_accounting"
+      identity_kind: "explicit"
+      unit_id: "normative_109822"
+      source_span:
+        start:
+          offset: 110483
+          line: 1020
+          column: 1
+        end:
+          offset: 110819
+          line: 1020
+          column: 337
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_109822"
+      source_span:
+        start:
+          offset: 110820
+          line: 1021
+          column: 1
+        end:
+          offset: 111343
+          line: 1021
+          column: 524
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_species"
+      identity_kind: "explicit"
+      unit_id: "normative_109822"
+      source_span:
+        start:
+          offset: 111344
+          line: 1022
+          column: 1
+        end:
+          offset: 111621
+          line: 1022
+          column: 278
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_109822"
+      source_span:
+        start:
+          offset: 111622
+          line: 1023
+          column: 1
+        end:
+          offset: 112006
+          line: 1023
+          column: 385
+    - pointer: "/validation_rules/6"
+      rule_id: "validate_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_109822"
+      source_span:
+        start:
+          offset: 112007
+          line: 1024
+          column: 1
+        end:
+          offset: 112396
+          line: 1024
+          column: 390
+    - pointer: "/validation_rules/7"
+      rule_id: "validate_asset_manufacture_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_109822"
+      source_span:
+        start:
+          offset: 112397
+          line: 1025
+          column: 1
+        end:
+          offset: 113123
+          line: 1025
+          column: 727
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8545"
+      source_span:
+        start:
+          offset: 8545
+          line: 62
+          column: 1
+        end:
+          offset: 8566
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8545"
+      source_span:
+        start:
+          offset: 8594
+          line: 66
+          column: 1
+        end:
+          offset: 9913
+          line: 73
+          column: 267
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_83275"
+      source_span:
+        start:
+          offset: 83275
+          line: 955
+          column: 1
+        end:
+          offset: 83315
+          line: 955
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_109822"
+      source_span:
+        start:
+          offset: 109822
+          line: 1014
+          column: 1
+        end:
+          offset: 109844
+          line: 1014
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6623e17158badc7bdb50cf0a8f1e50e474b5c9b55be23afb49a8d1b62eb61084"
+  generated_content_sha256: "sha256:2e4475ab7c3ff42fca9e605c8ffc36f72503ad05f15a02e5d7819f33316dc9c3"

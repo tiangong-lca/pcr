@@ -1338,3 +1338,8 @@ previous generated artifact set. The v10 corpus audit additionally verifies the 
 exact inner v7/v8/v9 bytes before the same export and query comparisons.
 Final combined-source generation, complete
 export/browser verification and product resource gates remain mandatory.
+
+
+## Ninety-one upstream-based original-ID restorations
+
+The user-directed PR56 port preserves current upstream PCR methods and restores 91 original identities. It retains all 819 existing routes and complete historical anchor requirements, adds 182 former roots and 52 mirrored logical chapters, producing 460 identity moves and 1053 routes. The explicit identity capacity becomes 600. The 2,000-route, one-megabyte source closure and other build/search limits remain unchanged. Upstream transport/navigation logic remain current; removed packed-source evidence is not restored. See [the identity decision](adr/pcr91-upstream-restore-original-ids-20261210.md). This relocation does not authorize publication, deployment or methodology approval.

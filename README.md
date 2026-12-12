@@ -430,3 +430,6 @@ Material reusable method modules have a separate [source/package contract](docs/
 Run `npm run module:check` for local conformance; export carries full bilingual
 source context and independently review-bound identities. This does not publish
 a PCR or qualify a product study.
+
+
+Retired material PCR IDs return an explicit terminal locator from `resolve --pcr`; they are never silently followed by guidance or validation. Inspect the target applicability before running the returned command. Identity restoration does not make changed product boundaries equivalent.

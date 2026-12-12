@@ -1,37 +1,102 @@
 schema_version: 1
-id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.coke-oven-products-refined-petroleum-products-nuclear-fuel.petroleum-jelly-paraffin-wax-micro-crystalline-petroleum-wax-slack-wax-ozokerite-lignit-e94b3828
+id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.coke-oven-products-refined-petroleum-products-nuclear-fuel.petroleum-jelly-paraffin-wax-micro-crystalline-petroleum-wax-slack-wax-ozokerite-lignit-e94b3828"
+version: "0.1.0"
 title:
-  en-US: "Petroleum jelly; paraffin wax, micro- crystalline petroleum wax, slack wax, ozokerite, lignite wax, peat wax, other mineral waxes, and similar products; petroleum coke, petroleum bitumen and other residues of petroleum oils or of oils obtained from bituminous materials"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Solvent-deoiled, hydrofinished petroleum paraffin wax"
+  zh-CN: "溶剂脱油并加氢精制的石油石蜡"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "other-transportable-goods-except-metal-products-machinery-and-equipment"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "33500"
-    title: "Petroleum jelly; paraffin wax, micro- crystalline petroleum wax, slack wax, ozokerite, lignite wax, peat wax, other mineral waxes, and similar products; petroleum coke, petroleum bitumen and other residues of petroleum oils or of oils obtained from bituminous materials"
-    mapping_type: exact
+    title: "Petroleum jelly; mineral waxes; petroleum coke, bitumen and other petroleum residues"
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "Pending independent controller review; no methodology approval or publication claimed."
+  classification_decision: "Proposed narrower only: unformulated refinery-distillate paraffin wax, single-DCE solvent deoiling and hydrofinishing. Mixed33500leaf remains partial; no shared mapping changed."
+  reference_identity_metadata_debt: "17bff97f petroleum-fraction paraffin wax Mass/kg is physically compatible with qualified finished paraffin. Active CPC12010points to crude oil while preserved source classification is399; classification conflict requires source-owner clarification. Name heat qualifier39.9MJis not adopted as calorific quantity or default."
+  unresolved_inventory_flows:
+    - row_id: "feed_slack"
+      flow_uuid: null
+      reason: "No exact feed state in bounded searches; finished wax and plastic-derived wax rejected."
+    - row_id: "solvent_dce"
+      flow_uuid: null
+      reason: "Unrelated fertilizer candidates mention chemical list, not a DCE product; elementary DCE cannot replace product input."
+    - row_id: "hydrogen"
+      flow_uuid: null
+      reason: "8e1e39c0 direct read explicitly coal-methanol-to-ethylene route; not adopted for unspecified refinery H2 supply."
+    - row_id: "hot_oil_heat"
+      flow_uuid: null
+      reason: "Heat search returns steam/GCV identities, not verified net hot-oil heat. Property identity pending; energy unit group alone is insufficient."
+    - row_id: "catalyst"
+      flow_uuid: null
+      reason: "No exact wax-hydrofinishing catalyst; metal/tailings or power-plant catalyst rejected."
+    - row_id: "coproduct_oil"
+      flow_uuid: null
+      reason: "No exact deoiling-oil state; diesel/mineral oil mismatches rejected."
+    - row_id: "soft_wax"
+      flow_uuid: null
+      reason: "Specific low-melting oily soft-wax state unresolved; refined reference-wax UUID is not a confirmed soft-wax identity."
+    - row_id: "purge_gas"
+      flow_uuid: null
+      reason: "0da1d98a represents H2S component in refinery sour gas, not demonstrated whole purge stream; leave whole-stream UUID blank."
+    - row_id: "condensate_return"
+      flow_uuid: null
+      reason: "cc69ba9d contains renewable evapotranspiration commentary inconsistent with required boiler condensate, rejected."
+    - row_id: "waste_condensate"
+      flow_uuid: null
+      reason: "Oily sludge/oil waste is not solvent-contact aqueous condensate; source-restricted manganese wastewater not used."
+    - row_id: "cooling_blowdown"
+      flow_uuid: null
+      reason: "No verified cooling-tower wastewater; wash-water and source-defined aqueous outputs not assumed compatible."
+    - row_id: "waste_catalyst"
+      flow_uuid: null
+      reason: "Not tungsten tailings or power-plant spent catalyst; exact waste identity unresolved."
+    - row_id: "spent_filter"
+      flow_uuid: null
+      reason: "Clean polypropylene waste or filtration residue is not demonstrated solvent-contaminated cloth."
+    - row_id: "waste_bottoms"
+      flow_uuid: null
+      reason: "Chemical chloride or unrelated concentrated waste not exact recovery-bottoms material."
+    - row_id: "waste_wax"
+      flow_uuid: null
+      reason: "No confirmed rejected-wax waste; accepted product identity must not stand for contaminated waste."
+  unresolved_provider_bases:
+    - "Every selected identity still requires actual SKU/composition/provider and common quantity basis."
+    - "steam:aefdb9e8 explicitly0.45MPaG; pressure/temperature/dryness, supply and return enthalpy must match. Other pressure identity remains unresolved."
+    - "hot_oil_heat:net delivered thermal-energy property/identity and background reference basis unresolved; MJunit group alone is insufficient."
+    - "electricity:3d76981f1–35kV, native supply CN and grid-average mix, reference NCV/MJ; actual voltage, meter kWh→MJconversion and location/period match required."
+  independent_review_state: "Technical and bilingual repair completed against sealed author evidence; scientific/controller acceptance pending; not reviewed, active or published."
+  reference_qualification: "Native petroleum-fraction at-plant Mass/kg identity retained; native CAS/formula/degree/crystallinity absent, actual lot qualifiers required. Q is complete QA-accepted mixture after tare, not dry wax or summed paraffin mass. Hard waste-plastic route remains excluded."
+  physical_accounting: "Gross external and stock ledgers conserve whole mass and C/H/O/N/S/Cl without reaction source/sink; species ledgers retain actual formation/consumption including water. Paired interfaces and service/burden attribution are separate."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  shared_derivatives: "New material requires controller rebuild of aliases/catalog/material and coverage indexes; this author does not alter them."
+updated_at_utc: "2026-10-13T10:13:41.150Z"

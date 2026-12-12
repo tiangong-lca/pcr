@@ -1,10 +1,1063 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "33620"
-  title: "Uranium enriched in U235 and its compounds; plutonium and its compounds; alloys, dispersions, ceramic products and mixtures containing uranium enriched in U235, plutonium or compounds of these products"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.coke-oven-products-refined-petroleum-products-nuclear-fuel.uranium-enriched-in-u235-and-its-compounds-plutonium-and-its-compounds-alloys-dispersio-9352367a"
+  classification_refs: "CPC 3.0:33620; narrower scope limited to the product and route defined here; mapping acceptance is maintained separately in classifications/mappings/."
+  covered_products: "One segregated conventional civil low-enriched solid UF6 compound at the producer delivery gate"
+  excluded_products: "Plutonium; reprocessed uranium; advanced/high-enriched grades; metal, oxide, ceramic, alloy, dispersion or formulated mixture; fuel assemblies; enrichment services measured only as work units"
+  representative_product: "Actual accepted civil UF6 lot with independently verified net compound mass and supplier certificate"
+  production_route: "Documented licensed civil supplier; aggregate environmental inventory of the selected site boundary, with no operational enrichment instructions"
+  market_state: "Solid UF6 in a declared delivery container; container tare excluded from the compound reference mass"
+functional_unit:
+  what: "Supply the declared civil UF6 compound as feedstock for downstream civil fuel fabrication"
+  how_much: "1 kg net accepted UF6 compound"
+  how_well: "Actual conventional civil customer specification and accepted lot composition; no default purity or isotope assay"
+  how_long_or_cycle: "One delivery gate; temporal inventory covers a matched declared reporting period, not reactor lifetime"
+  reference_flow_link: "civil_uf6"
+system_boundary:
+  rules:
+    - rule_id: system_boundary_rule_1
+      applies_to: "foreground_system_boundary"
+      rule: "civil_environment_boundary: Use one aggregate foreground environmental unit covering attributable utilities, environmental controls, storage and delivery within the declared site gate. Keep actual production stages as independently metered collection scopes without publishing technical operation instructions. Preserve physical internal links with equal amounts at both ends; cancel internal transfers only when aggregating this unit."
+      source_ids: []
+    - rule_id: system_boundary_rule_2
+      applies_to: "foreground_system_boundary"
+      rule: "environmental_streams: Separate purchased inputs, transferable products, waste sent for treatment and releases to each environmental medium. Radioactive waste and air/water releases require site-specific permitted monitoring (ea-nuclear-environment). Use CWW BAT2(II–III) stream-characterization principles only as analogous chemical environmental inventory practice; nuclear limits and permit applicability are not imported (jrc-cww-bat2)."
+      source_ids: []
+    - rule_id: system_boundary_rule_3
+      applies_to: "foreground_system_boundary"
+      rule: "complete_scope: The cards below are a concrete conditional baseline, not an exhaustive plant bill of materials. Before a completed dataset, reconcile all actual site environmental streams and permits; add one atomic row for every additional fuel, purchased heat, water source, chemical, cylinder/overpack material, refrigerant, waste and emission. Record actual compositions and destinations. No absent, unmeasured or unresolved stream may silently become zero. Container reuse requires actual lifetime/use allocation; neither container-free supply nor a container recipe is assumed."
+      source_ids: []
+    - rule_id: system_boundary_rule_4
+      applies_to: "foreground_system_boundary"
+      rule: "physical_scope_register: Reconcile every actual boundary inflow/outflow and opening/closing stock. Include wet intake/exhaust air and its dry-air/moisture basis, water vapour, liquid water, cooling returns, condensate, aqueous carriers, retained filters/sludge/contamination, returned product and residual material, packing, cylinders/overpacks, maintenance supplies and wastes. Record actual quantity and fate per atomic exchange; add identities only after verification. Internal air/water circulation is not an external input or release. Purchased transport, storage, treatment and maintenance services are separate service records; their background inventories must not be added as duplicate foreground physical streams."
+      source_ids: []
+    - rule_id: system_boundary_rule_5
+      applies_to: "foreground_system_boundary"
+      rule: "energy_scope_register: Reconcile metered electricity, each actual fuel, purchased heat/steam/cooling, exported energy and energy accumulation/loss on consistent reporting scopes. Collect time-integrated readings; where only power is observed, record the measured time profile and integrate it over the actual interval. Nameplate power, calendar hours or an assumed load factor cannot establish consumption. Purchased-utility burdens and site-owned direct emissions remain separate (urenco-environment)."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Receipt of documented natural UF6 at the licensed civil site boundary; upstream extraction and conversion require compatible separate datasets"
+  starting_condition_role: "Supplied upstream material, not a burden-free resource"
+  product_classification_scope: "Only the defined conventional civil UF6 subset of CPC33620; natural feed and depleted output are separate identities"
+  recursive_input_rule: "Same-category supplied enriched UF6, if introduced, is a separate measured input with its own upstream boundary and provenance; this natural-feed route cannot silently absorb it"
+  upstream_dataset_requirement: "Verified feed, utility and transport providers with matching material state, quantity, geography, period and gate; disclose missing upstream coverage"
+  disclosure: "Declare site reporting period, feed origin, output gate, stored by-products, transport endpoints, container coverage, shared-site allocation, infrastructure/end-of-life coverage and missing inventory"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Uranium enriched in U235 and its compounds, plutonium and its compounds, alloys, dispersions, ceramic products and mixtures containing uranium enriched in U235, plutonium or compounds of these products"
+    uuid: "1fd727d2-a1bf-430d-80ba-2bfa822ea822"
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Civil end use"
+    - "actual SKU/lot/provider"
+    - "UF6 composition and impurity basis"
+    - "conventional accepted specification"
+    - "non-reprocessed origin"
+    - "solid delivery state"
+    - "net compound mass"
+    - "tare exclusion"
+    - "site/geography/period"
+    - "foreground starting/ending gates"
+    - "upstream and waste-treatment coverage"
+    - "allocation decision and uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use net accepted whole UF6 compound mass, excluding delivery-container tare. Define positive independently measured period output D through cp_product. kg of uranium, kg of U-235, activity and service work units are different bases."
+  - id: separate_activity
+    applies_to: "radionuclide emissions"
+    required_property_ref:
+      name: "Radioactivity"
+      uuid: "93a60a56-a3c8-17da-a746-0800200c9a66"
+    required_unit: "Bq"
+    rule: "Preserve isotope, medium and reference date. The verified unit group has kBq as reference and Bq as a supported unit (1 Bq = 0.001 kBq); this unit conversion is not a mass/activity or dose conversion. Never infer isotope-specific activity from total alpha."
+  - id: utility_basis
+    applies_to: "utility rows"
+    required_property_ref:
+      name: "Native reference property"
+      uuid: ""
+    required_unit: "Native reference unit"
+    rule: "Electricity identity uses Net calorific value/MJ (1 kWh = 3.6 MJ); gas uses Volume/m3; selected tap water uses Mass/kg. Collect compatible provider bases; preserve wet/dry, temperature and pressure information, with no universal density or heating value."
+process_map:
+  - id: civil_environment
+    name: "Aggregate public civil UF6 environmental account"
+    inclusion: "required"
+    inclusion_condition: "Only the scoped licensed natural-feed/conventional civil-product boundary"
+    role: "foreground environmental unit"
+    quantitative_reference: "1 kg reference flow"
+process_inventory:
+  - id: civil_environment
+    label: "Aggregate public civil UF6 environmental account"
+    inputs:
+      product:
+        - row_id: natural_feed
+          role: "Natural feed"
+          name: "Uranium hexafluoride"
+          flow_type: "product"
+          flow_ref:
+            uuid: "e0aa0856-f028-4d22-bab5-660613307174"
+          property_unit: "Mass / kg"
+          description: "Conditional UF6 chemical identity for documented natural-isotope feed only; the native record does not verify natural composition or a current lot grade and declares CN supply geography. Actual origin, composition, state and supplier geography/gate must be established separately. It is not the enriched reference product. Upstream conversion requires a compatible supplier dataset; reprocessed uranium is excluded."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_feed. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed
+              source_ids:
+                - urenco-civil-product
+            ranges: []
+        - row_id: electricity
+          role: "Electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
+          property_unit: "Net calorific value / MJ"
+          description: "Only grid-average medium-voltage 1–35 kV supply at the user meter; the native identity declares CN supply geography and cannot establish a non-CN background provider. Metered kWh may be converted with the verified unit group. A specific electricity contract requires a separately compatible provider; this identity does not prove its generation mix."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_electricity. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - urenco-environment
+                - ea-nuclear-environment
+            ranges: []
+        - row_id: natural_gas
+          role: "Natural gas"
+          name: "natural gas in the gaseous state"
+          flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
+          property_unit: "Volume / m3"
+          description: "Conditional auxiliary pipeline gas at consumption, not pure methane or liquefied gas. Record composition, temperature, absolute pressure, wet/dry basis, compressibility and provider m3 definition; do not use the secondary mass coefficient as density. Unresolved compatibility blocks the background link."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_gas. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas
+              source_ids:
+                - urenco-environment
+                - ea-nuclear-environment
+            ranges: []
+        - row_id: supply_water
+          role: "Supply water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Mass / kg"
+          description: "Only actual treated tap water supplied to the site. Metered volume requires measured or supplier-supported density at the recorded conditions; no default conversion. Other abstraction sources need separate atomic rows."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_water. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - urenco-environment
+                - ea-nuclear-environment
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: civil_uf6
+          role: "Civil uf6"
+          name: "Uranium enriched in U235 and its compounds, plutonium and its compounds, alloys, dispersions, ceramic products and mixtures containing uranium enriched in U235, plutonium or compounds of these products"
+          flow_type: "product"
+          flow_ref:
+            uuid: "1fd727d2-a1bf-430d-80ba-2bfa822ea822"
+          property_unit: "Mass / kg"
+          description: "The broad database name is used solely for this single conventional civil low-enriched UF6 compound, accepted as a solid at the producer delivery gate. It does not represent plutonium, an alloy, a dispersion, a ceramic or an arbitrary mixture. Supplier composition and gate compatibility are required."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_product
+              source_ids:
+                - urenco-civil-product
+            ranges: []
+        - row_id: depleted_uf6
+          role: "Depleted uf6"
+          name: "Uranium depleted in U235 and its compounds, thorium and its compounds, alloys, dispersions, ceramic products and mixtures containing uranium depleted in U235, thorium or compounds of these products"
+          flow_type: "product"
+          flow_ref:
+            uuid: "f9e02fdf-db98-4802-9f1d-10d680f67065"
+          property_unit: "Mass / kg"
+          description: "Conditional physically segregated depleted UF6 output. This broad compound identity is narrowed to UF6 only; exclude thorium, metal and oxide. Record destination, legal product/waste status and any retained inventory. Product designation requires documented subsequent use; otherwise resolve a separate waste identity. Do not infer production quantities or credits. At the aggregate site gate this row records actual external product transfer only; material remaining on site is closing stock. If storage is a separate modelled unit, use equal measured internal-link endpoints and cancel that transfer once at site aggregation."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_coproduct. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_coproduct
+              source_ids:
+                - urenco-civil-product
+            ranges: []
+      waste:
+        - row_id: spent_filter
+          role: "Spent filter"
+          name: "Uranium-contaminated spent air filter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional actual stream only; preserve specific physical identity, composition, compartment and receiver. UUID remains unresolved; no substitute and no assumed zero."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_waste. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - urenco-environment
+                - ea-nuclear-environment
+            ranges: []
+        - row_id: wastewater
+          role: "Wastewater"
+          name: "Uranium-bearing aqueous effluent transferred to off-site licensed treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional actual stream only; preserve specific physical identity, composition, compartment and receiver. UUID remains unresolved; no substitute and no assumed zero."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_waste. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - urenco-environment
+                - ea-nuclear-environment
+            ranges: []
+      elementary:
+        - row_id: co2_fossil
+          role: "Co2 fossil"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9c13-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Conditional fossil CO2 crossing to non-urban outdoor air or high-stack air from site-owned auxiliary combustion. Preserve biogenic CO2 separately if actually present. Do not count purchased-electricity emissions again as direct site emissions."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_air. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - urenco-environment
+            ranges: []
+        - row_id: hf_air
+          role: "Hf air"
+          name: "hydrogen fluoride"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9804-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Only measured hydrogen fluoride discharged to outdoor air, unspecified subcompartment. This is molecular HF mass, not fluoride ion, elemental fluorine or all fluorinated gases. Retained or treated material is not an atmospheric release."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_air. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - ea-nuclear-environment
+                - jrc-cww-bat2
+            ranges: []
+        - row_id: no2_air
+          role: "No2 air"
+          name: "nitrogen dioxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-96e5-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Conditional separately speciated nitrogen dioxide to outdoor air, unspecified. Aggregate NOx is not this species; NO2-equivalent totals need separate quantity-definition review. Exclude N2O and avoid double counting NO/NO2 with NOx."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_air. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - ea-nuclear-environment
+                - jrc-cww-bat2
+            ranges: []
+        - row_id: u234_air
+          role: "U234 air"
+          name: "uranium-234"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "4d9a8790-3ddd-11dd-8daf-0050c2490048"
+          property_unit: "Radioactivity / Bq"
+          description: "Only individually measured U-234 activity discharged to outdoor air, unspecified; no total-alpha substitution."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_radio. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_radio
+              source_ids:
+                - ea-nuclear-environment
+                - jrc-cww-bat2
+            ranges: []
+        - row_id: u235_air
+          role: "U235 air"
+          name: "uranium-235"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9c3c-0050c2490048"
+          property_unit: "Radioactivity / Bq"
+          description: "Only individually measured U-235 activity discharged to outdoor air, unspecified; no total-alpha substitution."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_radio. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_radio
+              source_ids:
+                - ea-nuclear-environment
+                - jrc-cww-bat2
+            ranges: []
+        - row_id: u238_air
+          role: "U238 air"
+          name: "uranium-238"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9c44-0050c2490048"
+          property_unit: "Radioactivity / Bq"
+          description: "Conditional individually analysed U-238 activity discharged to outdoor air, unspecified. The full native record and same-UUID official JRC definition support uranium-238 and Radioactivity/kBq. The official Chinese display 铀α is broader translation debt, not a total-alpha-only restriction. Require isotope-specific analytical records, activity reference date and uncertainty; no total-alpha, total-U, dose or mass substitution. Future sampling is a dataset obligation, not a verified current observation."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_radio. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_radio
+              source_ids:
+                - ea-nuclear-environment
+                - jrc-cww-bat2
+            ranges: []
+        - row_id: u234_water
+          role: "U234 water"
+          name: "uranium-234"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ae3f-0050c2490048"
+          property_unit: "Radioactivity / Bq"
+          description: "Only individually measured U-234 activity actually reaching freshwater; no off-site wastewater-transfer activity here."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_radio. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_radio
+              source_ids:
+                - ea-nuclear-environment
+                - jrc-cww-bat2
+            ranges: []
+        - row_id: u235_water
+          role: "U235 water"
+          name: "uranium-235"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9c40-0050c2490048"
+          property_unit: "Radioactivity / Bq"
+          description: "Only individually measured U-235 activity actually reaching freshwater; no off-site wastewater-transfer activity here."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_radio. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_radio
+              source_ids:
+                - ea-nuclear-environment
+                - jrc-cww-bat2
+            ranges: []
+        - row_id: u238_water
+          role: "U238 water"
+          name: "uranium-238"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "4d9a8790-3ddd-11dd-8db4-0050c2490048"
+          property_unit: "Radioactivity / Bq"
+          description: "Conditional individually analysed U-238 activity actually reaching freshwater; exclude off-site wastewater transfers. The full native record and same-UUID official JRC definition support uranium-238 and Radioactivity/kBq. The official Chinese display 铀α is broader translation debt, not a total-alpha-only restriction. Require isotope-specific analytical records, activity reference date and uncertainty; no total-alpha, total-U, dose or mass substitution. Future sampling is a dataset obligation, not a verified current observation."
+          amount:
+            expression: "Use independently collected attributable period amount divided by D from cp_product; retain original records through cp_radio. No default amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_radio
+              source_ids:
+                - ea-nuclear-environment
+                - jrc-cww-bat2
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "physical_and_burden_ledgers: Keep an independently measured physical ledger for feed, accepted product, depleted material, waste, discharge and changes in stocks. Preserve each physical co-output in full before allocating environmental burdens; multiplying its actual mass by an allocation share would corrupt the physical account. Do not derive output, yield, purification loss or a recipe from assumed balances."
+    source_ids: []
+  - rule_id: allocation_rule_2
+    applies_to: "foreground_burden_allocation"
+    rule: "allocation_decision: Avoid allocation through actual collection subdivision where feasible, consistent with the general product GHG hierarchy (ghg-product-allocation, chapter9, p.63). For inseparable joint burdens, require a documented physical causal relation; otherwise justify and independently review another relationship, including actual economic evidence if used. This is an authored adaptation for LCI, not a nuclear-specific allocation standard. No default split, work-unit equation, isotope balance or substitution credit is supplied."
+    source_ids: []
+  - rule_id: allocation_rule_3
+    applies_to: "foreground_burden_allocation"
+    rule: "tails_fate: Distinguish retained tails, usable co-product and waste using actual acceptance, owner and receiver records. Include attributable storage and eventual-management coverage or disclose omissions; storage does not prove avoided production. Retained material is closing physical stock, not an external product or waste transfer; production and later dispatch are different events. External product/waste transfers are distinct from environmental release."
+    source_ids: []
+  - rule_id: allocation_rule_4
+    applies_to: "foreground_burden_allocation"
+    rule: "period_burden_carryover: Preserve lot-linked opening/closing stocks and their carried environmental burdens separately from physical quantities. For the accepted lots counted in D, reconcile prior-period burdens brought forward, current-period attributable burdens and burdens retained for future lots. Earlier production must not be charged again merely on later dispatch; current-period site totals must not all be assigned to dispatch of opening stocks. Storage, shared services and returned/reworked lots need actual scope and allocation evidence. Disclose an unreconciled carryover rather than treating stocks as burden-free."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_product
+      process_id: "civil_environment"
+      flow_role: "civil_uf6"
+      record_type: "Weighing and acceptance"
+      raw_fields: "Lot/SKU; civil specification; certificate; gross/tare/net whole compound mass; UF6 portion/impurity basis; elemental-U mass and isotope-fraction convention; grade verification state; opening/closing lot stock; returns; carried burdens; date"
+      collection_method: "Calibrated weighing and traceable acceptance; exclude container tare; verify actual compound and origin; Aggregation calculation: D = sum of accepted net UF6 output in kg for the declared product gate and lot cohort; exclude tare and duplicate acceptance/redispatch; reconcile returns and opening/closing stocks with carried burdens; reference output is 1 kg"
+      unit: "kg"
+      frequency: "Each accepted lot"
+      temporal_coverage: "Same declared inventory period"
+      site_scope: "Selected producer gate only"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Scale calibration; signed acceptance; certificate; uncertainty"
+    - protocol_id: cp_feed
+      process_id: "civil_environment"
+      flow_role: "natural_feed"
+      record_type: "Supplier and receipt record"
+      raw_fields: "Lot/provider; natural origin; actual UF6 composition; net whole compound mass; stocks; upstream gate"
+      collection_method: "Independently measured receipt and certificate reconciliation, no recipe or default ratio; Aggregation calculation: Net attributable feed / D; cancel internal transfers once"
+      unit: "kg"
+      frequency: "Each receipt"
+      temporal_coverage: "Same period as D"
+      site_scope: "Selected boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Supplier evidence; traceable scales; compatible background"
+    - protocol_id: cp_electricity
+      process_id: "civil_environment"
+      flow_role: "electricity"
+      record_type: "Meter record"
+      raw_fields: "Meter readings; time intervals and power profile where needed; voltage; contract/provider; geography/period; meter coverage; shared services; energy returns"
+      collection_method: "Calibrated meter reconciliation; verify actual supply mix and gate; Aggregation calculation: Attributable supplied energy / D; verified kWh-to-MJ conversion only"
+      unit: "MJ"
+      frequency: "Meter intervals"
+      temporal_coverage: "Same period as D"
+      site_scope: "Site scopes with actual shared-service separation"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter calibration; invoices; shared-site separation"
+    - protocol_id: cp_gas
+      process_id: "civil_environment"
+      flow_role: "natural_gas"
+      record_type: "Gas meter and supplier record"
+      raw_fields: "Volume; temperature; pressure; dry/wet basis; composition; compressibility; provider volume convention"
+      collection_method: "Calibrated meter and supplier reconciliation at compatible conditions; Aggregation calculation: Compatible attributable supplied volume / D; incompatible definition remains pending"
+      unit: "m3"
+      frequency: "Meter intervals"
+      temporal_coverage: "Same period as D"
+      site_scope: "Actual auxiliary supply"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter certificate; provider quantity definition"
+    - protocol_id: cp_water
+      process_id: "civil_environment"
+      flow_role: "supply_water"
+      record_type: "Water meter/receipt"
+      raw_fields: "Source/provider; volume/mass; density evidence and conditions; withdrawals/returns/recycle/stocks"
+      collection_method: "Meter or weighing; source-specific reconciliation and supported conversion; Aggregation calculation: Attributable supply mass / D; internal circulation not counted as new supply"
+      unit: "kg"
+      frequency: "Meter intervals"
+      temporal_coverage: "Same period as D"
+      site_scope: "Actual supply and fate"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; density evidence; source and fate"
+    - protocol_id: cp_coproduct
+      process_id: "civil_environment"
+      flow_role: "depleted_uf6"
+      record_type: "Output and storage record"
+      raw_fields: "Whole UF6 net mass; certificate; physical state; ownership; retained stock; receiver/use; legal status"
+      collection_method: "Independently measured output and stock/receiver reconciliation; no output ratio inference; Aggregation calculation: Full measured external product transfer / D; retain on-site production and opening/closing stocks separately; burden allocation recorded separately"
+      unit: "kg"
+      frequency: "Each output/stock closure"
+      temporal_coverage: "Same period as D"
+      site_scope: "Selected gate and disclosed storage"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Scale; certificate; actual product use or waste status"
+    - protocol_id: cp_waste
+      process_id: "civil_environment"
+      flow_role: "spent_filter; wastewater"
+      record_type: "Waste consignment"
+      raw_fields: "Individual row_id; material/aqueous composition; contamination; radionuclide identity/activity; mass; receiver; treatment boundary"
+      collection_method: "Weigh or use volume with supported density; reconcile licensed transfer records per atomic stream; Aggregation calculation: Each actual stream mass / D; no subtraction of unmeasured contaminants"
+      unit: "kg"
+      frequency: "Each consignment"
+      temporal_coverage: "Same period as D"
+      site_scope: "Transfer gate; downstream treatment separately declared"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Waste classification; consignment; receiver acceptance; analytical limits"
+    - protocol_id: cp_air
+      process_id: "civil_environment"
+      flow_role: "co2_fossil; hf_air; no2_air"
+      record_type: "Species-specific monitoring"
+      raw_fields: "Individual species; origin; outlet; medium; quantity basis; sampling/flow intervals; detection limit; uncertainty"
+      collection_method: "Validated site environmental monitoring and compatible concentration/flow integration; preserve raw measured totals and method; Aggregation calculation: Each actual species release mass / D; exclude internal recapture and duplicate aggregate totals"
+      unit: "kg"
+      frequency: "Monitoring intervals and reporting closure"
+      temporal_coverage: "Same period as D"
+      site_scope: "Actual releases leaving site, not workplace concentrations"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Laboratory accreditation; calibrated monitor; permit method and uncertainty"
+    - protocol_id: cp_radio
+      process_id: "civil_environment"
+      flow_role: "u234_air; u235_air; u238_air; u234_water; u235_water; u238_water"
+      record_type: "Isotope-specific release monitoring"
+      raw_fields: "Individual isotope; medium/receiver; activity; unit; reference date; sample timing; discharge volume/flow; nondetects; uncertainty"
+      collection_method: "Approved environmental laboratory method and measured discharge; isotope-specific assay; retain time/decay basis and non-detect treatment; Aggregation calculation: Each isotope/medium activity / D; no total-alpha disaggregation or duplicate transfer/release"
+      unit: "Bq"
+      frequency: "Monitoring intervals and reporting closure"
+      temporal_coverage: "Same period as D"
+      site_scope: "Actual atmospheric or freshwater discharge"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Laboratory method; detection limits; reference date; no assumed equilibrium"
+  calculation_rules:
+    - id: normalization
+      applies_to: "all inventory rows"
+      rule: "Physical exchange = independently collected boundary amount / D; preserve unallocated physical totals and stock changes. D is accepted whole UF6 output in kg for the cp_product gate/cohort. Compute the product environmental inventory separately from evidence-backed attributable/allocated burdens and lot-matched stock carryover / D. Allocated inventory cannot be used as the physical balance or to rescale paired physical transfers."
+      inputs:
+        - cp_product
+        - "row-specific protocol"
+      output: "per 1 kg reference flow"
+      source_ids: []
+    - id: quantity_reconciliation
+      applies_to: "all inventory rows"
+      rule: "Reconcile whole-compound mass, water, stocks and external transfers using independent records; preserve elemental-U assays, isotope fractions and activity as separate descriptors. No default purity, moisture, formulation, purification yield, enrichment work or activity-to-mass conversion. Obtain any actual conversion from a validated lab/provider method with scope and uncertainty."
+      inputs:
+        - "Actual scales/meters"
+        - "certificates and laboratory records"
+      output: "Reconciliation residuals and uncertainty, separately from allocated burdens"
+      source_ids: []
+    - id: physical_conservation
+      applies_to: "actual boundary register"
+      rule: "Reconcile opening stock plus all external physical inflows against closing stock plus all external physical outflows, including wet air, water, retained material, containers and returns. For total mass and conserved elements, chemical reactions do not add sources or sinks. Species accounting may record evidenced chemical formation/consumption on the same scope, without authoring reaction recipes or operational parameters. Keep residuals and measurement uncertainty; do not infer missing process quantities to force closure."
+      inputs:
+        - "Full physical register"
+        - "independent quantity/composition records"
+      output: "Unallocated mass/element/species reconciliation with explicit scope"
+      source_ids: []
+    - id: ledger_separation
+      applies_to: "site, services and product inventory"
+      rule: "Preserve the complete site physical and energy records, matched internal-link endpoints and retained stocks. Keep service quantities, upstream background inventories and allocated product burdens in separate ledgers with explicit cross-references; prevent double counting and reconcile period/cohort coverage."
+      inputs:
+        - "Meter/transfer/stock records"
+        - "supplier services"
+        - "allocation evidence"
+      output: "Traceable physical records and separately derived product inventory"
+      source_ids: []
+  data_quality_requirements:
+    - id: identity_gate
+      applies_to: "Product and providers"
+      requirement: "Verify actual single compound, civil specification, feed origin, product state and compatible net whole-UF6 basis; broad UUID is not a generic provider or composition default"
+      evidence: "Lot acceptance and source-specific background"
+    - id: monitoring_scope
+      applies_to: "All environmental streams"
+      requirement: "Review actual permits and physical environmental outlets; separate radionuclide species and media. Chemical toxicity mass, radioactive activity and dose are different quantities. Do not invent equilibrium or generic removal performance"
+      evidence: "Site monitoring plan and accredited analyses"
+    - id: conditional_completeness
+      applies_to: "All cards and actual additional flows"
+      requirement: "Document present/absent/unknown status and complete atomic site inventory before dataset completion; unidentified material or unmeasured release is pending, not zero"
+      evidence: "Full stream register, permit coverage and uncertainty"
+    - id: source_limits
+      applies_to: "External evidence"
+      requirement: "Manufacturer environmental reporting is site/group evidence, not universal quantity; CWW is analogous inventory management only; English permit context is not a global legal or radiological certificate"
+      evidence: "Source scope and field records"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "check_reference: Exactly one enriched product output links civil_uf6 to 1 kg net accepted whole compound. Natural/depleted UF6, container mass, uranium-content mass, activity and work units cannot share that reference denominator without an explicit validated conversion and applicability review."
+    source_ids: []
+  - rule_id: validation_rule_2
+    applies_to: "foreground_dataset_conformance"
+    rule: "check_environment: Verify each actual atomic flow's type, species, origin, compartment, reference property/unit and compatible provider. Reconcile product/waste/environmental fates, wet air/water, energy, packing/containers, maintenance, returns and stocks. Distinguish retained contamination from actual environmental release. Do not allocate physical output masses; internal links must agree in identity, property, unit, amount and period at both ends. Reconcile stock-carried burdens and service/background links separately from physical conservation."
+    source_ids: []
+  - rule_id: validation_rule_3
+    applies_to: "foreground_dataset_conformance"
+    rule: "check_completeness: A completed dataset requires positive independently measured D, compatible upstream data, full actual environmental-stream register, source-specific isotope reporting, evidence-backed allocation and uncertainty. Empty UUIDs, unknown quantity bases, untreated coverage gaps or missing monitoring are explicit pending items; a structural PCR check is not dataset completion, permit compliance or independent scientific approval."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Foreground environmental inventory for a declared civil conventional UF6 supply boundary"
+  downstream_use: "secondary_dataset; background_dataset only after dataset-level completeness and independent applicability review"
+  allowed_use: "Public civil environmental accounting with the declared product, provider, gate, quantities and uncertainty"
+  excluded_use: "Enrichment/separation/fabrication operating instructions; weapon-material production or optimization; plutonium; excluded product grades; reactor dose/safety claims; automatic comparison of different chemical or isotope bases"
+  required_metadata: "Required qualifiers; D and period; upstream coverage; storage and waste fates; allocation evidence; individual species/medium and activity reference date"
+  required_quality_disclosure: "Authored candidate; independent review pending; unresolved identities; monitoring/detection limits; provider quantity compatibility; missing stages and uncertainty"
+  update_trigger: "Different product/feed history/state, supplier boundary, environmental outlets, provider basis, monitoring method or reviewed identity correction"
+data_sources:
+  - id: "urenco-civil-product"
+    type: "official_guidance"
+    reference: "Urenco, Our role in nuclear fuel; https://www.urenco.com/about/nuclear-fuel-cycle ; product delivery and weighing passages, snapshot2026-10-13"
+    used_for: "Real civil supplied UF6 state and weighing context only; no operational descriptions or manufacturing quantities adopted"
+  - id: "urenco-environment"
+    type: "official_guidance"
+    reference: "Urenco, Environmental Impact; https://www.urenco.com/sustainability/environmental-impact ; scope1/2/3, environmental/waste monitoring passages, snapshot2026-10-13"
+    used_for: "Producer environmental accounting domains; company statements are not universal factors or product allocation data"
+  - id: "ea-nuclear-environment"
+    type: "official_guidance"
+    reference: "Environment Agency, Nuclear sites: environmental regulation; https://www.gov.uk/guidance/nuclear-sites-environmental-regulation ; environmental permits and monitoring sections"
+    used_for: "England-specific nuclear environmental scope; distinguish radioactive waste and air/water discharge, not a global permit or isotope emission factor"
+  - id: "jrc-cww-bat2"
+    type: "official_guidance"
+    reference: "European Commission JRC, CWW BREF2016; https://publications.jrc.ec.europa.eu/repository/bitstream/JRC103096/jrc103096_cww_bref_10_2016.pdf ; BAT2(II–III), printed543/PDF573"
+    used_for: "Analogous stream-characterization and pollutant-load recording for chemical environmental inventories only; no nuclear BAT applicability, numerical limit, recipe or operating chemistry transfer"
+  - id: "ghg-product-allocation"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard2011; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf ; chapter9, tables9.1–9.2, printed63/PDF65"
+    used_for: "General GHG product allocation hierarchy; authored adaptation to LCI explicitly limited, not nuclear methodology approval"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:10bf11ac314286781d1b7a13f2a517d54cdf00aafab70b354f561baf3032f559"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7280"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7280
+          line: 66
+          column: 1
+        end:
+          offset: 11098
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of documented natural UF6 at the licensed civil site boundary; upstream extraction and conversion require compatible separate datasets |\n| starting_condition_role | Supplied upstream material, not a burden-free resource |\n| product_classification_scope | Only the defined conventional civil UF6 subset of CPC33620; natural feed and depleted output are separate identities |\n| recursive_input_rule | Same-category supplied enriched UF6, if introduced, is a separate measured input with its own upstream boundary and provenance; this natural-feed route cannot silently absorb it |\n| upstream_dataset_requirement | Verified feed, utility and transport providers with matching material state, quantity, geography, period and gate; disclose missing upstream coverage |\n| disclosure | Declare site reporting period, feed origin, output gate, stored by-products, transport endpoints, container coverage, shared-site allocation, infrastructure/end-of-life coverage and missing inventory |\n\n- `civil_environment_boundary`: Use one aggregate foreground environmental unit covering attributable utilities, environmental controls, storage and delivery within the declared site gate. Keep actual production stages as independently metered collection scopes without publishing technical operation instructions. Preserve physical internal links with equal amounts at both ends; cancel internal transfers only when aggregating this unit.\n- `environmental_streams`: Separate purchased inputs, transferable products, waste sent for treatment and releases to each environmental medium. Radioactive waste and air/water releases require site-specific permitted monitoring (`ea-nuclear-environment`). Use CWW BAT2(II–III) stream-characterization principles only as analogous chemical environmental inventory practice; nuclear limits and permit applicability are not imported (`jrc-cww-bat2`).\n- `complete_scope`: The cards below are a concrete conditional baseline, not an exhaustive plant bill of materials. Before a completed dataset, reconcile all actual site environmental streams and permits; add one atomic row for every additional fuel, purchased heat, water source, chemical, cylinder/overpack material, refrigerant, waste and emission. Record actual compositions and destinations. No absent, unmeasured or unresolved stream may silently become zero. Container reuse requires actual lifetime/use allocation; neither container-free supply nor a container recipe is assumed.\n- `physical_scope_register`: Reconcile every actual boundary inflow/outflow and opening/closing stock. Include wet intake/exhaust air and its dry-air/moisture basis, water vapour, liquid water, cooling returns, condensate, aqueous carriers, retained filters/sludge/contamination, returned product and residual material, packing, cylinders/overpacks, maintenance supplies and wastes. Record actual quantity and fate per atomic exchange; add identities only after verification. Internal air/water circulation is not an external input or release. Purchased transport, storage, treatment and maintenance services are separate service records; their background inventories must not be added as duplicate foreground physical streams.\n- `energy_scope_register`: Reconcile metered electricity, each actual fuel, purchased heat/steam/cooling, exported energy and energy accumulation/loss on consistent reporting scopes. Collect time-integrated readings; where only power is observed, record the measured time profile and integrate it over the actual interval. Nameplate power, calendar hours or an assumed load factor cannot establish consumption. Purchased-utility burdens and site-owned direct emissions remain separate (`urenco-environment`).\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 379
+              line: 13
+              column: 1
+            end:
+              offset: 445
+              line: 13
+              column: 67
+          text: "# Civil low-enriched uranium hexafluoride environmental accounting"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7280
+              line: 66
+              column: 1
+            end:
+              offset: 7301
+              line: 66
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 305
+              line: 9
+              column: 1
+          markdown: "---\npcr_id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.coke-oven-products-refined-petroleum-products-nuclear-fuel.uranium-enriched-in-u235-and-its-compounds-plutonium-and-its-compounds-alloys-dispersio-9352367a\n\n\nlanguage: en-US\nsync_with: pcr.zh-CN.md\nstatus: candidate\n\n"
+    - unit_id: "normative_27648"
+      family: "allocation"
+      span:
+        start:
+          offset: 27648
+          line: 366
+          column: 1
+        end:
+          offset: 29762
+          line: 373
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n- `physical_and_burden_ledgers`: Keep an independently measured physical ledger for feed, accepted product, depleted material, waste, discharge and changes in stocks. Preserve each physical co-output in full before allocating environmental burdens; multiplying its actual mass by an allocation share would corrupt the physical account. Do not derive output, yield, purification loss or a recipe from assumed balances.\n- `allocation_decision`: Avoid allocation through actual collection subdivision where feasible, consistent with the general product GHG hierarchy (`ghg-product-allocation`, chapter9, p.63). For inseparable joint burdens, require a documented physical causal relation; otherwise justify and independently review another relationship, including actual economic evidence if used. This is an authored adaptation for LCI, not a nuclear-specific allocation standard. No default split, work-unit equation, isotope balance or substitution credit is supplied.\n- `tails_fate`: Distinguish retained tails, usable co-product and waste using actual acceptance, owner and receiver records. Include attributable storage and eventual-management coverage or disclose omissions; storage does not prove avoided production. Retained material is closing physical stock, not an external product or waste transfer; production and later dispatch are different events. External product/waste transfers are distinct from environmental release.\n- `period_burden_carryover`: Preserve lot-linked opening/closing stocks and their carried environmental burdens separately from physical quantities. For the accepted lots counted in D, reconcile prior-period burdens brought forward, current-period attributable burdens and burdens retained for future lots. Earlier production must not be charged again merely on later dispatch; current-period site totals must not all be assigned to dispatch of opening stocks. Storage, shared services and returned/reworked lots need actual scope and allocation evidence. Disclose an unreconciled carryover rather than treating stocks as burden-free.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 379
+              line: 13
+              column: 1
+            end:
+              offset: 445
+              line: 13
+              column: 67
+          text: "# Civil low-enriched uranium hexafluoride environmental accounting"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27648
+              line: 366
+              column: 1
+            end:
+              offset: 27688
+              line: 366
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 305
+              line: 9
+              column: 1
+          markdown: "---\npcr_id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.coke-oven-products-refined-petroleum-products-nuclear-fuel.uranium-enriched-in-u235-and-its-compounds-plutonium-and-its-compounds-alloys-dispersio-9352367a\n\n\nlanguage: en-US\nsync_with: pcr.zh-CN.md\nstatus: candidate\n\n"
+    - unit_id: "normative_39491"
+      family: "validation"
+      span:
+        start:
+          offset: 39491
+          line: 407
+          column: 1
+        end:
+          offset: 40827
+          line: 413
+          column: 1
+      markdown: "## 9. Validation Rules\n\n- `check_reference`: Exactly one enriched product output links civil_uf6 to 1 kg net accepted whole compound. Natural/depleted UF6, container mass, uranium-content mass, activity and work units cannot share that reference denominator without an explicit validated conversion and applicability review.\n- `check_environment`: Verify each actual atomic flow's type, species, origin, compartment, reference property/unit and compatible provider. Reconcile product/waste/environmental fates, wet air/water, energy, packing/containers, maintenance, returns and stocks. Distinguish retained contamination from actual environmental release. Do not allocate physical output masses; internal links must agree in identity, property, unit, amount and period at both ends. Reconcile stock-carried burdens and service/background links separately from physical conservation.\n- `check_completeness`: A completed dataset requires positive independently measured D, compatible upstream data, full actual environmental-stream register, source-specific isotope reporting, evidence-backed allocation and uncertainty. Empty UUIDs, unknown quantity bases, untreated coverage gaps or missing monitoring are explicit pending items; a structural PCR check is not dataset completion, permit compliance or independent scientific approval.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 379
+              line: 13
+              column: 1
+            end:
+              offset: 445
+              line: 13
+              column: 67
+          text: "# Civil low-enriched uranium hexafluoride environmental accounting"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39491
+              line: 407
+              column: 1
+            end:
+              offset: 39513
+              line: 407
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 305
+              line: 9
+              column: 1
+          markdown: "---\npcr_id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.coke-oven-products-refined-petroleum-products-nuclear-fuel.uranium-enriched-in-u235-and-its-compounds-plutonium-and-its-compounds-alloys-dispersio-9352367a\n\n\nlanguage: en-US\nsync_with: pcr.zh-CN.md\nstatus: candidate\n\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "system_boundary_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_7280"
+      source_span:
+        start:
+          offset: 8383
+          line: 79
+          column: 1
+        end:
+          offset: 8822
+          line: 79
+          column: 440
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "system_boundary_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_7280"
+      source_span:
+        start:
+          offset: 8823
+          line: 80
+          column: 1
+        end:
+          offset: 9271
+          line: 80
+          column: 449
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "system_boundary_rule_3"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_7280"
+      source_span:
+        start:
+          offset: 9272
+          line: 81
+          column: 1
+        end:
+          offset: 9859
+          line: 81
+          column: 588
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "system_boundary_rule_4"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_7280"
+      source_span:
+        start:
+          offset: 9860
+          line: 82
+          column: 1
+        end:
+          offset: 10587
+          line: 82
+          column: 728
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "system_boundary_rule_5"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_7280"
+      source_span:
+        start:
+          offset: 10588
+          line: 83
+          column: 1
+        end:
+          offset: 11096
+          line: 83
+          column: 509
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_27648"
+      source_span:
+        start:
+          offset: 27690
+          line: 368
+          column: 1
+        end:
+          offset: 28107
+          line: 368
+          column: 418
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_27648"
+      source_span:
+        start:
+          offset: 28108
+          line: 369
+          column: 1
+        end:
+          offset: 28658
+          line: 369
+          column: 551
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_rule_3"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_27648"
+      source_span:
+        start:
+          offset: 28659
+          line: 370
+          column: 1
+        end:
+          offset: 29125
+          line: 370
+          column: 467
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_rule_4"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_27648"
+      source_span:
+        start:
+          offset: 29126
+          line: 371
+          column: 1
+        end:
+          offset: 29760
+          line: 371
+          column: 635
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_39491"
+      source_span:
+        start:
+          offset: 39515
+          line: 409
+          column: 1
+        end:
+          offset: 39815
+          line: 409
+          column: 301
+    - pointer: "/validation_rules/1"
+      rule_id: "validation_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_39491"
+      source_span:
+        start:
+          offset: 39816
+          line: 410
+          column: 1
+        end:
+          offset: 40374
+          line: 410
+          column: 559
+    - pointer: "/validation_rules/2"
+      rule_id: "validation_rule_3"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_39491"
+      source_span:
+        start:
+          offset: 40375
+          line: 411
+          column: 1
+        end:
+          offset: 40825
+          line: 411
+          column: 451
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7280"
+      source_span:
+        start:
+          offset: 7280
+          line: 66
+          column: 1
+        end:
+          offset: 7301
+          line: 66
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7280"
+      source_span:
+        start:
+          offset: 7329
+          line: 70
+          column: 1
+        end:
+          offset: 8381
+          line: 77
+          column: 217
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27648"
+      source_span:
+        start:
+          offset: 27648
+          line: 366
+          column: 1
+        end:
+          offset: 27688
+          line: 366
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39491"
+      source_span:
+        start:
+          offset: 39491
+          line: 407
+          column: 1
+        end:
+          offset: 39513
+          line: 407
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:10bf11ac314286781d1b7a13f2a517d54cdf00aafab70b354f561baf3032f559"
+  generated_content_sha256: "sha256:0d67431c9b24c0eb6b1201c03cbe93e1d24ab7e99917140339ae2eae1c0e3473"

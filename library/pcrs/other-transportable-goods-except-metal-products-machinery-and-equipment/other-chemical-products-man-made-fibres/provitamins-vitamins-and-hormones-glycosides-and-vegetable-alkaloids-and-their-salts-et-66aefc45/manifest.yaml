@@ -1,37 +1,113 @@
 schema_version: 1
-id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.other-chemical-products-man-made-fibres.provitamins-vitamins-and-hormones-glycosides-and-vegetable-alkaloids-and-their-salts-et-66aefc45
+id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.other-chemical-products-man-made-fibres.provitamins-vitamins-and-hormones-glycosides-and-vegetable-alkaloids-and-their-salts-et-66aefc45"
+version: "0.1.0"
 title:
-  en-US: "Provitamins, vitamins and hormones; glycosides and vegetable alkaloids and their salts, ethers, esters and other derivatives; antibiotics"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Mupirocin calcium dihydrate production and delivery by aqueous carbonate conversion"
+  zh-CN: "水中非均相碳酸盐法莫匹罗星钙二水合物生产与交付"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
-  - "other-transportable-goods-except-metal-products-machinery-and-equipment"
+  - "chemicals"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "35250"
     title: "Provitamins, vitamins and hormones; glycosides and vegetable alkaloids and their salts, ethers, esters and other derivatives; antibiotics"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  mapping_review: "pending"
+  publication_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  native_identity_debt:
+    - "Native mupirocin-calcium English generalComment incorrectly calls mupirocin a fusidic-acid derivative; Chinese describes a crotonic-acid derivative. Independent PMDA monograph confirms CAS, formula, calcium dihydrate and organism. The erroneous English chemical-family assertion is excluded as scientific evidence and retained in both languages under q_identity."
+    - "Generic reference identity has no supply geography, declared grade, particle form or detailed manufacturing route; actual specifications and precursor background remain mandatory."
+    - "Water identity is ion-exchange or reverse-osmosis pure water at plant with no supply geography or pharmacopoeial standard; comment is broader than name. All provider restrictions remain in q_water."
+  limitations:
+    - "Only heterogeneous water-only carbonate conversion of fermentation-derived free acid is covered. Patent operating quantities and conditions are not defaults or factory records."
+    - "Terminal reference is actual net accepted factory delivery, not newly released R. Complete WIP and finished-stock burden carry is required before any quantitative use."
+    - "Ordinary auxiliary flow/provider identities require verification before dataset use; no missing exchange may be set to zero. Scientific methodology acceptance, mapping and publication remain pending."
+  unresolved_flow_identities:
+    - row_id: "free_acid"
+      flow_name: "Mupirocin free acid solid"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "carbonate"
+      flow_name: "Calcium carbonate solid reagent"
+      reason: "Mineral calcite/limestone candidates do not establish the actual approved solid calcium-carbonate reagent grade and route."
+    - row_id: "salt_electricity"
+      flow_name: "Grid alternating-current electricity"
+      reason: "A CN 1-35 kV consumption-mix candidate exists, but actual site geography and supply voltage are not specified; do not impose that candidate on an unspecified site."
+    - row_id: "wet_cake_out"
+      flow_name: "Mupirocin calcium dihydrate wet filter cake"
+      reason: "Internal whole wet cake with carried mother liquor, not the net final salt reference; do not force final-product UUID onto this state."
+    - row_id: "mother_liquor"
+      flow_name: "Aqueous mupirocin-carbonate mother liquor"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "carbonate_co2"
+      flow_name: "Carbon dioxide to air"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "wet_cake_in"
+      flow_name: "Mupirocin calcium dihydrate wet filter cake"
+      reason: "Internal whole wet cake with carried mother liquor, not the net final salt reference; do not force final-product UUID onto this state."
+    - row_id: "finish_electricity"
+      flow_name: "Grid alternating-current electricity"
+      reason: "A CN 1-35 kV consumption-mix candidate exists, but actual site geography and supply voltage are not specified; do not impose that candidate on an unspecified site."
+    - row_id: "steam_heat"
+      flow_name: "Process steam heat delivered to dryer"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "wash_liquor"
+      flow_name: "Aqueous crystal-wash liquor containing mupirocin"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "offspec_salt"
+      flow_name: "Off-specification mupirocin calcium dihydrate solid"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "water_vapour"
+      flow_name: "Water vapour to air"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "liner"
+      flow_name: "Polyethylene inner liner bag"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "drum"
+      flow_name: "Fibreboard transport drum"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "pallet"
+      flow_name: "Wooden transport pallet"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "warehouse_electricity"
+      flow_name: "Grid alternating-current electricity"
+      reason: "A CN 1-35 kV consumption-mix candidate exists, but actual site geography and supply voltage are not specified; do not impose that candidate on an unspecified site."
+    - row_id: "warehouse_api_discard"
+      flow_name: "Discarded mupirocin calcium dihydrate solid"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "liner_scrap"
+      flow_name: "Polyethylene liner waste"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+    - row_id: "drum_scrap"
+      flow_name: "Fibreboard drum waste"
+      reason: "Concrete atomic candidate retained; exact provider-compatible native identity remains unverified."
+updated_at_utc: "2026-10-16T05:50:07.769Z"

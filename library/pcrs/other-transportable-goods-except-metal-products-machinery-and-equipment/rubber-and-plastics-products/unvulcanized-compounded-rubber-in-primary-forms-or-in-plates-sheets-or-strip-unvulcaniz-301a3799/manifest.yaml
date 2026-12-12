@@ -1,13 +1,15 @@
 schema_version: 1
 id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.rubber-and-plastics-products.unvulcanized-compounded-rubber-in-primary-forms-or-in-plates-sheets-or-strip-unvulcaniz-301a3799
 title:
-  en-US: "Unvulcanized compounded rubber, in primary forms or in plates, sheets or strip; unvulcanized rubber in forms other than primary forms or plates, sheets or strip (except \"camel-back\" strips for retreading rubber tyres); articles of unvulcanized rubber; thread, cord, plates, sheets, strip, rods and profile shapes, of vulcanized rubber other than hard rubber"
-  zh-CN: null
-status: scaffold
+  en-US: Externally supplied uncured SBR-based belt-cover compound sheets
+  zh-CN: 外售未硫化SBR基输送带覆盖胶片材
+version: 0.1.0
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+updated_at_utc: 2026-10-20T13:45:45.768Z
 domains:
-  - "other-transportable-goods-except-metal-products-machinery-and-equipment"
+  - other-transportable-goods-except-metal-products-machinery-and-equipment
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +24,163 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "36220"
-    title: "Unvulcanized compounded rubber, in primary forms or in plates, sheets or strip; unvulcanized rubber in forms other than primary forms or plates, sheets or strip (except \"camel-back\" strips for retreading rubber tyres); articles of unvulcanized rubber; thread, cord, plates, sheets, strip, rods and profile shapes, of vulcanized rubber other than hard rubber"
-    mapping_type: exact
+    title: Unvulcanized compounded rubber and specified other rubber forms
+    mapping_type: narrower
+review_metadata:
+  net_delivery_measurement_contract: "Reference remains unique net accepted factory-delivery Q, not release P. Gross dispatch G, actual physical return R_phys and original delivery quantity/vector reversal are distinct; no equal-state/mass assumption. Raw physical and net reporting views are linked, never additive. All disjoint stock/vector and packaging gross directions remain explicit; nonpositive Q retains history without a unit result."
+  steam_physical_pairing: "Conditional steam_water_supply Mass/kg pairs with existing steam Thermal-energy/MJ and condensate external-return Mass/kg only for actual facility/QC steam. Actual T/P/quality/phase/enthalpy, stocks and all receivers are independently measured; no equal-mass/quality assumption or downstream belt curing. steam is the sole upstream supplier production/treatment/delivery water/heat owner, with no second background from the kg physical view or automatic return credit. Net delivery Q and all existing physical/burden vectors remain unchanged."
+  native_basic_inventory_decisions:
+    - row_id: carbon_black
+      uuid: dee14a4f-c02b-4bf5-affc-9e66b1d9a8ce
+      decision: "Commercial solid carbon black CAS1333-86-4, Product/Mass/kg; no grade, route or geography fixed. Graphite-family classification is disclosed metadata debt, not a graphite or soot substitute. Actual grade/form and provider remain required."
+    - row_id: sulfur
+      uuid: 9b418f5d-0b3e-4e95-b2ae-bd8518c122c6
+      decision: "Sulfur crystal-or-powder Product/Mass/kg; no fixed CAS, grade, route or geography declared. Select only actual separately acquired elemental powder, not a treated/bound/wet cure preparation or assumed dose."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending_controller_independent_review
+  translation_review: pending_independent_review
+  semantic_boundary:
+    decision: Material scan at87c4f9a1c found no authored external uncured SBR belt-cover supply PCR. Separate from dry E-SBR34800 polymer, tyre manufacture36111/12/13, camelback36115 and reclaim36210. One new semantic product record, no classification-driven generic rubber PCR.
+    subset: Chinese primary compounding/sheet supply of unreinforced black SBR-based sulfur-curable complete uncured belt-cover compound; external net delivery Q, no tyre-plant intermediate or cured-stock substitution.
+    evidence_synthesis: Independent Chinese supplier SBR belt-cover sheet/packaging evidence plus Indian uncured-sheet seller and industrial belt mixing context, with Dutch compounder finishing/supply corroboration. Not a single SKU, factory recipe or transferable numeric inventory. Site-specific actual approved formulation and final supplied uncured state remain required foreground facts.
+  native_reference_decision:
+    uuid: 51822322-6f49-4de3-858f-f2327cc8d9e9
+    identity: Complete state100 remote exact01.01.000, Product flow, production mix at plant CN, mixing and compounding uncured, mass only. No CAS, fixed grade, separate geography/locationOfSupply or medium declared. Source comment identifies a belt-plant mixing-step reference; source-process role alone does not impose a different chemistry/form or bar independent external supply. Adopt broad physical identity only for the independently constrained finished uncured sheet subset; commercial final cure-pack completion, grade/form and net dispatch require actual evidence. CN native constraint remains binding.
+    support: Exact mass property03.00.003 and its exact mass unit group03.00.003, reference kg; no latest and no secondary coefficient used as density.
+    limitation_projection: Full limitations in the product card description in both languages, not only reference prose or manifest.
+    rejected:
+      - uuid: ab98b06d-1023-41eb-a8ee-29ae8c81f9d0
+        reason: Tyre compound identity not adopted for belt-cover supply.
+      - uuid: d8aa4de9-54bf-46f7-81f9-58df25164ea1
+        reason: Tyre-manufacturing compound not adopted.
+      - uuid: 943efc41-c63d-492a-ab40-843b3be7d202
+        reason: Explicit camelback intermediate route excluded.
+      - uuid: c5680f19-7c46-4197-bb78-23da7bf1c35d
+        reason: Broad polymer/rubber source comments do not establish final compound.
+      - uuid: 02c8476a-bd0f-4a1d-b4cd-1f93e5a773bd
+        reason: Reinforced green belt is a different form and state.
+  unresolved_flow_identities:
+    - row_id: sbr
+      selected_flow: Dry styrene-butadiene rubber
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: nr
+      selected_flow: Dry natural rubber
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: br
+      selected_flow: Polybutadiene rubber
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: silica
+      selected_flow: Precipitated silica
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: process_oil
+      selected_flow: Paraffinic rubber process oil
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: zinc_oxide
+      selected_flow: Zinc oxide powder
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: stearic_acid
+      selected_flow: Stearic acid
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: mbts_preparation
+      selected_flow: Rubber-bound dibenzothiazyl disulfide preparation
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: tmq
+      selected_flow: Polymerized 2,2,4-trimethyl-1,2-dihydroquinoline
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: anti_tack
+      selected_flow: Aqueous zinc-stearate anti-tack dispersion
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: electricity
+      selected_flow: Alternating-current electricity
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: water
+      selected_flow: Purchased industrial water
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: steam_water_supply
+      selected_flow: Supplied saturated-steam water
+      reason: Conditional physical Mass inlet only when external saturated steam is actually used by this facility or documented QC. Match actual grade, state and supplier interface before UUID binding; fixed-pressure, heat-only or liquid-water candidates are not generic matches. The existing steam MJ card owns the sole supplier water/energy background; no duplicate provider. This ordinary identity gap does not imply missing core methodology.
+    - row_id: steam
+      selected_flow: Purchased saturated steam
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: separator_film
+      selected_flow: Polyethylene separation film
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: stretch_film
+      selected_flow: Polyethylene stretch wrapping film
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: carton
+      selected_flow: Corrugated shipping carton
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: pallet
+      selected_flow: Wooden transport pallet
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: supplied_separator
+      selected_flow: Polyethylene separation film
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: supplied_wrap
+      selected_flow: Polyethylene stretch wrapping film
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: supplied_carton
+      selected_flow: Corrugated shipping carton
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: supplied_pallet
+      selected_flow: Wooden transport pallet
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: condensate
+      selected_flow: Returned steam condensate
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: rubber_reject
+      selected_flow: Uncured SBR-based compound waste
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: cured_test_scrap
+      selected_flow: Vulcanized rubber laboratory test waste
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: captured_dust
+      selected_flow: Carbon-black-containing collected mixing dust
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: wastewater
+      selected_flow: Rubber-compounding process wastewater
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: sludge
+      selected_flow: Zinc-stearate-containing batch-off sludge
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: pe_scrap
+      selected_flow: Waste polyethylene film
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: carton_scrap
+      selected_flow: Waste corrugated cardboard
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: wood_scrap
+      selected_flow: Waste wood from transport pallets
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: pm_air
+      selected_flow: Particulate matter smaller than 10 micrometres, to air
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: styrene_air
+      selected_flow: Styrene, to air
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+    - row_id: water_vapour
+      selected_flow: Water vapour, to air
+      reason: Auxiliary or outward-article identity not adopted. Verify actual grade/form/route, geography/supply, type/compartment and exact property/unit support before provider selection; retain this atomic exchange and conditional applicability. This does not by itself make the authored method incomplete.
+  unresolved_evidence:
+    - Scientific review, independent translation review and publication remain pending; the narrower classification association is accepted in classifications/mappings/cpc-3.0-to-pcr.yaml.
+    - Actual commercial grade-by-grade industrial recipe, full cure-package completion and final uncured-sheet acceptance/dispatch records must be collected; public sources do not provide the same-SKU recipe or numeric inventory.
+    - No default ingredient loading, yield, energy/water intensity, reaction water, emissions, packaging lifetime, stock turnover or allocation fraction. Conditional cards do not prescribe an industrial recipe; additional actual exchanges must be separately represented.
+    - Actual Q/P, failed/zero-output/rework runs, opening/closing WIP and finished-stock masses and burdens, returns/redelivery, utility returns and complete packaging movements require the stated protocols.
+    - Allocation is confined to the declared attributional case under ILCD7.9.2/7.9.3; no full ILCD/PEF claim, unconstrained physical/economic choice or fixed recycling credit.
+    - Initial support-cache export timed out during authenticated user lookup; successful exact-chain evidence must be read from the separately retained retry. No failed request is an empty match.
+  range_evidence_needs: No portable numerical recipe, yield, utility or emission ranges established. Actual product/route/site measurements are the intended data source; ordinary future measurements/providers do not alone block authored maturity.

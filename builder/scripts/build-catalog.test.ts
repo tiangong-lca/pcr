@@ -43,6 +43,7 @@ import {
   buildOrCheckPcrIdAliases,
   CPC_3_LEAF_SLUGS_PATH,
   PCR_ID_ALIAS_DECISION_REF,
+  PCR_ID_RESTORATIONS_PATH,
 } from "./build-pcr-id-aliases.ts";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -104,12 +105,13 @@ test("catalog generator emits the current material index and complete CPC covera
   const leafSlugs: unknown = JSON.parse(readFileSync(path.join(repositoryRoot, CPC_3_LEAF_SLUGS_PATH), "utf8"));
   const classificationSystem = coverage.classification_system;
   assert.ok(typeof classificationSystem === "string");
-  const expectedAliases = arrayField(leafSlugs, "leaves").flatMap((leaf) => {
+  const materialIds = new Set(materialIndex.pcrs.map(entry => entry.id));
+  const expectedAliases: { source_pcr_id: unknown; source_pcr_path: unknown; target: UnknownRecord }[] = arrayField(leafSlugs, "leaves").flatMap((leaf) => {
     const code = unknownField(leaf, "code");
     const sourcePcrId = unknownField(leaf, "pcr_id");
     const entry = coverage.entries.find((candidate) => candidate.code === code);
     assert.ok(entry);
-    if (entry.mapping?.pcr_id === sourcePcrId) return [];
+    if (entry.mapping?.pcr_id === sourcePcrId || materialIds.has(String(sourcePcrId))) return [];
     return [{
       source_pcr_id: sourcePcrId,
       source_pcr_path: unknownField(leaf, "pcr_dir"),
@@ -121,6 +123,21 @@ test("catalog generator emits the current material index and complete CPC covera
       },
     }];
   });
+  const restorationPath = path.join(repositoryRoot, PCR_ID_RESTORATIONS_PATH);
+  if (existsSync(restorationPath)) {
+    const restorations: unknown = JSON.parse(readFileSync(restorationPath, "utf8"));
+    assertCoreContract("pcr-id-aliases.schema.json", restorations);
+    for (const alias of arrayField(restorations, "aliases")) {
+      const target = recordField(alias, "target");
+      assert.equal(target.kind, "canonical_pcr");
+      assert.ok(materialIds.has(String(target.pcr_id)));
+      expectedAliases.push({
+        source_pcr_id: unknownField(alias, "source_pcr_id"),
+        source_pcr_path: unknownField(alias, "source_pcr_path"),
+        target,
+      });
+    }
+  }
   assert.deepEqual(
     result.aliases.map(({ source_pcr_id, source_pcr_path, target }) => ({
       source_pcr_id, source_pcr_path, target,

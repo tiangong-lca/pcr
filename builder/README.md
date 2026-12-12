@@ -265,3 +265,8 @@ and represented method facts. `npm run module:export -- --module <leaf> --output
 `--allow-unreviewed` creates diagnostic candidate output only. Read the
 [method module contract](../docs/method-module-contract.md) for review, consumer
 pinning and authority limits. These commands never publish or change a PCR.
+
+
+### Explicit material identity restoration input
+
+`aliases:build` and `aliases:check` also read the optional managed JSON source `classifications/migrations/original-pcr-id-restorations.json`. It uses `pcr-id-aliases.schema.json` and admits only `canonical_pcr` / `canonical_pcr_replacement` entries. These are terminal locators, not instructions to follow a new method automatically. The complete combined alias set passes the shared runtime semantic preflight before bytes are replaced; regenerate the catalog binding after an alias build. Keep reviewed restoration data here rather than importing authoring reports into runtime or tests.

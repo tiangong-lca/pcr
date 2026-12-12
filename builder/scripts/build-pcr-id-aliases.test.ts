@@ -8,6 +8,7 @@ import {
   CPC_3_ACCEPTED_MAPPING_PATH,
   CPC_3_LEAF_SLUGS_PATH,
   PCR_ID_ALIASES_PATH,
+  PCR_ID_RESTORATIONS_PATH,
   buildOrCheckPcrIdAliases,
   createPcrIdAliasRegistry,
 } from "./build-pcr-id-aliases.ts";
@@ -62,6 +63,55 @@ function mapping(mappings: ReturnType<typeof acceptedEdge>[]) {
   };
 }
 
+test("explicit restorations survive regeneration and invalid inputs leave installed bytes intact", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "tiangong-pcr-restoration-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (relative: string, value: string) => {
+    mkdirSync(path.dirname(path.join(root, relative)), { recursive: true });
+    writeFileSync(path.join(root, relative), value);
+  };
+  write(CPC_3_LEAF_SLUGS_PATH, JSON.stringify(inventory([])));
+  write(CPC_3_ACCEPTED_MAPPING_PATH, renderYaml(mapping([])));
+  write("docs/adr/restoration.md", "# Explicit terminal identity restoration\n");
+  write("library/pcrs/domain/subdomain/current/manifest.yaml", renderYaml({
+    schema_version: 1, id: "pcr.domain.subdomain.current", title: { "en-US": "Current", "zh-CN": null },
+    pcr_kind: "product_category_rule", status: "candidate", content_maturity: "authored_methodology",
+  }));
+  const alias = {
+    source_pcr_id: "pcr.domain.subdomain.former", source_pcr_path: "library/pcrs/domain/subdomain/former",
+    target: { kind: "canonical_pcr", pcr_id: "pcr.domain.subdomain.current" },
+    reason: "canonical_pcr_replacement", decision_ref: "docs/adr/restoration.md",
+  };
+  const document = { schema_version: 1, registry_kind: "legacy-pcr-id-aliases", status: "current", aliases: [alias] };
+  write(PCR_ID_RESTORATIONS_PATH, JSON.stringify(document));
+  const built = buildOrCheckPcrIdAliases(root);
+  assert.deepEqual(built.registry.aliases, [alias]);
+  assert.doesNotThrow(() => buildOrCheckPcrIdAliases(root, { checkOnly: true }));
+  const installed = readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8");
+  for (const aliases of [
+    [alias, alias],
+    [{ ...alias, target: { kind: "canonical_pcr", pcr_id: "pcr.domain.subdomain.absent" } }],
+    [{ ...alias, target: { kind: "canonical_pcr", pcr_id: alias.source_pcr_id } }],
+    [{ ...alias, decision_ref: "docs/adr/absent.md" }],
+    [{ ...alias, reason: "empty_scaffold_migration", target: { kind: "classification_coverage", classification_system: "cpc", classification_version: "3.0", code: "100" } }],
+    [alias, { ...alias, source_pcr_id: "pcr.domain.subdomain.current", source_pcr_path: "library/pcrs/domain/subdomain/current" }],
+  ]) {
+    write(PCR_ID_RESTORATIONS_PATH, JSON.stringify({ ...document, aliases }));
+    assert.throws(() => buildOrCheckPcrIdAliases(root));
+    assert.equal(readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8"), installed);
+  }
+  for (const invalid of ["{", JSON.stringify({ ...document, status: "draft" })]) {
+    write(PCR_ID_RESTORATIONS_PATH, invalid);
+    assert.throws(() => buildOrCheckPcrIdAliases(root));
+    assert.equal(readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8"), installed);
+  }
+  rmSync(path.join(root, PCR_ID_RESTORATIONS_PATH));
+  write("outside.json", JSON.stringify(document));
+  symlinkSync(path.join(root, "outside.json"), path.join(root, PCR_ID_RESTORATIONS_PATH));
+  assert.throws(() => buildOrCheckPcrIdAliases(root), /symbolic link/u);
+  assert.equal(readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8"), installed);
+});
+
 test("alias registry omits canonical leaf ids and routes unmapped leaves to coverage", () => {
   const canonical = leaf("100", "canonical");
   const unmapped = leaf("200", "unmapped");
@@ -108,7 +158,7 @@ test("alias registry rejects duplicate leaf-derived identities", () => {
   );
 });
 
-test("build and check keep the checked-in alias registry deterministic", (t) => {
+test("build and check preserve unmapped material identities while retaining legacy locators", (t) => {
   const root = mkdtempSync(path.join(tmpdir(), "tiangong-pcr-alias-build-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const sourceLeaf = leaf("100", "unmapped");
@@ -147,6 +197,33 @@ test("build and check keep the checked-in alias registry deterministic", (t) => 
     built.content,
   );
   assert.doesNotThrow(() => buildOrCheckPcrIdAliases(root, { checkOnly: true }));
+
+  const manifestPath = path.join(root, sourceLeaf.pcr_dir, "manifest.yaml");
+  mkdirSync(path.dirname(manifestPath), { recursive: true });
+  const candidate = {
+    schema_version: 1, id: sourceLeaf.pcr_id,
+    title: { "en-US": "Retained method", "zh-CN": null },
+    pcr_kind: "product_category_rule", status: "candidate", content_maturity: "authored_methodology",
+  };
+  writeFileSync(manifestPath, renderYaml(candidate));
+  const retained = buildOrCheckPcrIdAliases(root);
+  assert.equal(retained.registry.aliases.length, 0);
+  assert.doesNotThrow(() => buildOrCheckPcrIdAliases(root, { checkOnly: true }));
+  const retainedBytes = readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8");
+  for (const invalid of [{ ...candidate, id: "pcr.domain.subdomain.other" }, { ...candidate, status: "scaffold" }]) {
+    writeFileSync(manifestPath, renderYaml(invalid));
+    assert.throws(() => buildOrCheckPcrIdAliases(root));
+    assert.equal(readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8"), retainedBytes);
+  }
+  rmSync(manifestPath);
+  const outsideManifest = path.join(root, "outside-manifest.yaml");
+  writeFileSync(outsideManifest, renderYaml(candidate));
+  symlinkSync(outsideManifest, manifestPath);
+  assert.throws(() => buildOrCheckPcrIdAliases(root), /symbolic link/);
+  assert.equal(readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8"), retainedBytes);
+  rmSync(manifestPath);
+  writeFileSync(manifestPath, renderYaml({ ...candidate, status: "scaffold", content_maturity: "empty_scaffold" }));
+  assert.equal(buildOrCheckPcrIdAliases(root).registry.aliases.length, 1);
 
   writeFileSync(path.join(root, PCR_ID_ALIASES_PATH), "schema_version: 1\n");
   assert.throws(

@@ -23,7 +23,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 
-import { renderYaml } from "../../packages/pcr-core/src/yaml-lite.ts";
+import { parseYaml, renderYaml } from "../../packages/pcr-core/src/yaml-lite.ts";
+import { readPcrIdAliases } from "../../packages/pcr-core/src/pcr-id-aliases.ts";
 import {
   DEFAULT_REPORT_PATH,
   DEFAULT_SOURCE_PATH,
@@ -44,6 +45,7 @@ const abalonePath =
   "library/pcrs/agriculture-forestry-and-fishery-products/fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products/farmed-abalone-live-fresh-or-chilled";
 const temporaryReportPath = "builder/planning/.cpc-product-chain-pilot.md.tmp";
 const reportLockPath = "builder/planning/.cpc-product-chain-pilot.md.lock";
+let repositoryAliases: ReturnType<typeof readPcrIdAliases> | undefined;
 
 function planningDocument(locator: UnknownRecord = {
   kind: "field",
@@ -124,6 +126,23 @@ function createRealRepositoryFixture(prefix = "tiangong-cpc-chain-adapter-") {
     mkdirSync(path.dirname(target), { recursive: true });
     cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
   }
+  // This fixture owns two PCRs, not the complete production identity inventory.
+  const fixtureIds = new Set([wheatSeedPcrId, abalonePcrId]);
+  const aliases = (repositoryAliases ??= readPcrIdAliases({ root: repoRoot })).filter(alias =>
+    alias.target.kind === "classification_coverage" || fixtureIds.has(alias.target.pcr_id));
+  for (const decision of new Set(aliases.map(alias => alias.decision_ref.split("#", 1)[0]!))) {
+    const target = path.join(root, decision);
+    mkdirSync(path.dirname(target), { recursive: true });
+    cpSync(path.join(repoRoot, decision), target);
+  }
+  const registry = renderYaml({ schema_version: 1, registry_kind: "legacy-pcr-id-aliases", status: "current", aliases });
+  writeFileSync(path.join(root, "classifications/aliases/pcr-id-aliases.yaml"), registry);
+  const catalogPath = path.join(root, "library/catalog.yaml");
+  const catalog = parseYaml(readFileSync(catalogPath, "utf8"));
+  assert.ok(isUnknownRecord(catalog) && isUnknownRecord(catalog.pcr_id_aliases));
+  catalog.pcr_id_aliases.sha256 = "sha256:" + createHash("sha256").update(registry).digest("hex");
+  catalog.pcr_id_aliases.entry_count = aliases.length;
+  writeFileSync(catalogPath, renderYaml(catalog));
   mkdirSync(path.join(root, "builder/planning"), { recursive: true });
   writePlanning(root);
   return root;

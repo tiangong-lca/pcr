@@ -1,10 +1,1376 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "34231"
-  title: "Chemical elements n.e.c.; inorganic acids except phosphoric, nitric and sulphonitric; inorganic oxygen compounds of boron, silicon and carbon; halogen or sulphur compounds of non-metals; sodium hydroxide; hydroxide and peroxide of magnesium; oxides, hydroxides and peroxides of strontium or barium; aluminium hydroxide; hydrozine and hydroxylamine and their inorganic salts"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.basic-chemicals.chemical-elements-n-e-c-inorganic-acids-except-phosphoric-nitric-and-sulphonitric-inorg-04597896"
+  classification_refs: "CPC3.0:34231; narrower sulfuric-acid route subset; no positive edge implied"
+  covered_products: "93–98 mass-percent aqueous industrial sulfuric acid from elemental-sulfur dry DCDA manufacture"
+  excluded_products: "Exclude phosphoric, nitric and sulphonitric acids, oleum/free-SO3 products, integrated oleum co-production, acid below93% or above98% under this identity, formulated mixed-acid preparations, metallurgical/sulfide-ore SO2 feeds, spent-acid/H2S regeneration, wet-catalysis acid and single-contact manufacture. Integrated chemical tail-gas scrubbing, electricity generation and on-site chemical water-treatment branches require additional reviewed atomic method coverage before this PCR alone can describe that configuration. Imported process-water treatment stays in compatible upstream datasets. Normal physical cooling/blowdown, actual washing and residue handling remain inside. No historical plant recipe, conversion, catalyst composition/lifetime, impurity limit, energy recovery or emission factor is imposed."
+  representative_product: "One accepted bulk acid lot with actual measured assay, carrier water and impurity specification"
+  production_route: "Sulfur receipt/melting/filtration; air drying; sulfur combustion; catalytic SO2 conversion and intermediate/final absorption; heat recovery; mist control; cooling/actual dilution; storage and bulk loading"
+  market_state: "Complete bulk aqueous solution at factory gate; tanker/container tare excluded; actual loading included"
+functional_unit:
+  what: "Supply declared accepted industrial aqueous sulfuric acid"
+  how_much: "1 kg reference flow"
+  how_well: "Measured 93–98% H2SO4 mass fraction, water and actual impurity/SKU specification; no assumed assay"
+  how_long_or_cycle: "Factory-gate supply during the declared complete production campaign/period, including start-up/shutdown and storage losses"
+  reference_flow_link: "finished_acid"
+system_boundary:
+  rules:
+    - rule_id: system_boundary_rule_1
+      applies_to: "foreground_system_boundary"
+      rule: "Retain one aggregate foreground unit from receipt through bulk acceptance/loading, with separate stage data: receipt/melting/filtration → air drying and sulfur combustion/waste-heat boiler → first catalytic beds/intermediate absorption → later beds/final absorption/mist removal → acid cooling/actual water dilution/acceptance/storage/loading. Steam/condensate and acid-circulation links preserve identical sending/receiving mass and composition. Internal intermediate/final absorber acid is aggregated into one finished-acid output, avoiding duplicate reference UUID outputs. Retain sulfur/S, water/H/O and actual fossil/biogenic-carbon balances; measured residuals must be explained, never used to fabricate an emission. Sources: jrc-lvic-aaf-2007, epa-ap42-810-1993."
+      source_ids: []
+    - rule_id: system_boundary_rule_2
+      applies_to: "foreground_system_boundary"
+      rule: "The cards are an atomic baseline, not permission to omit actual exchanges. Add a separately measured, chemically/physically specific row for every actual additional auxiliary, filter medium, coolant/refrigerant, packaging component, recovered salt/gas, waste, pollutant or outlet. Verify its identity/state/quantity and cite applicable original method evidence. Chemical scrubbing, on-site chemical water treatment, oleum and electricity co-production require expanded reviewed method scope; do not silently select this restricted PCR for them. Off-site acid-waste transfer is not an immediate water release; retained mist and filter dust are not external emissions. BREF wastewater case tables for TiO2/spent acid and smelters do not supply sulfur-burning defaults."
+      source_ids: []
+    - rule_id: system_boundary_rule_3
+      applies_to: "foreground_system_boundary"
+      rule: "Maintain a complete physical ledger for wet inlet air, dry outlet carrier gas and outlet humidity as well as the listed burden-bearing exchanges. Measure air flow, temperature, absolute pressure, dry/wet convention, O2/N2 and actual other constituents; include dryer water transfer, excess oxygen and inert nitrogen in the total physical mass and H/O/N balances. Do not invent an air recipe or add O2/N2 environmental releases solely to force closure. When an actual air/oxygen supply is represented as an exchange, retain its own concrete atomic row, origin and verified identity; physical carrier-gas ledger coverage is required even where the LCI format omits those uncharacterised carriers."
+      source_ids: []
+    - rule_id: system_boundary_rule_4
+      applies_to: "foreground_system_boundary"
+      rule: "Reconcile incoming whole streams plus opening stocks against outgoing whole streams plus closing stocks, with measured uncertainty and an explained residual. Nested component ledgers for S, H, O, actual C/N, catalyst V/Si/promoters and other measured elements must reconcile each whole stream without adding its components a second time to total mass. Record H2SO4, SO2, SO3, sulfate and retained water distinctly. The elemental-sulfur reaction sequence is S + O2 to SO2, SO2 + one-half O2 to SO3, then SO3 + H2O to H2SO4 (epa-ap42-810-1993); these are species transformations, not a default yield. Absorption consumes water chemically, while wet-air drying transfers water and actual fuel combustion may form water. A water-species formation/consumption term belongs only in the species ledger, never as a new total-mass source. Preserve free carrier water in acid, chemical solutions, wet cake/sludge, external condensate, steam and emissions. Dissolved pollutants already within a whole effluent are nested components, not extra whole-stream mass."
+      source_ids: []
+    - rule_id: system_boundary_rule_5
+      applies_to: "foreground_system_boundary"
+      rule: "External recipient condensate return crosses the foreground boundary: add a separate actual water-condensate input with measured full mass, composition, temperature/pressure and compatible identity, paired to the exported-steam interface. Internal condensate stays paired within the plant. Record steam-water opening/closing stocks, blowdown, vents and leaks. Keep delivered steam mass separate from useful heat. Derive ordinary-water enthalpy using measured absolute pressure/temperature/phase and a verified implementation of IAPWS-IF97 within its published regions (iapws-if97-2012); two-phase delivery also needs measured dryness and compatible saturated-phase properties. Use the same enthalpy datum for steam, returns, other measured boundary streams and stock changes. The useful-heat account must state recipient acceptance and the delivery boundary; subtract actual returns and account for losses only once at the boundary where they occur. No return is a documented boundary condition, never an assumed full or zero return. Imported steam and purchased heat are separate actual exchanges with their own physical or energy basis; do not count an on-site fuel and the heat it generates as two external purchases. Missing site state/quantity does not authorise a universal steam conversion."
+      source_ids: []
+    - rule_id: system_boundary_rule_6
+      applies_to: "foreground_system_boundary"
+      rule: "Keep actual supported-catalyst charge, screening returns, losses and replacement; sulfur-filter aid and replaceable filter media; acid-mist filter elements; actual water-treatment auxiliaries; cleaning chemicals; container/pipeline/tanker maintenance and cleaning; returned acid and recovered sulfur inside the declared service and transfer ledgers. Add separate chemically/physically specific rows for each actual cross-boundary material, waste or service. Tare exclusion from product Q does not exclude container manufacture/reuse, cleaning or disposal burdens. Attribute long-life consumables and reusable containers using documented actual service intervals, cumulative accepted production/uses and stock/return records; reconcile full physical transactions separately from their attributed environmental loads and do not impose a lifetime or replacement recipe. Chemical product-purification or chemical water/tail-gas-treatment branches require their own reviewed method and atomic chemistry coverage; their actual inputs/products remain recorded when extending the model. Sources: jrc-lvic-aaf-2007, epa-ap42-810-1993, jrc-ilcd-2010, iapws-if97-2012."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Actual delivered elemental sulfur, auxiliaries and utilities at plant receipt; opening stocks, supplier sources and material/energy bases recorded"
+  starting_condition_role: "Foreground begins at receipt, with nonzero supplier manufacture/transport linked upstream"
+  product_classification_scope: "Only the declared acid-route subset of CPC34231; the mixed classification label never defines common chemistry"
+  recursive_input_rule: "Purchased same-category acid needs supplier origin, concentration and upstream dataset. Internal acid/catalyst/condensate recirculation is a paired physical stage link; external reprocessing crosses an identified boundary"
+  upstream_dataset_requirement: "Every product/service supply and waste recipient requires compatible route/grade/native quantity basis; unresolved background linkage remains explicit"
+  disclosure: "Actual process diagram, stage meters, loops, start-up/abnormal losses, stock changes, water/steam states, waste receivers, allocation, exclusions and gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Sulfuric acid"
+    uuid: "7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f"
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Elemental-sulfur origin/grade/assay"
+    - "dry DCDA bed/absorber arrangement"
+    - "actual lot/SKU"
+    - CAS7664-93-9
+    - "measured H2SO4 mass fraction/water/impurities and methods"
+    - "complete net solution mass"
+    - "no oleum"
+    - "cooling/dilution/loading state"
+    - "site/period"
+    - "every utility provider/native reference basis"
+    - "start-up/abnormal coverage"
+    - "mist/SO3 and NO/NO2 speciation"
+    - "water origin/outlet/receiver"
+    - "actual waste composition/destination"
+    - "steam pressure/temperature/dryness/return-condensate/enthalpy"
+    - "allocation and unresolved interfaces"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use 1 kg complete accepted net supplied solution, excluding tare. Q is accepted solution mass for the same campaign, measured by cp_product; neither pure H2SO4 mass nor total plant acid circulation is Q."
+  - id: solution_basis
+    applies_to: "sulfur_feed, makeup_acid, demin_water, cooling_water, supported_catalyst, filter_aid, finished_acid, steam_export, sulfur_filtercake, spent_catalyst, acid_effluent, water_sludge"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record supplied solution/mixture mass and separately measured component fractions. Active H2SO4 mass = solution mass times measured H2SO4 mass fraction; carrier water = separately determined water mass. Do not assume all non-acid mass is water when impurities exist. Preserve physical sulfur/water/component balances before allocation."
+  - id: utility_basis
+    applies_to: "natural_gas, electricity, steam_export, river_water, groundwater"
+    required_property_ref:
+      name: "Verified native property"
+      uuid: ""
+    required_unit: "native unit"
+    rule: "Natural gas/abstraction use Volume/m3; electricity uses Net calorific value/MJ with exact kWh conversion. Gas T/P/wet-dry/composition/Z and supplier volume conditions must agree. Steam uses measured physical mass and separately balanced usable heat; an MJ property alone does not prove net delivery."
+  - id: species_media
+    applies_to: "all elementary outputs"
+    required_property_ref:
+      name: "Mass or verified Volume"
+      uuid: ""
+    required_unit: "kg or m3"
+    rule: "Quantities must match chemical species/element basis, phase and receiving medium. Combined acid-equivalent/NOx results require compatible speciation, never duplicate or substitute molecules. Keep resources, process products, off-site wastes and environmental releases distinct."
+process_map:
+  - id: acid_manufacture
+    name: "Sulfur-burning DCDA acid manufacture and bulk delivery"
+    inclusion: "required"
+    inclusion_condition: "Declared actual dry DCDA configuration"
+    role: "foreground production"
+    quantitative_reference: "finished_acid"
+process_inventory:
+  - id: acid_manufacture
+    label: "Sulfur-burning DCDA acid manufacture and bulk delivery"
+    inputs:
+      product:
+        - row_id: sulfur_feed
+          role: "Sulphur, except sublimed sulphur, precipitated sulphur and colloidal sulphur"
+          name: "Sulphur, except sublimed sulphur, precipitated sulphur and colloidal sulphur"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9ba64dfc-e051-4f47-a478-cb1d0bda0c3a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record actual manufactured elemental sulfur delivered solid or molten, excluding sublimed/precipitated/colloidal and rubber-curative preparations. Require supplier source, assay, ash/water and melting/filtration records. The broad identity does not establish a Claus background or a pure-S denominator."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: makeup_acid
+          role: "Sulfuric acid"
+          name: "Sulfuric acid"
+          flow_type: "product"
+          flow_ref:
+            uuid: "7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only purchased 93–98% industrial sulfuric acid for initial charging or external make-up. Record full solution mass and measured assay; internal circulating dryer/absorber acid is an equal-quantity stage link, never another external input."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: demin_water
+          role: "Deionised water"
+          name: "Deionised water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "5b3acbab-2518-4406-8736-d21f222d757a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record purchased deionised water made by the native ion-exchange or reverse-osmosis route for actual absorption/dilution and boiler make-up; verify actual conductivity/impurities and supplier treatment, preserving separate stage meters and acid versus steam-water uses. Retained condensate is internal; direct abstraction is represented separately only when inside the foreground."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: cooling_water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Purchased treated tap-water make-up only. Confirm actual supplier and its native mass basis; volume records require measured density at recorded temperature. Do not use this product input for direct river/groundwater extraction or count internal circulation as consumption."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: electricity
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "This identity is user-side grid-average 1–35 kV AC with native locationOfSupply CN. Retain that Chinese supply geography; another geography requires its own verified compatible identity. Meter all actual blowers, pumps, melting, filtration, heat recovery, cooling and loading; verify supplier geography/period and transformer boundary. Other voltages or own generation require separately compatible atomic identities; no national mix is assumed."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: natural_gas
+          role: "natural gas in the gaseous state"
+          name: "natural gas in the gaseous state"
+          flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66; unit group 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "Conditional pipeline gaseous natural gas for actual start-up/support firing. Its reference property is Volume, not the secondary Mass property. Retain temperature, absolute pressure, dry/wet composition and compressibility, reconcile supplier m3 definition, and measure calorific value; no database coefficient is a density or fuel default."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: supported_catalyst
+          role: "Silica-supported vanadium oxidation catalyst"
+          name: "Silica-supported vanadium oxidation catalyst"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record complete purchased catalyst pellets/rings including support and actual promoter, batch composition, bed charge, make-up and screened recovery. Pure V2O5 or a sol-gel catalyst is not the whole supplied catalyst. Apportion long-life replacement using actual cumulative production and stock reconciliation, not a BREF service-life or formula default."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_catalyst
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: filter_aid
+          role: "Filter aid, diatomite"
+          name: "Filter aid, diatomite"
+          flow_type: "product"
+          flow_ref:
+            uuid: "f9a61da2-6847-438f-8bd2-827a09d23c2b"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual diatomite aid for molten sulfur filtration; record the complete purchased grade, moisture, mineral composition and supplier. The broad diatomite clarification-aid identity does not prescribe an oil/fat-only grade or manufacturer. Its source comment describes an oil/fat use and excludes the aid from a balance for lack of quantity: that exclusion is not valid methodology here. Include its full physical mass, retained cake fraction and losses. Verify the actual sulfur-filtration grade and upstream dataset; do not infer compatibility from intended use alone. If another aid is actually used, add its separate measured atomic row."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: river_water
+          role: "river water"
+          name: "river water"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "805a7346-1664-4483-afe3-4b224be5e361"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66; unit group 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "Only direct foreground river-water extraction for actual cooling/service use: meter gross abstraction in m3, basin/location and withdrawal time. Purchased water upstream extraction is excluded from this foreground row; a return does not cancel gross abstraction."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: groundwater
+          role: "ground water"
+          name: "ground water"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "4f462198-40cd-4184-8733-86648a20dc3f"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66; unit group 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "Only direct foreground groundwater abstraction: retain well/aquifer, basin, meter and gross m3; distinguish purchased water, recirculation and recharge. No water-scarcity characterisation factor or density is supplied by the identity."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+    outputs:
+      product:
+        - row_id: finished_acid
+          role: "Sulfuric acid"
+          name: "Sulfuric acid"
+          flow_type: "product"
+          flow_ref:
+            uuid: "7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "One accepted bulk factory-gate aqueous industrial H2SO4 product, actual assay within 93–98% by mass, excluding packaging/tanker tare. Record the full supplied solution including carrier water; do not replace 1 kg solution with 1 kg pure acid or duplicate internal absorber acid as reference output."
+          amount:
+            expression: "1 kg."
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_product
+              source_ids:
+                - jrc-lvic-aaf-2007
+                - ecovyst-virgin-acid
+            ranges: []
+        - row_id: steam_export
+          role: "Steam, in chemical industry"
+          name: "Steam, in chemical industry"
+          flow_type: "product"
+          flow_ref:
+            uuid: "7734613a-3ef2-47ce-aff0-9a1bd67906c6"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual recovered water steam from the sulfuric-acid process crossing the plant gate to an identified recipient. The adopted broad chemical-industry steam identity has native Mass/kg and no hard pressure, manufacture-route or geography restriction; it identifies physical steam, not its heat content or a boiler background. Keep physical steam mass, pressure (gauge/absolute), temperature, dryness and return condensate mass/enthalpy; compute net delivered heat from an actual enthalpy balance. Internally used steam and vented water vapour are different interfaces. No 11.0/0.45 MPaG identity, MJ calorific property or BREF export value proves compatibility."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_steam
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+      waste:
+        - row_id: sulfur_filtercake
+          role: "Residue from Filtration"
+          name: "Residue from Filtration"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "f1b6f4e0-72d1-4e9b-afcc-cfca4e75b184"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "One actual sulfur filtration cake sent off-site: weigh full as-shipped cake, sample retained sulfur, ash, aid and moisture, hazard class and receiving route. The generic filtration-residue identity carries no default composition or treatment; externally recovered sulfur remains accounted physically."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: spent_catalyst
+          role: "Catalyst waste"
+          name: "Catalyst waste"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "9f527622-cc4a-3014-a59e-a0383c602b5d"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Use this Waste-disposal catalyst identity only for actually discarded silica-supported vanadium catalyst, with measured moisture/V/promoter content and identified disposal receiver. Catalyst sent for material recovery requires a compatible recovery identity, not this disposal restriction. Returned screening fraction stays internal and is not repeated as waste."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: acid_effluent
+          role: "Acidic sulfuric-acid-plant washwater transferred for off-site treatment"
+          name: "Acidic sulfuric-acid-plant washwater transferred for off-site treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional measured whole aqueous waste transferred to a treatment recipient, with H2SO4/sulfate, solids, trace metals, pH and water characterised. Manganese-slag wastewater and degreasing wastewater marked direct water discharge are rejected. No direct freshwater pollutant releases are added at this transfer point."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: water_sludge
+          role: "Sulfuric-acid-plant water-treatment sludge"
+          name: "Sulfuric-acid-plant water-treatment sludge"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual separated treatment sludge; preserve its actual origin, wet mass, dry solids, sulfur species, metals and receiver. A generic row with conflicting water-treatment-chemical wording is not adopted. Do not assume smelter/TiO2 wastewater composition for sulfur burning."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+      elementary:
+        - row_id: liquid_water
+          role: "Water"
+          name: "Water"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "5e50fc01-19c6-4377-a1cc-bc65a12498ea"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66; unit group 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "Conditional actual liquid-water discharge to freshwater at the environmental outlet, with native Volume/m3 quantity supported by calibrated outlet metering and measured composition/density. Reconcile an independent carrier-water mass ledger, distinguishing full effluent mass and separately inventoried dissolved/suspended constituents. Record temperature/thermal release and receiver. This is not extraction, off-site wastewater or water vapour; never substitute kg for the native m3 reference."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: sulfate_water
+          role: "sulfate"
+          name: "sulfate"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac59-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only dissolved sulfate ion actually discharged to freshwater, measured as kg SO4, not kg S or kg sodium/calcium sulfate. Species conversions require the analytical reporting basis and molecular mass evidence. Keep internal dissolved sulfate and off-site treatment transfer out of this direct release."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: vanadium_water
+          role: "vanadium"
+          name: "vanadium"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "4d9a8790-3ddd-11dd-8dbe-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actually measured vanadium discharged to freshwater on elemental-V mass basis; the identity includes ions where no separately specified identity applies. Record dissolved/total analysis and avoid counting both; no assumed positive emission from catalyst presence."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_effluent
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: so2_air
+          role: "sulfur dioxide"
+          name: "sulfur dioxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac48-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Measure residual SO2 after final absorber/filter and every actual start-up, shutdown, bypass and vent; retain outlet gas flow and dry/wet, normal-volume and oxygen-correction bases. SOx total or BREF conversion is not measured SO2. This UUID is emissions to air, unspecified; record actual outlet height/urbanity and replace the binding if a verified more specific compatible compartment is required. Lower-stratosphere/upper-troposphere identities do not describe a ground plant stack."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+                - epa-method8-2019
+            ranges: []
+        - row_id: acid_mist
+          role: "sulphuric acid"
+          name: "sulphuric acid"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "d1e249b9-59b4-45c4-b1cb-ad89a2dd167b"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Measure H2SO4 molecular/species mass in aerosol separately from SO3. Exclude droplet carrier water from the H2SO4 species amount while retaining it in the complete physical water/aerosol ledger; do not count whole droplets and their nested constituents twice. EPA Method8 combines H2SO4 mist and SO3 as H2SO4; without additional validated speciation the two atomic quantities are pending, not assigned twice or entirely to H2SO4. Preserve interference and referenced-method requirements."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+                - epa-method8-2019
+            ranges: []
+        - row_id: so3_air
+          role: "sulfur trioxide"
+          name: "sulfur trioxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "4d9a8790-3ddd-11dd-96ec-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Measure actual residual gaseous SO3 mass; never use sulfite, sulfate or a combined Method8 acid-equivalent amount as this species without validated separation and conversion. Keep mist speciation uncertainty explicit."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+                - epa-method8-2019
+            ranges: []
+        - row_id: no_air
+          role: "nitrogen monoxide"
+          name: "nitrogen monoxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-96ee-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Collect actual NO species mass from sulfur/support combustion; document speciation. An aggregate NOx number is not NO, excludes N2O, and cannot be added alongside separately counted NO/NO2."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: no2_air
+          role: "nitrogen dioxide"
+          name: "nitrogen dioxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-96e5-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Collect actual NO2 species mass. A monitor reporting NOx as NO2 equivalent does not establish NO2 physical mass or a two-species split; unresolved quantity basis blocks the affected dataset calculation."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: co2_air
+          role: "carbon dioxide (fossil)"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional fossil CO2 from actual support fuel/carbon impurity combustion; measure or calculate from measured carbon balance with oxidation and residual carbon documented. Elemental sulfur oxidation creates no default CO2; keep biogenic CO2 as a separate additional actual flow when present, never delete it for GHG-reporting conventions."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: co_air
+          role: "carbon monoxide (fossil)"
+          name: "carbon monoxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-924e-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual fossil carbon monoxide from support firing or measured fossil feed impurities, on CO mass basis; reconcile the same carbon ledger as CO2 and CH4. No default combustion factor."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: ch4_air
+          role: "methane (fossil)"
+          name: "methane (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual fossil methane leakage/slip from the gas train/support firing. Retain leak survey coverage and compound mass; correction/delayed-emission flows and total hydrocarbon approximations are excluded."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: n2o_air
+          role: "nitrous oxide"
+          name: "nitrous oxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual N2O from support combustion or treatment, recorded separately from NOx, with detection limit and coverage. No N2O amount is inferred from BREF NOx data."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: evap_water
+          role: "water vapour"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Measure actual water evaporation/steam vent to outdoor air through mass/condensate balances; product steam export is not an air emission. Keep atmosphere/soil/water media separate."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: pm_fine
+          role: "particles (PM2.5)"
+          name: "particles (PM2.5)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9293-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual residual non-acid dust at diameter up to 2.5 micrometres, after recovery/control. Do not include acid mist already counted as H2SO4, captured filtercake or nested total-PM amounts."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: pm_middle
+          role: "particles (PM2.5 - PM10)"
+          name: "particles (PM2.5 - PM10)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9501-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual residual non-acid dust above 2.5 and up to 10 micrometres. Derive this disjoint bin from compatible simultaneous PM10/PM2.5 measurements only; no BREF aerosol efficiency is a dust factor."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+        - row_id: pm_coarse
+          role: "particles (> PM10)"
+          name: "particles (> PM10)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a70a-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual residual non-acid dust above 10 micrometres. Reconcile all three disjoint bins to measured total dust; captured catalyst/sulfur dust remains waste or internal recycle, not an air release."
+          amount:
+            expression: "Collect the measured attributable exchange through this row protocol and divide by accepted net solution mass Q from cp_product for the same campaign; document conditional absence with evidence, never treat unknown identity/quantity as zero."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - jrc-lvic-aaf-2007
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "Before using the allocation sequence, declare the ILCD modelling situation and the multifunctional functions. Sections6.5.4 and7.9.2 make allocation directly applicable to Situation C2 and conditionally applicable to A/B/C1 only under their stated feasibility/hierarchy conditions. Attributional modelling alone does not bypass the required assessment of system expansion/substitution: it can also apply in attributional situations A/C1, not only in consequential modelling. Record the applicable hierarchy, feasibility evidence and reasons for residual allocation; an unspecified decision context leaves the affected dataset incomplete. No automatic steam substitution credit follows from the existence of useful steam. Sources: jrc-ilcd-2010."
+    source_ids: []
+  - rule_id: allocation_rule_2
+    applies_to: "foreground_burden_allocation"
+    rule: "Keep an unallocated physical process graph and a separately labelled environmental-burden account. First assign separable operations using actual meters/records; disclose and justify any remaining joint-load allocation according to the declared study goal and the attributional multifunctionality conditions in ILCD sections6.5 and7.9.2–7.9.3 (jrc-ilcd-2010). A consequential substitution model requires independently justified displaced services and review. Determine physical causality where defensible; use economic allocation only for the residual flows that cannot be assigned by determining physical causality under the declared ILCD modelling situation. Use same-period actual quantities/prices at the point and condition where each co-function leaves this process; remove later conditioning, packaging and transport value, disclose missing price evidence and test sensitivity. No prescribed share applies. Steam export is counted only if useful delivery and recipient/return-condensate evidence exist; no automatic avoided-boiler credit. Conserved shares apply only to the joint environmental loads, not to finished-acid/steam physical mass or raw water/S balances. Record full co-product gas/salt quantities if actually produced; their existence requires separately applicable scope/identity. Waste never becomes a saleable co-product by changing a label; document hazard, value, acceptance and receiver. Sources: jrc-lvic-aaf-2007 section4.4.15 for useful heat export and jrc-ilcd-2010 sections6.5/7.9.2–7.9.3 for allocation conditions/conservation; no BREF export or energy-share example is a default."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_product
+      process_id: "acid_manufacture"
+      flow_role: "finished acid"
+      record_type: "lot acceptance and stock records"
+      raw_fields: "lot/SKU; net supplied solution kg Q; sampled H2SO4 fraction; water; impurities; sample method; tare; opening/closing stocks; specification; route"
+      collection_method: "Calibrated scale or traceable tank/mass-flow reconciliation; measured density/temperature for volume conversions; representative assay and water analysis; reconcile same accepted lot Aggregation detail: accepted net solution mass Q; per 1 kg reference flow"
+      unit: "kg"
+      frequency: "each lot and campaign"
+      temporal_coverage: "same complete campaign, including normal and abnormal states"
+      site_scope: "actual acid plant and declared boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, originals, representativeness, composition/media and provider-basis evidence"
+    - protocol_id: cp_material
+      process_id: "acid_manufacture"
+      flow_role: "sulfur; purchased acid; filter aid"
+      record_type: "receipt meter and assay"
+      raw_fields: "supplier; CAS/grade; supplied net mass; assay; ash; water; impurity; opening/closing stocks; internal recovery"
+      collection_method: "Weigh/invoice/meter receipts and reconcile consumption/stock changes, actual formulation and stage destination; preserve complete mixtures and real losses Aggregation detail: attributable measured exchange / Q from cp_product; per 1 kg reference flow"
+      unit: "kg"
+      frequency: "each receipt; continuous/shift totals"
+      temporal_coverage: "same complete campaign, including normal and abnormal states"
+      site_scope: "actual acid plant and declared boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, originals, representativeness, composition/media and provider-basis evidence"
+    - protocol_id: cp_catalyst
+      process_id: "acid_manufacture"
+      flow_role: "whole supported catalyst"
+      record_type: "charge/replacement and screening ledger"
+      raw_fields: "bed; grade; supplier formulation; complete mass; V/promoter/support fractions; charge; return; loss; cumulative acid output; stock changes"
+      collection_method: "Weigh complete catalyst receipts and screen/discard fractions, retain real production over the measured service interval; attribute replacement without imposing lifetime Aggregation detail: attributable measured exchange / Q from cp_product; per 1 kg reference flow"
+      unit: "kg"
+      frequency: "each charge/screen/change"
+      temporal_coverage: "same complete campaign, including normal and abnormal states"
+      site_scope: "actual acid plant and declared boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, originals, representativeness, composition/media and provider-basis evidence"
+    - protocol_id: cp_energy
+      process_id: "acid_manufacture"
+      flow_role: "electricity and natural gas"
+      record_type: "meter and provider data"
+      raw_fields: "native electricity MJ/kWh; voltage; gas m3; T; absolute P; wet/dry composition; Z; heating value; meter/provider basis; support firing hours"
+      collection_method: "Read calibrated stage meters and provider definitions, retain start-up/shutdown and reconcile site totals; do not equate gas secondary mass coefficient to density Aggregation detail: attributable measured exchange / Q from cp_product; per 1 kg reference flow"
+      unit: "MJ; m3"
+      frequency: "continuous/shift and abnormal events"
+      temporal_coverage: "same complete campaign, including normal and abnormal states"
+      site_scope: "actual acid plant and declared boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, originals, representativeness, composition/media and provider-basis evidence"
+    - protocol_id: cp_water
+      process_id: "acid_manufacture"
+      flow_role: "product water and direct abstraction"
+      record_type: "water-meter and source ledger"
+      raw_fields: "supplier/basin/well; water source; gross m3/kg; temperature/density; cooling; absorption/dilution; boiler make-up; internal recycle; return"
+      collection_method: "Meter each boundary/source/stage, distinguish outside receipts from recycle and abstraction; close actual water/product/steam/discharge balance Aggregation detail: attributable measured exchange / Q from cp_product; per 1 kg reference flow"
+      unit: "kg; m3"
+      frequency: "continuous/shift and campaign"
+      temporal_coverage: "same complete campaign, including normal and abnormal states"
+      site_scope: "actual acid plant and declared boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, originals, representativeness, composition/media and provider-basis evidence"
+    - protocol_id: cp_steam
+      process_id: "acid_manufacture"
+      flow_role: "exported steam and returned condensate"
+      record_type: "delivery meter and enthalpy balance"
+      raw_fields: "recipient; steam kg; pressure basis; T; dryness; feedwater; return condensate kg/T/P; losses; enthalpy source; useful heat acceptance"
+      collection_method: "Use calibrated mass and state meters at actual delivery/return boundaries with a documented, verified IAPWS-IF97 property implementation/region and common enthalpy datum; reconcile kg and usable heat independently, without assuming a steam flow pressure Aggregation detail: attributable measured exchange / Q from cp_product; per 1 kg reference flow"
+      unit: "kg; MJ"
+      frequency: "continuous delivery and campaign"
+      temporal_coverage: "same complete campaign, including normal and abnormal states"
+      site_scope: "actual acid plant and declared boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, originals, representativeness, composition/media and provider-basis evidence"
+    - protocol_id: cp_waste
+      process_id: "acid_manufacture"
+      flow_role: "cake, spent catalyst, washwater and sludge separately"
+      record_type: "weighbridge and receiving analysis"
+      raw_fields: "one waste row; wet mass; water/dry solids; sulfur/V/promoter/actual chemical fractions; hazard; destination; acceptance; recovery/disposal; transfer timing"
+      collection_method: "Weigh and sample each independent transferred stream; retain manifests and receiver conditions; internal return has no external waste amount Aggregation detail: attributable measured exchange / Q from cp_product; per 1 kg reference flow"
+      unit: "kg"
+      frequency: "each shipment and screen/cleaning event"
+      temporal_coverage: "same complete campaign, including normal and abnormal states"
+      site_scope: "actual acid plant and declared boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, originals, representativeness, composition/media and provider-basis evidence"
+    - protocol_id: cp_effluent
+      process_id: "acid_manufacture"
+      flow_role: "water, sulfate and vanadium separately"
+      record_type: "outlet flow and representative species analysis"
+      raw_fields: "outlet/receiver; liquid flow/density; sulfate SO4 basis; vanadium V basis; other actual constituents; T/thermal release; intervals; pH; detection limits"
+      collection_method: "Sample actual environmental outlets with traceable representative flow-weighted chemistry; distinguish off-site transfer and water/component mass; no unmeasured dilution or discharge assumption Aggregation detail: attributable measured exchange / Q from cp_product; per 1 kg reference flow"
+      unit: "kg; m3"
+      frequency: "continuous flow; representative campaign samples"
+      temporal_coverage: "same complete campaign, including normal and abnormal states"
+      site_scope: "actual acid plant and declared boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, originals, representativeness, composition/media and provider-basis evidence"
+    - protocol_id: cp_air
+      process_id: "acid_manufacture"
+      flow_role: "each emitted molecule or disjoint dust bin"
+      record_type: "stack/vent test and activity log"
+      raw_fields: "inlet combustion/process air flow and T/P; O2/N2; inlet/outlet humidity and dryer water transfer; species; outlet/height/urbanity; concentration; gas flow; dry/wet; normal T/P; oxygen correction; operating time; SO3/H2SO4 split; NO/NO2 basis; PM overlap; detection limits; recovery"
+      collection_method: "Measure representative actual outlets and abnormal intervals with documented applicable sampling/analysis and interferences. Method8 includes referenced methods and combines acid mist/SO3: require validated speciation before assigning atomic quantities; retain uncertainty Aggregation detail: attributable measured exchange / Q from cp_product; per 1 kg reference flow"
+      unit: "kg"
+      frequency: "representative operating regimes, start-up/shutdown and campaign"
+      temporal_coverage: "same complete campaign, including normal and abnormal states"
+      site_scope: "actual acid plant and declared boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, originals, representativeness, composition/media and provider-basis evidence"
+  calculation_rules:
+    - id: normalize_exchange
+      applies_to: "all inventory rows"
+      rule: "Normalize each measured attributable exchange amount by Q from cp_product for the same campaign, preserving its native numerator unit. finished_acid is exactly 1 kg reference flow. Internal transfer quantities are recorded at both ends before aggregation, not added as new external rows."
+      inputs:
+        - "measured exchange"
+        - Q
+        - "native unit"
+        - "same campaign"
+      output: "native unit per 1 kg reference flow"
+      source_ids:
+        - jrc-lvic-aaf-2007
+    - id: component_ledger
+      applies_to: "all inventory rows"
+      rule: "Use measured mixture mass and measured constituent fractions for physical component amounts; reconcile sulfur, water and actual carbon stocks/inputs/outputs/losses without changing Q or assuming a recipe. Record uncertainty and explain closure residuals."
+      inputs:
+        - "supply mass"
+        - "measured composition"
+        - "stage stocks"
+      output: "separate physical component ledger"
+      source_ids:
+        - jrc-lvic-aaf-2007
+    - id: electricity_conversion
+      applies_to: "electricity"
+      rule: "1 kWh = 3.6 MJ; apply only to actual metered electricity, preserve the native Net calorific value reference property and the same campaign Q."
+      inputs:
+        - "meter kWh"
+        - cp_energy
+        - Q
+      output: "MJ per 1 kg reference flow"
+      source_ids:
+        - jrc-lvic-aaf-2007
+    - id: steam_heat_balance
+      applies_to: "steam_export"
+      rule: "Retain full steam mass and separately compute useful delivered heat from measured delivered steam and actual return-condensate enthalpy/mass, losses and declared boundary. Require compatible pressure/temperature/dryness property method; never use a generic fuel calorific value as net steam delivery."
+      inputs:
+        - "cp_steam state and mass"
+        - "documented enthalpy basis"
+        - Q
+      output: "physical kg and separately stated useful MJ per 1 kg reference flow"
+      source_ids:
+        - jrc-lvic-aaf-2007
+    - id: emission_integration
+      applies_to: "sulfate_water, vanadium_water, so2_air, acid_mist, so3_air, no_air, no2_air, co2_air, co_air, ch4_air, n2o_air, evap_water, pm_fine, pm_middle, pm_coarse"
+      rule: "Integrate measured species concentration times compatible actual outlet flow and covered time, preserving species mass and gas/water measurement bases; normalisation divides by Q. Combined Method8 or NOx-equivalent values stay unresolved until supported speciation/conversion, never duplicated."
+      inputs:
+        - "cp_air/cp_effluent"
+        - species
+        - "concentration/flow/time"
+        - Q
+      output: "species kg per 1 kg reference flow"
+      source_ids:
+        - epa-method8-2019
+        - jrc-lvic-aaf-2007
+    - id: dust_bins
+      applies_to: "pm_fine, pm_middle, pm_coarse"
+      rule: "Use three disjoint size bins; PM2.5–10 equals simultaneous compatible PM10 minus PM2.5; >10 equals compatible total dust minus PM10. Do not subtract across incompatible methods, periods or acid/non-acid fractions; retain collected dust separately."
+      inputs:
+        - "same-period non-overlapping dust measurement"
+        - cp_air
+        - Q
+      output: "three separate residual dust amounts per 1 kg reference flow"
+      source_ids:
+        - jrc-lvic-aaf-2007
+  data_quality_requirements:
+    - id: identity_and_provider
+      applies_to: "all inventory rows"
+      requirement: "Verify one physical exchange, direct reference property/unit, lot/grade, supplier/receiver and route/media; an adopted identity alone never proves background or quantity compatibility. Blank UUID and missing quantity are not zero."
+      evidence: "direct identity; source originals; actual supplier/receiver records"
+    - id: complete_period
+      applies_to: "all inventory rows"
+      requirement: "Same accepted product campaign with representative normal, start-up/shutdown, cleaning, screening and abnormal loss coverage; report measured uncertainty and detections, never replace missing data with historic source examples."
+      evidence: "calibration; sampling plan; coverage; source restrictions"
+    - id: physical_closure
+      applies_to: "all stage links"
+      requirement: "Equal mass/composition at both internal endpoints; complete solution/steam/cake/sludge physically conserved before allocation; reconcile stock changes and water/S/carbon balances."
+      evidence: "stage ledger and allocation account separately"
+    - id: source_limits
+      applies_to: "source-linked rules"
+      requirement: "Apply each source only to its explicit route/species/method. BREF/AP42 historic cases are not universal recipes, operating performance, numerical defaults or legal-compliance claims."
+      evidence: "source sections and site applicability decision"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check finished_acid is the sole reference product output and its whole-solution amount is 1 kg; EN/ZH reference, denominator, protocols, row ids and calculation rules must agree. Require complete actual acid assay/route, supplier/property/quantity compatibility and direct emission media. Failure of mass/water/S balance, unsupported species/NOx or steam-net-enthalpy conversion, missing reference identity, unverified background linkage or uncovered actual branches leaves the affected dataset incomplete. Do not treat a PCR measurement/schema check as actual factory measurement or scientific approval. Document every not-applicable exchange with route evidence; missing values are pending. Check the three particulate bins and acid mist for overlap, the environmental versus off-site-waste boundary, and unallocated physical quantities versus allocated loads."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Site/campaign-specific foreground manufacture dataset"
+  downstream_use: "secondary_dataset; background_dataset after actual evidence completion and review"
+  allowed_use: "Declared matching sulfur-burning DCDA bulk industrial acid with identical solution/assay and boundary bases"
+  excluded_use: "Other acids or feed routes; oleum; unverified wet-scrubbing/co-production configurations; inferred legal compliance or universal process averages"
+  required_metadata: "Elemental-sulfur origin/grade/assay; dry DCDA bed/absorber arrangement; actual lot/SKU; CAS7664-93-9; measured H2SO4 mass fraction/water/impurities and methods; complete net solution mass; no oleum; cooling/dilution/loading state; site/period; every utility provider/native reference basis; start-up/abnormal coverage; mist/SO3 and NO/NO2 speciation; water origin/outlet/receiver; actual waste composition/destination; steam pressure/temperature/dryness/return-condensate/enthalpy; allocation and unresolved interfaces"
+  required_quality_disclosure: "Foreground coverage/uncertainty; unallocated balance; joint-burden allocation; quantity/provider/speciation/steam/UUID gaps; source scope limitations"
+  update_trigger: "Change of sulfur origin, assay/SKU, bed/absorber arrangement, cooling/water/utility supplier basis, abatement, co-product receiver or monitoring/speciation method"
+data_sources:
+  - id: "jrc-lvic-aaf-2007"
+    type: "official_guidance"
+    reference: "European Commission, LVIC-AAF BREF (August2007), chapter4 sections4.2.1–4.2.4,4.4.2,4.4.15–4.4.18; https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+    used_for: "Route/stage separation, supported catalyst, concentration adjustment, heat recovery, acid mist/NOx and conditional water/waste boundaries; historic examples excluded as numerical defaults"
+  - id: "epa-ap42-810-1993"
+    type: "official_guidance"
+    reference: "US EPA, AP42 section8.10 (July1993, reformatted January1995),8.10.2.1 and Figure8.10-1; https://www.epa.gov/sites/default/files/2020-09/documents/8.10_sulfuric_acid.pdf"
+    used_for: "Independent elemental-sulfur dry contact route and dual absorption; excludes historical fractions, conversion rates and emission factors as defaults"
+  - id: "epa-method8-2019"
+    type: "official_guidance"
+    reference: "US EPA, Method8 (14January2019), sections1,2,4 and12; https://www.epa.gov/sites/default/files/2019-06/documents/method_8.pdf"
+    used_for: "Stationary-source SO2 versus combined H2SO4/SO3 measurement, referenced-method and interference caveats; not H2SO4/SO3 speciation or NOx method; printed CAS typos not identity authority"
+  - id: "ecovyst-virgin-acid"
+    type: "literature"
+    reference: "Ecovyst/Ecoservices, Virgin Sulfuric Acid, product page (accessed2026-10-13), introduction and commercial-product list; https://www.ecovyst.com/virgin-sulfuric-acid/"
+    used_for: "Producer-specific molten-sulfur route and distinct93%/98% acid versus lower-strength acid/oleum offerings; no universal composition/energy/yield defaults"
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "European Commission JRC, ILCD Handbook General guide for Life Cycle Assessment — Detailed guidance (First edition March2010), sections6.5 and7.9.2–7.9.3, printed pp80,256–257,264; https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf"
+    used_for: "Attributional subdivision/physical causality/economic exit-condition and inventory conservation, restricted by study goal/model conditions; no acid/steam allocation share or consequential substitution default"
+  - id: "iapws-if97-2012"
+    type: "official_guidance"
+    reference: "IAPWS R7-97(2012), Revised Release on IAPWS-IF97, sections1–2,5–8,12; https://iapws.org/technical-guidance/release/IF97-Rev.download"
+    used_for: "Ordinary water/steam state-dependent enthalpy within validated regions; no assumed steam state, dryness, heat credit or default conversion"
+  - id: "nist-sulfur"
+    type: "official_guidance"
+    reference: "NIST Chemistry WebBook SRD69, S, formula/molecular weight/CAS identity block; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7704349"
+    used_for: "Species/element mass reporting only; no mixture grade, route, process yield or emission default"
+  - id: "nist-so2"
+    type: "official_guidance"
+    reference: "NIST Chemistry WebBook SRD69, SO2, formula/molecular weight/CAS identity block; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7446095"
+    used_for: "Species/element mass reporting only; no mixture grade, route, process yield or emission default"
+  - id: "nist-so3"
+    type: "official_guidance"
+    reference: "NIST Chemistry WebBook SRD69, SO3, formula/molecular weight/CAS identity block; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7446119"
+    used_for: "Species/element mass reporting only; no mixture grade, route, process yield or emission default"
+  - id: "nist-h2so4"
+    type: "official_guidance"
+    reference: "NIST Chemistry WebBook SRD69, H2SO4, formula/molecular weight/CAS identity block; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664939"
+    used_for: "Species/element mass reporting only; no mixture grade, route, process yield or emission default"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f5f4a23fd286a9ef77bb1eed0fc6ef3fc6c9f4abeeea560241fdbf25685e55c8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8050"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8050
+          line: 61
+          column: 1
+        end:
+          offset: 14947
+          line: 86
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual delivered elemental sulfur, auxiliaries and utilities at plant receipt; opening stocks, supplier sources and material/energy bases recorded |\n| starting_condition_role | Foreground begins at receipt, with nonzero supplier manufacture/transport linked upstream |\n| product_classification_scope | Only the declared acid-route subset of CPC34231; the mixed classification label never defines common chemistry |\n| recursive_input_rule | Purchased same-category acid needs supplier origin, concentration and upstream dataset. Internal acid/catalyst/condensate recirculation is a paired physical stage link; external reprocessing crosses an identified boundary |\n| upstream_dataset_requirement | Every product/service supply and waste recipient requires compatible route/grade/native quantity basis; unresolved background linkage remains explicit |\n| disclosure | Actual process diagram, stage meters, loops, start-up/abnormal losses, stock changes, water/steam states, waste receivers, allocation, exclusions and gaps |\n\nRetain one aggregate foreground unit from receipt through bulk acceptance/loading, with separate stage data: receipt/melting/filtration → air drying and sulfur combustion/waste-heat boiler → first catalytic beds/intermediate absorption → later beds/final absorption/mist removal → acid cooling/actual water dilution/acceptance/storage/loading. Steam/condensate and acid-circulation links preserve identical sending/receiving mass and composition. Internal intermediate/final absorber acid is aggregated into one finished-acid output, avoiding duplicate reference UUID outputs. Retain sulfur/S, water/H/O and actual fossil/biogenic-carbon balances; measured residuals must be explained, never used to fabricate an emission. Sources: `jrc-lvic-aaf-2007`, `epa-ap42-810-1993`.\n\nThe cards are an atomic baseline, not permission to omit actual exchanges. Add a separately measured, chemically/physically specific row for every actual additional auxiliary, filter medium, coolant/refrigerant, packaging component, recovered salt/gas, waste, pollutant or outlet. Verify its identity/state/quantity and cite applicable original method evidence. Chemical scrubbing, on-site chemical water treatment, oleum and electricity co-production require expanded reviewed method scope; do not silently select this restricted PCR for them. Off-site acid-waste transfer is not an immediate water release; retained mist and filter dust are not external emissions. BREF wastewater case tables for TiO2/spent acid and smelters do not supply sulfur-burning defaults.\n\nMaintain a complete physical ledger for wet inlet air, dry outlet carrier gas and outlet humidity as well as the listed burden-bearing exchanges. Measure air flow, temperature, absolute pressure, dry/wet convention, O2/N2 and actual other constituents; include dryer water transfer, excess oxygen and inert nitrogen in the total physical mass and H/O/N balances. Do not invent an air recipe or add O2/N2 environmental releases solely to force closure. When an actual air/oxygen supply is represented as an exchange, retain its own concrete atomic row, origin and verified identity; physical carrier-gas ledger coverage is required even where the LCI format omits those uncharacterised carriers.\n\nReconcile incoming whole streams plus opening stocks against outgoing whole streams plus closing stocks, with measured uncertainty and an explained residual. Nested component ledgers for S, H, O, actual C/N, catalyst V/Si/promoters and other measured elements must reconcile each whole stream without adding its components a second time to total mass. Record H2SO4, SO2, SO3, sulfate and retained water distinctly. The elemental-sulfur reaction sequence is S + O2 to SO2, SO2 + one-half O2 to SO3, then SO3 + H2O to H2SO4 (`epa-ap42-810-1993`); these are species transformations, not a default yield. Absorption consumes water chemically, while wet-air drying transfers water and actual fuel combustion may form water. A water-species formation/consumption term belongs only in the species ledger, never as a new total-mass source. Preserve free carrier water in acid, chemical solutions, wet cake/sludge, external condensate, steam and emissions. Dissolved pollutants already within a whole effluent are nested components, not extra whole-stream mass.\n\nExternal recipient condensate return crosses the foreground boundary: add a separate actual water-condensate input with measured full mass, composition, temperature/pressure and compatible identity, paired to the exported-steam interface. Internal condensate stays paired within the plant. Record steam-water opening/closing stocks, blowdown, vents and leaks. Keep delivered steam mass separate from useful heat. Derive ordinary-water enthalpy using measured absolute pressure/temperature/phase and a verified implementation of IAPWS-IF97 within its published regions (`iapws-if97-2012`); two-phase delivery also needs measured dryness and compatible saturated-phase properties. Use the same enthalpy datum for steam, returns, other measured boundary streams and stock changes. The useful-heat account must state recipient acceptance and the delivery boundary; subtract actual returns and account for losses only once at the boundary where they occur. No return is a documented boundary condition, never an assumed full or zero return. Imported steam and purchased heat are separate actual exchanges with their own physical or energy basis; do not count an on-site fuel and the heat it generates as two external purchases. Missing site state/quantity does not authorise a universal steam conversion.\n\nKeep actual supported-catalyst charge, screening returns, losses and replacement; sulfur-filter aid and replaceable filter media; acid-mist filter elements; actual water-treatment auxiliaries; cleaning chemicals; container/pipeline/tanker maintenance and cleaning; returned acid and recovered sulfur inside the declared service and transfer ledgers. Add separate chemically/physically specific rows for each actual cross-boundary material, waste or service. Tare exclusion from product Q does not exclude container manufacture/reuse, cleaning or disposal burdens. Attribute long-life consumables and reusable containers using documented actual service intervals, cumulative accepted production/uses and stock/return records; reconcile full physical transactions separately from their attributed environmental loads and do not impose a lifetime or replacement recipe. Chemical product-purification or chemical water/tail-gas-treatment branches require their own reviewed method and atomic chemistry coverage; their actual inputs/products remain recorded when extending the model. Sources: `jrc-lvic-aaf-2007`, `epa-ap42-810-1993`, `jrc-ilcd-2010`, `iapws-if97-2012`.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 303
+              line: 9
+              column: 1
+            end:
+              offset: 383
+              line: 9
+              column: 81
+          text: "# Sulfur-burning dry double-contact manufacture of bulk industrial sulfuric acid"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8050
+              line: 61
+              column: 1
+            end:
+              offset: 8071
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_52484"
+      family: "allocation"
+      span:
+        start:
+          offset: 52484
+          line: 592
+          column: 1
+        end:
+          offset: 54894
+          line: 598
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\nBefore using the allocation sequence, declare the ILCD modelling situation and the multifunctional functions. Sections6.5.4 and7.9.2 make allocation directly applicable to Situation C2 and conditionally applicable to A/B/C1 only under their stated feasibility/hierarchy conditions. Attributional modelling alone does not bypass the required assessment of system expansion/substitution: it can also apply in attributional situations A/C1, not only in consequential modelling. Record the applicable hierarchy, feasibility evidence and reasons for residual allocation; an unspecified decision context leaves the affected dataset incomplete. No automatic steam substitution credit follows from the existence of useful steam. Sources: `jrc-ilcd-2010`.\n\nKeep an unallocated physical process graph and a separately labelled environmental-burden account. First assign separable operations using actual meters/records; disclose and justify any remaining joint-load allocation according to the declared study goal and the attributional multifunctionality conditions in ILCD sections6.5 and7.9.2–7.9.3 (`jrc-ilcd-2010`). A consequential substitution model requires independently justified displaced services and review. Determine physical causality where defensible; use economic allocation only for the residual flows that cannot be assigned by determining physical causality under the declared ILCD modelling situation. Use same-period actual quantities/prices at the point and condition where each co-function leaves this process; remove later conditioning, packaging and transport value, disclose missing price evidence and test sensitivity. No prescribed share applies. Steam export is counted only if useful delivery and recipient/return-condensate evidence exist; no automatic avoided-boiler credit. Conserved shares apply only to the joint environmental loads, not to finished-acid/steam physical mass or raw water/S balances. Record full co-product gas/salt quantities if actually produced; their existence requires separately applicable scope/identity. Waste never becomes a saleable co-product by changing a label; document hazard, value, acceptance and receiver. Sources: `jrc-lvic-aaf-2007` section4.4.15 for useful heat export and `jrc-ilcd-2010` sections6.5/7.9.2–7.9.3 for allocation conditions/conservation; no BREF export or energy-share example is a default.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 303
+              line: 9
+              column: 1
+            end:
+              offset: 383
+              line: 9
+              column: 81
+          text: "# Sulfur-burning dry double-contact manufacture of bulk industrial sulfuric acid"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 52484
+              line: 592
+              column: 1
+            end:
+              offset: 52524
+              line: 592
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_66699"
+      family: "validation"
+      span:
+        start:
+          offset: 66699
+          line: 634
+          column: 1
+        end:
+          offset: 67587
+          line: 638
+          column: 1
+      markdown: "## 9. Validation Rules\n\nCheck finished_acid is the sole reference product output and its whole-solution amount is 1 kg; EN/ZH reference, denominator, protocols, row ids and calculation rules must agree. Require complete actual acid assay/route, supplier/property/quantity compatibility and direct emission media. Failure of mass/water/S balance, unsupported species/NOx or steam-net-enthalpy conversion, missing reference identity, unverified background linkage or uncovered actual branches leaves the affected dataset incomplete. Do not treat a PCR measurement/schema check as actual factory measurement or scientific approval. Document every not-applicable exchange with route evidence; missing values are pending. Check the three particulate bins and acid mist for overlap, the environmental versus off-site-waste boundary, and unallocated physical quantities versus allocated loads.\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 303
+              line: 9
+              column: 1
+            end:
+              offset: 383
+              line: 9
+              column: 81
+          text: "# Sulfur-burning dry double-contact manufacture of bulk industrial sulfuric acid"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 66699
+              line: 634
+              column: 1
+            end:
+              offset: 66721
+              line: 634
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "system_boundary_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_8050"
+      source_span:
+        start:
+          offset: 9186
+          line: 74
+          column: 1
+        end:
+          offset: 9959
+          line: 74
+          column: 774
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "system_boundary_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_8050"
+      source_span:
+        start:
+          offset: 9961
+          line: 76
+          column: 1
+        end:
+          offset: 10727
+          line: 76
+          column: 767
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "system_boundary_rule_3"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_8050"
+      source_span:
+        start:
+          offset: 10729
+          line: 78
+          column: 1
+        end:
+          offset: 11423
+          line: 78
+          column: 695
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "system_boundary_rule_4"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_8050"
+      source_span:
+        start:
+          offset: 11425
+          line: 80
+          column: 1
+        end:
+          offset: 12477
+          line: 80
+          column: 1053
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "system_boundary_rule_5"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_8050"
+      source_span:
+        start:
+          offset: 12479
+          line: 82
+          column: 1
+        end:
+          offset: 13778
+          line: 82
+          column: 1300
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "system_boundary_rule_6"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_8050"
+      source_span:
+        start:
+          offset: 13780
+          line: 84
+          column: 1
+        end:
+          offset: 14945
+          line: 84
+          column: 1166
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_52484"
+      source_span:
+        start:
+          offset: 52526
+          line: 594
+          column: 1
+        end:
+          offset: 53272
+          line: 594
+          column: 747
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rule_2"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_52484"
+      source_span:
+        start:
+          offset: 53274
+          line: 596
+          column: 1
+        end:
+          offset: 54892
+          line: 596
+          column: 1619
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_66699"
+      source_span:
+        start:
+          offset: 66723
+          line: 636
+          column: 1
+        end:
+          offset: 67585
+          line: 636
+          column: 863
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8050"
+      source_span:
+        start:
+          offset: 8050
+          line: 61
+          column: 1
+        end:
+          offset: 8071
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8050"
+      source_span:
+        start:
+          offset: 8099
+          line: 65
+          column: 1
+        end:
+          offset: 9184
+          line: 72
+          column: 172
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_52484"
+      source_span:
+        start:
+          offset: 52484
+          line: 592
+          column: 1
+        end:
+          offset: 52524
+          line: 592
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_66699"
+      source_span:
+        start:
+          offset: 66699
+          line: 634
+          column: 1
+        end:
+          offset: 66721
+          line: 634
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f5f4a23fd286a9ef77bb1eed0fc6ef3fc6c9f4abeeea560241fdbf25685e55c8"
+  generated_content_sha256: "sha256:0ca6ed7a5e431c61f33db53932359e2f36ef075c5f9b8ef65bd45f05f22e68ff"

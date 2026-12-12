@@ -1,10 +1,811 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "44252"
-  title: "Parts and accessories for the goods of subclass 44221; parts and accessories of machine tools for working wood, bone, hard plastics and the like"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.parts-and-accessories-for-the-goods-of-subclass-44221-parts-and-accessories-of-machine-ea60c7f9"
+  classification_refs: "CPC 3.0:44252; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md"
+  covered_products: "Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw"
+  excluded_products: "Exclude vacuum workholding pods/chucks under8466.20, general-purpose covers, lifting cups, complete guard kits with pumps/nozzles/hoses, cutting blades, shafts/motors, plastic or steel covers, in-house casting, wet machining, coatings, complete-machine assembly, installation, safety certification claims and cutting services. A bare body is not a certified installed guarding system."
+  representative_product: "Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw"
+  production_route: "Rough-casting receipt and dry interface machining; Dry edge deburring; Bare guard-body acceptance, weighing and protection"
+  market_state: "New independently accepted complete declared product at this manufacturing gate; removable packaging is separate."
+functional_unit:
+  what: "Manufacture the declared complete accepted product"
+  how_much: "1 kg accepted net product; per-unit inventory divided by actual M"
+  how_well: "Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping. Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance."
+  how_long_or_cycle: "One manufacturing/acceptance cycle at the declared gate; no service-life or equal-performance assumption."
+  reference_flow_link: "finished_product"
+system_boundary:
+  rules:
+    - rule_id: classification_boundary
+      applies_to: "dataset"
+      rule: "Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping."
+      source_ids:
+        - unsd-cpc3-white-2026
+        - gmm-stone-guard
+    - rule_id: completion_boundary
+      applies_to: "reference product"
+      rule: "Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance."
+      source_ids:
+        - unsd-cpc3-white-2026
+        - gmm-stone-guard
+    - rule_id: actual_operations
+      applies_to: "all_processes"
+      rule: "Include actual setup, extraction/support, attributable rejects/rework, inspection and protection. Do not charge future customer operation or permanent equipment mass to the accepted product. Outsourced processing/services need explicit unit and scope without double counting."
+      source_ids:
+        - foreground-records
+boundary_abstraction:
+  declared_starting_condition: "A separately purchased rough cast-aluminium guard-body blank, before the declared interface machining"
+  starting_condition_role: "upstream_abstraction"
+  product_classification_scope: "CPC 3.0:44252; narrower"
+  recursive_input_rule: "Purchased input parts/rough blanks/modules retain their actual less-complete supply gate. Do not consume a finished same-output product to manufacture itself. Internal transfer is not a second external purchase; bought-module contents are not duplicated as separate raw inputs."
+  upstream_dataset_requirement: "Match each actual input material/module, energy supplier, transport and waste receiver by composition, completion, technology, geography and period. Missing upstream links remain disclosed gaps, not zero burdens."
+  disclosure: "Declared foreground only; input production/casting or subsystem manufacture is upstream. Extend missing actual operations atomically before quantitative completion; no automatic complete cradle-to-gate or comparative-performance claim."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "part/model and released drawing/BOM revision"
+    - "actual material/constituent state and supplier gate"
+    - "complete accepted configuration/serial/lot"
+    - "mandatory classification and ownership evidence"
+    - "actual site/period and accepted count"
+    - "same-configuration calibrated net M"
+    - "raw readings/tare/uncertainty"
+    - "actual consumed supplies and separately measured waste/emissions"
+    - "meter and stock records"
+    - "actual causal allocation and exclusions"
+    - "stationary stone-saw host and HS8464 purpose"
+    - "dedicated guard-body drawing and HS8466.91 determination"
+    - "actual cast alloy/certificate and rough-versus-finished supply state"
+    - "dry-machining plan"
+    - "mounting/closure interfaces and bare-body completion"
+    - "no pump/nozzle or safety-certification equivalence"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass."
+  - id: electricity_unit
+    applies_to: "machining_electricity; deburring_electricity; release_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Collect actual kWh and convert using1 kWh =3.6 MJ before applying normalize_mass; retain raw meter records and supply boundary."
+process_map:
+  - id: machining
+    name: "Rough-casting receipt and dry interface machining"
+    inclusion: "required"
+    inclusion_condition: "Supplier certificate establishes actual cast alloy and rough state; account for machining/extraction and measured chip removal."
+    role: "foreground"
+    quantitative_reference: "one accepted complete finished unit normalized using M"
+  - id: deburring
+    name: "Dry edge deburring"
+    inclusion: "required"
+    inclusion_condition: "Actual declared bonded aluminium-oxide abrasive and collection; no wet coolant process implied."
+    role: "foreground"
+    quantitative_reference: "one accepted complete finished unit normalized using M"
+  - id: release
+    name: "Bare guard-body acceptance, weighing and protection"
+    inclusion: "required"
+    inclusion_condition: "Actual mounting/closure geometry and complete bare body, with no nozzle/pump/host mass."
+    role: "foreground"
+    quantitative_reference: "one accepted complete finished unit normalized using M"
+process_inventory:
+  - id: machining
+    label: "Rough-casting receipt and dry interface machining"
+    inputs:
+      product:
+        - row_id: rough_guard_casting
+          role: "Rough cast-aluminium blade-guard body blank"
+          name: "Rough cast-aluminium blade-guard body blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual net measured exchange; record lot, state and transfer gate."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_machining."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_machining
+              source_ids:
+                - foreground-records
+            ranges: []
+        - row_id: machining_electricity
+          role: "Alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_machining."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_machining
+              source_ids:
+                - foreground-records
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: aluminium_chips
+          role: "Segregated dry cast-aluminium machining chips for an external receiver"
+          name: "Segregated dry cast-aluminium machining chips for an external receiver"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual net measured exchange; record lot, state and transfer gate."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_machining."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_machining
+              source_ids:
+                - foreground-records
+            ranges: []
+      elementary:
+        []
+  - id: deburring
+    label: "Dry edge deburring"
+    inputs:
+      product:
+        - row_id: abrasive_disc
+          role: "Bonded aluminium-oxide dry-deburring disc"
+          name: "Bonded aluminium-oxide dry-deburring disc"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual net measured exchange; record lot, state and transfer gate."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_deburring."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deburring
+              source_ids:
+                - foreground-records
+            ranges: []
+        - row_id: deburring_electricity
+          role: "Alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_deburring."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deburring
+              source_ids:
+                - foreground-records
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: spent_disc
+          role: "Spent bonded aluminium-oxide deburring disc with retained aluminium"
+          name: "Spent bonded aluminium-oxide deburring disc with retained aluminium"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual net measured exchange; record lot, state and transfer gate."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_deburring."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deburring
+              source_ids:
+                - foreground-records
+            ranges: []
+        - row_id: collected_abrasive_dust
+          role: "Collected aluminium-bearing dry abrasive dust for external treatment"
+          name: "Collected aluminium-bearing dry abrasive dust for external treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual net measured exchange; record lot, state and transfer gate."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_deburring."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deburring
+              source_ids:
+                - foreground-records
+            ranges: []
+      elementary:
+        - row_id: aluminium_dust_air
+          role: "Aluminium particulate released to the actual receiving air subcompartment"
+          name: "Aluminium particulate released to the actual receiving air subcompartment"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only measured final environmental species release after actual collection, not all chip or workplace dust mass."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_deburring."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_deburring
+              source_ids:
+                - foreground-records
+            ranges: []
+  - id: release
+    label: "Bare guard-body acceptance, weighing and protection"
+    inputs:
+      product:
+        - row_id: release_electricity
+          role: "Alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_release."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids:
+                - foreground-records
+            ranges: []
+        - row_id: ldpe_wrap
+          role: "Uncombined non-adhesive low-density-polyethylene shipping film"
+          name: "Low-density polyethylene foil (PE-LD)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "2cecd3a7-d90e-44b4-aec5-1d9dfb907477"
+          property_unit: "Mass / kg"
+          description: "Actual removable film only; exclude from product M."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_release."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids:
+                - foreground-records
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: finished_product
+          role: "Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw"
+          name: "Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_mass
+              source_ids:
+                - foreground-records
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_campaign
+    applies_to: "shared resources"
+    rule: "First subdivide by actual order/configuration and submeter. Allocate unavoidable shared station/test/extraction burdens by evidenced causal time/load or another measured driver, with complete same-period denominator and sensitivity. Reject/rework burdens remain divided by actual accepted same-configuration output; never increase accepted count with rejects."
+    source_ids:
+      - foreground-records
+  - rule_id: scrap_disposition
+    applies_to: "waste outputs"
+    rule: "Keep unused stock return, internal reuse, external waste and a separately justified co-product distinct. Record actual recipient and treatment; no automatic avoided-material recycling credit, zero waste or co-product status merely from sale value."
+    source_ids:
+      - foreground-records
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_mass
+      process_id: "release"
+      flow_role: "reference product"
+      record_type: "weighing_record"
+      raw_fields: "model; configuration; serial/lot; accepted net mass M; measured tare; calibrated scale readings; uncertainty; complete BOM and release identity"
+      collection_method: "Weigh the accepted complete unit on a calibrated scale, excluding transport packaging; reconcile the same configuration and acceptance record."
+      unit: "kg"
+      frequency: "each accepted configuration/lot"
+      temporal_coverage: "actual stated period"
+      site_scope: "declared product release gate"
+      aggregation_rule: "accepted net mass per unit"
+      quality_evidence: "Original readings, calibration/tare/uncertainty and independent complete-configuration closure"
+    - protocol_id: cp_machining
+      process_id: "machining"
+      flow_role: "individual exchanges"
+      record_type: "production_record"
+      raw_fields: "row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence"
+      collection_method: "Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct."
+      unit: "kg for mass; MJ for electricity"
+      frequency: "each order/lot and actual observation"
+      temporal_coverage: "complete stated period and stock dates"
+      site_scope: "Rough-casting receipt and dry interface machining"
+      aggregation_rule: "attributable exchange amount / accepted units"
+      quality_evidence: "Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration"
+    - protocol_id: cp_deburring
+      process_id: "deburring"
+      flow_role: "individual exchanges"
+      record_type: "production_record"
+      raw_fields: "row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence"
+      collection_method: "Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct."
+      unit: "kg for mass; MJ for electricity"
+      frequency: "each order/lot and actual observation"
+      temporal_coverage: "complete stated period and stock dates"
+      site_scope: "Dry edge deburring"
+      aggregation_rule: "attributable exchange amount / accepted units"
+      quality_evidence: "Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration"
+    - protocol_id: cp_release
+      process_id: "release"
+      flow_role: "individual exchanges"
+      record_type: "production_record"
+      raw_fields: "row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence"
+      collection_method: "Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct."
+      unit: "kg for mass; MJ for electricity"
+      frequency: "each order/lot and actual observation"
+      temporal_coverage: "complete stated period and stock dates"
+      site_scope: "Bare guard-body acceptance, weighing and protection"
+      aggregation_rule: "attributable exchange amount / accepted units"
+      quality_evidence: "Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration"
+  calculation_rules:
+    - id: normalize_mass
+      applies_to: "all inventory rows"
+      rule: "q_ref = q_item / M; q_item = exchange amount per one accepted finished unit; q_ref = exchange amount per 1 kg reference flow."
+      inputs:
+        - q_item
+        - M
+        - cp_mass
+      output: "q_ref"
+      source_ids: []
+  data_quality_requirements:
+    - id: product_completion
+      applies_to: "reference product"
+      requirement: "Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance."
+      evidence: "Same-configuration BOM/drawing, independent original whole-product scale record and actual acceptance"
+    - id: classification_evidence
+      applies_to: "dataset"
+      requirement: "Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping."
+      evidence: "Non-operational supplier/product classification, ownership and production-account records"
+    - id: quantity_evidence
+      applies_to: "all inventory rows"
+      requirement: "No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. The exact reference-product UUID and inventory identities without an explicitly selected UUID remain unverified; the UUID-bearing selected flows retain their declared physical and supply-state scope."
+      evidence: "Actual acquisition and separate identity review before quantitative completion/publication"
+validation_rules:
+  - rule_id: validate_classification
+    applies_to: "dataset"
+    rule: "Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping."
+    source_ids:
+      - unsd-cpc3-white-2026
+      - gmm-stone-guard
+  - rule_id: validate_mass
+    applies_to: "all inventory rows"
+    rule: "Require independently measured positive same-configuration M and cp_mass. Every non-reference row applies normalize_mass using its actual protocol; the finished_product row is exactly1kg. Original counts, actual meter conversions and units must reconcile in both languages."
+    source_ids: []
+  - rule_id: validate_boundary
+    applies_to: "dataset"
+    rule: "Exclude vacuum workholding pods/chucks under8466.20, general-purpose covers, lifting cups, complete guard kits with pumps/nozzles/hoses, cutting blades, shafts/motors, plastic or steel covers, in-house casting, wet machining, coatings, complete-machine assembly, installation, safety certification claims and cutting services. A bare body is not a certified installed guarding system. Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance."
+    source_ids:
+      - unsd-cpc3-white-2026
+      - gmm-stone-guard
+  - rule_id: validate_atomic
+    applies_to: "inventory"
+    rule: "Every row names one physical or chemical exchange. Add any missing actual material, packaging, utility, waste or species separately; no pooled placeholder, unverified UUID, assumed emission or hidden upstream burden may be called verified or complete."
+    source_ids:
+      - foreground-records
+published_dataset_profile:
+  dataset_role: "foreground manufacturing dataset"
+  downstream_use: "Declared compatible product input after quantitative completion and separate study/scientific review"
+  allowed_use: "Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw"
+  excluded_use: "Exclude vacuum workholding pods/chucks under8466.20, general-purpose covers, lifting cups, complete guard kits with pumps/nozzles/hoses, cutting blades, shafts/motors, plastic or steel covers, in-house casting, wet machining, coatings, complete-machine assembly, installation, safety certification claims and cutting services. A bare body is not a certified installed guarding system."
+  required_metadata: "part/model and released drawing/BOM revision; actual material/constituent state and supplier gate; complete accepted configuration/serial/lot; mandatory classification and ownership evidence; actual site/period and accepted count; same-configuration calibrated net M, raw readings/tare/uncertainty; actual consumed supplies and separately measured waste/emissions; meter and stock records; actual causal allocation and exclusions; stationary stone-saw host and HS8464 purpose; dedicated guard-body drawing and HS8466.91 determination; actual cast alloy/certificate and rough-versus-finished supply state; dry-machining plan; mounting/closure interfaces and bare-body completion, no pump/nozzle or safety-certification equivalence"
+  required_quality_disclosure: "Scoped candidate method; actual M/count/stock/uncertainty and allocation; classified product/ownership evidence; unresolved identities and range evidence; actual upstream/transport/receiver links and scientific review status. No classification acceptance establishes product safety or a completed footprint."
+  update_trigger: "Changed physical output, completion, material, route, classification/ownership, configuration, supplier or receiver requires renewed applicability and data review."
+data_sources:
+  - id: "unsd-cpc3-white-2026"
+    type: "official_guidance"
+    reference: "UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44252; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf"
+    used_for: "Classification and linked HS branch only; not all-leaf coverage or methodology approval."
+  - id: "gmm-stone-guard"
+    type: "handbook"
+    reference: "GMM Extra400 CN2, undated brochure, physical PDFpages6-7/printed6-7; https://www.gmm.it/Sites/315/WebExplorer/Products/download/Extra400.pdf"
+    used_for: "Stone-saw blade-cover accessory and cast-aluminium construction, distinct from vacuum workholding; actual alloy, rough-to-machined supply gate and interface records remain required. No catalogue dimensions, chemistry, pressure or performance adopted."
+  - id: "foreground-records"
+    type: "dataset"
+    reference: "Required future actual producer records; no measured factory dataset supplied."
+    used_for: "Raw calibrated measurements, stock/lot records, supplier and receiver identity and actual release evidence; no quantitative default."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:a0643b9325af8394f4cae9885bebfb9bd8433b825db0848584ed2ed66acf40a9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6200"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6200
+          line: 60
+          column: 1
+        end:
+          offset: 8556
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A separately purchased rough cast-aluminium guard-body blank, before the declared interface machining |\n| starting_condition_role | upstream_abstraction |\n| product_classification_scope | CPC 3.0:44252; narrower |\n| recursive_input_rule | Purchased input parts/rough blanks/modules retain their actual less-complete supply gate. Do not consume a finished same-output product to manufacture itself. Internal transfer is not a second external purchase; bought-module contents are not duplicated as separate raw inputs. |\n| upstream_dataset_requirement | Match each actual input material/module, energy supplier, transport and waste receiver by composition, completion, technology, geography and period. Missing upstream links remain disclosed gaps, not zero burdens. |\n| disclosure | Declared foreground only; input production/casting or subsystem manufacture is upstream. Extend missing actual operations atomically before quantitative completion; no automatic complete cradle-to-gate or comparative-performance claim. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `classification_boundary` | dataset | Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping. | `unsd-cpc3-white-2026`; `gmm-stone-guard` |\n| `completion_boundary` | reference product | Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance. | `unsd-cpc3-white-2026`; `gmm-stone-guard` |\n| `actual_operations` | all_processes | Include actual setup, extraction/support, attributable rejects/rework, inspection and protection. Do not charge future customer operation or permanent equipment mass to the accepted product. Outsourced processing/services need explicit unit and scope without double counting. | `foreground-records` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 314
+              line: 8
+              column: 75
+          text: "# Machining of cast-aluminium blade-guard bodies for stationary stone saws"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6200
+              line: 60
+              column: 1
+            end:
+              offset: 6221
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18172"
+      family: "allocation"
+      span:
+        start:
+          offset: 18172
+          line: 316
+          column: 1
+        end:
+          offset: 19029
+          line: 323
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_campaign` | shared resources | First subdivide by actual order/configuration and submeter. Allocate unavoidable shared station/test/extraction burdens by evidenced causal time/load or another measured driver, with complete same-period denominator and sensitivity. Reject/rework burdens remain divided by actual accepted same-configuration output; never increase accepted count with rejects. | `foreground-records` |\n| `scrap_disposition` | waste outputs | Keep unused stock return, internal reuse, external waste and a separately justified co-product distinct. Record actual recipient and treatment; no automatic avoided-material recycling credit, zero waste or co-product status merely from sale value. | `foreground-records` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 314
+              line: 8
+              column: 75
+          text: "# Machining of cast-aluminium blade-guard bodies for stationary stone saws"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18172
+              line: 316
+              column: 1
+            end:
+              offset: 18212
+              line: 316
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24665"
+      family: "validation"
+      span:
+        start:
+          offset: 24665
+          line: 348
+          column: 1
+        end:
+          offset: 26554
+          line: 357
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_classification` | dataset | Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping. | `unsd-cpc3-white-2026`; `gmm-stone-guard` |\n| `validate_mass` | all inventory rows | Require independently measured positive same-configuration M and cp_mass. Every non-reference row applies normalize_mass using its actual protocol; the finished_product row is exactly1kg. Original counts, actual meter conversions and units must reconcile in both languages. |  |\n| `validate_boundary` | dataset | Exclude vacuum workholding pods/chucks under8466.20, general-purpose covers, lifting cups, complete guard kits with pumps/nozzles/hoses, cutting blades, shafts/motors, plastic or steel covers, in-house casting, wet machining, coatings, complete-machine assembly, installation, safety certification claims and cutting services. A bare body is not a certified installed guarding system. Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance. | `unsd-cpc3-white-2026`; `gmm-stone-guard` |\n| `validate_atomic` | inventory | Every row names one physical or chemical exchange. Add any missing actual material, packaging, utility, waste or species separately; no pooled placeholder, unverified UUID, assumed emission or hidden upstream burden may be called verified or complete. | `foreground-records` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 314
+              line: 8
+              column: 75
+          text: "# Machining of cast-aluminium blade-guard bodies for stationary stone saws"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24665
+              line: 348
+              column: 1
+            end:
+              offset: 24687
+              line: 348
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "classification_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6200"
+      source_span:
+        start:
+          offset: 7425
+          line: 77
+          column: 1
+        end:
+          offset: 7782
+          line: 77
+          column: 358
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "completion_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6200"
+      source_span:
+        start:
+          offset: 7783
+          line: 78
+          column: 1
+        end:
+          offset: 8213
+          line: 78
+          column: 431
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "actual_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6200"
+      source_span:
+        start:
+          offset: 8214
+          line: 79
+          column: 1
+        end:
+          offset: 8554
+          line: 79
+          column: 341
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_campaign"
+      identity_kind: "explicit"
+      unit_id: "normative_18172"
+      source_span:
+        start:
+          offset: 18285
+          line: 320
+          column: 1
+        end:
+          offset: 18714
+          line: 320
+          column: 430
+    - pointer: "/allocation_rules/1"
+      rule_id: "scrap_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_18172"
+      source_span:
+        start:
+          offset: 18715
+          line: 321
+          column: 1
+        end:
+          offset: 19027
+          line: 321
+          column: 313
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_classification"
+      identity_kind: "explicit"
+      unit_id: "normative_24665"
+      source_span:
+        start:
+          offset: 24760
+          line: 352
+          column: 1
+        end:
+          offset: 25117
+          line: 352
+          column: 358
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_24665"
+      source_span:
+        start:
+          offset: 25118
+          line: 353
+          column: 1
+        end:
+          offset: 25437
+          line: 353
+          column: 320
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_24665"
+      source_span:
+        start:
+          offset: 25438
+          line: 354
+          column: 1
+        end:
+          offset: 26241
+          line: 354
+          column: 804
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_atomic"
+      identity_kind: "explicit"
+      unit_id: "normative_24665"
+      source_span:
+        start:
+          offset: 26242
+          line: 355
+          column: 1
+        end:
+          offset: 26552
+          line: 355
+          column: 311
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6200"
+      source_span:
+        start:
+          offset: 6200
+          line: 60
+          column: 1
+        end:
+          offset: 6221
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6200"
+      source_span:
+        start:
+          offset: 6249
+          line: 64
+          column: 1
+        end:
+          offset: 7332
+          line: 71
+          column: 253
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18172"
+      source_span:
+        start:
+          offset: 18172
+          line: 316
+          column: 1
+        end:
+          offset: 18212
+          line: 316
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24665"
+      source_span:
+        start:
+          offset: 24665
+          line: 348
+          column: 1
+        end:
+          offset: 24687
+          line: 348
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:a0643b9325af8394f4cae9885bebfb9bd8433b825db0848584ed2ed66acf40a9"
+  generated_content_sha256: "sha256:5cd8b7cc679c9a7422ea6e70250b5f5c390a70c21ecb3cfbe53e3aa70772c467"

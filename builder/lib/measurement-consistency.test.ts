@@ -383,6 +383,29 @@ test("a mass method explicitly prohibiting weighing does not count as a measurem
   assert.notEqual(result.status, "pass");
 });
 
+test("Chinese complete-unit weighing and traceable records preserve the existing English unit contract", () => {
+  for (const method of [
+    "使用经校准的秤称量已验收的完整单元，排除运输包装；核对同一配置和验收记录。",
+    "使用可追溯的称重记录核对同一配置的验收单元。",
+  ]) {
+    const chinese = example("zh-CN", {
+      massRule: "M = 同一配置的一个完整单元的验收净质量，单位 kg；采用 cp_mass 采集。",
+      method,
+    }).replace("M = 同一配置的一台成品打捆机的验收净质量", "每个验收单元净质量");
+    const result = checkMeasurementConsistency({ english: example("en-US"), chinese });
+    assert.equal(result.status, "pass", JSON.stringify(result.findings));
+    assert.equal(result.coverage.complete, true);
+    const prohibited = checkMeasurementConsistency({
+      chinese: chinese.replace(method, "不得称量已验收的完整单元；采用目录重量。"),
+    });
+    assert.notEqual(prohibited.status, "pass");
+    const ambiguous = checkMeasurementConsistency({
+      chinese: chinese.replace("每个验收单元净质量", "每个单元净质量或包装毛质量"),
+    });
+    assert.notEqual(ambiguous.status, "pass");
+  }
+});
+
 test("unknown inspection measurement policy fails instead of silently reporting", () => {
   assert.throws(() => inspectPcrDirectory({ root, pcrDir: fixture, measurementPolicy: "enfroce" }), /measurementPolicy.*report.*enforce/u);
 });

@@ -1,37 +1,80 @@
 schema_version: 1
-id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.basic-chemicals.ethers-alcohol-peroxides-ether-peroxides-epoxides-acetals-and-hemiacetals-and-their-hal-9d29a963
+id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.basic-chemicals.ethers-alcohol-peroxides-ether-peroxides-epoxides-acetals-and-hemiacetals-and-their-hal-9d29a963"
 title:
-  en-US: "Ethers, alcohol peroxides, ether peroxides, epoxides, acetals and hemiacetals, and their halogenated, sulphonated, nitrated or nitrosated derivatives; aldehyde-function compounds; ketone-function compounds and quinone-function compounds; enzymes; prepared enzymes n.e.c.; organic compounds n.e.c."
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Methanol-stabilised aqueous formalin from the silver-catalyst route"
+  zh-CN: "银催化路线生产甲醇稳定甲醛水溶液"
+version: "0.1.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "other-transportable-goods-except-metal-products-machinery-and-equipment"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "34170"
-    title: "Ethers, alcohol peroxides, ether peroxides, epoxides, acetals and hemiacetals, and their halogenated, sulphonated, nitrated or nitrosated derivatives; aldehyde-function compounds; ketone-function compounds and quinone-function compounds; enzymes; prepared enzymes n.e.c.; organic compounds n.e.c."
-    mapping_type: exact
+    title: "Ethers; aldehyde-function compounds; ketone/quinone-function compounds; enzymes; prepared enzymes; organic compounds n.e.c."
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scientific_review: "pending independent controller review; no methodology approval claimed"
+  classification_review: "proposed narrower CPC3.0:34170; controller decision required; broad retained scaffold unchanged"
+  unresolved_flow_rows:
+    - "in_steam"
+    - "out_steam"
+    - "w_catalyst"
+    - "w_paraform"
+    - "w_aqueous"
+    - "w_sludge"
+  unresolved_support_fields:
+    - row_id: "in_steam"
+      reason: "Defined physical mass/state/IF97 enthalpy method; compatible heat flow/property/unit group and actual provider basis still needed"
+    - row_id: "out_steam"
+      reason: "Defined physical mass/state/IF97 enthalpy method; compatible useful-heat flow/property/unit group and actual receiver basis still needed"
+  identity_metadata_notes:
+    - row_id: "out_formalin"
+      uuid: "a7fad773-b7f9-4027-8488-4108c2c41d45"
+      issue: "Whole aqueous HCHO/methanol/water reference, nominal37wt HCHO; native typical10-12% methanol illustrative, not a mandatory grade, with convention not specified. Low residual-methanol silver absorber product requires actual finishing/grade compatibility, not automatic substitution. Intended use is descriptive. Source CPC34110 conflicts with aldehyde/CPC34170; classification and provider basis clarification outstanding."
+    - row_id: "in_methanol"
+      issue: "Hard route coal gasification/coking/natural gas and market-average mix retained; no biomass assignment. Actual grade/provider quantity basis still required."
+    - row_id: "air_nox"
+      uuid: "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625"
+      issue: "Identity is NOx aggregate with Mass/kg; not proof of NO2-equivalent. Dataset must establish monitoring/provider/LCIA basis; exclude N2O and avoid NO/NO2 double counting."
+    - row_id: "in_silver"
+      issue: "Refined elemental silver identity only for unalloyed actual crystalline silver; no generic supported catalyst or regeneration quantity assignment."
+  measurement_method_basis:
+    product_assay: "ISO2227 whole industrial solution HCHO-equivalent assay; clear/precipitation, timing, matrix and recovery limits retained."
+    composition_water: "Published conditioned volumetric KF overall-water method; complementary methanol closure includes independently measured impurities; no free-water/speciation claim."
+    steam_heat: "IAPWS-IF97 enthalpies with calibrated actual kg/absolute pressure/temperature/phase/quality and complete service boundary; no NCV/GCV substitution."
+  unresolved_identity_details:
+    in_steam: "Read steam293f9fd9 shows11.0MPaG and Mass/kg; not evidence of the site net heat service. Pressure/enthalpy compatible identity required."
+    out_steam: "Useful net export heat and receiver basis unresolved; no default heat substitution."
+    w_catalyst: "Generic catalyst waste direct route waste disposal does not establish spent crystalline silver to external metal recovery."
+    w_paraform: "Bounded successful waste search found no compatible collected paraformaldehyde-deposit record; inert/hazardous-unspecified records not substitutes."
+    w_aqueous: "Read wastewaterba1c2ea5 is untreated to water, incompatible with external treatment interface; other plant-specific wastewater sources not borrowed."
+    w_sludge: "Generic sludge direct treatment field water treatment chemical conflicts/ambiguous for industrial biological residual; municipal-specific/current return sludge not substitutes."
+updated_at_utc: "2026-10-13T16:59:10.059Z"

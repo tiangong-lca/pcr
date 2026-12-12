@@ -1,10 +1,2352 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "37111"
-  title: "Glass in the mass, in balls (except microspheres), rods or tubes, unworked; waste and scrap of glass"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.glass-and-glass-products-and-other-non-metallic-products-n-e-c.glass-in-the-mass-in-balls-except-microspheres-rods-or-tubes-unworked-waste-and-scrap-of-glass"
+  classification_refs: "CPC3.0:37111 narrower product/route subset; no accepted mapping implied"
+  covered_products: "Clear unworked straight borosilicate glass tubing by the complete section1 route"
+  excluded_products: "Exclude waste-glass sorting/cleaning without remelting, purchased finished tube repacking, a purchased premelt/redraw-only start, primary quartz/fused-silica tubes, soda-lime tubes, optical blanks, rods/balls/microspheres, float/cast/rolled/drawn sheets, glass fibre, deliberate coloured/lead/fluoride-containing formulations, Vello/down/up-draw routes, normal fossil-fired melting with electric boost, and subsequent end forming, fire-polishing, grinding, drilling, coating, tempering, lamination, ampoule/vial or laboratory-article manufacture. A real different batch ingredient, fuel, package or auxiliary requires an additional specific atomic exchange and reassessment of applicability, never omission or a zero/other bundle."
+  representative_product: "Bare cooled annealed unworked stock-length tube with measured net mass at unique first quality release"
+  production_route: "Whole chemicals → batch → resistive tank melting refining conditioning → Danner bore-air draw → anneal cool cut inspect → first release → separate actual services"
+  market_state: "Unworked straight annealed glass tube as intermediate stock; not finished laboratory/pharma article and not recovered sorted cullet"
+functional_unit:
+  what: "Provide declared composition and geometry glass tube stock for subsequent processing"
+  how_much: "1 kg net newly first-quality-released bare tube in the declared actual weighing/moisture state"
+  how_well: "Actual specified composition bore OD wall length surface and chemical/physical tests; no generic DURAN performance inherited"
+  how_long_or_cycle: "One fully defined manufacturing cohort; observed original-cohort services reported separately without invented lifetime"
+  reference_flow_link: "finished"
+system_boundary:
+  rules:
+    - rule_id: b_route
+      applies_to: "applicability"
+      rule: "Use the complete section1 manufacture route. Record upstream extraction/production and real transport of whole purchased materials and utilities with appropriate providers, not just received tube packaging. Internal batches/melt/cullet/air/water/electricity transfers retain vectors and cancel once at the combined gate. Supplier substitution never proves compatibility."
+      source_ids:
+        - jrc-glass-bref-2013
+        - schott-hot-forming
+    - rule_id: b_release
+      applies_to: "manufacturing and FG gates"
+      rule: "Q is net kg of newly first-quality-released bare tube. Include opening/closing glass WIP and melt with inherited exchange vectors and every failed batch zero-output trial start-stop holding idle cleaning and rework load. Q already includes the same cohort closing FG; do not add closing FG to manufacturing production. The complete manufacturing physical gate includes opening raw material, WIP/melt and installed/spare material stocks plus actual external receipts = Q plus the corresponding closing unreleased raw/WIP/melt and installed/spare stocks plus all real external exits. Newly first-released closing FG is outside that manufacturing closing term and its full manufacturing exchange vector remains assigned to Q. Include reactive and bulk-gas inputs/releases where applicable; pair substage net withdrawals separately and never mix gross receipts with stock-corrected consumption."
+      source_ids:
+        - jrc-glass-bref-2013
+        - schott-duran-tubing
+    - rule_id: b_service
+      applies_to: "post-release service account"
+      rule: "Keep actual original-cohort packing storage handling dispatch return inspection and incremental repair/breakage loads in a separate service account normalized to that original Q and observed interval. Track opening FG + newly released tube + actual customer-return receipts + each real service material/water input = closing FG + gross physical dispatch + actual scrap/other physical exits and species releases. Reconcile actual wet/dry tube changes, added water/material and removed glass/moisture independently; add each real exchange as a specific row and retain unworked-tube applicability. Return receipt or retest is not new Q. Preserve original-dispatch reversal, prior production vector and actual incremental repair vector; no complete return-cohort result with unknown history. Cancel internal first release Q when combining manufacturing and service physical gates; do not duplicate original production burdens."
+      source_ids:
+        - schott-duran-tubing
+        - jrc-ilcd-2010
+    - rule_id: b_charge
+      applies_to: "non-WIP stocks and services"
+      rule: "Independently retain installed and spare electrodes refractories lubricant circuit water air receivers and any actually present process/refrigerant charge, with opening/closing physical stocks and each exchange-specific inherited historical vector. Actual measured consumption/service-equivalent accounting may replace a stock equation only on the same scope and without a second stock correction. New purchases physical receipt and installed consumption are different ledgers. For actual chillers steam boilers or other additional equipment add their true atomic exchanges; never presume they exist or erase them by a zero."
+      source_ids:
+        - jrc-glass-bref-2013
+    - rule_id: b_pack
+      applies_to: "each packaging article separately"
+      rule: "For each carton, PE film and wooden pallet: opening empty + opening attached WIP/FG + opening reusable + new purchase + external return received = closing empty + closing attached WIP/FG + closing reusable + packaging accompanying gross physical outward shipment + return to external owner + waste. All terms use the same measured physical mass/configuration; each packaging form, part and destination is separate. Internal reuse cancels and does not create another purchase, net tube Q or automatic coproduct/credit. Actual packaging repair needs the real new component, removed old component, processing energy and their historical vectors."
+      source_ids:
+        - schott-duran-tubing
+        - jrc-ilcd-2010
+    - rule_id: b_species
+      applies_to: "chemical and physical completeness"
+      rule: "Independently reconcile total physical mass and relevant Si B Na Al C H O and actual N S Mo element balances, including atmospheric/reactive gases and each external water destination. Melting emission cards are a shared site species ledger across all included emitting stages: retain disjoint source-stage subaccounts for furnace, Danner/muffle, lehr, cleaning and service releases and assign actual ownership before aggregation. Utility water vapour and bulk carrier-gas exits remain disjoint physical quantities. One residual cannot determine two unknowns; total B/NOx-as-NO2/SOx/COD/VOC/PM is not proof of molecular mass. Add each other actual substance, carrier gas, material, package, waste or return as a specific atomic row before dataset completion; unexplained residuals remain unknown, never other/zero."
+      source_ids:
+        - jrc-glass-bref-2013
+    - rule_id: b_boric_reaction
+      applies_to: "boric-acid conversion and water destinations"
+      rule: "The supported thermal pathway is H3BO3 → HBO2 + H2O, followed by 2 HBO2 → B2O3 + H2O. The net 2 H3BO3 → B2O3 + 3 H2O is only a complete-dehydration relationship, not a measured yield or purchased free-water quantity. Use assayed feed and independently determined conversion/retention and captured/emitted species; distinguish incomplete HBO2 retention from B2O3 retained in glass and actual boron volatilization. Keep free moisture, reaction water, hydrate/structural water and phase destinations separate. Do not infer both boron loss and water from one mass residual."
+      source_ids:
+        - jrc-glass-bref-2013
+        - us-borax-optibor-2026
+boundary_abstraction:
+  declared_starting_condition: "Individually supplied virgin silica sand H3BO3 soda ash alumina and each real separate fining/oxidising chemical at the receiving gate"
+  starting_condition_role: "Full batch-to-tube manufacturing input; upstream extraction/chemical production and real inbound transport remain linked"
+  product_classification_scope: "CPC3.0:37111 unworked borosilicate tube subset; other glass intermediates and waste-glass treatment not generalized"
+  recursive_input_rule: "Own same-composition cullet/dust transfers retain origin and inherited vector and cancel; purchased sorted cullet or premelt cannot silently replace virgin-batch manufacturing"
+  upstream_dataset_requirement: "Match whole supplied composition form processing route geography period and actual utility interface; retain every native restriction before provider linkage"
+  disclosure: "Report manufacturing first-release Q and its physical gate separately from observed original-cohort service FG/gross-dispatch and packaging gates with all stocks and vectors"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Borosilicate glass"
+    uuid: "05342b0b-c850-45a8-b6dd-1b735e40262a"
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "borosilicate composition and measured oxide/Si B Na Al C H O plus actual N S Mo balances"
+    - "whole supplied chemical identities assays hydration free moisture impurities and batch lot"
+    - "clear straight tube outside diameter wall thickness bore stock length tolerance and actual test specification"
+    - "resistive electric tank Danner drawing annealing and cut-end unworked state"
+    - "unique first-release lot net kg weighing temperature humidity moisture and calibrated tare"
+    - "actual quality test results and surface/chemical/physical acceptance records without manufacturer performance inheritance"
+    - "native high-temperature-conductivity chemical-plant identity compatibility and actual supplier route stage"
+    - "site geography period furnace campaign start-stop failed zero-output idle cleanup rework and meter hierarchy"
+    - "source-separated internal returns opening closing raw WIP melt FG and installed refractory electrode oil water air-receiver stock and each inherited exchange vector"
+    - "original-cohort service interval gross dispatch customer returns prior dispatch reversals and packaging ledgers"
+    - "actual gas species emission destinations and measured independent density state or heat basis for conversions"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Reference quantity is 1 kg net bare cooled annealed tube at first release, measured by cp_release with packaging excluded; count or length alone does not establish mass."
+  - id: raw_unit_state
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Actual numerator property"
+      uuid: ""
+    required_unit: "actual native unit"
+    rule: "Preserve raw amounts and state, integrate actual rates only and convert before allocation and the single section8 normalization. Independently measure substance-specific density/state; native secondary coefficients do not establish density. Stock and reaction/physical balances are separate from characterization indicators."
+process_map:
+  - id: batch
+    name: "Receiving and boric-acid batch preparation"
+    inclusion: "required"
+    inclusion_condition: "Required whole supplied chemicals and eligible internal returns; dry/wet state actually measured"
+    role: "foreground"
+    quantitative_reference: "per 1 kg reference flow; raw ledgers retained"
+  - id: melt
+    name: "Resistance melting refining and direct-release accounting"
+    inclusion: "required"
+    inclusion_condition: "Required electric tank and conditioning; actual startup/support and material-specific direct releases retained"
+    role: "foreground"
+    quantitative_reference: "per 1 kg reference flow; raw ledgers retained"
+  - id: draw_release
+    name: "Danner drawing annealing cutting and first release"
+    inclusion: "required"
+    inclusion_condition: "Required unworked tube route and first quality release; actual heat and blowing air"
+    role: "foreground"
+    quantitative_reference: "per 1 kg reference flow; raw ledgers retained"
+  - id: utilities
+    name: "Cooling compressed-air and fluid-charge services"
+    inclusion: "required"
+    inclusion_condition: "Actual shared/dedicated cooling air lubricants and emissions with independent installed-charge vectors"
+    role: "foreground"
+    quantitative_reference: "per 1 kg reference flow; raw ledgers retained"
+  - id: services
+    name: "Observed original-cohort post-release services"
+    inclusion: "conditional"
+    inclusion_condition: "Actual packing warehouse handling dispatch returns and breakage; separate account and service gate"
+    role: "foreground"
+    quantitative_reference: "per 1 kg reference flow; raw ledgers retained"
+process_inventory:
+  - id: batch
+    label: "Receiving and boric-acid batch preparation"
+    inputs:
+      product:
+        - row_id: silica
+          role: "silica sand"
+          name: "silica sand"
+          flow_type: "product"
+          flow_ref:
+            uuid: "854527a0-1a8f-43af-b7c5-8c20d22e61ff"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Receive the whole supplied silica sand; moisture and oxide/trace assays are subaccounts. Native Product identity is factory production mix, particles 0.020–3.350 mm; English route is crushing and magnetic separation while Chinese says crushing equipment and sand washing. Both route statements and the actual supplier processing must be reconciled, not silently harmonized. The polymorph synonyms are not permission to substitute every silica form. No fixed purity or supplier is established."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_material; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: boric_acid
+          role: "Boric acid"
+          name: "Boric acid"
+          flow_type: "product"
+          flow_ref:
+            uuid: "5afb91cd-b49f-481a-9364-ad3100c47f2a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Purchase H3BO3 crystals/powder as one complete supplied material; assay, adsorbed water and impurity fractions are not additional purchases. Native Product is primary production mix at plant with orthoboric-acid/trihydroxidoboron synonyms and a soluble white crystalline/powder comment. No numerical assay is fixed and no CAS field is supplied. The broad 35499 classification does not alter this chemical identity. Do not substitute B2O3, borax hydrate, solution or an elementary emission/resource row."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_material; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-glass-bref-2013
+                - us-borax-optibor-2026
+            ranges: []
+        - row_id: soda_ash
+          role: "Sodium carbonate"
+          name: "Sodium carbonate"
+          flow_type: "product"
+          flow_ref:
+            uuid: "2099dae8-ad14-4496-87eb-d339b26e09f7"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Measure the entire delivered soda ash and separately record Na2CO3 equivalent, moisture, hydration and contaminants. This native Product fixes 95% sodium carbonate, natural-alkali processing and chemical-plant supply; CAS 497-19-8 and carbonate synonyms are consistent, but its organic-carboxylic-acid classification is erroneous and is disclosed separately. Use this UUID only when those physical supply qualifiers match; it cannot stand for synthetic soda, a different assay or raw ground resource. No 95% recipe fraction is imposed on the glass."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_material; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: alumina
+          role: "alumina"
+          name: "alumina"
+          flow_type: "product"
+          flow_ref:
+            uuid: "7bdf8e03-06f3-4377-bd78-ec92647a53ab"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Receive the complete supplied Al2O3 powder and measure actual assay and free moisture. Native Product is Bayer-route production mix at plant; alumina/aluminium oxide/corundum synonyms and industrial-oxide comments support the identity, not a fixed crystal phase, particle size or purity. Its discussion of hydrated bauxite does not authorize replacing Al2O3 with Al(OH)3 or ore. No CAS is supplied; broad 35499 classification is not chemical proof. Match calcination/form and supplier before linkage."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_material; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: nitrate
+          role: "Sodium nitrate crystals"
+          name: "Sodium nitrate crystals"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the whole purchased NaNO3 charge whenever used for oxidation/fining, including cold-top electric-furnace control. Measure nitrate nitrogen and resulting species; do not infer zero NOx from absence of melting fuel. Potassium nitrate is a different atomic purchase and must be added separately if actual."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_material; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: sulfate
+          role: "Anhydrous sodium sulfate powder"
+          name: "Anhydrous sodium sulfate powder"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual Na2SO4 fining input; count the whole supplied powder once and retain sulfate sulfur and moisture subaccounts. The presence and actual reaction products must be measured, not inferred from the JRC example recipe."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_material; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: internal_cullet_in
+          role: "Same-composition borosilicate process cullet"
+          name: "Same-composition borosilicate process cullet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Internal identified trim and rejected tube return; record source lot and retained exchange vector, then cancel the matching transfer. It is not an external zero-burden purchase, a second production output or soda-lime/float cullet. Separate external composition-verified cullet if a declared real route includes it; this base route uses virgin feed plus its own returns."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_material; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: batch_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Meter receiving, conveying, weighing, mixing and local dust extraction; retain failed batches, empty operation and cleaning. Use this Product UUID only for CN grid-average consumption mix delivered to a below-1 kV user interface. It is not medium/high voltage, generator output or an evidenced regional or supplier-specific electricity product. Its native reference is Net calorific value/MJ; convert metered kWh by 3.6 MJ/kWh once. If an upstream medium-voltage purchase is already counted, this internal transformed supply is cancelled in aggregation and actual losses remain in that purchased electricity."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_energy; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: filter_dust_in
+          role: "Borosilicate batch filter dust for internal remelting"
+          name: "Borosilicate batch filter dust for internal remelting"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Receive only the actual composition-approved dust paired to filter_dust_return. Retain independent source/charge/stock vectors and measured chemical constituents; internal return is not fresh raw-material purchase or zero upstream burden."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_waste; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: prepared_batch
+          role: "Prepared boric-acid soda-alumina silica glass batch"
+          name: "Prepared boric-acid soda-alumina silica glass batch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Internal actual mixed batch, including separately identified returns; transfer measured total mass and constituent/water vectors to melting. This is one onsite mixture, not a generic flat-glass-batch UUID or another purchase."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_material; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      waste:
+        - row_id: spilled_batch
+          role: "Discarded boric-acid borosilicate batch spill"
+          name: "Discarded boric-acid borosilicate batch spill"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh actual discarded mixed batch spill and identify composition, free water and destination; uncollected loss is not hidden as zero."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_waste; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      elementary:
+        []
+  - id: melt
+    label: "Resistance melting refining and direct-release accounting"
+    inputs:
+      product:
+        - row_id: batch_to_melt
+          role: "Prepared boric-acid soda-alumina silica glass batch"
+          name: "Prepared boric-acid soda-alumina silica glass batch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Matching internal transfer from prepared_batch; inherit the complete source-lot vector. Cancel the transfer at the combined manufacturing boundary."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_material; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: melting_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Record actual resistance melting, refining, conditioning and furnace auxiliaries, including holding and campaign start/stop. A cold-top electric melter is not a gas furnace with electric boost. Use this Product UUID only for CN grid-average consumption mix delivered to a 1–35 kV user interface. It is not a generator output, 35–330 kV or below-1 kV interface, regional supplier-specific mix or renewable contract. Its native reference is Net calorific value in MJ; use 1 kWh = 3.6 MJ, without assigning a combustion heating value to electricity or inferring transformation losses."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_energy; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: startup_gas
+          role: "Pipeline natural gas mixture"
+          name: "Pipeline natural gas mixture"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include real campaign-start fossil fuel and any actual support firing; meter volume at its own pressure/temperature/composition and independently measured LHV. Preserve the full campaign attribution and remaining campaign-service vector; do not annualize by an invented furnace life. Methane-CAS or single-project gas records cannot represent an unverified mixture."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_energy; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: moly_electrode
+          role: "Molybdenum glass-melting electrode"
+          name: "Molybdenum glass-melting electrode"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual molybdenum electrode replacement/consumption; weigh new and removed electrodes, retained installed stock, erosion and recovery. Preserve element Mo and each historical exchange vector independently of glass WIP; use actual installed-service consumption, not repeated full purchase every lot. Different electrode chemistry requires its own card."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_charge; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_charge
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: refractory
+          role: "High-alumina refractory brick"
+          name: "High-alumina refractory brick"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual single refractory brick type; retain full supplied composition and installed/cold-spare/new/removed masses and vectors. Dissolved refractory contributions to glass and removed lining waste require their own measured destinations. Each other refractory type is separate."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_charge; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_charge
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: melt_out
+          role: "Conditioned molten borosilicate glass"
+          name: "Conditioned molten borosilicate glass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Transfer actual molten glass mass, oxide/element/water state and inherited vector to drawing. Record melt temperature and enthalpy basis for heat balances; do not infer melt mass from a residual fitted simultaneously to unknown boron loss or water."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_balance; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_balance
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: filter_dust_return
+          role: "Borosilicate batch filter dust for internal remelting"
+          name: "Borosilicate batch filter dust for internal remelting"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only composition-verified dust actually returned to this glass recipe is an internal transfer carrying its prior burden; record the paired receiver separately. It is not an avoided virgin-material credit. Use the paired filter_dust_in receiver and cancel only the matched physical transfer."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_waste; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      waste:
+        - row_id: filter_dust_disposal
+          role: "Discarded borosilicate furnace filter dust"
+          name: "Discarded borosilicate furnace filter dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the actual unrecycled filter catch with species/element assays and destination. Filter removal efficiency or total particulate is not a chemical speciation measurement."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_waste; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: removed_electrode
+          role: "Spent molybdenum glass-melting electrode"
+          name: "Spent molybdenum glass-melting electrode"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual removed Mo electrode mass, remaining glass contamination, disposition and inherited stock vector; recovery status and real market function need evidence before changing waste to coproduct."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_charge; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_charge
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: removed_refractory
+          role: "Spent high-alumina glass-furnace refractory brick"
+          name: "Spent high-alumina glass-furnace refractory brick"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh actual removed brick including adhering glass separately from its dry refractory composition; retain replacement history and destination."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_charge; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_charge
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      elementary:
+        - row_id: carbonate_co2
+          role: "Carbon dioxide of mineral-carbonate origin"
+          name: "Carbon dioxide of mineral-carbonate origin"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Determine carbonate-derived CO2 from independently assayed carbonate carbon, actual conversion and carbon retained in glass/dust/stock. Keep origin separate from fuel CO2; no automatic fossil or biogenic mapping."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: fuel_co2
+          role: "carbon dioxide (fossil)"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only actual fossil-fuel CO2 emitted to unspecified air; native CAS124-38-9 and Mass/kg do not permit an upstream fuel-production emission to be counted again, a carbonate origin to be silently relabelled or dry ice to substitute gas. Record actual source and release compartment; resolve a more specific air category when evidenced."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: nitric_oxide
+          role: "nitrogen monoxide"
+          name: "nitrogen monoxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-96ee-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual NO, CAS10102-43-9, emitted to unspecified air using native Mass/kg; retain measured fraction and true species molecular mass. Broad historical synonyms are not permission to use HNO or NO2. Total NOx expressed as NO2 equivalent is a separate monitoring account, not this NO mass. Resolve the actual stack/urban compartment if known."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: nitrogen_dioxide
+          role: "Nitrogen dioxide to air"
+          name: "Nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual molecular NO2 only after speciation; do not substitute nitrite ion, nitrous oxide or the whole NOx-as-NO2 monitoring indicator. Keep uncharacterized nitrogen mass explicit in the analytical ledger and add its actual species when identified."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: sulfur_dioxide
+          role: "sulfur dioxide"
+          name: "sulfur dioxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac48-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual SO2, CAS7446-09-5, emitted to unspecified air with native Mass/kg. It is not total sulfur, aggregate SOx, a Product gas or water emission; keep sulfate retained and other actual sulfur species separately. Resolve actual release category when known."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: reaction_water
+          role: "water vapour"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only gaseous H2O actually released to unspecified air, CAS7732-18-5; keep H3BO3 dehydration reaction water, raw free moisture and fuel-combustion water as separate origin subaccounts of this one species. Quantify each independently before summing. Native broad ice/heavy-water synonyms do not override ordinary water vapour identity. Collected liquid condensate is a different destination. H3BO3 dehydration can pass through HBO2; independently distinguish water actually formed at each conversion extent, retained in material, collected as liquid or emitted as vapour. The supplier theoretical oxide/water split is not extra purchased water or proof of complete conversion."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+                - us-borax-optibor-2026
+            ranges: []
+        - row_id: boric_vapour
+          role: "Boric acid vapour to air"
+          name: "Boric acid vapour to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional confirmed molecular H3BO3 release. Total boron or B2O3-equivalent monitoring cannot establish this molecular mass; distinguish vapour from entrained borate particulate and measured capture/condensation."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+                - us-borax-optibor-2026
+            ranges: []
+        - row_id: boron_oxide_dust
+          role: "Boron trioxide particulate to air"
+          name: "Boron trioxide particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional independently identified B2O3 particle release; distinguish glass-bound boron, borate salts and boric-acid vapour. Never assign all total-boron loss to this species."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+                - us-borax-optibor-2026
+            ranges: []
+        - row_id: silica_dust
+          role: "Crystalline quartz dust to air"
+          name: "Crystalline quartz dust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional actual crystalline quartz particulate, with measured size and air destination. Generic amorphous/nano silica, aggregate PM or a long-term compartment cannot be substituted. Keep each other actual dust constituent separately."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: molybdenum_oxide
+          role: "Molybdenum trioxide particulate to air"
+          name: "Molybdenum trioxide particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional analytically confirmed MoO3 from electrode erosion/oxidation; total Mo does not determine oxide, metal and other species simultaneously. Preserve electrode and filter-dust balances independently."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: metaboric_release
+          role: "Metaboric acid vapour to air"
+          name: "Metaboric acid vapour to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional analytically identified molecular HBO2 only. The supplier identifies HBO2 as a thermal-dehydration intermediate, which does not itself establish an emitted amount or phase at this plant. Do not assign total boron loss to HBO2, H3BO3 or B2O3 without actual species/phase and capture evidence; report uncharacterized boron separately."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+                - us-borax-optibor-2026
+            ranges: []
+  - id: draw_release
+    label: "Danner drawing annealing cutting and first release"
+    inputs:
+      product:
+        - row_id: melt_to_draw
+          role: "Conditioned molten borosilicate glass"
+          name: "Conditioned molten borosilicate glass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Paired transfer from melt_out with inherited mass/composition/enthalpy and exchange vector. No second material purchase."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_balance; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_balance
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: drawing_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Meter Danner rotation/pulling, rollers, annealing/cooling, raw stock-length cutting, inspection and extraction; retain off-spec draws and actual rework. Use this Product UUID only for CN grid-average consumption mix delivered to a below-1 kV user interface. It is not medium/high voltage, generator output or an evidenced regional or supplier-specific electricity product. Its native reference is Net calorific value/MJ; convert metered kWh by 3.6 MJ/kWh once. If an upstream medium-voltage purchase is already counted, this internal transformed supply is cancelled in aggregation and actual losses remain in that purchased electricity."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_energy; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: drawing_gas
+          role: "Pipeline natural gas mixture"
+          name: "Pipeline natural gas mixture"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Conditional actual forehearth/Danner-muffle/annealing fuel, separate from electric tank melting. Preserve measured gas composition/reference state/LHV and each combustion release. No generic gas-versus-electric split or zero is prescribed."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_energy; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: forming_air
+          role: "Compressed air"
+          name: "Compressed air"
+          flow_type: "product"
+          flow_ref:
+            uuid: "1880a13a-8e72-4fce-8791-23cc99ee0bbb"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66; unit group 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "Measure filtered blowing air through the Danner mandrel to maintain the bore; pair the onsite utility transfer and report actual pressure/temperature/humidity. The Product identity is air filtered, compressed, oil-separated, cooled and dried on site at its point of use. Its reference property is Volume/m3, not Mass; report pressure, temperature, humidity and meter reference state. Never interpret its unit property coefficient as density. This internal utility carries measured compressor/dryer burdens and cancels at the combined gate; purchased compressed air instead carries its supplier service without duplicating onsite production. The preserved recovered-gas source classification does not change this physically consistent compressed-air identity."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_utility; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - jrc-glass-bref-2013
+                - schott-hot-forming
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: finished
+          role: "Borosilicate glass"
+          name: "Borosilicate glass"
+          flow_type: "product"
+          flow_ref:
+            uuid: "05342b0b-c850-45a8-b6dd-1b735e40262a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Exactly the newly first-quality-released cooled annealed straight unworked tubing, cut to declared raw stock lengths; weigh bare net mass in the declared temperature/moisture state. Q sums unique release events and excludes packaging. No numerical DURAN property, item mass or life is inherited. The Product identity denotes borosilicate glass with the official Chinese tube basename; native route “High temperature conductivity” and mix/location “At the chemical plant” remain binding compatibility qualifiers. Silica and boron trioxide are the glass-forming constituents and low expansion/thermal-shock comments are qualitative, not test thresholds. The native household-use examples do not identify a finished household article here. The native route label alone does not prove an electric furnace; this PCR selects resistive electric melting independently from process evidence. Confirm the actual tube, site stage and route before provider linkage; no generic glass, quartz tube, sheet, bead, cullet or recipe equivalence is implied."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids:
+                - jrc-glass-bref-2013
+                - schott-hot-forming
+                - schott-duran-tubing
+            ranges: []
+        - row_id: trim_return
+          role: "Same-composition borosilicate process cullet"
+          name: "Same-composition borosilicate process cullet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh identified trim/off-spec tube actually returned to batch, preserving source cohort and exchange vector. Pair internal_cullet_in and cancel at the whole-manufacture gate."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_balance; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_balance
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      waste:
+        - row_id: glass_scrap
+          role: "Discarded unworked borosilicate glass tube scrap"
+          name: "Discarded unworked borosilicate glass tube scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual exported or disposed non-returned glass scrap with contamination/moisture and destination; do not label soda-lime cullet, award recycling credit or claim the reference tube as sorted purchased waste glass."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_waste; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      elementary:
+        []
+  - id: utilities
+    label: "Cooling compressed-air and fluid-charge services"
+    inputs:
+      product:
+        - row_id: utility_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Meter cooling-water pumps/fans and compressor/air dryer plus treatment actually used; reconcile parent meters and cancel already represented internal electricity. Include standby/start-stop and cleanup. Use this Product UUID only for CN grid-average consumption mix delivered to a below-1 kV user interface. It is not medium/high voltage, generator output or an evidenced regional or supplier-specific electricity product. Its native reference is Net calorific value/MJ; convert metered kWh by 3.6 MJ/kWh once. If an upstream medium-voltage purchase is already counted, this internal transformed supply is cancelled in aggregation and actual losses remain in that purchased electricity."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_energy; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: makeup_water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Measure actual fresh makeup/cleaning supply; reconcile opening/closing retained circuit water independently of WIP and raw-material moisture. Record supply temperature and any real return enthalpy; a circulating pump flow is not repeated purchased water. The Product identity is treated potable municipal supply at plant/to consumer, not raw abstraction, deionised water or an internal cooling circuit. Its Mass reference is kg; the secondary volume coefficient 0.001 is not an independent measured density. Preserve the actual supplier quality and site/period and obtain independent water-state density for any volume-to-mass conversion."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_utility; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: lubricant
+          role: "Formulated mineral lubricating oil"
+          name: "Formulated mineral lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual whole supplied mineral-oil formulation for mechanical/compressor service; additives are subaccounts, not extra purchases. Retain opening/closing unopened and installed charges with their historical exchange vectors, withdrawals/leaks, recovery and actual incremental top-up. Other lubricant formulations require their own cards."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_charge; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_charge
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: hypochlorite
+          role: "Aqueous sodium hypochlorite cooling-water biocide formulation"
+          name: "Aqueous sodium hypochlorite cooling-water biocide formulation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual whole supplied aqueous formulation. Measure supplied concentration, carrier water and degradation/effluent species as subaccounts; do not purchase its water or active chlorine again. If mixed onsite, replace this purchase by each actual purchased ingredient and mixing energy/loss."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_utility; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: ambient_air
+          role: "Ambient atmospheric air"
+          name: "Ambient atmospheric air"
+          flow_type: "elementary"
+          property_unit: "Volume / m3"
+          description: "Measure actual humid air entering the onsite compressor, and separately record any actual combustion/ventilation inlet needed for the physical gate balance. State O2/N2/H2O composition and state; it is one physical mixture, not a purchase of every atmospheric constituent."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_utility; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+    outputs:
+      product:
+        - row_id: air_supply
+          role: "Compressed air"
+          name: "Compressed air"
+          flow_type: "product"
+          flow_ref:
+            uuid: "1880a13a-8e72-4fce-8791-23cc99ee0bbb"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66; unit group 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "Paired physical utility supply to forming_air with its actual retained receiver inventory and inherited compressor/dryer vector. Include receiver opening/closing charge and leakage; cancel internal supply without erasing measured utility loads. The Product identity is air filtered, compressed, oil-separated, cooled and dried on site at its point of use. Its reference property is Volume/m3, not Mass; report pressure, temperature, humidity and meter reference state. Never interpret its unit property coefficient as density. This internal utility carries measured compressor/dryer burdens and cancels at the combined gate; purchased compressed air instead carries its supplier service without duplicating onsite production. The preserved recovered-gas source classification does not change this physically consistent compressed-air identity."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_utility; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: external_water_return
+          role: "Returned liquid cooling water"
+          name: "Returned liquid cooling water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional genuine external Product return only under the real water/energy supplier agreement. Measure mass, temperature, enthalpy/reference and treatment ownership. Internal recirculation is cancelled, not an external return or coproduct. Never add a fictional steam/boiler loop."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_utility; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: condensate
+          role: "Collected liquid water condensate"
+          name: "Collected liquid water condensate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual collected liquid condensate from air drying or recovered process vapour, individually identified by origin and contamination. Record reuse as an internal transfer or actual external return once, with temperature/enthalpy and original water/energy ownership; it is not vapour emitted to air."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_utility; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      waste:
+        - row_id: blowdown
+          role: "Cooling-circuit blowdown water"
+          name: "Cooling-circuit blowdown water"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure actual external blowdown with dissolved chemicals and solids, water state and treatment destination; constituent species are analytical subaccounts until actual final environmental release, not a second discharge of the same water."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_utility; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: spent_oil
+          role: "Spent formulated mineral lubricating oil"
+          name: "Spent formulated mineral lubricating oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure actual removed contaminated oil separately from retained installed charge, leakage and fresh top-up. Preserve its historical burden vector and real treatment/recovery status."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_charge; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_charge
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+      elementary:
+        - row_id: water_evaporation
+          role: "water vapour"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual cooling-circuit or air-dryer H2O release to unspecified air, native CAS7732-18-5 and Mass/kg. Separate it from reaction/fuel water and collected liquid condensate. The broad isotope/ice synonyms do not establish isotope or phase conversion. Use a more specific actual air compartment when evidenced."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_utility; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: nitrogen_exhaust
+          role: "Molecular nitrogen to air"
+          name: "Molecular nitrogen to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Physical-gate carrier N2 from actual air throughput and gas composition, separate from NO/NO2 and nitrate conversion. Do not call inert N2 a characterized pollutant without a matching method."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+        - row_id: oxygen_exhaust
+          role: "Molecular oxygen to air"
+          name: "Molecular oxygen to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Unreacted O2 in actual forming/ventilation/combustion exhaust; reconcile measured oxygen consumption/production independently of total exhaust. Add actual other bulk-gas species before closing a full physical gas balance."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_emission; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - jrc-glass-bref-2013
+            ranges: []
+  - id: services
+    label: "Observed original-cohort post-release services"
+    inputs:
+      product:
+        - row_id: service_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual post-release packing, warehouse, handling, dispatch, return inspection and powered breakage handling for the original release cohort; never create new Q from delivery, repacking or retesting. Use this Product UUID only for CN grid-average consumption mix delivered to a below-1 kV user interface. It is not medium/high voltage, generator output or an evidenced regional or supplier-specific electricity product. Its native reference is Net calorific value/MJ; convert metered kWh by 3.6 MJ/kWh once. If an upstream medium-voltage purchase is already counted, this internal transformed supply is cancelled in aggregation and actual losses remain in that purchased electricity."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_energy; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - jrc-glass-bref-2013
+                - schott-duran-tubing
+            ranges: []
+        - row_id: returned_tube
+          role: "Borosilicate glass"
+          name: "Borosilicate glass"
+          flow_type: "product"
+          flow_ref:
+            uuid: "05342b0b-c850-45a8-b6dd-1b735e40262a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual customer-returned original tube, identified to prior dispatch/release cohort; preserve the original production vector without reacquisition or new production. Repair increments and prior-dispatch reversals are separately traceable; if prior history is unknown do not issue a complete cohort result. The Product identity denotes borosilicate glass with the official Chinese tube basename; native route “High temperature conductivity” and mix/location “At the chemical plant” remain binding compatibility qualifiers. Silica and boron trioxide are the glass-forming constituents and low expansion/thermal-shock comments are qualitative, not test thresholds. The native household-use examples do not identify a finished household article here. The native route label alone does not prove an electric furnace; this PCR selects resistive electric melting independently from process evidence. Confirm the actual tube, site stage and route before provider linkage; no generic glass, quartz tube, sheet, bead, cullet or recipe equivalence is implied."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_service; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: carton_purchase
+          role: "Corrugated glass-tube transport carton"
+          name: "Corrugated glass-tube transport carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For this one carton, record actual new purchased supply, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: carton_returned
+          role: "Corrugated glass-tube transport carton"
+          name: "Corrugated glass-tube transport carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For this one carton, record actual external return received, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: film_purchase
+          role: "Polyethylene film"
+          name: "Polyethylene film"
+          flow_type: "product"
+          flow_ref:
+            uuid: "e64eb06c-6dc9-45f1-b003-3dc6c44b27e2"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "For this one film, record actual new purchased supply, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack. Native Product is PE film, CAS9002-88-4, production mix at plant, Mass/kg; the comment distinguishes competing PET film rather than identifying this flow as PET. Its luggage/leather classification is erroneous and does not override the coherent PE identity. Confirm actual PE formulation/thickness/provider; no fibre, PET or shrink-process default is implied."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: film_returned
+          role: "Polyethylene film"
+          name: "Polyethylene film"
+          flow_type: "product"
+          flow_ref:
+            uuid: "e64eb06c-6dc9-45f1-b003-3dc6c44b27e2"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "For this one film, record actual external return received, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack. Native Product is PE film, CAS9002-88-4, production mix at plant, Mass/kg; the comment distinguishes competing PET film rather than identifying this flow as PET. Its luggage/leather classification is erroneous and does not override the coherent PE identity. Confirm actual PE formulation/thickness/provider; no fibre, PET or shrink-process default is implied."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: pallet_purchase
+          role: "Wooden glass-tube transport pallet"
+          name: "Wooden glass-tube transport pallet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For this one pallet, record actual new purchased supply, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: pallet_returned
+          role: "Wooden glass-tube transport pallet"
+          name: "Wooden glass-tube transport pallet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For this one pallet, record actual external return received, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: gross_dispatch
+          role: "Borosilicate glass"
+          name: "Borosilicate glass"
+          flow_type: "product"
+          flow_ref:
+            uuid: "05342b0b-c850-45a8-b6dd-1b735e40262a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Actual gross physical bare-tube dispatch with original cohort and destination; this physical movement is not a new production denominator. Closing FG that was already included in first-release Q is not added again to manufacturing output. The Product identity denotes borosilicate glass with the official Chinese tube basename; native route “High temperature conductivity” and mix/location “At the chemical plant” remain binding compatibility qualifiers. Silica and boron trioxide are the glass-forming constituents and low expansion/thermal-shock comments are qualitative, not test thresholds. The native household-use examples do not identify a finished household article here. The native route label alone does not prove an electric furnace; this PCR selects resistive electric melting independently from process evidence. Confirm the actual tube, site stage and route before provider linkage; no generic glass, quartz tube, sheet, bead, cullet or recipe equivalence is implied."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_service; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: carton_gross_out
+          role: "Corrugated glass-tube transport carton"
+          name: "Corrugated glass-tube transport carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For this one carton, record actual packaging accompanying gross physical dispatch, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: carton_return_out
+          role: "Corrugated glass-tube transport carton"
+          name: "Corrugated glass-tube transport carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For this one carton, record actual return to an external owner/supplier, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: film_gross_out
+          role: "Polyethylene film"
+          name: "Polyethylene film"
+          flow_type: "product"
+          flow_ref:
+            uuid: "e64eb06c-6dc9-45f1-b003-3dc6c44b27e2"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "For this one film, record actual packaging accompanying gross physical dispatch, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack. Native Product is PE film, CAS9002-88-4, production mix at plant, Mass/kg; the comment distinguishes competing PET film rather than identifying this flow as PET. Its luggage/leather classification is erroneous and does not override the coherent PE identity. Confirm actual PE formulation/thickness/provider; no fibre, PET or shrink-process default is implied."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: film_return_out
+          role: "Polyethylene film"
+          name: "Polyethylene film"
+          flow_type: "product"
+          flow_ref:
+            uuid: "e64eb06c-6dc9-45f1-b003-3dc6c44b27e2"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "For this one film, record actual return to an external owner/supplier, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack. Native Product is PE film, CAS9002-88-4, production mix at plant, Mass/kg; the comment distinguishes competing PET film rather than identifying this flow as PET. Its luggage/leather classification is erroneous and does not override the coherent PE identity. Confirm actual PE formulation/thickness/provider; no fibre, PET or shrink-process default is implied."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: pallet_gross_out
+          role: "Wooden glass-tube transport pallet"
+          name: "Wooden glass-tube transport pallet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For this one pallet, record actual packaging accompanying gross physical dispatch, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: pallet_return_out
+          role: "Wooden glass-tube transport pallet"
+          name: "Wooden glass-tube transport pallet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For this one pallet, record actual return to an external owner/supplier, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+      waste:
+        - row_id: service_breakage
+          role: "Post-release broken borosilicate glass tube"
+          name: "Post-release broken borosilicate glass tube"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual post-release breakage by original cohort and water/contamination state; keep its inherited production vector visible in the service ledger without repeating it as a fresh manufacturing expenditure. Internal remelt is a separately paired transfer carrying that vector."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_service; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_service
+              source_ids:
+                - jrc-glass-bref-2013
+                - schott-duran-tubing
+            ranges: []
+        - row_id: carton_waste
+          role: "Discarded corrugated glass-tube transport carton"
+          name: "Discarded corrugated glass-tube transport carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "For this one carton, record actual discarded packaging, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: film_waste
+          role: "Discarded polyethylene glass-tube wrapping film"
+          name: "Discarded polyethylene glass-tube wrapping film"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "For this one film, record actual discarded packaging, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+        - row_id: pallet_waste
+          role: "Discarded wooden glass-tube transport pallet"
+          name: "Discarded wooden glass-tube transport pallet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "For this one pallet, record actual discarded packaging, tare mass and source/destination/cohort; retain separate empty, attached-WIP/FG and reusable opening/closing stock. Internal reuse cancels; it is neither a new purchase nor reference glass mass. Count-to-mass requires actual tare weighing by configuration, never assumed kg/item. All five directions reconcile in b_pack."
+          amount:
+            expression: "Read the sole stored section 8 row result from cp_pack; retain undivided raw records and actual conditional presence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - schott-duran-tubing
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_scope
+    applies_to: "method applicability"
+    rule: "Apply these allocation rules only to attributional cases where allocation is required under the declared study framework. First separate dedicated batches, product lines and services; use physical or virtual subdivision to assign exclusive materials and measured services. No free choice between system expansion and allocation is established by this PCR."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_causality
+    applies_to: "remaining shared exchanges"
+    rule: "For every genuinely inseparable shared exchange identify and quantify the determining physical causal relationship to each co-function. A shared meter may use measured actual duty, heat demand or material embodiment only where it causally determines that exchange. Mass, time or value alone is not automatically valid; different exchanges may require different physical relations. Preserve evidence and all non-selected relations."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_residual
+    applies_to: "residual multifunctional process only"
+    rule: "Only the residual exchanges left after dedicated assignment/virtual subdivision and determining physical causality may use contemporaneous real co-function market values in the same actual condition and amount at the common process gate. Derive gate values transparently if only downstream conditioned/packed/transported prices exist. State period currency state quantities evidence and sensitivity; do not use one downstream finished price for all functions, an arbitrary physical/economic choice or fixed percentages. Negative-value waste requires the applicable waste framework and cannot be assigned a fictional positive sale."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_returns
+    applies_to: "internal returns scrap and packaging"
+    rule: "Internal glass/dust/water/air/packaging transfers carry their original exchange vectors and cancel at the combined gate; they do not create an avoided-material credit or fresh production. An actual externally sold useful coproduct needs a verified function/status and separate quantity before allocation. Post-consumer waste-glass recycling and substitution credits are outside this virgin-feed manufacturing method and require their own framework."
+    source_ids:
+      - jrc-ilcd-2010
+      - jrc-glass-bref-2013
+  - rule_id: asset_manufacture_conservation
+    applies_to: "existing capital/reusable manufacture attribution"
+    rule: "Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_material
+      process_id: "batch"
+      flow_role: "whole chemicals and internal transfers"
+      record_type: "weighing receipts charge sheets stock assay"
+      raw_fields: "lot; supplier; whole supplied mass; assay; free moisture; hydrate/structural water; origin; dry solids; opening closing stocks; inherited vector; transfer counterpart"
+      collection_method: "Calibrated scales and representative chemical/moisture tests; reconcile every supplied ingredient separately. Internal assay/water is not a second procurement."
+      unit: "kg"
+      frequency: "each receipt charge stock closure and batch"
+      temporal_coverage: "complete manufacturing cohort including failure and carryover"
+      site_scope: "receiving batch and internal donor receiver"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration bills assays batch linkage and raw archive"
+    - protocol_id: cp_energy
+      process_id: "all"
+      flow_role: "electricity and each actual fuel"
+      record_type: "meters bills operating logs"
+      raw_fields: "meter and parent; start end integrated reading; true rate timestamp if rate; voltage supplier geography; fuel composition pressure temperature reference volume LHV; stage; campaign; standby cleanup failure; allocation evidence; original cohort"
+      collection_method: "Read integrated meters directly; integrate only true rates. Independently test real fuel LHV/composition and state. Reconcile parent/submeters and avoid electricity double count between utility production and consumption."
+      unit: "MJ; kWh; m3"
+      frequency: "continuous/log interval plus every start stop and closing read"
+      temporal_coverage: "whole furnace campaign contribution and observed service interval"
+      site_scope: "all stages with original-cohort attribution"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "meter calibration invoice reconciliation and causal worksheet"
+    - protocol_id: cp_balance
+      process_id: "all"
+      flow_role: "batch melt trim and elemental/physical gates"
+      record_type: "physical transfer and independent analysis"
+      raw_fields: "stage source destination; actual gross tare net mass; opening closing WIP/melt; free reaction retained water; Si B Na Al C H O plus actual N S Mo; gas inlet outlet; density state; inherited exchange vector"
+      collection_method: "Pair every internal transfer; independently assay materials/product/dust and gas/water destinations. Reconcile physical and element gates separately and report uncertainty and unknown residuals."
+      unit: "kg; actual gas m3"
+      frequency: "batch transfer and opening closing"
+      temporal_coverage: "same manufacture FG and combined gate periods"
+      site_scope: "all receiving emitting and retained-stock boundaries"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "independent analytical results closure sheets and uncertainty"
+    - protocol_id: cp_release
+      process_id: "draw_release"
+      flow_role: "unique first quality release"
+      record_type: "acceptance and calibrated weighing"
+      raw_fields: "unique release id; originating batch; specification revision; actual OD wall bore length and tests; first-release flag; gross tare net kg; temperature humidity moisture; rejection; original cohort"
+      collection_method: "Weigh bare cooled annealed stock tube with calibrated tare; link dimensional/chemical/surface tests to the same lot and de-duplicate release ids. Retest and dispatch are not first release; no item-to-kg assumption."
+      unit: "kg"
+      frequency: "every first-release event"
+      temporal_coverage: "one complete defined manufacturing cohort"
+      site_scope: "declared first-release gate"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "traceable calibration acceptance tests and duplicate-id review"
+    - protocol_id: cp_emission
+      process_id: "all"
+      flow_role: "each real chemical species and destination"
+      record_type: "monitoring speciation and reaction/element records"
+      raw_fields: "source stage; species and CAS if known; phase; compartment; integrated gas volume or rate timestamps; concentration basis; moisture; capture; actual chemical conversion; total B NOx SOx PM COD VOC indicators separately; residual; uncertainty"
+      collection_method: "Use method-matched speciation plus independently assayed reactive inputs and retained products; document actual reactions and separate free reaction structural water. Total physical and element closure cannot fabricate species. Apply actual gas-state conversions; integrated volume is not multiplied by time."
+      unit: "kg; m3; actual concentration unit"
+      frequency: "monitoring interval and every abnormal event"
+      temporal_coverage: "same cohort and actual abnormal/zero-output coverage"
+      site_scope: "all actual vents water outlets and solid captures"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "full laboratory methods raw volumes origin and compartment evidence"
+    - protocol_id: cp_utility
+      process_id: "utilities"
+      flow_role: "water air treatment and actual return"
+      record_type: "meters chemistry utility supply agreement stock"
+      raw_fields: "utility; fresh supply; opening closing installed circuit/receiver; pressure temperature humidity independent density; chemical whole formulation and assay; circulation; leakage; evaporation; condensate; external return and enthalpy; blowdown; supplier energy ownership; vector"
+      collection_method: "Meter actual supply/return; independently measure substance/state density; correct real installed stocks once. Internal circulation and reused condensate are paired and cancelled; chemical carrier water is counted inside the formulation once."
+      unit: "kg; m3; MJ"
+      frequency: "meter interval each makeup drain return and stock closure"
+      temporal_coverage: "manufacturing campaign and original-cohort services"
+      site_scope: "real utility interfaces including external Product returns"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration PVT chemistry enthalpy agreements and vector history"
+    - protocol_id: cp_charge
+      process_id: "all"
+      flow_role: "electrode refractory lubricant installed stock"
+      record_type: "installation maintenance removal and stock history"
+      raw_fields: "article/fluid identity; new receipt; cold spare; opening closing installed mass; configuration; actual service; topup; removed recovered leaked dissolved amount; same-period stock and inherited exchange vector by vintage"
+      collection_method: "Measure physical stocks and wear with maintenance records; follow each historical vector separately from glass WIP. Use measured service-equivalent consumption only when the same inventory is not corrected again. Add the actual species of every loss."
+      unit: "kg; actual service unit"
+      frequency: "each receipt installation maintenance removal and closure"
+      temporal_coverage: "whole actual remaining and consumed service scope"
+      site_scope: "equipment stocks independently from WIP"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "weighing maintenance actual lifetime/service and inherited-vector records"
+    - protocol_id: cp_waste
+      process_id: "all"
+      flow_role: "each solid or liquid waste and dust return"
+      record_type: "weighing analysis handover"
+      raw_fields: "origin cohort; chemistry; moisture; total mass; internal receiver; external destination; legal/physical status; actual function; retained vector; stock"
+      collection_method: "Weigh and analyse each real stream separately; pair returned dust and cullet; retain actual physical destination and treatment ownership, never assume coproduct/credit."
+      unit: "kg"
+      frequency: "each generation transfer and closing stock"
+      temporal_coverage: "whole manufacturing and service periods including failure"
+      site_scope: "all waste gates and internal receivers"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "handover receipts assays inventory and destination proof"
+    - protocol_id: cp_service
+      process_id: "services"
+      flow_role: "FG physical dispatch return and incremental service"
+      record_type: "cohort-linked stock movement and service logs"
+      raw_fields: "original Q and release id; opening closing FG; gross dispatch; customer return; original delivery reversal; breakage; actual incremental repair; each actual new material/water and removed glass/moisture; actual waste/emission destination; service interval; prior production vector and current service vector"
+      collection_method: "Reconcile lot-level physical FG independently from production Q. Follow returned original goods and repair increments to original cohorts and dispatch reversals, without creating production from deliveries/retests."
+      unit: "kg; actual service units"
+      frequency: "every movement and service event plus stock closure"
+      temporal_coverage: "declared observed post-release interval by original cohort"
+      site_scope: "warehouse dispatch and return gate"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "unique release shipment and return ids full history and burden-vector reconciliation"
+    - protocol_id: cp_pack
+      process_id: "services"
+      flow_role: "each whole packaging article each direction"
+      record_type: "purchase tare movement return repair waste stock"
+      raw_fields: "one packaging material/configuration; new supply; external return received; opening closing empty attached WIP/FG reusable; gross accompanying dispatch; return to external owner; waste; tare count; new/removed repair components; original cohort vector"
+      collection_method: "Weigh actual packaging separately from bare tubes; count only with measured configuration tare. Reconcile b_pack for each article and destination, cancelling internal reuse and preserving actual repair components/services."
+      unit: "kg; count"
+      frequency: "each purchase dispatch return repair disposal and stocktake"
+      temporal_coverage: "same declared original-cohort service interval"
+      site_scope: "empty attached and reusable packaging physical gates"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "tare calibration purchase receipts return notes repair and waste evidence"
+  calculation_rules:
+    - id: normalize_once
+      applies_to: "all inventory rows"
+      rule: "For Q_c > 0, result_j_c = A_j_c / Q_c exactly once. First convert original raw numerator units and actual gas/liquid states or integrate genuine rates; then perform evidenced allocation and disjoint raw/WIP/installed-charge historical-vector carryover. For manufacturing burden/consumption numerators, A_j_c is the first-release transfer vector B_j_c^Q: attributable real additions plus opening minus closing unreleased raw/WIP/melt and unassigned installed/spare service vectors, after traced assignment to any other actual function. First-released FG, including held closing FG, is already in B_j_c^Q and is never subtracted from it. Do not correct already measured net consumption again. For each exchange the FG history ledger is opening FG vector + B_j_c^Q + actual return at original dispatch vector + real incremental service additions = closing FG vector + gross dispatch vector + other traced removals/destinations. Service burden A_j_c includes every actually performed original-cohort service increment; opening/closing correction applies only to disjoint unconsumed or unassigned service/charge stocks. Service already performed on that cohort remains included even if the serviced tube stays in closing FG, whose trace vector is retained without subtracting it from A_j_c. Original manufacture is preserved but not added again. Q_c remains the original first-release kg after returns, repair and wet/dry changes. Cancel B_j_c^Q and Q_c as internal transfers in combined history/physical gates, retaining actual external inputs/returns, closing stocks, gross dispatch and other actual exits. For manufacturing material-input cards, A_j_c is attributable whole-supply withdrawal/consumption with the stated disjoint stock correction and its inherited upstream vector; cp_material still preserves gross purchase receipts separately, so unused procurement is not all consumed in this cohort. Explicit packaging-purchase, internal-transfer, gross-dispatch, external-return and waste movement cards use actual physical movement as A_j_c and keep burden-consumption vectors separately. Packaging upstream burdens follow actual consumption/service and the retained vectors, not every repeated returned physical receipt; unused stock does not reduce a recorded gross purchase or gross shipment movement. Internal transfers cancel and no original production burden is added a second time. All cards and aggregation read this stored result; collection never divides raw records. At Q_c = 0 preserve every real load and issue no unit result."
+      inputs:
+        - A_j_c
+        - Q_c
+        - original_cohort
+        - measurement_state
+        - vector_history
+      output: "result_j_c"
+      source_ids:
+        - jrc-glass-bref-2013
+        - schott-hot-forming
+        - schott-duran-tubing
+        - jrc-ilcd-2010
+    - id: asset_manufacture_share
+      applies_to: "existing capital/reusable manufacture attribution"
+      rule: "For each included original asset manufacture vector B, f_current = u_current / D only after the persistent ledger verifies the supported whole installed-service denominator, all beneficiaries and prior assigned shares. Attribute f_current * B once to the actual beneficiary before the existing single reference normalization. Check prior_shares + all current/new beneficiary shares <= 1; carry the remaining original balance. Capacity revisions reconcile the historical ledger. Full physical asset/packaging mass and actual gross stocks/returns never receive f_current. Unknown D or history leaves the final attributed result unavailable, without suppressing actual repair/replacement/service burdens."
+      inputs:
+        - asset_id
+        - original_B
+        - u_current
+        - D
+        - historical_beneficiaries
+        - prior_shares
+        - capacity_evidence
+      output: "conserved attributed manufacture vector"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_primary
+      applies_to: "all foreground records"
+      requirement: "Use real primary records for the declared site period and cohort with calibration raw archive coverage and independent analytical uncertainty. Missing future values are collection obligations; unknown is not zero or a pass."
+      evidence: "meters scales full lab reports and coverage ledger"
+    - id: dq_identity
+      applies_to: "every UUID and supplier"
+      requirement: "Apply all native card restrictions, exact physical chemistry/form/route/media/type and unit chain before actual linkage; classification or an exit0 receipt alone does not prove applicability. Preserve explicit substitutions and unresolved auxiliary identities; no invented equivalence or density."
+      evidence: "complete native records supplier assays route and unit references"
+    - id: dq_boundary
+      applies_to: "physical manufacturing FG combined and packaging gates"
+      requirement: "Retain distinct matching-period physical and burden ledgers, every inherited vector, failed/zero-output interval and missing-species uncertainty. No one-residual two-unknown fit; data from another furnace family or proprietary product does not fill the gap."
+      evidence: "signed balance and history worksheets source limitations"
+    - id: dq_allocation
+      applies_to: "shared and multifunctional operations"
+      requirement: "Document subdivision determining physical causality and any genuinely residual same-gate market-value step; report causal evidence coverage uncertainty and sensitivity. No fixed shares or automatic credits."
+      evidence: "ILCD method context and actual allocation records"
+validation_rules:
+  - rule_id: v_identity
+    applies_to: "reference and route"
+    rule: "Declare every Required qualifier and satisfy the complete narrow route and native reference restrictions; waste sorting, quartz, sheet routes and downstream formed articles cannot resolve as this output."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-glass-bref-2013
+      - schott-hot-forming
+      - schott-duran-tubing
+  - rule_id: v_q
+    applies_to: "first release and FG"
+    rule: "The selected Product output row is finished with 1 kg net bare first-release tube. Q deduplicates release events and retains failures/zero output; FG, gross dispatch, returns and repair increments obey b_release/b_service and never create another Q."
+    source_ids:
+      - jrc-glass-bref-2013
+      - schott-duran-tubing
+  - rule_id: v_once
+    applies_to: "every numerator"
+    rule: "Undivided raw records convert states/units/rates and allocate before normalize_once; every card and aggregation reads the same one stored result. Q=0 retains actual loads without a unit value; a failed query or unknown relation cannot become no-hit or pass."
+    source_ids:
+      - jrc-glass-bref-2013
+      - jrc-ilcd-2010
+  - rule_id: v_mass_species
+    applies_to: "full physical and chemical gates"
+    rule: "Reconcile independent total mass and each relevant element; distinguish supplied chemical from oxide equivalent and free/reaction/phase/structural water. Retain every actual species/destination and unknown remainder. NOx/COD/VOC/total B are indicators, not arbitrary molecular masses."
+    source_ids:
+      - jrc-glass-bref-2013
+  - rule_id: v_stock
+    applies_to: "WIP and non-WIP stocks"
+    rule: "Opening/closing raw glass/melt WIP FG and installed/spare electrode/refractory/fluid/water/air or other actual charge records preserve independent physical stocks and exchange-specific inherited vectors. Manufacture closing excludes first-released FG, whose manufacturing vector remains in B_j_c^Q even when held. FG services retain original-dispatch reversals and actual repair additions/removals against original Q; combined gates cancel internal release transfers. Consumption-equivalent accounting and stock correction may not both consume the same stock."
+    source_ids:
+      - jrc-glass-bref-2013
+      - jrc-ilcd-2010
+  - rule_id: v_pack
+    applies_to: "every packaging article"
+    rule: "All five physical movement directions and each opening/closing empty attached reusable stock reconcile by b_pack. Gross physical shipments control accompanying packages; internal reuse is not new purchase, tube Q or credit."
+    source_ids:
+      - schott-duran-tubing
+      - jrc-ilcd-2010
+  - rule_id: v_allocation
+    applies_to: "method and source traceability"
+    rule: "Each cited source resolves to its full source record, keeps actual scope/countercontext and supports the stated rule. ILCD allocation remains limited to the declared attributional case and full hierarchy; engineering checks do not establish scientific approval, translation review, mapping or publication."
+    source_ids:
+      - jrc-ilcd-2010
+      - jrc-glass-bref-2013
+      - schott-hot-forming
+      - schott-duran-tubing
+      - unsd-cpc3-2025
+  - rule_id: validate_asset_manufacture_conservation
+    applies_to: "existing capital/reusable manufacture attribution"
+    rule: "For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Upstream unworked tube manufacturing input only when actual grade route stock state and boundary match"
+  allowed_use: "Declared narrow boric-acid batch electric-melting Danner-drawing manufacture at first release, with separate observed original-cohort service account"
+  excluded_use: "Exclude waste-glass sorting/cleaning without remelting, purchased finished tube repacking, a purchased premelt/redraw-only start, primary quartz/fused-silica tubes, soda-lime tubes, optical blanks, rods/balls/microspheres, float/cast/rolled/drawn sheets, glass fibre, deliberate coloured/lead/fluoride-containing formulations, Vello/down/up-draw routes, normal fossil-fired melting with electric boost, and subsequent end forming, fire-polishing, grinding, drilling, coating, tempering, lamination, ampoule/vial or laboratory-article manufacture. A real different batch ingredient, fuel, package or auxiliary requires an additional specific atomic exchange and reassessment of applicability, never omission or a zero/other bundle."
+  required_metadata: "All section3 qualifiers plus source/PCR identity boundary inventory coverage actual supply/used-state compatibility provider selection allocation and update date"
+  required_quality_disclosure: "Raw record and speciation coverage; open unknowns; ordinary unresolved auxiliary UUIDs; manufacturing versus service boundary; installed stock/history and packaging closure; source countercontext and actual allocation evidence"
+  update_trigger: "Composition supply state furnace or drawing route change; material utility/emission-control or package change; actual first-release specification change; boundary/stocks/returns/allocation or representative period change"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version3.0 Explanatory Notes, 30June2025, PDF p180 and adjacent37112–37115 entries; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Classification scope and tube/sheet/scrap distinctions only; no manufacturing or LCA allocation authority."
+  - id: "jrc-glass-bref-2013"
+    type: "official_guidance"
+    reference: "European Commission JRC, Best Available Techniques Reference Document for the Manufacture of Glass, EUR25786EN,2013, DOI10.2791/69502; sections2.1,2.3.4–2.3.5,2.8,3.7 and4.2; https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/GLS_Adopted_03_2012_0.pdf"
+    used_for: "Complete raw-material/electric-melting/Danner route and utility/emission/residue context; historical Tables2.8/3.34 are countercontext only, not transferred numerical recipe energy emission or allocation rules."
+  - id: "schott-hot-forming"
+    type: "extension_guidance"
+    reference: "SCHOTT, Glass Melting and Hot Forming, complete publisher HTML snapshot accessed2026-10-20, Glass Manufacture and Tube drawing sections with adjacent down/up-draw rolled and microfloat alternatives; https://www.schott.com/en-sg/expertise/glass-melting-and-hot-forming"
+    used_for: "Manufacturer corroboration of batch melting refining conditioning Danner mandrel-air drawing and annealing; route synthesis only, not a common factory recipe or fuel inventory."
+  - id: "schott-duran-tubing"
+    type: "handbook"
+    reference: "SCHOTT, DURAN Tubing rods and capillaries made of borosilicate glass3.3, retained publisher brochure accessed2026-10-20, PDF spreads4,5,8 (printed6–9 and14–15); https://www.schott.com/-/media/project/onex/products/d/duran-glass-tubing/downloads/datasheet/schott_duran_brochure_gb_final.pdf?rev=728c283d657c45f49f9d2464097f2b89"
+    used_for: "Real unworked tube quality/traceability and carton/foil/wood packing variants; dimension compatibility and downstream strength test limitations. No density dimensions performance reannealing cycle or certification transferred; same publisher as schott-hot-forming."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "European Commission JRC, ILCD Handbook General guide for LCA Detailed guidance, first edition March2010, sections7.9.2–7.9.3, PDFpp275–286 including printed255,257–258,264,266 and full context; https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf"
+    used_for: "Only declared attributional allocation-required cases: dedicated/virtual subdivision, exchange-specific determining physical causality, genuinely residual same-condition common-gate market values; no free allocation/substitution choice or waste credit."
+  - id: "us-borax-optibor-2026"
+    type: "handbook"
+    reference: "U.S.Borax/RioTinto, Optibor Product Data Sheet Orthoboric Acid, actual publisher footer8/2026, complete four-page original accessed2026-10-20, pp1,3–4; https://www.borax.com/BoraxCorp/media/Borax-Main/Resources/Data-Sheets/optibor-boric-acids.pdf?ext=.pdf"
+    used_for: "H3BO3 glass-feed identity and stepwise thermal dehydration via HBO2 to B2O3; theoretical oxide/water composition versus free moisture and incomplete conversion. No supplier assay fraction bulk density process setpoint or emitted species amount transferred."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3a828efe1a058f70eb83bdb59212bb9e68c5555cacd0d7e45238b65cad939433"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8789"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8789
+          line: 62
+          column: 1
+        end:
+          offset: 15425
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Individually supplied virgin silica sand H3BO3 soda ash alumina and each real separate fining/oxidising chemical at the receiving gate |\n| starting_condition_role | Full batch-to-tube manufacturing input; upstream extraction/chemical production and real inbound transport remain linked |\n| product_classification_scope | CPC3.0:37111 unworked borosilicate tube subset; other glass intermediates and waste-glass treatment not generalized |\n| recursive_input_rule | Own same-composition cullet/dust transfers retain origin and inherited vector and cancel; purchased sorted cullet or premelt cannot silently replace virgin-batch manufacturing |\n| upstream_dataset_requirement | Match whole supplied composition form processing route geography period and actual utility interface; retain every native restriction before provider linkage |\n| disclosure | Report manufacturing first-release Q and its physical gate separately from observed original-cohort service FG/gross-dispatch and packaging gates with all stocks and vectors |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_route | applicability | Use the complete section1 manufacture route. Record upstream extraction/production and real transport of whole purchased materials and utilities with appropriate providers, not just received tube packaging. Internal batches/melt/cullet/air/water/electricity transfers retain vectors and cancel once at the combined gate. Supplier substitution never proves compatibility. | jrc-glass-bref-2013; schott-hot-forming |\n| b_release | manufacturing and FG gates | Q is net kg of newly first-quality-released bare tube. Include opening/closing glass WIP and melt with inherited exchange vectors and every failed batch zero-output trial start-stop holding idle cleaning and rework load. Q already includes the same cohort closing FG; do not add closing FG to manufacturing production. The complete manufacturing physical gate includes opening raw material, WIP/melt and installed/spare material stocks plus actual external receipts = Q plus the corresponding closing unreleased raw/WIP/melt and installed/spare stocks plus all real external exits. Newly first-released closing FG is outside that manufacturing closing term and its full manufacturing exchange vector remains assigned to Q. Include reactive and bulk-gas inputs/releases where applicable; pair substage net withdrawals separately and never mix gross receipts with stock-corrected consumption. | jrc-glass-bref-2013; schott-duran-tubing |\n| b_service | post-release service account | Keep actual original-cohort packing storage handling dispatch return inspection and incremental repair/breakage loads in a separate service account normalized to that original Q and observed interval. Track opening FG + newly released tube + actual customer-return receipts + each real service material/water input = closing FG + gross physical dispatch + actual scrap/other physical exits and species releases. Reconcile actual wet/dry tube changes, added water/material and removed glass/moisture independently; add each real exchange as a specific row and retain unworked-tube applicability. Return receipt or retest is not new Q. Preserve original-dispatch reversal, prior production vector and actual incremental repair vector; no complete return-cohort result with unknown history. Cancel internal first release Q when combining manufacturing and service physical gates; do not duplicate original production burdens. | schott-duran-tubing; jrc-ilcd-2010 |\n| b_charge | non-WIP stocks and services | Independently retain installed and spare electrodes refractories lubricant circuit water air receivers and any actually present process/refrigerant charge, with opening/closing physical stocks and each exchange-specific inherited historical vector. Actual measured consumption/service-equivalent accounting may replace a stock equation only on the same scope and without a second stock correction. New purchases physical receipt and installed consumption are different ledgers. For actual chillers steam boilers or other additional equipment add their true atomic exchanges; never presume they exist or erase them by a zero. | jrc-glass-bref-2013 |\n| b_pack | each packaging article separately | For each carton, PE film and wooden pallet: opening empty + opening attached WIP/FG + opening reusable + new purchase + external return received = closing empty + closing attached WIP/FG + closing reusable + packaging accompanying gross physical outward shipment + return to external owner + waste. All terms use the same measured physical mass/configuration; each packaging form, part and destination is separate. Internal reuse cancels and does not create another purchase, net tube Q or automatic coproduct/credit. Actual packaging repair needs the real new component, removed old component, processing energy and their historical vectors. | schott-duran-tubing; jrc-ilcd-2010 |\n| b_species | chemical and physical completeness | Independently reconcile total physical mass and relevant Si B Na Al C H O and actual N S Mo element balances, including atmospheric/reactive gases and each external water destination. Melting emission cards are a shared site species ledger across all included emitting stages: retain disjoint source-stage subaccounts for furnace, Danner/muffle, lehr, cleaning and service releases and assign actual ownership before aggregation. Utility water vapour and bulk carrier-gas exits remain disjoint physical quantities. One residual cannot determine two unknowns; total B/NOx-as-NO2/SOx/COD/VOC/PM is not proof of molecular mass. Add each other actual substance, carrier gas, material, package, waste or return as a specific atomic row before dataset completion; unexplained residuals remain unknown, never other/zero. | jrc-glass-bref-2013 |\n| b_boric_reaction | boric-acid conversion and water destinations | The supported thermal pathway is H3BO3 → HBO2 + H2O, followed by 2 HBO2 → B2O3 + H2O. The net 2 H3BO3 → B2O3 + 3 H2O is only a complete-dehydration relationship, not a measured yield or purchased free-water quantity. Use assayed feed and independently determined conversion/retention and captured/emitted species; distinguish incomplete HBO2 retention from B2O3 retained in glass and actual boron volatilization. Keep free moisture, reaction water, hydrate/structural water and phase destinations separate. Do not infer both boron loss and water from one mass residual. | jrc-glass-bref-2013; us-borax-optibor-2026 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 378
+              line: 10
+              column: 1
+            end:
+              offset: 447
+              line: 10
+              column: 70
+          text: "# Electrically melted Danner-drawn unworked borosilicate glass tubing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8789
+              line: 62
+              column: 1
+            end:
+              offset: 8810
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_93524"
+      family: "allocation"
+      span:
+        start:
+          offset: 93524
+          line: 1238
+          column: 1
+        end:
+          offset: 98504
+          line: 1248
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_scope | method applicability | Apply these allocation rules only to attributional cases where allocation is required under the declared study framework. First separate dedicated batches, product lines and services; use physical or virtual subdivision to assign exclusive materials and measured services. No free choice between system expansion and allocation is established by this PCR. | jrc-ilcd-2010 |\n| a_causality | remaining shared exchanges | For every genuinely inseparable shared exchange identify and quantify the determining physical causal relationship to each co-function. A shared meter may use measured actual duty, heat demand or material embodiment only where it causally determines that exchange. Mass, time or value alone is not automatically valid; different exchanges may require different physical relations. Preserve evidence and all non-selected relations. | jrc-ilcd-2010 |\n| a_residual | residual multifunctional process only | Only the residual exchanges left after dedicated assignment/virtual subdivision and determining physical causality may use contemporaneous real co-function market values in the same actual condition and amount at the common process gate. Derive gate values transparently if only downstream conditioned/packed/transported prices exist. State period currency state quantities evidence and sensitivity; do not use one downstream finished price for all functions, an arbitrary physical/economic choice or fixed percentages. Negative-value waste requires the applicable waste framework and cannot be assigned a fictional positive sale. | jrc-ilcd-2010 |\n| a_returns | internal returns scrap and packaging | Internal glass/dust/water/air/packaging transfers carry their original exchange vectors and cancel at the combined gate; they do not create an avoided-material credit or fresh production. An actual externally sold useful coproduct needs a verified function/status and separate quantity before allocation. Post-consumer waste-glass recycling and substitution credits are outside this virgin-feed manufacturing method and require their own framework. | jrc-ilcd-2010; jrc-glass-bref-2013 |\n| asset_manufacture_conservation | existing capital/reusable manufacture attribution | Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 378
+              line: 10
+              column: 1
+            end:
+              offset: 447
+              line: 10
+              column: 70
+          text: "# Electrically melted Danner-drawn unworked borosilicate glass tubing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 93524
+              line: 1238
+              column: 1
+            end:
+              offset: 93564
+              line: 1238
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_113748"
+      family: "validation"
+      span:
+        start:
+          offset: 113748
+          line: 1285
+          column: 1
+        end:
+          offset: 117296
+          line: 1298
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | reference and route | Declare every Required qualifier and satisfy the complete narrow route and native reference restrictions; waste sorting, quartz, sheet routes and downstream formed articles cannot resolve as this output. | unsd-cpc3-2025; jrc-glass-bref-2013; schott-hot-forming; schott-duran-tubing |\n| v_q | first release and FG | The selected Product output row is finished with 1 kg net bare first-release tube. Q deduplicates release events and retains failures/zero output; FG, gross dispatch, returns and repair increments obey b_release/b_service and never create another Q. | jrc-glass-bref-2013; schott-duran-tubing |\n| v_once | every numerator | Undivided raw records convert states/units/rates and allocate before normalize_once; every card and aggregation reads the same one stored result. Q=0 retains actual loads without a unit value; a failed query or unknown relation cannot become no-hit or pass. | jrc-glass-bref-2013; jrc-ilcd-2010 |\n| v_mass_species | full physical and chemical gates | Reconcile independent total mass and each relevant element; distinguish supplied chemical from oxide equivalent and free/reaction/phase/structural water. Retain every actual species/destination and unknown remainder. NOx/COD/VOC/total B are indicators, not arbitrary molecular masses. | jrc-glass-bref-2013 |\n| v_stock | WIP and non-WIP stocks | Opening/closing raw glass/melt WIP FG and installed/spare electrode/refractory/fluid/water/air or other actual charge records preserve independent physical stocks and exchange-specific inherited vectors. Manufacture closing excludes first-released FG, whose manufacturing vector remains in B_j_c^Q even when held. FG services retain original-dispatch reversals and actual repair additions/removals against original Q; combined gates cancel internal release transfers. Consumption-equivalent accounting and stock correction may not both consume the same stock. | jrc-glass-bref-2013; jrc-ilcd-2010 |\n| v_pack | every packaging article | All five physical movement directions and each opening/closing empty attached reusable stock reconcile by b_pack. Gross physical shipments control accompanying packages; internal reuse is not new purchase, tube Q or credit. | schott-duran-tubing; jrc-ilcd-2010 |\n| v_allocation | method and source traceability | Each cited source resolves to its full source record, keeps actual scope/countercontext and supports the stated rule. ILCD allocation remains limited to the declared attributional case and full hierarchy; engineering checks do not establish scientific approval, translation review, mapping or publication. | jrc-ilcd-2010; jrc-glass-bref-2013; schott-hot-forming; schott-duran-tubing; unsd-cpc3-2025 |\n| validate_asset_manufacture_conservation | existing capital/reusable manufacture attribution | For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 378
+              line: 10
+              column: 1
+            end:
+              offset: 447
+              line: 10
+              column: 70
+          text: "# Electrically melted Danner-drawn unworked borosilicate glass tubing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 113748
+              line: 1285
+              column: 1
+            end:
+              offset: 113770
+              line: 1285
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_route"
+      identity_kind: "explicit"
+      unit_id: "normative_8789"
+      source_span:
+        start:
+          offset: 10000
+          line: 77
+          column: 1
+        end:
+          offset: 10442
+          line: 77
+          column: 443
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_release"
+      identity_kind: "explicit"
+      unit_id: "normative_8789"
+      source_span:
+        start:
+          offset: 10443
+          line: 78
+          column: 1
+        end:
+          offset: 11421
+          line: 78
+          column: 979
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_service"
+      identity_kind: "explicit"
+      unit_id: "normative_8789"
+      source_span:
+        start:
+          offset: 11422
+          line: 79
+          column: 1
+        end:
+          offset: 12428
+          line: 79
+          column: 1007
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_charge"
+      identity_kind: "explicit"
+      unit_id: "normative_8789"
+      source_span:
+        start:
+          offset: 12429
+          line: 80
+          column: 1
+        end:
+          offset: 13120
+          line: 80
+          column: 692
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_pack"
+      identity_kind: "explicit"
+      unit_id: "normative_8789"
+      source_span:
+        start:
+          offset: 13121
+          line: 81
+          column: 1
+        end:
+          offset: 13849
+          line: 81
+          column: 729
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "b_species"
+      identity_kind: "explicit"
+      unit_id: "normative_8789"
+      source_span:
+        start:
+          offset: 13850
+          line: 82
+          column: 1
+        end:
+          offset: 14738
+          line: 82
+          column: 889
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "b_boric_reaction"
+      identity_kind: "explicit"
+      unit_id: "normative_8789"
+      source_span:
+        start:
+          offset: 14739
+          line: 83
+          column: 1
+        end:
+          offset: 15423
+          line: 83
+          column: 685
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_93524"
+      source_span:
+        start:
+          offset: 93637
+          line: 1242
+          column: 1
+        end:
+          offset: 94045
+          line: 1242
+          column: 409
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_causality"
+      identity_kind: "explicit"
+      unit_id: "normative_93524"
+      source_span:
+        start:
+          offset: 94046
+          line: 1243
+          column: 1
+        end:
+          offset: 94539
+          line: 1243
+          column: 494
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_93524"
+      source_span:
+        start:
+          offset: 94540
+          line: 1244
+          column: 1
+        end:
+          offset: 95243
+          line: 1244
+          column: 704
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_returns"
+      identity_kind: "explicit"
+      unit_id: "normative_93524"
+      source_span:
+        start:
+          offset: 95244
+          line: 1245
+          column: 1
+        end:
+          offset: 95784
+          line: 1245
+          column: 541
+    - pointer: "/allocation_rules/4"
+      rule_id: "asset_manufacture_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_93524"
+      source_span:
+        start:
+          offset: 95785
+          line: 1246
+          column: 1
+        end:
+          offset: 98502
+          line: 1246
+          column: 2718
+    - pointer: "/validation_rules/0"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_113748"
+      source_span:
+        start:
+          offset: 113843
+          line: 1289
+          column: 1
+        end:
+          offset: 114164
+          line: 1289
+          column: 322
+    - pointer: "/validation_rules/1"
+      rule_id: "v_q"
+      identity_kind: "explicit"
+      unit_id: "normative_113748"
+      source_span:
+        start:
+          offset: 114165
+          line: 1290
+          column: 1
+        end:
+          offset: 114490
+          line: 1290
+          column: 326
+    - pointer: "/validation_rules/2"
+      rule_id: "v_once"
+      identity_kind: "explicit"
+      unit_id: "normative_113748"
+      source_span:
+        start:
+          offset: 114491
+          line: 1291
+          column: 1
+        end:
+          offset: 114816
+          line: 1291
+          column: 326
+    - pointer: "/validation_rules/3"
+      rule_id: "v_mass_species"
+      identity_kind: "explicit"
+      unit_id: "normative_113748"
+      source_span:
+        start:
+          offset: 114817
+          line: 1292
+          column: 1
+        end:
+          offset: 115179
+          line: 1292
+          column: 363
+    - pointer: "/validation_rules/4"
+      rule_id: "v_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_113748"
+      source_span:
+        start:
+          offset: 115180
+          line: 1293
+          column: 1
+        end:
+          offset: 115815
+          line: 1293
+          column: 636
+    - pointer: "/validation_rules/5"
+      rule_id: "v_pack"
+      identity_kind: "explicit"
+      unit_id: "normative_113748"
+      source_span:
+        start:
+          offset: 115816
+          line: 1294
+          column: 1
+        end:
+          offset: 116115
+          line: 1294
+          column: 300
+    - pointer: "/validation_rules/6"
+      rule_id: "v_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_113748"
+      source_span:
+        start:
+          offset: 116116
+          line: 1295
+          column: 1
+        end:
+          offset: 116567
+          line: 1295
+          column: 452
+    - pointer: "/validation_rules/7"
+      rule_id: "validate_asset_manufacture_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_113748"
+      source_span:
+        start:
+          offset: 116568
+          line: 1296
+          column: 1
+        end:
+          offset: 117294
+          line: 1296
+          column: 727
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8789"
+      source_span:
+        start:
+          offset: 8789
+          line: 62
+          column: 1
+        end:
+          offset: 8810
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8789"
+      source_span:
+        start:
+          offset: 8838
+          line: 66
+          column: 1
+        end:
+          offset: 9927
+          line: 73
+          column: 191
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_93524"
+      source_span:
+        start:
+          offset: 93524
+          line: 1238
+          column: 1
+        end:
+          offset: 93564
+          line: 1238
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_113748"
+      source_span:
+        start:
+          offset: 113748
+          line: 1285
+          column: 1
+        end:
+          offset: 113770
+          line: 1285
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3a828efe1a058f70eb83bdb59212bb9e68c5555cacd0d7e45238b65cad939433"
+  generated_content_sha256: "sha256:4a7bcb71a905041c71ae603d5c6ef0e1f5edf5b9c439cd7e62306864d9eab390"

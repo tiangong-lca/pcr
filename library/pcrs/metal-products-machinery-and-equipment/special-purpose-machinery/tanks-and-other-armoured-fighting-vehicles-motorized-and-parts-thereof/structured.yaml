@@ -1,10 +1,916 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "44710"
-  title: "Tanks and other armoured fighting vehicles, motorized, and parts thereof"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.tanks-and-other-armoured-fighting-vehicles-motorized-and-parts-thereof"
+  classification_refs: "CPC 3.0:44710; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md"
+  covered_products: "Environmental foreground account for surface finishing of one supplied new complete uncoated non-live motorized armoured vehicle. The factory receives a physically complete unit, records its procurement gate and actual environmental configuration identity, attributes actual conditional cleaning and supplied coating consumption, environmental-control electricity, water, collected wastes and measured releases, then records environmental quality acceptance, independent complete net mass and dispatch. Earlier vehicle and component construction is upstream. This PCR specifies environmental accounting and general metrology only; it provides no vehicle or weapon design, manufacture parameters, assembly sequence, functional details or performance optimization."
+  excluded_products: "Exclude parts-only manufacture or component/weapon integration, design or ballistic/functional testing, armour specifications and operating instructions, ammunition and energetic payload, operation, fuel consumption in service, transport service, refurbishment, dismantling and disposal. Product M excludes external packaging, temporary test/support equipment, operational fuel and live/test payload. This foreground starts with a whole supplied vehicle and is not all vehicle manufacture or complete cradle-to-gate. Any actual additional manufacturing route requires independent applicability and safe evidence review rather than inferred operations."
+  representative_product: "One supplied complete new non-live motorized vehicle at the finishing factory gate; actual environmental configuration declared, no technical design information."
+  production_route: "Incoming environmental ledger and conditional cleaning; Actual surface-finishing environmental ledger; Environmental acceptance, independent net mass and dispatch"
+  market_state: "New complete environmentally accepted surface-finished vehicle, external packaging separate."
+functional_unit:
+  what: "Environmental foreground manufacture-stage surface finishing of one supplied complete vehicle."
+  how_much: "1kg accepted complete net vehicle output using independent actual M kg per same-configuration vehicle, not paint mass or pooled parts."
+  how_well: "Complete declared non-live supplied configuration, environmental batch/SDS identity and stock/waste closure, original net mass and procurement boundary accepted under current environmental quality plan. No functional/protection performance claim."
+  how_long_or_cycle: "One factory finishing acceptance and dispatch cycle; no service life."
+  reference_flow_link: "finished_machine"
+system_boundary:
+  rules:
+    - rule_id: boundary_environment
+      applies_to: "all processes"
+      rule: "Environmental procurement, energy, water, chemical and waste ledgers only. No weapon/vehicle assembly tutorial, technical parameters, protection criteria, function or operating details enter this PCR. Actual additional operations cannot be assumed from historical EA."
+      source_ids:
+        - air-environment
+        - water-environment
+        - waste-environment
+    - rule_id: boundary_water
+      applies_to: "cleaning_effluent"
+      rule: "Municipal supply, collected industrial effluent, treatment outputs and actual environmental release are different exchanges. EPA overview applicability depends on actual sector/route/direct discharge; no universal limit prescribed."
+      source_ids:
+        - discharge-environment
+boundary_abstraction:
+  declared_starting_condition: "Environmental foreground account for surface finishing of one supplied new complete uncoated non-live motorized armoured vehicle. The factory receives a physically complete unit, records its procurement gate and actual environmental configuration identity, attributes actual conditional cleaning and supplied coating consumption, environmental-control electricity, water, collected wastes and measured releases, then records environmental quality acceptance, independent complete net mass and dispatch. Earlier vehicle and component construction is upstream. This PCR specifies environmental accounting and general metrology only; it provides no vehicle or weapon design, manufacture parameters, assembly sequence, functional details or performance optimization."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "CPC3.0:44710; complete non-live vehicle only, no parts pool"
+  recursive_input_rule: "Incoming whole vehicle manufacture remains upstream; no engine, armour, weapon or component manufacture invented locally. Match supplier complete-unit content/gate and avoid duplicate upstream components or retained fluid."
+  upstream_dataset_requirement: "Before extension require actual supplied whole-unit identity/state, upstream inventory scope, electricity voltage, supplied coating/cleaner SDS, transport and treatment destination. Unknowns disclosed, no complete cradle-to-gate claim."
+  disclosure: "Exclude parts-only manufacture or component/weapon integration, design or ballistic/functional testing, armour specifications and operating instructions, ammunition and energetic payload, operation, fuel consumption in service, transport service, refurbishment, dismantling and disposal. Product M excludes external packaging, temporary test/support equipment, operational fuel and live/test payload. This foreground starts with a whole supplied vehicle and is not all vehicle manufacture or complete cradle-to-gate. Any actual additional manufacturing route requires independent applicability and safe evidence review rather than inferred operations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Complete new non-live motorized armoured fighting vehicle at surface-finishing acceptance"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "environmental product/configuration ID and serial"
+    - "complete supplied non-live state"
+    - "received versus finished net mass and retained coating/fluids convention"
+    - "supplier gate and transport boundary"
+    - "individual formulation SDS/batch/state and waste destination"
+    - "actual site/period/meter voltage"
+    - "same-configuration accepted count and rejects/rework"
+    - "original whole-unit calibrated net weighing and independent mass closure"
+    - "optional pollutant CAS/medium/post-control method/uncertainty"
+    - "upstream/flow gaps and pending scientific review"
+    - "Non-operational manufacturer/procurement HS8710 purpose determination"
+    - "whole-unit identity"
+    - "ownership/production-account and finished physical-product acceptance"
+    - "no design or weapon-performance details."
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass."
+  - id: electricity_energy
+    applies_to: "prepare_power; finish_power; dispatch_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Meter actual kWh and multiply by3.6MJ/kWh; record original meter uncertainty and attribution."
+process_map:
+  - id: prepare
+    name: "Incoming environmental ledger and conditional cleaning"
+    inclusion: "required"
+    inclusion_condition: "Receive one physically complete uncoated unit; record whole-unit identity and procurement boundary without internal functional details. Cleaning exchanges only if actual."
+    role: "foreground_manufacturing"
+    quantitative_reference: "1kg complete accepted vehicle; conditional exchanges only when actual"
+  - id: finish
+    name: "Actual surface-finishing environmental ledger"
+    inclusion: "required"
+    inclusion_condition: "Attribute actual supplied formulations, environmental utilities, wastes and species-specific post-control releases without prescribing coating recipes, parameters or protective performance."
+    role: "foreground_manufacturing"
+    quantitative_reference: "1kg complete accepted vehicle; conditional exchanges only when actual"
+  - id: dispatch
+    name: "Environmental acceptance, independent net mass and dispatch"
+    inclusion: "required"
+    inclusion_condition: "Reconcile accepted same-configuration count, material/waste/utility balances and independent whole net M before external packaging. No functional or operational test specification."
+    role: "foreground_manufacturing"
+    quantitative_reference: "1kg complete accepted vehicle; conditional exchanges only when actual"
+process_inventory:
+  - id: prepare
+    label: "Incoming environmental ledger and conditional cleaning"
+    inputs:
+      product:
+        - row_id: incoming_vehicle
+          role: "Supplied complete uncoated non-live motorized armoured fighting vehicle"
+          name: "Supplied complete uncoated non-live motorized armoured fighting vehicle"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One actual whole new incoming unit. Prior construction entirely upstream; environmental configuration ID and original net mass only, no technical or functional detail."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_prepare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prepare
+              source_ids: []
+            ranges: []
+        - row_id: water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual municipal cleaning makeup measured kg. Technosphere supply, not water resource or contaminated discharge."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_prepare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prepare
+              source_ids: []
+            ranges: []
+        - row_id: cleaner
+          role: "Single supplied aqueous industrial cleaning formulation"
+          name: "Single supplied aqueous industrial cleaning formulation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual identified supplier batch/SDS formulation, received kg and stock closure. Separate distinct supplied chemicals; no composition or dilution instruction."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_prepare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prepare
+              source_ids: []
+            ranges: []
+        - row_id: prepare_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual below1kV metered environmental-stage demand. No rated equipment power or weapon functional test consumption inferred; attributable environmental utilities only."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_prepare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prepare
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: cleaning_effluent
+          role: "Collected aqueous cleaning effluent sent to industrial treatment"
+          name: "Collected aqueous cleaning effluent sent to industrial treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one measured contaminated liquid stream with analytical identity and documented treatment recipient, kg. No assumed direct water discharge."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_prepare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prepare
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: finish
+    label: "Actual surface-finishing environmental ledger"
+    inputs:
+      product:
+        - row_id: primer
+          role: "Single supplied industrial vehicle primer formulation"
+          name: "Single supplied industrial vehicle primer formulation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual supplied single batch formulation wet kg and SDS, no recipe, grades, coating geometry or application parameters. Multiple separately supplied formulations require separate identities."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_finish."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_finish
+              source_ids: []
+            ranges: []
+        - row_id: finish_coating
+          role: "Single supplied industrial vehicle finishing-coating formulation"
+          name: "Single supplied industrial vehicle finishing-coating formulation"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual supplied wet formulation and supplier SDS/lot measured kg, original inventory/returns. No coating recipe, mixing ratio, cure setting or protective performance prescribed."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_finish."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_finish
+              source_ids: []
+            ranges: []
+        - row_id: filter_pad
+          role: "Finished glass-fibre paint-exhaust filter pad"
+          name: "Finished glass-fibre paint-exhaust filter pad"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only when actual installed environmental control uses this specific finished filter medium; received dry kg, supplier formulation/state. Raw glass fibre is not finished filter pad."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_finish."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_finish
+              source_ids: []
+            ranges: []
+        - row_id: finish_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual below1kV metered environmental-stage demand. No rated equipment power or weapon functional test consumption inferred; attributable environmental utilities only."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_finish."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_finish
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: paint_residue
+          role: "Waste paint"
+          name: "Waste paint"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "877e5a04-76c8-4c5b-ac4c-062f5beeb2bd"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional separately collected wet finishing-paint residue kg with actual SDS/waste classification and recipient. Do not combine primer waste, filters, solvents or wastewater."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_finish."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_finish
+              source_ids: []
+            ranges: []
+        - row_id: spent_filter
+          role: "Paint-contaminated spent glass-fibre filter pad"
+          name: "Paint-contaminated spent glass-fibre filter pad"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one spent physical filter stream including retained contaminant, measured outgoing kg and qualified treatment. Captured particles not air emissions."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_finish."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_finish
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: particle_air
+          role: "Particulate matter, particle size unspecified"
+          name: "Particulate matter, particle size unspecified"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual measured post-control release to immediate unspecified ambient air, unspecified particle size. No necessary emission inferred from finishing; captured material separate waste."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_finish."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_finish
+              source_ids: []
+            ranges: []
+        - row_id: xylene_air
+          role: "xylene (all isomers)"
+          name: "xylene (all isomers)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ad91-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual supplied chemical identity CAS1330-20-7 and species-specific post-control mass/time evidence to immediate unspecified ambient air. Total VOC is not xylene. Historical2021 VOHAP-free source does not prove xylene present."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_finish."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_finish
+              source_ids: []
+            ranges: []
+  - id: dispatch
+    label: "Environmental acceptance, independent net mass and dispatch"
+    inputs:
+      product:
+        - row_id: dispatch_power
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual below1kV metered environmental-stage demand. No rated equipment power or weapon functional test consumption inferred; attributable environmental utilities only."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_dispatch."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dispatch
+              source_ids: []
+            ranges: []
+        - row_id: film
+          role: "Low-density polyethylene foil (PE-LD)"
+          name: "Low-density polyethylene foil (PE-LD)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "2cecd3a7-d90e-44b4-aec5-1d9dfb907477"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional actual noncellular nonadhesive PE-LD external foil kg, outside net M; other real packaging each separately identified."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_dispatch."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dispatch
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: finished_machine
+          role: "Complete new non-live motorized armoured fighting vehicle at surface-finishing acceptance"
+          name: "Complete new non-live motorized armoured fighting vehicle at surface-finishing acceptance"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Exactly one supplied new complete motorized vehicle after environmental surface finishing, same declared non-live configuration. The public broad identity is restricted here to one complete vehicle, never a mixed parts pool. No live load or functional detail; actual net M kg."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mass
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "all processes"
+    rule: "Separate configuration work orders, original meters, issue/return/stock and waste ledgers first. Attribute actual rework/reject environmental burden to accepted same-configuration output; ordered/started count is not accepted count. Prior whole vehicle manufacture not duplicated."
+    source_ids: []
+  - rule_id: allocation_shared
+    applies_to: "shared utilities"
+    rule: "Use measured causal environmental equipment time or submetered demand, document actual denominator and uncertainty. If physical allocation genuinely unavailable justify economic basis and sensitivity. No fixed scrap credit or unmeasured generic ratio."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_mass
+      process_id: "dispatch"
+      flow_role: "accepted complete output"
+      record_type: "measurement"
+      raw_fields: "model; configuration; serial number; accepted net mass M"
+      collection_method: "Use traceable weighing records for the accepted complete unit of the same configuration."
+      unit: "kg"
+      frequency: "each accepted whole vehicle"
+      temporal_coverage: "matching finishing acceptance period"
+      site_scope: "actual suitable complete-unit weighing facility"
+      aggregation_rule: "accepted net mass per unit"
+      quality_evidence: "calibration/tare/raw whole-unit readings and independent incoming-plus-retained-additions mass closure"
+    - protocol_id: cp_prepare
+      process_id: "prepare"
+      flow_role: "independent atomic exchanges"
+      record_type: "foreground_record"
+      raw_fields: "environmental configuration ID; supplier SDS/lot/supply state; original kg issue/return/stock/waste; original kWh and sampling/time/medium; same-configuration accepted count"
+      collection_method: "Record actual individual supplier formulation or physical exchange, original calibrated utility meters and post-control species measurement only if present. Preserve stock/return/accepted-count closure, environmental work-order attribution and waste recipient; no inferred functional operations."
+      unit: "kg; MJ"
+      frequency: "per unit and full actual period"
+      temporal_coverage: "same-configuration finishing acceptance cycle"
+      site_scope: "actual environmental factory boundary"
+      aggregation_rule: "attributable process exchange / accepted units"
+      quality_evidence: "actual formulation identity, calibrated readings, uncertainty and stock/count closure"
+    - protocol_id: cp_finish
+      process_id: "finish"
+      flow_role: "independent atomic exchanges"
+      record_type: "foreground_record"
+      raw_fields: "environmental configuration ID; supplier SDS/lot/supply state; original kg issue/return/stock/waste; original kWh and sampling/time/medium; same-configuration accepted count"
+      collection_method: "Record actual individual supplier formulation or physical exchange, original calibrated utility meters and post-control species measurement only if present. Preserve stock/return/accepted-count closure, environmental work-order attribution and waste recipient; no inferred functional operations."
+      unit: "kg; MJ"
+      frequency: "per unit and full actual period"
+      temporal_coverage: "same-configuration finishing acceptance cycle"
+      site_scope: "actual environmental factory boundary"
+      aggregation_rule: "attributable process exchange / accepted units"
+      quality_evidence: "actual formulation identity, calibrated readings, uncertainty and stock/count closure"
+    - protocol_id: cp_dispatch
+      process_id: "dispatch"
+      flow_role: "independent atomic exchanges"
+      record_type: "foreground_record"
+      raw_fields: "environmental configuration ID; supplier SDS/lot/supply state; original kg issue/return/stock/waste; original kWh and sampling/time/medium; same-configuration accepted count"
+      collection_method: "Record actual individual supplier formulation or physical exchange, original calibrated utility meters and post-control species measurement only if present. Preserve stock/return/accepted-count closure, environmental work-order attribution and waste recipient; no inferred functional operations."
+      unit: "kg; MJ"
+      frequency: "per unit and full actual period"
+      temporal_coverage: "same-configuration finishing acceptance cycle"
+      site_scope: "actual environmental factory boundary"
+      aggregation_rule: "attributable process exchange / accepted units"
+      quality_evidence: "actual formulation identity, calibrated readings, uncertainty and stock/count closure"
+  calculation_rules:
+    - id: normalize_mass
+      applies_to: "incoming_vehicle; water; cleaner; cleaning_effluent; primer; finish_coating; filter_pad; paint_residue; spent_filter; particle_air; xylene_air; prepare_power; finish_power; dispatch_power; film"
+      rule: "q_ref = q_item / M; q_item = exchange amount per one accepted finished unit; q_ref = exchange amount per 1 kg reference flow."
+      inputs:
+        - q_item
+        - M
+        - cp_mass
+      output: "q_ref"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_mass
+      applies_to: "finished_machine"
+      requirement: "Use actual calibrated suitable whole-unit weighing facility with original serial/date/configuration/readings/tare/repeat uncertainty. Do not invent a vehicle scale or net weight. M contains the same complete supplied non-live unit, retained dry finish and explicitly declared permanently retained supplied fluids counted once. Exclude operational fuel/live or test payload, temporary test/support equipment, external packaging and loose spares. Independently reconcile incoming whole net mass plus actual retained additions minus measured removals with finished M. Catalogue/combat/capacity/gross shipping mass cannot replace physical net records."
+      evidence: "actual original whole-unit metrology and independent environmental mass balance"
+    - id: quality_supply
+      applies_to: "incoming_vehicle; primer; finish_coating; cleaner"
+      requirement: "Trace actual complete incoming uncoated procurement state and environmental ID without describing internal systems. Each received chemical is one actual identified supplier formulation, SDS/version/lot/wet supply state and issue/return balance. A broad wall/cosmetic primer or PTFE/alkyd coating original does not establish vehicle industrial formulation. Separate individually supplied components, but never publish mixing ratios or use instructions. No duplicated complete vehicle plus component inventory."
+      evidence: "actual supplier gate/SDS/batch ledger; waste-environment"
+    - id: quality_emissions
+      applies_to: "particle_air; xylene_air"
+      requirement: "Only actual measured post-control mass/time/species/medium with original method, detection limit and uncertainty. CAS1330-20-7 identifies all-isomer xylene; total VOC, indoor exposure or long-term soil flows are not substitutions. Particle size unspecified only when genuinely unspecified. Captured filters/residue are waste, not airborne release. Historical2021 environmental report includes VOHAP-free coatings; it is not proof any xylene occurs. Zero, below-detection and unmeasured are distinguished. Background electricity emissions not local releases."
+      evidence: "air-environment; actual species-specific sampling originals"
+    - id: quality_water_waste
+      applies_to: "water; cleaning_effluent; paint_residue; spent_filter"
+      requirement: "Record actual supplied water and mass/volume metrology separately from contaminated collected liquids, wet paint residue and spent physical filter. Do not assume1kg/L for an industrial contaminated liquid; any volume-to-mass conversion requires measured same-stream density. Each waste composition/state, actual kg, recipient and treatment boundary independent. Direct discharge and treatment transfer differ. No universal EPA limit or pooled waste."
+      evidence: "water-environment; waste-environment; discharge-environment"
+    - id: quality_complete
+      applies_to: "dataset"
+      requirement: "Reconcile all real supplier/chemical stock, electricity and water meters, waste transfer and same-configuration accepted counts/rework. Add each actually present additional chemical, wiping medium, waste and packaging separately with identity evidence; do not omit a real exchange because no UUID matches. Process map is environmental bookkeeping, not a manufacturing instruction or assertion of mandatory cleaning/coating technology. Actual complete-unit physical and environmental originals required before dataset use; scientific review remains pending."
+      evidence: "actual complete original ledgers and qualification"
+validation_rules:
+  - rule_id: validation_reference
+    applies_to: "finished_machine"
+    rule: "Exactly1kg whole accepted non-live vehicle output. Public finished44710 Mass/kg reference and output names identical in each language; restrict category to whole unit. Require original independent M and mass closure; checker pass does not approve methodology."
+    source_ids: []
+  - rule_id: validation_basis
+    applies_to: "inventory"
+    rule: "Stable lowercase row/rule/protocol IDs and both-language kg/MJ basis, accepted same-configuration denominator and independent M agree. Unmeasured exchanges and inconsistent supply states remain review gaps."
+    source_ids: []
+  - rule_id: validation_scope
+    applies_to: "dataset"
+    rule: "Only safe environmental foreground from a supplied complete uncoated non-live unit. No weapon technical details or construction route inferred; missing upstream/actual dataset evidence disclosed."
+    source_ids: []
+  - rule_id: validation_atomic
+    applies_to: "all flows"
+    rule: "One actual supplied formulation, physical material/waste or chemical/environmental species per row. Official Chinese UUID names, actual property/unit/state retained; conditional emissions require originals."
+    source_ids: []
+  - rule_id: classification_gate_44710
+    applies_to: "dataset"
+    rule: "Product classification and ownership are mandatory entry gates. Non-operational procurement/manufacturer documentation must identify the supplied whole motorized unit as an armoured fighting vehicle of HS8710, whether or not weapons are fitted; civilian armoured passenger, cash-transport and other ordinary road vehicles are excluded. No functional design detail is requested. This product-method account applies to own-account manufacture/finishing and sale of the finished owned vehicle: retain ownership, production-account and physical product-acceptance evidence. Customer-owned toll finishing is a service and cannot use this goods mapping. Non-live state alone does not establish either fighting-vehicle purpose or goods ownership. Sources: unsd-cpc3-white-2026; wco-vehicles-2022."
+    source_ids:
+      - unsd-cpc3-white-2026
+      - wco-vehicles-2022
+published_dataset_profile:
+  dataset_role: "foreground_manufacturing_module"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Environmental foreground account for surface finishing of one supplied new complete uncoated non-live motorized armoured vehicle. The factory receives a physically complete unit, records its procurement gate and actual environmental configuration identity, attributes actual conditional cleaning and supplied coating consumption, environmental-control electricity, water, collected wastes and measured releases, then records environmental quality acceptance, independent complete net mass and dispatch. Earlier vehicle and component construction is upstream. This PCR specifies environmental accounting and general metrology only; it provides no vehicle or weapon design, manufacture parameters, assembly sequence, functional details or performance optimization."
+  excluded_use: "Exclude parts-only manufacture or component/weapon integration, design or ballistic/functional testing, armour specifications and operating instructions, ammunition and energetic payload, operation, fuel consumption in service, transport service, refurbishment, dismantling and disposal. Product M excludes external packaging, temporary test/support equipment, operational fuel and live/test payload. This foreground starts with a whole supplied vehicle and is not all vehicle manufacture or complete cradle-to-gate. Any actual additional manufacturing route requires independent applicability and safe evidence review rather than inferred operations."
+  required_metadata: "environmental product/configuration ID and serial, complete supplied non-live state, received versus finished net mass and retained coating/fluids convention, supplier gate and transport boundary, individual formulation SDS/batch/state and waste destination, actual site/period/meter voltage, same-configuration accepted count and rejects/rework, original whole-unit calibrated net weighing and independent mass closure, optional pollutant CAS/medium/post-control method/uncertainty, upstream/flow gaps and pending scientific review"
+  required_quality_disclosure: "Candidate scientific review pending, actual complete incoming/final state and independent M/uncertainty, suppliers and environmental formulation identities, meters/stock/waste/species originals, period/site/configuration/accepted count/rework/allocation, unresolved flow IDs and upstream/transport/treatment gaps. Per-kg whole-vehicle finishing account cannot compare operation or protective performance and is not full cradle-to-gate."
+  update_trigger: "Actual incoming supply state or environmental configuration, formulation SDS/supplier, site/period/meter/control route, waste recipient, mass method, source/flow identity or scientific overlap review changes."
+data_sources:
+  - id: "air-environment"
+    type: "handbook"
+    reference: "U.S. Army, Life Cycle Environmental Assessment for the Mobile Protected Firepower (MPF) System, August2021, printedp17 / PDFpage23, manufacturing environmental air discussion only. https://home.army.mil/stewart/application/files/6016/3975/0650/Final_Life_Cycle_EA_for_MPF_on_Army_Installations.pdf"
+    used_for: "Historical qualitative coating/air accounting context, not recipes, military standards, VOC thresholds, current quantities or proof of pollutant presence; no minimal-impact conclusion adopted."
+  - id: "water-environment"
+    type: "handbook"
+    reference: "Same Army August2021 EA, printedp23 / PDFpage29, manufacturing industrial-water containment/treatment passage only."
+    used_for: "Historical manufacturing effluent collection and treatment distinction; not mandatory present route or direct-discharge limit."
+  - id: "waste-environment"
+    type: "handbook"
+    reference: "Same Army August2021 EA, printedp34 / PDFpage40, manufacturing cleaner/paint/filtration environmental waste passage only."
+    used_for: "Historical environmental chemical/waste separation context, no coating selection, recipe or application instruction; actual supplied state and current records govern."
+  - id: "discharge-environment"
+    type: "handbook"
+    reference: "U.S. EPA, Metal Products and Machinery Effluent Guidelines, official HTML overview, updated May13,2026, unpaginated industry/applicability sections. https://www.epa.gov/eg/metal-products-and-machinery-effluent-guidelines"
+    used_for: "Generic sector/route/direct-discharge applicability distinction; not jurisdiction-specific legal compliance, universal discharge limit or proof actual vehicle factory belongs to this category."
+  - id: "unsd-cpc3-white-2026"
+    type: "official_guidance"
+    reference: "UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44710; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf"
+    used_for: "Classification eligibility only; not scientific approval, factory measurements or a current customs ruling"
+  - id: "wco-vehicles-2022"
+    type: "official_guidance"
+    reference: "WCO HS2022 Chapter87, heading8710; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1787_2022e.pdf"
+    used_for: "Classification eligibility only; not scientific approval, factory measurements or a current customs ruling"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8eccf87e97f2c5c233e42cfc008c989ca5c4580b17e3951024771ecbbaac850c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7422"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7422
+          line: 58
+          column: 1
+        end:
+          offset: 10369
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Environmental foreground account for surface finishing of one supplied new complete uncoated non-live motorized armoured vehicle. The factory receives a physically complete unit, records its procurement gate and actual environmental configuration identity, attributes actual conditional cleaning and supplied coating consumption, environmental-control electricity, water, collected wastes and measured releases, then records environmental quality acceptance, independent complete net mass and dispatch. Earlier vehicle and component construction is upstream. This PCR specifies environmental accounting and general metrology only; it provides no vehicle or weapon design, manufacture parameters, assembly sequence, functional details or performance optimization. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | CPC3.0:44710; complete non-live vehicle only, no parts pool |\n| recursive_input_rule | Incoming whole vehicle manufacture remains upstream; no engine, armour, weapon or component manufacture invented locally. Match supplier complete-unit content/gate and avoid duplicate upstream components or retained fluid. |\n| upstream_dataset_requirement | Before extension require actual supplied whole-unit identity/state, upstream inventory scope, electricity voltage, supplied coating/cleaner SDS, transport and treatment destination. Unknowns disclosed, no complete cradle-to-gate claim. |\n| disclosure | Exclude parts-only manufacture or component/weapon integration, design or ballistic/functional testing, armour specifications and operating instructions, ammunition and energetic payload, operation, fuel consumption in service, transport service, refurbishment, dismantling and disposal. Product M excludes external packaging, temporary test/support equipment, operational fuel and live/test payload. This foreground starts with a whole supplied vehicle and is not all vehicle manufacture or complete cradle-to-gate. Any actual additional manufacturing route requires independent applicability and safe evidence review rather than inferred operations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_environment | all processes | Environmental procurement, energy, water, chemical and waste ledgers only. No weapon/vehicle assembly tutorial, technical parameters, protection criteria, function or operating details enter this PCR. Actual additional operations cannot be assumed from historical EA. | air-environment; water-environment; waste-environment |\n| boundary_water | cleaning_effluent | Municipal supply, collected industrial effluent, treatment outputs and actual environmental release are different exchanges. EPA overview applicability depends on actual sector/route/direct discharge; no universal limit prescribed. | discharge-environment |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 215
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 78
+          text: "# Motorized armoured fighting vehicle environmental surface-finishing account"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7422
+              line: 58
+              column: 1
+            end:
+              offset: 7443
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24509"
+      family: "allocation"
+      span:
+        start:
+          offset: 24509
+          line: 386
+          column: 1
+        end:
+          offset: 25227
+          line: 393
+          column: 1
+      markdown: "## 7. Allocation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | all processes | Separate configuration work orders, original meters, issue/return/stock and waste ledgers first. Attribute actual rework/reject environmental burden to accepted same-configuration output; ordered/started count is not accepted count. Prior whole vehicle manufacture not duplicated. |  |\n| allocation_shared | shared utilities | Use measured causal environmental equipment time or submetered demand, document actual denominator and uncertainty. If physical allocation genuinely unavailable justify economic basis and sensitivity. No fixed scrap credit or unmeasured generic ratio. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 215
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 78
+          text: "# Motorized armoured fighting vehicle environmental surface-finishing account"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24509
+              line: 386
+              column: 1
+            end:
+              offset: 24531
+              line: 386
+              column: 23
+          text: "## 7. Allocation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32826"
+      family: "validation"
+      span:
+        start:
+          offset: 32826
+          line: 422
+          column: 1
+        end:
+          offset: 34839
+          line: 433
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_reference | finished_machine | Exactly1kg whole accepted non-live vehicle output. Public finished44710 Mass/kg reference and output names identical in each language; restrict category to whole unit. Require original independent M and mass closure; checker pass does not approve methodology. |  |\n| validation_basis | inventory | Stable lowercase row/rule/protocol IDs and both-language kg/MJ basis, accepted same-configuration denominator and independent M agree. Unmeasured exchanges and inconsistent supply states remain review gaps. |  |\n| validation_scope | dataset | Only safe environmental foreground from a supplied complete uncoated non-live unit. No weapon technical details or construction route inferred; missing upstream/actual dataset evidence disclosed. |  |\n| validation_atomic | all flows | One actual supplied formulation, physical material/waste or chemical/environmental species per row. Official Chinese UUID names, actual property/unit/state retained; conditional emissions require originals. |  |\n| `classification_gate_44710` | dataset | Product classification and ownership are mandatory entry gates. Non-operational procurement/manufacturer documentation must identify the supplied whole motorized unit as an armoured fighting vehicle of HS8710, whether or not weapons are fitted; civilian armoured passenger, cash-transport and other ordinary road vehicles are excluded. No functional design detail is requested. This product-method account applies to own-account manufacture/finishing and sale of the finished owned vehicle: retain ownership, production-account and physical product-acceptance evidence. Customer-owned toll finishing is a service and cannot use this goods mapping. Non-live state alone does not establish either fighting-vehicle purpose or goods ownership. Sources: `unsd-cpc3-white-2026`; `wco-vehicles-2022`. | `unsd-cpc3-white-2026`; `wco-vehicles-2022` |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 215
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 78
+          text: "# Motorized armoured fighting vehicle environmental surface-finishing account"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32826
+              line: 422
+              column: 1
+            end:
+              offset: 32848
+              line: 422
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_environment"
+      identity_kind: "explicit"
+      unit_id: "normative_7422"
+      source_span:
+        start:
+          offset: 9704
+          line: 73
+          column: 1
+        end:
+          offset: 10070
+          line: 73
+          column: 367
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_water"
+      identity_kind: "explicit"
+      unit_id: "normative_7422"
+      source_span:
+        start:
+          offset: 10071
+          line: 74
+          column: 1
+        end:
+          offset: 10367
+          line: 74
+          column: 297
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_24509"
+      source_span:
+        start:
+          offset: 24604
+          line: 390
+          column: 1
+        end:
+          offset: 24927
+          line: 390
+          column: 324
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_24509"
+      source_span:
+        start:
+          offset: 24928
+          line: 391
+          column: 1
+        end:
+          offset: 25225
+          line: 391
+          column: 298
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_32826"
+      source_span:
+        start:
+          offset: 32921
+          line: 426
+          column: 1
+        end:
+          offset: 33229
+          line: 426
+          column: 309
+    - pointer: "/validation_rules/1"
+      rule_id: "validation_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_32826"
+      source_span:
+        start:
+          offset: 33230
+          line: 427
+          column: 1
+        end:
+          offset: 33474
+          line: 427
+          column: 245
+    - pointer: "/validation_rules/2"
+      rule_id: "validation_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_32826"
+      source_span:
+        start:
+          offset: 33475
+          line: 428
+          column: 1
+        end:
+          offset: 33706
+          line: 428
+          column: 232
+    - pointer: "/validation_rules/3"
+      rule_id: "validation_atomic"
+      identity_kind: "explicit"
+      unit_id: "normative_32826"
+      source_span:
+        start:
+          offset: 33707
+          line: 429
+          column: 1
+        end:
+          offset: 33952
+          line: 429
+          column: 246
+    - pointer: "/validation_rules/4"
+      rule_id: "classification_gate_44710"
+      identity_kind: "explicit"
+      unit_id: "normative_32826"
+      source_span:
+        start:
+          offset: 33953
+          line: 430
+          column: 1
+        end:
+          offset: 34836
+          line: 430
+          column: 884
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7422"
+      source_span:
+        start:
+          offset: 7422
+          line: 58
+          column: 1
+        end:
+          offset: 7443
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7422"
+      source_span:
+        start:
+          offset: 7471
+          line: 62
+          column: 1
+        end:
+          offset: 9631
+          line: 69
+          column: 669
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24509"
+      source_span:
+        start:
+          offset: 24509
+          line: 386
+          column: 1
+        end:
+          offset: 24531
+          line: 386
+          column: 23
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32826"
+      source_span:
+        start:
+          offset: 32826
+          line: 422
+          column: 1
+        end:
+          offset: 32848
+          line: 422
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8eccf87e97f2c5c233e42cfc008c989ca5c4580b17e3951024771ecbbaac850c"
+  generated_content_sha256: "sha256:699e5f83ea8ceb1fd0e6055a3e5499937b8ac0089d0df85491d3a3bb7c535594"

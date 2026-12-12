@@ -1,3 +1,4 @@
+import restorations from '../../../classifications/migrations/original-pcr-id-restorations.json' with {type:'json'};
 import { middleware } from '../../../middleware.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,6 +7,10 @@ import {createHash} from 'node:crypto';
 import layoutProof from '../../../docs/reviews/pcr168-page-layout-20261129/retained-routes.json' with {type:'json'};
 import anchorLedger from '../compatibility/published-chapter-anchors.json' with {type:'json'};
 import published from '../compatibility/published-chapters.json' with {type:'json'};
+const migration = { pairs: restorations.aliases.map(alias => ({
+  sourcePath: alias.source_pcr_path,
+  targetPath: 'library/pcrs/' + alias.target.pcr_id.slice('pcr.'.length).split('.').join('/'),
+})) };
 
 test('published chapter routes restore exact query and fragment in both languages', () => {
   assert.ok(CHAPTER_ALIASES.length >= layoutProof.prior.routes + layoutProof.removed);
@@ -30,7 +35,7 @@ test('only exact old document paths can rewrite, without source mutation or open
     assert.equal(rewriteChapterRequest(new Request('https://example.org'+pathname)),undefined);
   assert.equal(compatibilityDestination('https://example.org'+entry.from,[]),undefined);
   assert.equal(new Set(CHAPTER_ALIASES.map(row=>row.from)).size,CHAPTER_ALIASES.length);
-  assert.equal(published.identityMoves.length,278);
+  assert.equal(published.identityMoves.length,460);
   for(const row of CHAPTER_ALIASES){const move=published.identityMoves.find(item=>row.from===item.from||row.from.startsWith(item.from+'chapters/'));assert.ok(row.to.startsWith(move?.to??row.from.split('/chapters/')[0]!+'/'));assert.ok(row.anchor);assert.ok(!CHAPTER_ALIASES.some(other=>other.from===row.to));}
 });
 
@@ -63,10 +68,22 @@ test('retained layout routes preserve the complete prior alias and anchor identi
   assert.equal(digest(published.identityMoves.filter(row => priorMoves.has(row.from))), layoutProof.prior.identityMovesSha256);
   assert.equal(digest(anchorLedger.requirements.filter(row => priorSources.has(row.from))), layoutProof.prior.anchorRequirementsSha256);
   for (const [from, alias] of added) {
-    assert.deepEqual(published.entries.find(row => row.from === from), {from, to: alias.to, anchor: alias.anchor});
+    let to=alias.to;for(const pair of migration.pairs)for(const language of ['en','zh']){const previous='/'+language+'/docs/pcr/'+pair.sourcePath.slice('library/pcrs/'.length)+'/';if(to.startsWith(previous))to='/'+language+'/docs/pcr/'+pair.targetPath.slice('library/pcrs/'.length)+'/'+to.slice(previous.length);}
+    assert.deepEqual(published.entries.find(row => row.from === from), {from, to, anchor: alias.anchor});
     assert.deepEqual(anchorLedger.requirements.find(row => row.from === from)?.anchors, alias.anchors);
-    assert.equal(readingTarget(from + '?q=a+b'), alias.to + '?q=a+b#' + encodeURIComponent(alias.anchor!));
-    assert.equal(readingTarget(from + '#exact-fragment'), alias.to + '#exact-fragment');
+    assert.equal(readingTarget(from + '?q=a+b'), to + '?q=a+b#' + encodeURIComponent(alias.anchor!));
+    assert.equal(readingTarget(from + '#exact-fragment'), to + '#exact-fragment');
   }
   for (const href of ['https://elsewhere.invalid/page', '//elsewhere.invalid/page', '/en/docs/no-alias/']) assert.equal(readingTarget(href), href);
+});
+
+test('all 91 restored PCR identities preserve both previous document roots without changing query or explicit fragments',()=>{
+ assert.equal(migration.pairs.length,91);
+ for(const pair of migration.pairs)for(const language of ['en','zh']){
+  const from='/'+language+'/docs/pcr/'+pair.sourcePath.slice('library/pcrs/'.length)+'/',to='/'+language+'/docs/pcr/'+pair.targetPath.slice('library/pcrs/'.length)+'/';
+  assert(published.identityMoves.some(row=>row.from===from&&row.to===to));
+  const row=CHAPTER_ALIASES.find(row=>row.from===from);assert(row&&row.to===to);
+  for(const method of ['GET','HEAD'])assert.equal(rewriteChapterRequest(new Request('https://pcr.tiangong.earth'+from+'?q=%2f',{method})),'https://pcr.tiangong.earth'+to+'?q=%2f');
+  assert.equal(readingTarget(from+'?q=%2f#existing-anchor'),to+'?q=%2f#existing-anchor');
+ }
 });

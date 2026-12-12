@@ -1,37 +1,142 @@
 schema_version: 1
-id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.basic-chemicals.phosphates-of-triammonium-salts-and-peroxysalts-of-inorganic-acids-and-metals-n-e-c
+id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.basic-chemicals.phosphates-of-triammonium-salts-and-peroxysalts-of-inorganic-acids-and-metals-n-e-c"
 title:
-  en-US: "Phosphates of triammonium; salts and peroxysalts of inorganic acids and metals n.e.c."
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Sodium chlorate crystals by sodium-chloride brine electrolysis"
+  zh-CN: "氯化钠盐水电解制氯酸钠晶体"
+version: "0.1.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "other-transportable-goods-except-metal-products-machinery-and-equipment"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  en-US: "canonical"
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "34240"
     title: "Phosphates of triammonium; salts and peroxysalts of inorganic acids and metals n.e.c."
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scientific_review: "Independent source, identity and declared-method review completed with disclosed gaps. Scientific approval remains pending; candidate authoring only, no active/publication approval."
+  mapping_review: "Proposed narrower CPC34240 relation only; no positive mapping authored. New semantic slug leaves mixed-salt legacy scaffold intact."
+  unresolved_flow_identities:
+    - row_id: "sodium_carbonate"
+      selected_flow: "Anhydrous sodium carbonate for brine purification"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "Hydrometallurgical recycling route is not established for actual soda-ash supply; natural-alkali 95% candidate is also a specific source/grade rather than a generic replacement."
+    - row_id: "steam_heat"
+      selected_flow: "Imported process heat carried by steam"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "11.0 MPaG restriction not established; energy-labelled candidate lacks verified net-delivery quantity definition."
+    - row_id: "cathode"
+      selected_flow: "Steel cathode for sodium-chlorate electrolysis"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "No compatible steel cathode; returned welding/graphite/fume identities rejected."
+    - row_id: "filter_cartridge"
+      selected_flow: "Brine-compatible replacement filter cartridge"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "Candidate is coolant/cutting-fluid mist cartridge with CTUe property; incompatible route and quantity basis."
+    - row_id: "hydrogen_product"
+      selected_flow: "Purified hydrogen co-product from sodium-chlorate electrolysis"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "Pure hydrogen product search returned a coal-based methanol-to-ethylene route; incompatible generation route."
+    - row_id: "heat_export"
+      selected_flow: "Exported recovered electrolyte heat"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "Inspected Heat is natural-gas district/industrial heating, incompatible with recovered electrolyte heat."
+    - row_id: "spent_filter"
+      selected_flow: "Chromium-contaminated spent brine filter cartridge"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "No compatible segregated chlorate-process waste identity established; near-name saline, municipal, paper, solvent, metal or other-process waste rejected."
+    - row_id: "spent_anode"
+      selected_flow: "Spent coated titanium electrolysis anode"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "No compatible segregated chlorate-process waste identity established; near-name saline, municipal, paper, solvent, metal or other-process waste rejected."
+    - row_id: "spent_cathode"
+      selected_flow: "Spent steel electrolysis cathode"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "No compatible segregated chlorate-process waste identity established; near-name saline, municipal, paper, solvent, metal or other-process waste rejected."
+    - row_id: "empty_bag"
+      selected_flow: "Dichromate-contaminated discarded paper bag"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "No compatible segregated chlorate-process waste identity established; near-name saline, municipal, paper, solvent, metal or other-process waste rejected."
+    - row_id: "wastewater"
+      selected_flow: "Chloride-chlorate-chromium aqueous purge to external treatment"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "No compatible segregated chlorate-process waste identity established; near-name saline, municipal, paper, solvent, metal or other-process waste rejected."
+    - row_id: "carbonate_co2_air"
+      selected_flow: "Mineral-carbon carbon dioxide from acid washing"
+      status: "unresolved_after_successful_bounded_search"
+      explanation: "Conditional mineral-carbon acid-wash CO2; fossil CO2 candidate does not alone establish origin/quantity compatibility."
+  unresolved_range_evidence:
+    - "No universal quantity, yield, purity, auxiliary dose, energy or emission range adopted. BREF2007 European ranges and manufacturer examples are not current site defaults. Collect route/grade/site/time-matched records before dataset completion."
+  source_metadata_conflicts:
+    - row_id: "chlorate_product"
+      flow_uuid: "763dbb4e-a338-4348-b2a8-bf07b6bf7b47"
+      issue: "CPC35499 database classification disagrees with basic inorganic-salt scope. Name/CAS7775-09-9/comment consistently identify crystalline sodium chlorate and have no contrary production route. Conditional physical identity accepted; source classification clarification remains due."
+    - row_id: "sodium_hydroxide"
+      flow_uuid: "47926319-2558-4b19-bbab-0ff264fca360"
+      issue: "CPC35499 differs from basic-inorganic chemical context; name and CAS1310-73-2 identify30% NaOH solution. Physical grade identity conditional; classification/source clarification pending."
+    - row_id: "calcium_chloride"
+      flow_uuid: "cbe945c7-53a6-4c34-8002-795b73aabf48"
+      issue: "CPC35499 and missing CAS/comment are incomplete source metadata. Name explicitly specifies CaCl2; use only conditionally for declared actual anhydrous solid with supplier formula/grade/water evidence. Hydrates/solutions are not established by this row."
+    - row_id: "peroxide"
+      flow_uuid: "b21960ac-f3c4-4f00-ba92-527ca1dd5d12"
+      issue: "CPC34140 is an organic-acid classification whereas name/CAS7722-84-1/comment consistently identify30% hydrogen peroxide. Isolated classification defect does not change physical species; supplier grade/basis and source clarification remain due."
+    - row_id: "brine_cake, chromium_sludge"
+      flow_uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
+      issue: "CPC39920 sewage-sludge locator is narrower than name/comment covering industrial water-treatment semi-solid sludge. Two rows conditionally use the broad physical waste identity only for actual wet semi-solid outlets; compositions/chromium status and recipient/basis must be separately verified. Source classification clarification remains due."
+    - source_id: "nouryon-chlorate-manual"
+      issue: "Printed p.17 assay equation and p.18 instrument expression differ in molar-ratio/dilution factors. No printed formula or performance default adopted. Resolve with reaction stoichiometry and independently validated lab calculation before quantitative use."
+  provider_basis_requirements:
+    - "All adopted UUIDs establish conditional physical identity only; actual supplier grade/state/route and the background reference quantity must be compatible before dataset linkage."
+    - "NaCl purity≥99.5%; NaOH30%, HCl30%, H2O2 30% are identity qualifiers, not plant recipe assumptions."
+    - "Sodium dichromate record is anhydrous with chromium-ore roasting/dissolving route; hydrated/solution or another hard route requires separate identity."
+    - "Electricity record is customer-side grid-average1–35kV AC with Net calorific value/MJ property; verify supplier delivery/loss boundary and units."
+    - "Mass-water identities require measured density for metered volume. Gas mass conversion needs actual T/P/composition and provider volume convention."
+    - "Steam and recovered-heat net delivery basis remains explicitly unresolved; pressure/GCV/MJ labels alone are insufficient."
+    - "Elementary ion and chromium-valence quantities require laboratory/provider/LCIA compatibility: chloride, sodium and chlorate ion mass, and dissolved CrVI/CrIII mass as Cr. Flow identity and Mass/kg support alone do not verify every characterization quantity convention."
+    - "Actual final effluent may contain other dissolved/particulate species; cp_effluent requires a measured unfiltered/dissolved reconciliation and separate verified atomic additions before a complete dataset."
+    - "The broad titanium Ru/Ir coated anode identity is conditional on actual supplier coating/substrate configuration; it is not a default composition, coating amount or service life."
+    - "Sludge725c8f6e is conditionally reused in brine_cake and chromium_sludge only for actual semi-solid industrial aqueous-treatment sludge; salinity, moisture, CrVI/CrIII and receiving-treatment compatibility are row-specific and are not established by the generic UUID."
+    - "Water emission5e50fc01 is Volume/m3 and physically freshwater H2O. Actual saline gross effluent volume is retained independently; H2O component mass/volume requires complete non-overlapping composition and an explicitly compatible provider/characterization volume convention, otherwise quantity linkage remains pending."
+    - "Nitrogen92233c86 is a gaseous N2 inerting Product flow with primary Mass mean1.0. Bottling intended use is not a manufacturing-route exclusion or this site vent/quantity default. Actual supplier source, purity, gas conditions and reference-kg compatibility remain required. Old67bb2ea6 primary Mass mean1.25 has no explained normalization and is not used as density or a rescaling factor."
+    - "Electricity3d76981f and CaCl2cbe945c7 explicitly declare locationOfSupply CN. These bindings apply only to compatible China supply; another geography needs its own verified identity/background, never silent global substitution."
+    - "Incoming reagent paper bag0a8faf13 is conditional on the actual assembled paper-bag supply and measured tare. Keep it separate from chemical net contents and reconcile residue/return/stock/discard; separate liners require their own exchange."
+    - "Native chlorate product763dbb4e is crystalline powder with primary Mass mean1.0. P is the whole accepted powder net contents including retained moisture/co-salts, not active NaClO3 mass; supplier pure-active quantity conventions require justified separate conversions."
+  measurement_scope: "One integrated foreground unit; stage-level physical streams retained independently in cp_internal. One reference-product output only."
+  translation_review: "Full bilingual rule/row and official adopted Chinese display audit completed independently; aligned rendering retained, no reviewed/publication promotion."
+  unresolved_dataset_extensions:
+    - "If measured at a final freshwater outlet, sulfate/Ca/Mg/other ions and suspended species including particulate chromium require separate source/medium/property-verified atomic exchanges. Analytical filtration does not remove them from actual LCI."
+    - "On-site raw-water treatment, fuel/internal hydrogen combustion, refrigerated crystallization, ion exchange, alternative reagent grades, actual additional packaging or recoating services require separate actual atomic extensions and sources; absent quantities are not zero."
+  source_scope_notes:
+    - "Nouryon manual has no established edition date. Preserved earlier registration described2021 from discovery metadata; canonical citation uses undated original acquired2026-10-13 and no formula/typical quantity defaults."
+    - "EPA218.6 supports dissolved Cr(VI) fraction and industrial effluent scope, not particulate/total Cr or current regulatory holding times; EPA300.1 industrial high-salt applicability must be demonstrated."
+    - "Independent public-original comparison confirms BREF2007 descriptive route, EPA2022 reaction/crystal handling, producer crystal identity, EPA218.6 dissolved-only scope and EPA300.1 source/drinking-water scope. No actual site recipes/yields/doses/Cr defaults inferred."
+    - "Chromium particulate and dissolved valences, sludge wet mass/dry solids/water/totalCr, receiving treatment and laboratory matrix methods require separate actual evidence; dissolved CrVI source does not validate particulate Cr or CrIII."
+updated_at_utc: "2026-10-13T17:52:57.640Z"

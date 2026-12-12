@@ -1,37 +1,89 @@
 schema_version: 1
 id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.products-of-wood-cork-straw-and-plaiting-materials.articles-of-natural-cork-agglomerated-cork-and-articles-thereof
 title:
-  en-US: "Articles of natural cork; agglomerated cork and articles thereof"
-  zh-CN: null
-status: scaffold
+  en-US: Natural one-piece cork stopper blanks, punched and dry-sized
+  zh-CN: 冲切及干式修整的天然单件软木塞坯
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "other-transportable-goods-except-metal-products-machinery-and-equipment"
+- other-transportable-goods-except-metal-products-machinery-and-equipment
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - pcr-minimum-content
+  - unit-of-analysis
+  - reference-flow
+  - inventory-flow-taxonomy
+  - system-boundary
+  - allocation
+  - data-quality
+  - validation-rules
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+- flow
+- process
+- lifecyclemodel
+- dataset
 languages:
   canonical: en-US
   available:
-    - en-US
-    - zh-CN
+  - en-US
+  - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
-  - system: CPC
-    version: "3.0"
-    code: "31922"
-    title: "Articles of natural cork; agglomerated cork and articles thereof"
-    mapping_type: exact
+- system: CPC
+  version: '3.0'
+  code: '31922'
+  title: Articles of natural cork; agglomerated cork and articles thereof
+  mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_uuids: []
+  unresolved_questions:
+  - Actual belt grit/backing/binder/mass and CN provider geography/year/gate compatibility remain collected; whole product/waste locators are broad qualified identities, not actual formulation defaults.
+  - Actual complete carton must match source16.6%primary/83.4%recycled fibre basis and manufacturing gate; unknown actual fractions remain provider compatibility pending, not a default recipe.
+  - PE classificationCPC29220 and corkdustCPC39283 woodclassification conflicts remain source/provider clarification debts, not silently corrected.
+  - Actual site quantities, cork/component moisture/carbon stocks and releases, supplier upstream boiling/heat/water/effluent, receiver status and treatment require collection; no complete site/background dataset claimed.
+  mapping_review: CPC3.0 31922 remains unmapped; this one-piece untreated intermediate is narrower than its combined natural/agglomerated articles scope. Independent controller decides any accepted edge.
+  identity_decision: Existing 31922 retained scaffold combines incompatible semantic products; keep it unchanged and use a new semantic identity. Adjacent bark/plank scaffolds supply no material methodology.
+  reference_identity: Broad manufactured-cork article includes punched single-piece stopper blanks; no record restriction requires coating, bonding or bottling readiness. The declared gate is completed manufacturing before downstream washing/finishing. Identity does not establish compatible background activity data.
+  scientific_review: Independent bounded controller scientific-design and bilingual review accepted this narrower one-piece punched dry-sized intermediate method with explicit source/provider/status debts; no publication or accepted classification mapping.
+  qualified_identity_review:
+  - row_id: abrasive_in
+    uuid: 8240432e-9d1c-43e0-aa76-70e9905b2895
+    limit: Actual whole coated belt. Raw Product CN grinding/polishing article and textile/paper/other backing category; grit/backing/binder/dimensions/mass and provider geography/year/gate pending. No raw alumina/diamond or paper-only substitution.
+  - row_id: abrasive_out
+    uuid: f0a52dd6-0027-4033-9068-f293526f958f
+    limit: Actual removed whole used belt including remaining grit/backing/binder/adhering cork and moisture; measure wear destinations and receiver treatment. Broad surface-finishing Waste has no metal-only restriction.
+  - row_id: carton_in
+    uuid: 4f197bec-7b3b-11dd-ad8b-0800200c9a66
+    limit: Actual completed corrugated box only if provider confirms compatibility with source16.6%primary/83.4%recycled fibre basis. Source fractions not default actual recipe, recycled credit or foreground glue inputs; stock-adjusted completebox mass measured.
+  source_flow_classification_review:
+  - row_id: film_in
+    uuid: e64eb06c-6dc9-45f1-b003-3dc6c44b27e2
+    source_class: CPC29220 luggage/handbags
+    physical_evidence: Exact polyethylene names,CAS9002-88-4 and film comment concordant; actual unsupported non-selfadhesive nonlaminated PE qualified.
+    debt: Source/provider classification clarification unresolved; no claim all metadata verified.
+  - row_id: dust_out
+    uuid: 95c2482d-304b-4e57-8509-03b7a602d5f1
+    source_class: CPC39283 nonagglomerated wood waste
+    physical_evidence: Exact Corkdust names/comment/stopper sandingfinishing and fuel/granulation route concordant; actual captured cork sizing dust with component contamination/receiver checked.
+    debt: Cork versus wood classification clarification unresolved; currentWaste/actualreceiver status not overridden.
+  provider_and_status_limits:
+  - 50657322 CN user LV<1kV electricalnativeMJ, actualgeography/year/mix/delivery/lossgate pending.
+  - 8240432e beltCN atplant grinding/polishing wholeconsumable; no fixed grit/backing/binder actualrecipe or paper-only assumption.
+  - Shared e03 incomingpreparedplanks versus outgoingunbondedoffcuts use different measuredstates/gates/stocks; no equalquantities/selfreferentialprovider loop; Productstatus requires applicablecompliance/customergradeacceptance, pricealone insufficient.
+  - 95c capturedcorkdust Waste must actually go to fueluse/granulation with documented contamination/acceptance; economicfunction/status change requires compatibleflowtype/identity, no avoidedfuelcredit.
+  - The recovered4f197bec original16.6/83.4 fibres limit sourcecompatibility; no recipe/credit/foregroundboxglue transfer.
+  historical_candidate_review_correction: Original authorrow-audit historicalalumina7bdf was mislabeled Industrialdiamond in rejectionreason. Raw preserved. Actual aluminaBayer product is bulkoxide; rejectas wholebelt. Industrialdiamond109d is separate candidate. Fresh8240432e wholebelt confirms compatible entity.
+  audit_summary:
+    inventory_rows: 13
+    searched_inventory_rows: 13
+    adopted_uuid_rows: 13
+    distinct_uuid_count: 12
+    elementary_rows: 4
+    remaining_identity_gaps: 0
+    meaning: Qualified physicaladoptions only; actual site recipe/composition/quantities/providerbackgrounds remain pending.
+updated_at_utc: '2026-10-11T21:32:25.968Z'

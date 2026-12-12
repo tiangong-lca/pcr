@@ -20,7 +20,7 @@ function regular(root:string,relative:string,limit=Number.MAX_SAFE_INTEGER):Buff
  const fd=fs.openSync(file,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW??0));try{const bytes=fs.readFileSync(fd),after=fs.fstatSync(fd);assert.equal(after.ino,before.ino);assert.equal(after.dev,before.dev);assert.equal(after.size,before.size);assert.equal(after.mtimeMs,before.mtimeMs);return bytes;}finally{fs.closeSync(fd);}
 }
 function identityMoveRows(value:unknown):IdentityMove[]{
- assert(Array.isArray(value)&&value.length>0&&value.length<=300,'Invalid identity move count');
+ assert(Array.isArray(value)&&value.length>0&&value.length<=600,'Invalid identity move count');
  const rows=value.map(raw=>{const row=record(raw);exact(row,['from','to']);
   assert(typeof row.from==='string'&&typeof row.to==='string'&&row.from!==row.to,'Invalid identity move');
   for(const url of [row.from,row.to])assert(/^\/(?:en|zh)\/docs\/pcr\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/$/u.test(url),'Invalid identity document root');

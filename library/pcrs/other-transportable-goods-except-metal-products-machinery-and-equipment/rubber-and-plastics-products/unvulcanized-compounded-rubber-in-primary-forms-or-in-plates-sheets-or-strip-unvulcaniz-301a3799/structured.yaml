@@ -1,10 +1,1412 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "36220"
-  title: "Unvulcanized compounded rubber, in primary forms or in plates, sheets or strip; unvulcanized rubber in forms other than primary forms or plates, sheets or strip (except \"camel-back\" strips for retreading rubber tyres); articles of unvulcanized rubber; thread, cord, plates, sheets, strip, rods and profile shapes, of vulcanized rubber other than hard rubber"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.rubber-and-plastics-products.unvulcanized-compounded-rubber-in-primary-forms-or-in-plates-sheets-or-strip-unvulcaniz-301a3799"
+  classification_refs: "CPC 3.0 36220; this narrower subset only; accepted narrower association is governed by classifications/mappings/cpc-3.0-to-pcr.yaml and its decision record; scientific review remains pending"
+  covered_products: "Externally supplied unreinforced black sulfur-curable uncured SBR-based belt-cover compound sheets"
+  excluded_products: "Base polymers, tyre/retread intermediates, camelback, reclaimed rubber, cured articles and other exclusions in §1"
+  representative_product: "Black sheet with complete actual recipe/cure package, batch inspection and independent dispatch evidence"
+  production_route: "Mechanical master/final mixing and sheet supply; no bulk-product vulcanization"
+  market_state: "Uncured sheet stock of finished compound, supplied by net mass for downstream forming/curing; not a finished belt"
+functional_unit:
+  what: "Supply qualified complete uncured belt-cover sheet stock downstream, without assigning finished-belt service life"
+  how_much: "1 kg reference flow actually net delivered at factory dispatch gate; packaging kept outside product net mass"
+  how_well: "Meet actual commercial recipe, uncured state, dimensions and batch-release specification. Cured test-slab properties do not make the bulk supply vulcanized"
+  how_long_or_cycle: "One actual measured reporting period and matched supplied cohorts with carried burdens; no default service life or inventory days"
+  reference_flow_link: "product"
+system_boundary:
+  rules:
+    - rule_id: boundary_complete_supply
+      applies_to: "compound_supply"
+      rule: "Include actual ingredient weighing, all master/final mixing passes, cooling/straining/sheeting, separation treatment, real QC/test slabs, packing, finished-stock storage, handling and factory dispatch preparation, with actual burdens and wastes. Do not omit failed/zero-output runs, rework, shutdown cleaning or inventory carry. Do not apply the selected native identity to non-Chinese production or contradictory fixed routes."
+      source_ids:
+        - somi-belt-mixing
+        - flevo-compound-supply
+    - rule_id: boundary_delivery
+      applies_to: "product"
+      rule: "Terminal gate remains actual net accepted delivered Q, not new release P. Keep gross physical dispatch G, actual physically received returned compound R_phys and each evidenced original accepted-delivery reversal quantity D_rev separate. Do not assume D_rev equals R_phys when moisture, retained preparation, loss/rework, period or acceptance state differs. Link reversals/redelivery to the original lot and its exchange-level burden history without another delivery or new production. Only when the same state and scope are independently verified may Q = G - D_rev describe the net bridge; Q remains the cp_delivery unique accepted-net definition. Opening/closing undelivered FG and their carried burdens stay outside Q until genuinely delivered. Internal release handovers cancel on consolidation; actual external returns remain physical movements and are not internal cancellations."
+      source_ids: []
+    - rule_id: boundary_upstream_downstream
+      applies_to: "compound_supply"
+      rule: "The foreground receipt boundary does not remove upstream material/utility burdens. Customer belt reinforcement, belt building, bulk curing and customer transport/use/end-of-life are outside this factory-delivery boundary and need downstream models; real onsite cured QC slabs remain inside."
+      source_ids:
+        - hitkari-uncured-belting
+        - somi-belt-mixing
+boundary_abstraction:
+  declared_starting_condition: "Actual purchased base rubbers, fillers, oils, ingredients and whole preparations at plant receipt, plus opening raw-material/WIP/finished/packaging stock with carried burdens"
+  starting_condition_role: "Foreground starting point for mechanical compounding and supply; not an upstream zero-burden cutoff"
+  product_classification_scope: "Narrow uncured-sheet subset of CPC3.0 36220; not the entire heterogeneous leaf"
+  recursive_input_rule: "Internal rubber/dust returns retain transfers and incremental processing burdens, not new purchases. Purchased same-category compound needs separate upstream data and state proof; do not recurse indefinitely or automatically include it in this primary compounding route"
+  upstream_dataset_requirement: "Match upstream datasets to each commercial input and actual utility route/region/year/supplied form. A native physical identity does not establish background plant quantities or provider compatibility"
+  disclosure: "Disclose measured period, site, recipe version, mixing/finishing/supply state, Q gate, P/Q differences, stock carry, packaging and included warehousing/dispatch, gaps and all native limits"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Uncured rubber belt compound"
+    uuid: "51822322-6f49-4de3-858f-f2327cc8d9e9"
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "actual Chinese production site and reporting period"
+    - "commercial formulation and each base-polymer grade"
+    - "black carbon-filled sulfur-curable uncured state and complete cure package"
+    - "unreinforced sheet dimensions and supplied surface/release preparation"
+    - "master/final mixing and actual finishing route"
+    - "lot-specific QC acceptance and scope of cured test slabs"
+    - "net product mass excluding detachable packaging and actual moisture"
+    - "factory dispatch gate with actual net delivered Q distinct from newly released P"
+    - "opening/closing WIP and finished-stock masses with carried burdens"
+    - "unique dispatch return reinspection and redelivery links"
+    - "packaging and included warehousing handling scope"
+    - "native CN plant-mix scope and broad belt-compound identity limits"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Reference is 1 kg net delivered compound, excluding detachable packaging and retaining actual supplied moisture/retained release preparation state. Measure net mass under cp_delivery; do not assume volume density."
+  - id: one_reporting_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Physical quantity/energy declared by row"
+      uuid: ""
+    required_unit: "per 1 kg reference flow"
+    rule: "All cards/protocols use the same net delivered Q. Collection retains raw numerators only. report_once performs one normalization after raw conversions and burden carry attribution; cards and aggregation_rule describe that same operation and do not divide again."
+  - id: formulation_mass
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Mass and constituent subledger"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Count each whole commercial preparation/oil-extended polymer once by supplied mass; active, carrier-oil/rubber and water subledgers are not additional purchases. Convert phr only with the actual recipe, each base-rubber basis and real batch amounts, never from a datasheet."
+process_map:
+  - id: compound_supply
+    name: "Complete industrial compounding, finishing and independent supply"
+    inclusion: "required"
+    inclusion_condition: "Actual supply route within §1; tag every exchange by stage and cohort"
+    role: "Weigh/master/final mix → cooling/sheeting/QC → packing/storage/dispatch; one integrated supply unit"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: compound_supply
+    label: "Complete industrial compounding, finishing and independent supply"
+    inputs:
+      product:
+        - row_id: sbr
+          role: "Dry styrene-butadiene rubber"
+          name: "Dry styrene-butadiene rubber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Required SBR base. Weigh each actual commercial grade separately, declaring styrene content, polymerization route, oil-extension and moisture. A polymer ingredient is not the finished compound. Expand one row per genuinely different purchased grade; never infer the grade from the final-sheet datasheet."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - sld-belt-compound
+            ranges: []
+        - row_id: nr
+          role: "Dry natural rubber"
+          name: "Dry natural rubber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional blend component only when the actual approved batch recipe uses it. Record each actual grade and received moisture; absence needs recipe evidence, not a nominal zero."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: br
+          role: "Polybutadiene rubber"
+          name: "Polybutadiene rubber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual blend component. Preserve catalyst/grade and supplied form; never substitute SBS, SBR, EPDM or reclaimed rubber under this name."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: carbon_black
+          role: "Carbon black"
+          name: "Carbon Black"
+          flow_type: "product"
+          flow_ref:
+            uuid: "dee14a4f-c02b-4bf5-affc-9e66b1d9a8ce"
+          property_unit: "Mass / kg"
+          description: "Required reinforcing filler for the black-compound subset. Record each actual grade and charged mass separately, including dust diverted to capture, loss and return. No phr loading is prescribed. Native Product identity is commercial solid carbon black, CAS1333-86-4, with Mass only and no fixed grade, particle aggregate, manufacturing route or geography. Its graphite-family classification is isolated metadata debt; names, CAS, synonyms and full chemical comment identify carbon black, not graphite, captured soot or an elementary dust emission. Confirm the actual reinforcing grade, supplied form/assay and compatible upstream provider; no density, performance or quantity follows from the UUID. A bought carrier-bound or other whole carbon-black preparation needs its own preparation representation, not a second constituent purchase."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - epa-rubber-process-2008
+            ranges: []
+        - row_id: silica
+          role: "Precipitated silica"
+          name: "Precipitated silica"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only when actually charged in addition to carbon black. Record supplied moisture and treatment; do not purchase the same silica twice through a premix and constituent subledger."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: process_oil
+          role: "Paraffinic rubber process oil"
+          name: "Paraffinic rubber process oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual purchased oil grade only if used. Record the whole delivered oil and its specification. Oil already within purchased oil-extended polymer or a preparation is a constituent subledger, not this second purchase. Add a separate specific row for any different real oil."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - somi-belt-mixing
+            ranges: []
+        - row_id: zinc_oxide
+          role: "Zinc oxide powder"
+          name: "Zinc oxide powder"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional separately purchased activator. Preserve assay and physical grade; zinc oxide contained in a bought preparation is not duplicated."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - epa-rubber-process-2008
+            ranges: []
+        - row_id: stearic_acid
+          role: "Stearic acid"
+          name: "Stearic acid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional separately acquired ingredient from actual batch records, not an assumed common recipe. Distinguish a commercial fatty-acid mixture from pure stearic acid."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: sulfur
+          role: "Elemental sulfur powder"
+          name: "Sulfur"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9b418f5d-0b3e-4e95-b2ae-bd8518c122c6"
+          property_unit: "Mass / kg"
+          description: "For the selected sulfur-curable route record actual sulfur grade and charge, with low-temperature final addition as specified by the real process. This card represents separately acquired powder only; an oil-treated sulfur preparation requires its own whole-preparation row. No cure yield or reaction water is inferred. Native Product identity is sulfur described as a light-yellow brittle crystal or powder, with Mass only; no fixed CAS, grade, production route or geography is declared. Use it only for the actual independently supplied elemental powder selected here, with supplier grade/assay and compatibility evidence. It is not an oil-treated, rubber-bound or wet cure preparation, sulfur dioxide, a pesticide or an assumed phr dose; those different real supplies require their own whole-preparation/chemical rows. No recipe, yield or reaction-water quantity follows from identity."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - somi-belt-mixing
+                - epa-rubber-process-2008
+            ranges: []
+        - row_id: mbts_preparation
+          role: "Rubber-bound dibenzothiazyl disulfide preparation"
+          name: "Rubber-bound dibenzothiazyl disulfide preparation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional concrete accelerator preparation when actually purchased. Weigh the entire supplied preparation, record MBTS assay, binder and other constituents in subledgers and reconcile their mass fractions. Do not add a duplicate purchase of MBTS or carrier rubber. A different accelerator requires its own chemical/preparation row; this example is not a mandated industrial recipe."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: tmq
+          role: "Polymerized 2,2,4-trimethyl-1,2-dihydroquinoline"
+          name: "Polymerized 2,2,4-trimethyl-1,2-dihydroquinoline"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual antidegradant. Record commercial form and assay; another antioxidant is another atomic exchange. Do not infer use from a nominal hardness or tensile specification."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids: []
+            ranges: []
+        - row_id: anti_tack
+          role: "Aqueous zinc-stearate anti-tack dispersion"
+          name: "Aqueous zinc-stearate anti-tack dispersion"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional purchased batch-off dispersion. Count whole wet preparation once; assay solids and carrier water separately without duplicate procurement. Meter added dilution water separately and track bath opening/closing stock, film retained on product, evaporation, bleed and sludge. If a different real release preparation is used, give it its own specific row."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_material and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material
+              source_ids:
+                - flevo-compound-supply
+                - somi-belt-mixing
+            ranges: []
+        - row_id: electricity
+          role: "Alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Electrical energy / kWh"
+          description: "Collect separately tagged actual electricity for bale cutting, weighing, every master/final mixing pass, mills, straining, sheeting, cooling, air compressors, dust collection, testing, packaging, warehouses and dispatch handling. Include failed runs and rework. Do not convert installed power or nameplate capacity into consumption."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_utility and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - somi-belt-mixing
+            ranges: []
+        - row_id: water
+          role: "Purchased industrial water"
+          name: "Purchased industrial water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure actual external makeup for process contact, cooling, anti-tack dilution and cleaning with stage tags. Closed-loop circulation is not new water purchase. Record discharge and evaporation independently; supplied preparation carrier water remains its subledger."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_utility and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids:
+                - somi-belt-mixing
+            ranges: []
+        - row_id: steam
+          role: "Purchased saturated steam"
+          name: "Purchased saturated steam"
+          flow_type: "product"
+          property_unit: "Thermal energy / MJ"
+          description: "Conditional actual utility for the compounding/supply facility only, including documented QC test-slab preparation. Record pressure/temperature and delivered enthalpy in MJ; keep steam mass and condensate return in the physical utility ledger. Downstream belt vulcanization steam is excluded. The steam MJ card is the sole owner of the actual purchased supplier steam-production, treatment and delivery water/heat background; the paired steam_water_supply kg physical view does not add a second steam or water provider. Reconcile separately measured inlet, return and other outlet mass/state/enthalpy and hold-up; do not assume equal supply/return mass or quality or automatic condensate credit."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_utility and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids: []
+            ranges: []
+        - row_id: steam_water_supply
+          role: "Supplied saturated-steam water mass"
+          name: "Supplied saturated-steam water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only when external saturated steam is actually used by this compounding/supply facility or documented QC test-slab preparation, record gross steam-water kg crossing the supplier interface. This conditional card does not require steam use or include downstream belt vulcanization. Pair it with steam MJ and external condensate kg; it is a physical utility-water view, while the steam heat card owns the supplier production/treatment/delivery water/energy background once. Do not add the same water procurement or supplier background again. Independently retain actual supplied pressure, temperature, dryness/quality, phase and specific enthalpy; opening/closing line/equipment hold-up; actual external condensate return, bleed, liquid drains or vapour leaks and each real receiver. Do not assume equal supply/return mass or quality. Reagent carrier water and internal circulation are not new purchases. Actual different supplies, phases or destinations require separate atomic rows; MJ, ordinary liquid process water, pressure-fixed steam or a heat-only UUID cannot substitute for this mass inlet. Gross physical mass is not reduced by burden-stock vectors or economic allocation; associated burden attribution retains its own exchange vectors. UUID remains a specific grade/state matching gap, not absence of an exchange."
+          amount:
+            expression: "A_i / Q; A_i is this direction actual measured gross steam-water mass, reported once per reference flow by the single section 8 operation; collect under cp_utility without burden-vector reduction of physical mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids: []
+            ranges: []
+        - row_id: separator_film
+          role: "Polyethylene separation film"
+          name: "Polyethylene separation film"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual interleaving film for uncured sheets, distinct from stretch wrap. Reconcile net material issued, retained film, recoverable reuse stock and scrap; reusable internal circulation is not repurchase."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - flevo-compound-supply
+            ranges: []
+        - row_id: stretch_film
+          role: "Polyethylene stretch wrapping film"
+          name: "Polyethylene stretch wrapping film"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual dispatch wrapping only. Weigh material separately from product Q and separation film."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - sld-belt-compound
+            ranges: []
+        - row_id: carton
+          role: "Corrugated shipping carton"
+          name: "Corrugated shipping carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual shipping carton with supplier composition and measured tare. No generic packaging UUID or universal carton rate is assumed."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - sld-belt-compound
+            ranges: []
+        - row_id: pallet
+          role: "Wooden transport pallet"
+          name: "Wooden transport pallet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual wood pallet acquisition or attributable reuse service, with tare and actual pool/loss ledger. Whole purchased article once; do not repurchase embodied wood through a subledger."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids:
+                - sld-belt-compound
+                - flevo-compound-supply
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: product
+          role: "Uncured rubber belt compound"
+          name: "Uncured rubber belt compound"
+          flow_type: "product"
+          flow_ref:
+            uuid: "51822322-6f49-4de3-858f-f2327cc8d9e9"
+          property_unit: "Mass / kg"
+          description: "Terminal externally supplied, unreinforced black SBR-based, sulfur-curable compound sheets after all actual mixing, finishing, QC release, packing, included warehousing and factory dispatch handling. Native identity: production mix, at plant, CN; mixing and compounding, uncured; Product flow; reference Mass, with no additional property, fixed grade, CAS or separate locationOfSupply/compartment declared. Its comment identifies the belt-plant mixing-step reference product, 1 kg; it does not prove an external shipment, SBR recipe, finished sheet specification or background supplier intensity. Adopt the broad physical belt-compound identity only for this independently qualified final-supply subset in China, with actual recipe/form, full cure-pack incorporation, release and shipment proof. A masterbatch without the full actual cure package, tyre intermediate, camelback, reinforced green belt or cured sheet cannot use this terminal row. Q is actual net delivered product mass, not newly released production."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - sld-belt-compound
+                - hitkari-uncured-belting
+                - somi-belt-mixing
+            ranges: []
+        - row_id: supplied_separator
+          role: "Polyethylene separation film"
+          name: "Polyethylene separation film"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual separator film physically leaving with gross compound shipments G, including a real redelivery. This is the outward leg of the previously issued article, not another purchase, net rubber Q or a coproduct. Independently record return receipts, empty returns, waste and stock in cp_pack; a distinct external return direction needs its own atomic row before use."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids: []
+            ranges: []
+        - row_id: supplied_wrap
+          role: "Polyethylene stretch wrapping film"
+          name: "Polyethylene stretch wrapping film"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual measured wrap physically leaving with gross shipments G, including any actual return/redelivery shipment, excluding rubber net Q. Do not reduce outward wrapping mass by the rubber delivery reversal or net Q; stock/returned/waste quantities remain separate."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids: []
+            ranges: []
+        - row_id: supplied_carton
+          role: "Corrugated shipping carton"
+          name: "Corrugated shipping carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual measured carton accompanying gross physical shipments G. External returned-carton receipts and distinct empty-return outputs remain separate directions in cp_pack and individual cards where actual; do not use net deliveries or an ownership credit as physical outward mass."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids: []
+            ranges: []
+        - row_id: supplied_pallet
+          role: "Wooden transport pallet"
+          name: "Wooden transport pallet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual measured complete pallet accompanying gross physical shipments G. Distinguish acquisition, external returns received, a distinct empty pallet return outward and lifecycle pool/service attribution; no pallet movement is a new rubber output or a second purchase. Add a separate actual empty-return direction card where needed, and never reduce gross pallet outward mass by reuse or net Q."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids: []
+            ranges: []
+        - row_id: condensate
+          role: "Returned steam condensate"
+          name: "Returned steam condensate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional external utility return. Weigh or integrate metered volume with actual density; retain temperature/enthalpy where relevant and avoid counting it as new water supply."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_utility and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utility
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: rubber_reject
+          role: "Uncured SBR-based compound waste"
+          name: "Uncured SBR-based compound waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual unrecoverable trim, off-spec and failed compound exiting to treatment. Internal reusable trim remains in the return/WIP ledger, not waste, new purchased rubber or new production. Saleable off-grade material requires a separate qualified external product row and allocation decision before modelling."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_outlet and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outlet
+              source_ids: []
+            ranges: []
+        - row_id: cured_test_scrap
+          role: "Vulcanized rubber laboratory test waste"
+          name: "Vulcanized rubber laboratory test waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional QC slab/test residue from within the supply boundary; retain its actual preparation burden even though bulk product remains uncured. Do not turn cured test mass into Q."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_outlet and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outlet
+              source_ids: []
+            ranges: []
+        - row_id: captured_dust
+          role: "Carbon-black-containing collected mixing dust"
+          name: "Carbon-black-containing collected mixing dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure actual separately collected solid waste, composition and destination. Returned dust is an internal transfer; captured dust is not the same outlet as uncaptured air emissions."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_outlet and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outlet
+              source_ids:
+                - somi-belt-mixing
+                - epa-rubber-process-2008
+            ranges: []
+        - row_id: wastewater
+          role: "Rubber-compounding process wastewater"
+          name: "Rubber-compounding process wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure external liquid discharge including actual bath bleed and cleaning wastewater; retain suspended solids, dissolved species and treatment interface. Do not combine sludge or condensate return into this liquid row."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_outlet and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outlet
+              source_ids: []
+            ranges: []
+        - row_id: sludge
+          role: "Zinc-stearate-containing batch-off sludge"
+          name: "Zinc-stearate-containing batch-off sludge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional distinct wet sludge when the stated dispersion is used; record wet mass, solids and species. Its water is not also wastewater discharge."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_outlet and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_outlet
+              source_ids: []
+            ranges: []
+        - row_id: pe_scrap
+          role: "Waste polyethylene film"
+          name: "Waste polyethylene film"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded film, separate from film supplied with Q, returned for reuse or remaining in stock."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids: []
+            ranges: []
+        - row_id: carton_scrap
+          role: "Waste corrugated cardboard"
+          name: "Waste corrugated cardboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded carton material with destination, excluding reused/returned cartons."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids: []
+            ranges: []
+        - row_id: wood_scrap
+          role: "Waste wood from transport pallets"
+          name: "Waste wood from transport pallets"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual discarded wooden pallet fraction; a returned serviceable pallet is not waste."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_pack and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pack
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: pm_air
+          role: "Particulate matter smaller than 10 micrometres, to air"
+          name: "Particulate matter smaller than 10 micrometres, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Collect actual measured PM10 for this mixing/finishing/handling route where present, including fugitive scope and abatement. Keep particle fractions non-overlapping; total dust is not automatically PM10."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_emission and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids:
+                - epa-rubber-process-2008
+            ranges: []
+        - row_id: styrene_air
+          role: "Styrene, to air"
+          name: "Styrene, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional separately identified mixing/finishing species. Use species-specific evidence, not a generic VOC number or SBR monomer-content inference. Each other actually detected species receives its own exact flow row."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_emission and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids: []
+            ranges: []
+        - row_id: water_vapour
+          role: "Water vapour, to air"
+          name: "Water vapour, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual evaporated water from cooling/batch-off/cleaning. Distinguish free water, supplied carrier water, steam and any independently established actual reaction water. This uncured route has no assumed vulcanization-water term; do not fit both unknown water and an unknown loss outlet to one residual."
+          amount:
+            expression: "A_i / Q; complete raw period numerator divided once in the single reporting operation in section 8; collect under cp_emission and establish applicability from actual records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emission
+              source_ids: []
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_scope
+    applies_to: "compound_supply"
+    rule: "Apply the following ILCD7.9.2/7.9.3 hierarchy only within the declared attributional study case. First subdivide or virtually subdivide and trace dedicated materials, operations, tests and supply burdens by exchange; one generic physical or revenue fraction cannot cover the plant."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: allocation_physical
+    applies_to: "compound_supply"
+    rule: "For each remaining shared exchange identify determining physical causality and attribute using a measured/quantifiable relationship, for example actual operation electricity or processing service with intensity evidence, and storage constrained by actual area/volume and duration. Neither mass nor machine time is an unevidenced default; different exchanges may have different determining drivers."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: allocation_remaining
+    applies_to: "compound_supply"
+    rule: "Only for residual shared burdens that cannot reasonably be assigned by the preceding steps, document why and then use actual coproduct market values at the same process exit location/state and quantity/quality. Retain price period, currency and product quantities and evidence any deductions for subsequent packing/transport value. This is not free physical/economic choice and imposes no fixed share. Allocated shares must reproduce original total burdens; unsupported relationships remain for review."
+    source_ids:
+      - ilcd-allocation-2010
+  - rule_id: allocation_returns
+    applies_to: "compound_supply"
+    rule: "Internal trim and return reprocessing create no new coproduct, negative purchase or default credit. For externally sold off-grade compound/recovery outlets establish each Product/Waste identity, actual recipient/treatment boundary and applicable method before adding separate atomic rows and attribution. No fixed recycling rate or avoided-burden credit is supplied. Packaging accompanying goods is not a coproduct."
+    source_ids: []
+  - rule_id: asset_manufacture_conservation
+    applies_to: "existing capital/reusable manufacture attribution"
+    rule: "Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_delivery
+      process_id: "compound_supply"
+      flow_role: "terminal product and inventory"
+      record_type: "weighing and cohort ledger"
+      raw_fields: "lot; recipe; route; supplied sheet and moisture/release-preparation state; site; release event; new released mass P; unique dispatch ID; gross physical bare dispatch G; actual received returned mass R_phys and condition; original accepted-delivery quantity/vector reversal D_rev; return/redelivery and original reporting-cohort links; unique net accepted Q; disjoint opening/closing raw WIP finished bath/utility/equipment stocks and per-exchange carried vectors; actual rework additions/removals and repair WIP; packaging tare"
+      collection_method: "Owner: production/QC and warehouse custodian jointly. Retain undivided actual period and cohort records; independently weigh every gross physical dispatch and return excluding detachable packaging, with supplied/returned moisture and retained preparation states. Keep P separate. Determine unique accepted-net Q using evidenced original delivery reversals and redelivery deduplication; never infer original reversal mass/vector from changed physical return mass or erase real gross movements. Carry prior FG and every inherited exchange vector with its original cohort, distinguish already assigned history from genuinely new rework/storage/packing increments, and record actual adjustments to prior delivery attribution. Q is not replaced by P, throughput or a first-release service denominator. At Q<=0 retain all real records, loads and historical corrections and issue no unit result."
+      unit: "kg"
+      frequency: "each event and period reconciliation"
+      temporal_coverage: "whole actual reporting period and opening/closing cohort links"
+      site_scope: "actual Chinese supplier site and dispatch gate"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "scale calibration; release/dispatch/return chain; physical stock count; prior-period burden ledger"
+    - protocol_id: cp_material
+      process_id: "compound_supply"
+      flow_role: "each atomic ingredient"
+      record_type: "batch weigh records and supplier specification"
+      raw_fields: "ingredient and grade ID; as-supplied gross/tare/net; assay; moisture; carrier composition; receipt/issue/return; opening/closing stock; batch pass; failed runs; WIP transfer and carried burden"
+      collection_method: "Owner: batch-room materials custodian. Record unnormalised period amounts for every actual grade and pass, including failed or zero-output batches, off-spec rework and carried opening/closing WIP. Distinguish purchased whole formulations from assayed constituents and internally blended preparations. Do not infer industrial ingredients from cured-property datasheets."
+      unit: "kg"
+      frequency: "each receipt and batch charge"
+      temporal_coverage: "same raw period and product/route/form cohort as cp_delivery"
+      site_scope: "weighing master/final mixing and bath preparation"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "supplier CoA; signed recipe; scales; batch IDs; transfer ledger"
+    - protocol_id: cp_utility
+      process_id: "compound_supply"
+      flow_role: "each atomic utility and utility return"
+      record_type: "stage-tagged meter records"
+      raw_fields: "meter start/end; integrated volume; rate and duration where used; unit; pressure; temperature; enthalpy; density; steam/condensate mass; stage; failed runs; allocation driver; inventory burden transfer; steam_dryness_quality_phase; opening_closing_steam_condensate_line_equipment_holdup; each_actual_inlet_return_bleed_leak_mass_T_P_specific_enthalpy; actual_phase_receiver; sole_supplier_background_owner"
+      collection_method: "Owner: utilities engineer. Retain raw electricity, external water makeup, thermal supply and actual return quantities for all included operations, including QC, cooling, compressors, capture, storage, packing and dispatch preparation. Record measured process-specific demand before shared loads. Rate times duration yields an amount; an already integrated volume receives no additional time multiplier. No division by Q during collection. Only if external steam is actually used by the facility or real QC, independently measure steam_water_supply, external condensate and actual bleed/leaks/hold-up without equal-state or equal-mass assumptions; heat MJ and physical kg stay separate. The steam heat card owns the supplier water/energy background once; the paired kg view creates no duplicate purchase or automatic credit. Physical quantities are not burden-allocated downward; existing single reporting and net-delivery Q rules remain."
+      unit: "kWh; MJ; kg; m3"
+      frequency: "continuous or each meter interval"
+      temporal_coverage: "same actual period with opening/closing WIP and finished-stock burden carry"
+      site_scope: "all included supplier operations"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "meter calibration; supply bills; property/temperature records; allocation decision by exchange"
+    - protocol_id: cp_pack
+      process_id: "compound_supply"
+      flow_role: "each packaging input outward movement and waste"
+      record_type: "independent physical packaging ledger"
+      raw_fields: "specific article and composition; measured tare; actual new acquisition; actual external return received separately; opening/closing empty stock; attached-WIP stock; attached-FG stock; reusable pool; actual gross outward with each shipment; distinct outward empty return; waste; ownership and original cohort/vector; actual reconditioning/handling increments"
+      collection_method: "Owner: packaging and warehouse custodian. Retain every raw physical direction independently of rubber net Q: opening empty/attached-WIP/attached-FG/reusable + actual new acquisitions + external returns received = corresponding closing stocks + actual outward with gross shipments + distinct empty returns outward + actual waste. Internal reuse cancels and is not another acquisition. A supplier-included article is physically recorded with its upstream-inclusion convention, not repurchased through its constituents. Separate physical quantity from consumed/pool-service burden attribution; allocation, reused turns, net product delivery or return reversal cannot reduce gross package movements. A distinct actual external return direction not represented by an existing specific atomic card requires its own article/direction card before data completeness is claimed. Measure actual pool/service evidence, not a default life."
+      unit: "kg"
+      frequency: "each movement and stocktake"
+      temporal_coverage: "same actual period and supplied cohort; carry pre-existing stock burden"
+      site_scope: "packaging area warehouse and dispatch gate"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "tare weights; purchase/movement records; packaging pool counts; waste receipts"
+    - protocol_id: cp_outlet
+      process_id: "compound_supply"
+      flow_role: "each material outlet"
+      record_type: "outlet weights and waste manifests"
+      raw_fields: "outlet ID; wet/dry mass; composition; destination; captured versus emitted; internal return ID; WIP and bath inventories; treatment interface; off-grade sale status"
+      collection_method: "Owner: production and environmental custodian. Measure raw separate physical outlets and actual tests, including zero-output losses, test slabs, trim, dust, bath bleed and sludge. Distinguish internal return from external sale/waste and liquid water from sludge moisture. Preserve related treatment and rework burdens; unmeasured losses remain gaps, not invented residual outlets."
+      unit: "kg"
+      frequency: "each batch and dispatch"
+      temporal_coverage: "complete actual period including failed runs and carried inventories"
+      site_scope: "supplier production and effluent interfaces"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "weighbridge; analyses; waste manifests; return ledger"
+    - protocol_id: cp_emission
+      process_id: "compound_supply"
+      flow_role: "each elementary species and compartment"
+      record_type: "species-resolved emission measurements"
+      raw_fields: "species; compartment; concentration; gas/liquid actual flow; wet/dry conditions; pressure; temperature; reference conditions; integrated volume; rate-duration; control inlet/outlet; fugitive scope; detection limit"
+      collection_method: "Owner: environmental engineer/laboratory. Retain raw species-specific period results and convert compatible concentration and total flow to emitted mass with documented conditions, without dividing by Q. Keep PM fractions and captured solids non-overlapping. Screening VOC/COD is not a molecular emission inventory or a fitted mass/water closure. Add one card for every other actual species and real fuel/refrigerant exchange before delivering a dataset."
+      unit: "kg; mg/m3; m3; h"
+      frequency: "campaign monitoring aligned to operating conditions"
+      temporal_coverage: "same actual period with startup shutdown failures and rework"
+      site_scope: "process and fugitive emission interfaces"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "species method; blank/calibration; detection limits; operating log; total volume trace"
+  calculation_rules:
+    - id: report_once
+      applies_to: "all inventory rows"
+      rule: "a_i = A_i / Q, once for a positive unique net accepted delivery Q from cp_delivery. Build undivided burden-bearing input A_i after raw unit/state conversions, disjoint raw/WIP/FG/bath/utility/equipment stock-vector carry and dedicated/shared attribution, correcting each stock once rather than adding receipts and already stock-corrected consumption together. Retain failed/zero-output runs, actual QC/rework/storage/packing and old-cohort histories, carry undelivered burdens and separate already assigned returned-production traces from genuine new increments. For physical gross shipment/return/package-outward, paired steam-water inlet and utility-return records, A_i is the measured physical direction quantity attributed to that actual cohort; associated burden allocation/stock carry remains a separate vector and never reduces an actual gross movement. Retain all raw acquisition, return, outlet and stock quantities independently. The product reference numerator is Q, so Q/Q=1 kg is the net view, not a third gross dispatch. Cards and aggregation_rule reuse this single stored result with no second division. At Q<=0 keep all real quantities/burdens and historical corrections without a unit result; do not use P or another cohort denominator."
+      inputs:
+        - A_i
+        - Q
+        - cp_delivery
+        - cp_material
+        - cp_utility
+        - cp_pack
+        - cp_outlet
+        - cp_emission
+      output: "a_i"
+      source_ids: []
+    - id: raw_conversions
+      applies_to: "all inventory rows"
+      rule: "Convert actual net weighing to kg; volume needs measured/evidenced density of the same supplied substance and state. Rate × duration produces a numerator; integrated volume gets no extra duration. Concentration and total gas/liquid quantity require matching conditions; retain electricity kWh and heat MJ with evidenced unit conversions. Steam enthalpy is not density. All conversions precede report_once."
+      inputs:
+        - cp_material
+        - cp_utility
+        - cp_pack
+        - cp_outlet
+        - cp_emission
+      output: "converted raw numerators"
+      source_ids: []
+    - id: physical_closure
+      applies_to: "compound_supply"
+      rule: "Independently of normalization close each raw physical material/element control volume: opening disjoint stocks + actual external physical inflows = closing disjoint stocks + all actual gross external physical outflows. Use G for actual gross compound dispatch and R_phys for actual external returned compound; Q is a derived net reporting view, not an extra or substitute gross outflow. In FG, opening FG + internal release P + R_phys + actual rework material additions + opening repair WIP + independently evidenced moisture/species gains = closing FG + G + actual FG/rework waste or material removals + closing repair WIP + independently evidenced moisture/species losses. Close raw/WIP, bath, utility/equipment charge and separate packaging stocks without overlap; pair internal production/FG/repair transfers and cancel only those internal movements on consolidation. Retain every actual Product outlet, utility return, waste and emission. The net Q/Q reference output and the gross physical ledger are alternative linked views, never additive physical outputs. Only the verified same-state bridge can substitute Q for G minus the corresponding reversal; do not add R_phys again to that net view. Production does not add closing FG again after counting the same P. Packaging uses actual gross shipments/returns, not net Q. Actual aqueous/carrier/species and reaction-water terms require independent evidence; no COD or shared residual may fit two unknown sinks."
+      inputs:
+        - cp_delivery
+        - cp_material
+        - cp_utility
+        - cp_pack
+        - cp_outlet
+        - cp_emission
+      output: "raw mass element and burden reconciliations"
+      source_ids: []
+    - id: formulation_subledger
+      applies_to: "compound_supply"
+      rule: "Book each purchased preparation by its actual whole supplied mass and assayed active/carrier/water subledgers, with no duplicate procurement. Onsite preparation uses separately purchased actual ingredients and real blending energy/losses. Packaging has a separate physical subledger covering opening/closing stock, accompanying outward goods, discard, return and reuse; its tare is excluded from Q."
+      inputs:
+        - cp_material
+        - cp_pack
+        - cp_delivery
+      output: "nonduplicated formulation and packaging ledgers"
+      source_ids: []
+    - id: asset_manufacture_share
+      applies_to: "existing capital/reusable manufacture attribution"
+      rule: "For each included original asset manufacture vector B, f_current = u_current / D only after the persistent ledger verifies the supported whole installed-service denominator, all beneficiaries and prior assigned shares. Attribute f_current * B once to the actual beneficiary before the existing single reference normalization. Check prior_shares + all current/new beneficiary shares <= 1; carry the remaining original balance. Capacity revisions reconcile the historical ledger. Full physical asset/packaging mass and actual gross stocks/returns never receive f_current. Unknown D or history leaves the final attributed result unavailable, without suppressing actual repair/replacement/service burdens."
+      inputs:
+        - asset_id
+        - original_B
+        - u_current
+        - D
+        - historical_beneficiaries
+        - prior_shares
+        - capacity_evidence
+      output: "conserved attributed manufacture vector"
+      source_ids: []
+  data_quality_requirements:
+    - id: identity
+      applies_to: "all inventory rows"
+      requirement: "Before UUID adoption inspect complete native name components, official EN/ZH names, CAS, route/form/grade, geography/locationOfSupply, type/compartment and every property. Follow exact referenced property version → exact unit-group version → reference unit; never latest or secondary-property-as-density."
+      evidence: "query hit, complete state100 direct read and exact support chain; reject hard contradictions and disclose metadata debt"
+    - id: coverage
+      applies_to: "compound_supply"
+      requirement: "Complete actual recipe, all-stage exchanges and applicability conditions; retain failed/zero-output/rework runs and opening/closing stock with carried burdens. Ordinary auxiliary UUID/future provider gaps do not erase atomic exchanges; real methodological or final-reference gaps require review."
+      evidence: "batch recipe, complete ledgers/meters, QC and dispatch evidence; unmeasured is not zero"
+    - id: evidence_limits
+      applies_to: "compound_supply"
+      requirement: "Technical synthesis does not claim one SKU/factory. No universal recipe, yield, energy/water intensity, reaction water, allocation share or lifetime. Data validity needs actual year, region, cohort, measurement and uncertainty evidence."
+      evidence: "sld-belt-compound; hitkari-uncured-belting; somi-belt-mixing; flevo-compound-supply; epa-rubber-process-2008; ilcd-allocation-2010"
+    - id: allocation_quality
+      applies_to: "compound_supply"
+      requirement: "Retain attributional case, subdivision and physical-causality judgment by exchange; only remaining burdens may use evidenced same-process-exit market values, with price/driver uncertainty disclosed."
+      evidence: "ilcd-allocation-2010"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "product"
+    rule: "Confirm SBR base, carbon black, full sulfur cure package, uncured/unreinforced sheet state and independent external supply within selected native Chinese plant-compounding scope. Reject polymer, tyre/retread intermediates, camelback, reclaimed rubber, reinforced green belt or cured sheet substitution."
+    source_ids:
+      - sld-belt-compound
+      - hitkari-uncured-belting
+  - rule_id: validate_q
+    applies_to: "all inventory rows"
+    rule: "product must be the unique reference_flow_link terminal Product output with the reference UUID. Q must be unique positive actual net delivery, not P or gross throughput. Reconcile same-product/route/supply-state opening/closing WIP/finished stock with carried burdens, failure/rework and deduplicated return/redelivery, and apply report_once only once."
+    source_ids: []
+  - rule_id: validate_mass
+    applies_to: "compound_supply"
+    rule: "Check physical_closure and formulation_subledger including all actual external Product outlets/utility returns, packaging accompanying goods and complete packaging opening/closing/discard/return/reuse. Do not double-count preparation constituents, internal returns or stock after release, or invent species/reaction water from residuals."
+    source_ids: []
+  - rule_id: validate_evidence
+    applies_to: "compound_supply"
+    rule: "Original sources, all applicability limits and native restrictions must remain in consumable normative context; bilingual projection must preserve every field. Equal Schema/IDs alone cannot establish ingredient/supply-state, dimensions, missing core methodology or actual compatibility. Allocation follows only the declared attributional hierarchy; scientific review remains separate."
+    source_ids:
+      - ilcd-allocation-2010
+      - epa-rubber-process-2008
+  - rule_id: validate_asset_manufacture_conservation
+    applies_to: "existing capital/reusable manufacture attribution"
+    rule: "For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Supply a genuinely matched uncured cover-sheet input to downstream belt manufacture; model forming/curing separately"
+  allowed_use: "Evidence-matched supplied state, route/recipe, site-region and period with explicit 1 kg net-delivery and packaging scope"
+  excluded_use: "Default substitute for arbitrary rubber, base polymer, tyre compound, camelback, reclaimed rubber or cured articles; full ILCD/PEF or scientific-approval claims"
+  required_metadata: "All Required qualifiers, raw protocol owners, Q/P and stock carry, allocation case/method, upstream provider compatibility, species/packaging/utility outlets"
+  required_quality_disclosure: "Actual measurement/period coverage, gaps/uncertainty, technical-synthesis source limits and complete native Chinese plant broad-identity limits; disclose unmatched auxiliaries"
+  update_trigger: "Material changes to recipe/base-rubber grade, cure package, supplied form/state, operations/boundary, measurement/Q gate, stock attribution or supporting native/method evidence"
+data_sources:
+  - id: "sld-belt-compound"
+    type: "literature"
+    reference: "Xiamen SLD Rubber, SBR Rubber Compound for Belt, web snapshot 2026-10-16, https://www.sldrubber.com/sbr-rubber-compound-for-belt.html"
+    used_for: "SBR-based belt covering compound offered in China in flaky form with film/carton/pallet packaging. Does not establish uncured state, exact formula, black filler, cure package, quantities, performance or shelf life for this category."
+  - id: "hitkari-uncured-belting"
+    type: "literature"
+    reference: "Hitkari Rubber Industries, Industries We Serve, Conveyor Belting subsection, web snapshot 2026-10-16, https://hitkarirubber.com/industries/"
+    used_for: "Independent Indian manufacturer evidence for commercially supplied uncured conveyor-belting sheets, including wear-cover use. Not evidence of the Chinese supplier’s SKU/recipe, and adjacent retreading/matting sections are outside this subset."
+  - id: "somi-belt-mixing"
+    type: "literature"
+    reference: "SOMI Conveyor Beltings Ltd., Stage Wise Process, steps 1–5, web snapshot 2026-10-16, https://somiconveyor.com/our-usp"
+    used_for: "Industrial two-stage master/final mixing, curative addition, sheet formation, cooling, dust collection and utilities. Indian belt-plant case, not the same SKU or a universal process duration, equipment intensity, recipe or yield. Later fabric coating, belt building and curing are excluded; no magnetic-field mechanism is adopted."
+  - id: "flevo-compound-supply"
+    type: "literature"
+    reference: "Flevo Rubber Compounding, Production, web snapshot 2026-10-16, https://www.rubbercompounding.nl/production/?lang=de"
+    used_for: "Independent Dutch compounder’s internal mixing, finishing, sheet supply and customer-specific separation/packaging options. Does not establish a belt-cover recipe, mandatory release agent, packaging or supply quantity."
+  - id: "epa-rubber-process-2008"
+    type: "official_guidance"
+    reference: "US EPA, Emission Factor Documentation for AP-42 Section 4.12 Manufacture of Rubber Products, Draft Final November 2008, §§2.1 and 4.1.1, https://www.epa.gov/sites/default/files/2020-10/documents/db04s12.pdf"
+    used_for: "Historical US process/ingredient-specific mixing-emission context. No universal numerical factor or recipe is transferred, downstream vulcanization factors are excluded, and this technical report is not the LCA allocation authority."
+  - id: "ilcd-allocation-2010"
+    type: "official_guidance"
+    reference: "European Commission JRC, ILCD Handbook: General guide for Life Cycle Assessment—Detailed guidance, first edition March 2010, complete §§7.9.2–7.9.3, printed pp.255–272, https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf"
+    used_for: "LCA method authority for the declared attributional case: subdivision/virtual subdivision, exchange-specific determining physical causality and only then market value for remaining burdens at the same process exit condition. Not unrestricted physical/economic choice, consequential substitution, fixed shares, blanket recycling credits or full ILCD/PEF compliance."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:51cd5d227de88c60a5d5c267e2bf04681a7710673c2744c07d2c6087096e52b9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6578"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6578
+          line: 70
+          column: 1
+        end:
+          offset: 9766
+          line: 93
+          column: 1
+      markdown: "## 5. System Boundary\n\n\n\n### Boundary Abstraction\n\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual purchased base rubbers, fillers, oils, ingredients and whole preparations at plant receipt, plus opening raw-material/WIP/finished/packaging stock with carried burdens |\n| starting_condition_role | Foreground starting point for mechanical compounding and supply; not an upstream zero-burden cutoff |\n| product_classification_scope | Narrow uncured-sheet subset of CPC3.0 36220; not the entire heterogeneous leaf |\n| recursive_input_rule | Internal rubber/dust returns retain transfers and incremental processing burdens, not new purchases. Purchased same-category compound needs separate upstream data and state proof; do not recurse indefinitely or automatically include it in this primary compounding route |\n| upstream_dataset_requirement | Match upstream datasets to each commercial input and actual utility route/region/year/supplied form. A native physical identity does not establish background plant quantities or provider compatibility |\n| disclosure | Disclose measured period, site, recipe version, mixing/finishing/supply state, Q gate, P/Q differences, stock carry, packaging and included warehousing/dispatch, gaps and all native limits |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_complete_supply | compound_supply | Include actual ingredient weighing, all master/final mixing passes, cooling/straining/sheeting, separation treatment, real QC/test slabs, packing, finished-stock storage, handling and factory dispatch preparation, with actual burdens and wastes. Do not omit failed/zero-output runs, rework, shutdown cleaning or inventory carry. Do not apply the selected native identity to non-Chinese production or contradictory fixed routes. | `somi-belt-mixing`; `flevo-compound-supply` |\n| boundary_delivery | product | Terminal gate remains actual net accepted delivered Q, not new release P. Keep gross physical dispatch G, actual physically received returned compound R_phys and each evidenced original accepted-delivery reversal quantity D_rev separate. Do not assume D_rev equals R_phys when moisture, retained preparation, loss/rework, period or acceptance state differs. Link reversals/redelivery to the original lot and its exchange-level burden history without another delivery or new production. Only when the same state and scope are independently verified may Q = G - D_rev describe the net bridge; Q remains the cp_delivery unique accepted-net definition. Opening/closing undelivered FG and their carried burdens stay outside Q until genuinely delivered. Internal release handovers cancel on consolidation; actual external returns remain physical movements and are not internal cancellations. |  |\n| boundary_upstream_downstream | compound_supply | The foreground receipt boundary does not remove upstream material/utility burdens. Customer belt reinforcement, belt building, bulk curing and customer transport/use/end-of-life are outside this factory-delivery boundary and need downstream models; real onsite cured QC slabs remain inside. | `hitkari-uncured-belting`; `somi-belt-mixing` |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 346
+              line: 10
+              column: 1
+            end:
+              offset: 412
+              line: 10
+              column: 67
+          text: "# Externally supplied uncured SBR-based belt-cover compound sheets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6578
+              line: 70
+              column: 1
+            end:
+              offset: 6599
+              line: 70
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_44060"
+      family: "allocation"
+      span:
+        start:
+          offset: 44060
+          line: 754
+          column: 1
+        end:
+          offset: 48744
+          line: 766
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_scope | compound_supply | Apply the following ILCD7.9.2/7.9.3 hierarchy only within the declared attributional study case. First subdivide or virtually subdivide and trace dedicated materials, operations, tests and supply burdens by exchange; one generic physical or revenue fraction cannot cover the plant. | `ilcd-allocation-2010` |\n| allocation_physical | compound_supply | For each remaining shared exchange identify determining physical causality and attribute using a measured/quantifiable relationship, for example actual operation electricity or processing service with intensity evidence, and storage constrained by actual area/volume and duration. Neither mass nor machine time is an unevidenced default; different exchanges may have different determining drivers. | `ilcd-allocation-2010` |\n| allocation_remaining | compound_supply | Only for residual shared burdens that cannot reasonably be assigned by the preceding steps, document why and then use actual coproduct market values at the same process exit location/state and quantity/quality. Retain price period, currency and product quantities and evidence any deductions for subsequent packing/transport value. This is not free physical/economic choice and imposes no fixed share. Allocated shares must reproduce original total burdens; unsupported relationships remain for review. | `ilcd-allocation-2010` |\n| allocation_returns | compound_supply | Internal trim and return reprocessing create no new coproduct, negative purchase or default credit. For externally sold off-grade compound/recovery outlets establish each Product/Waste identity, actual recipient/treatment boundary and applicable method before adding separate atomic rows and attribution. No fixed recycling rate or avoided-burden credit is supplied. Packaging accompanying goods is not a coproduct. |  |\n| asset_manufacture_conservation | existing capital/reusable manufacture attribution | Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory. |  |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 346
+              line: 10
+              column: 1
+            end:
+              offset: 412
+              line: 10
+              column: 67
+          text: "# Externally supplied uncured SBR-based belt-cover compound sheets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 44060
+              line: 754
+              column: 1
+            end:
+              offset: 44100
+              line: 754
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_65223"
+      family: "validation"
+      span:
+        start:
+          offset: 65223
+          line: 810
+          column: 1
+        end:
+          offset: 67683
+          line: 822
+          column: 1
+      markdown: "## 9. Validation Rules\n\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | product | Confirm SBR base, carbon black, full sulfur cure package, uncured/unreinforced sheet state and independent external supply within selected native Chinese plant-compounding scope. Reject polymer, tyre/retread intermediates, camelback, reclaimed rubber, reinforced green belt or cured sheet substitution. | `sld-belt-compound`; `hitkari-uncured-belting` |\n| validate_q | all inventory rows | product must be the unique reference_flow_link terminal Product output with the reference UUID. Q must be unique positive actual net delivery, not P or gross throughput. Reconcile same-product/route/supply-state opening/closing WIP/finished stock with carried burdens, failure/rework and deduplicated return/redelivery, and apply report_once only once. |  |\n| validate_mass | compound_supply | Check physical_closure and formulation_subledger including all actual external Product outlets/utility returns, packaging accompanying goods and complete packaging opening/closing/discard/return/reuse. Do not double-count preparation constituents, internal returns or stock after release, or invent species/reaction water from residuals. |  |\n| validate_evidence | compound_supply | Original sources, all applicability limits and native restrictions must remain in consumable normative context; bilingual projection must preserve every field. Equal Schema/IDs alone cannot establish ingredient/supply-state, dimensions, missing core methodology or actual compatibility. Allocation follows only the declared attributional hierarchy; scientific review remains separate. | `ilcd-allocation-2010`; `epa-rubber-process-2008` |\n| validate_asset_manufacture_conservation | existing capital/reusable manufacture attribution | For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness. |  |\n\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 346
+              line: 10
+              column: 1
+            end:
+              offset: 412
+              line: 10
+              column: 67
+          text: "# Externally supplied uncured SBR-based belt-cover compound sheets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 65223
+              line: 810
+              column: 1
+            end:
+              offset: 65245
+              line: 810
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_complete_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_6578"
+      source_span:
+        start:
+          offset: 7926
+          line: 88
+          column: 1
+        end:
+          offset: 8448
+          line: 88
+          column: 523
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6578"
+      source_span:
+        start:
+          offset: 8449
+          line: 89
+          column: 1
+        end:
+          offset: 9371
+          line: 89
+          column: 923
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_upstream_downstream"
+      identity_kind: "explicit"
+      unit_id: "normative_6578"
+      source_span:
+        start:
+          offset: 9372
+          line: 90
+          column: 1
+        end:
+          offset: 9763
+          line: 90
+          column: 392
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_44060"
+      source_span:
+        start:
+          offset: 44174
+          line: 759
+          column: 1
+        end:
+          offset: 44521
+          line: 759
+          column: 348
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_44060"
+      source_span:
+        start:
+          offset: 44522
+          line: 760
+          column: 1
+        end:
+          offset: 44988
+          line: 760
+          column: 467
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_remaining"
+      identity_kind: "explicit"
+      unit_id: "normative_44060"
+      source_span:
+        start:
+          offset: 44989
+          line: 761
+          column: 1
+        end:
+          offset: 45561
+          line: 761
+          column: 573
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_returns"
+      identity_kind: "explicit"
+      unit_id: "normative_44060"
+      source_span:
+        start:
+          offset: 45562
+          line: 762
+          column: 1
+        end:
+          offset: 46023
+          line: 762
+          column: 462
+    - pointer: "/allocation_rules/4"
+      rule_id: "asset_manufacture_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_44060"
+      source_span:
+        start:
+          offset: 46024
+          line: 763
+          column: 1
+        end:
+          offset: 48741
+          line: 763
+          column: 2718
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_65223"
+      source_span:
+        start:
+          offset: 65319
+          line: 815
+          column: 1
+        end:
+          offset: 65701
+          line: 815
+          column: 383
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_q"
+      identity_kind: "explicit"
+      unit_id: "normative_65223"
+      source_span:
+        start:
+          offset: 65702
+          line: 816
+          column: 1
+        end:
+          offset: 66095
+          line: 816
+          column: 394
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_65223"
+      source_span:
+        start:
+          offset: 66096
+          line: 817
+          column: 1
+        end:
+          offset: 66474
+          line: 817
+          column: 379
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_65223"
+      source_span:
+        start:
+          offset: 66475
+          line: 818
+          column: 1
+        end:
+          offset: 66953
+          line: 818
+          column: 479
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_asset_manufacture_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_65223"
+      source_span:
+        start:
+          offset: 66954
+          line: 819
+          column: 1
+        end:
+          offset: 67680
+          line: 819
+          column: 727
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6578"
+      source_span:
+        start:
+          offset: 6578
+          line: 70
+          column: 1
+        end:
+          offset: 6599
+          line: 70
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6578"
+      source_span:
+        start:
+          offset: 6630
+          line: 77
+          column: 1
+        end:
+          offset: 7853
+          line: 84
+          column: 206
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_44060"
+      source_span:
+        start:
+          offset: 44060
+          line: 754
+          column: 1
+        end:
+          offset: 44100
+          line: 754
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_65223"
+      source_span:
+        start:
+          offset: 65223
+          line: 810
+          column: 1
+        end:
+          offset: 65245
+          line: 810
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:51cd5d227de88c60a5d5c267e2bf04681a7710673c2744c07d2c6087096e52b9"
+  generated_content_sha256: "sha256:044a4ba09e72c1db63736cae2d8b7eaad18b56012f5e03fbfde8fd61a187b9fe"

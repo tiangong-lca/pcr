@@ -1,37 +1,54 @@
 schema_version: 1
-id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.basic-chemicals.other-nitrogenous-fertilizers-and-mixtures-n-e-c
+id: "pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.basic-chemicals.other-nitrogenous-fertilizers-and-mixtures-n-e-c"
 title:
-  en-US: "Other nitrogenous fertilizers and mixtures, n.e.c."
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Ground calcium cyanamide fertilizer from carbide nitridation"
+  zh-CN: "电石氮化法粉状氰氨化钙肥料"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "other-transportable-goods-except-metal-products-machinery-and-equipment"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "34619"
     title: "Other nitrogenous fertilizers and mixtures, n.e.c."
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved:
+    - "carbide_in: 0f531b7b-3db2-4ca5-be7a-059064734fcc CAS75-20-7 is calcium carbide but has hard Bayer-process route and contradictory synonyms/classification; rejected pending source correction."
+    - "cooling_purge: no compatible off-site cooling purge waste identity confirmed; untreated-to-water fish-site candidate rejected."
+    - "classification: narrower 34619 proposal only. CPC3 original supplies residual label, not product-level manufacturing or completed correspondence proof. Independent controller decision required."
+  conditional_identity:
+    - "finished_powder: fc45dbd4-a3a4-420d-849b-a370b5261a84 is broad commercial nitrogen fertilizer, formulation unspecified, and physically includes the strictly scoped ground calcium cyanamide powder. This is a conditional broad flow identity, not a specific CaCN2 assay or matching provider. Do not import source Fertilizer,N quantities or its unknown product-mass versus N-mass basis; the foreground denominator is actual net powder mass. Obtain provider-basis clarification before a dataset is complete."
+    - "electricity_in: 3d76981f-964a-4865-b588-0e067a2a1163 only China grid-average customer-side 1-35kV. Other geography/voltage/supply requires its own verified atomic identity."
+    - "dust_out: broad waste dust identity 2a6c9b60-a075-45ec-b611-c3b4dd255935 only for collected solid dust with actual cyanamide/carbide/lime/carbon composition and licensed receiver acceptance; not airborne particles or feed-grade dust."
+  quantity_compatibility:
+    - "Nitrogen volume-to-mass requires measured/reference T/P/dryness/composition/compressibility and supplier reference conditions; database meanValue is not a density default."
+    - "No current site values, recipe, yield, assay, losses, power consumption or emissions have been supplied; collect using the defined protocols. This alone is not the maturity blocker."
+  scientific_review: "Scientific methodology approval remains pending. Unresolved carbide and cooling-purge UUIDs remain explicit dataset-linkage debts; they alone do not require draft maturity. Reassess maturity only after the reviewed bilingual period-accounting, conditional-reaction measurement and source-projection repairs and normal checks."
+updated_at_utc: "2026-10-15T21:37:58.856Z"

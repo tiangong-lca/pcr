@@ -460,6 +460,17 @@ function assertAliasSemantics({ root, records }: { root: string; records: AliasR
   }
 }
 
+/** Builder preflight uses the same semantic checks before replacing registry bytes. */
+export function assertPcrIdAliasEntries({ root, aliases }: { root: string; aliases: readonly PcrIdAlias[] }): void {
+  assertCoreContract("pcr-id-aliases.schema.json", {
+    schema_version: 1, registry_kind: "legacy-pcr-id-aliases", status: "current", aliases,
+  });
+  assertAliasSemantics({
+    root: path.resolve(root),
+    records: aliases.map((alias, index) => ({ alias, index, registryPath: PCR_ID_ALIAS_REGISTRY_PATH })),
+  });
+}
+
 function assertTerminalAliasGraph({ recordsBySource, sources, issues }: { recordsBySource: Map<string, AliasRecord>; sources: Set<string>; issues: string[] }): void {
   const canonicalEdges = new Map<string, string>();
   for (const [sourceId, record] of recordsBySource) {
